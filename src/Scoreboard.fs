@@ -578,10 +578,10 @@ let render (mount: HTMLElement) (game: Game) (briefOpt: Brief option) (table: un
           // explicit "no draw price served" rather than a two-way complement
           // when a soccer market lacks the draw.
           staticNode "desk-card__winprob" "winprob" (winProbabilityText game)
-          // The model's line, under the market's and in its layout. Only an EPL
-          // card has the node at all, so every other card keeps its old
-          // structure byte for byte.
-          if game.Sport = Sport.EPL then
+          // The model's line, under the market's and in its layout. Only modelled
+          // cards (EPL and the three UEFA league-phase competitions) carry the
+          // node, so every other card keeps its old structure byte for byte.
+          if CardForecast.isModelledSport game.Sport then
               forecastNode game shownNow table
           staticNode "desk-card__desk" "desk" (deskText game)
           // Where an AFLW card's data came from (Desk.sourceLineFor). Only an AFLW card has the node, so every other card keeps its structure byte for byte.
@@ -829,7 +829,7 @@ let render (mount: HTMLElement) (game: Game) (briefOpt: Brief option) (table: un
 /// `table` is the standings, ONE accessor for the whole slate. A card reads it
 /// and never fetches: the request is made once by the caller, so thirty cards
 /// cannot become thirty requests.
-let renderSlate (mount: HTMLElement) (games: Game list) (briefs: Brief list) (table: unit -> CardForecast.TableState) =
+let renderSlate (mount: HTMLElement) (games: Game list) (briefs: Brief list) (tableFor: Sport -> CardForecast.TableState) =
     let handles = ResizeArray<CardHandle>()
 
     // game.Id -> its brief, resolved once for the whole slate. Empty when the
@@ -864,7 +864,7 @@ let renderSlate (mount: HTMLElement) (games: Game list) (briefs: Brief list) (ta
 
         let grid = el "div" "sport-group__grid" ""
         for game in gs do
-            handles.Add(render grid game (Map.tryFind game.Id byGame) table)
+            handles.Add(render grid game (Map.tryFind game.Id byGame) (fun () -> tableFor sport))
         section.appendChild grid |> ignore
 
         mount.appendChild section |> ignore

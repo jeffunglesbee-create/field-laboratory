@@ -114,8 +114,9 @@ export const recurrencesExceptEffect = body => recurrencesIn(body).filter(n => n
 /** How many effects a body arms. */
 export const effectsIn = body => (body.match(/\bcreateEffect\b/g) ?? []).length
 
-/** How many times a body asks for the table. */
-export const tableRequestsIn = body => (body.match(/\btryFetchText\s*\(\s*standingsUrl\s*\(\s*\)\s*\)/g) ?? []).length
+/** How many times a body asks for a standings table (single-sport or per-competition). */
+export const tableRequestsIn = body =>
+  (body.match(/\btryFetchText\s*\(\s*standingsUrl\s*\(\s*\)\s*\)|\bstandingsUrlFor\s+sport\b[\s\S]*?\btryFetchText\s+url\b/g) ?? []).length
 
 /** Any fetch at all, by any of the names this codebase fetches with. */
 export const fetchesIn = body => (body.match(/\b(fetch|tryFetchText|XMLHttpRequest)\b/g) ?? []).length
@@ -268,13 +269,14 @@ if (IS_MAIN && !SELF_TEST) {
     check(`${PROGRAM}'s standings request arms no timer, socket, listener or effect`,
       recurrencesIn(code).length === 0, recurrencesIn(code).join(', '))
     check('...pushes nothing', pushIn(code).length === 0, pushIn(code).join(', '))
-    check('...asks for the table exactly once, and for nothing else',
+    check('...asks for the table once per modelled competition, and for nothing else',
       tableRequestsIn(code) === 1 && fetchesIn(code) === 1, `${tableRequestsIn(code)} table request(s), ${fetchesIn(code)} fetch(es)`)
-    check('...and only for a slate that has an EPL card on it',
-      /if\s+games\s*\|>\s*List\.exists\s*\(\s*fun\s+g\s*->\s*g\.Sport\s*=\s*Sport\.EPL\s*\)\s*then\s+tryFetchText\s*\(\s*standingsUrl/.test(code),
-      'the EPL gate is not directly in front of the request')
-    check('...with the table held as one signal for the whole slate, starting Pending',
-      /let\s+table\s*,\s*setTable\s*=\s*Solid\.createSignal\s+CardForecast\.Pending/.test(code),
+    check('...and only for a slate that has a modelled (EPL or UEFA league-phase) card on it',
+      /for\s+sport\s+in\s+games\s*\|>\s*List\.map\s*\(\s*fun\s+g\s*->\s*g\.Sport\s*\)\s*\|>\s*List\.distinct\s*\|>\s*List\.filter\s+CardForecast\.isModelledSport\s+do\s+match\s+standingsUrlFor\s+sport\s+with/.test(code),
+      'the modelled-sport gate is not directly in front of the request')
+    check('...with the tables held as one signal for the whole slate, defaulting to Pending',
+      /let\s+tables\s*,\s*setTables\s*=\s*Solid\.createSignal\s+Map\.empty<Sport,\s*CardForecast\.TableState>/.test(code) &&
+      /Option\.defaultValue\s+CardForecast\.Pending/.test(code),
       'the single signal is not in the region')
   }
 

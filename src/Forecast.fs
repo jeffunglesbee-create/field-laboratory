@@ -47,6 +47,12 @@ type NoForecastReason =
     /// it. `/soccer-fbref/epl.json` is the standing example: HTTP 200, valid
     /// envelope, `teams: {}`.
     | SubstrateUnreachable
+    /// A knockout tie (two legs or final). A league-phase table model has no
+    /// honest line for knockout matches.
+    | KnockoutTie
+    /// One or both clubs have played fewer than the model's minimum league-phase
+    /// matches (`K = 3` for the 2026-11-28 UEFA replication rule).
+    | FewerThanMinMatches of minRequired: int
 
 /// A number WE produced, carrying the method that produced it. `Method` is not
 /// decoration: `ModelRevised` below can only be honest if a row records which
@@ -192,6 +198,60 @@ let forecastFor (event: int option) (home: TableRow option) (away: TableRow opti
 /// fourth `Forecast` case would not compile here.
 let modelOf (home: TableRow) (away: TableRow) : ModelledForecast option =
     match joined home away with
+    | Modelled m -> Some m
+    | MarketImplied _ -> None
+    | NoForecast _ -> None
+
+// ── the UEFA league-phase model ───────────────────────────────────────────
+//
+// `uefa-table-v1`, 2026-11-28 (docs/CC-CMD-2026-11-27-uefa-forecast-on-tonights-cards.md,
+// Replication 2026-11-28). Permitted by Look 1 VERDICT: BUILD (run 46110744155,
+// independently verified in `acc610ba`). Exact frozen constants from the
+// pre-registered rule (`outbox/forecast-replicate-uefa-2026-11-28.mjs`):
+// home +1.34, scale 1.97, draw 0.18 for every eligible match, K = 3 minimum
+// league-phase matches played by both clubs. Applies to league-phase matches
+// only (UEFA Champions League, UEFA Europa League, UEFA Europa Conference League).
+
+let UEFA_METHOD_TAG = "uefa-table-v1"
+
+let UEFA_METHOD =
+    UEFA_METHOD_TAG
+    + ": ppg + 0.25*gdpg + 0.10*gfpg, home +1.34, scale 1.97, draw 0.18 for every match, K=3 (2026-11-28 replication)"
+
+let UEFA_MIN_PLAYED = 3
+
+let private UEFA_HOME_ADVANTAGE = 1.34
+let private UEFA_DRAW_SHARE = 0.18
+let private UEFA_SCALE = 1.97
+
+let private uefaThreeWayFrom (h: float) (a: float) : Forecast =
+    let d = h - a + UEFA_HOME_ADVANTAGE
+    let pDraw = UEFA_DRAW_SHARE
+    let pHome = (1.0 - pDraw) * (1.0 / (1.0 + exp (-d / UEFA_SCALE)))
+    let pAway = 1.0 - pDraw - pHome
+    match Market.threeWay (pHome * 1.0<prob>) (pDraw * 1.0<prob>) (pAway * 1.0<prob>) with
+    | Some m -> Modelled { Market = m; Method = UEFA_METHOD }
+    | None -> NoForecast SubstrateUnreachable
+
+/// The whole per-fixture UEFA league-phase decision, with every refusal named.
+let uefaForecastFor (isKnockout: bool) (home: TableRow option) (away: TableRow option) : Forecast =
+    if isKnockout then
+        NoForecast KnockoutTie
+    else
+        match home, away with
+        | Some h, Some a ->
+            if h.Played < UEFA_MIN_PLAYED || a.Played < UEFA_MIN_PLAYED then
+                NoForecast(FewerThanMinMatches UEFA_MIN_PLAYED)
+            else
+                match rating h, rating a with
+                | Some rh, Some ra -> uefaThreeWayFrom rh ra
+                | _ -> NoForecast SubstrateUnreachable
+        | _ -> NoForecast SubstrateUnreachable
+
+/// The UEFA card's entry point: two clubs already joined to their competition's
+/// league-phase table, each with at least `UEFA_MIN_PLAYED` matches played.
+let uefaModelOf (home: TableRow) (away: TableRow) : ModelledForecast option =
+    match uefaForecastFor false (Some home) (Some away) with
     | Modelled m -> Some m
     | MarketImplied _ -> None
     | NoForecast _ -> None

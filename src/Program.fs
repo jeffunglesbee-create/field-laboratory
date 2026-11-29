@@ -102,6 +102,23 @@ let private standingsUrl () =
     | Some _ -> "./data/standings-eng1-2026-11-08.json"
     | None -> RELAY_STANDINGS
 
+let private standingsUrlFor (sport: Sport) : string option =
+    match sport with
+    | Sport.EPL -> Some(standingsUrl ())
+    | Sport.UEFAChampionsLeague ->
+        match queryParam "data" with
+        | Some _ -> None
+        | None -> Some "https://field-relay-nba.jeffunglesbee.workers.dev/espn-standings/soccer/uefa.champions/standings"
+    | Sport.UEFAEuropaLeague ->
+        match queryParam "data" with
+        | Some _ -> None
+        | None -> Some "https://field-relay-nba.jeffunglesbee.workers.dev/espn-standings/soccer/uefa.europa/standings"
+    | Sport.UEFAEuropaConferenceLeague ->
+        match queryParam "data" with
+        | Some _ -> None
+        | None -> Some "https://field-relay-nba.jeffunglesbee.workers.dev/espn-standings/soccer/uefa.europa.conf/standings"
+    | _ -> None
+
 /// Fetches text, returning the failure as a value rather than throwing. A
 /// rejected promise here would take the whole render down, which is precisely
 /// the outcome the fallback exists to prevent.
@@ -671,17 +688,22 @@ let private start () =
                 // this region by its markers and fails if a timer, a socket, a
                 // listener, a second request or a push API appears in it.
                 //
-                // The standings, as ONE signal for the whole slate. Created here
-                // rather than per card so thirty EPL cards are one request, and
-                // outside the root because a signal owns no effect: the cards'
-                // effects, made inside it, are what the root disposes.
-                let table, setTable = Solid.createSignal CardForecast.Pending
+                // The standings, as ONE signal for the whole slate, keyed by
+                // competition. Created here rather than per card so thirty EPL
+                // or UEFA cards are one request per competition, and outside the
+                // root because a signal owns no effect: the cards' effects, made
+                // inside it, are what the root disposes.
+                let tables, setTables = Solid.createSignal Map.empty<Sport, CardForecast.TableState>
+                let tableFor (sport: Sport) =
+                    tables () |> Map.tryFind sport |> Option.defaultValue CardForecast.Pending
+                let setTableFor (sport: Sport) (state: CardForecast.TableState) =
+                    setTables (Map.add sport state (tables ()))
 
                 let cardHandles = ref (ResizeArray<Scoreboard.CardHandle>())
 
                 Solid.createRoot (fun dispose ->
                     disposeRoot <- Some(fun () -> dispose.Invoke())
-                    let handles = Scoreboard.renderSlate mount games briefs table
+                    let handles = Scoreboard.renderSlate mount games briefs tableFor
                     cardHandles.Value <- handles
                     if window.location.search.Contains "simulate=1" then
                         exposeForTesting handles)
@@ -693,19 +715,23 @@ let private start () =
                 if (queryParam "data").IsSome then showLiveNow "Live now — not read on a pinned capture (a capture must not reach the network)" "pinned"
 
                 // The model's forecast needs the table; nothing else on the page
-                // does, so a slate with no EPL card spends no request. ONE request,
-                // made now, answered once. No timer and no retry: a failure is
-                // drawn on the card and the next date navigation asks again, which
-                // is a reader's action and not a clock's (ADR-002 Rule A).
-                if games |> List.exists (fun g -> g.Sport = Sport.EPL) then
-                    tryFetchText (standingsUrl ())
-                    |> Promise.iter (fun result ->
-                        match result with
-                        | Error why -> setTable (CardForecast.Unavailable why)
-                        | Ok body ->
-                            match Standings.fromString body with
-                            | Ok rows -> setTable (CardForecast.Loaded rows)
-                            | Error why -> setTable (CardForecast.Unavailable("unreadable — " + why)))
+                // does, so a slate with no modelled card spends no request. ONE
+                // request per modelled competition on the slate, made now,
+                // answered once. No timer and no retry: a failure is drawn on
+                // the card and the next date navigation asks again, which is a
+                // reader's action and not a clock's (ADR-002 Rule A).
+                for sport in games |> List.map (fun g -> g.Sport) |> List.distinct |> List.filter CardForecast.isModelledSport do
+                    match standingsUrlFor sport with
+                    | None -> setTableFor sport (CardForecast.Unavailable "pinned capture has no table for this competition")
+                    | Some url ->
+                        tryFetchText url
+                        |> Promise.iter (fun result ->
+                            match result with
+                            | Error why -> setTableFor sport (CardForecast.Unavailable why)
+                            | Ok body ->
+                                match Standings.fromString body with
+                                | Ok rows -> setTableFor sport (CardForecast.Loaded rows)
+                                | Error why -> setTableFor sport (CardForecast.Unavailable("unreadable — " + why)))
                 // ── end standings request ───────────────────────────────────────
 
             // Scout's Pick runs on the SAME payload the slate came from — its

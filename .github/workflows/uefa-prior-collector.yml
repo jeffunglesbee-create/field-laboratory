@@ -1,0 +1,81 @@
+# Candidate E — Read-only, strictly outcome-blind multi-season UEFA names-only collector
+# (outbox/cc-session-2026-11-28-uefa-prior-exploration.md §7.1).
+# Dispatch only; nothing in it schedules itself.
+#
+# Reads ESPN's public scoreboards for the 3 UEFA competitions (uefa.champions, uefa.europa,
+# uefa.europa.conf) and their 3 qualifying slugs (uefa.champions_qual, uefa.europa_qual,
+# uefa.europa.conf_qual) across 3–5 seasons, writing ONLY teamId, name, competition, phase,
+# date, and venueCountry (NO scores, NO outcomes, NO status-based winners), plus coverage
+# counts against the 108 2026-27 league-phase club-slots.
+name: uefa-prior-collector
+
+on:
+  workflow_dispatch:
+    inputs:
+      seasons:
+        description: 'Number of seasons to collect (3 to 5, backwards from 2025-26)'
+        required: true
+        default: '3'
+      spacing_ms:
+        description: 'Delay between ESPN reads in milliseconds'
+        required: true
+        default: '150'
+      out:
+        description: 'Output path under outbox/ (e.g. outbox/uefa-prior-names-3seasons-2026-11-29.json)'
+        required: true
+        default: 'outbox/uefa-prior-names-3seasons-2026-11-29.json'
+      commit:
+        description: 'Commit the names-only coverage JSON to main (true/false)'
+        required: true
+        default: 'false'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-prior-collector
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Only on main and valid inputs
+        env:
+          SEASONS: ${{ inputs.seasons }}
+          OUT: ${{ inputs.out }}
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "dispatch from main only"; exit 1; }
+          [[ "$SEASONS" =~ ^[345]$ ]] || { echo "seasons must be 3, 4, or 5"; exit 1; }
+          [[ "$OUT" =~ ^outbox/uefa-prior-names-[A-Za-z0-9._-]+\.json$ ]] || { echo "bad out path"; exit 1; }
+      - name: Collector checks and mutation harness (outcome-blindness proof)
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/check-uefa-prior-collector.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mutate-uefa-prior-collector.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Collect names-only multi-season UEFA history and measure 108-slot coverage
+        shell: bash
+        env:
+          SEASONS: ${{ inputs.seasons }}
+          SPACING_MS: ${{ inputs.spacing_ms }}
+          OUT: ${{ inputs.out }}
+        run: |
+          set -o pipefail
+          node scripts/uefa-prior-collector.mjs --seasons "$SEASONS" --spacing-ms "$SPACING_MS" --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit names-only coverage artifact (if requested)
+        if: inputs.commit == 'true'
+        env:
+          OUT: ${{ inputs.out }}
+          SEASONS: ${{ inputs.seasons }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT"
+          git commit -m "uefa-prior: names-only ${SEASONS}-season coverage [skip ci]"
+          git push origin main

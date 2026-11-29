@@ -84,6 +84,12 @@ type Refusal =
     /// the payload — see `Forecast.deductionsUnsettled`), so it refuses.
     | PointsDeducted of string list
     | NoMatchesPlayed of string list
+    /// A UEFA knockout tie (two legs or final), identified either by the card's
+    /// note or because either club has already played all league-phase matches.
+    | KnockoutTie
+    /// One or both UEFA clubs have played fewer than `Forecast.UEFA_MIN_PLAYED`
+    /// league-phase matches (`K = 3`).
+    | TooFewLeaguePhaseMatches of string list
     /// `Market.threeWay`'s sum guard refused. Not expected; named because the
     /// alternative is a card that quietly has no forecast.
     | ModelDeclined
@@ -94,6 +100,46 @@ type CardLine =
     | NoLine
     | ModelLine of ModelledForecast
     | NoModelLine of Refusal
+
+/// League-phase match count for each UEFA competition modelled by `uefa-table-v1`.
+/// Qualifying rounds are deliberately excluded (they are not in the league phase).
+let uefaLeaguePhaseMatches (sport: Sport) : int option =
+    match sport with
+    | Sport.UEFAChampionsLeague -> Some 8
+    | Sport.UEFAEuropaLeague -> Some 8
+    | Sport.UEFAEuropaConferenceLeague -> Some 6
+    | _ -> None
+
+/// True for the three UEFA competitions covered by the 2026-11-28 replication rule.
+let isUefaLeaguePhaseSport (sport: Sport) : bool =
+    Option.isSome (uefaLeaguePhaseMatches sport)
+
+/// True for every sport that carries a modelled forecast line on a card.
+let isModelledSport (sport: Sport) : bool =
+    sport = Sport.EPL || isUefaLeaguePhaseSport sport
+
+let private methodTagFor (sport: Sport) : string =
+    if isUefaLeaguePhaseSport sport then UEFA_METHOD_TAG else METHOD_TAG
+
+let private noteNamesKnockout (textOpt: string option) : bool =
+    match textOpt with
+    | None -> false
+    | Some raw ->
+        let s = raw.ToLowerInvariant()
+        if s.Contains "league phase" then false
+        else
+            s.Contains "knockout"
+            || s.Contains "playoff"
+            || s.Contains "play-off"
+            || s.Contains "round of 16"
+            || s.Contains "quarter-final"
+            || s.Contains "quarterfinal"
+            || s.Contains "semi-final"
+            || s.Contains "semifinal"
+            || s.Contains "final"
+
+let private hasKnockoutNote (game: Game) : bool =
+    noteNamesKnockout game.Note || noteNamesKnockout game.LocalNote
 
 /// The clubs, joined by name against the table. EXACT equality: both sides are
 /// ESPN's `shortDisplayName` (the archive copies it), and a looser match is an
@@ -111,15 +157,27 @@ let private decide (rows: TableRow list) (game: Game) : CardLine =
         match deductionsUnsettled [ home; away ] with
         | _ :: _ as names -> NoModelLine(PointsDeducted names)
         | [] ->
-            // `Forecast.rating` is the one authority on "has played nothing";
-            // this asks it rather than restating `Played <= 0`, so a second
-            // guard cannot drift from the first.
-            match [ home; away ] |> List.filter (fun r -> Option.isNone (rating r)) |> List.map (fun r -> r.Team) with
-            | _ :: _ as names -> NoModelLine(NoMatchesPlayed names)
-            | [] ->
-                match modelOf home away with
-                | Some m -> ModelLine m
-                | None -> NoModelLine ModelDeclined
+            match uefaLeaguePhaseMatches game.Sport with
+            | Some maxLeagueMatches ->
+                if home.Played >= maxLeagueMatches || away.Played >= maxLeagueMatches then
+                    NoModelLine KnockoutTie
+                else
+                    match [ home; away ] |> List.filter (fun r -> r.Played < UEFA_MIN_PLAYED) |> List.map (fun r -> r.Team) with
+                    | _ :: _ as names -> NoModelLine(TooFewLeaguePhaseMatches names)
+                    | [] ->
+                        match uefaModelOf home away with
+                        | Some m -> ModelLine m
+                        | None -> NoModelLine ModelDeclined
+            | None ->
+                // `Forecast.rating` is the one authority on "has played nothing";
+                // this asks it rather than restating `Played <= 0`, so a second
+                // guard cannot drift from the first.
+                match [ home; away ] |> List.filter (fun r -> Option.isNone (rating r)) |> List.map (fun r -> r.Team) with
+                | _ :: _ as names -> NoModelLine(NoMatchesPlayed names)
+                | [] ->
+                    match modelOf home away with
+                    | Some m -> ModelLine m
+                    | None -> NoModelLine ModelDeclined
 
 /// What a card carries, as of a named instant.
 ///
@@ -127,7 +185,7 @@ let private decide (rows: TableRow list) (game: Game) : CardLine =
 /// wants a Saturday morning says so, and gets the same answer on every run.
 /// There is deliberately no market input — see the header.
 let lineFor (now: DateTimeOffset) (game: Game) (state: GameState) (table: TableState) : CardLine =
-    if game.Sport <> Sport.EPL then NoLine
+    if not (isModelledSport game.Sport) then NoLine
     else
         match state with
         | InProgress _ -> NoLine
@@ -137,10 +195,13 @@ let lineFor (now: DateTimeOffset) (game: Game) (state: GameState) (table: TableS
             | None -> NoModelLine KickoffUnknown
             | Some _ when not (notYetStartedAt now game) -> NoLine
             | Some _ ->
-                match table with
-                | Pending -> NoModelLine StandingsPending
-                | Unavailable why -> NoModelLine(StandingsUnavailable why)
-                | Loaded rows -> decide rows game
+                if isUefaLeaguePhaseSport game.Sport && hasKnockoutNote game then
+                    NoModelLine KnockoutTie
+                else
+                    match table with
+                    | Pending -> NoModelLine StandingsPending
+                    | Unavailable why -> NoModelLine(StandingsUnavailable why)
+                    | Loaded rows -> decide rows game
 
 let private names (xs: string list) = String.concat ", " xs
 
@@ -158,6 +219,8 @@ let private reasonText (r: Refusal) : string =
     | ClubsNotInTable xs -> sprintf "no forecast: not in the standings table: %s" (names xs)
     | PointsDeducted xs -> sprintf "no forecast: points deduction carried by %s" (names xs)
     | NoMatchesPlayed xs -> sprintf "no forecast: no match played yet by %s" (names xs)
+    | KnockoutTie -> "no forecast: knockout tie (league-phase table model only)"
+    | TooFewLeaguePhaseMatches xs -> sprintf "no forecast: fewer than %d league-phase matches played by %s" UEFA_MIN_PLAYED (names xs)
     | ModelDeclined -> "no forecast: the model declined this fixture"
 
 /// The card's text for a line. Every probability reaches the string through a
@@ -166,15 +229,16 @@ let private reasonText (r: Refusal) : string =
 /// comparing numbers, not formatting.
 let text (game: Game) (line: CardLine) : string =
     let pc (p: float<prob>) = float (toPct p)
+    let tag = methodTagFor game.Sport
     match line with
     | NoLine -> ""
     | ModelLine m ->
         sprintf "model %s — %s %.0f%% · draw %.0f%% · %s %.0f%%"
-            METHOD_TAG
+            tag
             game.Home (pc (Market.threeWayHome m.Market))
             (pc (Market.threeWayDraw m.Market))
             game.Away (pc (Market.threeWayAway m.Market))
-    | NoModelLine r -> sprintf "model %s — %s" METHOD_TAG (reasonText r)
+    | NoModelLine r -> sprintf "model %s — %s" tag (reasonText r)
 
 /// The line's state as one word, for the DOM (`data-forecast`) so a check reads
 /// WHAT RENDERED rather than matching prose. `model` is the only word that means
@@ -189,4 +253,6 @@ let kind (line: CardLine) : string =
     | NoModelLine(ClubsNotInTable _) -> "clubs-not-in-table"
     | NoModelLine(PointsDeducted _) -> "points-deducted"
     | NoModelLine(NoMatchesPlayed _) -> "no-matches-played"
+    | NoModelLine KnockoutTie -> "knockout-tie"
+    | NoModelLine(TooFewLeaguePhaseMatches _) -> "too-few-matches"
     | NoModelLine ModelDeclined -> "model-declined"
