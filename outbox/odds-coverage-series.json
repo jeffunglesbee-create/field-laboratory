@@ -2520,8 +2520,53 @@
   {
     "date": "2026-11-29",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-11-29",
-    "at": "2026-11-29T08:56:46.221Z",
+    "at": "2026-11-29T20:17:28.480Z",
     "sports": {
+      "NBA": {
+        "rows": 10,
+        "withOdds": 10,
+        "withDraw": 0
+      },
+      "NHL": {
+        "rows": 2,
+        "withOdds": 2,
+        "withDraw": 0
+      },
+      "EPL": {
+        "rows": 6,
+        "withOdds": 6,
+        "withDraw": 6
+      },
+      "La Liga": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
+      },
+      "Serie A": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
+      },
+      "Bundesliga": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
+      },
+      "Ligue 1": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
+      },
+      "EFL Championship": {
+        "rows": 1,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "NFL": {
+        "rows": 10,
+        "withOdds": 10,
+        "withDraw": 0
+      },
       "MLS": {
         "rows": 2,
         "withOdds": 0,
