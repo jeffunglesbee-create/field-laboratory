@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `f5a7bbf` | 2026-11-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46295059150 |
+| `97f4fc4` | 2026-11-29 | [cc-session-2026-11-29-uefa-candidate-e-prereg.md](cc-session-2026-11-29-uefa-candidate-e-prereg.md) | feat: Candidate E UEFA Elo tooling, independent scorer, checks, mutation harness & daily gate |
+| `753cb84` | 2026-11-29 | [forecast-candidate-e-uefa-2026-11-29.mjs](forecast-candidate-e-uefa-2026-11-29.mjs) | prereg: Candidate E (in-house multi-season ESPN Elo UEFA forecaster) RULE v1 |
+| `9e21ff3` | 2026-11-29 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `544438a` | 2026-11-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46291246878 |
 | `d649fd3` | 2026-11-29 | [cc-session-2026-11-29-uefa-task3-and-prior-collector.md](cc-session-2026-11-29-uefa-task3-and-prior-collector.md) | fix: unblock verify.yml mutate-copy-check on uefa-replication-data and uefa-replicate |
 | `652dd5c` | 2026-11-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-11-29T15:51 [skip ci] |
