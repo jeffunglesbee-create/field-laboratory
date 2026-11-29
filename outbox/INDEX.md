@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `544438a` | 2026-11-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46291246878 |
+| `d649fd3` | 2026-11-29 | [cc-session-2026-11-29-uefa-task3-and-prior-collector.md](cc-session-2026-11-29-uefa-task3-and-prior-collector.md) | fix: unblock verify.yml mutate-copy-check on uefa-replication-data and uefa-replicate |
+| `652dd5c` | 2026-11-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-11-29T15:51 [skip ci] |
 | `eefd844` | 2026-11-29 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-11-29 [skip ci] |
 | `eefd844` | 2026-11-29 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-11-29 [skip ci] |
 | `eefd844` | 2026-11-29 | [sport-vocabulary-2026-11-29T08-57-05-147Z.json](sport-vocabulary-2026-11-29T08-57-05-147Z.json) | drift-sentinel: ok on 2026-11-29 [skip ci] |
