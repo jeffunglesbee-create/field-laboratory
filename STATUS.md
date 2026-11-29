@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `db8c16d`
+`live-check` (post-deploy, against the deployed page): **green** on `db8c16d` — but that is not `main` HEAD
 
 ## Is it published?
 
@@ -23,6 +23,6 @@ which is history by nature. Edits here will be overwritten._
 
 ## Drift sentinel
 
-`ok` on 2026-11-29 — 2 games, 0 malformed (248 runs logged)
+`unmodelled-sport` on 2026-11-29 — 45 games, 0 malformed (249 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)

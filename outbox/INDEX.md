@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c470d0b` | 2026-11-29 | [drift-log.md](drift-log.md) | drift-sentinel: unmodelled-sport on 2026-11-29 [skip ci] |
+| `c470d0b` | 2026-11-29 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: unmodelled-sport on 2026-11-29 [skip ci] |
+| `c470d0b` | 2026-11-29 | [sport-vocabulary-2026-11-29T20-18-06-323Z.json](sport-vocabulary-2026-11-29T20-18-06-323Z.json) | drift-sentinel: unmodelled-sport on 2026-11-29 [skip ci] |
+| `d2862d6` | 2026-11-29 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `db8c16d` | 2026-11-29 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `f5a7bbf` | 2026-11-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46295059150 |
 | `97f4fc4` | 2026-11-29 | [cc-session-2026-11-29-uefa-candidate-e-prereg.md](cc-session-2026-11-29-uefa-candidate-e-prereg.md) | feat: Candidate E UEFA Elo tooling, independent scorer, checks, mutation harness & daily gate |
