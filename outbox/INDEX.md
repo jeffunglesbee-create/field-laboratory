@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `eefd844` | 2026-11-29 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-11-29 [skip ci] |
+| `eefd844` | 2026-11-29 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-11-29 [skip ci] |
+| `eefd844` | 2026-11-29 | [sport-vocabulary-2026-11-29T08-57-05-147Z.json](sport-vocabulary-2026-11-29T08-57-05-147Z.json) | drift-sentinel: ok on 2026-11-29 [skip ci] |
 | `0831c88` | 2026-11-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46226628845 |
 | `d0d23cf` | 2026-11-29 | [uefa-prior-names-3seasons-2026-11-29.json](uefa-prior-names-3seasons-2026-11-29.json) | uefa-prior: names-only 3-season coverage [skip ci] |
 | `ef59fee` | 2026-11-29 | [cc-session-2026-11-29-uefa-task3-and-prior-collector.md](cc-session-2026-11-29-uefa-task3-and-prior-collector.md) | uefa: ship uefa-table-v1 on league-phase cards (Task 3) and Candidate E names-only collector |
