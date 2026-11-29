@@ -1,0 +1,46 @@
+# Candidate E (in-house multi-season ESPN Elo UEFA forecaster) daily gate workflow.
+# Pre-registered rule: outbox/forecast-candidate-e-uefa-2026-11-29.mjs (RULE_COMMIT 753cb846b0ff8056b8120ad336109ae12f8e91a4).
+# Strictly INERT/WAIT while forward 2026-27 league-phase matches (144 remaining, date >= 2026-11-27) are incomplete.
+# Deadline: 2027-02-15 UTC (NO VERDICT if incomplete after deadline).
+name: uefa-candidate-e-gate
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uefa-candidate-e-gate
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Candidate E checks and copy-based mutation harness
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/check-uefa-candidate-e.mjs --self-test | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mutate-uefa-candidate-e.mjs | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: E4 outcome-blind RULE integrity check
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/uefa-candidate-e-run.mjs --mode integrity | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Daily gate check (strictly INERT/WAIT until all 396 2026-27 league-phase matches are complete)
+        shell: bash
+        run: |
+          set -o pipefail
+          TODAY=$(date -u +%F)
+          node scripts/uefa-candidate-e-run.mjs --mode gate --today "$TODAY" | tee -a "$GITHUB_STEP_SUMMARY"
