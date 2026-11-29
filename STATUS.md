@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `576afc5` at "The deploy landed (published is the newest deployable commit)" — 9 of 18 steps did not run behind it — [run 46214773632](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46214773632)
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `0831c88` — failing step unknown: the run's steps could not be read — [run 46227957883](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46227957883)
 
 ## Is it published?
 
