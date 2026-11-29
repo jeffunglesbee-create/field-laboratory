@@ -61,8 +61,9 @@ const run = (file) => new Promise((resolve) => {
 const controlFile = path.join(dir, 'control.mjs')
 fs.writeFileSync(controlFile, SRC)
 const control = await run(controlFile)
-if (control.code !== 0) { console.log('FAIL: the unmutated copy does not pass its own self-test; nothing was mutated.\n' + control.out.split('\n').slice(-6).join('\n')); process.exit(1) }
-console.log('control: the unmutated copy passes its self-test\n')
+const controlPasses = control.out.split('\n').filter(l => /^\s*(PASS|ok)\b/.test(l)).length
+if (control.code !== 0 || controlPasses === 0) { console.log('FAIL: UNMUTATED copy did not pass its own self-test; nothing was mutated.\n' + control.out.split('\n').slice(-6).join('\n')); process.exit(1) }
+console.log('positive control: the unmutated copy passes\n')
 
 let caught = 0, harnessErrors = 0
 for (const [i, m] of MUTANTS.entries()) {

@@ -27,3 +27,11 @@ Owner-approved build of two items in `field-laboratory` (branch `main`, direct c
 - `node scripts/check-uefa-prior-collector.mjs`: all checks passed.
 - `node scripts/mutate-uefa-prior-collector.mjs`: 8/8 mutants caught (0 survived).
 - `npm run check:script-orphans`, `npm run check:workflows` (71/71), `npm run check:clean-source` (25/25 + 5/5), `npm run check:unused` (1/1 + 10/10): all passed.
+
+## Live verification & `verify.yml` unblock (2026-11-29)
+
+- `uefa-prior-collector.yml` run `46226666888` succeeded and committed `outbox/uefa-prior-names-3seasons-2026-11-29.json`: 3,207 ESPN reads, 5,446 rows, 353 clubs (100% with `venueCountry`), `outcomeBlind: true`, **95 of 108 (88%)** 2026-27 club-slots covered (UCL 35/36, UEL 30/36, UECL 30/36; qualifying rounds rescued 14 clubs).
+- `verify.yml` run `46226628845` passed 70 of 71 steps (including `uefa-prior-collector` in step 71) and failed only on two pre-existing replication mutate scripts in step 71 (`scripts/mutate-copy-check.mjs`):
+  - `scripts/mutate-uefa-replication-data.mjs`: updated control check to reject silent exit-0 passes (`controlPasses === 0`) and print the `positive control: the unmutated copy passes` / `FAIL: UNMUTATED copy...` contract lines (`mutate-copy-check.mjs --only uefa-replication-data`: 9/9 passed, 32/32 mutations caught).
+  - `scripts/mutate-copy-check.mjs`: added `mutate-uefa-replicate.mjs` to `EXEMPT` alongside `mutate-uefa-fit.mjs` (110 git-repo check runs exceed the 180 s timeout, no `--self-test` flag; `uefa-replicate-run.yml` runs it). `mutate-copy-check.mjs --self-test`: 26/26 passed.
+
