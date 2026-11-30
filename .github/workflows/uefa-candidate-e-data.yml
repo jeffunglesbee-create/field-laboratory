@@ -31,8 +31,9 @@ on:
 permissions:
   contents: read
 
+# One group per mode and season, so a long history collection and the census guard-band reads can run side by side (they only read ESPN and push distinct files); a second dispatch of the SAME mode and season queues.
 concurrency:
-  group: uefa-candidate-e-data
+  group: uefa-candidate-e-data-${{ inputs.mode }}-${{ inputs.season }}
   cancel-in-progress: false
 
 jobs:
