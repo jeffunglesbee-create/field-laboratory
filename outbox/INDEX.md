@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `03e70b4` | 2026-11-30 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46474983395 |
+| `5dff818` | 2026-11-30 | [uefa-candidate-e-frozen-check-20261130T173246Z.txt](uefa-candidate-e-frozen-check-20261130T173246Z.txt) | data: Candidate E's frozen-check (counts only, or completed events for the history; no model number) |
 | `1ca59e2` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's rehearsal says in its step summary, before the scorer's log, that its verdict is not a result (check 118 of 118, mutants 123 of 123) |
 | `018f681` | 2026-11-30 | [uefa-candidate-e-progress-20261130T173322Z.txt](uefa-candidate-e-progress-20261130T173322Z.txt) | data: Candidate E's progress (counts only, or completed events for the history; no model number) |
 | `a17b414` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | fix: Candidate E mutation harness anchor (a comment added between a workflow's permissions and concurrency made it a harness error and stopped all five data runs at their first step); the session doc records both slips |
