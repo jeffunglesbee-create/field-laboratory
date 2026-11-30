@@ -1,0 +1,24 @@
+# REHEARSAL of Candidate E's pipeline (uefa-candidate-e-pipeline.yml, the same jobs the daily gate runs). DISPATCH ONLY; nothing in it schedules itself.
+#
+# What it does: reads the 2026-27 season from ESPN with every requested day BEFORE 2026-11-27 read with scores (the frozen part, already public in
+# outbox/forecast-uefa-data-2026-27-frozen-2026-11-27.json) and every day FROM 2026-11-27 read WITHOUT scores (the schedule only: ids, clubs, start times), then gives each forward-dated league-phase
+# event SYNTHETIC scores (seeded, flagged `synthetic: true`, bundle flagged `rehearsal: true`). Then the real pipeline runs on that hybrid: the rule's gate, the pinned scorer's E4 against the REAL frozen bundle
+# and its pinned sha256, the scoring, the commit, the independent recomputation, the record. No real forward outcome is read anywhere in it, and every `git push` in a rehearsal is `--dry-run`.
+# Its verdict is printed in the step summary of the score job and means NOTHING about Candidate E: the forward scores are invented.
+name: uefa-candidate-e-rehearsal
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-candidate-e-pipeline
+  cancel-in-progress: false
+
+jobs:
+  rehearse:
+    uses: ./.github/workflows/uefa-candidate-e-pipeline.yml
+    with:
+      rehearsal: true

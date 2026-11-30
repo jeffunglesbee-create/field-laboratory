@@ -1,0 +1,147 @@
+# The DATA step of Candidate E (rule: outbox/forecast-candidate-e-uefa-2026-11-29.mjs, RULE_COMMIT 753cb846, RULE block sha256 229772fb325a347a65f9688b376d63338de9196f7cd2fe52147bde7d06a92624). DISPATCH ONLY; nothing in it schedules itself.
+# It reads ESPN's PUBLIC scoreboard, one day per read, with scripts/uefa-candidate-e-data.mjs (an allow-list of fields; a club is its ESPN team id). It holds no secret.
+#   census        counts of kinds for a season (with `full`, every slug over the whole season, so the standard windows are checked and not assumed). Reads no score.
+#   history       writes the 2022-23 .. 2025-26 bundle (completed events, scores included: history is not the test), refuses to write unless its own checks pass (the development season is the rule's n = 396,
+#                 and equals the archive's 2025-26 rows), and commits it; the commit message carries 'bundle sha256: <hex> <bytes> bytes <path>' and 'scoring sha256: <hex>', which the gate reads back.
+#   frozen-check  collects 2026-27 up to the freeze (2026-11-26) and compares it with the frozen bundle exactly as E4(f) does. Frozen matches only; no forward match is read.
+#   progress      the gate's outcome-blind look at the forward matches (counts only; no score is ever read). `lookahead` reads the days after today, to list what is still scheduled.
+# The collect job holds NO write credential; the commit job holds it and runs no repository script (it copies, hashes, adds, commits, pushes).
+name: uefa-candidate-e-data
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'census, history, frozen-check or progress'
+        required: true
+        default: census
+      season:
+        description: 'census only: the season, e.g. 2025-26'
+        required: false
+        default: ''
+      full:
+        description: 'census only: true reads every slug over the whole season (the guard band of the windows)'
+        required: false
+        default: 'false'
+      lookahead:
+        description: 'progress only: true reads the days up to 2027-02-01 (a status report); false reads up to today (what the gate does)'
+        required: false
+        default: 'false'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: uefa-candidate-e-data
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    outputs:
+      file: ${{ steps.run.outputs.file }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Only on main
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "dispatch from main only"; exit 1; }
+      - name: The rule is the committed one, and the collector can still fail
+        shell: bash
+        run: |
+          set -o pipefail
+          node outbox/forecast-candidate-e-uefa-2026-11-29.mjs --print-rule-hash | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/check-uefa-candidate-e-pipeline.mjs --self-test | tail -2 | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mutate-uefa-candidate-e-pipeline.mjs | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Collect
+        id: run
+        shell: bash
+        env:
+          MODE: ${{ inputs.mode }}
+          SEASON: ${{ inputs.season }}
+          FULL: ${{ inputs.full }}
+          LOOKAHEAD: ${{ inputs.lookahead }}
+        run: |
+          set -o pipefail
+          mkdir -p "$RUNNER_TEMP/out"
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          TODAY=$(date -u +%F)
+          if [ "$MODE" = "census" ]; then
+            [[ "$SEASON" =~ ^[0-9]{4}-[0-9]{2}$ ]] || { echo "census needs a season like 2025-26"; exit 1; }
+            ARGS=(--mode census --season "$SEASON")
+            if [ "$FULL" = "true" ]; then ARGS+=(--full); fi
+            NAME="uefa-candidate-e-census-$SEASON-$STAMP.txt"
+            node scripts/uefa-candidate-e-data.mjs "${ARGS[@]}" | tee "$RUNNER_TEMP/out/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$MODE" = "history" ]; then
+            NAME="uefa-candidate-e-history-$TODAY.json"
+            [ ! -e "outbox/$NAME" ] || { echo "outbox/$NAME already exists: a data commit adds each path once (a repaired bundle goes to a new path and the old one is removed in the repair record's commit)"; exit 1; }
+            node scripts/uefa-candidate-e-data.mjs --mode history --out "$RUNNER_TEMP/out/$NAME" --archive outbox/forecast-uefa-data-2025-26-2026-11-27.json | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$MODE" = "frozen-check" ]; then
+            NAME="uefa-candidate-e-frozen-check-$STAMP.txt"
+            node scripts/uefa-candidate-e-data.mjs --mode frozen-check | tee "$RUNNER_TEMP/out/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          elif [ "$MODE" = "progress" ]; then
+            NAME="uefa-candidate-e-progress-$STAMP.txt"
+            ARGS=(--mode progress --today "$TODAY")
+            if [ "$LOOKAHEAD" = "true" ]; then ARGS+=(--through 2027-02-01); fi
+            node scripts/uefa-candidate-e-data.mjs "${ARGS[@]}" | tee "$RUNNER_TEMP/out/$NAME" | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "mode must be census, history, frozen-check or progress"; exit 1
+          fi
+          echo "file=$NAME" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: data-out
+          path: ${{ runner.temp }}/out
+          retention-days: 3
+          if-no-files-found: error
+
+  commit:
+    needs: collect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: data-out
+          path: ${{ runner.temp }}/out
+      - name: Commit the file (no repository script runs here)
+        shell: bash
+        env:
+          NAME: ${{ needs.collect.outputs.file }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          [[ "$NAME" =~ ^uefa-candidate-e-(history-[0-9-]+\.json|(census|frozen-check|progress)-[A-Za-z0-9.-]+\.txt)$ ]] || { echo "unexpected file name $NAME"; exit 1; }
+          DEST="outbox/$NAME"
+          [ ! -e "$DEST" ] || { echo "$DEST already exists"; exit 1; }
+          cp "$RUNNER_TEMP/out/$NAME" "$DEST"
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          git add "$DEST"
+          {
+            echo "data: Candidate E's $MODE (counts only, or completed events for the history; no model number)"
+            echo
+            if [ "$MODE" = "history" ]; then
+              echo "bundle sha256: $(sha256sum "$DEST" | cut -d' ' -f1) $(stat -c%s "$DEST") bytes $DEST"
+              echo "collector sha256: $(sha256sum scripts/uefa-candidate-e-data.mjs | cut -d' ' -f1) scripts/uefa-candidate-e-data.mjs"
+              echo "scoring sha256: $(sha256sum scripts/uefa-candidate-e-score.mjs | cut -d' ' -f1)"
+            fi
+            echo "checkout: $(git rev-parse HEAD)"
+          } > "$RUNNER_TEMP/msg.txt"
+          git commit -q -F "$RUNNER_TEMP/msg.txt"
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((i * 5))
+          done
+          echo "push failed after 4 attempts"
+          exit 1

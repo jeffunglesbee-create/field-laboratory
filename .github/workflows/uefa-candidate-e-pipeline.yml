@@ -1,0 +1,358 @@
+# Candidate E's SELF-COMPLETING PIPELINE (rule: outbox/forecast-candidate-e-uefa-2026-11-29.mjs, RULE_COMMIT 753cb846, RULE block sha256 229772fb325a347a65f9688b376d63338de9196f7cd2fe52147bde7d06a92624).
+# It is a reusable workflow (workflow_call), called by exactly two files: uefa-candidate-e-gate.yml (the daily schedule the rule names; a manual dispatch there inspects and never scores) and
+# uefa-candidate-e-rehearsal.yml (dispatch only; the forward matches get SYNTHETIC scores and nothing is pushed). One copy of the jobs, so a rehearsal exercises the wiring that will run for real.
+#
+#   gate       checks the pinned scorer and the pipeline, reads the files (state), looks at the forward data only when the rule's own gateDecision would say RUN, then calls the runner's gate.
+#              The look is OUTCOME-BLIND (counts only: no score is read) until every one of the 144 forward league-phase matches is completed; only then is the forward bundle collected, with scores.
+#   score      the pinned scorer, once, E4 first (scripts/uefa-candidate-e-run.mjs --mode score). No write credential. A STOPPED AT E4 becomes a stop record; nothing else is kept.
+#   commit     the only job with the write credential on the first leg. It runs NO repository script: it copies, adds, commits and pushes the files named below.
+#   recompute  the independent implementation on the COMMITTED files, against the committed result. No write credential.
+#   record     commits the recomputation record, then fails the run if the independent implementation disagrees.
+#
+# Every `git push` below that can run in a rehearsal is `--dry-run`. The result path outbox/forecast-candidate-e-uefa-result-2026-11-29.json is written to the runner's checkout in a rehearsal and never leaves it.
+name: uefa-candidate-e-pipeline
+
+on:
+  workflow_call:
+    inputs:
+      rehearsal:
+        description: 'true: REHEARSAL. The forward-dated matches get SYNTHETIC scores, no real forward outcome is read, nothing is pushed (git push --dry-run only).'
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    outputs:
+      decision: ${{ steps.decide.outputs.decision }}
+      history: ${{ steps.state.outputs.history }}
+      scoring_sha256: ${{ steps.state.outputs.scoring_sha256 }}
+      recompute_needed: ${{ steps.state.outputs.recompute_needed }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Only on main
+        run: |
+          [ "$GITHUB_REF" = "refs/heads/main" ] || { echo "main only"; exit 1; }
+      - name: The pinned scorer, the pipeline and the rule can still fail
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -o pipefail
+          node scripts/check-uefa-candidate-e.mjs --self-test | tail -2 | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/mutate-uefa-candidate-e.mjs | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/check-uefa-candidate-e-pipeline.mjs --self-test | tail -2 | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$EVENT" != "schedule" ]; then node scripts/mutate-uefa-candidate-e-pipeline.mjs | tail -1 | tee -a "$GITHUB_STEP_SUMMARY"; fi
+          node scripts/uefa-candidate-e-run.mjs --mode integrity | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: State, the files the gate reads (history bundle, stop and repair records, committed result)
+        id: state
+        shell: bash
+        run: |
+          TODAY=$(date -u +%F)
+          echo "today=$TODAY" >> "$GITHUB_OUTPUT"
+          node scripts/uefa-candidate-e-pipeline.mjs state --today "$TODAY" --github-output "$GITHUB_OUTPUT"
+      - name: A rehearsal needs the committed history bundle
+        if: ${{ inputs.rehearsal }}
+        shell: bash
+        env:
+          HISTORY: ${{ steps.state.outputs.history }}
+        run: |
+          [ -n "$HISTORY" ] || { echo "no history bundle is committed: nothing to rehearse on"; exit 1; }
+      - name: Progress, outcome-blind (counts only; no score is read)
+        id: progress
+        if: ${{ !inputs.rehearsal && steps.state.outputs.decision_if_complete == 'RUN' }}
+        shell: bash
+        env:
+          TODAY: ${{ steps.state.outputs.today }}
+        run: |
+          set -o pipefail
+          node scripts/uefa-candidate-e-data.mjs --mode progress --today "$TODAY" --out "$RUNNER_TEMP/progress.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "complete=$(node -e 'console.log(JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).complete === true)' "$RUNNER_TEMP/progress.json")" >> "$GITHUB_OUTPUT"
+      - name: Collect the forward bundle, with scores (every forward league-phase match is completed, and only a scheduled run gets here)
+        if: ${{ !inputs.rehearsal && github.event_name == 'schedule' && steps.progress.outputs.complete == 'true' }}
+        shell: bash
+        env:
+          TODAY: ${{ steps.state.outputs.today }}
+        run: |
+          set -o pipefail
+          node scripts/uefa-candidate-e-data.mjs --mode season --season 2026-27 --through "$TODAY" --out "$RUNNER_TEMP/forward.json" | tail -3 | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: REHEARSAL, collect the schedule blind and give the forward matches SYNTHETIC scores
+        if: ${{ inputs.rehearsal }}
+        shell: bash
+        run: |
+          set -o pipefail
+          node scripts/uefa-candidate-e-data.mjs --mode season --season 2026-27 --through 2027-01-31 --blind-from 2026-11-27 --out "$RUNNER_TEMP/blind.json" | tail -3 | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/uefa-candidate-e-pipeline.mjs synthesize --in "$RUNNER_TEMP/blind.json" --out "$RUNNER_TEMP/forward.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Gate (the rule's own gateDecision, called as the rule says)
+        id: decide
+        shell: bash
+        env:
+          TODAY: ${{ steps.state.outputs.today }}
+          HISTORY: ${{ steps.state.outputs.history }}
+          STOPS: ${{ inputs.rehearsal && '0' || steps.state.outputs.stops }}
+          REPAIRS: ${{ inputs.rehearsal && '0' || steps.state.outputs.repairs }}
+        run: |
+          set -o pipefail
+          ARGS=(--mode gate --today "$TODAY" --stops "$STOPS" --repairs "$REPAIRS")
+          if [ -n "$HISTORY" ]; then ARGS+=(--history "$HISTORY"); fi
+          if [ -f "$RUNNER_TEMP/forward.json" ]; then ARGS+=(--forward "$RUNNER_TEMP/forward.json"); fi
+          node scripts/uefa-candidate-e-run.mjs "${ARGS[@]}" | tee "$RUNNER_TEMP/gate.txt" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "decision=$(sed -n 's/^GATE: //p' "$RUNNER_TEMP/gate.txt")" >> "$GITHUB_OUTPUT"
+      - name: Hand the forward bundle to the score job
+        if: ${{ steps.decide.outputs.decision == 'RUN' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: forward-bundle
+          path: ${{ runner.temp }}/forward.json
+          retention-days: 3
+          if-no-files-found: error
+
+  score:
+    needs: gate
+    if: ${{ needs.gate.outputs.decision == 'RUN' && (github.event_name == 'schedule' || inputs.rehearsal) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      outcome: ${{ steps.score.outputs.outcome }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: forward-bundle
+          path: ${{ runner.temp }}/in
+      - name: Score once (E4 first; the pinned scorer; no write credential)
+        id: score
+        shell: bash
+        env:
+          HISTORY: ${{ needs.gate.outputs.history }}
+          PINNED: ${{ needs.gate.outputs.scoring_sha256 }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/score"
+          set +e
+          node scripts/uefa-candidate-e-run.mjs --mode score --history "$HISTORY" --forward "$RUNNER_TEMP/in/forward.json" --scoring-sha256 "$PINNED" --out "$RUNNER_TEMP/score/result.json" > "$RUNNER_TEMP/score/score.log" 2>&1
+          STATUS=$?
+          set -e
+          cat "$RUNNER_TEMP/score/score.log" >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/score/score.log"
+          if [ "$STATUS" -eq 0 ] && [ -s "$RUNNER_TEMP/score/result.json" ]; then
+            echo "outcome=scored" >> "$GITHUB_OUTPUT"
+          elif [ "$STATUS" -eq 1 ] && grep -q '^VERDICT: STOPPED AT E4$' "$RUNNER_TEMP/score/score.log"; then
+            node scripts/uefa-candidate-e-pipeline.mjs stop-record --log "$RUNNER_TEMP/score/score.log" --out "$RUNNER_TEMP/score/stop.txt" --checkout "$GITHUB_SHA" --stamp "$(date -u +%Y%m%dT%H%M%SZ)"
+            echo "outcome=stopped" >> "$GITHUB_OUTPUT"
+          else
+            echo "the scorer ended with status $STATUS and neither a result nor a STOPPED AT E4: a crash, not a verdict"
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: score-output
+          path: |
+            ${{ runner.temp }}/score/result.json
+            ${{ runner.temp }}/score/stop.txt
+            ${{ runner.temp }}/score/score.log
+          retention-days: 3
+          if-no-files-found: error
+
+  commit:
+    needs: [gate, score]
+    if: ${{ needs.score.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.push.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: forward-bundle
+          path: ${{ runner.temp }}/in
+      - uses: actions/download-artifact@v4
+        with:
+          name: score-output
+          path: ${{ runner.temp }}/score
+      - name: Commit the forward bundle and its result, or the stop record (no repository script runs here)
+        id: push
+        shell: bash
+        env:
+          OUTCOME: ${{ needs.score.outputs.outcome }}
+          REHEARSAL: ${{ inputs.rehearsal }}
+          HISTORY: ${{ needs.gate.outputs.history }}
+          SCORING_SHA: ${{ needs.gate.outputs.scoring_sha256 }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          STAMP=$(date -u +%Y%m%dT%H%M%SZ)
+          if [ "$OUTCOME" = "scored" ]; then
+            FWD=outbox/uefa-candidate-e-forward-2026-27.json
+            RES=outbox/forecast-candidate-e-uefa-result-2026-11-29.json
+            [ ! -e "$FWD" ] && [ ! -e "$RES" ] || { echo "$FWD or $RES already exists: a verdict is committed once"; exit 1; }
+            cp "$RUNNER_TEMP/in/forward.json" "$FWD"
+            cp "$RUNNER_TEMP/score/result.json" "$RES"
+            git add "$FWD" "$RES"
+            {
+              echo "data: Candidate E's forward bundle and its scored result, VERDICT $(jq -r .verdict "$RES") (the independent recomputation follows in its own commit)"
+              echo
+              echo "bundle sha256: $(sha256sum "$FWD" | cut -d' ' -f1) $(stat -c%s "$FWD") bytes $FWD"
+              echo "result sha256: $(sha256sum "$RES" | cut -d' ' -f1) $(stat -c%s "$RES") bytes $RES"
+              echo "history sha256: $(sha256sum "$HISTORY" | cut -d' ' -f1) $HISTORY"
+              echo "scoring sha256: $SCORING_SHA"
+              echo "RULE block sha256: $(jq -r .ruleBlockSha256 "$RES")"
+              echo "checkout: $GITHUB_SHA"
+              echo "run: $RUN_URL"
+              if [ "$REHEARSAL" = "true" ]; then echo "REHEARSAL: synthetic forward scores; this commit never leaves the runner"; fi
+            } > "$RUNNER_TEMP/msg.txt"
+          elif [ "$OUTCOME" = "stopped" ]; then
+            STOP="outbox/forecast-candidate-e-uefa-stop-$STAMP.txt"
+            cp "$RUNNER_TEMP/score/stop.txt" "$STOP"
+            git add "$STOP"
+            {
+              echo "data: Candidate E STOPPED AT E4, no score computed, the forward bundle is not kept"
+              echo
+              echo "checkout: $GITHUB_SHA"
+              echo "run: $RUN_URL"
+            } > "$RUNNER_TEMP/msg.txt"
+          else
+            echo "unknown outcome: $OUTCOME"
+            exit 1
+          fi
+          git commit -q -F "$RUNNER_TEMP/msg.txt"
+          if [ "$REHEARSAL" = "true" ]; then
+            git push --dry-run origin HEAD:main
+            echo "sha=" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          for i in 1 2 3 4; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            sleep $((i * 5))
+          done
+          echo "push failed after 4 attempts"
+          exit 1
+
+  recompute:
+    needs: [gate, score, commit]
+    # Two ways in. The normal one: this run scored and committed. The CATCH-UP: an earlier run committed the verdict but its recomputation or its record failed (a transient error), so the gate now
+    # says DONE and nothing would ever write the record; a scheduled run then recomputes from the committed files alone. `always()` is there only because the skipped score and commit jobs of the
+    # catch-up would otherwise skip this job; the two conditions that follow it are the real ones.
+    if: ${{ always() && ((needs.score.outputs.outcome == 'scored' && needs.commit.result == 'success') || (needs.gate.outputs.recompute_needed == 'true' && github.event_name == 'schedule' && !inputs.rehearsal)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.commit.outputs.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.score.outputs.outcome == 'scored' }}
+        with:
+          name: forward-bundle
+          path: ${{ runner.temp }}/in
+      - uses: actions/download-artifact@v4
+        if: ${{ needs.score.outputs.outcome == 'scored' }}
+        with:
+          name: score-output
+          path: ${{ runner.temp }}/score
+      - name: The independent implementation, on the committed files (in a rehearsal, on the artifacts)
+        shell: bash
+        env:
+          REHEARSAL: ${{ inputs.rehearsal }}
+          OUTCOME: ${{ needs.score.outputs.outcome }}
+          HISTORY: ${{ needs.gate.outputs.history }}
+        run: |
+          set -o pipefail
+          if [ "$REHEARSAL" = "true" ]; then
+            FWD="$RUNNER_TEMP/in/forward.json"; RES="$RUNNER_TEMP/score/result.json"
+          else
+            FWD=outbox/uefa-candidate-e-forward-2026-27.json; RES=outbox/forecast-candidate-e-uefa-result-2026-11-29.json
+            if [ "$OUTCOME" = "scored" ]; then
+              cmp "$FWD" "$RUNNER_TEMP/in/forward.json"
+              cmp "$RES" "$RUNNER_TEMP/score/result.json"
+            fi
+          fi
+          mkdir -p "$RUNNER_TEMP/rec"
+          node scripts/uefa-candidate-e-pipeline.mjs recompute --history "$HISTORY" --forward "$FWD" --result "$RES" --out "$RUNNER_TEMP/rec/recompute.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: recompute-record
+          path: ${{ runner.temp }}/rec/recompute.json
+          retention-days: 3
+          if-no-files-found: error
+
+  record:
+    needs: [score, commit, recompute]
+    if: ${{ always() && needs.recompute.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.commit.outputs.sha || github.sha }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: recompute-record
+          path: ${{ runner.temp }}/rec
+      - name: Commit the recomputation record (no repository script runs here), then fail the run if the two implementations disagree
+        shell: bash
+        env:
+          REHEARSAL: ${{ inputs.rehearsal }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set -euo pipefail
+          git config user.name "Claude"
+          git config user.email "noreply@anthropic.com"
+          REC=outbox/forecast-candidate-e-uefa-recompute-2026-11-29.json
+          [ ! -e "$REC" ] || { echo "$REC already exists"; exit 1; }
+          cp "$RUNNER_TEMP/rec/recompute.json" "$REC"
+          git add "$REC"
+          {
+            echo "data: Candidate E's independent recomputation, agrees $(jq -r .agrees "$REC")"
+            echo
+            echo "record sha256: $(sha256sum "$REC" | cut -d' ' -f1) $(stat -c%s "$REC") bytes $REC"
+            echo "run: $RUN_URL"
+            if [ "$REHEARSAL" = "true" ]; then echo "REHEARSAL: this commit never leaves the runner"; fi
+          } > "$RUNNER_TEMP/msg.txt"
+          git commit -q -F "$RUNNER_TEMP/msg.txt"
+          if [ "$REHEARSAL" = "true" ]; then
+            git push --dry-run origin HEAD:main
+          else
+            for i in 1 2 3 4; do
+              if git pull --rebase origin main && git push origin HEAD:main; then break; fi
+              sleep $((i * 5))
+            done
+            git fetch -q origin main
+            git merge-base --is-ancestor HEAD origin/main || { echo "FAIL: push did not land after retries"; exit 1; }
+          fi
+          jq -e '.agrees == true' "$REC" > /dev/null || { echo "THE INDEPENDENT IMPLEMENTATION DISAGREES: the verdict does not stand until the difference is found"; exit 1; }

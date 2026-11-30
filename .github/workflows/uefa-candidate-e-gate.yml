@@ -1,46 +1,32 @@
 # Candidate E (in-house multi-season ESPN Elo UEFA forecaster) daily gate workflow.
-# Pre-registered rule: outbox/forecast-candidate-e-uefa-2026-11-29.mjs (RULE_COMMIT 753cb846b0ff8056b8120ad336109ae12f8e91a4).
-# Strictly INERT/WAIT while forward 2026-27 league-phase matches (144 remaining, date >= 2026-11-27) are incomplete.
-# Deadline: 2027-02-15 UTC (NO VERDICT if incomplete after deadline).
+# Pre-registered rule: outbox/forecast-candidate-e-uefa-2026-11-29.mjs (RULE_COMMIT 753cb846b0ff8056b8120ad336109ae12f8e91a4, RULE block sha256 229772fb325a347a65f9688b376d63338de9196f7cd2fe52147bde7d06a92624).
+# Rule section 6: the scheduled workflow calls gateDecision(today, state) once daily (UTC); a MANUAL dispatch runs checks and gate inspection only and never scores.
+#
+# THE JOBS ARE IN uefa-candidate-e-pipeline.yml (one copy, shared with the rehearsal). What this file adds is only WHEN it runs and what a dispatch may do:
+#   schedule   twice a day (a scheduled run is lost now and then: the first slot of 2026-11-30 produced no run; seventeen days lie between the last league-phase matchday and the deadline). The run goes all the way:
+#              checks, state, outcome-blind progress, and, only when all 144 forward league-phase matches are completed and the rule's gateDecision says RUN, the forward bundle, the pinned scorer, the commit of the
+#              result and the independent recomputation.
+#   dispatch   the same checks, the state, the outcome-blind progress and the gate inspection. The pipeline's score, commit, recompute and record jobs, and the collection of the forward bundle WITH scores, are
+#              conditioned on the schedule event (or a rehearsal), so a dispatch cannot reach them. (uefa-candidate-e-rehearsal.yml is the dispatch that exercises them, on synthetic scores, pushing nothing.)
+# Deadline 2027-02-15 UTC: with no verdict committed by a run started on or before it, the gate says NO VERDICT.
 name: uefa-candidate-e-gate
 
 on:
   schedule:
     - cron: '23 6 * * *'
+    - cron: '47 18 * * *'
   workflow_dispatch: {}
 
+# The pipeline's commit and record jobs ask for contents: write; a called workflow cannot hold more than its caller grants. Every other job there asks for read.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
-  group: uefa-candidate-e-gate
+  group: uefa-candidate-e-pipeline
   cancel-in-progress: false
 
 jobs:
-  gate:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Candidate E checks and copy-based mutation harness
-        shell: bash
-        run: |
-          set -o pipefail
-          node scripts/check-uefa-candidate-e.mjs --self-test | tee -a "$GITHUB_STEP_SUMMARY"
-          node scripts/mutate-uefa-candidate-e.mjs | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: E4 outcome-blind RULE integrity check
-        shell: bash
-        run: |
-          set -o pipefail
-          node scripts/uefa-candidate-e-run.mjs --mode integrity | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Daily gate check (strictly INERT/WAIT until all 396 2026-27 league-phase matches are complete)
-        shell: bash
-        run: |
-          set -o pipefail
-          TODAY=$(date -u +%F)
-          node scripts/uefa-candidate-e-run.mjs --mode gate --today "$TODAY" | tee -a "$GITHUB_STEP_SUMMARY"
+  pipeline:
+    uses: ./.github/workflows/uefa-candidate-e-pipeline.yml
+    with:
+      rehearsal: false
