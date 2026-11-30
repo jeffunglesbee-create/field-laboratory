@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `1073388` at "A finished game shows the brief written after it finished" — 1 of 18 steps did not run behind it — [run 46338185518](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46338185518)
+`live-check` (post-deploy, against the deployed page): **running** on `1ad41fb`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `1073388` — newest deployable `97f4fc4` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `1ad41fb` — newest deployable `97f4fc4` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
