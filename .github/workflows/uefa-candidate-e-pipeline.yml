@@ -143,8 +143,10 @@ jobs:
         env:
           HISTORY: ${{ needs.gate.outputs.history }}
           PINNED: ${{ needs.gate.outputs.scoring_sha256 }}
+          REHEARSAL: ${{ inputs.rehearsal }}
         run: |
           mkdir -p "$RUNNER_TEMP/score"
+          if [ "$REHEARSAL" = "true" ]; then echo "### REHEARSAL, NOT A RESULT: the forward scores of this run are SYNTHETIC, so the verdict below says nothing about Candidate E" >> "$GITHUB_STEP_SUMMARY"; fi
           set +e
           node scripts/uefa-candidate-e-run.mjs --mode score --history "$HISTORY" --forward "$RUNNER_TEMP/in/forward.json" --scoring-sha256 "$PINNED" --out "$RUNNER_TEMP/score/result.json" > "$RUNNER_TEMP/score/score.log" 2>&1
           STATUS=$?
