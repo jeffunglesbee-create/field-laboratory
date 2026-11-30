@@ -1,0 +1,20 @@
+uefa.champions: 365 days read
+uefa.europa: 365 days read
+uefa.europa.conf: 365 days read
+uefa.champions_qual: 365 days read
+uefa.europa_qual: 365 days read
+uefa.europa.conf_qual: 365 days read
+CENSUS season 2025-26 (every slug over the whole season): 2190 reads {"200":2190}
+uefa.champions           listed  189 completed  189 outside the standard window 0  phases {"league-phase":144,"knockout-round-playoffs":16,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.europa              listed  189 completed  189 outside the standard window 0  phases {"league-phase":144,"knockout-round-playoffs":16,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.europa.conf         listed  153 completed  153 outside the standard window 0  phases {"league-phase":108,"knockout-round-playoffs":16,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.champions_qual      listed   92 completed   92 outside the standard window 0  phases {"first-round":28,"second-round":30,"third-round":20,"playoff-round":14}
+uefa.europa_qual         listed   82 completed   82 outside the standard window 0  phases {"first-round":16,"second-round":16,"third-round":26,"playoff-round":24}
+uefa.europa.conf_qual    listed  256 completed  256 outside the standard window 0  phases {"first-round":48,"second-round":100,"third-round":60,"playoff-round":48}
+uefa.champions           tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":186,"STATUS_FINAL_AET":2,"STATUS_FINAL_PEN":1}}
+uefa.europa              tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":184,"STATUS_FINAL_AET":3,"STATUS_FINAL_PEN":2}}
+uefa.europa.conf         tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":151,"STATUS_FINAL_AET":2}}
+uefa.champions_qual      tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":86,"STATUS_FINAL_PEN":3,"STATUS_FINAL_AET":3}}
+uefa.europa_qual         tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":71,"STATUS_FINAL_PEN":5,"STATUS_FINAL_AET":6}}
+uefa.europa.conf_qual    tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":231,"STATUS_FINAL_PEN":6,"STATUS_FINAL_AET":19}}
+duplicate event ids 0 {}
