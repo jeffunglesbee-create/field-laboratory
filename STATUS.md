@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `1073388`
+`live-check` (post-deploy, against the deployed page): **FAILURE** on `1073388` at "A finished game shows the brief written after it finished" — 1 of 18 steps did not run behind it — [run 46338185518](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46338185518)
 
 ## Is it published?
 
@@ -23,6 +23,6 @@ which is history by nature. Edits here will be overwritten._
 
 ## Drift sentinel
 
-`unmodelled-sport` on 2026-11-29 — 45 games, 0 malformed (249 runs logged)
+`ok` on 2026-11-30 — 17 games, 0 malformed (250 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
