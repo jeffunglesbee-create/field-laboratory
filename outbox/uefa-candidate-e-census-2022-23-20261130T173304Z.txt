@@ -1,0 +1,20 @@
+uefa.champions: 365 days read
+uefa.europa: 365 days read
+uefa.europa.conf: 365 days read
+uefa.champions_qual: 365 days read
+uefa.europa_qual: 365 days read
+uefa.europa.conf_qual: 365 days read
+CENSUS season 2022-23 (every slug over the whole season): 2190 reads {"200":2190}
+uefa.champions           listed  125 completed  125 outside the standard window 0  phases {"group-stage":96,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.europa              listed  141 completed  141 outside the standard window 0  phases {"group-stage":96,"knockout-round-playoffs":16,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.europa.conf         listed  141 completed  141 outside the standard window 0  phases {"group-stage":96,"knockout-round-playoffs":16,"round-of-16":16,"quarterfinals":8,"semifinals":4,"final":1}
+uefa.champions_qual      listed   89 completed   89 outside the standard window 0  phases {"preliminary-round":3,"first-round":30,"second-round":24,"third-round":20,"playoff-round":12}
+uefa.europa_qual         listed   34 completed   34 outside the standard window 0  phases {"third-round":14,"playoff-round":20}
+uefa.europa.conf_qual    listed  274 completed  274 outside the standard window 0  phases {"first-round":60,"second-round":106,"third-round":64,"playoff-round":44}
+uefa.champions           tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":125}}
+uefa.europa              tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":135,"STATUS_FINAL_PEN":4,"STATUS_FINAL_AET":2}}
+uefa.europa.conf         tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":135,"STATUS_FINAL_PEN":4,"STATUS_FINAL_AET":2}}
+uefa.champions_qual      tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":78,"STATUS_FINAL_PEN":3,"STATUS_FINAL_AET":8}}
+uefa.europa_qual         tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":30,"STATUS_FINAL_PEN":3,"STATUS_FINAL_AET":1}}
+uefa.europa.conf_qual    tally {"skipped":0,"dateMismatch":0,"statusNames":{"STATUS_FULL_TIME":248,"STATUS_FINAL_PEN":17,"STATUS_FINAL_AET":9}}
+duplicate event ids 0 {}
