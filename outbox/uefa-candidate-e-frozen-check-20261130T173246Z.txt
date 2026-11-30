@@ -1,0 +1,10 @@
+frozen bundle sha256 3ccdad96a359bbdc6f1e0608058dec23f26a04dcc944817d648594f28130735e (pinned 3ccdad96a359bbdc6f1e0608058dec23f26a04dcc944817d648594f28130735e): equal
+uefa.champions: 118 days read
+uefa.europa: 118 days read
+uefa.europa.conf: 118 days read
+uefa.champions_qual: 88 days read
+uefa.europa_qual: 88 days read
+uefa.europa.conf_qual: 88 days read
+E4(f) as the runner makes it: PASS  count=252 (expected 252) missing=0 extra=0 mismatch=0
+2026-27 up to 2026-11-26: {"UEFA Champions League":90,"UEFA Europa League":90,"UEFA Europa Conference League":72,"UEFA Champions League Qualifying":90,"UEFA Europa League Qualifying":80,"UEFA Europa Conference League Qualifying":258}; reads 618; duplicate event ids 0; null scores 0
+league phase by the counting rule (frozen part): {"UEFA Champions League":90,"UEFA Europa League":90,"UEFA Europa Conference League":72}; clubs {"UEFA Champions League":36,"UEFA Europa League":36,"UEFA Europa Conference League":36}
