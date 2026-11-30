@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `df395ff` | 2026-11-30 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 07eb363 [skip ci] |
+| `07eb363` | 2026-11-30 | [uefa-candidate-e-history-2026-11-30.json](uefa-candidate-e-history-2026-11-30.json) | data: Candidate E's history (counts only, or completed events for the history; no model number) |
+| `4ae95ae` | 2026-11-30 | [uefa-candidate-e-census-2022-23-20261130T173304Z.txt](uefa-candidate-e-census-2022-23-20261130T173304Z.txt) | data: Candidate E's census (counts only, or completed events for the history; no model number) |
+| `3251788` | 2026-11-30 | [uefa-candidate-e-census-2025-26-20261130T173317Z.txt](uefa-candidate-e-census-2025-26-20261130T173317Z.txt) | data: Candidate E's census (counts only, or completed events for the history; no model number) |
+| `d3a5abb` | 2026-11-30 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `03e70b4` | 2026-11-30 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46474983395 |
 | `5dff818` | 2026-11-30 | [uefa-candidate-e-frozen-check-20261130T173246Z.txt](uefa-candidate-e-frozen-check-20261130T173246Z.txt) | data: Candidate E's frozen-check (counts only, or completed events for the history; no model number) |
 | `1ca59e2` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's rehearsal says in its step summary, before the scorer's log, that its verdict is not a result (check 118 of 118, mutants 123 of 123) |
