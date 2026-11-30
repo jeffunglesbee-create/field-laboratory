@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d319a77` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's data step and self-completing pipeline (collector, outcome-blind progress, reusable gate/score/commit/recompute workflow, rehearsal) |
+| `5b9ab97` | 2026-11-30 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `97157ff` | 2026-11-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-11-30 [skip ci] |
 | `97157ff` | 2026-11-30 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-11-30 [skip ci] |
 | `00a9ec1` | 2026-11-30 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
