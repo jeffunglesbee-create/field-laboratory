@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a17b414` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | fix: Candidate E mutation harness anchor (a comment added between a workflow's permissions and concurrency made it a harness error and stopped all five data runs at their first step); the session doc records both slips |
 | `d319a77` | 2026-11-30 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's data step and self-completing pipeline (collector, outcome-blind progress, reusable gate/score/commit/recompute workflow, rehearsal) |
 | `5b9ab97` | 2026-11-30 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `97157ff` | 2026-11-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-11-30 [skip ci] |
