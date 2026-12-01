@@ -1,0 +1,56 @@
+name: capture efl listings
+
+# US streaming listings for EFL matches (Paramount+, CBS Sports Network, Golazo), decoded to small JSON in data/efl-listings/ for field-tonight to read.
+#
+# Schedule (UTC; ET is UTC-5 in winter and UTC-4 in summer, so these land at 4:00 and 5:30 am EST, 5:00 and 6:30 am EDT, both before the ~7:00 am ET weekend kickoffs):
+#   09:00 every day      the daily pass, so a midweek match (Tuesday, Wednesday) is covered too
+#   10:30 Thursday, Saturday   the second pass: the Roku and Pluto guides only reach 1-3 days ahead, so Thursday is the first morning the next Saturday's slots can show,
+#                              and Saturday morning catches CBS's late picks (it can add matches up to two weeks out, often less)
+#
+# A source that does not decode fails the run (exit 1) after the snapshot of the others is written and committed; there is no silent default.
+
+on:
+  schedule:
+    - cron: '0 9 * * *'
+    - cron: '30 10 * * 4,6'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: capture-efl-listings
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Capture
+        id: capture
+        continue-on-error: true
+        run: node scripts/capture-efl-listings.mjs
+      - name: Commit the snapshot
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add data/efl-listings
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "data: EFL listings capture [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            sleep $((i * 5))
+          done
+          # The retry loop exits 0 when every attempt fails (its last command is sleep). is-ancestor, not HEAD equality: another bot pushing after us is routine.
+          git fetch -q origin main
+          git merge-base --is-ancestor HEAD origin/main \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+      - name: Fail the run if a source did not decode
+        if: steps.capture.outcome == 'failure'
+        run: |
+          echo "At least one listings source failed to decode; see the Capture step."
+          exit 1
