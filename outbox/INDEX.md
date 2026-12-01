@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3be05fa` | 2026-12-01 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-11-30 [skip ci] |
+| `3be05fa` | 2026-12-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-11-30 [skip ci] |
+| `3be05fa` | 2026-12-01 | [sport-vocabulary-2026-12-01T01-39-53-942Z.json](sport-vocabulary-2026-12-01T01-39-53-942Z.json) | drift-sentinel: ok on 2026-11-30 [skip ci] |
+| `2e2605b` | 2026-11-30 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-11-30T19:43 [skip ci] |
 | `df395ff` | 2026-11-30 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 07eb363 [skip ci] |
 | `07eb363` | 2026-11-30 | [uefa-candidate-e-history-2026-11-30.json](uefa-candidate-e-history-2026-11-30.json) | data: Candidate E's history (counts only, or completed events for the history; no model number) |
 | `4ae95ae` | 2026-11-30 | [uefa-candidate-e-census-2022-23-20261130T173304Z.txt](uefa-candidate-e-census-2022-23-20261130T173304Z.txt) | data: Candidate E's census (counts only, or completed events for the history; no model number) |
