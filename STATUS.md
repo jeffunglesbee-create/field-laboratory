@@ -23,6 +23,6 @@ which is history by nature. Edits here will be overwritten._
 
 ## Drift sentinel
 
-`odds-coverage-lost` on 2026-12-01 — 8 games, 0 malformed (253 runs logged)
+`ok` on 2026-12-01 — 49 games, 0 malformed (254 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
