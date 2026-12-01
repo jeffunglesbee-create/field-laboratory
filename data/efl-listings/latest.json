@@ -1,0 +1,1468 @@
+{
+ "capturedAt": "2026-12-01T16:55:02.536Z",
+ "sources": {
+  "paramount": {
+   "ok": true,
+   "declaredTotal": 56,
+   "events": [
+    {
+     "title": "Sheffield United vs. West Ham United",
+     "home": "Sheffield United",
+     "away": "West Ham United",
+     "streamStart": "2026-12-04T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bolton Wanderers vs. Blackburn Rovers",
+     "home": "Bolton Wanderers",
+     "away": "Blackburn Rovers",
+     "streamStart": "2026-12-05T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Middlesbrough vs. Derby County",
+     "home": "Middlesbrough",
+     "away": "Derby County",
+     "streamStart": "2026-12-05T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bristol City vs. Swansea City",
+     "home": "Bristol City",
+     "away": "Swansea City",
+     "streamStart": "2026-12-05T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Charlton Athletic vs. Birmingham City",
+     "home": "Charlton Athletic",
+     "away": "Birmingham City",
+     "streamStart": "2026-12-05T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stoke City vs. Queens Park Rangers",
+     "home": "Stoke City",
+     "away": "Queens Park Rangers",
+     "streamStart": "2026-12-05T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wolves vs. Southampton",
+     "home": "Wolves",
+     "away": "Southampton",
+     "streamStart": "2026-12-05T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Norwich City vs. Wrexham",
+     "home": "Norwich City",
+     "away": "Wrexham",
+     "streamStart": "2026-12-05T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Burnley vs. Preston North End",
+     "home": "Burnley",
+     "away": "Preston North End",
+     "streamStart": "2026-12-06T11:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wrexham vs. Charlton Athletic",
+     "home": "Wrexham",
+     "away": "Charlton Athletic",
+     "streamStart": "2026-12-08T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Queens Park Rangers vs. Wolves",
+     "home": "Queens Park Rangers",
+     "away": "Wolves",
+     "streamStart": "2026-12-08T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "West Ham United vs. Middlesbrough",
+     "home": "West Ham United",
+     "away": "Middlesbrough",
+     "streamStart": "2026-12-08T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Lincoln City vs. Stoke City",
+     "home": "Lincoln City",
+     "away": "Stoke City",
+     "streamStart": "2026-12-09T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Southampton vs. Burnley",
+     "home": "Southampton",
+     "away": "Burnley",
+     "streamStart": "2026-12-09T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Leicester City vs. Sheffield Wednesday",
+     "home": "Leicester City",
+     "away": "Sheffield Wednesday",
+     "streamStart": "2026-12-10T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bolton Wanderers vs. Wrexham",
+     "home": "Bolton Wanderers",
+     "away": "Wrexham",
+     "streamStart": "2026-12-11T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Preston North End vs. Middlesbrough",
+     "home": "Preston North End",
+     "away": "Middlesbrough",
+     "streamStart": "2026-12-12T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stoke City vs. West Bromwich Albion",
+     "home": "Stoke City",
+     "away": "West Bromwich Albion",
+     "streamStart": "2026-12-12T11:50:00.000Z",
+     "upcoming": true
+    }
+   ]
+  },
+  "wst": {
+   "ok": true,
+   "events": [
+    {
+     "month": "December",
+     "day": 4,
+     "year": 2026,
+     "timeEt": "03:00 PM",
+     "home": "Sheffield United",
+     "away": "West Ham United",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Bristol City",
+     "away": "Swansea City",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Middlesbrough",
+     "away": "Derby County",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Bolton Wanderers",
+     "away": "Blackburn Rovers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Birmingham City",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Norwich City",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 5,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 6,
+     "year": 2026,
+     "timeEt": "07:00 AM",
+     "home": "Burnley",
+     "away": "Preston North End",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 8,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Wrexham AFC",
+     "away": "Charlton Athletic",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 8,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Queens Park Rangers",
+     "away": "Wolverhampton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 8,
+     "year": 2026,
+     "timeEt": "03:00 PM",
+     "home": "West Ham United",
+     "away": "Middlesbrough",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 9,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Lincoln City",
+     "away": "Stoke City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 9,
+     "year": 2026,
+     "timeEt": "03:00 PM",
+     "home": "Southampton",
+     "away": "Burnley",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 11,
+     "year": 2026,
+     "timeEt": "03:00 PM",
+     "home": "Bolton Wanderers",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Stoke City",
+     "away": "West Bromwich Albion",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Preston North End",
+     "away": "Middlesbrough",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Millwall",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Cardiff City",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Sheffield United",
+     "away": "Burnley",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "West Ham United",
+     "away": "Bristol City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Swansea City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 13,
+     "year": 2026,
+     "timeEt": "09:00 AM",
+     "home": "Lincoln City",
+     "away": "Norwich City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 18,
+     "year": 2026,
+     "timeEt": "03:00 PM",
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Swansea City",
+     "away": "Preston North End",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Birmingham City",
+     "away": "West Ham United",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wrexham AFC",
+     "away": "Queens Park Rangers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Burnley",
+     "away": "Stoke City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Norwich City",
+     "away": "Wolverhampton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Southampton",
+     "away": "Blackburn Rovers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "07:30 AM",
+     "home": "Sheffield United",
+     "away": "Middlesbrough",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Blackburn Rovers",
+     "away": "Birmingham City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "West Ham United",
+     "away": "Norwich City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Stoke City",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "01:00 PM",
+     "home": "Wrexham AFC",
+     "away": "Blackburn Rovers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Middlesbrough",
+     "away": "Bolton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Burnley",
+     "away": "Lincoln City",
+     "services": [
+      "Paramount+",
+      "Match schedules are subject to change at the last minute, so bookmark this page and revisit it often (and/or",
+      "subscribe to our e-mail newsletter",
+      "for daily updates).",
+      "Advertisement",
+      "Watch The Football League on Paramount+",
+      "Our Pick:",
+      "Includes: Champions League, Europa League, Serie A, NWSL, Scottish Premiership, & More",
+      "Sign Up",
+      "EFL History",
+      "The English Football League dates back to 1888, making it the oldest league competition in the world.",
+      "After the game began to allow professionalism (paying players) in 1885, the first Football League season was played in 1888-89. By 1892, the Second Division was formed by absorbing the 12 teams from the rival Football Alliance.",
+      "In 1898, automatic promotion and relegation between the First and Second Divisions was added. This succeeded a system of test matches and/or election of clubs that was used prior.",
+      "After World War I, the Third Division started. Initially, this was individual north and south leagues. 1958 saw the expansion of the official Football League setup again. A single, nationwide third tier came to be and a Fourth Division joined the fray. For decades after that, 92 total clubs made up the Football League.",
+      "But in the early 1990s, a major shakeup occurred that would change the face of club football forever. The 22 First Division clubs resigned from the Football League, in 1992, creating the Premier League. Promotion and relegation remained the same between the top division and the second (re-named the Football League First Division). In 1995 the EPL contracted to 20 clubs, relegating an extra two teams that season.",
+      "Since then, the EFL has consisted of 72 clubs. As of 2024, 68 of these clubs are in England, and the other four are in Wales.",
+      "In 2004, the remaining three divisions of the EFL again rebranded, this time to what we know today – the EFL Championship (2), League One (3), and League Two (4).",
+      "The bottom two teams of League Two at the end of each season drop to the National League (division five).",
+      "200+ Channels & Local Sports",
+      "Price: Plans starting at $14.99/mo (Latino)",
+      "Watch Ligue 1, Copa Libertadores & World Cup Qualifiers",
+      "Browse Offers",
+      "Every MLS Match in One Place",
+      "Price: $12.99/mo (Now included with standard subscription)",
+      "Watch every MLS regular season game, Playoffs & Leagues Cup",
+      "Many Sports & ESPN Originals",
+      "Price: $11.99/mo (or ESPN Unlimited for $29.99/mo)",
+      "Features LaLiga, FA Cup & NWSL",
+      "2,000+ Soccer Games Per Year",
+      "Price: Starting at $8.99/mo",
+      "Features Champions League, Serie A & Europa League",
+      "Home of the Premier League",
+      "Price: Starting at $10.99/mo",
+      "175+ Exclusive EPL matches per season",
+      "EFL Championship",
+      "TRENDING NEWS",
+      "Lionel Messi’s contract gives Inter Miami two chances at elusive back-to-back MLS titles",
+      "Cristiano Ronaldo misses his son’s first Al-Nassr senior training session for one simple reason",
+      "How to watch Inter Milan vs Genoa match in the USA: Live stream and TV for 2026-27 Coppa Italia",
+      "Lionel Messi closes 2026 with 41 goals despite Inter Miami’s MLS heartbreak: When will he play again?",
+      "Lionel Messi’s 2016-17 record and Cristiano Ronaldo’s Juventus peak both fall short of Raphinha’s latest feat as Barcelona ace sparks Ballon d’Or talk",
+      "Cristiano Ronaldo could eventually get chance to play with his son as Al-Nassr considers major project",
+      "Is Christian Pulisic playing today? Confirmed lineups for Cagliari vs AC Milan in 2026-27 Serie A match",
+      "Cristiano Ronaldo and his son cannot play together for Al-Nassr yet as one detail blocks senior debut",
+      "Neymar reportedly reaches 500 career goals with stunning free-kick strike, but there’s a catch in his remarkable scoring record",
+      "How to watch Benfica vs Famalicao match in the USA: Live stream and TV for 2026-27 Primeira Liga",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
+      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
+      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
+      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
+      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
+      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
+      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
+      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+     ]
+    }
+   ]
+  },
+  "cbs": {
+   "ok": true,
+   "days": 8,
+   "events": [
+    {
+     "date": "Friday, December 4, 2026",
+     "home": "Sheffield United",
+     "away": "West Ham United",
+     "time": "3:00 pm",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Bristol City",
+     "away": "Swansea City",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Bolton Wanderers",
+     "away": "Blackburn Rovers",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Watford",
+     "away": "Millwall",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Middlesbrough",
+     "away": "Derby County",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Cardiff City",
+     "away": "Lincoln City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Norwich City",
+     "away": "Wrexham",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Stoke City",
+     "away": "Queens Park",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Charlton Athletic",
+     "away": "Birmingham City",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Wolverhampton",
+     "away": "Southampton",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 5, 2026",
+     "home": "Portsmouth",
+     "away": "West Bromwich Albion",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Sunday, December 6, 2026",
+     "home": "Burnley",
+     "away": "Preston North End",
+     "time": "7:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Wrexham",
+     "away": "Charlton Athletic",
+     "time": "2:45 pm",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Blackburn Rovers",
+     "away": "Norwich City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Queens Park",
+     "away": "Wolverhampton",
+     "time": "2:45 pm",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Swansea City",
+     "away": "Bolton Wanderers",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "West Bromwich Albion",
+     "away": "Cardiff City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Millwall",
+     "away": "Sheffield United",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "Birmingham City",
+     "away": "Watford",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Tuesday, December 8, 2026",
+     "home": "West Ham United",
+     "away": "Middlesbrough",
+     "time": "3:00 pm",
+     "tv": "Paramount+"
+    }
+   ]
+  },
+  "roku": {
+   "ok": true,
+   "programmes": [
+    {
+     "start": "2026-12-01T15:00:00Z",
+     "stop": "2026-12-01T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T17:00:00Z",
+     "stop": "2026-12-01T19:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T19:00:00Z",
+     "stop": "2026-12-01T20:00:00Z",
+     "title": "Best of Morning Footy",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T20:00:00Z",
+     "stop": "2026-12-01T22:00:00Z",
+     "title": "Coppa Italia Frecciarossa: Internazionale vs Genoa",
+     "desc": "Round of 16.",
+     "competition": "Coppa Italia Frecciarossa",
+     "home": "Internazionale",
+     "away": "Genoa"
+    },
+    {
+     "start": "2026-12-01T22:00:00Z",
+     "stop": "2026-12-02T00:00:00Z",
+     "title": "2026 CONCACAF W Championship: Canada vs. Mexico",
+     "desc": "First Semiinal.",
+     "competition": "2026 CONCACAF W Championship",
+     "home": "Canada",
+     "away": "Mexico"
+    },
+    {
+     "start": "2026-12-02T00:00:00Z",
+     "stop": "2026-12-02T01:30:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T01:30:00Z",
+     "stop": "2026-12-02T03:30:00Z",
+     "title": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T03:30:00Z",
+     "stop": "2026-12-02T04:30:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T04:30:00Z",
+     "stop": "2026-12-02T05:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T05:30:00Z",
+     "stop": "2026-12-02T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T06:00:00Z",
+     "stop": "2026-12-02T07:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T07:00:00Z",
+     "stop": "2026-12-02T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T08:00:00Z",
+     "stop": "2026-12-02T09:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T09:00:00Z",
+     "stop": "2026-12-02T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T10:00:00Z",
+     "stop": "2026-12-02T11:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T11:00:00Z",
+     "stop": "2026-12-02T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T12:00:00Z",
+     "stop": "2026-12-02T13:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T13:00:00Z",
+     "stop": "2026-12-02T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T15:00:00Z",
+     "stop": "2026-12-02T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T17:00:00Z",
+     "stop": "2026-12-02T17:30:00Z",
+     "title": "Best of Morning Footy",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T17:30:00Z",
+     "stop": "2026-12-02T18:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T18:00:00Z",
+     "stop": "2026-12-02T20:00:00Z",
+     "title": "2026 CONCACAF W Championship: El Salvador vs. Costa Rica",
+     "desc": "Play-in.",
+     "competition": "2026 CONCACAF W Championship",
+     "home": "El Salvador",
+     "away": "Costa Rica"
+    },
+    {
+     "start": "2026-12-02T20:00:00Z",
+     "stop": "2026-12-02T22:00:00Z",
+     "title": "Coppa Italia Frecciarossa: Como vs Cremonese",
+     "desc": "Round of 16.",
+     "competition": "Coppa Italia Frecciarossa",
+     "home": "Como",
+     "away": "Cremonese"
+    },
+    {
+     "start": "2026-12-02T22:00:00Z",
+     "stop": "2026-12-02T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T23:00:00Z",
+     "stop": "2026-12-02T23:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T23:30:00Z",
+     "stop": "2026-12-03T00:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T00:00:00Z",
+     "stop": "2026-12-03T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T01:00:00Z",
+     "stop": "2026-12-03T03:00:00Z",
+     "title": "CONCACAF Central American Cup: Cartaginés vs Alajuelense",
+     "desc": "Final, 1st Leg.",
+     "competition": "CONCACAF Central American Cup",
+     "home": "Cartaginés",
+     "away": "Alajuelense"
+    },
+    {
+     "start": "2026-12-03T03:00:00Z",
+     "stop": "2026-12-03T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T04:00:00Z",
+     "stop": "2026-12-03T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T05:00:00Z",
+     "stop": "2026-12-03T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T06:00:00Z",
+     "stop": "2026-12-03T07:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T07:00:00Z",
+     "stop": "2026-12-03T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T08:00:00Z",
+     "stop": "2026-12-03T09:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T09:00:00Z",
+     "stop": "2026-12-03T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T10:00:00Z",
+     "stop": "2026-12-03T11:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T11:00:00Z",
+     "stop": "2026-12-03T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T12:00:00Z",
+     "stop": "2026-12-03T13:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T13:00:00Z",
+     "stop": "2026-12-03T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T15:00:00Z",
+     "stop": "2026-12-03T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T17:00:00Z",
+     "stop": "2026-12-03T19:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T19:00:00Z",
+     "stop": "2026-12-03T20:00:00Z",
+     "title": "Best of Morning Footy",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T20:00:00Z",
+     "stop": "2026-12-03T22:00:00Z",
+     "title": "Coppa Italia Frecciarossa: Juventus vs Sassuolo",
+     "desc": "Round of 16.",
+     "competition": "Coppa Italia Frecciarossa",
+     "home": "Juventus",
+     "away": "Sassuolo"
+    },
+    {
+     "start": "2026-12-03T22:00:00Z",
+     "stop": "2026-12-03T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T23:00:00Z",
+     "stop": "2026-12-04T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T00:00:00Z",
+     "stop": "2026-12-04T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T01:00:00Z",
+     "stop": "2026-12-04T02:00:00Z",
+     "title": "90 in 60",
+     "desc": "Concacaf W Championship match replay from 11/27/26.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T02:00:00Z",
+     "stop": "2026-12-04T03:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T03:00:00Z",
+     "stop": "2026-12-04T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T04:00:00Z",
+     "stop": "2026-12-04T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T05:00:00Z",
+     "stop": "2026-12-04T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T06:00:00Z",
+     "stop": "2026-12-04T07:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T07:00:00Z",
+     "stop": "2026-12-04T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T08:00:00Z",
+     "stop": "2026-12-04T09:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T09:00:00Z",
+     "stop": "2026-12-04T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T10:00:00Z",
+     "stop": "2026-12-04T11:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T11:00:00Z",
+     "stop": "2026-12-04T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T12:00:00Z",
+     "stop": "2026-12-04T13:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T13:00:00Z",
+     "stop": "2026-12-04T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    }
+   ]
+  },
+  "pluto": {
+   "ok": true,
+   "programmes": [
+    {
+     "start": "2026-12-01T15:00:00.000Z",
+     "stop": "2026-12-01T17:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T17:00:00.000Z",
+     "stop": "2026-12-01T19:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T19:00:00.000Z",
+     "stop": "2026-12-01T20:00:00.000Z",
+     "title": "Best of Morning Footy",
+     "episode": "Best of Morning Footy",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-01T20:00:00.000Z",
+     "stop": "2026-12-01T22:00:00.000Z",
+     "title": "Coppa Italia",
+     "episode": "Internazionale vs. Genoa",
+     "desc": "Round of 16.",
+     "competition": "Coppa Italia",
+     "home": "Internazionale",
+     "away": "Genoa"
+    },
+    {
+     "start": "2026-12-01T22:00:00.000Z",
+     "stop": "2026-12-02T00:00:00.000Z",
+     "title": "2026 CONCACAF W Championship",
+     "episode": "Canada vs. Mexico",
+     "desc": "First Semiinal.",
+     "competition": "2026 CONCACAF W Championship",
+     "home": "Canada",
+     "away": "Mexico"
+    },
+    {
+     "start": "2026-12-02T00:00:00.000Z",
+     "stop": "2026-12-02T01:30:00.000Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "episode": "CBS Sports Golazo Matchnight",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T01:30:00.000Z",
+     "stop": "2026-12-02T03:30:00.000Z",
+     "title": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
+     "episode": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
+     "home": "Concacaf W Championship Semifinals USA",
+     "away": "Jamaica Star Cam"
+    },
+    {
+     "start": "2026-12-02T03:30:00.000Z",
+     "stop": "2026-12-02T04:30:00.000Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "episode": "CBS Sports Golazo Matchnight",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T04:30:00.000Z",
+     "stop": "2026-12-02T05:30:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-02T05:30:00.000Z",
+     "stop": "2026-12-02T06:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    }
+   ]
+  }
+ }
+}
