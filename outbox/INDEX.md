@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `965ea47` | 2026-12-01 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, a correction: the sentinel is green on a scheduled run |
 | `e7257e0` | 2026-12-01 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-01 [skip ci] |
 | `e7257e0` | 2026-12-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-01 [skip ci] |
 | `e7257e0` | 2026-12-01 | [sport-vocabulary-2026-12-01T17-37-32-344Z.json](sport-vocabulary-2026-12-01T17-37-32-344Z.json) | drift-sentinel: ok on 2026-12-01 [skip ci] |
