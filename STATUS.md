@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `1ca59e2` — but that is not `main` HEAD
+**running** on `5f88115`
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `c67772e`
+`live-check` (post-deploy, against the deployed page): **green** on `c67772e` — but that is not `main` HEAD
 
 ## Is it published?
 
@@ -18,11 +18,11 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `03e70b4` — newest deployable `1ca59e2` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `c67772e` — behind newest deployable `5f88115` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
 
-`ok` on 2026-11-30 — 17 games, 0 malformed (251 runs logged)
+`odds-coverage-lost` on 2026-12-01 — 8 games, 0 malformed (252 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
