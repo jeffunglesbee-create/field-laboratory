@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `a7be1b1` — but that is not `main` HEAD
+**FAILURE** on `043673a` at "Source and outbox changed together, every commit" — 1 of 121 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 46702240070](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46702240070)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `05adfc4`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `52809ed` — failing step unknown: the run's steps could not be read — [run 46704515259](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46704515259)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `05adfc4` — newest deployable `a7be1b1` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `05adfc4` — behind newest deployable `043673a` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

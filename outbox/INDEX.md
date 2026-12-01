@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `52809ed` | 2026-12-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46702240070 |
+| `1f471b8` | 2026-12-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `05adfc4` | 2026-12-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46696907615 |
 | `a7be1b1` | 2026-12-01 | [cc-session-2026-12-01-efl-listings-capture.md](cc-session-2026-12-01-efl-listings-capture.md) | capture: scheduled US EFL streaming listings (Paramount+, WST, CBS, Roku, Pluto) |
 | `16df12a` | 2026-12-01 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, the full gate on the change: 530/530, 2,382 mutations, none survived |
