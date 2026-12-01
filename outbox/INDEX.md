@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `05adfc4` | 2026-12-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46696907615 |
+| `a7be1b1` | 2026-12-01 | [cc-session-2026-12-01-efl-listings-capture.md](cc-session-2026-12-01-efl-listings-capture.md) | capture: scheduled US EFL streaming listings (Paramount+, WST, CBS, Roku, Pluto) |
+| `16df12a` | 2026-12-01 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, the full gate on the change: 530/530, 2,382 mutations, none survived |
+| `68fd599` | 2026-12-01 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of c3569bc [skip ci] |
+| `da4160b` | 2026-12-01 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, CI evidence and what the sentinel's other check says |
+| `3001cd0` | 2026-12-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `c3569bc` | 2026-12-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46589248297 |
 | `23d7f61` | 2026-12-01 | [drift-log.md](drift-log.md) | drift-sentinel: odds-coverage-lost on 2026-12-01 [skip ci] |
 | `23d7f61` | 2026-12-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: odds-coverage-lost on 2026-12-01 [skip ci] |
