@@ -63,7 +63,7 @@ export function decodeWst(html, year) {
     const d = lines[i].match(/^(?:Mon|Tues?|Wednes|Thurs?|Fri|Satur|Sun)day, (January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2})$/)
     if (d) { day = { month: d[1], dom: Number(d[2]) }; continue }
     const t = lines[i].match(/^(\d{1,2}:\d{2} [AP]M) ET$/)
-    const noTime = !t && /^[^()]+ vs\. [^()]+$/.test(lines[i]) && lines[i + 1] === '(' && /^English Championship$/.test(lines[i + 2] || '')
+    const noTime = !t && /^[^()]+ vs\. [^()]+$/.test(lines[i]) && lines[i + 1] === '(' && /^English (?:Championship|League One|League Two)$/.test(lines[i + 2] || '')
     if (!day || !(t || noTime)) continue
     const j = t ? i + 1 : i
     const m = (lines[j] || '').match(/^(.+?) vs\. (.+)$/)
@@ -129,8 +129,11 @@ async function step(name, fn) {
 
 async function main() {
   const sources = {}
+  const yr = now.getUTCFullYear()
   sources.paramount = await step('paramount', async () => decodeParamount(await get('https://www.paramountplus.com/shows/english-football-league/')))
-  sources.wst = await step('wst', async () => decodeWst(await get('https://worldsoccertalk.com/championship-tv-schedule/'), now.getUTCFullYear()))
+  sources.wst = await step('wst', async () => decodeWst(await get('https://worldsoccertalk.com/championship-tv-schedule/'), yr))
+  sources.wst_l1 = await step('wst_l1', async () => decodeWst(await get('https://worldsoccertalk.com/english-league-one-tv-schedule/'), yr))
+  sources.wst_l2 = await step('wst_l2', async () => decodeWst(await get('https://worldsoccertalk.com/english-league-two-tv-schedule/'), yr))
   sources.cbs = await step('cbs', async () => {
     const events = []
     for (let i = 0; i < CBS_DAYS; i++) {
