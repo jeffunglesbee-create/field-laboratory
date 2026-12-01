@@ -1,6 +1,6 @@
 // THE LIVE SCORE ON A CARD, ON THE DEPLOYED PAGE, AT REAL TIME, FROM A RUNNER.
 // docs/CC-CMD-2026-11-11-soccer-live-scores.md, Task 8 and its Done condition; and, from 2026-11-22 (owner: NBA, NHL and the other sports are needed), every sport the page asks the feed about:
-// the sixteen soccer labels and NBA, WNBA, NHL, MLB, NFL, CFB and AFL (`LABEL_TO_KEY`). A card is joined by ESPN event id, or, for NHL whose feed carries none, by the two club names.
+// the nineteen soccer labels and NBA, WNBA, NHL, MLB, NFL, CFB and AFL (`LABEL_TO_KEY`). A card is joined by ESPN event id, or, for NHL whose feed carries none, by the two club names.
 //
 // `live-score-render-check.mjs` drives a card through a mocked feed at a fake clock: wiring. It cannot prove the one thing a
 // reader sees: a real match in play, on the page that is live, with the score the relay serves at that moment. This does.
@@ -63,15 +63,17 @@ export const LABEL_TO_KEY = {
   'UEFA Europa League Qualifying': 'europaqual', 'UEFA Europa Conference League': 'conference',
   'UEFA Europa Conference League Qualifying': 'conferencequal', 'FIFA World Cup': 'wc26', 'EFL Cup': 'eflcup',
   'EFL Trophy': 'efltrophy', 'FA Cup': 'facup',
+  'EFL Championship': 'eflchamp', 'EFL League One': 'eflone', 'EFL League Two': 'efltwo',
   // Owner, 2026-11-22: the other sports the relay's /v2/games serves.
   'NBA': 'nba', 'WNBA': 'wnba', 'NHL': 'nhl', 'MLB': 'mlb', 'NFL': 'nfl', 'CFB': 'cfb', 'AFL': 'afl',
   // AFLW (2026-11-23): the relay serves it from the AFL's own API, `/v2/games?sport=aflw`, with no `espnEventId`; the card joins by the two club names.
   'AFLW': 'aflw',
 }
-/** The sixteen soccer labels, spelled out (src/Desk.fs `IsSoccer`). */
+/** The nineteen soccer labels, spelled out (src/Desk.fs `IsSoccer`). */
 export const SOCCER = [
   'EPL', 'MLS', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1', 'UEFA Champions League', 'UEFA Champions League Qualifying', 'UEFA Europa League',
   'UEFA Europa League Qualifying', 'UEFA Europa Conference League', 'UEFA Europa Conference League Qualifying', 'FIFA World Cup', 'EFL Cup', 'EFL Trophy', 'FA Cup',
+  'EFL Championship', 'EFL League One', 'EFL League Two',
 ]
 export const OTHER_LIVE = ['NBA', 'WNBA', 'NHL', 'MLB', 'NFL', 'CFB', 'AFL', 'AFLW']
 export const LIVE_LABELS = [...SOCCER, ...OTHER_LIVE]
@@ -571,8 +573,8 @@ if (SELF_TEST) {
     argsOf({}, '2026-11-21').date === '2026-11-21' && argsOf({}, '2026-11-21').watch === 70 && argsOf({ date: '2026-11-1' }, 'x').error !== undefined
       && argsOf({ watch: 'abc' }, '2026-11-21').error !== undefined && argsOf({ watch: '2' }, '2026-11-21').error !== undefined && argsOf({ watch: '70 --x' }, '2026-11-21').error !== undefined
       && argsOf({ date: '2026-11-21', watch: '90' }, 'x').watch === 90)
-  check('sixteen soccer labels and eight other sports, each with its own key', SOCCER.length === 16 && new Set(SOCCER).size === 16 && OTHER_LIVE.length === 8 && LIVE_LABELS.length === 24
-    && new Set(Object.values(LABEL_TO_KEY)).size === 24 && LIVE_LABELS.every(l => LABEL_TO_KEY[l] !== undefined))
+  check('nineteen soccer labels and eight other sports, each with its own key', SOCCER.length === 19 && new Set(SOCCER).size === 19 && OTHER_LIVE.length === 8 && LIVE_LABELS.length === 27
+    && new Set(Object.values(LABEL_TO_KEY)).size === 27 && LIVE_LABELS.every(l => LABEL_TO_KEY[l] !== undefined))
   // The exit code main uses is the tested one: the LAST `// --- main` marker in the file is main's own, and main exits through exitCodeOf and never with a bare 0.
   const src = readFileSync(new URL(import.meta.url), 'utf8')
   const mainSrc = src.slice(src.lastIndexOf('// --- main'))

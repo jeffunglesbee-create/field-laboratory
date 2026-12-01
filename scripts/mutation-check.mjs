@@ -15623,6 +15623,55 @@ const MUTATIONS = [
     replace: "  'EFL Trophy': 'efltrophy',\n",
     expect: "node scripts/check-live-probe-keys.mjs",
   },
+  // The three EFL leagues (2026-12-01), modelled on the drift sentinel's own reading. Each entry breaks one claim the new Suite rows, the registry check or the probe-keys check make.
+  {
+    id: "efl-championship-convention-flipped",
+    file: "src/Desk.fs",
+    claim: "the EFL Championship is written home first, with a v, as the home club is the one whose ground is in `venue` on every sampled row",
+    find: "    | Sport.EFLChampionship -> { Label = \"EFL Championship\"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }\n",
+    replace: "    | Sport.EFLChampionship -> { Label = \"EFL Championship\"; Matchup = AwayAtHome; IsSoccer = true; Modelled = true; Omission = None }\n",
+    expect: "node build/VerifyMain.js",
+  },
+  {
+    id: "efl-league-one-label-resolves-to-the-wrong-case",
+    file: "src/Desk.fs",
+    claim: "the relay's label \"EFL League One\" resolves to the League One case and not to a neighbour",
+    find: "    | \"EFL League One\" -> Sport.EFLLeagueOne\n",
+    replace: "    | \"EFL League One\" -> Sport.EFLLeagueTwo\n",
+    expect: "node build/VerifyMain.js",
+  },
+  {
+    id: "efl-league-two-not-flagged-soccer",
+    file: "src/Desk.fs",
+    claim: "the EFL League Two is flagged as association football, which is what gives its card the live node and the `Full time` word",
+    find: "    | Sport.EFLLeagueTwo -> { Label = \"EFL League Two\"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }\n",
+    replace: "    | Sport.EFLLeagueTwo -> { Label = \"EFL League Two\"; Matchup = HomeVersusAway; IsSoccer = false; Modelled = true; Omission = None }\n",
+    expect: "node build/VerifyMain.js",
+  },
+  {
+    id: "live-key-efl-championship-mistyped",
+    file: "src/LiveScore.fs",
+    claim: "the EFL Championship asks the relay for eflchamp, its V2_LEAGUES key, and not for its name lower-cased",
+    find: "    | Sport.EFLChampionship -> Some \"eflchamp\"\n",
+    replace: "    | Sport.EFLChampionship -> Some \"eflchampionship\"\n",
+    expect: "node build/VerifyMain.js",
+  },
+  {
+    id: "all-sports-omits-the-efl-league-two",
+    file: "src/Desk.fs",
+    claim: "allSports, written by hand, lists the EFL League Two",
+    find: "Sport.FACup; Sport.EFLChampionship; Sport.EFLLeagueOne; Sport.EFLLeagueTwo; Sport.NBA;",
+    replace: "Sport.FACup; Sport.EFLChampionship; Sport.EFLLeagueOne; Sport.NBA;",
+    expect: "node scripts/sport-registry-check.mjs",
+  },
+  {
+    id: "live-probe-key-table-misses-an-efl-league",
+    file: "scripts/live-score-probe.mjs",
+    claim: "the probe's key table has the three EFL leagues the registry asks the feed about",
+    find: "  'EFL Championship': 'eflchamp', 'EFL League One': 'eflone', 'EFL League Two': 'efltwo',\n",
+    replace: "  'EFL Championship': 'eflchamp', 'EFL League One': 'eflone',\n",
+    expect: "node scripts/check-live-probe-keys.mjs",
+  },
   // Review 2026-11-11 of the poll, the decoder and the card wiring (wf_584a08a5-824, 25 findings held of 29): the card selection, the timer, the in-flight guard
   // and the period were each defended by a text scan only, and a one-line break of each survived. These are caught by observing the page or by the Suite.
   {

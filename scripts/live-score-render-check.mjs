@@ -48,6 +48,7 @@ export const SOCCER = [
   'MLS', 'EFL Cup', 'La Liga', 'EPL', 'Ligue 1', 'Serie A', 'Bundesliga',
   'UEFA Champions League', 'UEFA Champions League Qualifying', 'UEFA Europa League', 'UEFA Europa League Qualifying',
   'UEFA Europa Conference League', 'UEFA Europa Conference League Qualifying', 'FIFA World Cup', 'EFL Trophy', 'FA Cup',
+  'EFL Championship', 'EFL League One', 'EFL League Two',
 ]
 
 /** The page's words, spelled out in full on purpose: a typo in the page must not be forgiven by a check that derives the same string. */
@@ -90,7 +91,7 @@ if (SELF_TEST) {
   check('a wrong status is caught', mismatches(card, { status: 'Scheduled' }).length === 1)
   check('a missing live node (null) is not an empty note', mismatches({ ...card, live: null }, { live: '' }).length === 1)
   check('only the keys asked about are compared', mismatches(card, { score: '1–0' }).length === 0)
-  check('sixteen soccer labels, each distinct', SOCCER.length === 16 && new Set(SOCCER).size === 16)
+  check('nineteen soccer labels, each distinct', SOCCER.length === 19 && new Set(SOCCER).size === 19)
   check('the words are spelled out, and each is distinct', new Set(Object.values(WORDS)).size === Object.values(WORDS).length)
   check('the pre-kickoff string is the one the 2026-11-21 probe parses (it starts "Scheduled ")', /^Scheduled (\S+)/.test(WORDS.preKickoff))
   check('the post-kickoff string does not start with "Scheduled"', !WORDS.passed.startsWith('Scheduled'))

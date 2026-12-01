@@ -69,6 +69,29 @@ let private matchup () =
           (Sport.Unrecognised "kabaddi", "Home vs Away")
           (Sport.Unrecognised "kabaddi", "Away @ Home")
 
+      // The three EFL leagues, on rows the drift sentinel sampled from the archive on 2026-12-01
+      // (outbox/sport-vocabulary-2026-12-01T01-39-53-942Z.json). In each, `venue` is the home club's own ground, so `home` is the home side and the desk
+      // writes it first, with a `v`. The counterexample is the bug itself: the label left unrecognised, which writes a neutral `vs`.
+      Verify.check "the EFL Championship, League One and League Two read home first, with a v"
+          (fun cases -> cases |> List.forall (fun (sport, home, away, expected) -> matchupText sport home away = expected))
+          [ (Sport.EFLChampionship, "Swansea", "Cardiff", "Swansea v Cardiff")
+            (Sport.EFLLeagueOne, "Peterborough", "Cambridge", "Peterborough v Cambridge")
+            (Sport.EFLLeagueTwo, "Bristol Rovers", "Tranmere", "Bristol Rovers v Tranmere") ]
+          [ (Sport.Unrecognised "EFL Championship", "Swansea", "Cardiff", "Swansea v Cardiff") ]
+
+      // The registry half of the same claim, the one the drift sentinel asks: each label the relay carries resolves to its own case, and that case is
+      // modelled football. Without these cases the three labels were `Unrecognised`, and the sentinel failed daily from 2026-11-26.
+      Verify.check "the relay's three EFL labels each resolve to their own modelled football case"
+          (fun pairs ->
+              pairs
+              |> List.forall (fun (label, sport) ->
+                  sportOfString label = sport
+                  && (sportMeta sport).Label = label
+                  && (sportMeta sport).Modelled
+                  && (sportMeta sport).IsSoccer))
+          [ ("EFL Championship", Sport.EFLChampionship); ("EFL League One", Sport.EFLLeagueOne); ("EFL League Two", Sport.EFLLeagueTwo) ]
+          [ ("EFL Championship", Sport.EFLLeagueOne) ]
+
       // The transposition that arrived WITH the fix: names in one order and
       // numbers in the other, internally consistent before and after.
       Verify.check "the score orders through the same function as the names"
@@ -4762,6 +4785,13 @@ let private liveScore () =
             (Sport.UEFAEuropaConferenceLeague, "conference"); (Sport.UEFAEuropaConferenceLeagueQualifying, "conferencequal")
             (Sport.FIFAWorldCup, "wc26"); (Sport.EFLCup, "eflcup"); (Sport.EFLTrophy, "efltrophy"); (Sport.FACup, "facup") ]
           [ (Sport.EPL, "epl"); (Sport.FACup, "fa") ]
+
+      // The three EFL leagues, by value. On 2026-12-01 each key answered 200 on the deployed relay and an unknown key's 400 named all three as supported
+      // (see `LiveScore.liveSportKey`); they are the relay's `V2_LEAGUES` keys, not the labels lower-cased.
+      Verify.check "the EFL Championship, League One and League Two ask for the relay's keys eflchamp, eflone and efltwo"
+          (fun pairs -> pairs |> List.forall (fun (sport, key) -> LiveScore.liveSportKey sport = Some key))
+          [ (Sport.EFLChampionship, "eflchamp"); (Sport.EFLLeagueOne, "eflone"); (Sport.EFLLeagueTwo, "efltwo") ]
+          [ (Sport.EFLChampionship, "eflchampionship") ]
 
       Verify.check "no two soccer sports share a feed key"
           (fun sports -> (sports |> List.choose LiveScore.liveSportKey |> List.distinct |> List.length) = List.length sports)

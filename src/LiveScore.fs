@@ -46,6 +46,8 @@ type LiveReading =
 /// DEPLOYED relay on 2026-11-11 through `probe_relay_route`: `/v2/games?sport=<key>&date=2026-11-11` answered 200 for each of the 16
 /// keys below, and an unknown key answers 400 with a `supported` list that contains all 16. (An earlier version of this comment
 /// named `SPORT_CONFIG`, which holds three of the sixteen; the values were right, the cited table was not.)
+/// The three EFL keys were measured the same way on 2026-12-01: `/v2/games?sport=eflchamp`, `eflone` and `efltwo` each answered 200 (`games: []`, for the
+/// Monday 2026-11-30), and an unknown key's 400 `supported` list names all three. They are `V2_LEAGUES` entries, so nineteen soccer keys in all.
 let liveSportKey (sport: Sport) : string option =
     match sport with
     | Sport.EPL -> Some "epl"
@@ -64,6 +66,9 @@ let liveSportKey (sport: Sport) : string option =
     | Sport.EFLCup -> Some "eflcup"
     | Sport.EFLTrophy -> Some "efltrophy"
     | Sport.FACup -> Some "facup"
+    | Sport.EFLChampionship -> Some "eflchamp"
+    | Sport.EFLLeagueOne -> Some "eflone"
+    | Sport.EFLLeagueTwo -> Some "efltwo"
     // The other sports the relay's /v2/games serves (field-relay-nba `V2_LEAGUES`, read 2026-11-22: nba, nhl, mlb, wnba, afl, nfl, cfb). Owner, 2026-11-22: "NBA and NHL are needed ... other sports are needed as well"
     // (docs/CC-CMD-2026-11-11-live-scores-other-sports.md). Tennis and golf have keys too (atp, wta, pga) and a different shape (an event, not a contest): not here.
     | Sport.NBA -> Some "nba"

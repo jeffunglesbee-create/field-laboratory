@@ -335,6 +335,14 @@ type Sport =
     /// `homeAway`, the same code that serves EFL Cup and EFL Trophy; the first
     /// archived row has not been read yet (see sport-registry-check).
     | FACup
+    /// England's second, third and fourth tiers, ESPN slugs `eng.2`, `eng.3` and `eng.4`. The relay seeds them under the labels "EFL Championship",
+    /// "EFL League One" and "EFL League Two" (field-relay-nba `SOCCER_LEAGUE_LABELS`; its feed keys `eflchamp`, `eflone` and `efltwo` are in `V2_LEAGUES`),
+    /// and the drift sentinel's own readings list the Championship as missing from 2026-11-26 09:44Z and all three from 21:17Z that day (issue #66). Three
+    /// cases and not one "EFL league": a case carries its own feed key (`LiveScore.liveSportKey`, and no two soccer sports share one), and `sportOfString`
+    /// resolves one relay label to one case.
+    | EFLChampionship
+    | EFLLeagueOne
+    | EFLLeagueTwo
     /// North American basketball and ice hockey. The `Matchup` type's own
     /// documentation names both as "Away @ Home" — a statement already made in
     /// this file, not a convention imported from outside it.
@@ -418,7 +426,7 @@ type SportMeta =
 /// cases in this file's Sport DU, subtracts the payload-carrying one, and
 /// requires the two numbers to agree -- so a case added above and forgotten
 /// here fails the run.
-let allSports = [ Sport.AFL; Sport.AFLW; Sport.MLB; Sport.MLS; Sport.WNBA; Sport.EFLCup; Sport.NFL; Sport.CFL; Sport.CFB; Sport.LaLiga; Sport.Bundesliga; Sport.EPL; Sport.Ligue1; Sport.SerieA; Sport.UEFAChampionsLeague; Sport.UEFAChampionsLeagueQualifying; Sport.UEFAEuropaLeague; Sport.UEFAEuropaLeagueQualifying; Sport.UEFAEuropaConferenceLeague; Sport.UEFAEuropaConferenceLeagueQualifying; Sport.FIFAWorldCup; Sport.EFLTrophy; Sport.FACup; Sport.NBA; Sport.NHL; Sport.Golf; Sport.PGATour; Sport.IPL; Sport.UFL ]
+let allSports = [ Sport.AFL; Sport.AFLW; Sport.MLB; Sport.MLS; Sport.WNBA; Sport.EFLCup; Sport.NFL; Sport.CFL; Sport.CFB; Sport.LaLiga; Sport.Bundesliga; Sport.EPL; Sport.Ligue1; Sport.SerieA; Sport.UEFAChampionsLeague; Sport.UEFAChampionsLeagueQualifying; Sport.UEFAEuropaLeague; Sport.UEFAEuropaLeagueQualifying; Sport.UEFAEuropaConferenceLeague; Sport.UEFAEuropaConferenceLeagueQualifying; Sport.FIFAWorldCup; Sport.EFLTrophy; Sport.FACup; Sport.EFLChampionship; Sport.EFLLeagueOne; Sport.EFLLeagueTwo; Sport.NBA; Sport.NHL; Sport.Golf; Sport.PGATour; Sport.IPL; Sport.UFL ]
 
 let sportMeta (sport: Sport) : SportMeta =
     match sport with
@@ -530,6 +538,17 @@ let sportMeta (sport: Sport) : SportMeta =
     | Sport.FIFAWorldCup -> { Label = "FIFA World Cup"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
     | Sport.EFLTrophy -> { Label = "EFL Trophy"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
     | Sport.FACup -> { Label = "FA Cup"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
+    // The three EFL leagues, modelled on the sentinel's own reading of 2026-12-01
+    // (outbox/sport-vocabulary-2026-12-01T01-39-53-942Z.json: `missing` is exactly these three labels).
+    // The convention is read off its sample rows, not assumed from the sport: all nine (three per league)
+    // put the home club's own ground in `venue` -- Swansea at the Swansea.com Stadium, Blackburn at Ewood
+    // Park, Lincoln City at the LNER Stadium, MK Dons at Stadium MK, Peterborough at London Road,
+    // Wimbledon at The Cherry Red Records Stadium, Bristol Rovers at the Memorial Stadium, Exeter at
+    // St James Park, Colchester at the JobServe Community Stadium -- so `home` is the home side, the
+    // same test the Ligue 1, Serie A and Bundesliga entries above were read off.
+    | Sport.EFLChampionship -> { Label = "EFL Championship"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
+    | Sport.EFLLeagueOne -> { Label = "EFL League One"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
+    | Sport.EFLLeagueTwo -> { Label = "EFL League Two"; Matchup = HomeVersusAway; IsSoccer = true; Modelled = true; Omission = None }
     | Sport.NBA -> { Label = "NBA"; Matchup = AwayAtHome; IsSoccer = false; Modelled = true; Omission = None }
     | Sport.NHL -> { Label = "NHL"; Matchup = AwayAtHome; IsSoccer = false; Modelled = true; Omission = None }
     | Sport.PGATour ->
@@ -627,6 +646,11 @@ let sportOfString (raw: string) : Sport =
     | "FIFA World Cup" -> Sport.FIFAWorldCup
     | "EFL Trophy" -> Sport.EFLTrophy
     | "FA Cup" -> Sport.FACup
+    // The relay's own labels, verbatim (field-relay-nba `SOCCER_LEAGUE_LABELS`), as the sentinel's reading
+    // of 2026-12-01 lists them. No case fold and no alias, like every other soccer entry.
+    | "EFL Championship" -> Sport.EFLChampionship
+    | "EFL League One" -> Sport.EFLLeagueOne
+    | "EFL League Two" -> Sport.EFLLeagueTwo
     | "NBA" -> Sport.NBA
     | "NHL" -> Sport.NHL
     // Two labels, one competition. The relay's games table carries BOTH "WNBA"
