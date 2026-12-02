@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `087cf63` at "The deploy landed (published is the newest deployable commit)" — 9 of 18 steps did not run behind it — [run 46754093452](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/46754093452)
+`live-check` (post-deploy, against the deployed page): **running** on `79c6758`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `05adfc4` — behind newest deployable `043673a` (deploy not landed) |
+| Cloudflare Workers | live | `79c6758` — newest deployable `043673a` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
