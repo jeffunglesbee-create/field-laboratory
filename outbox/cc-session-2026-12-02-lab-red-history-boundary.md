@@ -34,4 +34,13 @@ The history check clears with the boundary move. The deploy does not: `deploy-ga
 ## Open, named
 
 - Why the guard did not stop `043673a` before the push is NOT established (not this session's commit, clone not read).
-- `043673a` itself is unreviewed by this session beyond reading its diff (the WST decoder accepts League One and League Two, the capture reads two more WST pages). Its output is committed data (`data/efl-listings/`), not part of the page.
+- `043673a` was reviewed after the fact (2026-12-02, same session), see the next section. Its output is committed data (`data/efl-listings/`), not part of the page.
+
+## 043673a, checked against what its author's note says it does
+
+The author's note (the EFL overlay session, 2026-12-02 about 02:22Z): the commit lets the World Soccer Talk decoder accept untimed League One and League Two fixtures and adds two capture sources, `wst_l1` and `wst_l2`, which `src/EflListings.fs` in field-tonight reads to mark League One and League Two games as Paramount+ or CBS Sports Network. The note says the decoder was not re-checked against the commit, only the diff read. What was checked here:
+
+- **Consumer:** field-tonight `origin/main` `4e8d86c`, `src/EflListings.fs` reads `wst`, `wst_l1` and `wst_l2` (its `sourceOf wstEvents "wst_l1"` call), and `scripts/render-check.mjs` carries a `wst_l1` fixture. The commit's own capture is the only producer of `wst_l1` and `wst_l2`.
+- **Decoder, old against new, on one synthetic page** (this commit's parent against the commit; a Championship untimed fixture is in neither case the subject): a page with one timed Championship game, one untimed League One game, one untimed League Two game and one timed League One game. The parent's decoder returns 2 events (the two timed ones); the commit's returns 4, with the untimed ones `timeEt: null` and their services (CBS Sports Network, Paramount+). So the change takes effect, and the line it changes is what the two untimed fixtures needed. The page structure is the one the decoder's own loop reads, not a copy of the live page.
+- **Live capture** (committed `data/efl-listings/latest.json` at `origin/main`): `wst` 42 events, `wst_l1` 5, `wst_l2` 5, all `ok: true`, with `paramount` 18 and `cbs` 20. This shows the capture ran and decoded; it does not show the events are the right ones.
+- **Not checked:** the field-tonight probe the note mentions (`tonight-slate-probe`, run 46794585653) is in field-tonight, which this session reads but cannot dispatch to or read runs of (the GitHub API answers 403 for that repository). Its real test needs a pre-2pm-ET slate, from about 12:00Z (7am ET), and reads `deepCuts.text` and `englishTables`.
