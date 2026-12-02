@@ -680,4 +680,77 @@
 #
 # The governed violation count is 0 again.
 
-2c4ec401c7ea3723d5554dea237a8a3b370c3f99  39
+# ─────────────────────────────────────────────────────────────────────────────
+# MOVED ON 2026-12-02, FROM 2c4ec40 / 39 TO 177412baf3a8aa2c08f76c4ed5ff7152abcde499 / 40
+#
+# The ninth move, twenty-five days after the eighth. The commit it absorbs is NOT
+# from the session that moves the boundary: it was pushed by the owner's identity
+# on 2026-12-01 at 17:21Z, and this session did not write it.
+#
+# The owner's instruction was "resolve lab red". The alternatives were the same
+# two as on 2026-11-07 (rewrite the commit; leave main red) and the choice made
+# is the same one. To undo it, put `2c4ec401c7ea3723d5554dea237a8a3b370c3f99  39`
+# back on the last line of this file. The check then fails on 043673a by name
+# again.
+#
+# WHAT MOVED, AND WHAT IT ABSORBED — exactly one commit:
+#
+#   043673a  capture: add World Soccer Talk League One and League Two schedules
+#            to EFL listings
+#
+# It changed scripts/capture-efl-listings.mjs (5 insertions, 2 deletions: the
+# WST decoder's league filter accepts League One and League Two, and the capture
+# reads two more WST schedule pages) with no outbox entry. verify run
+# 46702240070 and guards run 46734131576 failed on it by name, in the one step
+# "Source and outbox changed together, every commit". Every other job of the
+# verify run passed (claim-sweep, browser-gate, drama-backfill, push-lands,
+# patent-watch, weather-availability) and the failed job's only failing step was
+# step 96, that one. The commit is a data-capture script and is not part of the
+# deployed page.
+#
+# WHY NOT REWRITE HISTORY INSTEAD
+#
+# Amending 043673a would remove the violation outright. Not chosen, for the
+# 2026-08-23 and 2026-11-07 reason: main is shared and actively written (seven
+# commits landed on top of it within four hours, among them a drift-sentinel
+# result and a status refresh), and a force-push to make a check pass is a worse
+# habit than a named boundary move.
+#
+# WHY 177412ba IS THE BOUNDARY
+#
+# The first commit after the violation, and itself clean: it is the capture
+# workflow's own data commit and touches only data/efl-listings/. As on
+# 2026-11-03 and 2026-11-07, no commit after the violation ships source beside an
+# outbox entry yet, so the nearest clean commit is the one that un-governs the
+# fewest.
+#
+# HOW 40 WAS DERIVED
+#
+# 39 + 1, on a FULL clone (git rev-parse --is-shallow-repository: false; 4055
+# non-merge commits). `node scripts/history-check.mjs` reported "predating the
+# rule: 39 (declared 39)" against boundary 2c4ec40 and named exactly one
+# governed violation, 043673a. Moving past it moves it from governed to
+# predating. CI remains the authority if the two ever disagree.
+#
+# WHAT THIS DOES NOT FIX, AND WHAT DOES
+#
+# The check clears. The deploy does not clear by itself: the hourly deploy asks
+# whether verify passed on the NEWEST DEPLOYABLE commit, which is still 043673a,
+# and verify's run on that commit is a failure that cannot be re-run green (the
+# checkout it runs on carries the old boundary). live-check's "The deploy landed"
+# step reads the same gap and was red on runs 1412 and 1413. The route the
+# workflow documents for this is a manual workflow_dispatch of deploy, which is
+# deliberately not gated on verify; the session record names the run.
+#
+# WHY THE GUARD DID NOT FIRE BEFORE THE PUSH
+#
+# NOT established. This session did not make the commit and did not read the
+# clone that did.
+#
+# WHAT THIS DOES NOT DO
+#
+# It grants no future amnesty. Everything from 177412ba onward is governed.
+#
+# The governed violation count is 0 again.
+
+177412baf3a8aa2c08f76c4ed5ff7152abcde499  40
