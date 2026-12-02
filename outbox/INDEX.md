@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `542f633` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: the lab-red session record checks 043673a against its author's note |
+| `1afa09b` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: the lab-red session record gains the guards result and the deploy route that was not taken |
+| `5d2bf6e` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: move the history boundary a ninth time, 2c4ec40/39 -> 177412ba/40, absorbing 043673a |
+| `3c5b594` | 2026-12-02 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | docs: Candidate E's pipeline verified on the runner (E4(f) PASS on real data, windows hold, history committed, rehearsal 5 of 5, two scheduled runs), what is still unverified with its unblock criteria, a runbook, six follow-ups armed |
 | `965ea47` | 2026-12-01 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, a correction: the sentinel is green on a scheduled run |
 | `e7257e0` | 2026-12-01 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-01 [skip ci] |
 | `e7257e0` | 2026-12-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-01 [skip ci] |
