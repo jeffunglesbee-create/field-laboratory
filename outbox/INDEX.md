@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `54dc02c` | 2026-12-02 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `54dc02c` | 2026-12-02 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `54dc02c` | 2026-12-02 | [sport-vocabulary-2026-12-02T22-55-52-122Z.json](sport-vocabulary-2026-12-02T22-55-52-122Z.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `127461f` | 2026-12-02 | [cc-session-2026-12-01-efl-labels-modelled.md](cc-session-2026-12-01-efl-labels-modelled.md) | outbox: the EFL labels session, closed: the watch dropped the drift-sentinel key |
+| `c8b2d6b` | 2026-12-02 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3ae5397` | 2026-12-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 46895639639 |
 | `d0f9aab` | 2026-12-02 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d7318d9` | 2026-12-02 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-02 [skip ci] |
