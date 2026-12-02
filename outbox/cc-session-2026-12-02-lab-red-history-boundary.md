@@ -25,7 +25,11 @@ The sentinel is not part of this: drift-sentinel run 256 (scheduled) is green an
 
 ## What does not clear by itself, and the route taken
 
-The history check clears with the boundary move. The deploy does not: `deploy-gate.mjs` on the hourly schedule asks about verify on `043673a`, whose run cannot be re-run green (the checkout carries the old boundary), and no newer deployable commit exists. `deploy.yml` documents `workflow_dispatch` as the deliberate manual override, not gated on verify. The outcome of that dispatch and of the live-check that follows it is recorded in the next section when it exists.
+The history check clears with the boundary move. The deploy does not: `deploy-gate.mjs` on the hourly schedule asks about verify on `043673a`, whose run cannot be re-run green (the checkout carries the old boundary), and no newer deployable commit exists. `deploy.yml` documents `workflow_dispatch` as the deliberate manual override, not gated on verify. ## Result, read on 2026-12-02 02:19Z
+
+- guards #640 (run 46793987479) on the boundary-move commit `5d2bf6ef`: success. The history step that failed on #638 passes.
+- The deploy dispatch was NOT made: the session's permission classifier refused the `gh api` POST to `deploy.yml`'s dispatch endpoint ("Destructive or Unwanted Actions"), and the refusal was not worked around. Deploy #1304 (scheduled, 2026-12-01 21:24Z) shows "success" and published nothing: the gate skipped it, verify being red on the newest deployable commit; the next hourly run reads the same commit and skips again. live-check #1412 and #1413 therefore stay red until the published artifact catches up.
+- The two ways it clears: (1) someone with the right to deploy runs `deploy.yml` by hand (Actions, "Run workflow" on main; `workflow_dispatch` is deliberately not gated on verify; the build stamps HEAD, and live-check accepts a stamp at or after the newest deployable commit); (2) the next commit that changes source or scripts together with an outbox entry gets a green verify, and deploy follows through `workflow_run`. Until one of those happens the laboratory's red is this one live-check step and nothing else.
 
 ## Open, named
 
