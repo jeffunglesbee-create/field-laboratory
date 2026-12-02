@@ -40,6 +40,19 @@ gate can leave INERT, collect the forward bundle when every forward league-phase
 - **A process defect, found by the first five dispatches (every one stopped at its first step, before any ESPN read).** After adding one comment line to `uefa-candidate-e-data.yml` (a concurrency group per mode and season) I pushed without rerunning the mutation harness. One mutant's anchor named the lines between that workflow's `permissions` and `concurrency` blocks, so the harness printed `121 of 122 mutations caught, 1 harness errors`, and the data workflow's first step treats that as fatal, on purpose. The harness had been last run before the workflow edit, not after it. **Rule for the rest of this work: rerun the check AND the harness after any edit to a file either reads, before the push.**
 - **A second slip in the same minute:** the commit that fixed it was blocked by the pre-commit guard (staged `scripts/` source with no `outbox/` entry: `check:history` is settled at commit time), my command line filtered the hook's output, the push loop's landing check passed VACUOUSLY (HEAD was already an ancestor of `origin/main`, because nothing had been committed), and I re-dispatched five runs on the unfixed tree. They were cancelled within two minutes; no ESPN read had started. A landing check proves nothing unless a check that HEAD advanced comes first, and a hook's output is never filtered.
 
+## Verified on the runner (read 2026-12-02; the numbers and run ids are in the CC-CMD section "Candidate E: built, verified, and what is still to verify")
+
+- **E4(f) on real data PASSED** (frozen-check run `46474340122`, `5dff8182`): the 252 collected 2026-27 matches equal the frozen bundle on ids, scores and start_time; this was the premise most likely to sink the rule, because a mismatch cannot be repaired by tooling.
+- **The windows hold**: 0 events outside any standard window, all six slugs, 2022-23 and 2025-26 (2190 reads each).
+- **The history is committed** (`07eb3637`) after its own checks passed (n = 396, and ESPN equal to the archive's 2025-26 rows, 531 = 531).
+- **ESPN's forward schedule is the rule's**: 54 / 54 / 36 = 144 matches, first 2026-12-08, last 2027-01-28.
+- **The rehearsal ran all five jobs on a runner** (`46491006801`): E4 (a) to (f) PASS against the real frozen bundle and its pinned sha256, the pinned scorer ran, the independent implementation agreed, every push was a dry run, and nothing leaked to main.
+- **Two scheduled runs** (`46495027439`, `46609828672`) ran the scheduled path to `GATE: WAIT`.
+
+**Still not verified** (Rule 74, details and unblock criteria in the CC-CMD section): the real forward path (after 2027-01-28), the stopped path and the recompute catch-up (never run on a runner; a rehearsal scenario that tampers one frozen score would exercise them, proposed not built), and the schedule's reliability (two of three slots fired, 38 minutes and 2 hours 22 minutes late). **A hazard that is not this work's**: `verify` on main is red from `043673ad` (history-check; another session's commit) until `docs/history-boundary.txt` is moved.
+
+Six follow-ups are armed (`send_later`): 2026-12-05, 2026-12-09, 2027-01-29, 2027-02-03, 2027-02-10, 2027-02-15; their ids are in the CC-CMD.
+
 ## NOT verified here, and how each is verified (Rule 74): everything that needs ESPN
 
 The sandbox cannot reach ESPN; every number below comes from a runner.
@@ -50,4 +63,4 @@ The sandbox cannot reach ESPN; every number below comes from a runner.
 - **The whole pipeline, jobs and wiring**: `uefa-candidate-e-rehearsal.yml` dispatch, after the history is committed.
 - **The real forward path** (collect, E4 against the real frozen bundle's sha256 with real forward scores, score, commit, recompute): cannot run before the last league-phase matchday (UEFA calendar, to be read from `progress` with lookahead). Blocked until then; the rehearsal is its proxy and says so.
 
-Verdict of the build so far: unit and wiring level only. Nothing in this file claims the live path works.
+Verdict of the build as of 2026-12-02: built, unit-tested and mutation-tested, and rehearsed end to end on a runner with the real history and the real frozen bundle. The REAL forward verdict has not been produced and cannot be before 2027-01-28; nothing in this file claims it.
