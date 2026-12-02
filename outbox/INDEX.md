@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d7318d9` | 2026-12-02 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `d7318d9` | 2026-12-02 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `d7318d9` | 2026-12-02 | [sport-vocabulary-2026-12-02T10-35-53-098Z.json](sport-vocabulary-2026-12-02T10-35-53-098Z.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
+| `648d484` | 2026-12-02 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-02T03:31 [skip ci] |
 | `542f633` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: the lab-red session record checks 043673a against its author's note |
 | `1afa09b` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: the lab-red session record gains the guards result and the deploy route that was not taken |
 | `5d2bf6e` | 2026-12-02 | [cc-session-2026-12-02-lab-red-history-boundary.md](cc-session-2026-12-02-lab-red-history-boundary.md) | docs: move the history boundary a ninth time, 2c4ec40/39 -> 177412ba/40, absorbing 043673a |
