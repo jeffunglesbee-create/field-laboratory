@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-02T03:31:58.036Z",
+  "at": "2026-12-03T08:13:51.170Z",
   "method": "table-v2: ppg + 0.25*gdpg + 0.10*gfpg, home +0.42, scale 1.14, draw 0.27 for every match",
   "join": {
     "resolved": 20,
@@ -14,42 +14,42 @@
     {
       "subject": "epl-fixture-124",
       "provenance": "Modelled",
-      "value": "0.580776/0.270000/0.149224"
+      "value": "0.599598/0.270000/0.130402"
     },
     {
       "subject": "epl-fixture-126",
       "provenance": "Modelled",
-      "value": "0.520394/0.270000/0.209606"
+      "value": "0.514122/0.270000/0.215878"
     },
     {
       "subject": "epl-fixture-127",
       "provenance": "Modelled",
-      "value": "0.621589/0.270000/0.108411"
+      "value": "0.633630/0.270000/0.096370"
     },
     {
       "subject": "epl-fixture-128",
       "provenance": "Modelled",
-      "value": "0.477787/0.270000/0.252213"
+      "value": "0.519216/0.270000/0.210784"
     },
     {
       "subject": "epl-fixture-121",
       "provenance": "Modelled",
-      "value": "0.406048/0.270000/0.323952"
+      "value": "0.450914/0.270000/0.279086"
     },
     {
       "subject": "epl-fixture-122",
       "provenance": "Modelled",
-      "value": "0.374203/0.270000/0.355797"
+      "value": "0.378663/0.270000/0.351337"
     },
     {
       "subject": "epl-fixture-123",
       "provenance": "Modelled",
-      "value": "0.328965/0.270000/0.401035"
+      "value": "0.336856/0.270000/0.393144"
     },
     {
       "subject": "epl-fixture-129",
       "provenance": "Modelled",
-      "value": "0.556945/0.270000/0.173055"
+      "value": "0.579739/0.270000/0.150261"
     },
     {
       "subject": "epl-fixture-130",
