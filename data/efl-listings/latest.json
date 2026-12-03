@@ -1,9 +1,9 @@
 {
- "capturedAt": "2026-12-01T17:22:03.840Z",
+ "capturedAt": "2026-12-03T10:47:25.168Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 56,
+   "declaredTotal": 66,
    "events": [
     {
      "title": "Sheffield United vs. West Ham United",
@@ -20,6 +20,13 @@
      "upcoming": true
     },
     {
+     "title": "Bristol City vs. Swansea City",
+     "home": "Bristol City",
+     "away": "Swansea City",
+     "streamStart": "2026-12-05T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
      "title": "Bolton Wanderers vs. Blackburn Rovers",
      "home": "Bolton Wanderers",
      "away": "Blackburn Rovers",
@@ -27,10 +34,17 @@
      "upcoming": true
     },
     {
-     "title": "Bristol City vs. Swansea City",
-     "home": "Bristol City",
-     "away": "Swansea City",
-     "streamStart": "2026-12-05T11:50:00.000Z",
+     "title": "Norwich City vs. Wrexham",
+     "home": "Norwich City",
+     "away": "Wrexham",
+     "streamStart": "2026-12-05T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wolves vs. Southampton",
+     "home": "Wolves",
+     "away": "Southampton",
+     "streamStart": "2026-12-05T14:00:00.000Z",
      "upcoming": true
     },
     {
@@ -44,20 +58,6 @@
      "title": "Stoke City vs. Queens Park Rangers",
      "home": "Stoke City",
      "away": "Queens Park Rangers",
-     "streamStart": "2026-12-05T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wolves vs. Southampton",
-     "home": "Wolves",
-     "away": "Southampton",
-     "streamStart": "2026-12-05T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Norwich City vs. Wrexham",
-     "home": "Norwich City",
-     "away": "Wrexham",
      "streamStart": "2026-12-05T14:00:00.000Z",
      "upcoming": true
     },
@@ -639,16 +639,16 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Lionel Messi’s contract gives Inter Miami two chances at elusive back-to-back MLS titles",
-      "Cristiano Ronaldo misses his son’s first Al-Nassr senior training session for one simple reason",
-      "How to watch Inter Milan vs Genoa match in the USA: Live stream and TV for 2026-27 Coppa Italia",
-      "Lionel Messi closes 2026 with 41 goals despite Inter Miami’s MLS heartbreak: When will he play again?",
-      "Lionel Messi’s 2016-17 record and Cristiano Ronaldo’s Juventus peak both fall short of Raphinha’s latest feat as Barcelona ace sparks Ballon d’Or talk",
-      "Cristiano Ronaldo could eventually get chance to play with his son as Al-Nassr considers major project",
-      "Is Christian Pulisic playing today? Confirmed lineups for Cagliari vs AC Milan in 2026-27 Serie A match",
-      "Cristiano Ronaldo and his son cannot play together for Al-Nassr yet as one detail blocks senior debut",
-      "Neymar reportedly reaches 500 career goals with stunning free-kick strike, but there’s a catch in his remarkable scoring record",
-      "How to watch Benfica vs Famalicao match in the USA: Live stream and TV for 2026-27 Primeira Liga",
+      "Raphinha matches Lionel Messi’s historic LaLiga start but remains far from Cristiano Ronaldo’s mark",
+      "Lamine Yamal leads Barcelona to a 2-1 win vs Atletico Madrid at the 2026-27 LaLiga season",
+      "Vinicius Junior reaches 130 goals for Real Madrid: How far is he from Cristiano Ronaldo’s record?",
+      "Cristiano Ronaldo joining Lionel Messi at Carlos Tevez’s farewell looks less likely after Al Nassr’s reported stance",
+      "Barcelona vs Atletico Madrid: Confirmed lineups for the 2026-27 LaLiga match",
+      "Cristiano Ronaldo’s transfer plans hit another roadblock as Al-Nassr could be blocked from signing expensive stars under new financial limits",
+      "Brentford vs Arsenal: Confirmed lineups for the 2026-27 Premier League match",
+      "Newcastle vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
+      "Chelsea vs Crystal Palace: Confirmed lineups for the 2026-27 Premier League match",
+      "Liverpool vs Sunderland: Confirmed lineups for the 2026-27 Premier League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -766,16 +766,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Lionel Messi’s contract gives Inter Miami two chances at elusive back-to-back MLS titles",
-      "Cristiano Ronaldo misses his son’s first Al-Nassr senior training session for one simple reason",
-      "How to watch Inter Milan vs Genoa match in the USA: Live stream and TV for 2026-27 Coppa Italia",
-      "Lionel Messi closes 2026 with 41 goals despite Inter Miami’s MLS heartbreak: When will he play again?",
-      "Lionel Messi’s 2016-17 record and Cristiano Ronaldo’s Juventus peak both fall short of Raphinha’s latest feat as Barcelona ace sparks Ballon d’Or talk",
-      "Cristiano Ronaldo could eventually get chance to play with his son as Al-Nassr considers major project",
-      "Is Christian Pulisic playing today? Confirmed lineups for Cagliari vs AC Milan in 2026-27 Serie A match",
-      "Cristiano Ronaldo and his son cannot play together for Al-Nassr yet as one detail blocks senior debut",
-      "Neymar reportedly reaches 500 career goals with stunning free-kick strike, but there’s a catch in his remarkable scoring record",
-      "How to watch Benfica vs Famalicao match in the USA: Live stream and TV for 2026-27 Primeira Liga",
+      "Raphinha matches Lionel Messi’s historic LaLiga start but remains far from Cristiano Ronaldo’s mark",
+      "Lamine Yamal leads Barcelona to a 2-1 win vs Atletico Madrid at the 2026-27 LaLiga season",
+      "Vinicius Junior reaches 130 goals for Real Madrid: How far is he from Cristiano Ronaldo’s record?",
+      "Cristiano Ronaldo joining Lionel Messi at Carlos Tevez’s farewell looks less likely after Al Nassr’s reported stance",
+      "Barcelona vs Atletico Madrid: Confirmed lineups for the 2026-27 LaLiga match",
+      "Cristiano Ronaldo’s transfer plans hit another roadblock as Al-Nassr could be blocked from signing expensive stars under new financial limits",
+      "Brentford vs Arsenal: Confirmed lineups for the 2026-27 Premier League match",
+      "Newcastle vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
+      "Chelsea vs Crystal Palace: Confirmed lineups for the 2026-27 Premier League match",
+      "Liverpool vs Sunderland: Confirmed lineups for the 2026-27 Premier League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -783,10 +783,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
-      "With his contract running through 2028 and MLS moving to a new calendar, Lionel Messi has two opportunities to lead Inter Miami to the back-to-back titles no club has won since 2012.",
-      "However, the first session did not produce the family moment many had anticipated. While the 16-year-old took part in outdoor training with the senior players, photographs from Al-Nassr's facilities revealed that his famous father was nowhere to be seen on the pitch.",
-      "Here are all of the details of where you can watch Inter Milan vs Genoa for the 2026-27 Coppa Italia on US television and via legal streaming.",
-      "While Cristiano Ronaldo and Lionel Messi established extraordinary standards during their respective careers, the Brazilian is putting together a campaign that could give even their best numbers a serious challenge.",
+      "Raphinha scored a penalty in Barcelona's win over Atletico Madrid to reach 19 LaLiga goals in 14 matches, matching Lionel Messi's 2012-13 start while staying short of Cristiano Ronaldo's pace.",
+      "Vinicius Junior reached 130 goals for Real Madrid, tying Michel as the club's 12th-highest scorer, though he remains 320 short of Cristiano Ronaldo's record of 450.",
+      "Cristiano Ronaldo's chances of attending Carlos Tevez's farewell alongside Lionel Messi look slim, as Al Nassr's Saudi Super Cup semifinal on Dec. 20 lands in the middle of a packed calendar.",
+      "Barcelona and Atletico Madrid meet at the Camp Nou in a rescheduled Matchday 23 clash, a top-two showdown brought forward because both clubs will play the Spanish Super Cup in Istanbul in February.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -893,16 +893,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Lionel Messi’s contract gives Inter Miami two chances at elusive back-to-back MLS titles",
-      "Cristiano Ronaldo misses his son’s first Al-Nassr senior training session for one simple reason",
-      "How to watch Inter Milan vs Genoa match in the USA: Live stream and TV for 2026-27 Coppa Italia",
-      "Lionel Messi closes 2026 with 41 goals despite Inter Miami’s MLS heartbreak: When will he play again?",
-      "Lionel Messi’s 2016-17 record and Cristiano Ronaldo’s Juventus peak both fall short of Raphinha’s latest feat as Barcelona ace sparks Ballon d’Or talk",
-      "Cristiano Ronaldo could eventually get chance to play with his son as Al-Nassr considers major project",
-      "Is Christian Pulisic playing today? Confirmed lineups for Cagliari vs AC Milan in 2026-27 Serie A match",
-      "Cristiano Ronaldo and his son cannot play together for Al-Nassr yet as one detail blocks senior debut",
-      "Neymar reportedly reaches 500 career goals with stunning free-kick strike, but there’s a catch in his remarkable scoring record",
-      "How to watch Benfica vs Famalicao match in the USA: Live stream and TV for 2026-27 Primeira Liga",
+      "Raphinha matches Lionel Messi’s historic LaLiga start but remains far from Cristiano Ronaldo’s mark",
+      "Lamine Yamal leads Barcelona to a 2-1 win vs Atletico Madrid at the 2026-27 LaLiga season",
+      "Vinicius Junior reaches 130 goals for Real Madrid: How far is he from Cristiano Ronaldo’s record?",
+      "Cristiano Ronaldo joining Lionel Messi at Carlos Tevez’s farewell looks less likely after Al Nassr’s reported stance",
+      "Barcelona vs Atletico Madrid: Confirmed lineups for the 2026-27 LaLiga match",
+      "Cristiano Ronaldo’s transfer plans hit another roadblock as Al-Nassr could be blocked from signing expensive stars under new financial limits",
+      "Brentford vs Arsenal: Confirmed lineups for the 2026-27 Premier League match",
+      "Newcastle vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
+      "Chelsea vs Crystal Palace: Confirmed lineups for the 2026-27 Premier League match",
+      "Liverpool vs Sunderland: Confirmed lineups for the 2026-27 Premier League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -910,10 +910,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
-      "However, the first session did not produce the family moment many had anticipated. While the 16-year-old took part in outdoor training with the senior players, photographs from Al-Nassr's facilities revealed that his famous father was nowhere to be seen on the pitch.",
-      "Here are all of the details of where you can watch Inter Milan vs Genoa for the 2026-27 Coppa Italia on US television and via legal streaming.",
-      "While Cristiano Ronaldo and Lionel Messi established extraordinary standards during their respective careers, the Brazilian is putting together a campaign that could give even their best numbers a serious challenge.",
-      "At 39, the Argentine superstar continued to demonstrate his ability to influence matches, although the final weeks of 2026 brought an abrupt end to his hopes of collecting more silverware.",
+      "Raphinha scored a penalty in Barcelona's win over Atletico Madrid to reach 19 LaLiga goals in 14 matches, matching Lionel Messi's 2012-13 start while staying short of Cristiano Ronaldo's pace.",
+      "Vinicius Junior reached 130 goals for Real Madrid, tying Michel as the club's 12th-highest scorer, though he remains 320 short of Cristiano Ronaldo's record of 450.",
+      "Cristiano Ronaldo's chances of attending Carlos Tevez's farewell alongside Lionel Messi look slim, as Al Nassr's Saudi Super Cup semifinal on Dec. 20 lands in the middle of a packed calendar.",
+      "Barcelona and Atletico Madrid meet at the Camp Nou in a rescheduled Matchday 23 clash, a top-two showdown brought forward because both clubs will play the Spanish Super Cup in Istanbul in February.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -1070,318 +1070,40 @@
      "away": "Middlesbrough",
      "time": "3:00 pm",
      "tv": "Paramount+"
+    },
+    {
+     "date": "Wednesday, December 9, 2026",
+     "home": "Lincoln City",
+     "away": "Stoke City",
+     "time": "2:45 pm",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Wednesday, December 9, 2026",
+     "home": "Derby County",
+     "away": "Bristol City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Wednesday, December 9, 2026",
+     "home": "Preston North End",
+     "away": "Portsmouth",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Wednesday, December 9, 2026",
+     "home": "Southampton",
+     "away": "Burnley",
+     "time": "3:00 pm",
+     "tv": "Paramount+"
     }
    ]
   },
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-01T15:00:00Z",
-     "stop": "2026-12-01T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-01T17:00:00Z",
-     "stop": "2026-12-01T19:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-01T19:00:00Z",
-     "stop": "2026-12-01T20:00:00Z",
-     "title": "Best of Morning Footy",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-01T20:00:00Z",
-     "stop": "2026-12-01T22:00:00Z",
-     "title": "Coppa Italia Frecciarossa: Internazionale vs Genoa",
-     "desc": "Round of 16.",
-     "competition": "Coppa Italia Frecciarossa",
-     "home": "Internazionale",
-     "away": "Genoa"
-    },
-    {
-     "start": "2026-12-01T22:00:00Z",
-     "stop": "2026-12-02T00:00:00Z",
-     "title": "2026 CONCACAF W Championship: Canada vs. Mexico",
-     "desc": "First Semiinal.",
-     "competition": "2026 CONCACAF W Championship",
-     "home": "Canada",
-     "away": "Mexico"
-    },
-    {
-     "start": "2026-12-02T00:00:00Z",
-     "stop": "2026-12-02T01:30:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T01:30:00Z",
-     "stop": "2026-12-02T03:30:00Z",
-     "title": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T03:30:00Z",
-     "stop": "2026-12-02T04:30:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T04:30:00Z",
-     "stop": "2026-12-02T05:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T05:30:00Z",
-     "stop": "2026-12-02T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T06:00:00Z",
-     "stop": "2026-12-02T07:00:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T07:00:00Z",
-     "stop": "2026-12-02T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T08:00:00Z",
-     "stop": "2026-12-02T09:00:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T09:00:00Z",
-     "stop": "2026-12-02T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T10:00:00Z",
-     "stop": "2026-12-02T11:00:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T11:00:00Z",
-     "stop": "2026-12-02T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T12:00:00Z",
-     "stop": "2026-12-02T13:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T13:00:00Z",
-     "stop": "2026-12-02T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T15:00:00Z",
-     "stop": "2026-12-02T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T17:00:00Z",
-     "stop": "2026-12-02T17:30:00Z",
-     "title": "Best of Morning Footy",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T17:30:00Z",
-     "stop": "2026-12-02T18:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T18:00:00Z",
-     "stop": "2026-12-02T20:00:00Z",
-     "title": "2026 CONCACAF W Championship: El Salvador vs. Costa Rica",
-     "desc": "Play-in.",
-     "competition": "2026 CONCACAF W Championship",
-     "home": "El Salvador",
-     "away": "Costa Rica"
-    },
-    {
-     "start": "2026-12-02T20:00:00Z",
-     "stop": "2026-12-02T22:00:00Z",
-     "title": "Coppa Italia Frecciarossa: Como vs Cremonese",
-     "desc": "Round of 16.",
-     "competition": "Coppa Italia Frecciarossa",
-     "home": "Como",
-     "away": "Cremonese"
-    },
-    {
-     "start": "2026-12-02T22:00:00Z",
-     "stop": "2026-12-02T23:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T23:00:00Z",
-     "stop": "2026-12-02T23:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T23:30:00Z",
-     "stop": "2026-12-03T00:00:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T00:00:00Z",
-     "stop": "2026-12-03T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T01:00:00Z",
-     "stop": "2026-12-03T03:00:00Z",
-     "title": "CONCACAF Central American Cup: Cartaginés vs Alajuelense",
-     "desc": "Final, 1st Leg.",
-     "competition": "CONCACAF Central American Cup",
-     "home": "Cartaginés",
-     "away": "Alajuelense"
-    },
-    {
-     "start": "2026-12-03T03:00:00Z",
-     "stop": "2026-12-03T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T04:00:00Z",
-     "stop": "2026-12-03T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T05:00:00Z",
-     "stop": "2026-12-03T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T06:00:00Z",
-     "stop": "2026-12-03T07:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T07:00:00Z",
-     "stop": "2026-12-03T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-03T08:00:00Z",
-     "stop": "2026-12-03T09:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-03T09:00:00Z",
      "stop": "2026-12-03T10:00:00Z",
@@ -1606,6 +1328,312 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-04T15:00:00Z",
+     "stop": "2026-12-04T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T17:00:00Z",
+     "stop": "2026-12-04T19:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T19:00:00Z",
+     "stop": "2026-12-04T20:00:00Z",
+     "title": "Best of Morning Footy",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T20:00:00Z",
+     "stop": "2026-12-04T22:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T22:00:00Z",
+     "stop": "2026-12-04T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-04T23:00:00Z",
+     "stop": "2026-12-05T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T00:00:00Z",
+     "stop": "2026-12-05T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T01:00:00Z",
+     "stop": "2026-12-05T03:00:00Z",
+     "title": "Women's Friendlies: Spain vs Chile",
+     "desc": "From Estadio Reino de León in Castile and León, Spain.",
+     "competition": "Women's Friendlies",
+     "home": "Spain",
+     "away": "Chile"
+    },
+    {
+     "start": "2026-12-05T03:00:00Z",
+     "stop": "2026-12-05T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T04:00:00Z",
+     "stop": "2026-12-05T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T05:00:00Z",
+     "stop": "2026-12-05T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T06:00:00Z",
+     "stop": "2026-12-05T07:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T07:00:00Z",
+     "stop": "2026-12-05T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T08:00:00Z",
+     "stop": "2026-12-05T09:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T09:00:00Z",
+     "stop": "2026-12-05T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T10:00:00Z",
+     "stop": "2026-12-05T11:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T11:00:00Z",
+     "stop": "2026-12-05T11:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T11:30:00Z",
+     "stop": "2026-12-05T12:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T12:30:00Z",
+     "stop": "2026-12-05T14:30:00Z",
+     "title": "Sky Bet Championship: Middlesbrough vs Derby County",
+     "desc": "From Riverside Stadium in Middlesbrough, North Yorkshire, England.",
+     "competition": "Sky Bet Championship",
+     "home": "Middlesbrough",
+     "away": "Derby County"
+    },
+    {
+     "start": "2026-12-05T14:30:00Z",
+     "stop": "2026-12-05T15:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T15:00:00Z",
+     "stop": "2026-12-05T17:00:00Z",
+     "title": "Sky Bet Championship: Wolverhampton Wanderers vs Southampton",
+     "desc": "From Molineux Stadium in Wolverhampton, West Midlands, England.",
+     "competition": "Sky Bet Championship",
+     "home": "Wolverhampton Wanderers",
+     "away": "Southampton"
+    },
+    {
+     "start": "2026-12-05T17:00:00Z",
+     "stop": "2026-12-05T19:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T19:30:00Z",
+     "stop": "2026-12-05T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T20:00:00Z",
+     "stop": "2026-12-05T22:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T22:00:00Z",
+     "stop": "2026-12-05T23:30:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-05T23:30:00Z",
+     "stop": "2026-12-06T01:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T01:30:00Z",
+     "stop": "2026-12-06T02:30:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T02:30:00Z",
+     "stop": "2026-12-06T03:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T03:30:00Z",
+     "stop": "2026-12-06T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T04:00:00Z",
+     "stop": "2026-12-06T05:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T05:00:00Z",
+     "stop": "2026-12-06T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T06:00:00Z",
+     "stop": "2026-12-06T07:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T07:00:00Z",
+     "stop": "2026-12-06T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-06T08:00:00Z",
+     "stop": "2026-12-06T09:00:00Z",
+     "title": "CBS Sports Golazo Matchnight",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1613,8 +1641,38 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-01T17:00:00.000Z",
-     "stop": "2026-12-01T19:00:00.000Z",
+     "start": "2026-12-03T10:00:00.000Z",
+     "stop": "2026-12-03T11:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "Concacaf W Championship -- USA vs. Jamaica",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "Concacaf W Championship -- USA",
+     "away": "Jamaica"
+    },
+    {
+     "start": "2026-12-03T11:00:00.000Z",
+     "stop": "2026-12-03T12:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T12:00:00.000Z",
+     "stop": "2026-12-03T13:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T13:00:00.000Z",
+     "stop": "2026-12-03T15:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1623,8 +1681,28 @@
      "away": null
     },
     {
-     "start": "2026-12-01T19:00:00.000Z",
-     "stop": "2026-12-01T20:00:00.000Z",
+     "start": "2026-12-03T15:00:00.000Z",
+     "stop": "2026-12-03T17:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T17:00:00.000Z",
+     "stop": "2026-12-03T19:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-03T19:00:00.000Z",
+     "stop": "2026-12-03T20:00:00.000Z",
      "title": "Best of Morning Footy",
      "episode": "Best of Morning Footy",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
@@ -1633,58 +1711,18 @@
      "away": null
     },
     {
-     "start": "2026-12-01T20:00:00.000Z",
-     "stop": "2026-12-01T22:00:00.000Z",
-     "title": "Coppa Italia",
-     "episode": "Internazionale vs. Genoa",
+     "start": "2026-12-03T20:00:00.000Z",
+     "stop": "2026-12-03T22:00:00.000Z",
+     "title": "Coppa Italia Soccer",
+     "episode": "Juventus vs. Sassuolo",
      "desc": "Round of 16.",
-     "competition": "Coppa Italia",
-     "home": "Internazionale",
-     "away": "Genoa"
+     "competition": "Coppa Italia Soccer",
+     "home": "Juventus",
+     "away": "Sassuolo"
     },
     {
-     "start": "2026-12-01T22:00:00.000Z",
-     "stop": "2026-12-02T00:00:00.000Z",
-     "title": "2026 CONCACAF W Championship",
-     "episode": "Canada vs. Mexico",
-     "desc": "First Semiinal.",
-     "competition": "2026 CONCACAF W Championship",
-     "home": "Canada",
-     "away": "Mexico"
-    },
-    {
-     "start": "2026-12-02T00:00:00.000Z",
-     "stop": "2026-12-02T01:30:00.000Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "episode": "CBS Sports Golazo Matchnight",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T01:30:00.000Z",
-     "stop": "2026-12-02T03:30:00.000Z",
-     "title": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
-     "episode": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
-     "desc": "Every move and touch from a star USA player during the Concacaf W Championship.",
-     "competition": "Concacaf W Championship Semifinals USA vs. Jamaica Star Cam",
-     "home": "Concacaf W Championship Semifinals USA",
-     "away": "Jamaica Star Cam"
-    },
-    {
-     "start": "2026-12-02T03:30:00.000Z",
-     "stop": "2026-12-02T04:30:00.000Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "episode": "CBS Sports Golazo Matchnight",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T04:30:00.000Z",
-     "stop": "2026-12-02T05:30:00.000Z",
+     "start": "2026-12-03T22:00:00.000Z",
+     "stop": "2026-12-03T23:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1693,21 +1731,11 @@
      "away": null
     },
     {
-     "start": "2026-12-02T05:30:00.000Z",
-     "stop": "2026-12-02T06:00:00.000Z",
+     "start": "2026-12-03T23:00:00.000Z",
+     "stop": "2026-12-04T00:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-02T06:00:00.000Z",
-     "stop": "2026-12-02T07:00:00.000Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "episode": "CBS Sports Golazo Matchnight",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
