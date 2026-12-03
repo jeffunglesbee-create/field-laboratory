@@ -268,9 +268,15 @@ jobs:
           fi
           git commit -q -F "$RUNNER_TEMP/msg.txt"
           if [ "$REHEARSAL" = "true" ]; then
-            git push --dry-run origin HEAD:main
-            echo "sha=" >> "$GITHUB_OUTPUT"
-            exit 0
+            for i in 1 2 3 4; do
+              if git pull --rebase origin main && git push --dry-run origin HEAD:main; then
+                echo "sha=" >> "$GITHUB_OUTPUT"
+                exit 0
+              fi
+              sleep $((i * 5))
+            done
+            echo "rehearsal push (a dry run) failed after 4 attempts"
+            exit 1
           fi
           for i in 1 2 3 4; do
             if git pull --rebase origin main && git push origin HEAD:main; then
@@ -374,7 +380,12 @@ jobs:
           } > "$RUNNER_TEMP/msg.txt"
           git commit -q -F "$RUNNER_TEMP/msg.txt"
           if [ "$REHEARSAL" = "true" ]; then
-            git push --dry-run origin HEAD:main
+            PUSHED=no
+            for i in 1 2 3 4; do
+              if git pull --rebase origin main && git push --dry-run origin HEAD:main; then PUSHED=yes; break; fi
+              sleep $((i * 5))
+            done
+            [ "$PUSHED" = "yes" ] || { echo "rehearsal push (a dry run) failed after 4 attempts"; exit 1; }
           else
             for i in 1 2 3 4; do
               if git pull --rebase origin main && git push origin HEAD:main; then break; fi

@@ -472,7 +472,9 @@ const yamlProblems = text => {
   check('pipeline: gate, score and recompute hold contents: read, commit and record hold contents: write, and nothing else is granted', perm('gate') === 'none' && perm('score') === 'read' && perm('recompute') === 'read' && perm('commit') === 'write' && perm('record') === 'write' && /^permissions:\n {2}contents: read$/m.test(pl) && !/(actions|id-token|pull-requests|packages|issues): write/.test(pl))
   check('pipeline: no repository script runs with the write credential (the commit and record jobs have no node, npm or scripts/ invocation)', ['commit', 'record'].every(j => !/\bnode\b|\bnpm\b|scripts\//.test(jobs[j])) && ['gate', 'score', 'recompute'].every(j => !/git push/.test(jobs[j])))
   const pushSteps = Object.entries(jobs).flatMap(([j, t]) => stepsOf(t).filter(s => /git push/.test(s)).map(s => ({ j, s })))
-  check('pipeline: every step that can push to main first branches on REHEARSAL and pushes --dry-run there; the real push comes after that branch', pushSteps.length === 2 && pushSteps.every(({ s }) => { const dry = s.indexOf('git push --dry-run origin HEAD:main'); const real = s.indexOf('git push origin HEAD:main'); return dry > 0 && real > dry && /if \[ "\$REHEARSAL" = "true" \]; then\n\s+git push --dry-run origin HEAD:main/.test(s) && /REHEARSAL: \$\{\{ inputs\.rehearsal \}\}/.test(s) }), `${pushSteps.length} push steps`)
+  check('pipeline: every step that can push to main first branches on REHEARSAL and pushes --dry-run there, as the real loop does (pull --rebase first); the real push comes after that branch', pushSteps.length === 2 && pushSteps.every(({ s }) => { const dry = s.indexOf('git push --dry-run origin HEAD:main'); const real = s.indexOf('git push origin HEAD:main'); return dry > 0 && real > dry && /if \[ "\$REHEARSAL" = "true" \]; then\n\s+(PUSHED=no\n\s+)?for i in 1 2 3 4; do\n\s+if git pull --rebase origin main && git push --dry-run origin HEAD:main; then/.test(s) && /REHEARSAL: \$\{\{ inputs\.rehearsal \}\}/.test(s) }), `${pushSteps.length} push steps`)
+  // Found 2026-12-03: a rehearsal's bare `git push --dry-run` was rejected (non-fast-forward) after three commits landed on main during the run. The rehearsal must take the real loop's sequence; --dry-run is the ONLY difference.
+  check('pipeline: in both jobs that push, the rehearsal\'s loop condition is the real loop\'s condition with --dry-run as the only difference (the same `git pull --rebase origin main` first)', pushSteps.length === 2 && pushSteps.every(({ s }) => { const c = s.match(/if git pull --rebase origin main && git push (?:--dry-run )?origin HEAD:main; then/g) ?? []; return c.length === 2 && c[0].includes('--dry-run') && !c[1].includes('--dry-run') && c[0].replace(' --dry-run', '') === c[1] }))
   check('pipeline: a rehearsal says in the step summary, BEFORE the scorer\'s log, that its verdict is not a result', /if \[ "\$REHEARSAL" = "true" \]; then echo "### REHEARSAL, NOT A RESULT: the forward scores of this run are SYNTHETIC/.test(jobs.score) && jobs.score.indexOf('REHEARSAL, NOT A RESULT') < jobs.score.indexOf('cat "$RUNNER_TEMP/score/score.log"') && /REHEARSAL: \$\{\{ inputs\.rehearsal \}\}/.test(jobs.score))
   check('pipeline: the verdict is committed once (the commit step refuses an existing forward bundle or result) and the recomputation record the same', /already exists: a verdict is committed once/.test(jobs.commit) && /\[ ! -e "\$REC" \]/.test(jobs.record))
   check('pipeline: the record job\'s push-retry loop is followed by a check that the push LANDED (a loop whose last command is a sleep exits 0 when every attempt failed), and the commit job\'s loop fails the step after four attempts',
@@ -506,6 +508,62 @@ const yamlProblems = text => {
   const skip = '[skip' + ' ci]', skip2 = '[ci' + ' skip]'
   check('no workflow of these four carries the CI skip directive anywhere, comments included (it would suppress the very runs that deliver the evidence)', ['uefa-candidate-e-pipeline.yml', 'uefa-candidate-e-gate.yml', 'uefa-candidate-e-rehearsal.yml', 'uefa-candidate-e-data.yml'].every(f => { const t = workflow(f).toLowerCase(); return !t.includes(skip) && !t.includes(skip2) && !/\[(skip|no) (ci|actions)\]|\[actions skip\]/.test(t) }))
   check('the old manual-dispatch rule holds in text: the gate file says a dispatch never scores, and its dispatch cannot reach the collection or score steps (they are conditioned on the schedule event)', /never scores/.test(workflow('uefa-candidate-e-gate.yml')) && /github\.event_name == 'schedule'/.test(jobs.gate) && /github\.event_name == 'schedule'/.test(jobs.score))
+}
+
+// ---- G. the rehearsal's push, EXECUTED ------------------------------------------------------------------------------------------------------------------------------
+// Found 2026-12-03 (the normal-scenario re-run, run 47161628469): the rehearsal's bare `git push --dry-run origin HEAD:main` was REJECTED as non-fast-forward, because three commits landed on main during the ~9 minutes between the run's
+// checkout and its commit job. The real push loop runs `git pull --rebase origin main` first and would have survived. The first rehearsal and the stop-scenario run passed only because main did not move during them (n = 2, a race).
+// The two rehearsal pushes (the commit job's and the record job's) are cut out of the workflow's OWN text and run under bash against a local bare repository that moves, so the text that failed on a runner is the text executed here; the
+// old bare text is the negative control (it must fail on a moved origin, or this section could not have caught the defect). Nothing here touches GitHub or the tracked tree: origin is a bare repository under the check's temp directory,
+// git reads no user or system configuration, and `sleep` is a no-op on the PATH so the retries cost nothing.
+{
+  const pl = code(workflow('uefa-candidate-e-pipeline.yml'))
+  const jobs = jobsOf(pl)
+  const scriptOf = step => { const m = /\n( +)run: \|\n([\s\S]*)$/.exec(step); if (m === null) throw new Error('a push step with no run block'); return m[2].split('\n').map(l => l.slice(m[1].length + 2)).join('\n') }
+  const COMMIT = 'git commit -q -F "$RUNNER_TEMP/msg.txt"\n'
+  const tailOf = j => { const s = scriptOf(stepsOf(jobs[j]).find(t => /git push/.test(t))); const i = s.indexOf(COMMIT); if (i < 0) throw new Error(`${j}: no git commit line`); return s.slice(i + COMMIT.length) }
+  const commitTail = tailOf('commit')
+  const recordTail = tailOf('record').split("jq -e '.agrees")[0]
+  // The text of the commit job's rehearsal branch BEFORE the fix (a bare dry-run push), kept as the negative control.
+  const OLD_BARE = 'if [ "$REHEARSAL" = "true" ]; then\n  git push --dry-run origin HEAD:main\n  echo "sha=" >> "$GITHUB_OUTPUT"\n  exit 0\nfi\n'
+  const env0 = { ...process.env, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_AUTHOR_NAME: 'check', GIT_AUTHOR_EMAIL: 'check@example.invalid', GIT_COMMITTER_NAME: 'check', GIT_COMMITTER_EMAIL: 'check@example.invalid', GIT_TERMINAL_PROMPT: '0' }
+  const run = (cmd, args, cwd, env = env0) => { const r = spawnSync(cmd, args, { cwd, encoding: 'utf8', env }); if (r.error) throw r.error; return r }
+  const git = (cwd, ...args) => { const r = run('git', args, cwd); if (r.status !== 0) throw new Error(`git ${args.join(' ')} -> ${r.status}: ${r.stderr}`); return r.stdout.trim() }
+  const fx = fs.mkdtempSync(path.join(tmp, 'push-'))
+  const origin = path.join(fx, 'origin.git'), seed = path.join(fx, 'seed')
+  git(fx, 'init', '-q', '--bare', '-b', 'main', origin)
+  git(fx, 'clone', '-q', origin, seed)
+  git(seed, 'checkout', '-q', '-B', 'main')
+  fs.writeFileSync(path.join(seed, 'base.txt'), 'base\n'); git(seed, 'add', 'base.txt'); git(seed, 'commit', '-q', '-m', 'base'); git(seed, 'push', '-q', 'origin', 'main')
+  const bin = path.join(fx, 'bin'); fs.mkdirSync(bin); fs.writeFileSync(path.join(bin, 'sleep'), '#!/bin/sh\nexit 0\n', { mode: 0o755 })
+  let n = 0
+  /** A runner's checkout with its rehearsal commit, optionally with main moving after the checkout (as on 2026-12-03), a detached HEAD (the record job checks out a SHA), or an unreachable origin. */
+  const tryPush = (tail, { moved = false, unreachable = false, detached = false } = {}) => {
+    const dir = path.join(fx, `runner-${++n}`)
+    git(fx, 'clone', '-q', origin, dir)
+    if (detached) git(dir, 'checkout', '-q', '--detach')
+    // Each scenario must be independent of the damage an earlier one did (a mutant that really pushes leaves its commit on origin): unique file names, a recursive mkdir, and the seed is reset to origin before it moves main.
+    fs.mkdirSync(path.join(dir, 'outbox'), { recursive: true }); fs.writeFileSync(path.join(dir, 'outbox', `rehearsal-${n}.txt`), 'x\n'); git(dir, 'add', `outbox/rehearsal-${n}.txt`); git(dir, 'commit', '-q', '-m', `rehearsal commit ${n}`)
+    if (moved) { git(seed, 'fetch', '-q', 'origin'); git(seed, 'reset', '-q', '--hard', 'origin/main'); git(seed, 'commit', '-q', '--allow-empty', '-m', `main moved ${n}`); git(seed, 'push', '-q', 'origin', 'main') }
+    if (unreachable) git(dir, 'remote', 'set-url', 'origin', path.join(fx, 'does-not-exist.git'))
+    const outFile = path.join(fx, `github-output-${n}.txt`)
+    const r = run('bash', ['--noprofile', '--norc', '-c', `set -euo pipefail\n${tail}`], dir, { ...env0, PATH: `${bin}${path.delimiter}${process.env.PATH}`, REHEARSAL: 'true', GITHUB_OUTPUT: outFile })
+    return { status: r.status, out: `${r.stdout ?? ''}${r.stderr ?? ''}`, output: fs.existsSync(outFile) ? fs.readFileSync(outFile, 'utf8') : '', subjects: git(origin, 'log', '--format=%s', 'main').split('\n') }
+  }
+  const landed = r => r.subjects.some(s => s.startsWith('rehearsal commit'))
+  const oldUnmoved = tryPush(OLD_BARE), oldMoved = tryPush(OLD_BARE, { moved: true })
+  check('push (executed): the negative control: the OLD bare dry-run push passes when main has not moved and is REJECTED when main moved after the checkout (the 2026-12-03 failure, reproduced here)',
+    oldUnmoved.status === 0 && oldMoved.status !== 0 && /rejected/.test(oldMoved.out), `unmoved exit ${oldUnmoved.status}, moved exit ${oldMoved.status}`)
+  const cMoved = tryPush(commitTail, { moved: true })
+  check('push (executed): the commit job\'s rehearsal push SURVIVES main moving during the run (pull --rebase, then a dry-run push), writes an empty sha=, and lands nothing on origin',
+    cMoved.status === 0 && /^sha=$/m.test(cMoved.output) && !landed(cMoved) && cMoved.subjects[0].startsWith('main moved'), `exit ${cMoved.status}, origin tip "${cMoved.subjects[0]}"`)
+  const cUnmoved = tryPush(commitTail)
+  check('push (executed): the commit job\'s rehearsal push also passes when main has not moved, and lands nothing on origin', cUnmoved.status === 0 && /^sha=$/m.test(cUnmoved.output) && !landed(cUnmoved), `exit ${cUnmoved.status}`)
+  const rMoved = tryPush(recordTail, { moved: true, detached: true })
+  check('push (executed): the record job\'s rehearsal push SURVIVES main moving, from a detached HEAD (it checks out a SHA), and lands nothing on origin', rMoved.status === 0 && !landed(rMoved) && rMoved.subjects[0].startsWith('main moved'), `exit ${rMoved.status}, origin tip "${rMoved.subjects[0]}"`)
+  const cDown = tryPush(commitTail, { unreachable: true }), rDown = tryPush(recordTail, { unreachable: true, detached: true })
+  check('push (executed): a rehearsal push that cannot reach origin FAILS the step with the rehearsal\'s own message in both jobs (a loop that ends quietly, or falls through to the real push loop, would go green having rehearsed nothing)',
+    cDown.status !== 0 && /rehearsal push \(a dry run\) failed after 4 attempts/.test(cDown.out) && rDown.status !== 0 && /rehearsal push \(a dry run\) failed after 4 attempts/.test(rDown.out), `commit exit ${cDown.status}, record exit ${rDown.status}`)
 }
 
 } catch (e) {

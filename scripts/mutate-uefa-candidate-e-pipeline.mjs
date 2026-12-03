@@ -8,7 +8,7 @@
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { spawnSync } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
 
 const CHECK = 'scripts/check-uefa-candidate-e-pipeline.mjs'
 const SUPPORT_FILES = [
@@ -125,8 +125,13 @@ const MUTANTS = [
   { id: 'score-job-can-write', file: PL, claim: 'a score job with the write credential is caught', find: 'timeout-minutes: 15\n    permissions:\n      contents: read', replace: 'timeout-minutes: 15\n    permissions:\n      contents: write' },
   { id: 'recompute-job-can-write', file: PL, claim: 'a recompute job with the write credential is caught', find: 'timeout-minutes: 10\n    permissions:\n      contents: read\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ needs.commit.outputs.sha || github.sha }}\n          fetch-depth: 0\n      - uses: actions/setup-node@v4', replace: 'timeout-minutes: 10\n    permissions:\n      contents: write\n    steps:\n      - uses: actions/checkout@v4\n        with:\n          ref: ${{ needs.commit.outputs.sha || github.sha }}\n          fetch-depth: 0\n      - uses: actions/setup-node@v4' },
   { id: 'commit-job-runs-a-script', file: PL, claim: 'a repository script run by the job that holds the write credential is caught', find: 'STAMP=$(date -u +%Y%m%dT%H%M%SZ)\n          if [ "$OUTCOME" = "scored" ]; then', replace: 'STAMP=$(date -u +%Y%m%dT%H%M%SZ)\n          node scripts/uefa-candidate-e-pipeline.mjs state --today 2027-01-01\n          if [ "$OUTCOME" = "scored" ]; then' },
-  { id: 'commit-job-pushes-in-rehearsal', file: PL, claim: 'a real push in a rehearsal (the commit job) is caught', find: 'if [ "$REHEARSAL" = "true" ]; then\n            git push --dry-run origin HEAD:main\n            echo "sha=" >> "$GITHUB_OUTPUT"', replace: 'if [ "$REHEARSAL" = "true" ]; then\n            git push origin HEAD:main\n            echo "sha=" >> "$GITHUB_OUTPUT"' },
-  { id: 'record-job-pushes-in-rehearsal', file: PL, claim: 'a real push in a rehearsal (the record job) is caught', find: 'if [ "$REHEARSAL" = "true" ]; then\n            git push --dry-run origin HEAD:main\n          else', replace: 'if [ "$REHEARSAL" = "true" ]; then\n            git push origin HEAD:main\n          else' },
+  { id: 'commit-job-pushes-in-rehearsal', file: PL, claim: 'a real push in a rehearsal (the commit job) is caught', find: 'if git pull --rebase origin main && git push --dry-run origin HEAD:main; then\n                echo "sha=" >> "$GITHUB_OUTPUT"', replace: 'if git pull --rebase origin main && git push origin HEAD:main; then\n                echo "sha=" >> "$GITHUB_OUTPUT"' },
+  { id: 'record-job-pushes-in-rehearsal', file: PL, claim: 'a real push in a rehearsal (the record job) is caught', find: 'if git pull --rebase origin main && git push --dry-run origin HEAD:main; then PUSHED=yes; break; fi', replace: 'if git pull --rebase origin main && git push origin HEAD:main; then PUSHED=yes; break; fi' },
+  // Found 2026-12-03: a bare dry-run push was rejected when main moved during a rehearsal. The rehearsal takes the real loop's sequence (pull --rebase first); each job's rehearsal push, and each way it can end quietly, is held by the EXECUTED section of the check.
+  { id: 'commit-rehearsal-push-skips-the-rebase', file: PL, claim: 'a commit-job rehearsal push that does not pull --rebase first (rejected when main moves: the 2026-12-03 failure) is caught', find: 'if git pull --rebase origin main && git push --dry-run origin HEAD:main; then\n                echo "sha=" >> "$GITHUB_OUTPUT"', replace: 'if git push --dry-run origin HEAD:main; then\n                echo "sha=" >> "$GITHUB_OUTPUT"' },
+  { id: 'record-rehearsal-push-skips-the-rebase', file: PL, claim: 'a record-job rehearsal push that does not pull --rebase first is caught', find: 'if git pull --rebase origin main && git push --dry-run origin HEAD:main; then PUSHED=yes; break; fi', replace: 'if git push --dry-run origin HEAD:main; then PUSHED=yes; break; fi' },
+  { id: 'commit-rehearsal-push-failure-falls-through', file: PL, claim: 'a commit-job rehearsal loop that, when every attempt fails, falls through to the real push loop is caught', find: '            done\n            echo "rehearsal push (a dry run) failed after 4 attempts"\n            exit 1\n          fi\n', replace: '            done\n          fi\n' },
+  { id: 'record-rehearsal-push-failure-is-silent', file: PL, claim: 'a record-job rehearsal loop that ends quietly when every attempt fails is caught', find: '            [ "$PUSHED" = "yes" ] || { echo "rehearsal push (a dry run) failed after 4 attempts"; exit 1; }\n', replace: '' },
   { id: 'recompute-reads-artifacts-not-commit', file: PL, claim: 'a recompute that does not check out the committed files is caught', find: 'ref: ${{ needs.commit.outputs.sha || github.sha }}\n          fetch-depth: 0\n      - uses: actions/setup-node@v4', replace: 'fetch-depth: 0\n      - uses: actions/setup-node@v4' },
   { id: 'recompute-skips-cmp', file: PL, claim: 'a recompute that does not compare the committed result with the scored one is caught', find: '            cmp "$RES" "$RUNNER_TEMP/score/result.json"\n', replace: '' },
   { id: 'disagreement-not-fatal', file: PL, claim: 'a run that stays green when the independent implementation disagrees is caught', find: "          jq -e '.agrees == true' \"$REC\" > /dev/null || { echo \"THE INDEPENDENT IMPLEMENTATION DISAGREES: the verdict does not stand until the difference is found\"; exit 1; }", replace: '          true' },
@@ -184,7 +189,17 @@ const MUTANTS = [
   { id: 'skip-directive-in-a-comment', file: RH, claim: 'the CI skip directive in a workflow comment is caught', find: '# Its verdict is printed in the step summary', replace: `# ${SKIP} Its verdict is printed in the step summary` },
 ]
 
-function main() {
+/** One check run on a copy, without blocking: the mutants are independent, and a sequential run of 144 of them took 185 s here against mutate-copy-check's 180 s kill limit (2026-12-03, after the executed push section was added to the check). */
+const runCheck = (script) => new Promise(resolve => {
+  const child = spawn(process.execPath, [script, '--self-test'], { cwd: process.cwd(), stdio: ['ignore', 'pipe', 'pipe'] })
+  let out = ''
+  child.stdout.on('data', d => { out += d })
+  child.stderr.on('data', d => { out += d })
+  child.on('error', e => resolve({ status: -1, out: String(e) }))
+  child.on('close', status => resolve({ status, out }))
+})
+
+async function main() {
   const originals = Object.fromEntries([...new Set([...MUTANTS.map(m => m.file), CHECK, ...SUPPORT_FILES])].map(f => [f, fs.readFileSync(f, 'utf8')]))
   const tmp = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), 'mutate-uefa-candidate-e-pipeline-'))
   process.on('exit', () => fs.rmSync(tmp, { recursive: true, force: true }))
@@ -195,12 +210,17 @@ function main() {
   const notCaught = []
 
   try {
-    for (const rel of [...SUPPORT_FILES, CHECK]) {
-      fs.mkdirSync(path.dirname(path.join(tmp, rel)), { recursive: true })
-      fs.writeFileSync(path.join(tmp, rel), originals[rel])
+    // One temp copy per worker: a mutant is written into its worker's copy, judged and restored there, so no worker ever sees another's mutation.
+    const WORKERS = Math.max(1, Math.min(4, os.availableParallelism()))
+    const copies = Array.from({ length: WORKERS }, (_, k) => path.join(tmp, `w${k}`))
+    for (const dir of copies) {
+      for (const rel of [...SUPPORT_FILES, CHECK]) {
+        fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true })
+        fs.writeFileSync(path.join(dir, rel), originals[rel])
+      }
     }
     // Positive control: the unmutated copy MUST pass and print PASS lines.
-    const base = spawnSync(process.execPath, [path.join(tmp, CHECK), '--self-test'], { cwd: process.cwd(), encoding: 'utf8' })
+    const base = spawnSync(process.execPath, [path.join(copies[0], CHECK), '--self-test'], { cwd: process.cwd(), encoding: 'utf8' })
     const baseOut = (base.stdout ?? '') + (base.stderr ?? '')
     const basePasses = baseOut.split('\n').filter(l => /^\s*PASS\s/.test(l)).length
     if (base.status !== 0 || basePasses === 0) {
@@ -210,29 +230,40 @@ function main() {
     }
     console.log('positive control: the unmutated copy passes')
 
-    for (const m of MUTANTS) {
-      const src = originals[m.file]
-      const hits = src.split(m.find).length - 1
-      if (hits !== 1) {
-        console.log(`HARNESS ERROR  ${m.id} — anchor matched ${hits} times, expected 1`)
-        harnessErrors++
-        continue
+    // An anchor that does not match exactly once is a harness error and is never run (NOT CAUGHT with nothing mutated would be worse than no test).
+    const results = new Array(MUTANTS.length)
+    const queue = []
+    MUTANTS.forEach((m, i) => {
+      const hits = originals[m.file].split(m.find).length - 1
+      if (hits !== 1) results[i] = { error: `anchor matched ${hits} times, expected 1` }
+      else if (m.replace === m.find) results[i] = { error: 'replacement equals the anchor' }
+      else queue.push({ m, i })
+    })
+    await Promise.all(copies.map(async dir => {
+      for (let job = queue.shift(); job !== undefined; job = queue.shift()) {
+        const { m, i } = job
+        const src = originals[m.file]
+        fs.writeFileSync(path.join(dir, m.file), src.replace(m.find, () => m.replace))
+        const run = await runCheck(path.join(dir, CHECK))
+        fs.writeFileSync(path.join(dir, m.file), src)   // restore this worker's copy before its next mutant
+        const fails = run.out.split('\n').filter(l => /^\s*FAIL\s/.test(l))
+        results[i] = { red: run.status !== 0 && fails.length > 0, status: run.status }
       }
-      if (m.replace === m.find) { console.log(`HARNESS ERROR  ${m.id} — replacement equals the anchor`); harnessErrors++; continue }
-      fs.writeFileSync(path.join(tmp, m.file), src.replace(m.find, () => m.replace))
-      const run = spawnSync(process.execPath, [path.join(tmp, CHECK), '--self-test'], { cwd: process.cwd(), encoding: 'utf8' })
-      fs.writeFileSync(path.join(tmp, m.file), src)   // restore the copy before the next mutant
-      const out = (run.stdout ?? '') + (run.stderr ?? '')
-      const fails = out.split('\n').filter(l => /^\s*FAIL\s/.test(l))
-      const red = run.status !== 0 && fails.length > 0
-      if (red) {
+    }))
+    // Reported in the order the mutants are listed, whatever order they finished in.
+    MUTANTS.forEach((m, i) => {
+      const r = results[i]
+      if (r.error !== undefined) {
+        console.log(`HARNESS ERROR  ${m.id} — ${r.error}`)
+        harnessErrors++
+      } else if (r.red) {
         console.log(`  CAUGHT    ${m.id} — ${m.claim}`)
         caught++
       } else {
-        console.log(`  NOT CAUGHT ${m.id} — ${m.claim} (exit ${run.status})`)
+        console.log(`  NOT CAUGHT ${m.id} — ${m.claim} (exit ${r.status})`)
         notCaught.push(m.id)
       }
-    }
+    })
   } finally {
     fs.rmSync(tmp, { recursive: true, force: true })
   }
@@ -241,4 +272,7 @@ function main() {
   process.exitCode = caught === MUTANTS.length && harnessErrors === 0 ? 0 : 1
 }
 
-main()
+main().catch(e => {
+  console.log(`FAIL: the harness itself crashed: ${e && e.stack ? e.stack : e}`)
+  process.exitCode = 1
+})
