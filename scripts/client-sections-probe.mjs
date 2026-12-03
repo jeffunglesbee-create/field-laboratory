@@ -69,7 +69,31 @@ export function parseSectionLabels (html) {
 
 const failing = judged => judged.some(j => j.verdict === 'FAIL' || j.verdict === 'UNJUDGEABLE')
 
-function selfTest () {
+const NAV_ERROR = /Execution context was destroyed/
+
+/**
+ * Run one browser read; if the page navigated underneath it (Playwright:
+ * "Execution context was destroyed, most likely because of a navigation"), wait
+ * for the new document with `settle` and read again, at most `tries` attempts in
+ * all. Any other error is thrown at once, and so is the navigation error of the
+ * last attempt, so a page that never stops navigating fails loudly instead of
+ * being read as empty. Run 47014588570 (2026-12-03) died on the probe's first
+ * in-page read, right after `goto(..., 'domcontentloaded')`, before it had
+ * judged anything. Exported so the self-test runs the real function.
+ * @param {() => Promise<any>} read
+ * @param {() => Promise<any>} settle
+ * @param {number} [tries]
+ */
+export async function readAcrossNavigation (read, settle, tries = 3) {
+  for (let attempt = 1; ; attempt++) {
+    try { return await read() } catch (e) {
+      if (attempt >= tries || !NAV_ERROR.test(String(e?.message))) throw e
+      await settle()
+    }
+  }
+}
+
+async function selfTest () {
   const cases = [
     [{ scoresToday: 12, unknownDay: 0 }, 12, 'NHL', 'PASS', 'games today and cards'],
     [{ scoresToday: 12, unknownDay: 0 }, 0, 'NHL', 'FAIL', 'the 2026-10-24 defect: 12 games and no cards'],
@@ -111,7 +135,30 @@ function selfTest () {
     if (!ok) bad++
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${why}`)
   }
-  const total = cases.length + exits.length + parseCases.length
+  // The read helper: a navigation under a read is waited out and the read made again; nothing else is retried.
+  const navErr = () => new Error('page.evaluate: Execution context was destroyed, most likely because of a navigation')
+  const helperCases = []
+  {
+    let reads = 0, settles = 0
+    let v = null
+    try { v = await readAcrossNavigation(async () => { if (++reads <= 2) throw navErr(); return 'read' }, async () => { settles++ }) } catch (_) { /* v stays null: the case below reports it */ }
+    helperCases.push([v === 'read' && reads === 3 && settles === 2, 'two navigations under the read are waited out, the third read returns'])
+  }
+  {
+    let reads = 0, settles = 0, thrown = null
+    try { await readAcrossNavigation(async () => { reads++; throw new Error('page.evaluate: ReferenceError: x is not defined') }, async () => { settles++ }) } catch (e) { thrown = e }
+    helperCases.push([thrown && /ReferenceError/.test(thrown.message) && reads === 1 && settles === 0, 'any other error is thrown at once, not retried'])
+  }
+  {
+    let reads = 0, settles = 0, thrown = null
+    try { await readAcrossNavigation(async () => { reads++; throw navErr() }, async () => { settles++ }) } catch (e) { thrown = e }
+    helperCases.push([thrown && NAV_ERROR.test(thrown.message) && reads === 3 && settles === 2, 'a page that never stops navigating fails after 3 reads with the navigation error'])
+  }
+  for (const [ok, why] of helperCases) {
+    if (!ok) bad++
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${why}`)
+  }
+  const total = cases.length + exits.length + parseCases.length + helperCases.length
   console.log(`\nself-test: ${total - bad}/${total}`)
   process.exit(bad ? 1 : 0)
 }
@@ -120,13 +167,18 @@ function selfTest () {
 // program. Importing it (verdictFor is exported) must not open a browser:
 // check:import-purity found it doing exactly that (verify 40116546191).
 if (isMain(import.meta.url)) {
-if (process.argv.includes('--self-test')) selfTest()
+if (process.argv.includes('--self-test')) await selfTest()
 
 const { chromium } = await import('playwright')
 const browser = await chromium.launch()
 const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
 const errors = []
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)) })
+// Every main-frame navigation, with the ms since the probe started: the manifest says what moved the page under a read.
+const navigations = []
+const tStart = Date.now()
+page.on('framenavigated', f => { if (f === page.mainFrame()) navigations.push({ ms: Date.now() - tStart, url: f.url().replace(/\?.*$/, '') }) })
+const settle = () => page.waitForLoadState('domcontentloaded')
 await page.goto(FIELD_URL, { waitUntil: 'domcontentloaded', timeout: 30000 })
 
 const read = () => page.evaluate(() => {
@@ -154,7 +206,7 @@ const read = () => page.evaluate(() => {
   return { cards, scores, chips, sw: window.SW_VERSION || null, today: todayIso }
 })
 
-const labels = parseSectionLabels(await page.evaluate(() => fetch(location.origin + '/').then(r => r.text())))
+const labels = parseSectionLabels(await readAcrossNavigation(() => page.evaluate(() => fetch(location.origin + '/').then(r => r.text())), settle))
 
 // The client injects sections after its first V2 poll. Sample until the per-sport
 // card counts are equal three times in a row, or 90 s pass.
@@ -163,7 +215,7 @@ let last = '', same = 0, state = null
 const t0 = Date.now()
 while (Date.now() - t0 < 90000) {
   await page.waitForTimeout(5000)
-  state = await read()
+  state = await readAcrossNavigation(read, settle)
   const key = JSON.stringify(state.cards)
   samples.push({ t: Math.round((Date.now() - t0) / 1000), cards: state.cards })
   same = key === last ? same + 1 : 0
@@ -186,7 +238,7 @@ try { await page.screenshot({ path: shot, fullPage: false, timeout: 10000 }) } c
 const manifest = {
   probed_at: new Date().toISOString(), url: FIELD_URL, sw_version: state.sw, today_iso: state.today,
   judged, cards_by_sport: state.cards, espn_scores_by_sport: state.scores, section_labels_read: !!labels,
-  chips: state.chips, settle_samples: samples, console_errors: errors.slice(0, 20),
+  chips: state.chips, settle_samples: samples, navigations, console_errors: errors.slice(0, 20),
   screenshot: fs.existsSync(shot) ? shot : null,
   coverage: `judged ${judged.filter(j => j.verdict === 'PASS' || j.verdict === 'FAIL').length} of ${judged.length} watched sports (${WATCH.join(', ')}); a sport with no games today in espnScores is not judged; one whose games' days or section label cannot be read fails`,
 }
