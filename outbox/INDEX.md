@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `58c510f` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47170009820 |
+| `14e7dd2` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | fix: Candidate E's rehearsal pushes run the real pull-rebase loop as a dry run (a bare dry-run push was rejected when main moved during the run), with an executed check and a harness that runs four mutants at a time |
+| `0683a91` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `dc2a230` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47161562551 |
 | `99e437b` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's rehearsal has a stop scenario (one FROZEN score +1: the gate still says RUN and E4(f) stops the scorer), and a rehearsal that does not reach RUN or ends the wrong way now fails (check 125 of 125, mutants 140 of 140) |
 | `865625a` | 2026-12-03 | [drift-log.md](drift-log.md) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
