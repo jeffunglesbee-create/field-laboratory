@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a31f955` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47022905816 |
+| `0ee4a4b` | 2026-12-03 | [cc-session-2026-12-03-ambient-first-render-probe.md](cc-session-2026-12-03-ambient-first-render-probe.md) | probe: the client-sections probe records when the ambient panel first renders |
+| `0c73bab` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b858408` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47016757282 |
 | `459aeea` | 2026-12-03 | [cc-session-2026-12-03-client-sections-probe-navigation.md](cc-session-2026-12-03-client-sections-probe-navigation.md) | docs: the client-sections probe record gains run 47016755719 and the observed self-reload |
 | `8ec9593` | 2026-12-03 | [client-sections-probe-2026-12-03T02-05-10.png](client-sections-probe-2026-12-03T02-05-10.png) | probe: the client's sections on the live page [skip ci] |
