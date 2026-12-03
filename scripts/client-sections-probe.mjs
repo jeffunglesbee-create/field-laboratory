@@ -31,7 +31,9 @@
 // client's script is a module: its top-level consts are not globals (measured
 // 2026-10-24, `typeof V2_SECTION_LABEL` is 'undefined' on the live page).
 //
-//   node scripts/client-sections-probe.mjs --self-test   (verdict only; no browser)
+//   node scripts/client-sections-probe.mjs --self-test   (the verdict and the read helper need no browser; the
+//                                                         first-render recorder runs once against a fixture page,
+//                                                         so Chromium must be installed)
 //   FIELD_URL=... WATCH=nhl,nba node scripts/client-sections-probe.mjs
 
 import fs from 'node:fs'
@@ -52,6 +54,65 @@ export function verdictFor (s, cards, label) {
   if (!label) return 'UNJUDGEABLE'
   if (s.scoresToday > 0) return cards > 0 ? 'PASS' : 'FAIL'
   return s.unknownDay > 0 ? 'UNJUDGEABLE' : 'NO GAMES TODAY'
+}
+
+/**
+ * WHEN THE AMBIENT PANEL FIRST RENDERS (report only; it does not feed the verdict).
+ * jubilant-bassoon 5c1e83b removed the fixed 1200 ms `renderAmbientPanel` timer, which left one render
+ * chained on initFIELDBrief's network calls; a790b36 put it back. The page's own tests run that timer
+ * block on a virtual clock; this measures it on the live page. The client mounts the panel on the FIRST
+ * call of renderAmbientPanel (`panel._solidMounted = true`, then removes `.ambient-skeleton`), before the
+ * viewport-width gate, so the mount is observable at any width: at 1440 px wide the panel stays hidden by
+ * CSS, so this is the time the function first ran, not a visual paint.
+ *
+ * The recorder is installed before any page script (context.addInitScript) and, per document, keeps the
+ * performance.now() of: the skeleton first seen, the panel first mounted (flag set, or the skeleton gone
+ * after it was seen), and the first `.game-card[data-sport]`. The page reloads itself about 0.8 s after
+ * its first load in a fresh browser (the `navigations` list shows it), so only the LAST document's record
+ * is read; performance.now() is relative to that document's own navigation start.
+ */
+export const PAINT_INIT_SCRIPT = `(() => {
+  const rec = { skeletonSeenAt: null, mountedAt: null, firstCardAt: null }
+  window.__fieldPaint = rec
+  const now = () => Math.round(performance.now())
+  const check = () => {
+    const p = document.getElementById('ambient-panel')
+    if (p && rec.skeletonSeenAt === null && p.querySelector('.ambient-skeleton')) rec.skeletonSeenAt = now()
+    if (p && rec.mountedAt === null && (p._solidMounted === true || (rec.skeletonSeenAt !== null && !p.querySelector('.ambient-skeleton')))) rec.mountedAt = now()
+    if (rec.firstCardAt === null && document.querySelector('.game-card[data-sport]')) rec.firstCardAt = now()
+  }
+  new MutationObserver(check).observe(document, { childList: true, subtree: true })
+  document.addEventListener('DOMContentLoaded', check)
+  check()
+})()`
+
+/** The budget the manifest compares the panel's first render against: the 1200 ms timer plus 300 ms of slack. */
+export const AMBIENT_BUDGET_MS = 1500
+
+/**
+ * The manifest's `ambient_first_render` from the recorder's record and the page's own numbers.
+ * `afterFirstCardMs` is the mount minus the first game card (about when renderAll painted the schedule,
+ * the instant the 1200 ms timer starts from, give or take the schedule's own render), so it isolates the
+ * timer from the page's boot time. Null whenever either end is unobserved: a number is never guessed.
+ * @param {{skeletonSeenAt:?number, mountedAt:?number, firstCardAt:?number}|null} rec
+ * @param {{loadEventEnd?:?number, viewportWidth?:?number, panelDisplay?:?string}} [page]
+ */
+export function ambientFirstRender (rec, page = {}) {
+  const r = rec || { skeletonSeenAt: null, mountedAt: null, firstCardAt: null }
+  const after = r.mountedAt != null && r.firstCardAt != null ? r.mountedAt - r.firstCardAt : null
+  return {
+    recorded: !!rec,
+    mounted_ms: r.mountedAt ?? null,
+    skeleton_seen_ms: r.skeletonSeenAt ?? null,
+    first_card_ms: r.firstCardAt ?? null,
+    after_first_card_ms: after,
+    budget_ms: AMBIENT_BUDGET_MS,
+    within_budget_of_first_card: after === null ? null : after <= AMBIENT_BUDGET_MS,
+    load_event_end_ms: page.loadEventEnd ?? null,
+    viewport_width: page.viewportWidth ?? null,
+    panel_display: page.panelDisplay ?? null,
+    note: 'ms since the last document\'s navigation start (the page reloads itself once); the mount is the first renderAmbientPanel call, observable at any width; at 1440 px the panel is hidden by CSS, so this is not a visual paint',
+  }
 }
 
 /**
@@ -158,7 +219,54 @@ async function selfTest () {
     if (!ok) bad++
     console.log(`${ok ? 'PASS' : 'FAIL'}  ${why}`)
   }
-  const total = cases.length + exits.length + parseCases.length + helperCases.length
+  // The first-render summary: derived numbers, and null (never a guess) wherever an end is unobserved.
+  const af = (rec, pg) => ambientFirstRender(rec, pg)
+  const paintCases = [
+    [(() => { const r = af({ skeletonSeenAt: 120, mountedAt: 2100, firstCardAt: 900 }, { loadEventEnd: 800, viewportWidth: 1440, panelDisplay: 'none' }); return r.after_first_card_ms === 1200 && r.within_budget_of_first_card === true && r.mounted_ms === 2100 && r.viewport_width === 1440 })(), 'a mount 1200 ms after the first card is inside the 1500 ms budget'],
+    [(() => { const r = af({ skeletonSeenAt: 120, mountedAt: 5200, firstCardAt: 900 }); return r.after_first_card_ms === 4300 && r.within_budget_of_first_card === false })(), 'a mount 4300 ms after the first card (the panel waiting on the brief) is outside it'],
+    [(() => { const r = af({ skeletonSeenAt: 120, mountedAt: 2400, firstCardAt: 900 }); return r.after_first_card_ms === 1500 && r.within_budget_of_first_card === true })(), 'exactly the budget is inside it'],
+    [(() => { const r = af({ skeletonSeenAt: 120, mountedAt: null, firstCardAt: 900 }); return r.after_first_card_ms === null && r.within_budget_of_first_card === null && r.mounted_ms === null })(), 'a panel that never mounted has no number and no verdict, not zero'],
+    [(() => { const r = af({ skeletonSeenAt: 120, mountedAt: 2100, firstCardAt: null }); return r.after_first_card_ms === null && r.within_budget_of_first_card === null })(), 'a mount with no card seen has no derived number'],
+    [(() => { const r = af(null); return r.recorded === false && r.mounted_ms === null && r.after_first_card_ms === null })(), 'a page with no recorder at all reports recorded:false'],
+  ]
+  for (const [ok, why] of paintCases) {
+    if (!ok) bad++
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${why}`)
+  }
+  // The recorder itself, once, in a real browser, against a fixture that mounts like the client does: a skeleton in the
+  // served HTML, a game card at 300 ms, then at 900 ms `_solidMounted = true`, a child added, the skeleton removed.
+  const fixture = `<!doctype html><html><body><aside id="ambient-panel"><div class="ambient-skeleton"></div></aside><script>
+    setTimeout(() => { const d = document.createElement('div'); d.className = 'game-card'; d.setAttribute('data-sport', 'NBA'); document.body.appendChild(d) }, 300)
+    setTimeout(() => { const p = document.getElementById('ambient-panel'); p.appendChild(document.createElement('section')); p._solidMounted = true; p.querySelector('.ambient-skeleton').remove() }, 900)
+  </script></body></html>`
+  const fixtureNoMount = fixture.replace(/setTimeout\(\(\) => \{ const p[\s\S]*?\}, 900\)/, '')
+  const record = async html => {
+    const { chromium } = await import('playwright')
+    const b = await chromium.launch()
+    try {
+      const ctx = await b.newContext()
+      await ctx.addInitScript(PAINT_INIT_SCRIPT)
+      const pg = await ctx.newPage()
+      await pg.route('https://fixture.test/', route => route.fulfill({ contentType: 'text/html', body: html }))
+      await pg.goto('https://fixture.test/', { waitUntil: 'load' })
+      await pg.waitForTimeout(1600)
+      return await pg.evaluate(() => window.__fieldPaint)
+    } finally { await b.close() }
+  }
+  const mounted = await record(fixture)
+  const unmounted = await record(fixtureNoMount)
+  const browserCases = [
+    [mounted && mounted.skeletonSeenAt !== null && mounted.skeletonSeenAt < 300, 'recorder: the skeleton in the served HTML is seen before the first card'],
+    [mounted && mounted.firstCardAt >= 250 && mounted.firstCardAt <= 800, 'recorder: the first game card is stamped near its 300 ms insertion'],
+    [mounted && mounted.mountedAt >= 850 && mounted.mountedAt <= 1500, 'recorder: the mount is stamped near the 900 ms removal of the skeleton'],
+    [mounted && mounted.mountedAt - mounted.firstCardAt >= 450 && mounted.mountedAt - mounted.firstCardAt <= 950, 'recorder: the gap between card and mount is about the 600 ms the fixture waited'],
+    [unmounted && unmounted.skeletonSeenAt !== null && unmounted.mountedAt === null, 'recorder: a panel whose skeleton is never removed is seen but never reported mounted'],
+  ]
+  for (const [ok, why] of browserCases) {
+    if (!ok) bad++
+    console.log(`${ok ? 'PASS' : 'FAIL'}  ${why}`)
+  }
+  const total = cases.length + exits.length + parseCases.length + helperCases.length + paintCases.length + browserCases.length
   console.log(`\nself-test: ${total - bad}/${total}`)
   process.exit(bad ? 1 : 0)
 }
@@ -171,7 +279,9 @@ if (process.argv.includes('--self-test')) await selfTest()
 
 const { chromium } = await import('playwright')
 const browser = await chromium.launch()
-const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage()
+const context = await browser.newContext({ viewport: { width: 1440, height: 900 } })
+await context.addInitScript(PAINT_INIT_SCRIPT)
+const page = await context.newPage()
 const errors = []
 page.on('console', m => { if (m.type() === 'error') errors.push(m.text().slice(0, 300)) })
 // Every main-frame navigation, with the ms since the probe started: the manifest says what moved the page under a read.
@@ -203,7 +313,11 @@ const read = () => page.evaluate(() => {
   }
   const chips = [...document.querySelectorAll('.chip, .filter-chip, [data-filter]')]
     .map(c => c.textContent.trim()).filter(Boolean).slice(0, 60)
-  return { cards, scores, chips, sw: window.SW_VERSION || null, today: todayIso }
+  const nav = performance.getEntriesByType('navigation')[0]
+  const panel = document.getElementById('ambient-panel')
+  return { cards, scores, chips, sw: window.SW_VERSION || null, today: todayIso,
+           paint: window.__fieldPaint || null, loadEventEnd: nav ? Math.round(nav.loadEventEnd) : null,
+           viewportWidth: window.innerWidth, panelDisplay: panel ? getComputedStyle(panel).display : null }
 })
 
 const labels = parseSectionLabels(await readAcrossNavigation(() => page.evaluate(() => fetch(location.origin + '/').then(r => r.text())), settle))
@@ -239,6 +353,7 @@ const manifest = {
   probed_at: new Date().toISOString(), url: FIELD_URL, sw_version: state.sw, today_iso: state.today,
   judged, cards_by_sport: state.cards, espn_scores_by_sport: state.scores, section_labels_read: !!labels,
   chips: state.chips, settle_samples: samples, navigations, console_errors: errors.slice(0, 20),
+  ambient_first_render: ambientFirstRender(state.paint, state),
   screenshot: fs.existsSync(shot) ? shot : null,
   coverage: `judged ${judged.filter(j => j.verdict === 'PASS' || j.verdict === 'FAIL').length} of ${judged.length} watched sports (${WATCH.join(', ')}); a sport with no games today in espnScores is not judged; one whose games' days or section label cannot be read fails`,
 }
@@ -246,6 +361,8 @@ fs.writeFileSync(`${OUT}/client-sections-probe-manifest-${ts}.json`, JSON.string
 fs.writeFileSync(`${OUT}/client-sections-probe-manifest-latest.json`, JSON.stringify(manifest, null, 2))
 for (const j of judged) console.log(`${j.verdict.padEnd(15)} ${j.key} (${j.label ?? 'no label'}): ${j.cards} cards, ${j.scoresToday} games today in espnScores`)
 console.log(manifest.coverage)
+const afr = manifest.ambient_first_render
+console.log(`ambient panel first render: mounted ${afr.mounted_ms ?? 'never seen'} ms, first card ${afr.first_card_ms ?? 'never seen'} ms, ${afr.after_first_card_ms === null ? 'no gap' : `${afr.after_first_card_ms} ms after the first card (budget ${afr.budget_ms} ms: ${afr.within_budget_of_first_card ? 'inside' : 'OUTSIDE'})`} (report only)`)
 await browser.close()
 process.exit(failing(judged) || !state.today ? 1 : 0)
 }
