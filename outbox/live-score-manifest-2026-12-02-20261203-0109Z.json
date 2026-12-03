@@ -1,0 +1,579 @@
+{
+  "deployed": "3ae539737099c453bd125f83749b5cd5e14b6084",
+  "site": "https://field-laboratory.jeffunglesbee.workers.dev",
+  "date": "2026-12-02",
+  "probedAt": "2026-12-03T01:08:28.521Z",
+  "watchSeconds": 70,
+  "error": null,
+  "feedKeys": [
+    "nba",
+    "mls",
+    "epl",
+    "nhl",
+    "laliga"
+  ],
+  "errors": [],
+  "decodeStatus": {
+    "state": "ok",
+    "text": "decoded 33 game(s) for 2026-12-02 · 7 row(s) not drawn — the same match is drawn from its ESPN id"
+  },
+  "requestsInFlightAtRead": 0,
+  "contextStatus": 200,
+  "archiveRowsWithEspnId": 32,
+  "pageOutcomes": [
+    {
+      "key": "nhl",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 3
+    },
+    {
+      "key": "nba",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 11
+    },
+    {
+      "key": "mls",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 3
+    },
+    {
+      "key": "nhl",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 3
+    },
+    {
+      "key": "nba",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 11
+    },
+    {
+      "key": "mls",
+      "status": 200,
+      "ok": true,
+      "why": null,
+      "games": 3
+    }
+  ],
+  "runnerFeeds": {
+    "nba": {
+      "status": 200,
+      "error": null
+    },
+    "mls": {
+      "status": 200,
+      "error": null
+    },
+    "epl": {
+      "status": 200,
+      "error": null
+    },
+    "nhl": {
+      "status": 200,
+      "error": null
+    },
+    "laliga": {
+      "status": 200,
+      "error": null
+    }
+  },
+  "runnerLiveEspnIds": [
+    "401910076",
+    "401910077",
+    "401910078",
+    "401933719"
+  ],
+  "runnerLiveGames": [
+    {
+      "key": "nba",
+      "espnId": "401910076",
+      "home": "Detroit Pistons",
+      "away": "Memphis Grizzlies"
+    },
+    {
+      "key": "nba",
+      "espnId": "401910077",
+      "home": "Philadelphia 76ers",
+      "away": "Denver Nuggets"
+    },
+    {
+      "key": "nba",
+      "espnId": "401910078",
+      "home": "Boston Celtics",
+      "away": "Charlotte Hornets"
+    },
+    {
+      "key": "mls",
+      "espnId": "401933719",
+      "home": "New England Revolution",
+      "away": "Philadelphia Union"
+    },
+    {
+      "key": "nhl",
+      "espnId": null,
+      "home": "Montréal Canadiens",
+      "away": "Tampa Bay Lightning"
+    },
+    {
+      "key": "nhl",
+      "espnId": null,
+      "home": "St. Louis Blues",
+      "away": "Pittsburgh Penguins"
+    }
+  ],
+  "verdict": "PASS",
+  "reasons": [],
+  "cardState": "In progress",
+  "scoreMatchesFeed": true,
+  "forecastChecked": 0,
+  "forecastAbsent": null,
+  "scheduledAfterKickoff": false,
+  "fullTimeMarker": false,
+  "gameOverMarker": false,
+  "runnerLiveUnclaimed": [],
+  "halfTimeMarker": true,
+  "requestsToV2Games": 6,
+  "checked": "checked 16 of 33 live-score cards against the page's own last /v2/games answer (1 with no ESPN id, 16 outside their window, 0 with no reading yet); 6 live; 0 live id-less feed game(s) no card claims",
+  "rows": [
+    {
+      "gameId": "NBA_2026-12-02_e401910076",
+      "teams": "Grizzlies @ Pistons",
+      "sport": "NBA",
+      "score": "44–38",
+      "status": "In progress",
+      "live": "Half time",
+      "forecast": null,
+      "espnId": "401910076",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910077",
+      "teams": "Nuggets @ 76ers",
+      "sport": "NBA",
+      "score": "48–70",
+      "status": "In progress",
+      "live": "Half time",
+      "forecast": null,
+      "espnId": "401910077",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910078",
+      "teams": "Hornets @ Celtics",
+      "sport": "NBA",
+      "score": "25–23",
+      "status": "In progress",
+      "live": "Q1 0.0",
+      "forecast": null,
+      "espnId": "401910078",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910079",
+      "teams": "Magic @ Mavericks",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910079",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910080",
+      "teams": "Knicks @ Bucks",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910080",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910081",
+      "teams": "Lakers @ Pelicans",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910081",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910082",
+      "teams": "Nets @ Thunder",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910082",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910085",
+      "teams": "Pacers @ Hawks",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910085",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910088",
+      "teams": "Raptors @ Spurs",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910088",
+      "kind": "pre",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910083",
+      "teams": "Kings @ Suns",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T02:00Z (parsed 02:00)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910083",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NBA_2026-12-02_e401910084",
+      "teams": "Timberwolves @ Clippers",
+      "sport": "NBA",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T03:30Z (parsed 03:30)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401910084",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933719",
+      "teams": "New England v Philadelphia",
+      "sport": "MLS",
+      "score": "1–1",
+      "status": "In progress",
+      "live": "Half time",
+      "forecast": null,
+      "espnId": "401933719",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933720",
+      "teams": "Miami v Columbus",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "live score unavailable",
+      "forecast": null,
+      "espnId": "401933720",
+      "kind": "feed-unavailable",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933718",
+      "teams": "Chicago v Charlotte",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "live score unavailable",
+      "forecast": null,
+      "espnId": "401933718",
+      "kind": "feed-unavailable",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933716",
+      "teams": "Dallas v Portland",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "live score unavailable",
+      "forecast": null,
+      "espnId": "401933716",
+      "kind": "feed-unavailable",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933736",
+      "teams": "Nashville v Cincinnati",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Start time passed, no score served",
+      "live": "live score unavailable",
+      "forecast": null,
+      "espnId": "401933736",
+      "kind": "feed-unavailable",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933735",
+      "teams": "St. Louis v LAFC",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T01:30Z (parsed 01:30)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401933735",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933717",
+      "teams": "Vancouver v Salt Lake",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T02:00Z (parsed 02:00)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401933717",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_2026-12-02_e401933715",
+      "teams": "San Jose v Houston",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T03:00Z (parsed 03:00)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401933715",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "MLS_MLS-COM-000002_R16-05_roundonebestof3series_2026-12-02",
+      "teams": "Nashville SC v TBC Away",
+      "sport": "MLS",
+      "score": "—",
+      "status": "Scheduled — no start time",
+      "live": "",
+      "forecast": null,
+      "espnId": null,
+      "kind": "unjoined",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879222",
+      "teams": "Chelsea v C Palace",
+      "sport": "EPL",
+      "score": "2–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879222",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879220",
+      "teams": "Hull v Nottm Forest",
+      "sport": "EPL",
+      "score": "1–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879220",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879219",
+      "teams": "Liverpool v Sunderland",
+      "sport": "EPL",
+      "score": "2–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879219",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879218",
+      "teams": "Man City v Leeds",
+      "sport": "EPL",
+      "score": "2–0",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879218",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879223",
+      "teams": "Bournemouth v Brighton",
+      "sport": "EPL",
+      "score": "0–0",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879223",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401878751",
+      "teams": "Aston Villa v Everton",
+      "sport": "EPL",
+      "score": "2–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401878751",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401878750",
+      "teams": "Brentford v Arsenal",
+      "sport": "EPL",
+      "score": "1–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401878750",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "EPL_2026-12-02_e401879217",
+      "teams": "Newcastle v Man Utd",
+      "sport": "EPL",
+      "score": "2–1",
+      "status": "Final",
+      "live": "",
+      "forecast": "none",
+      "espnId": "401879217",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NHL_2026-12-02_e401892840",
+      "teams": "Lightning @ Canadiens",
+      "sport": "NHL",
+      "score": "0–0",
+      "status": "In progress",
+      "live": "P1 09:55",
+      "forecast": null,
+      "espnId": "401892840",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NHL_2026-12-02_e401892841",
+      "teams": "Penguins @ Blues",
+      "sport": "NHL",
+      "score": "0–0",
+      "status": "In progress",
+      "live": "P1 19:40",
+      "forecast": null,
+      "espnId": "401892841",
+      "kind": "live",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "NHL_2026-12-02_e401892842",
+      "teams": "Jets @ Mammoth",
+      "sport": "NHL",
+      "score": "—",
+      "status": "Scheduled 2026-12-03T02:30Z (parsed 02:30)",
+      "live": "",
+      "forecast": null,
+      "espnId": "401892842",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "La Liga_2026-12-02_e401882698",
+      "teams": "Real Sociedad v Real Madrid",
+      "sport": "La Liga",
+      "score": "0–4",
+      "status": "Final",
+      "live": "",
+      "forecast": null,
+      "espnId": "401882698",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    },
+    {
+      "gameId": "La Liga_2026-12-02_e401882700",
+      "teams": "Barcelona v Atlético",
+      "sport": "La Liga",
+      "score": "2–1",
+      "status": "Final",
+      "live": "",
+      "forecast": null,
+      "espnId": "401882700",
+      "kind": "out-of-window",
+      "ok": true,
+      "reason": ""
+    }
+  ],
+  "doneCondition": true,
+  "screenshot": "outbox/live-score-2026-12-02-20261203-0109Z.png"
+}
