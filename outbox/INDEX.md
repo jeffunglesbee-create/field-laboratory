@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b1c8c0d` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | docs: Candidate E's stop rehearsal re-ran on the fix commit and main moved under it too (run 47170046840); correct the commit count of the normal re-run's moving main |
+| `47d157f` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | docs: Candidate E's normal rehearsal ran on a runner while main moved, and the race fix held (run 47170027667), in the CC-CMD and the session doc |
+| `ec81a73` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `58c510f` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47170009820 |
 | `14e7dd2` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | fix: Candidate E's rehearsal pushes run the real pull-rebase loop as a dry run (a bare dry-run push was rejected when main moved during the run), with an executed check and a harness that runs four mutants at a time |
 | `0683a91` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
