@@ -1,0 +1,160 @@
+{
+  "probed_at": "2026-12-03T02:05:10.464Z",
+  "url": "https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt",
+  "sw_version": "2026-12-02b",
+  "today_iso": "2026-12-02",
+  "judged": [
+    {
+      "key": "nhl",
+      "label": "NHL",
+      "scoresToday": 3,
+      "scoresAll": 3,
+      "unknownDay": 0,
+      "cards": 3,
+      "verdict": "PASS"
+    },
+    {
+      "key": "nba",
+      "label": "NBA",
+      "scoresToday": 11,
+      "scoresAll": 11,
+      "unknownDay": 0,
+      "cards": 11,
+      "verdict": "PASS"
+    }
+  ],
+  "cards_by_sport": {
+    "Tennis": 9,
+    "NHL": 3,
+    "NBA": 11,
+    "MLS Soccer": 3,
+    "Premier League": 8,
+    "La Liga": 2,
+    "Golf": 1
+  },
+  "espn_scores_by_sport": {
+    "nba": {
+      "all": 11,
+      "scoresToday": 11,
+      "unknownDay": 0
+    },
+    "?": {
+      "all": 42,
+      "scoresToday": 0,
+      "unknownDay": 42
+    },
+    "epl": {
+      "all": 7,
+      "scoresToday": 7,
+      "unknownDay": 0
+    },
+    "laliga": {
+      "all": 2,
+      "scoresToday": 2,
+      "unknownDay": 0
+    },
+    "nhl": {
+      "all": 3,
+      "scoresToday": 3,
+      "unknownDay": 0
+    },
+    "mls": {
+      "all": 3,
+      "scoresToday": 3,
+      "unknownDay": 0
+    }
+  },
+  "section_labels_read": true,
+  "chips": [
+    "ALL (36)",
+    "Tennis (9)",
+    "NHL (3)",
+    "NBA (11)",
+    "MLS (3)",
+    "EPL (8)",
+    "La Liga (2)"
+  ],
+  "settle_samples": [
+    {
+      "t": 5,
+      "cards": {
+        "Tennis": 9,
+        "NHL": 3,
+        "NBA": 11,
+        "MLS Soccer": 3,
+        "Premier League": 8,
+        "La Liga": 2
+      }
+    },
+    {
+      "t": 10,
+      "cards": {
+        "Tennis": 9,
+        "NHL": 3,
+        "NBA": 11,
+        "MLS Soccer": 3,
+        "Premier League": 8,
+        "La Liga": 2,
+        "Golf": 1
+      }
+    },
+    {
+      "t": 15,
+      "cards": {
+        "Tennis": 9,
+        "NHL": 3,
+        "NBA": 11,
+        "MLS Soccer": 3,
+        "Premier League": 8,
+        "La Liga": 2,
+        "Golf": 1
+      }
+    },
+    {
+      "t": 20,
+      "cards": {
+        "Tennis": 9,
+        "NHL": 3,
+        "NBA": 11,
+        "MLS Soccer": 3,
+        "Premier League": 8,
+        "La Liga": 2,
+        "Golf": 1
+      }
+    }
+  ],
+  "navigations": [
+    {
+      "ms": 518,
+      "url": "https://jubilant-bassoon.jeffunglesbee.workers.dev/"
+    },
+    {
+      "ms": 1340,
+      "url": "https://jubilant-bassoon.jeffunglesbee.workers.dev/"
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "screenshot": "outbox/client-sections-probe-2026-12-03T02-05-10.png",
+  "coverage": "judged 2 of 2 watched sports (nhl, nba); a sport with no games today in espnScores is not judged; one whose games' days or section label cannot be read fails"
+}
