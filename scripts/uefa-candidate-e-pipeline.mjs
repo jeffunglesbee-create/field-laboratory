@@ -8,6 +8,7 @@
 //   combine     history + forward -> the single season-keyed file the independent scorer reads (what the runner builds in memory).
 //   recompute   the independent implementation on that file against the committed result; writes the record whose `agrees` the verdict stands on.
 //   synthesize  REHEARSAL ONLY: gives every forward-dated league-phase event SYNTHETIC scores (seeded, deterministic) and marks the bundle and every such row, so the pipeline can run end to end with no real forward outcome read.
+//   tamper-frozen REHEARSAL ONLY (the stop scenario): one frozen score +1 in a rehearsal bundle, so the gate says RUN and the scorer stops at E4(f). Refuses any bundle that is not a rehearsal bundle.
 //   stop-record the text of a STOPPED AT E4 (counts and check names only).
 //
 //   node scripts/uefa-candidate-e-pipeline.mjs state --today YYYY-MM-DD [--outbox outbox] [--github-output FILE] [--no-git]
@@ -20,7 +21,7 @@ import path from 'node:path'
 import { createHash } from 'node:crypto'
 import { execFileSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
-import { RULE, LABELS, gateDecision, ruleBlockSha256 } from './uefa-candidate-e-score.mjs'
+import { RULE, LABELS, gateDecision, ruleBlockSha256, leaguePhaseRows } from './uefa-candidate-e-score.mjs'
 import { scoreIndependent } from './uefa-candidate-e-independent.mjs'
 import { historyChecks } from './uefa-candidate-e-data.mjs'
 
@@ -136,6 +137,18 @@ export function synthesize(bundle, { seed = 20261130 } = {}) {
   return { ...bundle, rehearsal: true, syntheticRows: n, syntheticFrom: from, seed, what: `REHEARSAL, NOT A RESULT: ${bundle.what} The ${n} rows dated ${from} or later carry SYNTHETIC scores (seed ${seed}), flagged synthetic: true.`, rows }
 }
 
+/** REHEARSAL, stop scenario: changes ONE FROZEN score, the home score of the first league-phase main-competition match dated on or before the freeze, by +1, in a REHEARSAL bundle. The gate's own integrity does not compare the
+ *  frozen part, so the gate still says RUN, while the scorer's E4(f) finds one mismatch and STOPS: the only way a gate that says RUN can be followed by STOPPED AT E4. It REFUSES any bundle that does not say `rehearsal: true`, so
+ *  a real forward bundle can never be tampered with by it, and a bundle with no frozen league-phase row. */
+export function tamperFrozen(bundle) {
+  if (bundle === null || typeof bundle !== 'object' || bundle.rehearsal !== true) throw new Error('REFUSED: only a rehearsal bundle may be tampered with (the bundle does not say rehearsal: true)')
+  const target = leaguePhaseRows(bundle.rows).rows.find(r => r.date <= RULE.forward.frozenThrough)
+  if (target === undefined) throw new Error('REFUSED: the bundle has no frozen league-phase row to tamper with')
+  const id = String(target.espn_event_id)
+  const rows = bundle.rows.map(r => (String(r.espn_event_id) === id ? { ...r, home_score: Number(r.home_score) + 1 } : r))
+  return { ...bundle, tamperedFrozen: id, what: `${bundle.what} TAMPERED (stop scenario): the home score of frozen event ${id} is one higher than ESPN's, so E4(f) must stop.`, rows }
+}
+
 /** The text of a STOPPED AT E4: the check lines of the runner's log (PASS / FAIL / VERDICT lines carry counts and names only), the checkout and the stamp. */
 export function stopRecord({ log, checkout, stamp }) {
   const lines = log.split('\n').filter(l => /^(PASS|FAIL)\s|^VERDICT: /.test(l))
@@ -185,6 +198,14 @@ function run(argv) {
     const res = synthesize(readJson(i), { seed: Number(arg(argv, '--seed') ?? 20261130) })
     fs.writeFileSync(o, JSON.stringify(res, null, 1) + '\n')
     console.log(`REHEARSAL: ${res.syntheticRows} forward-dated rows now carry synthetic scores (seed ${res.seed}); frozen rows untouched`)
+    return 0
+  }
+  if (cmd === 'tamper-frozen') {
+    const i = arg(argv, '--in'), o = arg(argv, '--out')
+    if (!i || !o) { console.error('tamper-frozen needs --in --out'); return 2 }
+    const res = tamperFrozen(readJson(i))
+    fs.writeFileSync(o, JSON.stringify(res, null, 1) + '\n')
+    console.log(`STOP SCENARIO: the home score of frozen event ${res.tamperedFrozen} is one higher; E4(f) must stop`)
     return 0
   }
   if (cmd === 'stop-record') {

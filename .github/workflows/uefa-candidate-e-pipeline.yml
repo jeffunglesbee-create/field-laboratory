@@ -20,6 +20,11 @@ on:
         type: boolean
         required: false
         default: false
+      scenario:
+        description: 'REHEARSAL only. normal (or empty): the forward matches get synthetic scores and the pipeline scores them. stop: ONE FROZEN score is also changed by +1, so the gate still says RUN and the scorer STOPS at E4(f); the run then rehearses the stop record, its commit and the skipped recompute. Ignored unless rehearsal is true, and the tamper step refuses a bundle that is not a rehearsal bundle.'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -89,10 +94,17 @@ jobs:
       - name: REHEARSAL, collect the schedule blind and give the forward matches SYNTHETIC scores
         if: ${{ inputs.rehearsal }}
         shell: bash
+        env:
+          SCENARIO: ${{ inputs.scenario }}
         run: |
           set -o pipefail
+          case "$SCENARIO" in ''|normal|stop) ;; *) echo "unknown scenario '$SCENARIO' (normal or stop)"; exit 1 ;; esac
           node scripts/uefa-candidate-e-data.mjs --mode season --season 2026-27 --through 2027-01-31 --blind-from 2026-11-27 --out "$RUNNER_TEMP/blind.json" | tail -3 | tee -a "$GITHUB_STEP_SUMMARY"
           node scripts/uefa-candidate-e-pipeline.mjs synthesize --in "$RUNNER_TEMP/blind.json" --out "$RUNNER_TEMP/forward.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$SCENARIO" = "stop" ]; then
+            node scripts/uefa-candidate-e-pipeline.mjs tamper-frozen --in "$RUNNER_TEMP/forward.json" --out "$RUNNER_TEMP/forward-tampered.json" | tee -a "$GITHUB_STEP_SUMMARY"
+            mv "$RUNNER_TEMP/forward-tampered.json" "$RUNNER_TEMP/forward.json"
+          fi
       - name: Gate (the rule's own gateDecision, called as the rule says)
         id: decide
         shell: bash
@@ -108,6 +120,13 @@ jobs:
           if [ -f "$RUNNER_TEMP/forward.json" ]; then ARGS+=(--forward "$RUNNER_TEMP/forward.json"); fi
           node scripts/uefa-candidate-e-run.mjs "${ARGS[@]}" | tee "$RUNNER_TEMP/gate.txt" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "decision=$(sed -n 's/^GATE: //p' "$RUNNER_TEMP/gate.txt")" >> "$GITHUB_OUTPUT"
+      - name: A rehearsal must reach RUN (one that stops at the gate rehearses nothing)
+        if: ${{ inputs.rehearsal }}
+        shell: bash
+        env:
+          DECISION: ${{ steps.decide.outputs.decision }}
+        run: |
+          [ "$DECISION" = "RUN" ] || { echo "the rehearsal's gate said '$DECISION', not RUN: the score, commit, recompute and record jobs would be skipped and the run would look green having rehearsed nothing"; exit 1; }
       - name: Hand the forward bundle to the score job
         if: ${{ steps.decide.outputs.decision == 'RUN' }}
         uses: actions/upload-artifact@v4
@@ -199,6 +218,7 @@ jobs:
         env:
           OUTCOME: ${{ needs.score.outputs.outcome }}
           REHEARSAL: ${{ inputs.rehearsal }}
+          SCENARIO: ${{ inputs.scenario }}
           HISTORY: ${{ needs.gate.outputs.history }}
           SCORING_SHA: ${{ needs.gate.outputs.scoring_sha256 }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
@@ -206,6 +226,11 @@ jobs:
           set -euo pipefail
           git config user.name "Claude"
           git config user.email "noreply@anthropic.com"
+          if [ "$REHEARSAL" = "true" ]; then
+            EXPECT=scored
+            if [ "$SCENARIO" = "stop" ]; then EXPECT=stopped; fi
+            [ "$OUTCOME" = "$EXPECT" ] || { echo "REHEARSAL scenario '${SCENARIO:-normal}' expected the score job to end '$EXPECT', and it ended '$OUTCOME'"; exit 1; }
+          fi
           STAMP=$(date -u +%Y%m%dT%H%M%SZ)
           if [ "$OUTCOME" = "scored" ]; then
             FWD=outbox/uefa-candidate-e-forward-2026-27.json
@@ -229,6 +254,7 @@ jobs:
           elif [ "$OUTCOME" = "stopped" ]; then
             STOP="outbox/forecast-candidate-e-uefa-stop-$STAMP.txt"
             cp "$RUNNER_TEMP/score/stop.txt" "$STOP"
+            cat "$STOP"
             git add "$STOP"
             {
               echo "data: Candidate E STOPPED AT E4, no score computed, the forward bundle is not kept"

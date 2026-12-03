@@ -5,10 +5,21 @@
 # event SYNTHETIC scores (seeded, flagged `synthetic: true`, bundle flagged `rehearsal: true`). Then the real pipeline runs on that hybrid: the rule's gate, the pinned scorer's E4 against the REAL frozen bundle
 # and its pinned sha256, the scoring, the commit, the independent recomputation, the record. No real forward outcome is read anywhere in it, and every `git push` in a rehearsal is `--dry-run`.
 # Its verdict is printed in the step summary of the score job and means NOTHING about Candidate E: the forward scores are invented.
+# SCENARIOS. normal: scored, committed (dry run), recomputed, recorded (dry run). stop: one FROZEN score is changed by +1 before the gate, so the gate still says RUN (it does not compare the frozen part) and the scorer STOPS at E4(f): the run then
+# rehearses the stop record, its commit (a dry run) and the skipped recompute and record. In both, the run FAILS if the gate does not reach RUN or the score job does not end the way the scenario says, so a green run has rehearsed what it names.
 name: uefa-candidate-e-rehearsal
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      scenario:
+        description: 'normal: synthetic forward scores, and the pipeline scores them. stop: ONE FROZEN score is also changed by +1, so the scorer STOPS at E4(f) and the stop-record path runs (the gate still says RUN, because it does not compare the frozen part).'
+        required: false
+        default: normal
+        type: choice
+        options:
+          - normal
+          - stop
 
 permissions:
   contents: write
@@ -22,3 +33,4 @@ jobs:
     uses: ./.github/workflows/uefa-candidate-e-pipeline.yml
     with:
       rehearsal: true
+      scenario: ${{ inputs.scenario }}
