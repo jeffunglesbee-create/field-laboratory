@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `dc2a230` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47161562551 |
+| `99e437b` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | feat: Candidate E's rehearsal has a stop scenario (one FROZEN score +1: the gate still says RUN and E4(f) stops the scorer), and a rehearsal that does not reach RUN or ends the wrong way now fails (check 125 of 125, mutants 140 of 140) |
 | `865625a` | 2026-12-03 | [drift-log.md](drift-log.md) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
 | `865625a` | 2026-12-03 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
 | `865625a` | 2026-12-03 | [sport-vocabulary-2026-12-03T14-54-36-909Z.json](sport-vocabulary-2026-12-03T14-54-36-909Z.json) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
