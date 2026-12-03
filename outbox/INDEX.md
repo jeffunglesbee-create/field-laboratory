@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b858408` | 2026-12-03 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47016757282 |
+| `459aeea` | 2026-12-03 | [cc-session-2026-12-03-client-sections-probe-navigation.md](cc-session-2026-12-03-client-sections-probe-navigation.md) | docs: the client-sections probe record gains run 47016755719 and the observed self-reload |
+| `8ec9593` | 2026-12-03 | [client-sections-probe-2026-12-03T02-05-10.png](client-sections-probe-2026-12-03T02-05-10.png) | probe: the client's sections on the live page [skip ci] |
+| `8ec9593` | 2026-12-03 | [client-sections-probe-manifest-2026-12-03T02-05-10.json](client-sections-probe-manifest-2026-12-03T02-05-10.json) | probe: the client's sections on the live page [skip ci] |
+| `8ec9593` | 2026-12-03 | [client-sections-probe-manifest-latest.json](client-sections-probe-manifest-latest.json) | probe: the client's sections on the live page [skip ci] |
+| `78adcb9` | 2026-12-03 | [cc-session-2026-12-03-client-sections-probe-navigation.md](cc-session-2026-12-03-client-sections-probe-navigation.md) | probe: the client-sections probe waits out a navigation under a read, and records the navigations |
+| `3b5ea09` | 2026-12-03 | [live-score-2026-12-02-20261203-0109Z.png](live-score-2026-12-02-20261203-0109Z.png) | probe: a live soccer score on a lab card, on the live page [skip ci] |
+| `3b5ea09` | 2026-12-03 | [live-score-manifest-2026-12-02-20261203-0109Z.json](live-score-manifest-2026-12-02-20261203-0109Z.json) | probe: a live soccer score on a lab card, on the live page [skip ci] |
 | `54dc02c` | 2026-12-02 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-02 [skip ci] |
 | `54dc02c` | 2026-12-02 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
 | `54dc02c` | 2026-12-02 | [sport-vocabulary-2026-12-02T22-55-52-122Z.json](sport-vocabulary-2026-12-02T22-55-52-122Z.json) | drift-sentinel: ok on 2026-12-02 [skip ci] |
