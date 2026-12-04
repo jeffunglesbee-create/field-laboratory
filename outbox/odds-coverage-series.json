@@ -1,42 +1,5 @@
 [
   {
-    "date": "2026-10-04",
-    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-04",
-    "at": "2026-10-04T16:43:57.909Z",
-    "sports": {
-      "NBA": {
-        "rows": 2,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "NHL": {
-        "rows": 5,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "MLB": {
-        "rows": 2,
-        "withOdds": 2,
-        "withDraw": 0
-      },
-      "WNBA": {
-        "rows": 2,
-        "withOdds": 2,
-        "withDraw": 0
-      },
-      "NFL": {
-        "rows": 14,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "golf": {
-        "rows": 2,
-        "withOdds": 0,
-        "withDraw": 0
-      }
-    }
-  },
-  {
     "date": "2026-10-06",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-06",
     "at": "2026-10-06T18:12:45.925Z",
@@ -2570,6 +2533,63 @@
       "MLS": {
         "rows": 8,
         "withOdds": 0,
+        "withDraw": 0
+      }
+    }
+  },
+  {
+    "date": "2026-12-04",
+    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-04",
+    "at": "2026-12-04T20:37:33.249Z",
+    "sports": {
+      "golf": {
+        "rows": 1,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "NBA": {
+        "rows": 2,
+        "withOdds": 2,
+        "withDraw": 0
+      },
+      "NHL": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 0
+      },
+      "La Liga": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "Serie A": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "Bundesliga": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "Ligue 1": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "EFL Championship": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "FA Cup": {
+        "rows": 2,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "CFB": {
+        "rows": 5,
+        "withOdds": 3,
         "withDraw": 0
       }
     }
