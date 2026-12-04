@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6aecd15` | 2026-12-04 | [drift-log.md](drift-log.md) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
+| `6aecd15` | 2026-12-04 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
+| `6aecd15` | 2026-12-04 | [sport-vocabulary-2026-12-04T02-10-19-436Z.json](sport-vocabulary-2026-12-04T02-10-19-436Z.json) | drift-sentinel: odds-coverage-lost on 2026-12-03 [skip ci] |
+| `d8c0ed3` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b1c8c0d` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | docs: Candidate E's stop rehearsal re-ran on the fix commit and main moved under it too (run 47170046840); correct the commit count of the normal re-run's moving main |
 | `47d157f` | 2026-12-03 | [cc-session-2026-11-30-uefa-candidate-e-pipeline.md](cc-session-2026-11-30-uefa-candidate-e-pipeline.md) | docs: Candidate E's normal rehearsal ran on a runner while main moved, and the race fix held (run 47170027667), in the CC-CMD and the session doc |
 | `ec81a73` | 2026-12-03 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
