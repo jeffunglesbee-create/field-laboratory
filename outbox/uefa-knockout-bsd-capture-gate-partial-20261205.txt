@@ -1,0 +1,16 @@
+  [  39s] PASS  build is clean, zero F#/NuGet warnings
+  [   0s] PASS  decoders accept both real captures
+  [   0s] PASS  decoders still REJECT the corrupted fixture
+  [   4s] PASS  render checks pass on both captures
+  [   2s] FAIL  grouping and date navigation pass
+  [  35s] PASS  doc claims are compiler-verified, not prose
+  [   1s] PASS  the F# harness refuses a check with no counterexample
+  [   1s] PASS  games on a panel are separated from each other
+  [   0s] PASS  FIELD-zone day is correct at fixed instants
+  [   0s] PASS  workflow jobs can run the scripts they invoke
+  [   0s] PASS  every governed commit paired source with outbox
+  [   0s] PASS  pick decoders match the recorded live response
+  [   7s] PASS  tabs work and the pick score never renders
+  [   8s] PASS  pick'em grades only finished games
+  [   0s] PASS  game state is correct at fixed instants
+INTERRUPTED: SIGINT at about 23:40Z by this session; the gate process exited 130 in its mutation row. Rows 1-15 of 23 ran: 14 PASS, 1 FAIL (grouping and date navigation pass: net::ERR_TUNNEL_CONNECTION_FAILED to field-relay-nba.jeffunglesbee.workers.dev, api.open-meteo.com, statsapi.mlb.com, refused by the sandbox proxy). Rows 16-23 did not run. NOT A PASS.

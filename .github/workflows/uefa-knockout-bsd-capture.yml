@@ -1,0 +1,55 @@
+name: uefa knockout bsd capture
+
+# One-off, dispatch only. The 2025-26 UEFA knockout legs (135 archive rows, 2026-02-01 to 2026-05-31) read from BSD through the relay's
+# GET /bsd/events/by-date, one request per (league, date) pair, each leg with its 90-MINUTE score: BSD's row score, with extra_time_score and penalty_shootout beside it,
+# and the rule "row + extra time = BSD's head_to_head copy" tested on every extra-time event read and printed with its denominator.
+# docs/CC-CMD-2026-11-27-uefa-forecast-on-tonights-cards.md ("Not in scope: knockout-tie forecasts"); the relay archive has went_to_ot NULL on all 135 rows, so it cannot give a 90-minute target.
+# No ESPN request. The bundle is data/uefa-knockout-bsd-2025-26.json; it is committed even when the run is red, with `complete: false` and its `problems`, and the run then fails.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-knockout-bsd-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Self-test and offline harness
+        run: |
+          node scripts/uefa-knockout-bsd-capture.mjs --self-test
+          node scripts/uefa-knockout-bsd-capture-check/check.mjs
+      - name: Capture
+        id: capture
+        continue-on-error: true
+        run: node scripts/uefa-knockout-bsd-capture.mjs
+        env:
+          RELAY_URL: https://field-relay-nba.jeffunglesbee.workers.dev
+      - name: Commit the bundle
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add data/uefa-knockout-bsd-2025-26.json
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "data: UEFA knockout legs from BSD, with 90-minute scores [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin main
+          git merge-base --is-ancestor HEAD origin/main \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+      - name: Fail the run if the capture was red
+        if: steps.capture.outcome == 'failure'
+        run: |
+          echo "The capture reported problems; see the Capture step and the bundle's problems list."
+          exit 1
