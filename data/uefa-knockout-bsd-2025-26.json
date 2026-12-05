@@ -1,0 +1,4363 @@
+{
+ "capturedAt": "2026-12-05T23:44:18.265Z",
+ "source": "https://field-relay-nba.jeffunglesbee.workers.dev/bsd/events/by-date",
+ "requests": "37 (37 answered 200, 0 not ok, 0 unreadable, 0 paged)",
+ "complete": true,
+ "coverage": "37 (league, date) pairs read; 135 events decoded against 135 archive rows expected; 135 of 135 events carry a head_to_head copy; 10 of 10 extra-time events among them; no ESPN request",
+ "summary": {
+  "events": 135,
+  "archiveRowsExpected": 135,
+  "byLeague": {
+   "7": 45,
+   "8": 45,
+   "83": 45
+  },
+  "byStage": {
+   "7:playoff-round": 16,
+   "7:round-of-16": 16,
+   "7:quarterfinals": 8,
+   "7:semifinals": 4,
+   "7:final": 1,
+   "8:playoff-round": 16,
+   "8:round-of-16": 16,
+   "8:quarterfinals": 8,
+   "8:semifinals": 4,
+   "8:final": 1,
+   "83:playoff-round": 16,
+   "83:round-of-16": 16,
+   "83:quarterfinals": 8,
+   "83:semifinals": 4,
+   "83:final": 1
+  },
+  "extraTimeEvents": 10,
+  "penaltyShootouts": 3,
+  "ruleTested": "135 of 135 events carry a head_to_head copy; 10 of 10 extra-time events among them",
+  "ruleHeld": "135 of 135",
+  "ruleHeldOnExtraTime": "10 of 10",
+  "secondLegs": 66,
+  "firstLegInBundle": "66 of 66",
+  "teamsSwapped": "66 of 66",
+  "ninetyResults": {
+   "H": 62,
+   "A": 50,
+   "D": 23
+  },
+  "perPair": [
+   {
+    "leagueId": 7,
+    "date": "2026-02-17",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-02-18",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-02-24",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-02-25",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-03-10",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-03-11",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-03-17",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-03-18",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-07",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-08",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-14",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-15",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-28",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-04-29",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-05-05",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-05-06",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2026-05-30",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-02-19",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-02-26",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-03-12",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-03-18",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-03-19",
+    "archiveRows": 7,
+    "bsdEvents": 7
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-04-08",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-04-09",
+    "archiveRows": 3,
+    "bsdEvents": 3
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-04-16",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-04-30",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-05-07",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 8,
+    "date": "2026-05-20",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-02-19",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-02-26",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-03-12",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-03-19",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-04-09",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-04-16",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-04-30",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-05-07",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 83,
+    "date": "2026-05-27",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   }
+  ],
+  "problems": []
+ },
+ "events": [
+  {
+   "id": 7374,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-17T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 125,
+   "homeTeam": "Galatasaray",
+   "awayTeamId": 73,
+   "awayTeam": "Juventus",
+   "rowHome": 5,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 5,
+    "away": 2
+   },
+   "ninety": {
+    "home": 5,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7375,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-17T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 101,
+   "homeTeam": "AS Monaco",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 2,
+   "rowAway": 3,
+   "htHome": 2,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 3
+   },
+   "ninety": {
+    "home": 2,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7376,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-17T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 37,
+   "homeTeam": "Benfica",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7377,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-17T20:15:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 92,
+   "homeTeam": "Borussia Dortmund",
+   "awayTeamId": 71,
+   "awayTeam": "Atalanta",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7378,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-18T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 117,
+   "homeTeam": "Qarabağ FK",
+   "awayTeamId": 4,
+   "awayTeam": "Newcastle United",
+   "rowHome": 1,
+   "rowAway": 6,
+   "htHome": 0,
+   "htAway": 5,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 6
+   },
+   "ninety": {
+    "home": 1,
+    "away": 6,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7379,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 118,
+   "homeTeam": "Olympiacos FC",
+   "awayTeamId": 85,
+   "awayTeam": "Bayer 04 Leverkusen",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7380,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 77,
+   "awayTeam": "Inter",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7381,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 123,
+   "homeTeam": "Club Brugge KV",
+   "awayTeamId": 54,
+   "awayTeam": "Atlético Madrid",
+   "rowHome": 3,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 3
+   },
+   "ninety": {
+    "home": 3,
+    "away": 3,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7482,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 141,
+   "homeTeam": "SK Brann",
+   "awayTeamId": 66,
+   "awayTeam": "Bologna",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7483,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 133,
+   "homeTeam": "GNK Dinamo Zagreb",
+   "awayTeamId": 146,
+   "awayTeam": "KRC Genk",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7484,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 129,
+   "homeTeam": "PAOK",
+   "awayTeamId": 49,
+   "awayTeam": "Celta Vigo",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7485,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 134,
+   "homeTeam": "Fenerbahçe",
+   "awayTeamId": 15,
+   "awayTeam": "Nottingham Forest",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225664,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 405,
+   "homeTeam": "SK Sigma Olomouc",
+   "awayTeamId": 252,
+   "awayTeam": "FC Lausanne-Sport",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 225665,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 377,
+   "homeTeam": "Kuopion Palloseura",
+   "awayTeamId": 375,
+   "awayTeam": "Lech Poznań",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225666,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 386,
+   "homeTeam": "FC Noah",
+   "awayTeamId": 180,
+   "awayTeam": "AZ Alkmaar",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225667,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 381,
+   "homeTeam": "HŠK Zrinjski Mostar",
+   "awayTeamId": 14,
+   "awayTeam": "Crystal Palace",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7486,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 136,
+   "homeTeam": "Ludogorets",
+   "awayTeamId": 143,
+   "awayTeam": "Ferencváros TC",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7487,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 149,
+   "homeTeam": "Panathinaikos FC",
+   "awayTeamId": 144,
+   "awayTeam": "FC Viktoria Plzeň",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7488,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 106,
+   "homeTeam": "Lille",
+   "awayTeamId": 131,
+   "awayTeam": "FK Crvena zvezda",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7489,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 132,
+   "homeTeam": "Celtic",
+   "awayTeamId": 84,
+   "awayTeam": "VfB Stuttgart",
+   "rowHome": 1,
+   "rowAway": 4,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 4
+   },
+   "ninety": {
+    "home": 1,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225668,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 380,
+   "homeTeam": "FC Drita",
+   "awayTeamId": 406,
+   "awayTeam": "NK Celje",
+   "rowHome": 2,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 3
+   },
+   "ninety": {
+    "home": 2,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225669,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 384,
+   "homeTeam": "KF Shkëndija",
+   "awayTeamId": 184,
+   "awayTeam": "Samsunspor",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225670,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 2346,
+   "homeTeam": "Omonia Nicosia",
+   "awayTeamId": 385,
+   "awayTeam": "HNK Rijeka",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225671,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 420,
+   "homeTeam": "Jagiellonia Białystok",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7382,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-24T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 54,
+   "homeTeam": "Atlético Madrid",
+   "awayTeamId": 123,
+   "awayTeam": "Club Brugge KV",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7381,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7383,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-24T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 4,
+   "homeTeam": "Newcastle United",
+   "awayTeamId": 117,
+   "awayTeam": "Qarabağ FK",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7378,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7384,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-24T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 85,
+   "homeTeam": "Bayer 04 Leverkusen",
+   "awayTeamId": 118,
+   "awayTeam": "Olympiacos FC",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7379,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7385,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-24T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 77,
+   "homeTeam": "Inter",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7380,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7386,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-25T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 71,
+   "homeTeam": "Atalanta",
+   "awayTeamId": 92,
+   "awayTeam": "Borussia Dortmund",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7377,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7387,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-25T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 73,
+   "homeTeam": "Juventus",
+   "awayTeamId": 125,
+   "awayTeam": "Galatasaray",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": {
+    "home": 0,
+    "away": 2
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 7374,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7388,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-25T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 101,
+   "awayTeam": "AS Monaco",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7375,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7389,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-02-25T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 37,
+   "awayTeam": "Benfica",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 7376,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7572,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 84,
+   "homeTeam": "VfB Stuttgart",
+   "awayTeamId": 132,
+   "awayTeam": "Celtic",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7489,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7573,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 131,
+   "homeTeam": "FK Crvena zvezda",
+   "awayTeamId": 106,
+   "awayTeam": "Lille",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 1
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 7488,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7574,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 144,
+   "homeTeam": "FC Viktoria Plzeň",
+   "awayTeamId": 149,
+   "awayTeam": "Panathinaikos FC",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 3,
+    "away": 4
+   },
+   "period": "PEN",
+   "previousLegEventId": 7487,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7575,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 143,
+   "homeTeam": "Ferencváros TC",
+   "awayTeamId": 136,
+   "awayTeam": "Ludogorets",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7486,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225672,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 406,
+   "homeTeam": "NK Celje",
+   "awayTeamId": 380,
+   "awayTeam": "FC Drita",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 3,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225668,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225673,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 184,
+   "homeTeam": "Samsunspor",
+   "awayTeamId": 384,
+   "awayTeam": "KF Shkëndija",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225669,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225674,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 385,
+   "homeTeam": "HNK Rijeka",
+   "awayTeamId": 2346,
+   "awayTeam": "Omonia Nicosia",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225670,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225675,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 420,
+   "awayTeam": "Jagiellonia Białystok",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": {
+    "home": 2,
+    "away": 1
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 225671,
+   "h2h": {
+    "home": 2,
+    "away": 4
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7576,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 15,
+   "homeTeam": "Nottingham Forest",
+   "awayTeamId": 134,
+   "awayTeam": "Fenerbahçe",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7485,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7577,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 49,
+   "homeTeam": "Celta Vigo",
+   "awayTeamId": 129,
+   "awayTeam": "PAOK",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7484,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7578,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 146,
+   "homeTeam": "KRC Genk",
+   "awayTeamId": 133,
+   "awayTeam": "GNK Dinamo Zagreb",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 2,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 7483,
+   "h2h": {
+    "home": 3,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7579,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 66,
+   "homeTeam": "Bologna",
+   "awayTeamId": 141,
+   "awayTeam": "SK Brann",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7482,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225634,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 14,
+   "homeTeam": "Crystal Palace",
+   "awayTeamId": 381,
+   "awayTeam": "HŠK Zrinjski Mostar",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225667,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225676,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 252,
+   "homeTeam": "FC Lausanne-Sport",
+   "awayTeamId": 405,
+   "awayTeam": "SK Sigma Olomouc",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225664,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225677,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 375,
+   "homeTeam": "Lech Poznań",
+   "awayTeamId": 377,
+   "awayTeam": "Kuopion Palloseura",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225665,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225678,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-02-26T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 180,
+   "homeTeam": "AZ Alkmaar",
+   "awayTeamId": 386,
+   "awayTeam": "FC Noah",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225666,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7580,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-10T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 125,
+   "homeTeam": "Galatasaray",
+   "awayTeamId": 1,
+   "awayTeam": "Liverpool FC",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7581,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-10T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 4,
+   "homeTeam": "Newcastle United",
+   "awayTeamId": 44,
+   "awayTeam": "FC Barcelona",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7582,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-10T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 54,
+   "homeTeam": "Atlético Madrid",
+   "awayTeamId": 9,
+   "awayTeam": "Tottenham Hotspur",
+   "rowHome": 5,
+   "rowAway": 2,
+   "htHome": 4,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 5,
+    "away": 2
+   },
+   "ninety": {
+    "home": 5,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7583,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-10T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 71,
+   "homeTeam": "Atalanta",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 1,
+   "rowAway": 6,
+   "htHome": 0,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 6
+   },
+   "ninety": {
+    "home": 1,
+    "away": 6,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7584,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-11T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 85,
+   "homeTeam": "Bayer 04 Leverkusen",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7585,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 12,
+   "awayTeam": "Manchester City",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 3,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7586,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 13,
+   "awayTeam": "Chelsea",
+   "rowHome": 5,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 5,
+    "away": 2
+   },
+   "ninety": {
+    "home": 5,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7587,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 22,
+   "awayTeam": "Sporting CP",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7596,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 106,
+   "homeTeam": "Lille",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7597,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 66,
+   "homeTeam": "Bologna",
+   "awayTeamId": 65,
+   "awayTeam": "AS Roma",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7598,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 84,
+   "homeTeam": "VfB Stuttgart",
+   "awayTeamId": 35,
+   "awayTeam": "FC Porto",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7599,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 149,
+   "homeTeam": "Panathinaikos FC",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225635,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 375,
+   "homeTeam": "Lech Poznań",
+   "awayTeamId": 402,
+   "awayTeam": "Shakhtar Donetsk",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225636,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 385,
+   "homeTeam": "HNK Rijeka",
+   "awayTeamId": 112,
+   "awayTeam": "RC Strasbourg",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225637,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 184,
+   "homeTeam": "Samsunspor",
+   "awayTeamId": 40,
+   "awayTeam": "Rayo Vallecano",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225638,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 180,
+   "homeTeam": "AZ Alkmaar",
+   "awayTeamId": 1340,
+   "awayTeam": "AC Sparta Praha",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7600,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 49,
+   "homeTeam": "Celta Vigo",
+   "awayTeamId": 100,
+   "awayTeam": "Olympique Lyonnais",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7601,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 15,
+   "homeTeam": "Nottingham Forest",
+   "awayTeamId": 127,
+   "awayTeam": "FC Midtjylland",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7602,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 143,
+   "homeTeam": "Ferencváros TC",
+   "awayTeamId": 31,
+   "awayTeam": "Sporting Braga",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7603,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 146,
+   "homeTeam": "KRC Genk",
+   "awayTeamId": 89,
+   "awayTeam": "SC Freiburg",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225639,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 405,
+   "homeTeam": "SK Sigma Olomouc",
+   "awayTeamId": 93,
+   "awayTeam": "1. FSV Mainz 05",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 225640,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 406,
+   "homeTeam": "NK Celje",
+   "awayTeamId": 329,
+   "awayTeam": "AEK Athens",
+   "rowHome": 0,
+   "rowAway": 4,
+   "htHome": 0,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 4
+   },
+   "ninety": {
+    "home": 0,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225641,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 428,
+   "awayTeam": "Raków Częstochowa",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225642,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 14,
+   "homeTeam": "Crystal Palace",
+   "awayTeamId": 404,
+   "awayTeam": "AEK Larnaca",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7588,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-17T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 22,
+   "homeTeam": "Sporting CP",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": {
+    "home": 2,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 7587,
+   "h2h": {
+    "home": 5,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7589,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-17T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 12,
+   "homeTeam": "Manchester City",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7585,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7590,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-17T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 13,
+   "homeTeam": "Chelsea",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7586,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7591,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-17T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 85,
+   "awayTeam": "Bayer 04 Leverkusen",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7584,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7604,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-18T15:30:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 31,
+   "homeTeam": "Sporting Braga",
+   "awayTeamId": 143,
+   "awayTeam": "Ferencváros TC",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 3,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7602,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7592,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-18T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 44,
+   "homeTeam": "FC Barcelona",
+   "awayTeamId": 4,
+   "awayTeam": "Newcastle United",
+   "rowHome": 7,
+   "rowAway": 2,
+   "htHome": 3,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7581,
+   "h2h": {
+    "home": 7,
+    "away": 2
+   },
+   "ninety": {
+    "home": 7,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7593,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 1,
+   "homeTeam": "Liverpool FC",
+   "awayTeamId": 125,
+   "awayTeam": "Galatasaray",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7580,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7594,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 9,
+   "homeTeam": "Tottenham Hotspur",
+   "awayTeamId": 54,
+   "awayTeam": "Atlético Madrid",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7582,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7595,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-03-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 71,
+   "awayTeam": "Atalanta",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7583,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7605,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 100,
+   "homeTeam": "Olympique Lyonnais",
+   "awayTeamId": 49,
+   "awayTeam": "Celta Vigo",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7600,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7606,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 127,
+   "homeTeam": "FC Midtjylland",
+   "awayTeamId": 15,
+   "awayTeam": "Nottingham Forest",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 0,
+    "away": 3
+   },
+   "period": "PEN",
+   "previousLegEventId": 7601,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7607,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 89,
+   "homeTeam": "SC Freiburg",
+   "awayTeamId": 146,
+   "awayTeam": "KRC Genk",
+   "rowHome": 5,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7603,
+   "h2h": {
+    "home": 5,
+    "away": 1
+   },
+   "ninety": {
+    "home": 5,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225643,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 93,
+   "homeTeam": "1. FSV Mainz 05",
+   "awayTeamId": 405,
+   "awayTeam": "SK Sigma Olomouc",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225639,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225644,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 329,
+   "homeTeam": "AEK Athens",
+   "awayTeamId": 406,
+   "awayTeam": "NK Celje",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225640,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225645,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 428,
+   "homeTeam": "Raków Częstochowa",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225641,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225646,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 404,
+   "homeTeam": "AEK Larnaca",
+   "awayTeamId": 14,
+   "awayTeam": "Crystal Palace",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 1
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 225642,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7608,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 3,
+   "homeTeam": "Aston Villa",
+   "awayTeamId": 106,
+   "awayTeam": "Lille",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7596,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7609,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 65,
+   "homeTeam": "AS Roma",
+   "awayTeamId": 66,
+   "awayTeam": "Bologna",
+   "rowHome": 3,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": {
+    "home": 0,
+    "away": 1
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 7597,
+   "h2h": {
+    "home": 3,
+    "away": 4
+   },
+   "ninety": {
+    "home": 3,
+    "away": 3,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7610,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 35,
+   "homeTeam": "FC Porto",
+   "awayTeamId": 84,
+   "awayTeam": "VfB Stuttgart",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7598,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7611,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 149,
+   "awayTeam": "Panathinaikos FC",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7599,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225647,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 402,
+   "homeTeam": "Shakhtar Donetsk",
+   "awayTeamId": 375,
+   "awayTeam": "Lech Poznań",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225635,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225648,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 112,
+   "homeTeam": "RC Strasbourg",
+   "awayTeamId": 385,
+   "awayTeam": "HNK Rijeka",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225636,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 225649,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 40,
+   "homeTeam": "Rayo Vallecano",
+   "awayTeamId": 184,
+   "awayTeam": "Samsunspor",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225637,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225650,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-03-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 1340,
+   "homeTeam": "AC Sparta Praha",
+   "awayTeamId": 180,
+   "awayTeam": "AZ Alkmaar",
+   "rowHome": 0,
+   "rowAway": 4,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225638,
+   "h2h": {
+    "home": 0,
+    "away": 4
+   },
+   "ninety": {
+    "home": 0,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7710,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7711,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 22,
+   "homeTeam": "Sporting CP",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7718,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-08T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 31,
+   "homeTeam": "Sporting Braga",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7712,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 44,
+   "homeTeam": "FC Barcelona",
+   "awayTeamId": 54,
+   "awayTeam": "Atlético Madrid",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7713,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 1,
+   "awayTeam": "Liverpool FC",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225651,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-09T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 40,
+   "homeTeam": "Rayo Vallecano",
+   "awayTeamId": 329,
+   "awayTeam": "AEK Athens",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7719,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 66,
+   "homeTeam": "Bologna",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7720,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 35,
+   "homeTeam": "FC Porto",
+   "awayTeamId": 15,
+   "awayTeam": "Nottingham Forest",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7721,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 89,
+   "homeTeam": "SC Freiburg",
+   "awayTeamId": 49,
+   "awayTeam": "Celta Vigo",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225652,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 93,
+   "homeTeam": "1. FSV Mainz 05",
+   "awayTeamId": 112,
+   "awayTeam": "RC Strasbourg",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225653,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 402,
+   "homeTeam": "Shakhtar Donetsk",
+   "awayTeamId": 180,
+   "awayTeam": "AZ Alkmaar",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225654,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 14,
+   "homeTeam": "Crystal Palace",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7714,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-14T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 54,
+   "homeTeam": "Atlético Madrid",
+   "awayTeamId": 44,
+   "awayTeam": "FC Barcelona",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7712,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7715,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-14T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 1,
+   "homeTeam": "Liverpool FC",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7713,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 7716,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-15T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 4,
+   "rowAway": 3,
+   "htHome": 2,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7710,
+   "h2h": {
+    "home": 4,
+    "away": 3
+   },
+   "ninety": {
+    "home": 4,
+    "away": 3,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7717,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-15T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 22,
+   "awayTeam": "Sporting CP",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7711,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7722,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-16T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 49,
+   "homeTeam": "Celta Vigo",
+   "awayTeamId": 89,
+   "awayTeam": "SC Freiburg",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7721,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225655,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-16T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 180,
+   "homeTeam": "AZ Alkmaar",
+   "awayTeamId": 402,
+   "awayTeam": "Shakhtar Donetsk",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225653,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 7723,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 3,
+   "homeTeam": "Aston Villa",
+   "awayTeamId": 66,
+   "awayTeam": "Bologna",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 3,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7719,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7724,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 15,
+   "homeTeam": "Nottingham Forest",
+   "awayTeamId": 35,
+   "awayTeam": "FC Porto",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7720,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 7725,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 31,
+   "awayTeam": "Sporting Braga",
+   "rowHome": 2,
+   "rowAway": 4,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 7718,
+   "h2h": {
+    "home": 2,
+    "away": 4
+   },
+   "ninety": {
+    "home": 2,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225656,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 112,
+   "homeTeam": "RC Strasbourg",
+   "awayTeamId": 93,
+   "awayTeam": "1. FSV Mainz 05",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225652,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225657,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 329,
+   "homeTeam": "AEK Athens",
+   "awayTeamId": 40,
+   "awayTeam": "Rayo Vallecano",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225651,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225658,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 14,
+   "awayTeam": "Crystal Palace",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225654,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 202968,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-28T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 5,
+   "rowAway": 4,
+   "htHome": 3,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 5,
+    "away": 4
+   },
+   "ninety": {
+    "home": 5,
+    "away": 4,
+    "result": "H"
+   }
+  },
+  {
+   "id": 202969,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-04-29T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 54,
+   "homeTeam": "Atlético Madrid",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 202972,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-30T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 15,
+   "homeTeam": "Nottingham Forest",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 202973,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-04-30T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 31,
+   "homeTeam": "Sporting Braga",
+   "awayTeamId": 89,
+   "awayTeam": "SC Freiburg",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225659,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-30T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 40,
+   "homeTeam": "Rayo Vallecano",
+   "awayTeamId": 112,
+   "awayTeam": "RC Strasbourg",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225660,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-04-30T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 402,
+   "homeTeam": "Shakhtar Donetsk",
+   "awayTeamId": 14,
+   "awayTeam": "Crystal Palace",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 202970,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-05-05T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 54,
+   "awayTeam": "Atlético Madrid",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 202969,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 202971,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-05-06T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 202968,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 202974,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-05-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 3,
+   "homeTeam": "Aston Villa",
+   "awayTeamId": 15,
+   "awayTeam": "Nottingham Forest",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 202972,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 202975,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-05-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 89,
+   "homeTeam": "SC Freiburg",
+   "awayTeamId": 31,
+   "awayTeam": "Sporting Braga",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": 202973,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 225661,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-05-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 112,
+   "homeTeam": "RC Strasbourg",
+   "awayTeamId": 40,
+   "awayTeam": "Rayo Vallecano",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225659,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225662,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-05-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 14,
+   "homeTeam": "Crystal Palace",
+   "awayTeamId": 402,
+   "awayTeam": "Shakhtar Donetsk",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 225660,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 206891,
+   "leagueId": 8,
+   "seasonId": 280,
+   "eventDate": "2026-05-20T19:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 89,
+   "homeTeam": "SC Freiburg",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "FT",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 225663,
+   "leagueId": 83,
+   "seasonId": 1607,
+   "eventDate": "2026-05-27T19:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 14,
+   "homeTeam": "Crystal Palace",
+   "awayTeamId": 40,
+   "awayTeam": "Rayo Vallecano",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 206718,
+   "leagueId": 7,
+   "seasonId": 268,
+   "eventDate": "2026-05-30T16:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 4,
+    "away": 3
+   },
+   "period": "PEN",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  }
+ ],
+ "samples": []
+}
