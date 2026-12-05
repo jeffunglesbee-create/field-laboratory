@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `59885dd` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47479048691 |
+| `692b250` | 2026-12-05 | [cc-session-2026-12-04-scoreline-prereg.md](cc-session-2026-12-04-scoreline-prereg.md) | step 2: EPL Phase 2 Poisson scoreline model fit & blind 2023-24 SHIP verdict |
+| `692b250` | 2026-12-05 | [forecast-scoreline-fit-2026-12-04.mjs](forecast-scoreline-fit-2026-12-04.mjs) | step 2: EPL Phase 2 Poisson scoreline model fit & blind 2023-24 SHIP verdict |
+| `692b250` | 2026-12-05 | [forecast-scoreline-result-2026-12-04.json](forecast-scoreline-result-2026-12-04.json) | step 2: EPL Phase 2 Poisson scoreline model fit & blind 2023-24 SHIP verdict |
+| `a7f05a0` | 2026-12-05 | [cc-session-2026-12-04-scoreline-prereg.md](cc-session-2026-12-04-scoreline-prereg.md) | prereg: EPL Phase 2 Poisson scoreline model (rule sha256 02d91493ee0465842e65db026aa698a92413f8b0af0e55ad886054e766e25462) |
+| `a7f05a0` | 2026-12-05 | [forecast-scoreline-prereg-2026-12-04.mjs](forecast-scoreline-prereg-2026-12-04.mjs) | prereg: EPL Phase 2 Poisson scoreline model (rule sha256 02d91493ee0465842e65db026aa698a92413f8b0af0e55ad886054e766e25462) |
+| `140b0d1` | 2026-12-05 | [cc-session-2026-12-04-pull-only-scan-widen.md](cc-session-2026-12-04-pull-only-scan-widen.md) | rework 2: widen check-forecast-pull-only scan set across src/*.fs |
 | `896b24f` | 2026-12-05 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-05T01:21 [skip ci] |
 | `cbf6f2b` | 2026-12-04 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-04 [skip ci] |
 | `cbf6f2b` | 2026-12-04 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-04 [skip ci] |
