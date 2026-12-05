@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `92e5db5` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47480163708 |
+| `808b7f0` | 2026-12-05 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `58a246e` | 2026-12-05 | [cc-session-2026-12-04-season-forecast.md](cc-session-2026-12-04-season-forecast.md) | step 3: SeasonForecast.fs Poisson Monte Carlo simulator, 20x20 distribution, cup envelope, exact clinching |
 | `59885dd` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47479048691 |
 | `692b250` | 2026-12-05 | [cc-session-2026-12-04-scoreline-prereg.md](cc-session-2026-12-04-scoreline-prereg.md) | step 2: EPL Phase 2 Poisson scoreline model fit & blind 2023-24 SHIP verdict |
 | `692b250` | 2026-12-05 | [forecast-scoreline-fit-2026-12-04.mjs](forecast-scoreline-fit-2026-12-04.mjs) | step 2: EPL Phase 2 Poisson scoreline model fit & blind 2023-24 SHIP verdict |
