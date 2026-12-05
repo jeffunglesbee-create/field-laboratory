@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `774ec23` at "The deploy landed (published is the newest deployable commit)" — 9 of 18 steps did not run behind it — [run 47520344094](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/47520344094)
+`live-check` (post-deploy, against the deployed page): **running** on `2f7855c`
 
 ## Is it published?
 
