@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `465ac76` | 2026-12-05 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-05 [skip ci] |
+| `465ac76` | 2026-12-05 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-05 [skip ci] |
+| `465ac76` | 2026-12-05 | [sport-vocabulary-2026-12-05T09-21-24-827Z.json](sport-vocabulary-2026-12-05T09-21-24-827Z.json) | drift-sentinel: ok on 2026-12-05 [skip ci] |
 | `38215cd` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47490937002 |
 | `fd1e135` | 2026-12-05 | [cc-session-2026-12-04-uefa-knockouts.md](cc-session-2026-12-04-uefa-knockouts.md) | SeasonForecast: add simulateUefaKnockouts bracket simulator |
 | `b8789bb` | 2026-12-05 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
