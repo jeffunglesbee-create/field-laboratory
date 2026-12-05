@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-05T17:34:18.431Z",
+ "capturedAt": "2026-12-05T18:51:14.151Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -632,6 +632,7 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
+      "Cristiano Ronaldo’s strong form draws high praise from Brendan Rodgers after leading Al Nassr past Al Qadsiah",
       "Why was Manchester United vs Coventry City in Premier League Matchday 14 delayed?",
       "Barcelona vs Celta Vigo: Projected lineups for the 2026-27 LaLiga match",
       "Brentford vs Manchester City: Projected lineups for the 2026-27 Premier League match",
@@ -641,7 +642,6 @@
       "Chelsea vs Liverpool: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Santa Clara Azores vs Porto match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "How to watch Frosinone vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch CD Nacional vs Benfica match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -759,16 +759,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Brentford vs Manchester City: Projected lineups for the 2026-27 Premier League match",
+      "Cristiano Ronaldo’s strong form draws high praise from Brendan Rodgers after leading Al Nassr past Al Qadsiah",
       "Why was Manchester United vs Coventry City in Premier League Matchday 14 delayed?",
       "Barcelona vs Celta Vigo: Projected lineups for the 2026-27 LaLiga match",
-      "Brentford vs Manchester City: Projected lineups for the 2026-27 Premier League match",
       "Manchester United vs Coventry: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Barcelona vs Celta Vigo match in the USA: Live stream and TV for 2026-27 LaLiga",
       "How to watch Brentford vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
       "Chelsea vs Liverpool: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Santa Clara Azores vs Porto match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "How to watch Frosinone vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch CD Nacional vs Benfica match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -776,10 +776,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
+      "Al Qadsiah coach Brendan Rodgers admitted Cristiano Ronaldo made the difference at 41 as Al Nassr edged his team 1-0.",
       "Fan protests at Carrington held up Manchester United’s departure, leaving the Premier League kickoff in doubt as the club awaited updates.",
       "Take a look at the projected lineups for Barcelona vs Celta Vigo in the 2026-27 LaLiga.",
       "Take a look at the projected lineups for Brentford vs Manchester City in the 2026-27 Premier League.",
-      "Here are all of the details of where you can watch Barcelona vs Celta Vigo for the 2026-27 LaLiga on US television and via legal streaming.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -886,16 +886,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Brentford vs Manchester City: Projected lineups for the 2026-27 Premier League match",
+      "Cristiano Ronaldo’s strong form draws high praise from Brendan Rodgers after leading Al Nassr past Al Qadsiah",
       "Why was Manchester United vs Coventry City in Premier League Matchday 14 delayed?",
       "Barcelona vs Celta Vigo: Projected lineups for the 2026-27 LaLiga match",
-      "Brentford vs Manchester City: Projected lineups for the 2026-27 Premier League match",
       "Manchester United vs Coventry: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Barcelona vs Celta Vigo match in the USA: Live stream and TV for 2026-27 LaLiga",
       "How to watch Brentford vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
       "Chelsea vs Liverpool: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Santa Clara Azores vs Porto match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "How to watch Frosinone vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch CD Nacional vs Benfica match in the USA: Live stream and TV for 2026-27 Primeira Liga",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -903,10 +903,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
+      "Fan protests at Carrington held up Manchester United’s departure, leaving the Premier League kickoff in doubt as the club awaited updates.",
+      "Take a look at the projected lineups for Barcelona vs Celta Vigo in the 2026-27 LaLiga.",
+      "Take a look at the projected lineups for Brentford vs Manchester City in the 2026-27 Premier League.",
       "Here are all of the details of where you can watch Barcelona vs Celta Vigo for the 2026-27 LaLiga on US television and via legal streaming.",
-      "Here are all of the details of where you can watch Brentford vs Manchester City for the 2026-27 Premier League on US television and via legal streaming.",
-      "Here are all of the details of where you can watch Santa Clara Azores vs Porto for the 2026-27 Primeira Liga on US television and via legal streaming.",
-      "Here are all of the details of where you can watch Frosinone vs Inter Milan for the 2026-27 Serie A on US television and via legal streaming.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -1167,33 +1167,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-05T12:30:00Z",
-     "stop": "2026-12-05T14:30:00Z",
-     "title": "Sky Bet Championship: Middlesbrough vs Derby County",
-     "desc": "From Riverside Stadium in Middlesbrough, North Yorkshire, England.",
-     "competition": "Sky Bet Championship",
-     "home": "Middlesbrough",
-     "away": "Derby County"
-    },
-    {
-     "start": "2026-12-05T14:30:00Z",
-     "stop": "2026-12-05T15:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-05T15:00:00Z",
-     "stop": "2026-12-05T17:00:00Z",
-     "title": "Sky Bet Championship: Wolverhampton Wanderers vs Southampton",
-     "desc": "From Molineux Stadium in Wolverhampton, West Midlands, England.",
-     "competition": "Sky Bet Championship",
-     "home": "Wolverhampton Wanderers",
-     "away": "Southampton"
-    },
     {
      "start": "2026-12-05T17:00:00Z",
      "stop": "2026-12-05T17:15:00Z",
@@ -1555,15 +1528,6 @@
      "away": null
     },
     {
-     "start": "2026-12-07T13:00:00Z",
-     "stop": "2026-12-07T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
      "start": "2026-12-07T15:00:00Z",
      "stop": "2026-12-07T17:00:00Z",
      "title": "Morning Footy",
@@ -1760,6 +1724,15 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-08T15:00:00Z",
+     "stop": "2026-12-08T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1875,6 +1848,16 @@
      "competition": "90 in 60",
      "home": "Concacaf W Championship - USA",
      "away": "Mexico"
+    },
+    {
+     "start": "2026-12-06T07:00:00.000Z",
+     "stop": "2026-12-06T08:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   }
