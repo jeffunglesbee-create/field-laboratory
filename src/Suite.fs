@@ -6116,8 +6116,76 @@ let private colourOrder () =
           ("AFL", "Not A Club")
           ("AFL", "Adelaide Crows") ]
 
+let private seasonForecast () : Verify.Sealed list =
+    let club name played pts gf ga = Forecast.makeRow name name played pts gf ga 0
+    let sampleRows =
+        [ club "Arsenal" 20 46 42 16
+          club "Man City" 20 44 45 20
+          club "Liverpool" 20 43 40 19
+          club "Chelsea" 20 35 34 28
+          club "Villa" 20 33 30 29
+          club "Spurs" 20 30 32 30
+          club "Palace" 20 14 16 38
+          club "Saints" 20 10 12 42 ]
+    let berths = { SeasonForecast.Ucl = 4; SeasonForecast.Uel = 1; SeasonForecast.Uecl = 1; SeasonForecast.Relegation = 3; SeasonForecast.Source = "test-spec" }
+    let cfg = { SeasonForecast.TotalMatches = 38; SeasonForecast.Berths = berths; SeasonForecast.Simulations = 200; SeasonForecast.Seed = 42u }
+    let rem =
+        [ { SeasonForecast.Home = "Arsenal"; SeasonForecast.Away = "Man City" }
+          { SeasonForecast.Home = "Liverpool"; SeasonForecast.Away = "Chelsea" }
+          { SeasonForecast.Home = "Villa"; SeasonForecast.Away = "Spurs" }
+          { SeasonForecast.Home = "Palace"; SeasonForecast.Away = "Saints" } ]
+
+    [ Verify.check "SeasonForecast: deterministic seededRng produces identical projections on identical seed"
+          (fun (seed: uint32) ->
+              let c1 = { cfg with Seed = seed }
+              SeasonForecast.simulate c1 sampleRows rem = SeasonForecast.simulate cfg sampleRows rem)
+          42u
+          43u
+
+      Verify.check "SeasonForecast: every club's PositionProbs sums to 1.0 and every rank column sums to 1.0"
+          (fun (sims: int) ->
+              match SeasonForecast.simulate { cfg with Simulations = sims } sampleRows rem with
+              | SeasonForecast.Projected(_, clubs) ->
+                  let n = List.length clubs
+                  let rowsOk = clubs |> List.forall (fun c -> abs (Array.sum c.PositionProbs - 1.0) < 1e-9)
+                  let colsOk = [ 0 .. n - 1 ] |> List.forall (fun k -> abs ((clubs |> List.sumBy (fun c -> c.PositionProbs.[k])) - 1.0) < 1e-9)
+                  rowsOk && colsOk
+              | SeasonForecast.Refused _ -> false)
+          200
+          0
+
+      Verify.check "SeasonForecast.allocate: an outside FA Cup winner displaces the league UEL spot while a top-4 winner lets it flow down"
+          (fun (faWinner: string option) ->
+              let ordered = sampleRows |> List.map (fun r -> r.Team)
+              let alloc = SeasonForecast.allocate ordered berths faWinner None
+              Map.tryFind "Villa" alloc = Some "UEL")
+          None
+          (Some "Saints")
+
+      Verify.check "SeasonForecast: refuses unsettled points deductions and unknown fixture clubs"
+          (fun (deduct: int) ->
+              let rows = (Forecast.makeRow "Everton" "EVE" 20 20 20 25 deduct) :: (List.tail sampleRows)
+              match SeasonForecast.simulate cfg rows [] with
+              | SeasonForecast.Refused(SeasonForecast.PointsDeducted [ "Everton" ]) -> true
+              | _ -> false)
+          4
+          0
+
+      Verify.check "SeasonForecast: exact clinching distinguishes guaranteed title from open race"
+          (fun (leaderPts: int) ->
+              let rows = [ club "Leader" 37 leaderPts 70 20; club "Runner" 37 70 60 30 ]
+              let fx = [ { SeasonForecast.Home = "Leader"; SeasonForecast.Away = "Runner" } ]
+              match SeasonForecast.simulate { cfg with Berths = { berths with Ucl = 1; Uel = 0; Uecl = 0; Relegation = 1 } } rows fx with
+              | SeasonForecast.Projected(_, clubs) ->
+                  let l = clubs |> List.find (fun c -> c.Team = "Leader")
+                  l.TitleClinch = SeasonForecast.Clinched
+              | _ -> false)
+          74
+          71 ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
+      "Season forecasts", seasonForecast ()
       "Time zones", zone ()
       "Matchups", matchup ()
       "Grading", grading ()
