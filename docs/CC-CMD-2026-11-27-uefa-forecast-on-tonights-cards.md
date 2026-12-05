@@ -200,3 +200,39 @@ first page only (`src/index.js:12504` builds the vendor URL with no `offset` or 
 - *Verify with:* `GET /bsd/events/by-date?date=<that date>&league_id=7` through the relay returns rows whose `stage` is not `league-phase` and, for every second leg, a non-null `previous_leg_event_id`; the same for `league_id=8` and `83`. Then
   record whether the three knockout fields are populated, which settles the "Not verified" of item 2.
 - *Where it lands:* field-laboratory first (LAB-FIRST-A), then ported to field-tonight; pull only, with no fallback: a failed BSD read is a named failure and the bracket stays seeded and says so.
+
+---
+
+## Addendum 2026-12-05 (night): the 2025-26 knockouts read from BSD with their 90-minute scores (BUILD-ON-A: this settles the "Not verified" of item 2 and tests the hazard of item 3 above; it is not a second CC-CMD)
+
+**Read first (rulings and holds).** Unchanged by this addendum: "Not in scope" still lists knockout-tie forecasts; the owner's ruling (a) on whether the Knockouts view stays is still open; the pull-only ruling binds anything built later; the Candidate E forward test is untouched. Nothing is lifted, no rule is pre-registered, no F# or field-tonight file changed. What was built is a capture and what it read.
+
+**What ran.** `scripts/uefa-knockout-bsd-capture.mjs` (commit `40d3ec5e`; harness 14 of 14 baseline assertions and 16 of 16 mutants caught; session record `outbox/cc-session-2026-12-05-uefa-knockout-bsd-capture.md`), workflow run 47583956257 (`workflow_dispatch`, conclusion success, the red-exit step skipped), bundle `data/uefa-knockout-bsd-2025-26.json` (commit `440604e7`, `capturedAt` 2026-12-05T23:44:18Z, `complete: true`, `problems: []`). BSD only, through the relay's `/bsd/events/by-date`; no ESPN request.
+
+| measure | result |
+|---|---|
+| requests | 37 (37 answered 200, 0 not ok, 0 unreadable, 0 paged) |
+| events decoded against archive rows | 135 of 135 (45 per competition; per pair the BSD count equals the archive's on all 37) |
+| stages (each competition) | playoff-round 16, round-of-16 16, quarterfinals 8, semifinals 4, final 1 |
+| second legs | 66; first leg in the bundle 66 of 66; teams swapped 66 of 66 |
+| events carrying a `head_to_head` copy of themselves | 135 of 135 |
+| extra-time events (`extra_time_score` set) | 10; penalty shootouts 3 (all three inside the 10) |
+| rule "row + extra time = BSD's `head_to_head` copy" | held on 135 of 135, and on 10 of 10 extra-time events |
+| 90-minute result of the 135 (`ninety`) | H 62, D 23, A 50 |
+
+**Item 2 is settled.** The three knockout fields are populated on knockout ties of the three main competitions, read from the bundle: `period` against `extra_time_score` is `AET` with the field set on 7, `PEN` with it set on 3, `FT` with it null on 59 and empty with it null on 66 (the empty `period` is on 38 first legs, 27 second legs and 1 final, so it is not a marker of a first leg). No event has `AET` or `PEN` with a null `extra_time_score`.
+
+**Item 3 is tested, and says what it was hoped to say.** Of the 10 extra-time events, 7 have extra-time goals (the rule reads differently if the row were the 120-minute score) and it held on 7 of 7; the other 3 are shootouts after a goalless extra time, which agree with either reading and are not counted as evidence for this one. The seven: Juventus 3-0 (+0-2) Galatasaray, Red Star 0-1 (+0-1) Lille, Fiorentina 0-3 (+2-1) Jagiellonia, Genk 1-3 (+2-0) Dinamo Zagreb, Sporting 3-0 (+2-0) Bodø/Glimt, AEK Larnaca 1-1 (+0-1) Crystal Palace, Roma 3-3 (+0-1) Bologna. The row is the 90-minute score and extra time sits on top.
+
+**A check that does not use BSD's second copy.** A second leg whose 90-minute aggregate (the two rows, teams matched through `previous_leg_event_id`) is level must go to extra time. Of the 66 second legs, 9 are level on the rows, and those 9 are exactly the 9 with extra time or a shootout set (7 `AET`, 2 `PEN`): 0 level without it, 0 with it but not level. If the row held the 120-minute score the level set would not equal the extra-time set. The premise that a level aggregate goes to extra time (no away-goals rule) is UEFA's regulation as I know it and was not read here; the data agree with it on 66 of 66, which is evidence for it and for the row.
+
+**A new fact for any target built from the archive.** For all seven of those matches the archive's stored score (`regular_season_games`, read from ARCHIVE_DB on 2026-12-05 by date and team) is BSD's 120-minute copy, not the row: Juventus 3-2, Red Star 0-2, Fiorentina 2-4, Genk 3-3, Sporting 5-0, AEK Larnaca 1-2, Roma 3-4. Three change the H/D/A result against the 90-minute row: Genk (row away win, archive draw), AEK Larnaca (row draw, archive away win), Roma (row draw, archive away win). So a leg target taken from the archive's scores would be wrong on at least 3 of 135 rows. The archive rows carry an `espn_event_id`; ESPN itself was not read, so this is a fact about the archive's stored value, and the question "do ESPN's scores include extra-time goals" is answered for that stored value on 7 of 7 and is not answered for ESPN's live scoreboard.
+
+**Not established.**
+- That BSD's row is the 90-minute score on a first leg or a final against anything other than BSD's own copies. The level-aggregate check above covers the 66 second legs; a first leg has no extra time by the format; of the 3 finals, one is level (PSG 1-1 Arsenal, extra time 0-0, shootout 4-3) and two are decisive (Freiburg 0-3 Aston Villa, Crystal Palace 1-0 Rayo Vallecano) with no extra time set, which is consistent with a 90-minute row and not confirmed beyond BSD's own fields. The 3 shootouts (2 second legs, 1 final) all follow a goalless extra time.
+- Any season but 2025-26. The 2024-25 backfill dry run reads ESPN and stays held.
+- Whether the capture's `ninety` is right for a match decided on penalties after a non-goalless extra time: none occurs in this bundle (the 3 shootouts all follow a 0-0 extra time).
+
+**A disclosure that binds the next step.** The capture's printed summary includes the aggregate 90-minute result counts of this set (H 62, D 23, A 50). Any rule pre-registered after this run knows that aggregate; it cannot claim to have been written blind to it. The per-match outcomes are in the bundle and a model has not been scored on them. If the owner directs the pre-registration, its RULE block should say so and name what the fit window is.
+
+**Next, if the owner directs it (ruling (a) is open, so nothing starts without it):** write the RULE block and its sha256 in this repository before any model is scored on the bundle's `ninety` results: candidates `scoreline-poisson-v1`, `uefa-table-v1` and a base-rate line, with a Leg 1 against Leg 2 split; verify with `node -e` over `data/uefa-knockout-bsd-2025-26.json` that the target it names is `events[].ninety.result`.
