@@ -335,3 +335,129 @@ let simulate (config: CompetitionConfig) (rows: TableRow list) (remaining: Fixtu
                           RelegationClinch = checkClinchRelegation rows remCounts config.Berths.Relegation r })
                     |> List.sortByDescending (fun c -> c.ProjPoints, float c.GoalDiff)
                 Projected(METHOD, clubs)
+
+type KnockoutProjection =
+    { Seed: int
+      Team: string
+      R16Prob: float
+      QfProb: float
+      SfProb: float
+      FinalProb: float
+      ChampProb: float }
+
+type KnockoutOutcome =
+    | KnockoutProjected of method: string * KnockoutProjection list
+    | KnockoutRefused of reason: string
+
+/// Simulate the 24-team UEFA knockout bracket (Playoff 9-24 -> R16 -> QF -> SF
+/// two-legged ties + neutral-venue Final) using `scoreline-poisson-v1`.
+let simulateUefaKnockouts (simulations: int) (seed: uint32) (rows: TableRow list) : KnockoutOutcome =
+    if List.length rows < 24 then
+        KnockoutRefused "Fewer than 24 clubs available for UEFA knockouts."
+    elif simulations <= 0 then
+        KnockoutRefused "Simulation count must be positive."
+    else
+        match Forecast.deductionsUnsettled rows with
+        | _ :: _ as deducted -> KnockoutRefused(sprintf "Unsettled points deduction for %s." (String.concat ", " deducted))
+        | [] ->
+            let seeded =
+                rows
+                |> List.sortByDescending (fun r -> r.Points, r.GoalsFor - r.GoalsAgainst, r.GoalsFor)
+                |> List.truncate 24
+                |> List.toArray
+            let n = 24
+            let att = Array.init n (fun i -> (float seeded.[i].GoalsFor + SHRINK_M * MU_0) / (float seeded.[i].Played + SHRINK_M))
+            let def = Array.init n (fun i -> (float seeded.[i].GoalsAgainst + SHRINK_M * MU_0) / (float seeded.[i].Played + SHRINK_M))
+            let lamH = Array.init n (fun i -> Array.init n (fun j -> if i = j then 0.0 else fst (expectedGoals seeded.[i] seeded.[j])))
+            let lamA = Array.init n (fun i -> Array.init n (fun j -> if i = j then 0.0 else snd (expectedGoals seeded.[i] seeded.[j])))
+            let muN = (MU_H + MU_A) / 2.0
+
+            let r16Count = Array.zeroCreate<int> n
+            let qfCount = Array.zeroCreate<int> n
+            let sfCount = Array.zeroCreate<int> n
+            let finalCount = Array.zeroCreate<int> n
+            let champCount = Array.zeroCreate<int> n
+
+            let rng = seededRng seed
+
+            let playTwoLegged (highIdx: int) (lowIdx: int) =
+                // Leg 1 at low seed's ground; Leg 2 at high seed's ground.
+                let g1H = samplePoisson lamH.[lowIdx].[highIdx] rng
+                let g1A = samplePoisson lamA.[lowIdx].[highIdx] rng
+                let g2H = samplePoisson lamH.[highIdx].[lowIdx] rng
+                let g2A = samplePoisson lamA.[highIdx].[lowIdx] rng
+                let aggHigh = g1A + g2H
+                let aggLow = g1H + g2A
+                if aggHigh > aggLow then highIdx
+                elif aggLow > aggHigh then lowIdx
+                elif rng () < 0.5 then highIdx
+                else lowIdx
+
+            let playNeutral (aIdx: int) (bIdx: int) =
+                let lA = exp (muN + C_ATT * log (att.[aIdx] / MU_0) + C_DEF * log (def.[bIdx] / MU_0))
+                let lB = exp (muN + C_ATT * log (att.[bIdx] / MU_0) + C_DEF * log (def.[aIdx] / MU_0))
+                let gA = samplePoisson lA rng
+                let gB = samplePoisson lB rng
+                if gA > gB then aIdx
+                elif gB > gA then bIdx
+                elif rng () < 0.5 then aIdx
+                else bIdx
+
+            for _ in 1 .. simulations do
+                for i in 0 .. 7 do
+                    r16Count.[i] <- r16Count.[i] + 1
+
+                // Knockout Phase Playoff (0-based indices for seeds 9..24)
+                let po1 = playTwoLegged 8 23   // 9 vs 24
+                let po2 = playTwoLegged 15 16  // 16 vs 17
+                let po3 = playTwoLegged 11 20  // 12 vs 21
+                let po4 = playTwoLegged 12 19  // 13 vs 20
+                let po5 = playTwoLegged 9 22   // 10 vs 23
+                let po6 = playTwoLegged 14 17  // 15 vs 18
+                let po7 = playTwoLegged 10 21  // 11 vs 22
+                let po8 = playTwoLegged 13 18  // 14 vs 19
+                for w in [ po1; po2; po3; po4; po5; po6; po7; po8 ] do
+                    r16Count.[w] <- r16Count.[w] + 1
+
+                // Round of 16 (seeds 1..8 host Leg 2)
+                let r1 = playTwoLegged 0 po2   // 1 vs 16/17
+                let r2 = playTwoLegged 7 po1   // 8 vs 9/24
+                let r3 = playTwoLegged 3 po4   // 4 vs 13/20
+                let r4 = playTwoLegged 4 po3   // 5 vs 12/21
+                let r5 = playTwoLegged 1 po6   // 2 vs 15/18
+                let r6 = playTwoLegged 6 po5   // 7 vs 10/23
+                let r7 = playTwoLegged 2 po8   // 3 vs 14/19
+                let r8 = playTwoLegged 5 po7   // 6 vs 11/22
+                for w in [ r1; r2; r3; r4; r5; r6; r7; r8 ] do
+                    qfCount.[w] <- qfCount.[w] + 1
+
+                // Quarterfinals (lower index = higher league-phase seed hosts Leg 2)
+                let q1 = playTwoLegged (min r1 r2) (max r1 r2)
+                let q2 = playTwoLegged (min r3 r4) (max r3 r4)
+                let q3 = playTwoLegged (min r5 r6) (max r5 r6)
+                let q4 = playTwoLegged (min r7 r8) (max r7 r8)
+                for w in [ q1; q2; q3; q4 ] do
+                    sfCount.[w] <- sfCount.[w] + 1
+
+                // Semifinals
+                let s1 = playTwoLegged (min q1 q2) (max q1 q2)
+                let s2 = playTwoLegged (min q3 q4) (max q3 q4)
+                finalCount.[s1] <- finalCount.[s1] + 1
+                finalCount.[s2] <- finalCount.[s2] + 1
+
+                // Final (neutral venue)
+                let champ = playNeutral s1 s2
+                champCount.[champ] <- champCount.[champ] + 1
+
+            let sims = float simulations
+            let out =
+                [ for i in 0 .. n - 1 ->
+                    { Seed = i + 1
+                      Team = seeded.[i].Team
+                      R16Prob = float r16Count.[i] / sims
+                      QfProb = float qfCount.[i] / sims
+                      SfProb = float sfCount.[i] / sims
+                      FinalProb = float finalCount.[i] / sims
+                      ChampProb = float champCount.[i] / sims } ]
+            KnockoutProjected(METHOD, out)
+

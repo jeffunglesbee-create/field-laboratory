@@ -6181,7 +6181,34 @@ let private seasonForecast () : Verify.Sealed list =
                   l.TitleClinch = SeasonForecast.Clinched
               | _ -> false)
           74
-          71 ]
+          71
+
+      Verify.check "SeasonForecast: simulateUefaKnockouts determinism, seed 1-8 byes, and round sums"
+          (fun (sims: int) ->
+              let rows = [ for i in 1 .. 36 -> club (sprintf "U%02d" i) 8 (24 - i / 2) (20 - i / 3) (6 + i / 3) ]
+              match SeasonForecast.simulateUefaKnockouts sims 42u rows, SeasonForecast.simulateUefaKnockouts sims 42u rows with
+              | SeasonForecast.KnockoutProjected(_, a), SeasonForecast.KnockoutProjected(_, b) ->
+                  let same = a = b
+                  let byesOk = a |> List.take 8 |> List.forall (fun k -> k.R16Prob = 1.0)
+                  let sumR16 = a |> List.sumBy (fun k -> k.R16Prob)
+                  let sumQf = a |> List.sumBy (fun k -> k.QfProb)
+                  let sumSf = a |> List.sumBy (fun k -> k.SfProb)
+                  let sumFinal = a |> List.sumBy (fun k -> k.FinalProb)
+                  let sumChamp = a |> List.sumBy (fun k -> k.ChampProb)
+                  let near x y = abs (x - y) < 1e-9
+                  same && byesOk && near sumR16 16.0 && near sumQf 8.0 && near sumSf 4.0 && near sumFinal 2.0 && near sumChamp 1.0
+              | _ -> false)
+          400
+          0
+
+      Verify.check "SeasonForecast: simulateUefaKnockouts refuses fewer than 24 clubs"
+          (fun (n: int) ->
+              let rows = [ for i in 1 .. n -> club (sprintf "U%02d" i) 8 15 12 8 ]
+              match SeasonForecast.simulateUefaKnockouts 200 42u rows with
+              | SeasonForecast.KnockoutRefused _ -> true
+              | SeasonForecast.KnockoutProjected _ -> false)
+          23
+          24 ]
 
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
