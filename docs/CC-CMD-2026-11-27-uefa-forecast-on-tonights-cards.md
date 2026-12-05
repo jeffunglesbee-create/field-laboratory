@@ -166,3 +166,37 @@ BUILD-ON-A: this closes "Found 2026-11-30" above (owner: "Candidate E approved",
 ## Not in scope
 
 BSD incidents for last season (the live capture saw only the matches it saw; whether BSD serves historical incidents is a separate probe), a market line for UEFA cards, any push or badge-on-change (Rule A), the D1 `forecast_observations` store (the owner's gate, unchanged), and knockout-tie forecasts.
+
+---
+
+## BSD for the Conference table and the knockout bracket, probed 2026-12-05 (BUILD-ON-A: this extends "Built 2026-11-29, and Found 2026-11-30" and "Not in scope"; it is not a second CC-CMD)
+
+**Read first (rulings and holds).** Status PARTIAL; "Not in scope" still lists BSD incidents for last season, knockout-tie forecasts and any push (Rule A); the pull-only ruling
+(`check:forecast-pull-only`) binds anything below; the Candidate E forward test is blocked until the 144 forward matches complete (after 2027-01-28). Nothing below undoes or
+works around any of them, and nothing below is built in the laboratory or in field-tonight: this is the probe record the next build starts from. The relay-side registry fix is deployed; its runtime effect is scheduled to be read on 2026-12-10 (item 1).
+
+**1. BSD league ids for the three UEFA competitions, probed through the relay's `/bsd/events/by-date`:** Champions League 7, Europa League 8, Conference League **83**.
+The relay registry had Conference on 8 (Europa's id); field-relay-nba corrected it on 2026-12-05 (commit `c9b006d`, deploy run 47534587500, both jobs success; `docs/CC-CMD-2026-07-14-bsd-endgame-capture-generalize.md`, "Addendum 2026-12-05"; session doc `outbox/cc-session-2026-12-05-bsd-conference-league-id.md` there). That fix changes no response shape: the club-league capture now keys a Conference match under `bsd/conference/<id>/`, and a Conference match captured there is the only runtime effect still to be observed (the first candidates kick off 2026-12-10 20:00Z; a one-shot read is scheduled).
+`league_id=83` on 2026-12-10 returns 18 matches (matchday 5), `league_id=8` returns 18 different ones (matchday 6); ESPN lists 18 and 18. A tonight consumer of Conference
+data asks for 83, never 8.
+
+**2. The knockout fields are populated, on the two-legged ties that exist.** BSD event 221190 (2026-07-30, league 83, Koper v NSÍ Runavík): `period` "PEN",
+`extra_time_score` {home 1, away 1}, `penalty_shootout` {home 3, away 4}, `previous_leg_event_id` 221143. Event 216532 (league 8, CSKA Sofia v Qarabağ): `penalty_shootout` {5, 4},
+`extra_time_score` {0, 0}, `previous_leg_event_id` 216527. On the unplayed league-phase rows read (the first rows of each 2026-12-10 body; the probe tool shows a prefix, not all 36) all three are null, as they should be.
+**Not verified:** the same fields on a knockout tie of the main competition; none exists yet. The shape is the same endpoint and the same fields, so this is likely, and it is a claim until the first one is read.
+
+**3. A decoding hazard, read from event 221190 and not yet tested elsewhere.** Its row says `home_score` 0, `away_score` 2; its own `head_to_head.recent_matches` entry for the same event id says 1-3.
+With `extra_time_score` {1, 1} the two agree if the row's score is the 90-minute score and extra time is added on top. Leg 1 (221143) was NSÍ 0, Koper 2, so the aggregate is 3-3 after extra time, and the shootout
+decides it. A bracket that sums `home_score` over two legs would read 2-2 for that tie and miss the extra time.
+
+**4. What the relay serves, and what it does not.** `GET /bsd/events/by-date?date=&league_id=` is one day, forwards `offset` and `limit`, and carries every field above. `GET /bsd/events/season?league_id=&season=` is the
+first page only (`src/index.js:12504` builds the vendor URL with no `offset` or `limit`), so a whole-competition read needs a relay change first. The ESPN-core schedule route
+(`/uefa/schedule/:slug`) carries `{id, date, completed, homeId, awayId}`, with no scores, so it cannot supply Leg 1.
+
+**Not built: the live-bracket mode of the Knockouts view (actual pairings and Leg 1 scores in place of the seeded simulation).** Nothing is staged (no code exists), so this is not a staged claim; it carries Rule 74's four parts so the next session can start.
+- *What:* reading real knockout ties from BSD. Nothing is built.
+- *Blocked by:* (a) the owner's ruling on whether the Knockouts view stays at all against "Not in scope: knockout-tie forecasts" (open since the view shipped), and (b) no knockout tie of the main competitions has been read yet (the ESPN captures list league-phase matches only, up to 2027-01-28; BSD was not probed for later stages).
+- *Unblocked when:* the owner rules (a) and the first knockout play-off date arrives.
+- *Verify with:* `GET /bsd/events/by-date?date=<that date>&league_id=7` through the relay returns rows whose `stage` is not `league-phase` and, for every second leg, a non-null `previous_leg_event_id`; the same for `league_id=8` and `83`. Then
+  record whether the three knockout fields are populated, which settles the "Not verified" of item 2.
+- *Where it lands:* field-laboratory first (LAB-FIRST-A), then ported to field-tonight; pull only, with no fallback: a failed BSD read is a named failure and the bracket stays seeded and says so.
