@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `38215cd` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47490937002 |
+| `fd1e135` | 2026-12-05 | [cc-session-2026-12-04-uefa-knockouts.md](cc-session-2026-12-04-uefa-knockouts.md) | SeasonForecast: add simulateUefaKnockouts bracket simulator |
+| `b8789bb` | 2026-12-05 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `92e5db5` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47480163708 |
 | `808b7f0` | 2026-12-05 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `58a246e` | 2026-12-05 | [cc-session-2026-12-04-season-forecast.md](cc-session-2026-12-04-season-forecast.md) | step 3: SeasonForecast.fs Poisson Monte Carlo simulator, 20x20 distribution, cup envelope, exact clinching |
