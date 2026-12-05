@@ -2565,10 +2565,75 @@
   {
     "date": "2026-12-05",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-05",
-    "at": "2026-12-05T09:21:12.077Z",
+    "at": "2026-12-05T20:14:22.615Z",
     "sports": {
-      "MLS": {
+      "NBA": {
         "rows": 2,
+        "withOdds": 2,
+        "withDraw": 0
+      },
+      "NHL": {
+        "rows": 12,
+        "withOdds": 12,
+        "withDraw": 0
+      },
+      "EPL": {
+        "rows": 7,
+        "withOdds": 7,
+        "withDraw": 7
+      },
+      "MLS": {
+        "rows": 3,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "La Liga": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
+      },
+      "Serie A": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
+      },
+      "Bundesliga": {
+        "rows": 6,
+        "withOdds": 6,
+        "withDraw": 6
+      },
+      "Ligue 1": {
+        "rows": 5,
+        "withOdds": 5,
+        "withDraw": 5
+      },
+      "EFL Championship": {
+        "rows": 10,
+        "withOdds": 10,
+        "withDraw": 10
+      },
+      "EFL League One": {
+        "rows": 1,
+        "withOdds": 1,
+        "withDraw": 1
+      },
+      "EFL League Two": {
+        "rows": 2,
+        "withOdds": 2,
+        "withDraw": 2
+      },
+      "FA Cup": {
+        "rows": 13,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "CFB": {
+        "rows": 5,
+        "withOdds": 5,
+        "withDraw": 0
+      },
+      "golf": {
+        "rows": 1,
         "withOdds": 0,
         "withDraw": 0
       }
