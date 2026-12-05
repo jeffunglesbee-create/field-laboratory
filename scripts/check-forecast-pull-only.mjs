@@ -42,9 +42,25 @@
 // after a `//` inside a string hid code from it, and a second scanner would be
 // the first one's bug in a new file.
 
-import { readFileSync, existsSync } from 'node:fs'
+import { readFileSync, existsSync, readdirSync } from 'node:fs'
 import { createChecks, isMain, finish } from './checks.mjs'
 import { RECURRENCE, codeOnly, recurrencesIn, sliceBetween } from './check-lineups-pull-only.mjs'
+
+export const discoverPure = (srcDir = 'src') =>
+  existsSync(srcDir)
+    ? readdirSync(srcDir)
+        .filter(f => /^(Forecast|CardForecast|Standings|SeasonForecast|Tables|TablesView).*\.fs$/.test(f))
+        .sort()
+        .map(f => `src/${f}`)
+    : PURE
+
+export const discoverAllSrc = (srcDir = 'src') =>
+  existsSync(srcDir)
+    ? readdirSync(srcDir)
+        .filter(f => f.endsWith('.fs'))
+        .sort()
+        .map(f => `src/${f}`)
+    : []
 
 /** Files read whole. Pure: not even an effect belongs in any of them. */
 export const PURE = [
@@ -216,8 +232,9 @@ if (IS_MAIN && !SELF_TEST) {
   const scanned = []
   const read = path => existsSync(path) ? readFileSync(path, 'utf8') : null
 
-  // Whole files: pure.
-  for (const path of PURE) {
+  // Whole files: pure forecast/table modules.
+  const purePaths = discoverPure()
+  for (const path of purePaths) {
     const src = read(path)
     check(`${path} exists`, src !== null, 'the guard names a file this repo does not have')
     if (src === null) continue
@@ -227,6 +244,17 @@ if (IS_MAIN && !SELF_TEST) {
     check(`${path} asks to be run ONCE — no timer, socket, listener, effect or push API`,
       found.length === 0, found.join(', '))
   }
+
+  // All src/*.fs: never pushes.
+  const allSrcPaths = discoverAllSrc()
+  const allPushHits = []
+  for (const path of allSrcPaths) {
+    const src = read(path)
+    if (src === null) continue
+    const hits = pushIn(codeOnly(src))
+    for (const h of hits) allPushHits.push(`${path}: ${h}`)
+  }
+  check(`all ${allSrcPaths.length} src/*.fs files push nothing`, allPushHits.length === 0, allPushHits.join(', '))
 
   // The files that word the line: no price, no difference.
   for (const path of WORDING) {
@@ -281,13 +309,13 @@ if (IS_MAIN && !SELF_TEST) {
   }
 
   // Rule 91: the denominator prints where the result is read.
-  const total = PURE.length + 2
-  console.log(`\n  scanned ${scanned.length} of ${total} forecast source(s):`)
+  const total = purePaths.length + 2
+  console.log(`\n  scanned ${scanned.length} of ${total} forecast source(s) + ${allSrcPaths.length} src/*.fs for push:`)
   console.log(`    ${scanned.join(', ')}`)
   console.log(`  wording claims (no market, no difference) apply to ${WORDING.join(', ')} and the Scoreboard region only;`)
   console.log(`  Forecast.fs is scanned for recurrence and push but not for the word "diff", which goal difference needs.`)
   console.log(`  NOT scanned: build/ and public/ (compiled copies), and any timer a called library arms on its own.\n`)
 
-  check('the scan was not vacuous', scanned.length === total, `scanned ${scanned.length} of ${total}`)
+  check('the scan was not vacuous', scanned.length === total && allSrcPaths.length > 0, `scanned ${scanned.length} of ${total}`)
   finish(summarize())
 }
