@@ -1,0 +1,4375 @@
+{
+ "capturedAt": "2026-12-06T01:53:21.643Z",
+ "source": "https://field-relay-nba.jeffunglesbee.workers.dev/bsd/events/by-date",
+ "requests": "35 (35 answered 200, 0 not ok, 0 unreadable, 0 paged)",
+ "complete": true,
+ "coverage": "35 (league, date) pairs read; 135 events decoded against 135 archive rows expected; 135 of 135 events carry a head_to_head copy; 15 of 15 extra-time events among them; no ESPN request",
+ "summary": {
+  "events": 135,
+  "archiveRowsExpected": 135,
+  "byLeague": {
+   "7": 45,
+   "8": 45,
+   "83": 45
+  },
+  "byStage": {
+   "7:playoff-round": 16,
+   "7:round-of-16": 16,
+   "7:quarterfinals": 8,
+   "7:semifinals": 4,
+   "7:final": 1,
+   "8:playoff-round": 16,
+   "8:round-of-16": 16,
+   "8:quarterfinals": 8,
+   "8:semifinals": 4,
+   "8:final": 1,
+   "83:playoff-round": 16,
+   "83:round-of-16": 16,
+   "83:quarterfinals": 8,
+   "83:semifinals": 4,
+   "83:final": 1
+  },
+  "extraTimeEvents": 15,
+  "penaltyShootouts": 6,
+  "ruleTested": "135 of 135 events carry a head_to_head copy; 15 of 15 extra-time events among them",
+  "ruleHeld": "135 of 135",
+  "ruleHeldOnExtraTime": "15 of 15",
+  "secondLegs": 66,
+  "firstLegInBundle": "66 of 66",
+  "teamsSwapped": "66 of 66",
+  "ninetyResults": {
+   "A": 46,
+   "H": 63,
+   "D": 26
+  },
+  "perPair": [
+   {
+    "leagueId": 7,
+    "date": "2025-02-11",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-02-12",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-02-18",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-02-19",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-03-04",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-03-05",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-03-11",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-03-12",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-08",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-09",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-15",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-16",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-29",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-04-30",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-05-06",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-05-07",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 7,
+    "date": "2025-05-31",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-02-13",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-02-20",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-03-06",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-03-13",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-04-10",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-04-17",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-05-01",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-05-08",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 8,
+    "date": "2025-05-21",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-02-13",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-02-20",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-03-06",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-03-13",
+    "archiveRows": 8,
+    "bsdEvents": 8
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-04-10",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-04-17",
+    "archiveRows": 4,
+    "bsdEvents": 4
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-05-01",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-05-08",
+    "archiveRows": 2,
+    "bsdEvents": 2
+   },
+   {
+    "leagueId": 83,
+    "date": "2025-05-28",
+    "archiveRows": 1,
+    "bsdEvents": 1
+   }
+  ],
+  "problems": []
+ },
+ "events": [
+  {
+   "id": 304610,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-11T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 105,
+   "homeTeam": "Stade Brestois",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304611,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 22,
+   "homeTeam": "Sporting CP",
+   "awayTeamId": 92,
+   "awayTeam": "Borussia Dortmund",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304612,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 73,
+   "homeTeam": "Juventus",
+   "awayTeamId": 115,
+   "awayTeam": "PSV Eindhoven",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304613,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 12,
+   "homeTeam": "Manchester City",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 2,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 3
+   },
+   "ninety": {
+    "home": 2,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304614,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 123,
+   "homeTeam": "Club Brugge KV",
+   "awayTeamId": 71,
+   "awayTeam": "Atalanta",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304615,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 101,
+   "homeTeam": "AS Monaco",
+   "awayTeamId": 37,
+   "awayTeam": "Benfica",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304616,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 138,
+   "homeTeam": "Feyenoord",
+   "awayTeamId": 63,
+   "awayTeam": "AC Milan",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304617,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 132,
+   "homeTeam": "Celtic",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231266,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 3965,
+   "homeTeam": "FK TSC Bačka Topola",
+   "awayTeamId": 420,
+   "awayTeam": "Jagiellonia Białystok",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231267,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 406,
+   "homeTeam": "NK Celje",
+   "awayTeamId": 1330,
+   "awayTeam": "APOEL Nicosia",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231268,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 2077,
+   "homeTeam": "Molde FK",
+   "awayTeamId": 2349,
+   "awayTeam": "Shamrock Rovers",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231269,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 3452,
+   "homeTeam": "Víkingur Reykjavík",
+   "awayTeamId": 149,
+   "awayTeam": "Panathinaikos FC",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233029,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 143,
+   "homeTeam": "Ferencváros TC",
+   "awayTeamId": 144,
+   "awayTeam": "FC Viktoria Plzeň",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233030,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 127,
+   "homeTeam": "FC Midtjylland",
+   "awayTeamId": 48,
+   "awayTeam": "Real Sociedad",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233031,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 116,
+   "homeTeam": "Royale Union Saint-Gilloise",
+   "awayTeamId": 122,
+   "awayTeam": "AFC Ajax",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233032,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 134,
+   "homeTeam": "Fenerbahçe",
+   "awayTeamId": 240,
+   "awayTeam": "RSC Anderlecht",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231270,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 2313,
+   "homeTeam": "FK Borac Banja Luka",
+   "awayTeamId": 390,
+   "awayTeam": "NK Olimpija Ljubljana",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231271,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 2346,
+   "homeTeam": "Omonia Nicosia",
+   "awayTeamId": 119,
+   "awayTeam": "Pafos FC",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231272,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 124,
+   "homeTeam": "FC København",
+   "awayTeamId": 81,
+   "awayTeam": "1. FC Heidenheim",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231273,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 245,
+   "homeTeam": "KAA Gent",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233033,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 178,
+   "homeTeam": "FC Twente",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233034,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 129,
+   "homeTeam": "PAOK",
+   "awayTeamId": 140,
+   "awayTeam": "FCSB",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233035,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 180,
+   "homeTeam": "AZ Alkmaar",
+   "awayTeamId": 125,
+   "awayTeam": "Galatasaray",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233036,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 35,
+   "homeTeam": "FC Porto",
+   "awayTeamId": 65,
+   "awayTeam": "AS Roma",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304618,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-18T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 63,
+   "homeTeam": "AC Milan",
+   "awayTeamId": 138,
+   "awayTeam": "Feyenoord",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304616,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304619,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 71,
+   "homeTeam": "Atalanta",
+   "awayTeamId": 123,
+   "awayTeam": "Club Brugge KV",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304614,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304620,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 37,
+   "homeTeam": "Benfica",
+   "awayTeamId": 101,
+   "awayTeam": "AS Monaco",
+   "rowHome": 3,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304615,
+   "h2h": {
+    "home": 3,
+    "away": 3
+   },
+   "ninety": {
+    "home": 3,
+    "away": 3,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304621,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-18T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 132,
+   "awayTeam": "Celtic",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304617,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304622,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-19T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 92,
+   "homeTeam": "Borussia Dortmund",
+   "awayTeamId": 22,
+   "awayTeam": "Sporting CP",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304611,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304580,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 12,
+   "awayTeam": "Manchester City",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304613,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304623,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 115,
+   "homeTeam": "PSV Eindhoven",
+   "awayTeamId": 73,
+   "awayTeam": "Juventus",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": {
+    "home": 1,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 304612,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304624,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-02-19T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 105,
+   "awayTeam": "Stade Brestois",
+   "rowHome": 7,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304610,
+   "h2h": {
+    "home": 7,
+    "away": 0
+   },
+   "ninety": {
+    "home": 7,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231274,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 390,
+   "homeTeam": "NK Olimpija Ljubljana",
+   "awayTeamId": 2313,
+   "awayTeam": "FK Borac Banja Luka",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231270,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231275,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 119,
+   "homeTeam": "Pafos FC",
+   "awayTeamId": 2346,
+   "awayTeam": "Omonia Nicosia",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231271,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231276,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 81,
+   "homeTeam": "1. FC Heidenheim",
+   "awayTeamId": 124,
+   "awayTeam": "FC København",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231272,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231277,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 245,
+   "awayTeam": "KAA Gent",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231273,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233037,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 178,
+   "awayTeam": "FC Twente",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 2,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 233033,
+   "h2h": {
+    "home": 5,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233038,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 140,
+   "homeTeam": "FCSB",
+   "awayTeamId": 129,
+   "awayTeam": "PAOK",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233034,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233039,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 125,
+   "homeTeam": "Galatasaray",
+   "awayTeamId": 180,
+   "awayTeam": "AZ Alkmaar",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233035,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 233040,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T17:45:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 65,
+   "homeTeam": "AS Roma",
+   "awayTeamId": 35,
+   "awayTeam": "FC Porto",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233036,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231236,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 149,
+   "homeTeam": "Panathinaikos FC",
+   "awayTeamId": 3452,
+   "awayTeam": "Víkingur Reykjavík",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231269,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231278,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 420,
+   "homeTeam": "Jagiellonia Białystok",
+   "awayTeamId": 3965,
+   "awayTeam": "FK TSC Bačka Topola",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231266,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231279,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 1330,
+   "homeTeam": "APOEL Nicosia",
+   "awayTeamId": 406,
+   "awayTeam": "NK Celje",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231267,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231280,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 2349,
+   "homeTeam": "Shamrock Rovers",
+   "awayTeamId": 2077,
+   "awayTeam": "Molde FK",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 4,
+    "away": 5
+   },
+   "period": "PEN",
+   "previousLegEventId": 231268,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 232999,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 240,
+   "homeTeam": "RSC Anderlecht",
+   "awayTeamId": 134,
+   "awayTeam": "Fenerbahçe",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233032,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 233041,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 144,
+   "homeTeam": "FC Viktoria Plzeň",
+   "awayTeamId": 143,
+   "awayTeam": "Ferencváros TC",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 3,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233029,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233042,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 48,
+   "homeTeam": "Real Sociedad",
+   "awayTeamId": 127,
+   "awayTeam": "FC Midtjylland",
+   "rowHome": 5,
+   "rowAway": 2,
+   "htHome": 3,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233030,
+   "h2h": {
+    "home": 5,
+    "away": 2
+   },
+   "ninety": {
+    "home": 5,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233043,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-02-20T20:00:00+00:00",
+   "status": "finished",
+   "stage": "playoff-round",
+   "roundName": "Playoff round",
+   "homeTeamId": 122,
+   "homeTeam": "AFC Ajax",
+   "awayTeamId": 116,
+   "awayTeam": "Royale Union Saint-Gilloise",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": {
+    "home": 1,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 233031,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304581,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-04T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 123,
+   "homeTeam": "Club Brugge KV",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304582,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-04T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 92,
+   "homeTeam": "Borussia Dortmund",
+   "awayTeamId": 106,
+   "awayTeam": "Lille",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304583,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-04T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 115,
+   "homeTeam": "PSV Eindhoven",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 1,
+   "rowAway": 7,
+   "htHome": 1,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 7
+   },
+   "ninety": {
+    "home": 1,
+    "away": 7,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304584,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-04T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 54,
+   "awayTeam": "Atlético Madrid",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304585,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-05T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 138,
+   "homeTeam": "Feyenoord",
+   "awayTeamId": 77,
+   "awayTeam": "Inter",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304586,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-05T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 85,
+   "awayTeam": "Bayer 04 Leverkusen",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304587,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-05T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 1,
+   "awayTeam": "Liverpool FC",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304588,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-05T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 37,
+   "homeTeam": "Benfica",
+   "awayTeamId": 44,
+   "awayTeam": "FC Barcelona",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231237,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 2077,
+   "homeTeam": "Molde FK",
+   "awayTeamId": 403,
+   "awayTeam": "Legia Warszawa",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 3,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231238,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 36,
+   "awayTeam": "Vitória SC",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231239,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 149,
+   "homeTeam": "Panathinaikos FC",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231240,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 124,
+   "homeTeam": "FC København",
+   "awayTeamId": 13,
+   "awayTeam": "Chelsea",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233000,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 140,
+   "homeTeam": "FCSB",
+   "awayTeamId": 100,
+   "awayTeam": "Olympique Lyonnais",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233001,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 134,
+   "homeTeam": "Fenerbahçe",
+   "awayTeamId": 145,
+   "awayTeam": "Rangers",
+   "rowHome": 1,
+   "rowAway": 3,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 3
+   },
+   "ninety": {
+    "home": 1,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233002,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 180,
+   "homeTeam": "AZ Alkmaar",
+   "awayTeamId": 9,
+   "awayTeam": "Tottenham Hotspur",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233003,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 48,
+   "homeTeam": "Real Sociedad",
+   "awayTeamId": 17,
+   "awayTeam": "Manchester United",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231241,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 406,
+   "homeTeam": "NK Celje",
+   "awayTeamId": 254,
+   "awayTeam": "FC Lugano",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231242,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 2313,
+   "homeTeam": "FK Borac Banja Luka",
+   "awayTeamId": 1411,
+   "awayTeam": "SK Rapid Wien",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231243,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 420,
+   "homeTeam": "Jagiellonia Białystok",
+   "awayTeamId": 235,
+   "awayTeam": "Cercle Brugge",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231244,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 119,
+   "homeTeam": "Pafos FC",
+   "awayTeamId": 436,
+   "awayTeam": "Djurgårdens IF",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233004,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 118,
+   "awayTeam": "Olympiacos FC",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233005,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 144,
+   "homeTeam": "FC Viktoria Plzeň",
+   "awayTeamId": 70,
+   "awayTeam": "Lazio",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233006,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 122,
+   "homeTeam": "AFC Ajax",
+   "awayTeamId": 87,
+   "awayTeam": "Eintracht Frankfurt",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233007,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-06T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 65,
+   "homeTeam": "AS Roma",
+   "awayTeamId": 51,
+   "awayTeam": "Athletic Club",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304589,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-11T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 44,
+   "homeTeam": "FC Barcelona",
+   "awayTeamId": 37,
+   "awayTeam": "Benfica",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 3,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304588,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304590,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 77,
+   "homeTeam": "Inter",
+   "awayTeamId": 138,
+   "awayTeam": "Feyenoord",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304585,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304591,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 85,
+   "homeTeam": "Bayer 04 Leverkusen",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304586,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304592,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-11T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 1,
+   "homeTeam": "Liverpool FC",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 1,
+    "away": 4
+   },
+   "period": "PEN",
+   "previousLegEventId": 304587,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304593,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-12T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 106,
+   "homeTeam": "Lille",
+   "awayTeamId": 92,
+   "awayTeam": "Borussia Dortmund",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304582,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304594,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 3,
+   "homeTeam": "Aston Villa",
+   "awayTeamId": 123,
+   "awayTeam": "Club Brugge KV",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304581,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304595,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 115,
+   "awayTeam": "PSV Eindhoven",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304583,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304596,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-03-12T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 54,
+   "homeTeam": "Atlético Madrid",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 2,
+    "away": 4
+   },
+   "period": "PEN",
+   "previousLegEventId": 304584,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231245,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 254,
+   "homeTeam": "FC Lugano",
+   "awayTeamId": 406,
+   "awayTeam": "NK Celje",
+   "rowHome": 4,
+   "rowAway": 3,
+   "htHome": 3,
+   "htAway": 1,
+   "extraTime": {
+    "home": 1,
+    "away": 1
+   },
+   "penalties": {
+    "home": 1,
+    "away": 3
+   },
+   "period": "PEN",
+   "previousLegEventId": 231241,
+   "h2h": {
+    "home": 5,
+    "away": 4
+   },
+   "ninety": {
+    "home": 4,
+    "away": 3,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231246,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 1411,
+   "homeTeam": "SK Rapid Wien",
+   "awayTeamId": 2313,
+   "awayTeam": "FK Borac Banja Luka",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": {
+    "home": 1,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 231242,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231247,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 235,
+   "homeTeam": "Cercle Brugge",
+   "awayTeamId": 420,
+   "awayTeam": "Jagiellonia Białystok",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231243,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231248,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 436,
+   "homeTeam": "Djurgårdens IF",
+   "awayTeamId": 119,
+   "awayTeam": "Pafos FC",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231244,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233008,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 118,
+   "homeTeam": "Olympiacos FC",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233004,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233009,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 70,
+   "homeTeam": "Lazio",
+   "awayTeamId": 144,
+   "awayTeam": "FC Viktoria Plzeň",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233005,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 233010,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 87,
+   "homeTeam": "Eintracht Frankfurt",
+   "awayTeamId": 122,
+   "awayTeam": "AFC Ajax",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233006,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233011,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T17:45:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 51,
+   "homeTeam": "Athletic Club",
+   "awayTeamId": 65,
+   "awayTeam": "AS Roma",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233007,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231249,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 403,
+   "homeTeam": "Legia Warszawa",
+   "awayTeamId": 2077,
+   "awayTeam": "Molde FK",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": {
+    "home": 1,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 231237,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231250,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 36,
+   "homeTeam": "Vitória SC",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 0,
+   "rowAway": 4,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231238,
+   "h2h": {
+    "home": 0,
+    "away": 4
+   },
+   "ninety": {
+    "home": 0,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231251,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 149,
+   "awayTeam": "Panathinaikos FC",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231239,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231252,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 13,
+   "homeTeam": "Chelsea",
+   "awayTeamId": 124,
+   "awayTeam": "FC København",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231240,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233012,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 100,
+   "homeTeam": "Olympique Lyonnais",
+   "awayTeamId": 140,
+   "awayTeam": "FCSB",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233000,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233013,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 145,
+   "homeTeam": "Rangers",
+   "awayTeamId": 134,
+   "awayTeam": "Fenerbahçe",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 0
+   },
+   "penalties": {
+    "home": 3,
+    "away": 2
+   },
+   "period": "PEN",
+   "previousLegEventId": 233001,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233014,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 9,
+   "homeTeam": "Tottenham Hotspur",
+   "awayTeamId": 180,
+   "awayTeam": "AZ Alkmaar",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233002,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233015,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-03-13T20:00:00+00:00",
+   "status": "finished",
+   "stage": "round-of-16",
+   "roundName": "Round of 16",
+   "homeTeamId": 17,
+   "homeTeam": "Manchester United",
+   "awayTeamId": 48,
+   "awayTeam": "Real Sociedad",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233003,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304597,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 79,
+   "homeTeam": "FC Bayern München",
+   "awayTeamId": 77,
+   "awayTeam": "Inter",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304598,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 57,
+   "awayTeam": "Real Madrid",
+   "rowHome": 3,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 0
+   },
+   "ninety": {
+    "home": 3,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304599,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 3,
+   "awayTeam": "Aston Villa",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304600,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-09T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 44,
+   "homeTeam": "FC Barcelona",
+   "awayTeamId": 92,
+   "awayTeam": "Borussia Dortmund",
+   "rowHome": 4,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 4,
+    "away": 0
+   },
+   "ninety": {
+    "home": 4,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231253,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-10T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 403,
+   "homeTeam": "Legia Warszawa",
+   "awayTeamId": 13,
+   "awayTeam": "Chelsea",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233016,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-10T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 70,
+   "awayTeam": "Lazio",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231254,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 436,
+   "homeTeam": "Djurgårdens IF",
+   "awayTeamId": 1411,
+   "awayTeam": "SK Rapid Wien",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231255,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 406,
+   "homeTeam": "NK Celje",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231256,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 420,
+   "awayTeam": "Jagiellonia Białystok",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233017,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 145,
+   "homeTeam": "Rangers",
+   "awayTeamId": 51,
+   "awayTeam": "Athletic Club",
+   "rowHome": 0,
+   "rowAway": 0,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 0
+   },
+   "ninety": {
+    "home": 0,
+    "away": 0,
+    "result": "D"
+   }
+  },
+  {
+   "id": 233018,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 9,
+   "homeTeam": "Tottenham Hotspur",
+   "awayTeamId": 87,
+   "awayTeam": "Eintracht Frankfurt",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 233019,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-10T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 100,
+   "homeTeam": "Olympique Lyonnais",
+   "awayTeamId": 17,
+   "awayTeam": "Manchester United",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304601,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-15T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 3,
+   "homeTeam": "Aston Villa",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 3,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304599,
+   "h2h": {
+    "home": 3,
+    "away": 2
+   },
+   "ninety": {
+    "home": 3,
+    "away": 2,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304602,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-15T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 92,
+   "homeTeam": "Borussia Dortmund",
+   "awayTeamId": 44,
+   "awayTeam": "FC Barcelona",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304600,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 304603,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 77,
+   "homeTeam": "Inter",
+   "awayTeamId": 79,
+   "awayTeam": "FC Bayern München",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304597,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304604,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-16T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 57,
+   "homeTeam": "Real Madrid",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304598,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231257,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-17T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 406,
+   "awayTeam": "NK Celje",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231255,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231258,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-17T16:45:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 420,
+   "homeTeam": "Jagiellonia Białystok",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 1,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231256,
+   "h2h": {
+    "home": 1,
+    "away": 1
+   },
+   "ninety": {
+    "home": 1,
+    "away": 1,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231259,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 1411,
+   "homeTeam": "SK Rapid Wien",
+   "awayTeamId": 436,
+   "awayTeam": "Djurgårdens IF",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 2
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 231254,
+   "h2h": {
+    "home": 1,
+    "away": 4
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 231260,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 13,
+   "homeTeam": "Chelsea",
+   "awayTeamId": 403,
+   "awayTeam": "Legia Warszawa",
+   "rowHome": 1,
+   "rowAway": 2,
+   "htHome": 1,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231253,
+   "h2h": {
+    "home": 1,
+    "away": 2
+   },
+   "ninety": {
+    "home": 1,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233020,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 70,
+   "homeTeam": "Lazio",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": {
+    "home": 1,
+    "away": 1
+   },
+   "penalties": {
+    "home": 2,
+    "away": 3
+   },
+   "period": "PEN",
+   "previousLegEventId": 233016,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233021,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 51,
+   "homeTeam": "Athletic Club",
+   "awayTeamId": 145,
+   "awayTeam": "Rangers",
+   "rowHome": 2,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233017,
+   "h2h": {
+    "home": 2,
+    "away": 0
+   },
+   "ninety": {
+    "home": 2,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233022,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 87,
+   "homeTeam": "Eintracht Frankfurt",
+   "awayTeamId": 9,
+   "awayTeam": "Tottenham Hotspur",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233018,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233023,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-04-17T19:00:00+00:00",
+   "status": "finished",
+   "stage": "quarterfinals",
+   "roundName": "Quarterfinals",
+   "homeTeamId": 17,
+   "homeTeam": "Manchester United",
+   "awayTeamId": 100,
+   "awayTeam": "Olympique Lyonnais",
+   "rowHome": 2,
+   "rowAway": 2,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": {
+    "home": 3,
+    "away": 2
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 233019,
+   "h2h": {
+    "home": 5,
+    "away": 4
+   },
+   "ninety": {
+    "home": 2,
+    "away": 2,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304605,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-29T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 18,
+   "homeTeam": "Arsenal",
+   "awayTeamId": 114,
+   "awayTeam": "Paris Saint-Germain",
+   "rowHome": 0,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 1
+   },
+   "ninety": {
+    "home": 0,
+    "away": 1,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304606,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-04-30T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 44,
+   "homeTeam": "FC Barcelona",
+   "awayTeamId": 77,
+   "awayTeam": "Inter",
+   "rowHome": 3,
+   "rowAway": 3,
+   "htHome": 2,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 3
+   },
+   "ninety": {
+    "home": 3,
+    "away": 3,
+    "result": "D"
+   }
+  },
+  {
+   "id": 231261,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-05-01T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 68,
+   "awayTeam": "Fiorentina",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231262,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-05-01T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 436,
+   "homeTeam": "Djurgårdens IF",
+   "awayTeamId": 13,
+   "awayTeam": "Chelsea",
+   "rowHome": 1,
+   "rowAway": 4,
+   "htHome": 0,
+   "htAway": 2,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 4
+   },
+   "ninety": {
+    "home": 1,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233024,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-05-01T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 9,
+   "homeTeam": "Tottenham Hotspur",
+   "awayTeamId": 121,
+   "awayTeam": "Bodø/Glimt",
+   "rowHome": 3,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 3,
+    "away": 1
+   },
+   "ninety": {
+    "home": 3,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233025,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-05-01T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 51,
+   "homeTeam": "Athletic Club",
+   "awayTeamId": 17,
+   "awayTeam": "Manchester United",
+   "rowHome": 0,
+   "rowAway": 3,
+   "htHome": 0,
+   "htAway": 3,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 0,
+    "away": 3
+   },
+   "ninety": {
+    "home": 0,
+    "away": 3,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304607,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-05-06T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 77,
+   "homeTeam": "Inter",
+   "awayTeamId": 44,
+   "awayTeam": "FC Barcelona",
+   "rowHome": 3,
+   "rowAway": 3,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": {
+    "home": 1,
+    "away": 0
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 304606,
+   "h2h": {
+    "home": 4,
+    "away": 3
+   },
+   "ninety": {
+    "home": 3,
+    "away": 3,
+    "result": "D"
+   }
+  },
+  {
+   "id": 304608,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-05-07T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 18,
+   "awayTeam": "Arsenal",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 304605,
+   "h2h": {
+    "home": 2,
+    "away": 1
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231263,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-05-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 68,
+   "homeTeam": "Fiorentina",
+   "awayTeamId": 56,
+   "awayTeam": "Real Betis",
+   "rowHome": 2,
+   "rowAway": 1,
+   "htHome": 2,
+   "htAway": 1,
+   "extraTime": {
+    "home": 0,
+    "away": 1
+   },
+   "penalties": null,
+   "period": "AET",
+   "previousLegEventId": 231261,
+   "h2h": {
+    "home": 2,
+    "away": 2
+   },
+   "ninety": {
+    "home": 2,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231264,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-05-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 13,
+   "homeTeam": "Chelsea",
+   "awayTeamId": 436,
+   "awayTeam": "Djurgårdens IF",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 231262,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233026,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-05-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 121,
+   "homeTeam": "Bodø/Glimt",
+   "awayTeamId": 9,
+   "awayTeam": "Tottenham Hotspur",
+   "rowHome": 0,
+   "rowAway": 2,
+   "htHome": 0,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233024,
+   "h2h": {
+    "home": 0,
+    "away": 2
+   },
+   "ninety": {
+    "home": 0,
+    "away": 2,
+    "result": "A"
+   }
+  },
+  {
+   "id": 233027,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-05-08T19:00:00+00:00",
+   "status": "finished",
+   "stage": "semifinals",
+   "roundName": "Semifinals",
+   "homeTeamId": 17,
+   "homeTeam": "Manchester United",
+   "awayTeamId": 51,
+   "awayTeam": "Athletic Club",
+   "rowHome": 4,
+   "rowAway": 1,
+   "htHome": 0,
+   "htAway": 1,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": 233025,
+   "h2h": {
+    "home": 4,
+    "away": 1
+   },
+   "ninety": {
+    "home": 4,
+    "away": 1,
+    "result": "H"
+   }
+  },
+  {
+   "id": 233028,
+   "leagueId": 8,
+   "seasonId": 482,
+   "eventDate": "2025-05-21T19:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 9,
+   "homeTeam": "Tottenham Hotspur",
+   "awayTeamId": 17,
+   "awayTeam": "Manchester United",
+   "rowHome": 1,
+   "rowAway": 0,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 0
+   },
+   "ninety": {
+    "home": 1,
+    "away": 0,
+    "result": "H"
+   }
+  },
+  {
+   "id": 231265,
+   "leagueId": 83,
+   "seasonId": 1608,
+   "eventDate": "2025-05-28T19:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 56,
+   "homeTeam": "Real Betis",
+   "awayTeamId": 13,
+   "awayTeam": "Chelsea",
+   "rowHome": 1,
+   "rowAway": 4,
+   "htHome": 1,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 1,
+    "away": 4
+   },
+   "ninety": {
+    "home": 1,
+    "away": 4,
+    "result": "A"
+   }
+  },
+  {
+   "id": 304609,
+   "leagueId": 7,
+   "seasonId": 267,
+   "eventDate": "2025-05-31T19:00:00+00:00",
+   "status": "finished",
+   "stage": "final",
+   "roundName": "Final",
+   "homeTeamId": 114,
+   "homeTeam": "Paris Saint-Germain",
+   "awayTeamId": 77,
+   "awayTeam": "Inter",
+   "rowHome": 5,
+   "rowAway": 0,
+   "htHome": 2,
+   "htAway": 0,
+   "extraTime": null,
+   "penalties": null,
+   "period": "",
+   "previousLegEventId": null,
+   "h2h": {
+    "home": 5,
+    "away": 0
+   },
+   "ninety": {
+    "home": 5,
+    "away": 0,
+    "result": "H"
+   }
+  }
+ ],
+ "samples": []
+}
