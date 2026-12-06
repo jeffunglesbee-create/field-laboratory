@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `12daa43` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | docs: uefa-knockout-leg-v1 Look 2 says BUILD (pooled z -1.937765 against -1.780464342; G1 and G2 met) |
+| `8fe8b27` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `2c9ea8e` | 2026-12-06 | [uefa-knockout-leg-look2-log-2026-12-06.txt](uefa-knockout-leg-look2-log-2026-12-06.txt) | outbox: uefa-knockout-leg-v1 Look 2 result and log, run 47596753246 [skip ci] |
+| `2c9ea8e` | 2026-12-06 | [uefa-knockout-leg-look2-result-2026-12-06.json](uefa-knockout-leg-look2-result-2026-12-06.json) | outbox: uefa-knockout-leg-v1 Look 2 result and log, run 47596753246 [skip ci] |
+| `9b7e230` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | docs: Look 2 tooling is verified on the runner (verify 47595786919 success); the run follows |
+| `ffdfdec` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47595786919 |
 | `054a615` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | ci: Look 2 of uefa-knockout-leg-v1: G3 for both seasons, the pooled scoring, the run workflow |
 | `3b6ce51` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | ci: the 2024-25 BSD capture for uefa-knockout-leg-v1 Look 2 (73 requests, stop on the first non-200, no outcome counts in the log) |
 | `20aa1a4` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | docs: uefa-knockout-leg-v1 Look 1 is CONTINUE TO LOOK 2; Look 2 inputs sized, one disclosure added |
