@@ -53,6 +53,18 @@
 3. **A `mutation-run` that covers the table**, dispatched by the push to `main` or by `workflow_dispatch` on the session branch, so the record is of the tree that will be pushed. Artifact: `outbox/mutation-latest.json` with `ok: true`, `coverage` of every id in the table, `notGood` empty, and `1119 + 5` ids.
 4. **The gate and the push.** `PW_USE_SYSTEM_CHROMIUM=1 node scripts/confidence.mjs --record` at 14 of 14 on field-tonight, then the push to `main` carrying the UEFA knockout-leg port (`b614b8f` on `ccr-7fa7ff1c-jy4p5q`, which is NOT on `main`), this fix and the record together. Outbox manifest last (Rule 87.5).
 
+## Task 2 built (field-tonight, 2026-12-06, session branch `ccr-7fa7ff1c-jy4p5q`, commit `cda4592`)
+
+`src/Verify.fs` byte for byte; `src/VerifyMain.fs` by `git apply` (the hunk applied clean); `failingRows` in field-tonight's `scripts/mutation-lib.mjs` reads a `THREW` row as failing, with an engine self-test row that goes red on the old regex (`got [] want ["a raising row"]`) and green on the new one; the five mutations in `scripts/mutations.mjs` with `caughtBy`. Measured on field-tonight's suite:
+
+| claim | command | result |
+|---|---|---|
+| the crashing mutation is now caught | `node scripts/mutation-check.mjs --ids forecast-standings-long-name-read,<the five>` | **6 of 6 CAUGHT**; `forecast-standings-long-name-read` on 30 rows (it was CRASHED with none); each of the five on the row its `caughtBy` names (no CAUGHT-WRONG-ROW); 5 min 38 s |
+| the suite holds | `node build/VerifyMain.js` | `1268/1268 checks held`; the four new rows print PASS |
+| anchors | `node scripts/mutation-check.mjs --anchors` | `checked 1124 of 1124 anchors: 0 not exactly once` |
+
+Premise P3 is resolved as above (the one parser that needed the change was changed and broken on purpose). Premise P2 is half answered: the long-name mutation is CAUGHT, and "no other mutation changes verdict" is answered only by Task 3's covering run (`mutation-run` 47612740891, dispatched 2026-12-06T05:22Z on `de90985`). Tasks 3 and 4 are open.
+
 ## Not decided here (the owner's call)
 
 The `mutation-record` row proves that every id is in the record and CAUGHT, not that the record is of the tree being committed (the `9145d5f` example above: a record that says CAUGHT for an id that crashes at that commit). A freshness check would turn the gate red after every source change until a ~70 minute run lands, and the record is written by the runner and landed in one push by design. Whether to pay that, or to print the commit a record was generated at and let the reader compare, is the owner's; nothing here builds either.
