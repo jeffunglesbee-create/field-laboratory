@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `60a796c` | 2026-12-06 | [uefa-knockout-leg-look1-log-2026-12-06.txt](uefa-knockout-leg-look1-log-2026-12-06.txt) | outbox: uefa-knockout-leg-v1 Look 1 result and log, run 47594299818 [skip ci] |
+| `60a796c` | 2026-12-06 | [uefa-knockout-leg-look1-result-2026-12-06.json](uefa-knockout-leg-look1-result-2026-12-06.json) | outbox: uefa-knockout-leg-v1 Look 1 result and log, run 47594299818 [skip ci] |
+| `3ac562b` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47593471818 |
 | `22790e3` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-prereg.md](cc-session-2026-12-06-uefa-knockout-leg-prereg.md) | feat: scoring tooling for uefa-knockout-leg-v1 (scorer, runner, independent recomputation, harness, run workflow) |
 | `6621f4b` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-prereg.md](cc-session-2026-12-06-uefa-knockout-leg-prereg.md) | ci: capture the 2025-26 UEFA league phase from BSD, the table inputs of uefa-knockout-leg-v1 |
 | `38a97ae` | 2026-12-06 | [forecast-knockout-leg-prereg-2026-12-06.mjs](forecast-knockout-leg-prereg-2026-12-06.mjs) | prereg: UEFA knockout leg line, uefa-knockout-leg-v1 (rule sha256 fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9) |
