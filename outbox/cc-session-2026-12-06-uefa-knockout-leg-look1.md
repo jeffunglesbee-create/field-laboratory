@@ -1,4 +1,4 @@
-# Session Record: `uefa-knockout-leg-v1` Look 1 run, and the start of Look 2
+# Session Record: `uefa-knockout-leg-v1` Look 1 (CONTINUE), Look 2 (BUILD)
 
 - Date: 2026-12-06
 - Repo: `field-laboratory`
@@ -74,10 +74,36 @@ The total of requests this session on BSD: 2 probe requests (above), 73 here, 32
 | 2024-25 capture, BSD only, 73 requests, a stop on the first non-200 | both bundles committed, `complete: true`, `problems: []`, record lines in the data commits | done (run `47595215708`) |
 | Look 2 tooling, committed BEFORE the run | `node scripts/check-uefa-knockout-leg.mjs`: PART 1 all PASS and every break CAUGHT; runner `verify` green | done: `054a615d`; runner `verify` run `47595786919` success (all 7 jobs success: push-lands, browser-gate, claim-sweep, patent-watch, verify, drama-backfill, weather-availability), `guards` run `47595787048` success |
 | a commit after the tooling and the workflow (G3 (e) needs the checkout later than every file) | a later `origin/main` commit | done: bot commits `ffdfdec5` and `602a907b` landed after `054a615d`; this entry's commit follows them |
-| Look 2, once, on a runner | `outbox/uefa-knockout-leg-look2-result-2026-12-06.json` and its log; the rule's `decide(2, ...)` verdict | next |
+| Look 2, once, on a runner | `outbox/uefa-knockout-leg-look2-result-2026-12-06.json` and its log; the rule's `decide(2, ...)` verdict | done: run `47596753246`, checkout `9b7e2301`, verdict **BUILD** (below) |
+
+## Look 2: the verdict is BUILD
+
+Run `47596753246` (`workflow_dispatch`, `.github/workflows/uefa-knockout-leg-look2.yml`, a runner, checkout `9b7e2301`, 2026-12-06 02:09Z), result and log committed by the workflow in `2c9ea8e3` (`outbox/uefa-knockout-leg-look2-result-2026-12-06.json`, `outbox/uefa-knockout-leg-look2-log-2026-12-06.txt`). The harness step ran first (106 PASS, 63 of 63 breaks CAUGHT, in the run). **G3: 26 of 26 checks passed** (a1 to e for 2025-26; a1 to c for 2024-25, suffixed `@2024-25`; g, h, i; f), none repaired, 0 stops; `e` read `onRunner true; 9 of 9 precede`; `f`: 7 numbers within 1e-9 of the independent recomputation (which ran on both seasons). The rule block hashed to `fd66e808...04c9`, as at Look 1.
+
+| gating candidate U (`uefa-table-v1`), pooled | value | the gate |
+|---|---|---|
+| legs scored | 264 legs in 132 ties (132 + 132; the six finals apart) | |
+| Brier, U against the base rate | 0.618075 against 0.633865 (mean D -0.015790) | |
+| tie-clustered paired z | **-1.937765** (iid z -1.869630) | bar -1.780464342: **met** |
+| cells Leg 1 / Leg 2 (plain paired z) | **-2.790361** (n 132) / **-0.020709** (n 132) | G1, each <= +1.0: **met** |
+| home-win slope | 1.352358 +/- 0.411007 | G2, within 1.96 SE of 1 (0.352358 against 0.805574): **met** |
+| log loss U / base | 1.023581 / 1.043828 | |
+| observed shares H, D, A | 0.462121, 0.181818, 0.356061 | |
+| U mean predicted H, D, A | 0.538938, 0.180000, 0.281062 | |
+
+By season, reported and not gating: 2025-26 alone, U Brier 0.616970 against 0.630498, clustered z -1.167695 (the Look 1 figure, reproduced); 2024-25 alone, U Brier 0.619180 against 0.637232, clustered z -1.575860. `scoreline-poisson-v1` (S, reported only): pooled Brier 0.609029, clustered z -1.967173, cells -2.346395 / -0.087570, slope 0.949833 +/- 0.295764; 2024-25 alone Brier 0.611946, z -1.339115. Per competition (n 88 each), Brier U / S / base: Champions 0.609589 / 0.593996 / 0.634674; Europa 0.612080 / 0.619321 / 0.627001; Conference 0.632557 / 0.613771 / 0.639919. Per stage, U / S / base: playoff-round (n 96) 0.646050 / 0.628902 / 0.658122; round-of-16 (n 96) 0.591757 / 0.587519 / 0.613339; quarterfinals (n 48) 0.633676 / 0.621585 / 0.655540; semifinals (n 24) 0.580249 / 0.590467 / **0.575590, U worse than the base rate there**. Finals (six, apart, not gating): U Briers 0.709518, 0.403720, 1.009611, 0.327298, 0.341458, 0.455752.
+
+**What the numbers say, and what they do not (discount in this order).**
+1. The z clears its bar by 0.157 (-1.9378 against -1.7805). It is a pass, not a wide one; the rule's power paragraph put the chance of clearing the pooled bar at about 74% if the cross-validation effect carried over, and the pooled mean difference (-0.0158) is half the cross-validation's (-0.0316).
+2. **The whole gain is on first legs.** Leg 1 z -2.79; Leg 2 z -0.02, a mean difference of about zero. G1 asks only that no cell be clearly WORSE than the base rate (<= +1.0), and Leg 2 meets that; the rule's BUILD covers both legs jointly and was written that way (Leg 2 aggregate-state effects were named in the owner's brief as the thing the split exists to test). A second-leg line from this model is therefore a line the evidence neither supports nor refutes beyond "not worse"; the card note must not say more than that.
+3. The semifinals (n 24) are worse than the base rate for U; the cell is small and the rule fixed no stage cell.
+4. Seen before scoring (disclosed above and in the rule): 19 to 28 of the 132 legs of 2025-26 and all 16 legs of the eight 2024-25 Champions League playoff ties (16 of 132). Nothing was excluded for it.
+5. S scores better than U on these legs in pooled Brier (0.609 against 0.618). The rule fixed U as the only gating candidate; a rule that gated on S would be a new decision with new matches to read (the rule's "no further look" clause). This is reported, not acted on.
+
+**What BUILD permits.** The rule's verdict permits the card-path change of the owner's UEFA brief (lift "knockout-tie forecasts" from "Not in scope", emit a 90-minute H / D / A line on knockout legs with method `uefa-table-v1`). It does not permit a statement about who advances (the line is the leg's 90-minute result), and it does not cover extra time, shootouts, aggregate state or the finals (the finals were scored apart and did not gate).
 
 ## Not done
 
-- The Look 2 run itself and its result entry (the last two rows of the table above).
+- The F# change and the field-tonight port that BUILD permits: they follow in separate commits and are recorded in a further entry.
 - The licence of the BSD data is not assessed (STANDARDS Rule 45): flagged for a human.
 - No F# change, no port to field-tonight: both wait for a BUILD verdict, which Look 1 did not give.
