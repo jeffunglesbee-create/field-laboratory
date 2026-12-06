@@ -236,3 +236,22 @@ first page only (`src/index.js:12504` builds the vendor URL with no `offset` or 
 **A disclosure that binds the next step.** The capture's printed summary includes the aggregate 90-minute result counts of this set (H 62, D 23, A 50). Any rule pre-registered after this run knows that aggregate; it cannot claim to have been written blind to it. The per-match outcomes are in the bundle and a model has not been scored on them. If the owner directs the pre-registration, its RULE block should say so and name what the fit window is.
 
 **Next, if the owner directs it (ruling (a) is open, so nothing starts without it):** write the RULE block and its sha256 in this repository before any model is scored on the bundle's `ninety` results: candidates `scoreline-poisson-v1`, `uefa-table-v1` and a base-rate line, with a Leg 1 against Leg 2 split; verify with `node -e` over `data/uefa-knockout-bsd-2025-26.json` that the target it names is `events[].ninety.result`.
+
+---
+
+## Addendum 2026-12-06: the knockout leg line is pre-registered (`uefa-knockout-leg-v1`) (BUILD-ON-A: this answers the "Next" paragraph above; it does not lift "Not in scope")
+
+**Authority, and the reading of ruling (a) that needs the owner's confirmation.** The owner, 2026-12-06: "for pre-registering, go with Claude's best recommendations and explain what they are", with the order of work "dispatch `verify-full` ... write the `uefa-knockout-leg-v1` rule block ... do not commit/push the rule until `verify-full` finishes", and the reason that writing the rule block "settles ruling (a)". **My reading, recorded as a reading and not as the owner's words:** the knockout leg line is judged by the rule's verdict alone. BUILD permits the card-path change of the owner's UEFA brief; DO NOT BUILD (and CONTINUE TO LOOK 2 until Look 2 is run) leaves knockout-tie forecasts under "Not in scope" above, unchanged. The rule does not test the bracket view as a view. If the owner meant ruling (a) to be settled in some other way, this paragraph is the one to correct.
+
+**What is committed, in order** (all on `main`):
+
+| step | commit or run |
+|---|---|
+| `verify-full` on `origin/main` before the rule | run `47585611126`, `8d077468`, success, 82 minutes |
+| the rule, alone | `38a97ae2`; RULE block sha256 `fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9` (`outbox/forecast-knockout-leg-prereg-2026-12-06.mjs`) |
+| the league-phase inputs | workflow `6621f4b6`, run `47593228075`, bundle `5f01f01b` (`data/uefa-league-phase-bsd-2025-26.json`, sha256 `a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1`, 226322 bytes; 396 events, 36 clubs per competition, 8 / 8 / 6 games each) |
+| the scoring tooling | `22790e30`: scorer, runner, independent recomputation, harness (67 checks and 45 of 45 deliberate breaks), run workflow |
+
+**What the rule fixes** (the rule block is the only authority; this is a summary): one gating candidate, `uefa-table-v1` with frozen constants; `scoreline-poisson-v1` is scored and printed beside it but cannot decide; the 132 legs of 66 ties of 2025-26 (the three finals apart); the target is BSD's row score (the 90-minute score, established above); base rate 122/43/69 over 234; Brier against the base rate with z clustered by tie; Look 1 at z <= -2.241402728 (else CONTINUE TO LOOK 2, pooled with 2024-25 at z <= -1.780464342); BUILD also needs the Leg 1 and Leg 2 cells each at z <= +1.0 and the home-win slope within 1.96 SE of 1; an independent recomputation must agree to 1e-9. The rule discloses what was seen before it (19 of the 132 legs' scores displayed, up to 28; 10 of 2024-25) and its power (about 30% to clear the Look 1 bar if the cross-validation difference carried over, about 74% pooled): a DO NOT BUILD would mean the test did not show skill, not that there is none.
+
+**Status.** Look 1 has NOT been run when this is written. It runs once, on a runner, at a checkout later than every file it depends on (`.github/workflows/uefa-knockout-leg-run.yml`); its result and log are committed to `outbox/`, and a result entry follows. Nothing here changes the F# (`Forecast.uefaForecastFor`, `CardForecast.fs`, `Suite.fs`) and nothing is ported to field-tonight: both wait for a BUILD verdict. Session record: `outbox/cc-session-2026-12-06-uefa-knockout-leg-prereg.md`.
