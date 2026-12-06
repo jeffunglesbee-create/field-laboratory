@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `9276417` | 2026-12-06 | [drift-log.md](drift-log.md) | drift-sentinel: odds-coverage-lost on 2026-12-06 [skip ci] |
+| `9276417` | 2026-12-06 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: odds-coverage-lost on 2026-12-06 [skip ci] |
+| `9276417` | 2026-12-06 | [sport-vocabulary-2026-12-06T09-02-32-180Z.json](sport-vocabulary-2026-12-06T09-02-32-180Z.json) | drift-sentinel: odds-coverage-lost on 2026-12-06 [skip ci] |
+| `feed7c5` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `a363193` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47612010149 |
 | `7acecb6` | 2026-12-06 | [cc-session-2026-12-06-verify-run-throwing-predicate.md](cc-session-2026-12-06-verify-run-throwing-predicate.md) | fix: a predicate that raises is a named THREW row, not the end of the suite (Verify.run catches) |
 | `7b32241` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
