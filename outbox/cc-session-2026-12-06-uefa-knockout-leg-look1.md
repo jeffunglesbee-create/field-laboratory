@@ -72,8 +72,8 @@ The total of requests this session on BSD: 2 probe requests (above), 73 here, 32
 |---|---|---|
 | this entry and the CC-CMD addendum, committed | on `origin/main`; docs only | done (`f9cbe4a5` / `20aa1a4a`) |
 | 2024-25 capture, BSD only, 73 requests, a stop on the first non-200 | both bundles committed, `complete: true`, `problems: []`, record lines in the data commits | done (run `47595215708`) |
-| Look 2 tooling, committed BEFORE the run | `node scripts/check-uefa-knockout-leg.mjs`: PART 1 all PASS and every break CAUGHT; runner `verify` green | harness done; the commit that carries it and its `verify` run: see the next entry line |
-| a commit after the tooling and the workflow (G3 (e) needs the checkout later than every file) | a later `origin/main` commit | next |
+| Look 2 tooling, committed BEFORE the run | `node scripts/check-uefa-knockout-leg.mjs`: PART 1 all PASS and every break CAUGHT; runner `verify` green | done: `054a615d`; runner `verify` run `47595786919` success (all 7 jobs success: push-lands, browser-gate, claim-sweep, patent-watch, verify, drama-backfill, weather-availability), `guards` run `47595787048` success |
+| a commit after the tooling and the workflow (G3 (e) needs the checkout later than every file) | a later `origin/main` commit | done: bot commits `ffdfdec5` and `602a907b` landed after `054a615d`; this entry's commit follows them |
 | Look 2, once, on a runner | `outbox/uefa-knockout-leg-look2-result-2026-12-06.json` and its log; the rule's `decide(2, ...)` verdict | next |
 
 ## Not done
