@@ -1,0 +1,61 @@
+name: uefa knockout leg look 2
+
+# One-off, dispatch only. LOOK 2 of outbox/forecast-knockout-leg-prereg-2026-12-06.mjs (uefa-knockout-leg-v1), run only because Look 1 said CONTINUE TO LOOK 2 (outbox/uefa-knockout-leg-look1-result-2026-12-06.json; G3 (i)
+# checks that record). The 132 legs of 2025-26 and the 132 legs of 2024-25 (data/uefa-knockout-bsd-2024-25.json, scored with data/uefa-league-phase-bsd-2024-25.json), pooled, scored by the frozen constants, base rate and
+# statistic, and judged by the rule's own decide(2, ...) (bar -1.780464342, then G1 and G2). It first runs scripts/check-uefa-knockout-leg.mjs (the tooling's baseline and every deliberate break, Look 2 included); then
+# scripts/uefa-knockout-leg-run.mjs --look 2, which makes G3 for both seasons BEFORE it scores, runs the independent recomputation on both seasons, and applies the rule's decide(). G3 (e) needs the full history (fetch-depth 0), a
+# runner (GITHUB_ACTIONS) and a checkout later than every file the run depends on. The result and the log are committed even when the run stopped at G3 (a stop carries no outcome-bearing number); the run then fails.
+# `stops` is the number of G3 stops of THIS look so far, this one included (the rule: at most 2 repairs per look, the third is NO VERDICT). No ESPN request.
+
+on:
+  workflow_dispatch:
+    inputs:
+      stops:
+        description: 'G3 stops of this look so far, this one included'
+        default: '1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-knockout-leg-look2
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Check the tooling (baseline, then every deliberate break)
+        run: node scripts/check-uefa-knockout-leg.mjs
+      - name: Run Look 2
+        id: look2
+        continue-on-error: true
+        env:
+          STOPS: ${{ inputs.stops }}
+        run: |
+          set -o pipefail
+          node scripts/uefa-knockout-leg-run.mjs --look 2 --stops "$STOPS" --out outbox/uefa-knockout-leg-look2-result-2026-12-06.json 2>&1 | tee outbox/uefa-knockout-leg-look2-log-2026-12-06.txt
+      - name: Commit the result and the log
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add outbox/uefa-knockout-leg-look2-result-2026-12-06.json outbox/uefa-knockout-leg-look2-log-2026-12-06.txt
+          git diff --cached --quiet && echo "no change" && exit 0
+          git commit -m "outbox: uefa-knockout-leg-v1 Look 2 result and log, run ${{ github.run_id }} [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin main
+          git merge-base --is-ancestor HEAD origin/main \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+      - name: Fail the run if Look 2 stopped or errored
+        if: steps.look2.outcome == 'failure'
+        run: |
+          echo "Look 2 stopped at G3 or errored; see the log. A stop is not a verdict."
+          exit 1

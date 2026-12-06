@@ -40,17 +40,44 @@ What the numbers do and do not say. The mean difference is -0.0135 against the c
 
 **What was changed to make the capture safe (committed with the workflow, before any 2024-25 request).** `scripts/uefa-knockout-bsd-capture.mjs` gained two flags, both off by default so the two 2025-26 captures behave as they did: `KO_STOP_ON_NOT_OK=1` (the run stops at the first request that did not answer 200, reads no further pair, and names how many pairs it did not read as a problem) and `KO_NO_OUTCOME_COUNTS=1` (the printed summary leaves out `ninetyResults`, the 90-minute H/D/A counts, so the run's log does not preview the outcomes the rule has not scored; the bundle file keeps them and the Look 2 tooling reads them). Their tests are in `scripts/uefa-knockout-bsd-capture-check/check.mjs`: five new stub-server assertions (without the stop flag a failure still reads all 3 pairs; with it exactly 1 request is made and the stop is named; with it and no failure all 3 are read; the quiet flag drops the counts from the print and not from the file) and six new deliberate breaks (flag ignored, flag stops on any request, stop not reported, flag always on, quiet ignored, quiet always on). Run: **22 of 22 breaks CAUGHT**, baseline green first, exit 0 (the capture script's own `--self-test` passes). The workflow runs that harness as its first step.
 
+## The 2024-25 inputs, read (BSD only, no ESPN request)
+
+Workflow `uefa-2024-25-bsd-capture.yml` on `3b6ce513`, run `47595215708` (`workflow_dispatch`, 2026-12-06 01:51:25Z to 01:53:25Z), success: the harness step green, both captures green, "Fail the run if a capture was red" skipped.
+
+| item | league phase | knockout |
+|---|---|---|
+| data commit | `e4e3b42c` | `24fbf526` |
+| bundle | `data/uefa-league-phase-bsd-2024-25.json` | `data/uefa-knockout-bsd-2024-25.json` |
+| sha256 (message record equals the file read) | `2af98ca4d092b9fb5552462f4c24e42cc65db37e7ca6d3487dd2a2d570fc03cb` | `7f564f3ad089730a94d4fd0e3896eb1476be61b9f6c61132aca6519987adc115` |
+| bytes | 227167 | 82956 |
+| requests | 38 (38 answered 200, 0 not ok, 0 unreadable, 0 paged) | 35 (35 answered 200, 0 not ok, 0 unreadable, 0 paged) |
+| events against the ESPN-derived rows | 396 of 396; per league 144 / 144 / 108 | 135 of 135; 45 per league; stages 16 / 16 / 8 / 4 / 1 in each |
+| `complete`, `problems` | true, [] | true, [] |
+| structure | all finished; 0 extra-time events | 66 second legs, first leg in the bundle 66 of 66, teams swapped 66 of 66; the 90-minute rule (row + extra time = the `head_to_head` copy) held on 135 of 135 events and on 15 of 15 extra-time events; 6 shootouts |
+| season ids | league 7: 267, league 8: 482, league 83: 1608 (2025-26: 268, 280, 1607) | the same |
+
+The total of requests this session on BSD: 2 probe requests (above), 73 here, 32 on the league-phase capture of 2025-26, 37 on the knockout capture of 2025-26; every one answered 200. The runner log of the capture was read for the word `ninetyResults` in the capture output: 0 times as a printed key (it occurs only in the harness's own test labels), so the quiet flag held on the runner. **What was read of the new bundles:** only the structural summary above (counts, stages, shootouts, extra-time events, season ids), never a 90-minute result. The extra-time and shootout counts (15 and 6) are structural, but they are information about the 2024-25 ties and are disclosed here as having been read. No model number exists for any 2024-25 leg.
+
+## Look 2 tooling (committed before the run, each leaving the RULE block alone)
+
+- `scripts/uefa-knockout-leg-run.mjs`: `integrityChecksLook2` (the 12 checks a1 to e of Look 1 for the 2025-26 pair, the a, b and c checks again for the 2024-25 pair with ids suffixed `@2024-25`, `d` and `e` once, and three new checks: `g` every league has one season id in each season's bundles and the two seasons differ, `h` no event id is in both knockout bundles, `i` Look 1's committed record says CONTINUE TO LOOK 2, was not a stop, and names this rule block), `runLook2` (the independent agreement `f` is made once, on the pooled result; it pools the 2025-26 legs and then the 2024-25 legs, runs the independent recomputation on both seasons, applies the rule's `decide(2, ...)`), `expect2024` (the 2024-25 knockout bundle's sha256 and byte count are held to what its data commit recorded, because the rule could not pin a bundle that did not exist), a command line for `--look 2`, and a shared `printReport` that also prints each season alone (reported, not gating). The e check now counts the accounted files from the expectations (6 for Look 1, 9 for Look 2: the four tooling files, four bundles, Look 1's record).
+- `scripts/check-uefa-knockout-leg.mjs`: `ctxFor2`, 39 new checks (the Look 2 G3 baseline and its 25 check ids; 27 injected faults, at least one per check; a pooled differential of the scorer against the independent recomputation on 20 pairs of synthetic seasons, 36 legs in 18 ties each, 10 numbers each for U and S; the stop counts; the `recordOf` reader) and 18 new deliberate breaks. **Result: PART 1 106 PASS, 0 FAIL; PART 2 63 of 63 breaks CAUGHT** (was 67 and 45), each of the 18 new ones caught by the check written for it (read from the output, one by one). Nothing covers the command line of `--look 2` itself: it was exercised once, on the REAL bundles, as a G3-only pre-check (below).
+- `.github/workflows/uefa-knockout-leg-look2.yml`: dispatch only, full history, runs the harness first, then Look 2, commits the result and log to `outbox/uefa-knockout-leg-look2-*-2026-12-06.*` even when stopped.
+
+**A G3 pre-check on the real bundles, locally, before the run.** `node scripts/uefa-knockout-leg-run.mjs --look 2 --out <scratch>` printed every check and stopped (it is not on a runner, one tooling file was modified in the working tree and the newest bundle's last commit was the checkout): **24 of 25 checks PASS; the one FAIL is `e`, by design here** (`f`, the independent agreement, is not reached on a stop), and nothing outcome-bearing was computed (a stop carries none). Every check on the 2024-25 pair passed on the real data (a1 to a5, b1 to b4, c), and so did g (season ids 268 / 267, 280 / 482, 1607 / 1608), h (135 and 135 ids, none shared) and i. This is not a run of Look 2 and does not count as a stop of it; it is stated so that a stop on the runner is not read as the first sight of the real data.
+
 ## Order of work from here (each step names its done condition)
 
-| step | done condition (an artifact) |
-|---|---|
-| this entry and the CC-CMD addendum, committed | the commit on `origin/main`; docs only |
-| 2024-25 capture, BSD only, 73 requests, a stop on the first non-200 | a workflow run whose data commit message records `bundle sha256: <hex> <bytes> bytes <path>` for both bundles, `complete: true`, `problems: []` in each; league-phase 144 / 144 / 108, knockout 135 events |
-| Look 2 tooling (G3 for the 2024-25 bundles, the pooled scoring, tests and deliberate breaks), committed BEFORE the run | `node scripts/check-uefa-knockout-leg.mjs` printing every check PASS and every break CAUGHT; runner `verify` green |
-| Look 2, once, on a runner at a later checkout | `outbox/uefa-knockout-leg-look2-result-2026-12-06.json` and its log; the rule's `decide(2, ...)` verdict |
+| step | done condition (an artifact) | state |
+|---|---|---|
+| this entry and the CC-CMD addendum, committed | on `origin/main`; docs only | done (`f9cbe4a5` / `20aa1a4a`) |
+| 2024-25 capture, BSD only, 73 requests, a stop on the first non-200 | both bundles committed, `complete: true`, `problems: []`, record lines in the data commits | done (run `47595215708`) |
+| Look 2 tooling, committed BEFORE the run | `node scripts/check-uefa-knockout-leg.mjs`: PART 1 all PASS and every break CAUGHT; runner `verify` green | harness done; the commit that carries it and its `verify` run: see the next entry line |
+| a commit after the tooling and the workflow (G3 (e) needs the checkout later than every file) | a later `origin/main` commit | next |
+| Look 2, once, on a runner | `outbox/uefa-knockout-leg-look2-result-2026-12-06.json` and its log; the rule's `decide(2, ...)` verdict | next |
 
 ## Not done
 
-- Everything below the first row of the table above.
+- The Look 2 run itself and its result entry (the last two rows of the table above).
 - The licence of the BSD data is not assessed (STANDARDS Rule 45): flagged for a human.
 - No F# change, no port to field-tonight: both wait for a BUILD verdict, which Look 1 did not give.

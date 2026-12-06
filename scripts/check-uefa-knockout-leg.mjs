@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // Rule 90 for the knockout-leg tooling (scripts/uefa-knockout-leg-score.mjs, -run.mjs, -independent.mjs) and for the decide() of outbox/forecast-knockout-leg-prereg-2026-12-06.mjs.
+// LOOK 2 (added 2026-12-06 after Look 1 said CONTINUE TO LOOK 2): G3 for both seasons' bundle pairs, the three pooling checks (g, h, i), the pooled scoring against the independent recomputation, and the stop counts, on synthetic seasons.
 // PART 1 (baseline, must be all PASS): pins of every copied constant; hand-computed known answers; the scorer against the independent recomputation on synthetic seasons (differential); every G3 check made red by an injected fault, and the
 // stop counts; the rule's decide() against a table of inputs. PART 2 (mutants, each must turn PART 1 red): a deliberate break of the scorer, the runner and the independent module, each anchor asserted to occur exactly once. A mutant run
 // whose baseline is red is meaningless, so PART 2 does not start unless PART 1 passed. No real data is read here: the worlds are synthetic.
@@ -16,7 +17,7 @@ const SIB = n => path.join(DIR, `.mut-${n}`)
 
 // ---- a synthetic world: 3 leagues of 6 clubs, a single round robin as the league phase (5 games each), 3 ties per league (two legs each) and a final ----
 function rngOf(seed) { let s = seed >>> 0; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296 } }
-export function world(seed) {
+export function world(seed, seasonId = 268) {
   const r = rngOf(seed), goals = () => Math.min(6, Math.floor(-Math.log(1 - r()) * 1.25)), lg = [7, 8, 83]
   let id = 1000 * seed
   const lp = [], ko = []
@@ -24,15 +25,15 @@ export function world(seed) {
     const clubs = [0, 1, 2, 3, 4, 5].map(i => ({ id: L * 100 + i, name: `C${L * 100 + i}` }))
     for (let i = 0; i < 6; i++) for (let j = i + 1; j < 6; j++) {
       const [h, a] = r() < 0.5 ? [clubs[i], clubs[j]] : [clubs[j], clubs[i]]
-      lp.push({ id: ++id, leagueId: L, seasonId: 268, eventDate: '2025-10-01T19:00:00+00:00', status: 'finished', stage: 'league-phase', homeTeamId: h.id, homeTeam: h.name, awayTeamId: a.id, awayTeam: a.name, rowHome: goals(), rowAway: goals(), previousLegEventId: null })
+      lp.push({ id: ++id, leagueId: L, seasonId, eventDate: '2025-10-01T19:00:00+00:00', status: 'finished', stage: 'league-phase', homeTeamId: h.id, homeTeam: h.name, awayTeamId: a.id, awayTeam: a.name, rowHome: goals(), rowAway: goals(), previousLegEventId: null })
     }
     for (const [a, b, stage] of [[0, 1, 'playoff-round'], [2, 3, 'round-of-16'], [4, 5, 'quarterfinals']]) {
       const first = ++id, hs = goals(), as = goals(), hs2 = goals(), as2 = goals()
-      ko.push({ id: first, leagueId: L, seasonId: 268, eventDate: '2026-02-18T19:00:00+00:00', status: 'finished', stage, homeTeamId: clubs[a].id, homeTeam: clubs[a].name, awayTeamId: clubs[b].id, awayTeam: clubs[b].name, rowHome: hs, rowAway: as, previousLegEventId: null, ninety: { home: hs, away: as } })
-      ko.push({ id: ++id, leagueId: L, seasonId: 268, eventDate: '2026-02-25T19:00:00+00:00', status: 'finished', stage, homeTeamId: clubs[b].id, homeTeam: clubs[b].name, awayTeamId: clubs[a].id, awayTeam: clubs[a].name, rowHome: hs2, rowAway: as2, previousLegEventId: first, ninety: { home: hs2, away: as2 } })
+      ko.push({ id: first, leagueId: L, seasonId, eventDate: '2026-02-18T19:00:00+00:00', status: 'finished', stage, homeTeamId: clubs[a].id, homeTeam: clubs[a].name, awayTeamId: clubs[b].id, awayTeam: clubs[b].name, rowHome: hs, rowAway: as, previousLegEventId: null, ninety: { home: hs, away: as } })
+      ko.push({ id: ++id, leagueId: L, seasonId, eventDate: '2026-02-25T19:00:00+00:00', status: 'finished', stage, homeTeamId: clubs[b].id, homeTeam: clubs[b].name, awayTeamId: clubs[a].id, awayTeam: clubs[a].name, rowHome: hs2, rowAway: as2, previousLegEventId: first, ninety: { home: hs2, away: as2 } })
     }
     const fh = goals(), fa = goals()
-    ko.push({ id: ++id, leagueId: L, seasonId: 268, eventDate: '2026-05-30T19:00:00+00:00', status: 'finished', stage: 'final', homeTeamId: clubs[0].id, homeTeam: clubs[0].name, awayTeamId: clubs[2].id, awayTeam: clubs[2].name, rowHome: fh, rowAway: fa, previousLegEventId: null, ninety: { home: fh, away: fa } })
+    ko.push({ id: ++id, leagueId: L, seasonId, eventDate: '2026-05-30T19:00:00+00:00', status: 'finished', stage: 'final', homeTeamId: clubs[0].id, homeTeam: clubs[0].name, awayTeamId: clubs[2].id, awayTeam: clubs[2].name, rowHome: fh, rowAway: fa, previousLegEventId: null, ninety: { home: fh, away: fa } })
   }
   return { lp: { events: lp }, ko: { events: ko } }
 }
@@ -44,6 +45,18 @@ export function ctxFor(w) {
     ruleCommit: null, onRunner: true,
     precede: ['s', 'r', 'i', 'rule', 'ko', 'lp'].map(f => ({ file: f, ok: true, detail: 'ok' })),
     expect: { ko: { sha256: sha(koBytes), bytes: koBytes.length, events: 21, legs: 18, finals: 3, secondLegs: 9, path: 'data/ko.json' }, lp: { path: 'data/lp.json', events: { 7: 15, 8: 15, 83: 15 }, gamesPerClub: { 7: 5, 8: 5, 83: 5 }, clubsPerCompetition: 6, stage: 'league-phase' }, K: 3, recomputeTol: 1e-9 },
+  }
+}
+
+/** Look 2's context: pair 1 as in ctxFor, pair 2 (its bytes, its data commit messages with the record lines, its paths), Look 1's record, nine accounted files. expect2Counts is the same synthetic format as pair 1's. */
+export function ctxFor2(wA, wB) {
+  const c = ctxFor(wA), ko2Bytes = enc(wB.ko), lp2Bytes = enc(wB.lp)
+  return {
+    ...c, precede: Array.from({ length: 9 }, (_, i) => ({ file: `f${i}`, ok: true, detail: 'ok' })),
+    ko2Bytes, lp2Bytes, paths2: { ko: 'data/ko2.json', lp: 'data/lp2.json' }, expect2Counts: c.expect,
+    ko2CommitMessage: `data: knockout 2024-25\n\nbundle sha256: ${sha(ko2Bytes)} ${ko2Bytes.length} bytes data/ko2.json`,
+    lp2CommitMessage: `data: league phase 2024-25\n\nbundle sha256: ${sha(lp2Bytes)} ${lp2Bytes.length} bytes data/lp2.json`,
+    look1Record: { look: 1, stopped: false, verdict: 'CONTINUE TO LOOK 2', rule: { blockSha256: 'unset' } },
   }
 }
 
@@ -168,6 +181,74 @@ export async function suite(M) {
   const ok2 = JSON.parse(JSON.stringify(independent.run([w.ko.events], [w.lp.events])))
   t('the comparison tolerates a difference below 1e-9 and nothing else', !!full.report && run.compareIndependent(full.report.U, { U: { ...ok2.U, z: ok2.U.z + 5e-10 } }, 1e-9).ok && !run.compareIndependent(full.report.U, { U: { ...ok2.U, z: ok2.U.z + 5e-9 } }, 1e-9).ok)
 
+  // LOOK 2: G3 for both seasons, the pooling checks g h i, the pooled scoring against the independent recomputation, the stop counts
+  const wA = world(21, 268), wB = world(22, 267)
+  const good2 = () => { const c = ctxFor2(wA, wB); c.ruleCommit = { sha: 'abc1234', message: `prereg: x (rule sha256 ${score.ruleBlockSha256})`, blockSha256: score.ruleBlockSha256 }; c.look1Record.rule.blockSha256 = score.ruleBlockSha256; return c }
+  const base2 = run.integrityChecksLook2(wA, wB, good2())
+  t('LOOK 2 G3 baseline: every check passes on two clean synthetic seasons', base2.every(c => c.ok), base2.filter(c => !c.ok).map(c => c.id + ': ' + c.detail).join('; '))
+  eq('LOOK 2 G3 has the 2025-26 checks, the 2024-25 a, b and c checks (d and e once), and g h i', base2.map(c => c.id.split(' ')[0]),
+    ['a1', 'a2', 'a3', 'a4', 'a5', 'b1', 'b2', 'b3', 'b4', 'c', 'd', 'e', 'a1@2024-25', 'a2@2024-25', 'a3@2024-25', 'a4@2024-25', 'a5@2024-25', 'b1@2024-25', 'b2@2024-25', 'b3@2024-25', 'b4@2024-25', 'c@2024-25', 'g', 'h', 'i'])
+  const failing2 = (p1, p2, ctx) => run.integrityChecksLook2(p1, p2, ctx).filter(c => !c.ok).map(c => c.id.split(' ')[0])
+  const inject2 = (name, want, f) => { const p1 = clone(wA), p2 = clone(wB), ctx = good2(); f(p1, p2, ctx); const got = failing2(p1, p2, ctx); t(`LOOK 2 G3 fault: ${name} fails ${want.join(', ')}`, want.every(x => got.includes(x)), `failed: ${got.join(', ') || 'none'}`) }
+  inject2('a 2025-26 knockout event removed', ['a2'], p1 => { p1.ko.events.pop() })
+  inject2('not on a runner', ['e'], (p1, p2, c) => { c.onRunner = false })
+  inject2('eight of the nine files accounted for', ['e'], (p1, p2, c) => { c.precede.pop() })
+  inject2('the rule commit records another sha256', ['d'], (p1, p2, c) => { c.ruleCommit = { sha: 'abc1234', message: 'prereg: x (rule sha256 ' + '0'.repeat(64) + ')', blockSha256: score.ruleBlockSha256 } })
+  inject2('one byte appended to the 2024-25 knockout bytes', ['a1@2024-25'], (p1, p2, c) => { c.ko2Bytes = Buffer.concat([c.ko2Bytes, Buffer.from(' ')]) })
+  inject2('the 2024-25 knockout data commit message has no record line', ['a1@2024-25'], (p1, p2, c) => { c.ko2CommitMessage = 'data: nothing recorded' })
+  inject2('the 2024-25 knockout record names another path', ['a1@2024-25'], (p1, p2, c) => { c.ko2CommitMessage = c.ko2CommitMessage.replace('data/ko2.json', 'data/other.json') })
+  inject2('the 2024-25 knockout record has another byte count', ['a1@2024-25'], (p1, p2, c) => { c.ko2CommitMessage = c.ko2CommitMessage.replace(/ (\d+) bytes/, ' 1 bytes') })
+  inject2('a 2024-25 knockout event removed', ['a2@2024-25'], (p1, p2) => { p2.ko.events.pop() })
+  inject2('a 2024-25 second leg with the teams not swapped', ['a3@2024-25'], (p1, p2) => { const e = p2.ko.events.find(x => x.previousLegEventId !== null); [e.homeTeamId, e.awayTeamId] = [e.awayTeamId, e.homeTeamId] })
+  inject2('a 2024-25 knockout event not finished', ['a4@2024-25'], (p1, p2) => { p2.ko.events[0].status = 'scheduled' })
+  inject2('a 2024-25 ninety field that differs from the row', ['a5@2024-25'], (p1, p2) => { p2.ko.events[3].ninety.home += 1 })
+  inject2('a 2024-25 league-phase event removed', ['b1@2024-25'], (p1, p2) => { p2.lp.events.pop() })
+  inject2('a seventh club in a 2024-25 competition', ['b2@2024-25'], (p1, p2) => { p2.lp.events[0].homeTeamId = 777; p2.lp.events[0].homeTeam = 'ghost' })
+  inject2('a 2024-25 club with an extra game and another with one fewer', ['b3@2024-25'], (p1, p2) => { const e = p2.lp.events[0], k = p2.lp.events.find(x => x.leagueId === e.leagueId && x.homeTeamId !== e.homeTeamId && x.awayTeamId !== e.homeTeamId && x.homeTeamId !== e.awayTeamId && x.awayTeamId !== e.awayTeamId); k.homeTeamId = e.homeTeamId; k.homeTeam = e.homeTeam })
+  inject2('the 2024-25 league-phase data commit records another sha256', ['b4@2024-25'], (p1, p2, c) => { c.lp2CommitMessage = c.lp2CommitMessage.replace(/[0-9a-f]{64}/, '0'.repeat(64)) })
+  inject2('the 2024-25 league-phase data commit records another path', ['b4@2024-25'], (p1, p2, c) => { c.lp2CommitMessage = c.lp2CommitMessage.replace('data/lp2.json', 'data/lp.json') })
+  inject2('a 2024-25 knockout club that never played the 2024-25 league phase', ['c@2024-25'], (p1, p2) => { p2.ko.events[0].homeTeamId = 99999 })
+  inject2('both seasons carry the same season id in league 7', ['g'], (p1, p2) => { for (const e of [...p2.ko.events, ...p2.lp.events]) if (e.leagueId === 7) e.seasonId = 268 })
+  inject2('one 2024-25 league-phase event carries another season id', ['g'], (p1, p2) => { p2.lp.events[0].seasonId = 999 })
+  inject2('a league absent from 2024-25', ['g'], (p1, p2) => { p2.ko.events = p2.ko.events.filter(e => e.leagueId !== 83); p2.lp.events = p2.lp.events.filter(e => e.leagueId !== 83) })
+  inject2('an event id in both knockout bundles', ['h'], (p1, p2) => { p2.ko.events[0].id = p1.ko.events[0].id })
+  inject2('Look 1\'s record says DO NOT BUILD', ['i'], (p1, p2, c) => { c.look1Record.verdict = 'DO NOT BUILD' })
+  inject2('Look 1\'s record says it was a stop', ['i'], (p1, p2, c) => { c.look1Record.stopped = true })
+  inject2('Look 1\'s record names another rule block', ['i'], (p1, p2, c) => { c.look1Record.rule.blockSha256 = '0'.repeat(64) })
+  inject2('Look 1\'s record is a record of look 2', ['i'], (p1, p2, c) => { c.look1Record.look = 2 })
+  inject2('there is no Look 1 record', ['i'], (p1, p2, c) => { c.look1Record = null })
+  // pooled scoring against the independent recomputation: 20 pairs of synthetic seasons, U and S, 10 numbers each
+  let worst2 = 0; const bad2 = []
+  for (let s = 1; s <= 20; s++) {
+    const a = world(s, 268), b = world(100 + s, 267)
+    const la = score.legsOf(a.ko.events, score.tablesOf(a.lp.events), '2025-26').legs, lb = score.legsOf(b.ko.events, score.tablesOf(b.lp.events), '2024-25').legs
+    const rp = score.reportOf(la.concat(lb), []), ind = independent.run([a.ko.events, b.ko.events], [a.lp.events, b.lp.events])
+    for (const [k, mine, theirs] of [['U', rp.U, ind.U], ['S', rp.S, ind.S]]) {
+      if (mine.n !== 36 || mine.ties !== 18) bad2.push(`pair ${s} ${k}: n ${mine.n} ties ${mine.ties}`)
+      for (const [n, x, y] of [['n', mine.n, theirs.n], ['ties', mine.ties, theirs.ties], ['z', mine.z, theirs.z], ['zIid', mine.zIid, theirs.zIid], ['cell1', mine.cells[0].z, theirs.cells[0].z], ['cell2', mine.cells[1].z, theirs.cells[1].z], ['slope', mine.slope, theirs.slope], ['slopeSE', mine.slopeSE, theirs.slopeSE], ['brier', mine.brier, theirs.brier], ['brierBase', mine.brierBase, theirs.brierBase]]) {
+        if (!close(x, y)) bad2.push(`pair ${s} ${k} ${n}: ${x} vs ${y}`); else if (typeof x === 'number' && typeof y === 'number') worst2 = Math.max(worst2, Math.abs(x - y))
+      }
+    }
+  }
+  t(`LOOK 2 differential: pooled scorer = independent on 20 pairs of synthetic seasons (36 legs in 18 ties each), U and S, 10 numbers each (largest difference ${worst2.toExponential(2)})`, bad2.length === 0, bad2.slice(0, 3).join('; '))
+  const indPool = () => independent.run([wA.ko.events, wB.ko.events], [wA.lp.events, wB.lp.events])
+  const full2 = run.runLook2(wA, wB, good2(), indPool())
+  t('runLook2 on two clean seasons is a verdict, not a stop, and its report pools 36 legs in 18 ties', full2.stopped === false && !!full2.report && full2.report.U.n === 36 && full2.report.U.ties === 18, `${full2.verdict} ${JSON.stringify((full2.checks || []).filter(c => !c.ok))}`)
+  t('runLook2 gives BUILD or DO NOT BUILD, never CONTINUE (Look 2 is the last look)', ['BUILD', 'DO NOT BUILD'].includes(full2.verdict), full2.verdict)
+  eq('runLook2 reports each season alone, 18 legs in 9 ties each', full2.bySeason ? Object.entries(full2.bySeason).map(([k, v]) => [k, v.U.n, v.U.ties]) : null, [['2025-26', 18, 9], ['2024-25', 18, 9]])
+  const U2 = full2.report ? full2.report.U : null
+  eq('runLook2\'s verdict is the rule\'s decide(2, ...) on the pooled U', full2.verdict, U2 ? score.decide(2, { integrityOk: true, z: U2.z, cells: U2.cells.map(c => ({ name: c.name, z: c.z })), slope: U2.slope, slopeSE: U2.slopeSE }).verdict : null)
+  const only1 = independent.run([wA.ko.events], [wA.lp.events])
+  const s1 = run.runLook2(wA, wB, good2(), only1)
+  t('an independent result covering only 2025-26 stops Look 2 at G3 (f) with no report', s1.stopped === true && !s1.report && s1.failed[0].startsWith('f '), JSON.stringify(s1.failed))
+  const drift3 = indPool(); drift3.U.z += 1e-6
+  t('a pooled independent z that differs by 1e-6 stops Look 2 at G3 (f)', run.runLook2(wA, wB, good2(), drift3).stopped === true)
+  t('no independent result stops Look 2 at G3 (f)', run.runLook2(wA, wB, good2(), null).stopped === true)
+  const wB2 = clone(wB); wB2.ko.events.pop(); const indOkB = independent.run([wA.ko.events, wB2.ko.events], [wA.lp.events, wB.lp.events])
+  const q1 = run.runLook2(wA, wB2, good2(), indOkB, 1), q2 = run.runLook2(wA, wB2, good2(), indOkB, 2), q3 = run.runLook2(wA, wB2, good2(), indOkB, 3)
+  eq('a failed Look 2 G3 check is STOPPED AT G3 on the first two stops and NO VERDICT on the third, and never carries a report', [q1.verdict, q2.verdict, q3.verdict, !!q1.report || !!q2.report || !!q3.report], ['STOPPED AT G3', 'STOPPED AT G3', 'NO VERDICT', false])
+  eq('recordOf reads the data commit\'s record line and nothing else', [run.recordOf('x\n\nbundle sha256: ' + 'a'.repeat(64) + ' 12 bytes data/x.json'), run.recordOf('bundle sha256: nothing'), run.recordOf(null)], [{ sha256: 'a'.repeat(64), bytes: 12, path: 'data/x.json' }, null, null])
+
   // THE RULE'S decide()
   const dec = score.decide, good1 = { integrityOk: true, z: -2.3, cells: [{ name: 'Leg 1', z: 0.5 }, { name: 'Leg 2', z: 0.9 }], slope: 1.0, slopeSE: 0.3 }
   const drows = [
@@ -234,11 +315,30 @@ const MUTANTS = [
   ['run', 'd the recorded hash not compared', "rm[1] === ruleBlockSha256 && rc.blockSha256 === ruleBlockSha256", "true"],
   ['run', 'd the block at the commit not compared', "&& rc.blockSha256 === ruleBlockSha256", ""],
   ['run', 'e the runner not required', "ctx.onRunner === true && ", ""],
-  ['run', 'e the six files not counted', "(ctx.precede || []).length === 6 && ", ""],
+  ['run', 'e the accounted files not counted', "(ctx.precede || []).length === (X.precedeCount ?? 6) && ", ""],
   ['run', 'e a late file not refused', "late.length === 0, `onRunner", "true, `onRunner"],
   ['run', 'f a disagreement not stopping the run', "if (!f.ok) return { look: 1, verdict: stopVerdict(stops)", "if (false) return { look: 1, verdict: stopVerdict(stops)"],
   ['run', 'f the tolerance not applied', "Math.abs(a - b) <= tol", "true"],
   ['run', 'a failed G3 check still scoring', "if (failed.length) return { look: 1,", "if (false) return { look: 1,"],
+  // Look 2
+  ['run', 'Look 2 pools only the 2025-26 legs', "const rep = reportOf(a.legs.concat(b.legs), a.finals.concat(b.finals))", "const rep = reportOf(a.legs, a.finals)"],
+  ['run', 'Look 2 applies the Look 1 bar', "const d = verdictOf(2, rep.U, true)", "const d = verdictOf(1, rep.U, true)"],
+  ['run', 'Look 2 a failed G3 check still scoring', "if (failed.length) return { look: 2,", "if (false) return { look: 2,"],
+  ['run', 'Look 2 f a disagreement not stopping the run', "if (!f.ok) return { look: 2,", "if (false) return { look: 2,"],
+  ['run', 'Look 2 the 2025-26 checks dropped', "const c1 = integrityChecks(p1.ko, p1.lp, { ...ctx, expect: X1 })", "const c1 = []"],
+  ['run', 'Look 2 the 2024-25 pair checked against the 2025-26 bytes and record', "{ ...ctx, koBytes: ctx.ko2Bytes, lpBytes: ctx.lp2Bytes, lpCommitMessage: ctx.lp2CommitMessage, expect: X2 }", "{ ...ctx, expect: X2 }"],
+  ['run', 'Look 2 d and e made again for the 2024-25 pair', ".filter(c => !/^[de] /.test(c.id))", ".filter(c => true)"],
+  ['run', 'Look 2 the knockout record accepted for any path', "const usable = !!koRec && koRec.path === paths.ko", "const usable = !!koRec"],
+  ['run', 'Look 2 the knockout record not compared', "sha256: usable ? koRec.sha256 : 'no usable record line in the data commit message'", "sha256: counts.ko.sha256"],
+  ['run', 'g the two seasons may share a season id', " || [...a][0] === [...b][0]) badSeason.push", ") badSeason.push"],
+  ['run', 'g a season may carry several season ids', "a.size !== 1 || b.size !== 1 || ", ""],
+  ['run', 'h shared event ids allowed', "clash.length === 0, clash.length ?", "true, clash.length ?"],
+  ['run', 'i Look 1\'s verdict not required', "l1.verdict === LOOK2.look1Verdict && ", ""],
+  ['run', 'i a stopped Look 1 allowed', "l1.stopped === false && ", ""],
+  ['run', 'i the rule block not compared', " && !!l1.rule && l1.rule.blockSha256 === ruleBlockSha256", ""],
+  ['run', 'i the look number not compared', "l1.look === 1 && ", ""],
+  ['run', 'Look 2 the nine accounted files not required', "const n = ctx.precedeCount ?? LOOK2.precedeCount", "const n = 6"],
+  ['independent', 'every season scored with the first season\'s tables', "legs(ko, tables(lpEventSets[k])).legs", "legs(ko, tables(lpEventSets[0])).legs"],
   // the independent module
   ['independent', 'clustering by leg', "byTie.set(l.tie, (byTie.get(l.tie) || 0) + d[k] - dbar)", "byTie.set(k, (byTie.get(k) || 0) + d[k] - dbar)"],
   ['independent', 'the SE not divided by n', "const se = Math.sqrt(acc) / n", "const se = Math.sqrt(acc)"],
