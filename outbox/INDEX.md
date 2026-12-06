@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `22790e3` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-prereg.md](cc-session-2026-12-06-uefa-knockout-leg-prereg.md) | feat: scoring tooling for uefa-knockout-leg-v1 (scorer, runner, independent recomputation, harness, run workflow) |
+| `6621f4b` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-prereg.md](cc-session-2026-12-06-uefa-knockout-leg-prereg.md) | ci: capture the 2025-26 UEFA league phase from BSD, the table inputs of uefa-knockout-leg-v1 |
+| `38a97ae` | 2026-12-06 | [forecast-knockout-leg-prereg-2026-12-06.mjs](forecast-knockout-leg-prereg-2026-12-06.mjs) | prereg: UEFA knockout leg line, uefa-knockout-leg-v1 (rule sha256 fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9) |
+| `e088452` | 2026-12-06 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 8d07746 [skip ci] |
+| `d39e8ff` | 2026-12-06 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-06T00:33 [skip ci] |
+| `8d07746` | 2026-12-05 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `e48e1d0` | 2026-12-05 | [cc-session-2026-12-05-uefa-knockout-bsd-capture-run.md](cc-session-2026-12-05-uefa-knockout-bsd-capture-run.md) | docs: the 2025-26 UEFA knockouts read from BSD, 90-minute scores established |
 | `aa6db2e` | 2026-12-05 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47583950692 |
 | `40d3ec5` | 2026-12-05 | [cc-session-2026-12-05-uefa-knockout-bsd-capture.md](cc-session-2026-12-05-uefa-knockout-bsd-capture.md) | uefa: capture the 135 knockout legs from BSD with their 90-minute scores |
 | `40d3ec5` | 2026-12-05 | [uefa-knockout-bsd-capture-gate-partial-20261205.txt](uefa-knockout-bsd-capture-gate-partial-20261205.txt) | uefa: capture the 135 knockout legs from BSD with their 90-minute scores |
