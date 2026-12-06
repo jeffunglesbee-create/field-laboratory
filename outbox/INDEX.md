@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `8cd6149` | 2026-12-06 | [cc-session-2026-12-06-mutation-lib-flake-evidence.md](cc-session-2026-12-06-mutation-lib-flake-evidence.md) | fix: the mutation-lib self-test row that failed on the runner prints its evidence |
 | `613dba7` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47598415242 |
 | `096efee` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-build.md](cc-session-2026-12-06-uefa-knockout-leg-build.md) | feat: UEFA cards price the legs of two-legged knockout ties (uefa-knockout-leg-v1 BUILD) |
 | `925cd2d` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |

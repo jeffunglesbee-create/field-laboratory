@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `096efee` at "The sharded mutation run's parts refuse what they must" — 1 of 121 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 47598415242](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/47598415242)
+**running** on `8cd6149`
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `613dba7` — failing step unknown: the run's steps could not be read — [run 47599295680](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/47599295680)
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `8cd6149` — failing step unknown: the run's steps could not be read — [run 47600627130](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/47600627130)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `12daa43` — behind newest deployable `096efee` (deploy not landed) |
+| Cloudflare Workers | live | `12daa43` — behind newest deployable `8cd6149` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
