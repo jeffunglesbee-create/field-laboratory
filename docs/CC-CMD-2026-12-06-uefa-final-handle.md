@@ -1,6 +1,6 @@
 # CC-CMD 2026-12-06: a handle for the UEFA final, so the knockout leg line can refuse it
 
-**Status: OPEN (filed 2026-12-06 with the knockout leg build; nothing below is built).**
+**Status:** FILED 2026-12-06 with the knockout leg build; nothing below is built.
 
 **Filed because** `docs/CC-CMD-2026-11-27-uefa-forecast-on-tonights-cards.md` ("Built 2026-12-06 (late)", item 1) built the knockout leg line under the `uefa-knockout-leg-v1` BUILD verdict, and the verdict covered the legs of two-legged ties only: the three 2025-26 finals were reported apart (n 3, not gated). The card can refuse a final only through the card's `note`, and that is null on 782 of the 783 non-qualifying UEFA archive rows since 2025-09-01. A 2026-27 final would be priced like a leg, with a home edge on neutral ground. Rule 87.4: out-of-scope work gets its own CC-CMD, filed before the first one closes.
 
