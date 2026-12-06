@@ -706,7 +706,7 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     const bad = await w.compile(() => writeFileSync(src, 'TYPE_ERROR\n'), { label: 'refused' })
     check('MUTATION: a compile the compiler refuses is reported as failed, errors kept', bad.ok === false && bad.errors.length > 0, JSON.stringify(bad))
     const back = await w.compile(() => writeFileSync(src, 'clean\n'), { restore: true, label: 'restore after error' })
-    check('the build recovers to clean after a failed compile', back.ok === true && back.digest === w.cleanDigest)
+    check('the build recovers to clean after a failed compile', back.ok === true && back.digest === w.cleanDigest, JSON.stringify({ back, cleanDigest: w.cleanDigest }))
     w.stop()
     await sleep(300)
 
