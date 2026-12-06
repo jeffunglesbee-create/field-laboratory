@@ -1,0 +1,319 @@
+{
+ "rule": {
+  "file": "outbox/forecast-knockout-leg-prereg-2026-12-06.mjs",
+  "blockSha256": "fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9",
+  "commit": "38a97ae2096c851d636d77265d6178f45f3f917f"
+ },
+ "checkout": "3ac562b2b6bf3cfb56e5ff1ef58aa7d2d0011b15",
+ "ranAt": "2026-12-06T01:40:54.879Z",
+ "onRunner": true,
+ "files": {
+  "scripts/uefa-knockout-leg-score.mjs": "7f777c593ea063ca2cc6f1de11b1ef71b4ef71493d68b4e22362c86b1cefabf5",
+  "scripts/uefa-knockout-leg-run.mjs": "7b3577313a6419ebb74d5ec251cc30943d6526244c779e224c43765690409b43",
+  "scripts/uefa-knockout-leg-independent.mjs": "d7b6d607b370fc001654aec87b975b4a930f5e4bc5226c338d42bfa57b739d65",
+  "outbox/forecast-knockout-leg-prereg-2026-12-06.mjs": "7034b9be63d3e9db051033f6a77badd61a444f803ac7df0158343606fef6702c",
+  "data/uefa-knockout-bsd-2025-26.json": "e8bb88575248a8b75f8c3c5f8de9d7832aecab9e3477181d418f74d2e561cf7e",
+  "data/uefa-league-phase-bsd-2025-26.json": "a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1"
+ },
+ "look": 1,
+ "verdict": "CONTINUE TO LOOK 2",
+ "gateFailed": [
+  "tie-clustered paired z -1.1676952369082372 is not <= -2.241402728"
+ ],
+ "stopped": false,
+ "checks": [
+  {
+   "id": "a1 knockout bundle sha256 and byte count equal the rule's",
+   "ok": true,
+   "detail": "sha256 e8bb88575248a8b75f8c3c5f8de9d7832aecab9e3477181d418f74d2e561cf7e (want e8bb88575248a8b75f8c3c5f8de9d7832aecab9e3477181d418f74d2e561cf7e), 82754 bytes (want 82754)"
+  },
+  {
+   "id": "a2 knockout bundle counts",
+   "ok": true,
+   "detail": "events 135 (want 135), legs 132 (want 132), finals 3 (want 3), second legs 66 (want 66)"
+  },
+  {
+   "id": "a3 every second leg has its first leg present with the teams swapped",
+   "ok": true,
+   "detail": "66 of 66"
+  },
+  {
+   "id": "a4 every knockout event finished",
+   "ok": true,
+   "detail": "135 of 135 finished"
+  },
+  {
+   "id": "a5 the bundle's ninety field equals its row score on every event",
+   "ok": true,
+   "detail": "135 of 135"
+  },
+  {
+   "id": "b1 league-phase events per league, all finished, none of another stage",
+   "ok": true,
+   "detail": "per league {\"7\":144,\"8\":144,\"83\":108} (want {\"7\":144,\"8\":144,\"83\":108}), 0 other"
+  },
+  {
+   "id": "b2 clubs per competition",
+   "ok": true,
+   "detail": "{\"7\":36,\"8\":36,\"83\":36} (want 36 each)"
+  },
+  {
+   "id": "b3 every club played the league phase's number of games",
+   "ok": true,
+   "detail": "all, {\"7\":8,\"8\":8,\"83\":6}"
+  },
+  {
+   "id": "b4 the league-phase data commit message records the bytes read",
+   "ok": true,
+   "detail": "recorded a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1 226322 bytes data/uefa-league-phase-bsd-2025-26.json; read a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1 226322 bytes data/uefa-league-phase-bsd-2025-26.json"
+  },
+  {
+   "id": "c every club of every knockout event has a table row with the minimum played",
+   "ok": true,
+   "detail": "270 club slots, all with a row"
+  },
+  {
+   "id": "d this block's sha256 equals the one recorded in the commit that fixed the version",
+   "ok": true,
+   "detail": "block fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9; commit 38a97ae2096c851d636d77265d6178f45f3f917f records fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9; the block at that commit hashes fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9"
+  },
+  {
+   "id": "e the run is on a runner and the scorer, runner, independent, both bundles and the rule each precede its checkout",
+   "ok": true,
+   "detail": "onRunner true; 6 of 6 precede"
+  },
+  {
+   "id": "f independent recomputation agrees to the tolerance on z, both cells, the slope and its SE",
+   "ok": true,
+   "detail": "7 numbers within 1e-9"
+  }
+ ],
+ "report": {
+  "U": {
+   "n": 132,
+   "ties": 66,
+   "meanD": -0.01352767135782521,
+   "se": 0.011584933234499677,
+   "z": -1.1676952369082372,
+   "zIid": -1.1605804995592994,
+   "cells": [
+    {
+     "name": "Leg 1",
+     "n": 66,
+     "z": -1.9477958277346201,
+     "meanD": -0.028561160963648125
+    },
+    {
+     "name": "Leg 2",
+     "n": 66,
+     "z": 0.08344331649801347,
+     "meanD": 0.0015058182479977045
+    }
+   ],
+   "slope": 1.5859363592495581,
+   "slopeSE": 0.5944671304531554,
+   "brier": 0.6169702732426838,
+   "brierBase": 0.6304979446005097,
+   "logLoss": 1.0210861041792054,
+   "logLossBase": 1.0366627441512406,
+   "meanPredicted": [
+    0.5390084356330754,
+    0.1799999999999998,
+    0.28099156436692485
+   ],
+   "observed": [
+    0.4621212121212121,
+    0.16666666666666666,
+    0.3712121212121212
+   ]
+  },
+  "S": {
+   "n": 132,
+   "ties": 66,
+   "meanD": -0.024385132605454336,
+   "se": 0.01676313716459536,
+   "z": -1.4546878884315901,
+   "zIid": -1.5167875732582015,
+   "cells": [
+    {
+     "name": "Leg 1",
+     "n": 66,
+     "z": -1.7198123531909413,
+     "meanD": -0.046794876478257134
+    },
+    {
+     "name": "Leg 2",
+     "n": 66,
+     "z": -0.11680462309133417,
+     "meanD": -0.001975388732651547
+    }
+   ],
+   "slope": 1.3419920292610867,
+   "slopeSE": 0.46074002207671966,
+   "brier": 0.6061128119950541,
+   "brierBase": 0.6304979446005097,
+   "logLoss": 1.0098636159274357,
+   "logLossBase": 1.0366627441512406,
+   "meanPredicted": [
+    0.4515109684532881,
+    0.24139947673423917,
+    0.3070895548124725
+   ],
+   "observed": [
+    0.4621212121212121,
+    0.16666666666666666,
+    0.3712121212121212
+   ]
+  },
+  "perCompetition": [
+   {
+    "leagueId": 7,
+    "n": 44,
+    "brierU": 0.5732537847587331,
+    "brierS": 0.5646193372301149,
+    "brierBase": 0.6064109205134846
+   },
+   {
+    "leagueId": 8,
+    "n": 44,
+    "brierU": 0.6301548077082715,
+    "brierS": 0.6251369637510624,
+    "brierBase": 0.6425414566440208
+   },
+   {
+    "leagueId": 83,
+    "n": 44,
+    "brierU": 0.6475022272610458,
+    "brierS": 0.6285821350039859,
+    "brierBase": 0.6425414566440207
+   }
+  ],
+  "perStage": [
+   {
+    "stage": "playoff-round",
+    "n": 48,
+    "brierU": 0.6297242896783134,
+    "brierS": 0.596517972306765,
+    "brierBase": 0.6558961574987218
+   },
+   {
+    "stage": "quarterfinals",
+    "n": 24,
+    "brierU": 0.5822169720391998,
+    "brierS": 0.5907336504599219,
+    "brierBase": 0.6133391774417414
+   },
+   {
+    "stage": "round-of-16",
+    "n": 48,
+    "brierU": 0.635062249350299,
+    "brierS": 0.6276126901279314,
+    "brierBase": 0.6368434509460151
+   },
+   {
+    "stage": "semifinals",
+    "n": 12,
+    "brierU": 0.5630929054766692,
+    "brierS": 0.5892509812869686,
+    "brierBase": 0.537840601943166
+   }
+  ],
+  "finals": [
+   {
+    "id": 206891,
+    "leagueId": 8,
+    "home": "SC Freiburg",
+    "away": "Aston Villa",
+    "y": 2,
+    "pU": [
+     0.484855542369542,
+     0.18,
+     0.3351444576304581
+    ],
+    "brierU": 0.7095177891859605,
+    "brierS": 0.7239337154906453,
+    "brierBase": 0.802797866900431
+   },
+   {
+    "id": 225663,
+    "leagueId": 83,
+    "home": "Crystal Palace",
+    "away": "Rayo Vallecano",
+    "y": 0,
+    "pU": [
+     0.48862109294662315,
+     0.18,
+     0.3313789070533769
+    ],
+    "brierU": 0.40372036661899685,
+    "brierS": 0.4601890814165088,
+    "brierBase": 0.34980641390897793
+   },
+   {
+    "id": 206718,
+    "leagueId": 7,
+    "home": "Paris Saint-Germain",
+    "away": "Arsenal",
+    "y": 1,
+    "pU": [
+     0.3875193967736321,
+     0.18,
+     0.43248060322636794
+    ],
+    "brierU": 1.0096107550428428,
+    "brierS": 0.9268862838439187,
+    "brierBase": 1.0250200891226533
+   }
+  ]
+ },
+ "independent": {
+  "U": {
+   "n": 132,
+   "ties": 66,
+   "meanD": -0.013527671357825313,
+   "se": 0.011584933234499677,
+   "z": -1.167695236908246,
+   "zIid": -1.1605804995593083,
+   "cells": [
+    {
+     "name": "Leg 1",
+     "n": 66,
+     "z": -1.9477958277346263
+    },
+    {
+     "name": "Leg 2",
+     "n": 66,
+     "z": 0.08344331649800836
+    }
+   ],
+   "slope": 1.5859363592495577,
+   "slopeSE": 0.5944671304531552,
+   "brier": 0.6169702732426838,
+   "brierBase": 0.6304979446005097
+  },
+  "S": {
+   "n": 132,
+   "ties": 66,
+   "meanD": -0.024385132605454413,
+   "se": 0.016763137164595356,
+   "z": -1.454687888431595,
+   "zIid": -1.5167875732582061,
+   "cells": [
+    {
+     "name": "Leg 1",
+     "n": 66,
+     "z": -1.7198123531909428
+    },
+    {
+     "name": "Leg 2",
+     "n": 66,
+     "z": -0.11680462309134022
+    }
+   ],
+   "slope": 1.3419920292610867,
+   "slopeSE": 0.4607400220767197,
+   "brier": 0.6061128119950541,
+   "brierBase": 0.6304979446005097
+  }
+ }
+}
