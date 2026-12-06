@@ -1,0 +1,46 @@
+### BUILD  (look 2, checkout 9b7e2301, on a runner: true)
+PASS  a1 knockout bundle sha256 and byte count equal the recorded ones (the rule's pin for 2025-26; for a bundle captured after the rule, its data commit's record): sha256 e8bb88575248a8b75f8c3c5f8de9d7832aecab9e3477181d418f74d2e561cf7e (want e8bb88575248a8b75f8c3c5f8de9d7832aecab9e3477181d418f74d2e561cf7e), 82754 bytes (want 82754)
+PASS  a2 knockout bundle counts: events 135 (want 135), legs 132 (want 132), finals 3 (want 3), second legs 66 (want 66)
+PASS  a3 every second leg has its first leg present with the teams swapped: 66 of 66
+PASS  a4 every knockout event finished: 135 of 135 finished
+PASS  a5 the bundle's ninety field equals its row score on every event: 135 of 135
+PASS  b1 league-phase events per league, all finished, none of another stage: per league {"7":144,"8":144,"83":108} (want {"7":144,"8":144,"83":108}), 0 other
+PASS  b2 clubs per competition: {"7":36,"8":36,"83":36} (want 36 each)
+PASS  b3 every club played the league phase's number of games: all, {"7":8,"8":8,"83":6}
+PASS  b4 the league-phase data commit message records the bytes read: recorded a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1 226322 bytes data/uefa-league-phase-bsd-2025-26.json; read a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1 226322 bytes data/uefa-league-phase-bsd-2025-26.json
+PASS  c every club of every knockout event has a table row with the minimum played: 270 club slots, all with a row
+PASS  d this block's sha256 equals the one recorded in the commit that fixed the version: block fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9; commit 38a97ae2096c851d636d77265d6178f45f3f917f records fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9; the block at that commit hashes fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9
+PASS  e the run is on a runner and the scorer, runner, independent, every bundle (and, for Look 2, Look 1's record) and the rule each precede its checkout: onRunner true; 9 of 9 precede
+PASS  a1@2024-25 knockout bundle sha256 and byte count equal the recorded ones (the rule's pin for 2025-26; for a bundle captured after the rule, its data commit's record): sha256 7f564f3ad089730a94d4fd0e3896eb1476be61b9f6c61132aca6519987adc115 (want 7f564f3ad089730a94d4fd0e3896eb1476be61b9f6c61132aca6519987adc115), 82956 bytes (want 82956)
+PASS  a2@2024-25 knockout bundle counts: events 135 (want 135), legs 132 (want 132), finals 3 (want 3), second legs 66 (want 66)
+PASS  a3@2024-25 every second leg has its first leg present with the teams swapped: 66 of 66
+PASS  a4@2024-25 every knockout event finished: 135 of 135 finished
+PASS  a5@2024-25 the bundle's ninety field equals its row score on every event: 135 of 135
+PASS  b1@2024-25 league-phase events per league, all finished, none of another stage: per league {"7":144,"8":144,"83":108} (want {"7":144,"8":144,"83":108}), 0 other
+PASS  b2@2024-25 clubs per competition: {"7":36,"8":36,"83":36} (want 36 each)
+PASS  b3@2024-25 every club played the league phase's number of games: all, {"7":8,"8":8,"83":6}
+PASS  b4@2024-25 the league-phase data commit message records the bytes read: recorded 2af98ca4d092b9fb5552462f4c24e42cc65db37e7ca6d3487dd2a2d570fc03cb 227167 bytes data/uefa-league-phase-bsd-2024-25.json; read 2af98ca4d092b9fb5552462f4c24e42cc65db37e7ca6d3487dd2a2d570fc03cb 227167 bytes data/uefa-league-phase-bsd-2024-25.json
+PASS  c@2024-25 every club of every knockout event has a table row with the minimum played: 270 club slots, all with a row
+PASS  g every league has one season id in each season's two bundles, and the two seasons' ids differ: leagues 7, 8, 83: 7 268 / 267; 8 280 / 482; 83 1607 / 1608
+PASS  h no event id is in both seasons' knockout bundles (a tie id is a first leg's event id): 135 and 135 ids, none shared
+PASS  i Look 1's committed record says CONTINUE TO LOOK 2, was not a stop, and names this rule block: look 1, stopped false, verdict CONTINUE TO LOOK 2, block fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9
+PASS  f independent recomputation agrees to the tolerance on z, both cells, the slope and its SE: 7 numbers within 1e-9
+U (gating): n 264 legs in 132 ties; Brier 0.618075 against the base rate 0.633865; mean D -0.015790; tie-clustered z -1.937765 (iid z -1.869630; bar -1.780464342); cells Leg 1 n 132 z -2.790361, Leg 2 n 132 z -0.020709; home-win slope 1.352358 +/- 0.411007
+S (reported, not gating): Brier 0.609029; clustered z -1.967173; cells Leg 1 z -2.346395, Leg 2 z -0.087570; slope 0.949833 +/- 0.295764
+observed shares (H, D, A) 0.462121, 0.181818, 0.356061; U mean predicted 0.538938, 0.180000, 0.281062; log loss U 1.023581 base 1.043828
+season 2025-26 alone (reported, not gating): n 132 legs in 66 ties; U Brier 0.616970 against base 0.630498, clustered z -1.167695; S Brier 0.606113, clustered z -1.454688
+season 2024-25 alone (reported, not gating): n 132 legs in 66 ties; U Brier 0.619180 against base 0.637232, clustered z -1.575860; S Brier 0.611946, clustered z -1.339115
+competition 7: n 88, Brier U 0.609589, S 0.593996, base 0.634674
+competition 8: n 88, Brier U 0.612080, S 0.619321, base 0.627001
+competition 83: n 88, Brier U 0.632557, S 0.613771, base 0.639919
+stage playoff-round: n 96, Brier U 0.646050, S 0.628902, base 0.658122
+stage quarterfinals: n 48, Brier U 0.633676, S 0.621585, base 0.655540
+stage round-of-16: n 96, Brier U 0.591757, S 0.587519, base 0.613339
+stage semifinals: n 24, Brier U 0.580249, S 0.590467, base 0.575590
+final 206891 (SC Freiburg v Aston Villa, y 2): U 0.484856/0.180000/0.335144, Brier U 0.709518, S 0.723934, base 0.802798
+final 225663 (Crystal Palace v Rayo Vallecano, y 0): U 0.488621/0.180000/0.331379, Brier U 0.403720, S 0.460189, base 0.349806
+final 206718 (Paris Saint-Germain v Arsenal, y 1): U 0.387519/0.180000/0.432481, Brier U 1.009611, S 0.926886, base 1.025020
+final 233028 (Tottenham Hotspur v Manchester United, y 0): U 0.536705/0.180000/0.283295, Brier U 0.327298, S 0.408622, base 0.349806
+final 231265 (Real Betis v Chelsea, y 2): U 0.292660/0.180000/0.527340, Brier U 0.341458, S 0.260616, base 0.802798
+final 304609 (Paris Saint-Germain v Inter, y 0): U 0.458806/0.180000/0.361194, Brier U 0.455752, S 0.714177, base 0.349806
+VERDICT BUILD
