@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `613dba7` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47598415242 |
+| `096efee` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-build.md](cc-session-2026-12-06-uefa-knockout-leg-build.md) | feat: UEFA cards price the legs of two-legged knockout ties (uefa-knockout-leg-v1 BUILD) |
+| `925cd2d` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `12daa43` | 2026-12-06 | [cc-session-2026-12-06-uefa-knockout-leg-look1.md](cc-session-2026-12-06-uefa-knockout-leg-look1.md) | docs: uefa-knockout-leg-v1 Look 2 says BUILD (pooled z -1.937765 against -1.780464342; G1 and G2 met) |
 | `8fe8b27` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `2c9ea8e` | 2026-12-06 | [uefa-knockout-leg-look2-log-2026-12-06.txt](uefa-knockout-leg-look2-log-2026-12-06.txt) | outbox: uefa-knockout-leg-v1 Look 2 result and log, run 47596753246 [skip ci] |
