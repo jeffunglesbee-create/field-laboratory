@@ -2,7 +2,7 @@
 
 - Date: 2026-12-06
 - Repo: `field-laboratory`
-- Scope: `outbox/forecast-knockout-leg-prereg-2026-12-06.mjs` (the rule), `.github/workflows/uefa-league-phase-bsd-capture.yml` (the input capture), this entry. The scorer, runner and independent recomputation are separate commits that follow.
+- Scope: `outbox/forecast-knockout-leg-prereg-2026-12-06.mjs` (the rule), `.github/workflows/uefa-league-phase-bsd-capture.yml` (the input capture), `data/uefa-league-phase-bsd-2025-26.json` (written by that workflow), `scripts/uefa-knockout-leg-score.mjs`, `scripts/uefa-knockout-leg-run.mjs`, `scripts/uefa-knockout-leg-independent.mjs`, `scripts/check-uefa-knockout-leg.mjs`, `.github/workflows/uefa-knockout-leg-run.yml`, this entry.
 - Authority: the owner's "for pre-registering, go with Claude's best recommendations and explain what they are", and the owner's order of work: dispatch `verify-full` on `origin/main`, write the rule block while it runs, commit the rule only after `verify-full` finishes green, then score. No ESPN request is made by any file in this entry. No Drive upload was dispatched.
 - CC-CMD: `docs/CC-CMD-2026-11-27-uefa-forecast-on-tonights-cards.md` (BUILD-ON-A), the "Addendum 2026-12-05 (night)" and the owner's UEFA brief "Pre-Registered Knockout Leg Line". Its Status is PARTIAL and "Not in scope: knockout-tie forecasts" stands until the rule's verdict says BUILD. This entry builds none of the F# change.
 
@@ -38,7 +38,26 @@ All of it is inside the rule block, which is the only authority. In one line eac
 
 ## What was verified about the tooling (Rule 90), on synthetic data only
 
-`node scripts/check-uefa-knockout-leg.mjs` (not yet committed when the rule was): 67 checks, then 45 deliberate breaks of the scorer, runner and independent module, each anchor asserted to occur once, 45 of 45 caught. Two things it showed about my own work: a first run reported every break "caught" while its baseline was red (a red baseline makes every mutant look caught; the mutant part now refuses to start unless the baseline is green); and a break I had assumed harmless (dropping the length test in G1) changed the verdict on 4 of 4001 random inputs, so it became a real test row instead of an "equivalent" mutant. The rule's `decide()` has 34 input rows (every boundary, both looks, non-finite and non-number inputs) and 19 mutants of it are caught.
+`node scripts/check-uefa-knockout-leg.mjs` (committed after the rule, with the tooling it checks): 67 checks, then 45 deliberate breaks of the scorer, runner and independent module, each anchor asserted to occur once, 45 of 45 caught. Two things it showed about my own work: a first run reported every break "caught" while its baseline was red (a red baseline makes every mutant look caught; the mutant part now refuses to start unless the baseline is green); and a break I had assumed harmless (dropping the length test in G1) changed the verdict on 4 of 4001 random inputs, so it became a real test row instead of an "equivalent" mutant. The rule's `decide()` has 34 input rows (every boundary, both looks, non-finite and non-number inputs) and 19 mutants of it are caught.
+
+## The league-phase inputs, read (BSD only)
+
+| item | value |
+|---|---|
+| workflow run | `47593228075`, `workflow_dispatch` on `6621f4b6`, success, 01:28:08Z to 01:28:48Z; "Capture" success, "Commit the bundle" success, "Fail the run if the capture was red" skipped |
+| bundle commit | `5f01f01b` (by the workflow); its message records `bundle sha256: a0368a30ea437fb218f54d27116838750f460c9aa5416f361f63b6e5b16ce0c1 226322 bytes data/uefa-league-phase-bsd-2025-26.json`, equal to the file read here (`sha256sum`, `wc -c`) |
+| requests | 32 (32 answered 200, 0 not ok, 0 unreadable, 0 paged); `complete: true`, `problems: []` |
+| events | 396 decoded against 396 archive rows; per league 144 (Champions 7), 144 (Europa 8), 108 (Conference 83); all stage `league-phase`, 0 not finished; 0 of 32 pairs differ from the archive's count |
+| clubs | 36 per competition; every club played 8 (Champions), 8 (Europa) and 6 (Conference): 36 of 36 in each |
+
+The rule's G3 (b) premises (counts, 36 clubs, games per club) were NOT yet read from BSD when the rule was fixed; this read is what supports them. Reading these results is not reading a knockout outcome: they are the table inputs.
+
+## The scoring tooling (committed after the rule, each leaving the RULE block alone)
+
+- `scripts/uefa-knockout-leg-score.mjs` loads the rule by its block text (not an import), hashes it, builds the tables from BSD team ids, makes the 132 legs and the finals, computes U and S and the statistic (tie-clustered z, cell z, slope), and calls the rule's own `decide()`.
+- `scripts/uefa-knockout-leg-run.mjs` makes G3 (a) to (e) BEFORE it scores (a stop carries no outcome-bearing number), runs `scripts/uefa-knockout-leg-independent.mjs` as a separate process (it imports nothing from the repository; its copied constants are pinned equal to the rule's by the harness) and compares z, both cell z values, the slope and its SE to 1e-9 as G3 (f).
+- `.github/workflows/uefa-knockout-leg-run.yml` (dispatch only, full history, runner) runs the harness, then Look 1, and commits the result and its log even when the run stopped. There is NO local run on the real data: the numbers appear once, on the runner, at a checkout later than every file they depend on.
+- Look 1 only is built. Look 2's G3 for the 2024-25 bundles is built only if Look 1 says CONTINUE TO LOOK 2.
 
 ## Differences from what the owner expected, reported in chat
 
@@ -46,11 +65,10 @@ The `verify-full` window was about 80 to 90 minutes and not 20; `89088877` is a 
 
 ## Not done
 
-- The league-phase bundle (the workflow is in this commit; its run is the next step), the scorer, the runner, the independent recomputation and their harness: committed after the rule, each leaving the RULE block alone.
-- The run on a runner at a later checkout, the verdict, and the CC-CMD addendum with it.
+- The run of Look 1 on a runner at a later checkout, its verdict, and the CC-CMD addendum with it (a second entry in this directory records them).
 - Look 2's G3 for the 2024-25 bundles: built only if Look 1 says CONTINUE TO LOOK 2, after a request budget is measured.
 - The licence of the BSD data is not assessed (STANDARDS Rule 45): flagged for a human.
 
 ## HEAD progression
 
-`fb8c62de` (origin/main on arrival, after `verify-full`'s gate records) -> `38a97ae2` (the rule) -> this commit (the league-phase capture workflow and this entry).
+`fb8c62de` (origin/main on arrival, after `verify-full`'s gate records) -> `38a97ae2` (the rule) -> `6621f4b6` (the league-phase capture workflow and the first version of this entry) -> `5f01f01b` (the bundle, by the workflow) -> this commit (the scoring tooling, the run workflow, this entry).
