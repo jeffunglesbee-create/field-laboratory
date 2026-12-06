@@ -1,0 +1,62 @@
+name: uefa league phase bsd capture
+
+# One-off, dispatch only. The 2025-26 UEFA league phase (396 matches: Champions 144, Europa 144, Conference 108) read from BSD through the relay's GET /bsd/events/by-date, one request
+# per (league, date) pair, 90-minute scores. These are the TABLE INPUTS of outbox/forecast-knockout-leg-prereg-2026-12-06.mjs (uefa-knockout-leg-v1): each club's final league-phase row,
+# joined to the knockout legs by BSD team id, so no club name is matched. It reuses scripts/uefa-knockout-bsd-capture.mjs unchanged, with its two environment overrides (KO_PAIRS_JSON, KO_OUT):
+# that script decodes every event strictly, refuses a paged answer, a count that differs from the archive's, an unfinished event or an event read twice, and the run is then red.
+# The 32 pairs are the distinct (BSD league id, date) of the archive's league-phase rows, ARCHIVE_DB regular_season_games, league LIKE 'UEFA%' minus Qualifying, date 2025-09-01 to 2026-01-31,
+# read on 2026-12-06 (144, 108 and 144 rows for Champions 7, Conference 83 and Europa 8; 0 unscored); the last field is how many archive rows that pair holds. No ESPN request.
+# The data commit records `bundle sha256: <hex> <bytes> bytes <path>` in its message: G3 (b) of the rule compares it to the bytes the run reads.
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-league-phase-bsd-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Self-test and offline harness (of the shared capture script)
+        run: |
+          node scripts/uefa-knockout-bsd-capture.mjs --self-test
+          node scripts/uefa-knockout-bsd-capture-check/check.mjs
+      - name: Capture
+        id: capture
+        continue-on-error: true
+        run: node scripts/uefa-knockout-bsd-capture.mjs
+        env:
+          RELAY_URL: https://field-relay-nba.jeffunglesbee.workers.dev
+          KO_OUT: data/uefa-league-phase-bsd-2025-26.json
+          KO_PAIRS_JSON: '[[7,"2025-09-16",6],[7,"2025-09-17",6],[7,"2025-09-18",6],[7,"2025-09-30",9],[7,"2025-10-01",9],[7,"2025-10-21",9],[7,"2025-10-22",9],[7,"2025-11-04",9],[7,"2025-11-05",9],[7,"2025-11-25",9],[7,"2025-11-26",9],[7,"2025-12-09",9],[7,"2025-12-10",9],[7,"2026-01-20",9],[7,"2026-01-21",9],[7,"2026-01-28",18],[83,"2025-10-02",18],[83,"2025-10-23",17],[83,"2025-10-24",1],[83,"2025-11-06",18],[83,"2025-11-27",18],[83,"2025-12-11",18],[83,"2025-12-18",18],[8,"2025-09-24",9],[8,"2025-09-25",9],[8,"2025-10-02",18],[8,"2025-10-23",18],[8,"2025-11-06",18],[8,"2025-11-27",18],[8,"2025-12-11",18],[8,"2026-01-22",18],[8,"2026-01-29",18]]'
+      - name: Commit the bundle
+        run: |
+          f=data/uefa-league-phase-bsd-2025-26.json
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add "$f"
+          git diff --cached --quiet && echo "no change" && exit 0
+          sha=$(sha256sum "$f" | cut -d' ' -f1)
+          bytes=$(wc -c < "$f" | tr -d ' ')
+          git commit -m "data: UEFA 2025-26 league phase from BSD, the table inputs of uefa-knockout-leg-v1 [skip ci]" -m "bundle sha256: $sha $bytes bytes $f"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin main
+          git merge-base --is-ancestor HEAD origin/main \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+      - name: Fail the run if the capture was red
+        if: steps.capture.outcome == 'failure'
+        run: |
+          echo "The capture reported problems; see the Capture step and the bundle's problems list."
+          exit 1
