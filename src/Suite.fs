@@ -2428,7 +2428,7 @@ let private forecast () =
       // ── UEFA league-phase model (`uefa-table-v1`, 2026-11-28 replication) ──
       Verify.check "UEFA every eligible fixture carries the frozen draw share 0.18"
           (fun (pairs: (Forecast.TableRow * Forecast.TableRow) list) ->
-              pairs |> List.forall (fun (h, a) -> abs (draw (Forecast.uefaForecastFor false (Some h) (Some a)) - 0.18) < 1e-9))
+              pairs |> List.forall (fun (h, a) -> abs (draw (Forecast.uefaForecastFor Forecast.LeaguePhase (Some h) (Some a)) - 0.18) < 1e-9))
           [ (strong, weak); (weak, strong); (strong, strong); (weak, weak) ]
           [ (strong, weak); (club "Two" 2 4 3 2, weak) ]
 
@@ -2436,7 +2436,7 @@ let private forecast () =
           (fun (expected: (float * float * float) list) ->
               List.zip [ (strong, weak); (strong, strong); (weak, strong) ] expected
               |> List.forall (fun ((h, a), (eh, ed, ea)) ->
-                  let f = Forecast.uefaForecastFor false (Some h) (Some a)
+                  let f = Forecast.uefaForecastFor Forecast.LeaguePhase (Some h) (Some a)
                   abs (home f - eh) < 1e-9 && abs (draw f - ed) < 1e-9 && abs (away f - ea) < 1e-9))
           [ (0.7582325846739, 0.18, 0.06176741532611)
             (0.5443028911444, 0.18, 0.2756971088556)
@@ -2450,15 +2450,44 @@ let private forecast () =
           "uefa-table-v1: ppg + 0.25*gdpg + 0.10*gfpg, home +1.34, scale 1.97, draw 0.18 for every match, K=3 (2026-11-28 replication)"
           Forecast.METHOD
 
-      Verify.check "UEFA knockout tie is refused with KnockoutTie"
-          (fun isKnockout ->
-              reason (Forecast.uefaForecastFor isKnockout (Some strong) (Some weak)) = Some Forecast.KnockoutTie)
-          true
-          false
+      Verify.check "UEFA final stage is refused with KnockoutTie; a knockout leg is priced"
+          (fun (stage: Forecast.UefaStage) ->
+              reason (Forecast.uefaForecastFor stage (Some strong) (Some weak)) = Some Forecast.KnockoutTie)
+          Forecast.KnockoutFinal
+          Forecast.KnockoutLeg
+
+      // `uefa-knockout-leg-v1` (2026-12-06): the constants did not move, the table's meaning did. The same
+      // nine-decimal fixtures as the league-phase check above, so a leg cannot drift from the frozen model.
+      Verify.check "UEFA knockout leg three-way for worked fixtures matches the frozen constants to nine decimals"
+          (fun (expected: (float * float * float) list) ->
+              List.zip [ (strong, weak); (strong, strong); (weak, strong) ] expected
+              |> List.forall (fun ((h, a), (eh, ed, ea)) ->
+                  let f = Forecast.uefaForecastFor Forecast.KnockoutLeg (Some h) (Some a)
+                  abs (home f - eh) < 1e-9 && abs (draw f - ed) < 1e-9 && abs (away f - ea) < 1e-9))
+          [ (0.7582325846739, 0.18, 0.06176741532611)
+            (0.5443028911444, 0.18, 0.2756971088556)
+            (0.1976195083331, 0.18, 0.6223804916669) ]
+          [ (0.7091419507350, 0.27, 0.02085804926502)
+            (0.4314864976619, 0.27, 0.2985135023381)
+            (0.04226382875861, 0.27, 0.6877361712414) ]
+
+      Verify.check "UEFA knockout leg row carries the knockout method statement and the league phase carries its own"
+          (fun (stage: Forecast.UefaStage) ->
+              let method = match Forecast.uefaForecastFor stage (Some strong) (Some weak) with | Forecast.Modelled m -> m.Method | _ -> ""
+              (stage = Forecast.KnockoutLeg && method = Forecast.UEFA_KNOCKOUT_METHOD)
+              || (stage = Forecast.LeaguePhase && method = Forecast.UEFA_METHOD))
+          Forecast.KnockoutLeg
+          Forecast.KnockoutFinal
+
+      Verify.check "UEFA knockout method statement keeps the uefa-table-v1 tag and says it is 90 minutes of one leg"
+          (fun (m: string) ->
+              m.StartsWith(Forecast.UEFA_METHOD_TAG + ": ") && m.Contains "90 minutes of this leg only")
+          Forecast.UEFA_KNOCKOUT_METHOD
+          Forecast.UEFA_METHOD
 
       Verify.check "UEFA club with fewer than 3 league-phase matches is refused with FewerThanMinMatches 3"
           (fun played ->
-              reason (Forecast.uefaForecastFor false (Some(club "Early" played 6 4 2)) (Some weak)) = Some(Forecast.FewerThanMinMatches 3))
+              reason (Forecast.uefaForecastFor Forecast.LeaguePhase (Some(club "Early" played 6 4 2)) (Some weak)) = Some(Forecast.FewerThanMinMatches 3))
           2
           3 ]
 
@@ -4695,7 +4724,48 @@ let private cardForecast () =
           2
           3
 
-      Verify.check "UEFA card after league phase completes (8 UCL/UEL, 6 UECL) is refused as KnockoutTie"
+      // The stage is read from the table. EXACTLY the league-phase count (8 UCL/UEL, 6 UECL) is the finished table a
+      // knockout leg is priced from (`uefa-knockout-leg-v1`); anything else with a finished club is refused.
+      Verify.check "UEFA knockout leg (both clubs on the finished count) is priced uefa-table-v1 and says it is 90 minutes of this leg"
+          (fun (s, played) ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" played 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" played 14 12 8 0 ]
+              let g = game s "Real Madrid" "Barcelona" kickoff
+              let t = textAt before g Scheduled uefaTable
+              kindAt before g Scheduled uefaTable = "model"
+              && t.StartsWith "model uefa-table-v1 — Real Madrid "
+              && t.EndsWith " · 90 min, this leg only")
+          ("UEFA Europa Conference League", 6)
+          ("UEFA Europa Conference League", 5)
+
+      Verify.check "UEFA knockout leg carries the knockout method statement in data-method; a league-phase card carries the league one"
+          (fun (played: int) ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" played 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" played 14 12 8 0 ]
+              let g = game "UEFA Champions League" "Real Madrid" "Barcelona" kickoff
+              match lineAt before g Scheduled uefaTable with
+              | CardForecast.ModelLine m -> m.Method = Forecast.UEFA_KNOCKOUT_METHOD
+              | _ -> false)
+          8
+          5
+
+      Verify.check "UEFA card past the finished table (more than 8 UCL/UEL, 6 UECL played) is refused as KnockoutTie, not priced"
+          (fun played ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" played 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" played 14 12 8 0 ]
+              let g = game "UEFA Champions League" "Real Madrid" "Barcelona" kickoff
+              lineAt before g Scheduled uefaTable = CardForecast.NoModelLine CardForecast.KnockoutTie
+              && kindAt before g Scheduled uefaTable = "knockout-tie")
+          9
+          8
+
+      Verify.check "UEFA pair with one club on the finished count and the other short of it is refused as KnockoutTie"
           (fun (s, played) ->
               let uefaTable =
                   CardForecast.Loaded
@@ -4707,7 +4777,40 @@ let private cardForecast () =
           ("UEFA Europa Conference League", 6)
           ("UEFA Europa Conference League", 5)
 
-      Verify.check "UEFA card with a knockout note is refused as KnockoutTie while a League Phase note is modelled"
+      Verify.check "UEFA card with a final note is refused as KnockoutTie on a finished table; a semi-final note is priced"
+          (fun (note: string option, localNote: string option) ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" 8 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" 8 14 12 8 0 ]
+              let g = { game "UEFA Champions League" "Real Madrid" "Barcelona" kickoff with Note = note; LocalNote = localNote }
+              lineAt before g Scheduled uefaTable = CardForecast.NoModelLine CardForecast.KnockoutTie)
+          (Some "Final", None)
+          (Some "Semi-final - 2nd Leg", None)
+
+      Verify.check "UEFA round-of-16 first leg on a finished table is priced; the same note on a mid-league table is not"
+          (fun (played: int) ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" played 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" played 14 12 8 0 ]
+              let g = { game "UEFA Champions League" "Real Madrid" "Barcelona" kickoff with Note = Some "Round of 16 - 1st Leg" }
+              kindAt before g Scheduled uefaTable = "model")
+          8
+          5
+
+      Verify.check "UEFA final named only in the local note is also refused; a quarter-final there is priced"
+          (fun (note: string option, localNote: string option) ->
+              let uefaTable =
+                  CardForecast.Loaded
+                      [ Forecast.makeRow "Real Madrid" "RMA" 8 18 16 7 0
+                        Forecast.makeRow "Barcelona" "BAR" 8 14 12 8 0 ]
+              let g = { game "UEFA Champions League" "Real Madrid" "Barcelona" kickoff with Note = note; LocalNote = localNote }
+              kindAt before g Scheduled uefaTable = "knockout-tie")
+          (None, Some "Champions League final")
+          (None, Some "Quarter-final - 1st Leg")
+
+      Verify.check "UEFA card with a knockout note on a table still mid-league-phase is refused as KnockoutTie while a League Phase note is modelled"
           (fun (note: string option) ->
               let uefaTable =
                   CardForecast.Loaded

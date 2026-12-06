@@ -47,8 +47,11 @@ type NoForecastReason =
     /// it. `/soccer-fbref/epl.json` is the standing example: HTTP 200, valid
     /// envelope, `teams: {}`.
     | SubstrateUnreachable
-    /// A knockout tie (two legs or final). A league-phase table model has no
-    /// honest line for knockout matches.
+    /// A UEFA knockout match the two-leg rule does not price: a final (one match,
+    /// usually neutral ground; the rule's verdict covered two-legged ties and
+    /// reported the three finals apart), or a pair of tables that is not the
+    /// finished league phase (`uefa-knockout-leg-v1` prices the frozen
+    /// end-of-league-phase table and nothing else).
     | KnockoutTie
     /// One or both clubs have played fewer than the model's minimum league-phase
     /// matches (`K = 3` for the 2026-11-28 UEFA replication rule).
@@ -210,7 +213,17 @@ let modelOf (home: TableRow) (away: TableRow) : ModelledForecast option =
 // pre-registered rule (`outbox/forecast-replicate-uefa-2026-11-28.mjs`):
 // home +1.34, scale 1.97, draw 0.18 for every eligible match, K = 3 minimum
 // league-phase matches played by both clubs. Applies to league-phase matches
-// only (UEFA Champions League, UEFA Europa League, UEFA Europa Conference League).
+// (UEFA Champions League, UEFA Europa League, UEFA Europa Conference League) and,
+// since 2026-12-06, to the legs of two-legged knockout ties.
+//
+// KNOCKOUT LEGS: `uefa-knockout-leg-v1` (`outbox/forecast-knockout-leg-prereg-2026-12-06.mjs`,
+// RULE block sha256 fd66e808027063aeced9f031f407d3b8e3370f74fd0cc4d1d11856c1f15204c9,
+// committed alone as 38a97ae2) gated ONE candidate, this model on each club's frozen
+// end-of-league-phase table, against the base rate on the 90-minute score of 132 legs
+// of 2025-26. Look 1 said CONTINUE TO LOOK 2; Look 2 (pooled with 2024-25) said
+// BUILD: `outbox/uefa-knockout-leg-look2-result-2026-12-06.json`. The constants are the
+// same; only the input table's meaning changed, so the line carries its own method
+// statement (`UEFA_KNOCKOUT_METHOD`) while the tag stays `uefa-table-v1`.
 
 let UEFA_METHOD_TAG = "uefa-table-v1"
 
@@ -218,40 +231,59 @@ let UEFA_METHOD =
     UEFA_METHOD_TAG
     + ": ppg + 0.25*gdpg + 0.10*gfpg, home +1.34, scale 1.97, draw 0.18 for every match, K=3 (2026-11-28 replication)"
 
+/// The statement a knockout-leg row carries. It starts with the same tag as
+/// `UEFA_METHOD` and says what is different: the input is the end-of-league-phase
+/// table, and the line is the 90-minute result of THIS leg, not who advances.
+let UEFA_KNOCKOUT_METHOD =
+    UEFA_METHOD_TAG
+    + ": knockout leg, 90 minutes of this leg only, frozen end-of-league-phase table, ppg + 0.25*gdpg + 0.10*gfpg, home +1.34, scale 1.97, draw 0.18 (uefa-knockout-leg-v1, 2026-12-06)"
+
 let UEFA_MIN_PLAYED = 3
 
 let private UEFA_HOME_ADVANTAGE = 1.34
 let private UEFA_DRAW_SHARE = 0.18
 let private UEFA_SCALE = 1.97
 
-let private uefaThreeWayFrom (h: float) (a: float) : Forecast =
+let private uefaThreeWayFrom (methodText: string) (h: float) (a: float) : Forecast =
     let d = h - a + UEFA_HOME_ADVANTAGE
     let pDraw = UEFA_DRAW_SHARE
     let pHome = (1.0 - pDraw) * (1.0 / (1.0 + exp (-d / UEFA_SCALE)))
     let pAway = 1.0 - pDraw - pHome
     match Market.threeWay (pHome * 1.0<prob>) (pDraw * 1.0<prob>) (pAway * 1.0<prob>) with
-    | Some m -> Modelled { Market = m; Method = UEFA_METHOD }
+    | Some m -> Modelled { Market = m; Method = methodText }
     | None -> NoForecast SubstrateUnreachable
 
-/// The whole per-fixture UEFA league-phase decision, with every refusal named.
-let uefaForecastFor (isKnockout: bool) (home: TableRow option) (away: TableRow option) : Forecast =
-    if isKnockout then
-        NoForecast KnockoutTie
-    else
+/// Where a UEFA match sits, as far as the card can tell. The card decides it
+/// (`CardForecast.decide`); the model only prices what it is told is priceable.
+type UefaStage =
+    /// A league-phase match: priced from the live table, `UEFA_METHOD`.
+    | LeaguePhase
+    /// One leg of a two-legged knockout tie: priced from the FINISHED league-phase
+    /// table, `UEFA_KNOCKOUT_METHOD`.
+    | KnockoutLeg
+    /// A final, which the pre-registered rule did not cover.
+    | KnockoutFinal
+
+/// The whole per-fixture UEFA decision, with every refusal named.
+let uefaForecastFor (stage: UefaStage) (home: TableRow option) (away: TableRow option) : Forecast =
+    match stage with
+    | KnockoutFinal -> NoForecast KnockoutTie
+    | LeaguePhase | KnockoutLeg ->
+        let methodText = if stage = KnockoutLeg then UEFA_KNOCKOUT_METHOD else UEFA_METHOD
         match home, away with
         | Some h, Some a ->
             if h.Played < UEFA_MIN_PLAYED || a.Played < UEFA_MIN_PLAYED then
                 NoForecast(FewerThanMinMatches UEFA_MIN_PLAYED)
             else
                 match rating h, rating a with
-                | Some rh, Some ra -> uefaThreeWayFrom rh ra
+                | Some rh, Some ra -> uefaThreeWayFrom methodText rh ra
                 | _ -> NoForecast SubstrateUnreachable
         | _ -> NoForecast SubstrateUnreachable
 
-/// The UEFA card's entry point: two clubs already joined to their competition's
-/// league-phase table, each with at least `UEFA_MIN_PLAYED` matches played.
-let uefaModelOf (home: TableRow) (away: TableRow) : ModelledForecast option =
-    match uefaForecastFor false (Some home) (Some away) with
+/// The UEFA card's entry point for a stage: two clubs already joined to their
+/// competition's table, each with at least `UEFA_MIN_PLAYED` matches played.
+let uefaModelAt (stage: UefaStage) (home: TableRow) (away: TableRow) : ModelledForecast option =
+    match uefaForecastFor stage (Some home) (Some away) with
     | Modelled m -> Some m
     | MarketImplied _ -> None
     | NoForecast _ -> None

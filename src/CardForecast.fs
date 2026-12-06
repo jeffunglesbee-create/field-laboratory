@@ -84,8 +84,12 @@ type Refusal =
     /// the payload — see `Forecast.deductionsUnsettled`), so it refuses.
     | PointsDeducted of string list
     | NoMatchesPlayed of string list
-    /// A UEFA knockout tie (two legs or final), identified either by the card's
-    /// note or because either club has already played all league-phase matches.
+    /// A UEFA knockout match the two-leg rule does not price. Two ways in: the
+    /// card's note names a final (one match, usually neutral ground; the
+    /// pre-registered `uefa-knockout-leg-v1` verdict covered two-legged ties and
+    /// reported the three finals apart), or the pair of tables is not the finished
+    /// league phase (one club past or short of the full count, or a knockout note on
+    /// a table still mid-league-phase), so the frozen table the rule prices is absent.
     | KnockoutTie
     /// One or both UEFA clubs have played fewer than `Forecast.UEFA_MIN_PLAYED`
     /// league-phase matches (`K = 3`).
@@ -141,6 +145,22 @@ let private noteNamesKnockout (textOpt: string option) : bool =
 let private hasKnockoutNote (game: Game) : bool =
     noteNamesKnockout game.Note || noteNamesKnockout game.LocalNote
 
+/// A note that names the FINAL itself. "final" is also inside "semi-final" and
+/// "quarter-final", which are two-legged rounds the rule prices, so those two
+/// are taken out before the word counts. A note is the only handle the card has:
+/// the archive's `note` is null on 782 of the 783 non-qualifying UEFA rows since
+/// 2025-09-01 (measured 2026-12-06, D1 `ARCHIVE_DB`; the one exception is a post-match line), so this refusal can fire only where a source
+/// writes one. The limit is recorded in `docs/CC-CMD-2026-11-27-uefa-forecast-on-tonights-cards.md`.
+let private noteNamesFinal (textOpt: string option) : bool =
+    match textOpt with
+    | None -> false
+    | Some raw ->
+        let s = raw.ToLowerInvariant()
+        s.Contains "final" && not (s.Contains "semi") && not (s.Contains "quarter")
+
+let private hasFinalNote (game: Game) : bool =
+    noteNamesFinal game.Note || noteNamesFinal game.LocalNote
+
 /// The clubs, joined by name against the table. EXACT equality: both sides are
 /// ESPN's `shortDisplayName` (the archive copies it), and a looser match is an
 /// invented convention (Rule 62). `Standings.fromString` guarantees a name
@@ -159,13 +179,25 @@ let private decide (rows: TableRow list) (game: Game) : CardLine =
         | [] ->
             match uefaLeaguePhaseMatches game.Sport with
             | Some maxLeagueMatches ->
-                if home.Played >= maxLeagueMatches || away.Played >= maxLeagueMatches then
-                    NoModelLine KnockoutTie
-                else
+                // The stage is read from the table, not guessed: a club that has played
+                // EXACTLY the league-phase count is on its finished table, and a
+                // knockout leg is priced from that table and no other. More than the
+                // count means the feed has moved past the frozen table; a mixed pair
+                // or a knockout note on a table still mid-league-phase means the
+                // pair of tables is not the one the rule priced. Each is refused.
+                let finished (r: TableRow) = r.Played = maxLeagueMatches
+                let midLeague (r: TableRow) = r.Played < maxLeagueMatches
+                let stage =
+                    if finished home && finished away then Some KnockoutLeg
+                    elif midLeague home && midLeague away && not (hasKnockoutNote game) then Some LeaguePhase
+                    else None
+                match stage with
+                | None -> NoModelLine KnockoutTie
+                | Some stage ->
                     match [ home; away ] |> List.filter (fun r -> r.Played < UEFA_MIN_PLAYED) |> List.map (fun r -> r.Team) with
                     | _ :: _ as names -> NoModelLine(TooFewLeaguePhaseMatches names)
                     | [] ->
-                        match uefaModelOf home away with
+                        match uefaModelAt stage home away with
                         | Some m -> ModelLine m
                         | None -> NoModelLine ModelDeclined
             | None ->
@@ -195,7 +227,7 @@ let lineFor (now: DateTimeOffset) (game: Game) (state: GameState) (table: TableS
             | None -> NoModelLine KickoffUnknown
             | Some _ when not (notYetStartedAt now game) -> NoLine
             | Some _ ->
-                if isUefaLeaguePhaseSport game.Sport && hasKnockoutNote game then
+                if isUefaLeaguePhaseSport game.Sport && hasFinalNote game then
                     NoModelLine KnockoutTie
                 else
                     match table with
@@ -219,7 +251,7 @@ let private reasonText (r: Refusal) : string =
     | ClubsNotInTable xs -> sprintf "no forecast: not in the standings table: %s" (names xs)
     | PointsDeducted xs -> sprintf "no forecast: points deduction carried by %s" (names xs)
     | NoMatchesPlayed xs -> sprintf "no forecast: no match played yet by %s" (names xs)
-    | KnockoutTie -> "no forecast: knockout tie (league-phase table model only)"
+    | KnockoutTie -> "no forecast: knockout match outside the two-leg rule (a final, or the league-phase table is not finished)"
     | TooFewLeaguePhaseMatches xs -> sprintf "no forecast: fewer than %d league-phase matches played by %s" UEFA_MIN_PLAYED (names xs)
     | ModelDeclined -> "no forecast: the model declined this fixture"
 
@@ -229,6 +261,12 @@ let private reasonText (r: Refusal) : string =
 /// comparing numbers, not formatting.
 let text (game: Game) (line: CardLine) : string =
     let pc (p: float<prob>) = float (toPct p)
+    // A knockout leg's line is the 90-minute result of that leg. It is NOT who
+    // advances, and a reader seeing three percentages on a tie must be told which
+    // question they answer. Decided by the row's own method statement, the one
+    // thing that records which model wrote the number.
+    let legQualifier (m: ModelledForecast) : string =
+        if m.Method = UEFA_KNOCKOUT_METHOD then " · 90 min, this leg only" else ""
     let tag = methodTagFor game.Sport
     match line with
     | NoLine -> ""
@@ -238,6 +276,7 @@ let text (game: Game) (line: CardLine) : string =
             game.Home (pc (Market.threeWayHome m.Market))
             (pc (Market.threeWayDraw m.Market))
             game.Away (pc (Market.threeWayAway m.Market))
+        + legQualifier m
     | NoModelLine r -> sprintf "model %s — %s" tag (reasonText r)
 
 /// The line's state as one word, for the DOM (`data-forecast`) so a check reads
