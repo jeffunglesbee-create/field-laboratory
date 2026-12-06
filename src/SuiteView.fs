@@ -52,6 +52,7 @@ let private verdictOf (v: Verify.Verdict) : string * string =
     | Verify.Held -> "held", "sv-verdict--held"
     | Verify.Broke -> "broke", "sv-verdict--broke"
     | Verify.NoTeeth -> "no teeth", "sv-verdict--noteeth"
+    | Verify.Threw _ -> "threw", "sv-verdict--threw"
 
 // --- phase 1: the harness, shown catching a blind check ----------------------
 

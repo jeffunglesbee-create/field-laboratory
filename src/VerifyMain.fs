@@ -110,6 +110,38 @@ let private selfTest () =
     |> Verify.run
     |> assertVerdict "a predicate that never holds Breaks" Verify.Broke
 
+    // A predicate that RAISES. Until 2026-12-06 the exception escaped `Verify.run`
+    // and one throwing predicate ended the whole suite with an uncaught exception
+    // and no row naming it, so a mutation that made a helper throw was recorded
+    // CRASHED rather than caught (`forecast-standings-long-name-read`). It is a
+    // verdict of its own, on either input, and it keeps the exception's message.
+    //
+    // `runOrEscaped` is what lets these rows FAIL, by name, when the catch is
+    // missing: a bare `Verify.run` here would take the self-test down with it, and
+    // a self-test that crashes cannot say which of its own claims broke.
+    let runOrEscaped (c: Verify.Check<int>) : Result<Verify.Verdict, string> =
+        try Ok (Verify.run c) with ex -> Error ex.Message
+
+    let assertRunsTo label expected c =
+        match runOrEscaped c with
+        | Ok actual -> assertVerdict label expected actual
+        | Error why ->
+            failures <- failures + 1
+            printfn "FAIL      %s" label
+            printfn "          → the exception escaped Verify.run instead of becoming a verdict: %s" why
+
+    let raisesOn (bad: int) = fun (n: int) -> if n = bad then failwith "boom" else n > 0
+
+    Verify.create "raises on the must-hold input" (raisesOn 1) 1 -1
+    |> assertRunsTo "a predicate that raises on the input that must hold is THREW, with its message" (Verify.Threw "boom")
+
+    Verify.create "raises on the must-fail input" (raisesOn -1) 1 -1
+    |> assertRunsTo "a predicate that raises on the input that must fail is THREW too" (Verify.Threw "boom")
+
+    assertTrue "THREW has its own label and its detail carries the exception's message"
+        (Verify.verdictLabel (Verify.Threw "boom") = "THREW"
+         && (Verify.verdictDetail (Verify.Threw "boom")).Contains "boom")
+
     // runAll must COUNT the bad ones rather than only print them. An earlier
     // JavaScript summarizer returned the total instead of the failures and every
     // run looked identical.
@@ -159,6 +191,14 @@ let private selfTest () =
         (match Verify.decide (Verify.runRows nineOfTen) with
          | Verify.Blocked [ (name, Verify.NoTeeth) ] -> name = "toothless row"
          | _ -> false)
+
+    assertTrue "a row whose predicate raises is a named failing row and the gate is blocked, not ended"
+        (try
+            match Verify.decide (Verify.runRows [ Verify.check "holds" (fun n -> n > 0) 1 -1
+                                                  Verify.check "raises" (raisesOn 1) 1 -1 ]) with
+            | Verify.Blocked [ (name, Verify.Threw message) ] -> name = "raises" && message = "boom"
+            | _ -> false
+         with _ -> false)
 
     assertTrue "the exit code comes from the decision, not the score"
         (Verify.exitCode (Verify.decide (Verify.runRows nineOfTen)) = 1

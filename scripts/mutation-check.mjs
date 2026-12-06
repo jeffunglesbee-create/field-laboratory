@@ -6341,6 +6341,50 @@ const MUTATIONS = [
     expect: 'node scripts/run-row.mjs "the F# harness refuses a check with no counterexample"',
   },
 
+  // The fourth verdict, `Threw` (2026-12-06, docs/CC-CMD-2026-12-06-verify-run-throwing-predicate.md). Before it, a predicate that raised ended the whole
+  // suite with an uncaught exception, and the mutation `forecast-standings-long-name-read` was recorded CRASHED in field-tonight. Each entry below breaks one claim
+  // of the self-test rows in `src/VerifyMain.fs` and must be caught by them, by exit status (the F# suite exits non-zero on any failing row).
+  {
+    id: 'verify-run-lets-a-throw-escape',
+    file: 'src/Verify.fs',
+    claim: 'a predicate that raises is a Threw verdict on its row and does not end the suite',
+    find: '    try\n        judge c\n    with ex ->\n        Threw ex.Message\n',
+    replace: '    judge c\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'verify-a-throw-counts-as-held',
+    file: 'src/Verify.fs',
+    claim: 'a predicate that raises is a failure, never a pass',
+    find: '        Threw ex.Message\n',
+    replace: '        Held\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'verify-threw-drops-the-exception-message',
+    file: 'src/Verify.fs',
+    claim: 'a Threw verdict carries the exception\'s own message',
+    find: '        Threw ex.Message\n',
+    replace: '        Threw ""\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'verify-threw-is-labelled-as-a-pass',
+    file: 'src/Verify.fs',
+    claim: 'a Threw verdict prints its own label, THREW, and never PASS',
+    find: '    | Threw _ -> "THREW"\n',
+    replace: '    | Threw _ -> "PASS"\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'verify-threw-detail-drops-the-message',
+    file: 'src/Verify.fs',
+    claim: 'the detail line of a Threw verdict names the exception\'s message',
+    find: 'instead of answering: %s" message\n',
+    replace: 'instead of answering: %s" ""\n',
+    expect: 'node build/VerifyMain.js',
+  },
+
   {
     // The softening that already happened once. A read that fails and reports
     // no problem is indistinguishable from a read that found nothing wrong —

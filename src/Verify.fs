@@ -41,8 +41,10 @@ module Verify
 // unwritable". docs/CHECK-PROOF.md compiles the first half; runAll's own
 // self-test exercises the second.
 
-/// What running a check found. Three cases, and FS0025 is an error in this
-/// project, so a fourth cannot be added without every reader handling it.
+/// What running a check found. Four cases, and FS0025 is an error in this
+/// project, so a fifth cannot be added without every reader handling it. The
+/// fourth, `Threw`, was added on 2026-12-06 for exactly that reason: it could not
+/// be added without `verdictLabel` and `verdictDetail` saying what it prints.
 type Verdict =
     /// Held on the input that must hold, failed on the input that must fail.
     /// The only outcome that is a pass.
@@ -52,6 +54,15 @@ type Verdict =
     /// ALSO held on the input that must fail. The check cannot fail, so its
     /// passing says nothing. This is the outcome the whole file exists for.
     | NoTeeth
+    /// The predicate raised an exception on one of the two inputs instead of
+    /// answering. Neither direction was measured, so this is not `Held`, `Broke`
+    /// or `NoTeeth`: it is a failure that carries the exception's own message.
+    /// Before this case a throw escaped `run`, and one throwing predicate ended
+    /// the whole suite with an uncaught exception and no row naming it. That is
+    /// how a mutation that made a helper throw (`forecast-standings-long-name-
+    /// read`, 2026-12-06) read as a CRASH of the run instead of as a caught
+    /// failure of the checks that call the helper.
+    | Threw of message: string
 
 /// A named claim about a predicate, carrying both directions.
 ///
@@ -107,12 +118,21 @@ type Sealed =
 let create (name: string) (predicate: 'input -> bool) (mustHold: 'input) (mustFail: 'input) : Check<'input> =
     { Name = name; Predicate = predicate; MustHold = mustHold; MustFail = mustFail }
 
-/// Run both directions.
-let run (c: Check<'input>) : Verdict =
+/// Apply the predicate to both inputs and judge the two answers. Throws whatever
+/// the predicate throws; `run` is the only caller and is what catches it.
+let private judge (c: Check<'input>) : Verdict =
     match c.Predicate c.MustHold, c.Predicate c.MustFail with
     | true, false -> Held
     | false, _ -> Broke
     | true, true -> NoTeeth
+
+/// Run both directions. A predicate that raises is `Threw` with the exception's
+/// message, on either input: the suite goes on, and the row names what broke.
+let run (c: Check<'input>) : Verdict =
+    try
+        judge c
+    with ex ->
+        Threw ex.Message
 
 /// How an input is shown to a reader.
 ///
@@ -178,12 +198,14 @@ let verdictLabel =
     | Held -> "PASS"
     | Broke -> "FAIL"
     | NoTeeth -> "NO TEETH"
+    | Threw _ -> "THREW"
 
 let verdictDetail =
     function
     | Held -> ""
     | Broke -> "the predicate did not hold on the input that must hold"
     | NoTeeth -> "the predicate ALSO held on the input that must fail — this check cannot fail"
+    | Threw message -> sprintf "the predicate raised an exception instead of answering: %s" message
 
 // --- the gate: how row verdicts COMBINE -------------------------------------
 //
