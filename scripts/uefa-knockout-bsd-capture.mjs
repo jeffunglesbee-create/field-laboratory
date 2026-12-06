@@ -34,6 +34,12 @@ import { pathToFileURL } from 'node:url';
 const RELAY = process.env.RELAY_URL || 'https://field-relay-nba.jeffunglesbee.workers.dev';
 const OUT = process.env.KO_OUT || 'data/uefa-knockout-bsd-2025-26.json';
 const DELAY_MS = Number(process.env.KO_DELAY_MS ?? 400);
+// KO_STOP_ON_NOT_OK=1: the run stops at the first request that did not answer HTTP 200 (a 429, a 5xx, a timeout) and reads no further pair. Off by default, so the two
+// 2025-26 captures behave as they did. Rule 78: BSD's allowance is unmeasured, and a refused request is not retried and not followed by 40 more.
+const STOP_ON_NOT_OK = process.env.KO_STOP_ON_NOT_OK === '1';
+// KO_NO_OUTCOME_COUNTS=1: the printed summary leaves out `ninetyResults` (how many H, D and A at 90 minutes). The bundle file keeps it. For a capture whose outcomes a pre-registered
+// rule has not yet scored, so that the run's log is not a preview. Off by default.
+const QUIET = process.env.KO_NO_OUTCOME_COUNTS === '1';
 
 // [BSD league id, date, archive rows that day]
 const DEFAULT_PAIRS = [
@@ -159,12 +165,17 @@ async function readPair(leagueId, date) {
 }
 
 async function main() {
-  const events = [];
-  for (const [lg, date] of PAIRS) { events.push(...await readPair(lg, date)); await sleep(DELAY_MS); }
+  const events = []; let stoppedAt = null;
+  for (const [lg, date] of PAIRS) {
+    events.push(...await readPair(lg, date));
+    if (STOP_ON_NOT_OK && tally.notOk > 0) { stoppedAt = `league ${lg} on ${date}`; break; }
+    await sleep(DELAY_MS);
+  }
   const seen = new Set(); const dup = [];
   const uniq = events.filter(e => { if (seen.has(e.id)) { dup.push(e.id); return false; } seen.add(e.id); return true; });
   const s = summarise(uniq, PAIRS);
   if (dup.length) s.problems.push(`event id(s) read twice: ${dup.join(', ')}`);
+  if (stoppedAt) s.problems.push(`stopped after the first request that did not answer 200 (${stoppedAt}): ${PAIRS.length - tally.requests} of ${PAIRS.length} pairs were not read`);
   if (tally.notOk) s.problems.push(`${tally.notOk} request(s) did not answer 200`);
   if (tally.unreadable) s.problems.push(`${tally.unreadable} body or event unreadable`);
   if (tally.paged) s.problems.push(`${tally.paged} answer(s) paged`);
@@ -177,7 +188,7 @@ async function main() {
   mkdirSync(dirname(OUT), { recursive: true });
   writeFileSync(OUT, JSON.stringify(bundle, null, 1) + '\n');
   console.log('### CAPTURE');
-  console.log(JSON.stringify({ requests, coverage: bundle.coverage, complete: bundle.complete, summary: { ...s, perPair: undefined }, problems: s.problems, samples: tally.samples }, null, 1));
+  console.log(JSON.stringify({ requests, coverage: bundle.coverage, complete: bundle.complete, summary: { ...s, perPair: undefined, ...(QUIET ? { ninetyResults: undefined } : {}) }, problems: s.problems, samples: tally.samples }, null, 1));
   if (s.problems.length) { console.error(`RED: ${s.problems.length} problem(s); the first: ${s.problems[0]}`); process.exit(2); }
 }
 

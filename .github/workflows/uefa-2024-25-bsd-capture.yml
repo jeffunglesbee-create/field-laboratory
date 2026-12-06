@@ -1,0 +1,81 @@
+name: uefa 2024-25 bsd capture
+
+# One-off, dispatch only. The Look 2 inputs of outbox/forecast-knockout-leg-prereg-2026-12-06.mjs (uefa-knockout-leg-v1): the 2024-25 UEFA league phase (396 matches: Champions 144, Europa 144, Conference 108)
+# and knockout rounds (135 events, 45 per competition) read from BSD through the relay's GET /bsd/events/by-date, one request per (BSD league id, date) pair, in this order: league phase first, knockout second.
+# It reuses scripts/uefa-knockout-bsd-capture.mjs with its environment overrides (KO_PAIRS_JSON, KO_OUT, KO_DELAY_MS) and two flags added for this run, each with a stub-server test and a deliberate break
+# (scripts/uefa-knockout-bsd-capture-check/check.mjs, run in the first step): KO_STOP_ON_NOT_OK=1 stops the run at the first request that did not answer HTTP 200 (Rule 78: BSD's allowance is unmeasured; the
+# relay's own design of 2026-10-29 stops on the first 429), and KO_NO_OUTCOME_COUNTS=1 keeps the 90-minute H/D/A counts out of the printed log, because the rule has not scored these matches (the bundle file keeps them).
+# REQUEST BUDGET: 38 + 35 = 73 requests, sequential, 1000 ms apart (about 1 a second against the documented 10 a second per IP), no retry. No ESPN request is made by this workflow.
+# The pairs are the distinct (BSD league id, UTC date) of the 531 rows of outbox/forecast-uefa-data-2024-25-2026-11-28.json (ESPN-derived rows committed 2026-11-28, read here as a FILE; start_time[0:10] equals
+# date on 531 of 531). The last field is how many of those rows the pair holds: the capture compares it with BSD's count and goes red on a difference, so BSD is checked against a second source per pair.
+# Each data commit records `bundle sha256: <hex> <bytes> bytes <path>` in its message (G3 of Look 2 compares it with the bytes it reads).
+
+on:
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: uefa-2024-25-bsd-capture
+  cancel-in-progress: false
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: Self-test and offline harness (of the shared capture script, flags included)
+        run: |
+          node scripts/uefa-knockout-bsd-capture.mjs --self-test
+          node scripts/uefa-knockout-bsd-capture-check/check.mjs
+      - name: Capture the league phase
+        id: lp
+        continue-on-error: true
+        run: node scripts/uefa-knockout-bsd-capture.mjs
+        env:
+          RELAY_URL: https://field-relay-nba.jeffunglesbee.workers.dev
+          KO_OUT: data/uefa-league-phase-bsd-2024-25.json
+          KO_DELAY_MS: '1000'
+          KO_STOP_ON_NOT_OK: '1'
+          KO_NO_OUTCOME_COUNTS: '1'
+          KO_PAIRS_JSON: '[[7,"2024-09-17",6],[7,"2024-09-18",6],[7,"2024-09-19",6],[7,"2024-10-01",9],[7,"2024-10-02",9],[7,"2024-10-22",9],[7,"2024-10-23",9],[7,"2024-11-05",9],[7,"2024-11-06",9],[7,"2024-11-26",9],[7,"2024-11-27",9],[7,"2024-12-10",9],[7,"2024-12-11",9],[7,"2025-01-21",9],[7,"2025-01-22",9],[7,"2025-01-29",18],[8,"2024-09-25",9],[8,"2024-09-26",9],[8,"2024-10-03",18],[8,"2024-10-23",2],[8,"2024-10-24",16],[8,"2024-11-06",1],[8,"2024-11-07",17],[8,"2024-11-28",18],[8,"2024-12-11",1],[8,"2024-12-12",17],[8,"2025-01-21",1],[8,"2025-01-22",1],[8,"2025-01-23",16],[8,"2025-01-30",18],[83,"2024-10-02",2],[83,"2024-10-03",16],[83,"2024-10-24",18],[83,"2024-11-07",18],[83,"2024-11-27",1],[83,"2024-11-28",17],[83,"2024-12-12",18],[83,"2024-12-19",18]]'
+      - name: Capture the knockout rounds (only if the league phase read cleanly)
+        id: ko
+        if: steps.lp.outcome == 'success'
+        continue-on-error: true
+        run: node scripts/uefa-knockout-bsd-capture.mjs
+        env:
+          RELAY_URL: https://field-relay-nba.jeffunglesbee.workers.dev
+          KO_OUT: data/uefa-knockout-bsd-2024-25.json
+          KO_DELAY_MS: '1000'
+          KO_STOP_ON_NOT_OK: '1'
+          KO_NO_OUTCOME_COUNTS: '1'
+          KO_PAIRS_JSON: '[[7,"2025-02-11",4],[7,"2025-02-12",4],[7,"2025-02-18",4],[7,"2025-02-19",4],[7,"2025-03-04",4],[7,"2025-03-05",4],[7,"2025-03-11",4],[7,"2025-03-12",4],[7,"2025-04-08",2],[7,"2025-04-09",2],[7,"2025-04-15",2],[7,"2025-04-16",2],[7,"2025-04-29",1],[7,"2025-04-30",1],[7,"2025-05-06",1],[7,"2025-05-07",1],[7,"2025-05-31",1],[8,"2025-02-13",8],[8,"2025-02-20",8],[8,"2025-03-06",8],[8,"2025-03-13",8],[8,"2025-04-10",4],[8,"2025-04-17",4],[8,"2025-05-01",2],[8,"2025-05-08",2],[8,"2025-05-21",1],[83,"2025-02-13",8],[83,"2025-02-20",8],[83,"2025-03-06",8],[83,"2025-03-13",8],[83,"2025-04-10",4],[83,"2025-04-17",4],[83,"2025-05-01",2],[83,"2025-05-08",2],[83,"2025-05-28",1]]'
+      - name: Commit the bundles
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          for f in data/uefa-league-phase-bsd-2024-25.json data/uefa-knockout-bsd-2024-25.json; do
+            [ -f "$f" ] || { echo "$f was not written"; continue; }
+            git add "$f"
+            git diff --cached --quiet && { echo "no change in $f"; continue; }
+            sha=$(sha256sum "$f" | cut -d' ' -f1)
+            bytes=$(wc -c < "$f" | tr -d ' ')
+            git commit -m "data: UEFA 2024-25 from BSD, an input of uefa-knockout-leg-v1 Look 2 ($f) [skip ci]" -m "bundle sha256: $sha $bytes bytes $f"
+          done
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin main && git push origin main && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin main
+          git merge-base --is-ancestor HEAD origin/main \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+      - name: Fail the run if a capture was red
+        if: steps.lp.outcome == 'failure' || steps.ko.outcome == 'failure' || steps.ko.outcome == 'skipped'
+        run: |
+          echo "A capture reported problems or did not run; see the Capture steps and each bundle's problems list."
+          exit 1

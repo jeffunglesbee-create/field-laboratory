@@ -40,11 +40,11 @@ const server = http.createServer((req, res) => {
 });
 const port = await new Promise(r => server.listen(0, '127.0.0.1', () => r(server.address().port)));
 
-function runCapture(file, mode) {
+function runCapture(file, mode, extraEnv = {}) {
   MODE = mode; LOG = [];
-  const out = path.join(WORK, `bundle-${mode}-${path.basename(path.dirname(file))}.json`);
+  const out = path.join(WORK, `bundle-${mode}-${Object.keys(extraEnv).join('+')}-${path.basename(path.dirname(file))}.json`);
   return new Promise(resolve => {
-    const p = spawn('node', [file], { env: { ...process.env, RELAY_URL: `http://127.0.0.1:${port}`, KO_DELAY_MS: '0', KO_PAIRS_JSON: JSON.stringify(PAIRS), KO_OUT: out } });
+    const p = spawn('node', [file], { env: { ...process.env, RELAY_URL: `http://127.0.0.1:${port}`, KO_DELAY_MS: '0', KO_PAIRS_JSON: JSON.stringify(PAIRS), KO_OUT: out, ...extraEnv } });
     let so = ''; let se = '';
     p.stdout.on('data', d => so += d); p.stderr.on('data', d => se += d);
     const t = setTimeout(() => p.kill('SIGKILL'), 60000);
@@ -67,6 +67,13 @@ async function integration(file) {
   ok('ok: only /bsd/events/by-date was requested, once per pair, with date and league_id', a.urls.length === 3 && PAIRS.every(([lg, d]) => a.urls.includes(`/bsd/events/by-date?date=${d}&league_id=${lg}`)), JSON.stringify(a.urls));
   const f = await runCapture(file, 'fail500');
   ok('fail500: a failed request goes red, is counted, and the bundle says incomplete', f.code === 2 && f.json && /1 not ok/.test(f.json.requests) && f.bundle && f.bundle.complete === false, `${f.code} ${f.json && f.json.requests}`);
+  ok('fail500: WITHOUT the stop flag the failure does not stop the run (all 3 pairs are requested, as in the 2025-26 captures)', f.urls.length === 3, JSON.stringify(f.urls));
+  const fs1 = await runCapture(file, 'fail500', { KO_STOP_ON_NOT_OK: '1' });
+  ok('stop: with KO_STOP_ON_NOT_OK=1 the run stops at the first non-200: exactly 1 request is made, the run goes red, the stop is named with how many pairs were not read', fs1.code === 2 && fs1.urls.length === 1 && fs1.json && fs1.json.problems.some(p => /stopped after the first request that did not answer 200 \(league 7 on 2026-02-18\): 2 of 3 pairs were not read/.test(p)) && /^1 \(0 answered 200, 1 not ok/.test(fs1.json.requests), `${fs1.code} ${fs1.urls.length} ${fs1.json && fs1.json.requests} ${fs1.json && JSON.stringify(fs1.json.problems)}`);
+  const fs2 = await runCapture(file, 'ok', { KO_STOP_ON_NOT_OK: '1' });
+  ok('stop-ok: with the flag set and every request answered 200, all 3 pairs are read and the run is green', fs2.code === 0 && fs2.urls.length === 3 && fs2.json && fs2.json.complete === true && !fs2.json.problems.some(p => /stopped/.test(p)), `${fs2.code} ${fs2.urls.length}`);
+  const qt = await runCapture(file, 'ok', { KO_NO_OUTCOME_COUNTS: '1' });
+  ok('quiet: with KO_NO_OUTCOME_COUNTS=1 the printed summary has no ninetyResults, and the bundle on disk still has them and its 5 events', qt.code === 0 && qt.json && qt.json.summary && qt.json.summary.ninetyResults === undefined && qt.json.summary.events === 5 && qt.bundle && JSON.stringify(qt.bundle.summary.ninetyResults) === '{"D":3,"A":1,"H":1}' && qt.bundle.events.length === 5, `${qt.code} ${qt.json && JSON.stringify(qt.json.summary.ninetyResults)}`);
   const c = await runCapture(file, 'count');
   ok('count: a pair whose BSD count differs from the archive goes red and names it', c.code === 2 && c.json && c.json.problems.some(p => /BSD has 1 event\(s\), the archive has 2/.test(p)), `${c.code} ${c.json && JSON.stringify(c.json.problems)}`);
   const pg = await runCapture(file, 'paged');
@@ -102,6 +109,12 @@ const MUTANTS = [
   ['result-mapping-swapped', "home > away ? 'H' : home < away ? 'A' : 'D'", "home > away ? 'A' : home < away ? 'H' : 'D'"],
   ['archive-total-changed', "[7, '2026-02-17', 4],", "[7, '2026-02-17', 5],"],
   ['stage-made-optional', "stage: must(e, 'stage', v => typeof v === 'string' && v.length > 0, 'a non-empty string'),", "stage: must(e, 'stage', v => true, 'anything'),"],
+  ['stop-flag-ignored', 'if (STOP_ON_NOT_OK && tally.notOk > 0) {', 'if (false) {'],
+  ['stop-on-first-request-of-any-kind', 'if (STOP_ON_NOT_OK && tally.notOk > 0) {', 'if (STOP_ON_NOT_OK) {'],
+  ['stop-not-named-as-a-problem', 'if (stoppedAt) s.problems.push(', 'if (false) s.problems.push('],
+  ['stop-flag-always-on', "const STOP_ON_NOT_OK = process.env.KO_STOP_ON_NOT_OK === '1';", 'const STOP_ON_NOT_OK = true;'],
+  ['quiet-flag-ignored', "...(QUIET ? { ninetyResults: undefined } : {})", '...({})'],
+  ['quiet-flag-always-on', "const QUIET = process.env.KO_NO_OUTCOME_COUNTS === '1';", 'const QUIET = true;'],
   ['red-exit-removed', 'if (s.problems.length) { console.error(', 'if (false) { console.error('],
 ];
 
