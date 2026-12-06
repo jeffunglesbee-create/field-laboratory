@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a363193` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47612010149 |
+| `7acecb6` | 2026-12-06 | [cc-session-2026-12-06-verify-run-throwing-predicate.md](cc-session-2026-12-06-verify-run-throwing-predicate.md) | fix: a predicate that raises is a named THREW row, not the end of the suite (Verify.run catches) |
+| `7b32241` | 2026-12-06 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3d7cb52` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47600617269 |
 | `8cd6149` | 2026-12-06 | [cc-session-2026-12-06-mutation-lib-flake-evidence.md](cc-session-2026-12-06-mutation-lib-flake-evidence.md) | fix: the mutation-lib self-test row that failed on the runner prints its evidence |
 | `613dba7` | 2026-12-06 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47598415242 |
