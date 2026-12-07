@@ -134,6 +134,26 @@ Fifteen checks, run one at a time (the no-launch run includes the timing-sensiti
 
 **Not run here, named:** the full `scripts/confidence.mjs` gate (about 80 minutes locally) and the mutation row's full table (hours; the repository runs it sharded in `verify-full`). No confidence percentage is claimed. The citation for this change is the runner's `verify`, recorded after landing.
 
+## Landed on main, and the verify run that cites it
+
+`577d4585` is on `main` (parent `057b72dd`; `git fetch origin main` just before the push showed main had not moved). Its four code files are byte-identical to the second proof branch's: `git rev-parse :<file>` equalled `<proof tip>:<file>` for all four, read before the commit. Three runs carry the SHA, all read after they finished: `guards` 47767240873 (success), `verify` 47767240929 (success, attempt 1, 06:52:24Z to 07:01:46Z, 9 min 22 s) and `delete-branches` 47767535648 (dispatched by hand to remove both proof branches; `git ls-remote --heads origin 'proof-*'` listed 0 right after). No `status` run: a failed verify starts it and this one did not fail.
+
+What was read in run 47767240929, with the coverage of each row:
+
+| read | result |
+|---|---|
+| jobs | 7 of 7 success: drama-backfill 12/12 steps, **verify 124 success + 2 skipped of 126**, patent-watch 11/11, push-lands 5/5, browser-gate 5/5, claim-sweep 11/11, weather-availability 6 success + 1 skipped of 7 |
+| the 2 skipped steps of `verify` | 60 `Keep the screenshot when the tints check fails` and 122 `Install Chromium did not succeed, so the steps that need a browser were skipped`: each runs only after a failure that did not happen |
+| steps 15, 16, 17, 61, 99, 114 | all six success |
+| step 15, self-test | log line 870, `68/68 checks passed` (the same line number as in the second proof) |
+| step 15, the real run | line 950, `checked 75 of 75 commands: 75 exited 0 with 0 launches; controls: 3 of 3 saw a launch; ... scanned 249 scripts: 14 of 14 lines that name the node options are on the list, 0 listed line(s) are gone`; line 951, `verdict: no browser-free self-test or declared read-only mode launches a browser`. No evidence block and no note: nothing failed, so the new printing stayed silent, as designed |
+| step 114 | log lines 6673 to 6728: 0 `serving` lines and 0 `EADDRINUSE` in its section, and `19/19 checks passed`. On a green run the earlier server answers the probe, so step 114 starts none |
+| server noise, whole `verify` log | `EADDRINUSE` 4 and ` serving ` 2, the same counts as run 47612010149 (`7acecb69`, green, built before this change): the new start added none. One comparison run |
+| annotations, 7 of 7 jobs, every message read | 9: seven Node.js 20 deprecation notices (one per job), one `verify` warning that no card on the slate names a real venue, and one failure-level annotation |
+| the failure-level annotation | `no malformed nested payloads` in `verify`. It is the output of a negative control (log lines 605 to 651, `Asserting the failure path still fails`: `drift-check.mjs` is run on a corrupted fixture and must reject it, and the step prints `Corrupted fixture correctly rejected.`). Run 47612010149 carries the same annotation, so it predates this change |
+
+The log line that holds the legacy prefix outside the runner's own group, endgroup and exit-status lines is line 650: the runner's rendering of that negative control's own `::error` annotation, not a raw print. The count of files that spell the prefix is 0 under `scripts/`, `.github/` and `src/` (and 0 outside `docs/` and `outbox/`), 14 inside those two, all older logs and prose.
+
 ## Adjacent, read and not changed (Rule 69)
 
 - `plainCommands` in `no-launch-check.mjs` prints up to 400 characters of the guard's stderr raw when `check-browser-gate.py` exits non-zero. It is outside `measure`, so the neutralizer does not reach it. Unmeasured: it needs the guard to fail and its error text to spell the prefix.
@@ -143,12 +163,13 @@ Fifteen checks, run one at a time (the no-launch run includes the timing-sensiti
 ## What is not established
 
 - **Why `mutation-lib.mjs --self-test` failed once on a runner.** It failed in run 47490937002 (the row above) and, on a different row, in run 47598415242 attempt 1 (`096efeea`, step 99, passed on re-run). 40 of 40 local repeats passed. The cause is not known. This change does not claim to fix it; it makes the next failure explain itself, because the failing row's detail line is now in the log.
+- **Whether the evidence block explains a real failure.** The only runs that printed it are the two proofs, with a row broken on purpose; the green main run printed none. Until a real step 15 failure prints one, that is unobserved in production.
 
 ## Not done
 
-- `mutation-lib.mjs`'s timing rows are not redesigned (real timers under CPU starvation). That waits for the evidence the next failure prints.
+- `mutation-lib.mjs`'s timing rows are not redesigned (real timers under CPU starvation). That waits for the evidence the next failure prints. The read is automated: scheduled task `trig_01RnoDSCWRRE2H9KfggnqwAP` (one shot, 2026-12-14 09:00Z) lists every verify run on `main` since `577d4585`, reads the evidence block and annotations of each failed one, names what step 114 did behind a red step, and repeats the repo-wide prefix count (0 outside `docs/` and `outbox/` today). It adds a finding to item 3 of `docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md` (BUILD-ON-A) and considers a repo-wide guard only if that count is above 0.
 - Servers started in a form the rule does not read (`npm run serve &`, `npx http-server`, a port in a variable) are not seen by it. None exists on the real tree today (11 steps name :8080, all read).
 
 ## HEAD progression
 
-`057b72dd` (origin/main when the second proof was built) -> proof branch `proof-verify-red-fix` (`e1348e33` the change before the neutralizer, `acdcf5c3` one operand broken) and proof branch `proof-verify-red-fix-2` (`3dc19879` the change as it lands, `2cea418a` one operand broken and the label hostile), both deleted after their runs were read -> the commit that carries this entry.
+`057b72dd` (origin/main when the second proof was built) -> proof branch `proof-verify-red-fix` (`e1348e33` the change before the neutralizer, `acdcf5c3` one operand broken) and proof branch `proof-verify-red-fix-2` (`3dc19879` the change as it lands, `2cea418a` one operand broken and the label hostile), both deleted after their runs were read (`delete-branches` run 47767535648) -> `577d4585` (the change and this record, pushed to `main` as one commit; `guards` and `verify` green) -> the commit that adds the section "Landed on main" above.
