@@ -280,7 +280,26 @@ export const runStepsOf = text => {
       }
       return null
     }
-    steps.push({ line: st.i + runAt + 1, name: keyValue('name'), shell: keyValue('shell'), timeoutMinutes: keyValue('timeout-minutes'), script })
+    // The step's `if:`, read whole: `keyValue` returns the indicator (`>-`, `|`) of a block scalar, and a condition read as `>-` carries no status function. A quoted or plain scalar on one line,
+    // a plain one that goes on to the next lines and a block scalar are all read to the end; comment lines inside it are not part of it. `null` for a step with no `if:`.
+    const conditionOf = () => {
+      for (let j = 0; j < seg.length; j++) {
+        const m = keyLine(j, 'if')
+        if (!(m && (j === 0 || m[1].length === keyIndent))) continue
+        const more = []
+        for (let k = j + 1; k < seg.length; k++) {
+          if (seg[k].trim() === '' || indentOf(seg[k]) > keyIndent) more.push(seg[k].trim())
+          else break
+        }
+        const rest = more.filter(l => l !== '' && !l.startsWith('#'))
+        const first = m[2].trim()
+        if (/^[|>][+-]?\s*(#.*)?$/.test(first)) return rest.join(' ')
+        const quoted = /^(["'])(.*)\1\s*(#.*)?$/.exec(first)
+        return [quoted ? quoted[2] : first.replace(/\s+#.*$/, ''), ...rest].join(' ')
+      }
+      return null
+    }
+    steps.push({ line: st.i + runAt + 1, name: keyValue('name'), shell: keyValue('shell'), timeoutMinutes: keyValue('timeout-minutes'), condition: conditionOf(), script })
   })
   return steps
 }
@@ -378,9 +397,9 @@ export const browserInstallOf = (step, { composite = false } = {}) => {
   return { viaApt, bound: okStep ? 'step' : okPrefix ? 'timeout' : null, seconds: okStep ? stepMinutes : okPrefix ? prefix : null }
 }
 
-export const installAudit = (root = '.') => {
-  const wfDir = `${root}/${WORKFLOWS}`
-  const files = readdirSync(wfDir).filter(f => /\.ya?ml$/.test(f)).map(f => ({ path: `${WORKFLOWS}/${f}`, composite: false }))
+/** The files whose run steps the audits below read: every workflow, and every composite action under .github/actions at any depth. `composite` marks the files whose steps cannot carry `timeout-minutes`. */
+export const stepFilesOf = (root = '.') => {
+  const files = readdirSync(`${root}/${WORKFLOWS}`).filter(f => /\.ya?ml$/.test(f)).map(f => ({ path: `${WORKFLOWS}/${f}`, composite: false }))
   const walk = dir => {
     if (!existsSync(`${root}/${dir}`)) return
     for (const e of readdirSync(`${root}/${dir}`, { withFileTypes: true })) {
@@ -389,6 +408,11 @@ export const installAudit = (root = '.') => {
     }
   }
   walk('.github/actions')
+  return files
+}
+
+export const installAudit = (root = '.') => {
+  const files = stepFilesOf(root)
   let steps = 0
   const installs = []
   const missed = []
@@ -403,6 +427,53 @@ export const installAudit = (root = '.') => {
     if (wanted !== here.length) missed.push(`${path}: ${wanted} install command(s) in the text, ${here.length} read as steps`)
   }
   return { files: files.length, steps, installs, missed }
+}
+
+/**
+ * A STEP THAT CAN RUN AFTER A FAILURE STARTS THE SERVER IT WAITS ON.
+ *
+ * On 2026-12-05 `Render check against the LIVE slate` was red in verify run 47490937002 for a reason that was not its own. It carries `if: "!cancelled() && ..."` on purpose: it is a
+ * report, and a report runs even when a sibling report is red (the block above `Every gate row has teeth` in verify.yml says why). It waited on :8080 and started no server, because
+ * the steps that start one are skipped after any failure, and step 15 (the no-launch check) had failed. Two red steps for one cause, and the second one said ERR_CONNECTION_REFUSED.
+ * Nothing read the pairing: the `if` is on one line and the wait loop on another, and each is right alone.
+ *
+ * `undefined` for a step that does not name a server on :8080 in its code (comments and heredocs are not code: `shellViews`). Otherwise `{ afterFailure, starts, waits }`:
+ * `afterFailure` if its `if` carries `always()`, `failure()` or `cancelled()` (`!cancelled()` is the usual form; a step with none runs only after every step before it succeeded, and the
+ * servers those start are up), `starts` if the code starts `scripts/serve.mjs` in the background (the command ends in a lone `&`, so `&&`, `;` and a bare `2>&1` are not a start: a server in
+ * the foreground never returns), and `waits` if the port is named again AFTER that start (a start nothing waits on is a race, and a wait that comes first is not one). `serverProblem` is the
+ * one definition of what is refused: a step that can run after a failure and does not both start and wait.
+ *
+ * NOT READ, said here so the silence is not read as more than it is. A server started another way (`npm run serve &`, `npx http-server`) is not a start: use the convention or extend this.
+ * A port held in a variable (`localhost:${PORT}`) or any port but 8080 is not named. A step that needs the server without naming the port (it reaches a script that does) is not seen:
+ * measured 2026-12-07, 14 steps that can run after a failure reach a script whose text says :8080 and 3 name it themselves; the other 11 are five deployed-page checks (a workers.dev URL),
+ * a verdict reader (it reads files) and five row or mutation scripts that quote command lines (read by name and command, not run without a server). A QUOTED string that spells a start counts as one.
+ */
+const SERVER_PORT = /(?:localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\]):8080\b/g
+const STATUS_FUNCTION = /\b(?:always|failure|cancelled)\s*\(\s*\)/i
+export const serverGuardOf = step => {
+  const { code } = shellViews(step.script)
+  const named = [...code.matchAll(SERVER_PORT)]
+  if (named.length === 0) return undefined
+  // a redirection's `&` (2>&1, &>, >&2) is not a background `&`; same-length blanks keep the indices of `code`
+  const start = /\bscripts\/serve\.mjs\b[^\n;&|]*&(?!&)/.exec(code.replace(/\d*[<>]&[\d-]*|&>>?/g, m => ' '.repeat(m.length)))
+  return { afterFailure: STATUS_FUNCTION.test(step.condition ?? ''), starts: start !== null, waits: start !== null && named.some(n => n.index > start.index + start[0].length) }
+}
+export const serverProblem = g => g !== undefined && g.afterFailure && !(g.starts && g.waits)
+
+export const serverAudit = (root = '.') => {
+  const files = stepFilesOf(root)
+  let steps = 0
+  const named = []
+  for (const { path } of files) {
+    const read = runStepsOf(readFileSync(`${root}/${path}`, 'utf8'))
+    steps += read.length
+    for (const st of read) {
+      const g = serverGuardOf(st)
+      if (g !== undefined) named.push({ at: `${path}:${st.line}${st.name ? `  ${st.name}` : ''}`, condition: st.condition, ...g })
+    }
+  }
+  const after = named.filter(n => n.afterFailure)
+  return { files: files.length, steps, named, after, problems: after.filter(serverProblem) }
 }
 
 const audit = () => {
@@ -478,6 +549,14 @@ check('no `playwright install` command goes through apt (no --with-deps, no inst
   `${viaApt.length} step(s): apt is what stalled for ten minutes on 2026-11-11 when the Ubuntu mirrors did not resolve. Run \`npx playwright install chromium\`; the runner image already has the libraries:\n      → ${viaApt.map(i => i.at).join('\n      → ')}`)
 check(`every playwright install command is bounded: timeout-minutes on the step, or a timeout prefix, of at most ${MAX_INSTALL_SECONDS / 60} minutes`, unbounded.length === 0,
   `${unbounded.length} step(s) wait as long as the job lets them. A workflow step takes \`timeout-minutes: 3\`; a composite action's step cannot, so it runs \`timeout 180 npx playwright install chromium\`:\n      → ${unbounded.map(i => i.at).join('\n      → ')}`)
+
+// A step that can run after a failure starts the server it waits on (2026-12-07, verify run 47490937002). The denominators print where the result is read (Rule 91).
+const srv = serverAudit()
+console.log(`Read ${srv.steps} run steps in ${srv.files} files (workflows and composite actions); ${srv.named.length} name a server on :8080; ${srv.after.length} of those can run after a failure (${srv.after.length - srv.problems.length} start their own server and wait on it, ${srv.problems.length} do not)\n`)
+check('the server audit found steps that wait on :8080 after a failure, so it is not vacuous', srv.after.length > 0,
+  `${srv.steps} run steps read, ${srv.named.length} name a server on :8080, none can run after a failure: the reader does not see the \`if\`, or the steps were removed`)
+check('every step that can run after a failure and waits on :8080 starts its own server and waits on it', srv.problems.length === 0,
+  `${srv.problems.length} step(s). The steps that start a server are skipped after any failure, so a red step before one of these turns it red too, with ERR_CONNECTION_REFUSED, and the log shows two failures for one cause (verify run 47490937002). Start it in the step, as open-meteo-egress-probe.yml does, and wait for it: \`curl -sf -o /dev/null http://localhost:8080/ || { node scripts/serve.mjs & }\`:\n      → ${srv.problems.map(p => `${p.at}  (if: ${p.condition}; ${p.starts ? 'starts a server but names the port nowhere after it' : 'starts none'})`).join('\n      → ')}`)
 
 // A guard shown only to pass is half-tested. This replays the exact historical
 // mistake against the real detector: a job with no build step that runs the
@@ -745,11 +824,11 @@ check('install: the duration units are seconds, minutes, hours and days, and a d
 check('install: timeout-minutes must be a whole number: 3.5 is not a bound (GitHub: fractional values are not supported), 5 is, 6 is not',
   ins('- name: i', '  timeout-minutes: 3.5', I)?.bound === null && ins('- name: i', '  timeout-minutes: 5', I)?.bound === 'step' && ins('- name: i', '  timeout-minutes: 6', I)?.bound === null,
   'a fractional step timeout counted as a bound')
-const treeOf = files => {
+const treeOf = (files, auditOf = installAudit) => {
   const root = mkdtempSync(join(tmpdir(), 'wfcheck-'))
   mkdirSync(`${root}/.github/workflows`, { recursive: true })
   for (const [path, text] of Object.entries(files)) { mkdirSync(join(root, path, '..'), { recursive: true }); writeFileSync(join(root, path), text) }
-  const out = installAudit(root)
+  const out = auditOf(root)
   rmSync(root, { recursive: true, force: true })
   return out
 }
@@ -779,6 +858,62 @@ check('install: an install command the step reader cannot see is reported, not s
   treeMissed.installs.length === 0 && treeMissed.missed.length === 1, JSON.stringify(treeMissed))
 check('install: a comment that mentions an install is not counted as a missed one',
   treeOf({ '.github/workflows/a.yml': ['# run npx playwright install chromium here', ...okWf.split('\n')].join('\n') }).missed.length === 0, 'a comment line was counted as an install command')
+
+// --- a step that can run after a failure starts the server it waits on: each clause, with the reading that must hold (the strings use no template literal, so `${{ always() }}` stays text) ---
+const bodyOf = (...lines) => lines.map(l => '    ' + l)
+const stepIf = (cond, ...body) => ['- name: s', ...(cond === null ? [] : [`  if: ${cond}`]), '  run: |', ...bodyOf(...body)]
+const guardOf = (...lines) => serverGuardOf(runStepsOf(wf(...lines))[0])
+const problemOf = (cond, ...body) => serverProblem(guardOf(...stepIf(cond, ...body)))
+const AFTER = '"!cancelled() && steps.build.outcome == \'success\'"' // the `if` of the step that failed on 2026-12-05
+const WAIT = ['for i in $(seq 1 20); do', '  curl -sf -o /dev/null http://localhost:8080/ && break', '  sleep 1', 'done']
+check('server: the step that failed on 2026-12-05 (an if with !cancelled(), a wait on :8080, no server) is refused; a server started before the wait is not (plain, || { ... & }, a redirect, &>, an environment prefix)',
+  problemOf(AFTER, ...WAIT, 'npm run check:live') === true
+    && ['node scripts/serve.mjs &', 'curl -sf -o /dev/null http://localhost:8080/ || { node scripts/serve.mjs & }', 'node scripts/serve.mjs > /tmp/s.log 2>&1 &', 'node scripts/serve.mjs &>/dev/null &', 'PORT=8080 node scripts/serve.mjs &']
+      .every(start => problemOf(AFTER, start, ...WAIT, 'npm run check:live') === false),
+  'the refused shape passed, or a start that is a start was refused')
+check('server: always(), failure(), !cancelled(), ${{ always() }}, a status function after an && and ALWAYS() (the check does not depend on the case of the name) put a step after a failure; success(), no if, a comparison of an outcome and an output that is merely named always do not',
+  ['always()', 'failure()', '"!cancelled()"', '${{ always() }}', '"steps.chromium.outcome == \'success\' && always()"', 'ALWAYS()'].every(c => problemOf(c, ...WAIT) === true)
+    && ['success()', null, '"steps.chromium.outcome == \'success\'"', '"steps.x.outputs.always == \'y\'"'].every(c => guardOf(...stepIf(c, ...WAIT)).afterFailure === false)
+    && problemOf(null, ...WAIT) === false && problemOf('success()', ...WAIT) === false,
+  'a condition was read as after-a-failure that is not, or one that is was not read')
+const blockIf = ['- name: s', '  if: >-', '    steps.build.outcome == \'success\' &&', '    !cancelled()', '  run: |', ...bodyOf(...WAIT)]
+check('server: an `if: >-` block scalar is read whole (a status function on its second line counts), and the plain and quoted forms keep their text',
+  serverProblem(guardOf(...blockIf)) === true && runStepsOf(wf(...blockIf))[0].condition === "steps.build.outcome == 'success' && !cancelled()"
+    && serverProblem(guardOf('- name: s', '  if: >-', '    steps.build.outcome == \'success\'', '  run: |', ...bodyOf(...WAIT))) === false,
+  JSON.stringify(runStepsOf(wf(...blockIf))[0].condition))
+const cond = (...lines) => runStepsOf(wf(...lines))[0].condition
+check('server: the step reader returns the if: whole: double-quoted, single-quoted, plain with a trailing comment, as the first key of the step, null when absent, and null for a with: input named if',
+  cond('- name: s', '  if: "!cancelled() && a == \'b\'"', '  run: echo') === "!cancelled() && a == 'b'"
+    && cond('- name: s', "  if: 'always()'", '  run: echo') === 'always()'
+    && cond('- name: s', '  if: failure() # report it', '  run: echo') === 'failure()'
+    && cond('- if: always()', '  name: s', '  run: echo') === 'always()'
+    && cond('- name: s', '  run: echo') === null
+    && cond('- name: s', '  with:', '    if: always()', '  run: echo') === null,
+  'the if: of a step was read wrongly')
+check('server: a comment that spells a start is not a start, a heredoc that spells one is not, and a comment that names :8080 does not make a step subject',
+  problemOf(AFTER, '# node scripts/serve.mjs &', ...WAIT) === true
+    && problemOf(AFTER, 'cat > note.txt <<EOF', 'node scripts/serve.mjs &', 'EOF', ...WAIT) === true
+    && guardOf(...stepIf(AFTER, '# waits on http://localhost:8080/', 'npm run check:live')) === undefined,
+  'a comment or a heredoc passed for a start, or for a use of the port')
+check('server: a start that is not in the background is not a start (&&, ;, a pipe, a redirect that ends in 2>&1): the step would wait on a server that never returns or never ran',
+  ['node scripts/serve.mjs && npm run check:live', 'node scripts/serve.mjs; npm run check:live', 'node scripts/serve.mjs 2>&1', 'node scripts/serve.mjs | cat'].every(s => problemOf(AFTER, s, ...WAIT) === true),
+  'a start in the foreground was read as a start')
+check('server: a start AFTER the last wait is not a start, and neither is one that only names the port inside its own arguments (nothing waits for the server it starts)',
+  problemOf(AFTER, ...WAIT, 'node scripts/serve.mjs &', 'npm run check:live') === true
+    && problemOf(AFTER, 'node scripts/serve.mjs --origin http://localhost:8080 &', 'npm run check:live') === true
+    && problemOf(AFTER, 'node scripts/serve.mjs &', ...WAIT, 'npm run check:live') === false,
+  'a start with no wait after it passed, or a start followed by a wait did not')
+check('server: 127.0.0.1, 0.0.0.0 and [::1] name the same server as localhost; another port, and a port that merely begins with 8080, do not',
+  ['http://127.0.0.1:8080/', 'http://0.0.0.0:8080/', 'http://[::1]:8080/', 'http://localhost:8080'].every(u => problemOf('always()', `curl -sf ${u}`) === true)
+    && guardOf(...stepIf('always()', 'curl -sf http://localhost:8081/')) === undefined && guardOf(...stepIf('always()', 'curl -sf http://localhost:80800/')) === undefined,
+  'a host or a port was read wrongly')
+const treeSrv = treeOf({
+  '.github/workflows/a.yml': wf('- name: bad', '  if: always()', '  run: |', ...bodyOf(...WAIT)),
+  '.github/actions/s/action.yml': act('- name: ok', '  if: always()', '  shell: bash', '  run: |', ...bodyOf('node scripts/serve.mjs &', ...WAIT)),
+}, serverAudit)
+check('server: the audit reads workflows and composite actions: both steps name :8080 and can run after a failure, the one with a start is clean and the one without is the problem, named with its file and line',
+  treeSrv.files === 2 && treeSrv.steps === 2 && treeSrv.named.length === 2 && treeSrv.after.length === 2 && treeSrv.problems.length === 1 && /^\.github\/workflows\/a\.yml:\d+  bad$/.test(treeSrv.problems[0].at),
+  JSON.stringify(treeSrv))
 
 finish(summarize())
 

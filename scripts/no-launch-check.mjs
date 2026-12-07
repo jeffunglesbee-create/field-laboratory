@@ -51,6 +51,16 @@ export const MIN_COMMANDS = 20     // coverage is not vacuous: an emitter that b
 /** How many commands the guard's list holds today (`python3 scripts/check-browser-gate.py --plain-commands`, 2026-11-27: 75 with `live-now-deployed-probe.mjs --self-test`; 2026-11-26: 74 with `feature-census.mjs --self-test`; 2026-11-22: 73 with `epl-alias-coverage-check.mjs --self-test`; 2026-11-22: 72 with `check-same-fixture.mjs --self-test`; 2026-11-18: 71 with `weather-availability.mjs --self-test`). The list is the denominator of the verdict, so it is pinned: a command that drops out
  *  of it is a command no longer measured, and a floor of 20 read that as green. Change this number WITH the step that adds or removes a browser-free self-test or read-only mode. */
 export const EXPECTED_COMMANDS = 75
+/** How much of a command's output is kept, from its end, to say why it did not complete: the last KEPT characters. The sentence in the verdict holds 120 of the LAST LINE, and that is all the log kept of a failing self-test on 2026-12-05
+ *  (verify run 47490937002: `mutation-lib.mjs --self-test` failed a row, the last line was its `::error` annotation, and the detail that names what the row measured was after the 120th character). */
+export const KEPT = 4000
+/** THE RUNNER'S OTHER COMMAND PREFIX. A line of a step's output that STARTS with `::` is a workflow command (the `| ` before each line of the evidence defeats that one: a `| ::error` line raised nothing), and a line that holds the LEGACY
+ *  prefix (two hash signs and an opening bracket) ANYWHERE is one too: the runner drops what comes before it and runs the rest as the command. Measured on verify run 47760883953 (2026-12-07): a label of this check's own self-test
+ *  spelled it mid-line, and the log showed it as an error annotation with its first half gone; the `| ` prefix did not help. EVERYTHING THIS CHECK PRINTS goes through `inert`, which puts a backslash between the hashes and the
+ *  bracket, so no printed line holds the prefix: the sentence that names a failing command (it holds 120 characters of ITS last line), the evidence (its output) and every other line `measure` says.
+ *  THE PREFIX IS BUILT, NEVER WRITTEN: a line of this file that spelled it would be a command when something printed it, which is how that label went wrong, and the self-test refuses a source that spells it. */
+export const MARKER = '##' + '['
+export const inert = s => String(s).replaceAll(MARKER, '##\\[')
 
 const TRAP_BODY = `const trap = what => async () => { require('node:fs').appendFileSync(process.env.LAUNCH_LOG, what + '\\n'); throw new Error('launch trapped: ' + what) }
 const type = n => ({ launch: trap(n + '.launch'), launchServer: trap(n + '.launchServer'), launchPersistentContext: trap(n + '.launchPersistentContext'), connect: trap(n + '.connect'), connectOverCDP: trap(n + '.connectOverCDP'), executablePath: () => '/nonexistent' })
@@ -96,12 +106,13 @@ export function runTrapped(cmd, trap, id, cwd = ROOT, timeoutMs = 240000) {
   return new Promise(resolve => {
     const child = spawn(cmd[0], cmd.slice(1), { cwd, env: { ...process.env, ...trap.env, LAUNCH_LOG: log }, stdio: ['ignore', 'pipe', 'pipe'] })
     let out = ''
-    child.stdout.on('data', d => { out = (out + d).slice(-4000) })
-    child.stderr.on('data', d => { out = (out + d).slice(-4000) })
+    let printed = 0
+    child.stdout.on('data', d => { printed += String(d).length; out = (out + d).slice(-KEPT) })
+    child.stderr.on('data', d => { printed += String(d).length; out = (out + d).slice(-KEPT) })
     const timer = setTimeout(() => child.kill('SIGKILL'), timeoutMs)
     child.on('close', (exit, signal) => {
       clearTimeout(timer)
-      resolve({ cmd, exit, signal, launches: readFileSync(log, 'utf8').split('\n').filter(Boolean), last: out.trim().split('\n').pop() ?? '', seconds: (Date.now() - started) / 1000 })
+      resolve({ cmd, exit, signal, launches: readFileSync(log, 'utf8').split('\n').filter(Boolean), last: out.trim().split('\n').pop() ?? '', tail: out.trim(), printed, kept: out.length, seconds: (Date.now() - started) / 1000 })
     })
   })
 }
@@ -193,17 +204,31 @@ export const scanDetail = (scan, minFiles = 50, minLines = 10) => [...scan.offen
 /** The real-scan check's two arguments, `[passed, detail]`, in one place so the self-test can read exactly what the check is given: clean means no offender, no stale entry, and a scan that read at least `minFiles` scripts and `minLines` lines. */
 export const scanCheckOf = (scan, minFiles = 50, minLines = 10) => [scan.offenders.length === 0 && scan.stale.length === 0 && scan.files >= minFiles && scan.lines >= minLines, scanDetail(scan, minFiles, minLines)]
 
+/** What a command that did not complete printed, as lines to print under the verdict's sentence: a header that names the command, how it ended and how much of its output this is, then the output as it was kept (its last KEPT
+ *  characters), each line behind `| `. THE PREFIX IS NOT DECORATION: the output of a check that fails carries its own `::error title=...::detail` lines (scripts/checks.mjs `annotationsFor`), and a line that STARTS with `::` is a workflow
+ *  command to the runner, which would raise it again as an annotation of THIS step. The sentence above keeps 120 characters of the last line, which is where that detail begins (verify run 47490937002, 2026-12-05). A result
+ *  with no `tail` (one built by hand) has nothing to show, and says so. */
+export const evidenceOf = r => {
+  const tail = r.tail ?? ''
+  const how = r.printed > r.kept ? `the last ${tail.length} of ${r.printed} characters` : `all of it, ${tail.length} characters` // `kept` is what the window held before trim(): a trailing newline is printed and not dropped
+  return [`what \`${r.cmd.join(' ')}\` printed (exit ${r.exit}${r.signal ? `, ${r.signal}` : ''}; ${how}):`, ...(tail === '' ? ['| (nothing)'] : tail.split('\n').map(l => `| ${l}`))]
+}
+
 /** The verdict from the measurements: ok only when every command is clean (isClean), every control saw a launch, the list was not vacuous and (when a count is pinned) is the pinned size, and (when it was scanned)
  *  every line of scripts/ that names the node options is on the list and every listed line is still there. */
 export function verdictOf(results, controls, minCommands = MIN_COMMANDS, scan = null, expected = null) {
   const problems = []
+  const evidence = [] // what each command that did not complete printed (evidenceOf), in the order of the problems that name them
   if (results.length < minCommands) problems.push(`only ${results.length} command(s) were measured, fewer than the ${minCommands} this check expects: the list is not trustworthy`)
   if (expected !== null && results.length !== expected) problems.push(`the guard listed ${results.length} command(s) and this check pins ${expected} (EXPECTED_COMMANDS): a command that drops out of the list is no longer measured, one that joins it is not yet pinned; change the pin with the step that changed the list`)
   const blind = controls.filter(c => c.launches.length === 0)
   if (blind.length) problems.push(`the instrument cannot see a launch: ${blind.map(c => c.name).join(', ')} left no line in the log (NOT ESTABLISHED)`)
   for (const r of results.filter(x => !isClean(x))) {
     if (r.launches.length) problems.push(`\`${r.cmd.join(' ')}\` attempted a browser launch (${[...new Set(r.launches)].join(', ')})`)
-    else problems.push(`\`${r.cmd.join(' ')}\` did not complete (exit ${r.exit}${r.signal ? `, ${r.signal}` : ''}: ${r.last.slice(0, 120)}), so it is not established that it launches nothing`)
+    else {
+      problems.push(`\`${r.cmd.join(' ')}\` did not complete (exit ${r.exit}${r.signal ? `, ${r.signal}` : ''}: ${r.last.slice(0, 120)}), so it is not established that it launches nothing`)
+      evidence.push(...evidenceOf(r))
+    }
   }
   for (const o of scan?.offenders ?? []) problems.push(offenderProblem(o))
   for (const t of scan?.stale ?? []) problems.push(staleProblem(t))
@@ -211,7 +236,7 @@ export function verdictOf(results, controls, minCommands = MIN_COMMANDS, scan = 
   const line = `checked ${results.length} of ${results.length} commands: ${clean} exited 0 with 0 launches; controls: ${controls.length - blind.length} of ${controls.length} saw a launch`
     + (expected !== null ? `; the guard's list is the pinned ${expected}` : '')
     + (scan ? `; scanned ${scan.files} scripts: ${scan.lines - scan.offenders.length} of ${scan.lines} lines that name the node options are on the list, ${scan.stale.length} listed line(s) are gone (.mjs/.cjs/.js under scripts/, this file and .py/.sh excepted)` : '')
-  return { ok: problems.length === 0, problems, line }
+  return { ok: problems.length === 0, problems, line, evidence }
 }
 
 const LAUNCH_ESM = `import { chromium } from 'playwright'\nconst b = await chromium.launch()\nawait b.close()\n`
@@ -237,7 +262,10 @@ function plainCommands() {
 }
 
 /** The whole measurement over `cmds` ([{ cmd, why }]): the controls first, then every command through the same runner, and the verdict. Prints through `say`; returns the exit status main() uses. */
-export async function measure({ cmds, trap, dir, width, floor = MIN_COMMANDS, expected = null, cwd = ROOT, scan = null, say = console.log }) {
+export async function measure({ cmds, trap, dir, width, floor = MIN_COMMANDS, expected = null, cwd = ROOT, scan = null, say: emit = console.log }) {
+  // THE ONE PLACE A LINE LEAVES THIS FUNCTION: `say` neutralizes the runner's legacy command prefix (see MARKER) and counts what it changed, so the note below can say that the evidence was altered and by how much.
+  let neutralized = 0
+  const say = l => { const s = inert(l); if (s !== String(l)) neutralized += String(l).split(MARKER).length - 1; emit(s) }
   const controls = await runControls(join(dir, 'controls'), trap)
   for (const c of controls) say(`  control ${c.launches.length ? 'LAUNCHED' : 'NOT SEEN '}  ${c.name}  (${c.launches.length} line(s): ${[...new Set(c.launches)].join(', ') || 'none'})`)
   // The commands that start many processes of their own and wait on timings run first and alone; the rest run a few at a time.
@@ -249,6 +277,8 @@ export async function measure({ cmds, trap, dir, width, floor = MIN_COMMANDS, ex
   results.push(...rest)
   const v = verdictOf(results, controls, floor, scan, expected)
   for (const p of v.problems) say(`FAIL: ${p}`)
+  for (const l of v.evidence) say(l)
+  if (neutralized > 0) say(`note: ${neutralized} place(s) in the lines above held the runner's legacy command prefix (two hash signs and an opening bracket); each is printed with a backslash after the hashes (${inert(MARKER)}) so the runner does not take the line for a command`)
   say(`\n${v.line}`)
   say(v.ok ? 'verdict: no browser-free self-test or declared read-only mode launches a browser' : 'verdict: NOT ESTABLISHED OR VIOLATED')
   return { exit: v.ok ? 0 : 1, v, results, controls }
@@ -591,6 +621,67 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
       labelOf('lbl-kill.mjs') === 'PROBLEM' && /exit null/.test(printed.find(l => l.includes('lbl-kill.mjs')) ?? '') && labelOf('lbl-launch.mjs') === 'PROBLEM' && labelOf('lbl-ok.mjs') === 'ok'
         && labelled.results.every(r => labelOf(r.cmd[1].split('/').pop()) === (isClean(r) ? 'ok' : 'PROBLEM')) && labelled.results.length === 3 && labelled.exit === 1, JSON.stringify(printed))
     check('THE FLOOR OF THE GUARD\'S LIST (MIN_COMMANDS, 20) is what measure() asks by default: one clean command is not enough, whatever it measured', floored.exit === 1 && /fewer than the 20/.test(floored.v.problems[0]) && MIN_COMMANDS === 20, JSON.stringify(floored.v.problems))
+
+    // WHAT A COMMAND THAT DID NOT COMPLETE PRINTED IS PRINTED, NOT ONLY THE FIRST 120 CHARACTERS OF ITS LAST LINE (2026-12-07; verify run 47490937002 could not be explained from its log: the sentence cut a failing self-test's
+    // closing `::error` annotation before the detail that names what the row measured). Seven commands go through measure()'s own output, one for each way a command ends: a failing check whose output ends in an annotation
+    // longer than the sentence keeps, one killed before it printed anything, one that launches, one that is clean, one that printed more than is kept, one whose output is made of workflow commands and one that crashed (stderr).
+    // THE MARKERS ARE LITERAL, so a mutation of the window, of the prefix or of the print moves a marker out of the output and not out of the expectation.
+    const failText = [...Array.from({ length: 6 }, (_, i) => `PASS  row ${i}`), 'FAIL  a double cycle is waited out', '      → {"ok":true,"cycles":1,"MARK-DETAIL-EARLY":1}', ...Array.from({ length: 6 }, (_, i) => `PASS  row ${i + 6}`),
+      '1 of 13 checks failed', `::error title=a double cycle%2C and the digest::${'q'.repeat(300)}MARK-DETAIL-LATE`].join('\n')
+    const longText = Array.from({ length: 120 }, (_, i) => `${i === 0 ? 'MARK-HEAD' : i === 119 ? 'MARK-TAIL' : 'filler'} line ${i} ${'.'.repeat(60)}`).join('\n') // about 9 000 characters, more than KEPT
+    // THE HOSTILE LINES ARE BUILT FROM MARKER, never written (see MARKER): the last line holds the legacy prefix twice, mid-line, so it is in the sentence (which keeps 120 characters of it) as well as in the block.
+    const midLine = `text before ${MARKER}error]MID-LINE and ${MARKER}warning]TWICE`
+    const cmdText = ['plain', '::error title=x::y', '::add-mask::z', '::stop-commands::tok', `${MARKER}error]AT-THE-START`, '  ::warning::indented', midLine].join('\n')
+    const evOut = []
+    const evRun = await measure({ cmds: [
+      ['ev-fail', `process.stdout.write(${JSON.stringify(`${failText}\n`)})\nprocess.exitCode = 1\n`],
+      ['ev-kill', `process.kill(process.pid, 'SIGKILL')\n`],
+      ['ev-launch', `import { chromium } from 'playwright'\ntry { await chromium.launch() } catch {}\nconsole.log('a launch')\n`],
+      ['ev-ok', `console.log('a clean command')\n`],
+      ['ev-long', `process.stdout.write(${JSON.stringify(`${longText}\n`)})\nprocess.exitCode = 1\n`],
+      ['ev-cmds', `process.stdout.write(${JSON.stringify(`${cmdText}\n`)})\nprocess.exitCode = 1\n`],
+      ['ev-throw', `throw new Error('MARK-STDERR-THROW')\n`],
+    ].map(([n, src]) => ({ cmd: [process.execPath, put(`${n}.mjs`, src)], why: 'self-test' })), trap: trap2, dir: join(dir, 'evidence'), width: 1, floor: 1, say: l => evOut.push(l) })
+    const evLines = evOut.join('\n').split('\n')
+    const evHead = n => evLines.findIndex(l => new RegExp(`^what \`.*${n}\\.mjs\` printed `).test(l))
+    const evBlock = n => { const b = []; for (let k = evHead(n) + 1; k > 0 && k < evLines.length && evLines[k].startsWith('| '); k++) b.push(evLines[k]); return b }
+    const iSentence = evLines.findIndex(l => /^FAIL: `.*ev-fail\.mjs` did not complete \(exit 1: /.test(l)), iEnd = evLines.findIndex(l => /^checked 7 of 7 commands/.test(l))
+    check('A COMMAND THAT DID NOT COMPLETE IS PRINTED WHOLE UNDER ITS SENTENCE: the header, then its output line for line behind `| `, come after the sentence and before the closing count, and the row detail and the annotation that closes it are in the block',
+      iSentence >= 0 && evHead('ev-fail') > iSentence && iEnd > evHead('ev-fail') && /^what `.*ev-fail\.mjs` printed \(exit 1; all of it, \d+ characters\):$/.test(evLines[evHead('ev-fail')])
+        && JSON.stringify(evBlock('ev-fail')) === JSON.stringify(failText.split('\n').map(l => `| ${l}`)) && evBlock('ev-fail').join('\n').includes('MARK-DETAIL-EARLY') && evBlock('ev-fail').join('\n').includes('MARK-DETAIL-LATE'),
+      JSON.stringify({ iSentence, iHead: evHead('ev-fail'), iEnd, block: evBlock('ev-fail') }).slice(0, 700))
+    check('...A COMMAND THAT ENDED ANOTHER WAY IS TOLD APART: the killed one prints a header with its signal and `| (nothing)`; the one that launches (its sentence names the launch) and the clean one print no evidence; five headers in all',
+      /^what `.*ev-kill\.mjs` printed \(exit null, SIGKILL; all of it, 0 characters\):$/.test(evLines[evHead('ev-kill')] ?? '') && JSON.stringify(evBlock('ev-kill')) === '["| (nothing)"]'
+        && evHead('ev-launch') === -1 && evHead('ev-ok') === -1 && evLines.filter(l => /^what `/.test(l)).length === 5 && evRun.exit === 1,
+      JSON.stringify(evLines.filter(l => /^what `/.test(l))))
+    check('...A COMMAND THAT CRASHED SHOWS ITS STDERR: the exception an uncaught throw prints is in the block (both streams are kept)',
+      /^what `.*ev-throw\.mjs` printed \(exit 1; all of it, \d+ characters\):$/.test(evLines[evHead('ev-throw')] ?? '') && evBlock('ev-throw').join('\n').includes('MARK-STDERR-THROW'), JSON.stringify(evBlock('ev-throw')).slice(0, 400))
+    const longHead = evLines[evHead('ev-long')] ?? ''
+    const longM = /\(exit 1; the last (\d+) of (\d+) characters\):$/.exec(longHead)
+    const longBlock = evBlock('ev-long').join('\n')
+    check('...WHEN IT PRINTED MORE THAN IS KEPT, the header says how much of it this is (the last N of the total) and the block is the END of the output: its last line is there and its first is not',
+      longM !== null && Number(longM[1]) <= KEPT && Number(longM[1]) >= KEPT - 200 && Number(longM[2]) === longText.length + 1 && longText.length + 1 > KEPT && longBlock.includes('MARK-TAIL') && !longBlock.includes('MARK-HEAD'), longHead)
+    check('NO PRINTED LINE IS A WORKFLOW COMMAND: output made of error, add-mask, stop-commands and an indented warning command lines, and of lines that hold the legacy command prefix at their start and in their middle, is printed behind `| `, and no line of the run starts with `::` or holds the prefix (the runner would raise or obey it as this step\'s own)',
+      evLines.every(l => !/^\s*::/.test(l) && !l.includes(MARKER)) && ['| plain', '| ::error title=x::y', '| ::add-mask::z', '| ::stop-commands::tok', '| ##\\[error]AT-THE-START', '|   ::warning::indented', '| text before ##\\[error]MID-LINE and ##\\[warning]TWICE'].every(l => evBlock('ev-cmds').includes(l)),
+      JSON.stringify({ commandLines: evLines.filter(l => /^\s*::/.test(l)), prefixLines: evLines.filter(l => l.includes(MARKER)).length, block: evBlock('ev-cmds') }))
+    const cmdsSentence = evLines.find(l => /^FAIL: `.*ev-cmds\.mjs` did not complete \(exit 1: /.test(l)) ?? ''
+    check('...THE SENTENCE THAT NAMES THE COMMAND IS NEUTRALIZED TOO (it holds 120 characters of the last line): the prefix in it is printed with a backslash, and the text around it is as the command printed it',
+      cmdsSentence.includes('(exit 1: text before ##\\[error]MID-LINE and ##\\[warning]TWICE), so it is not established that it launches nothing'), cmdsSentence)
+    const notes = evLines.filter(l => /^note: /.test(l)), others = evLines.filter(l => !/^note: /.test(l)).join('\n')
+    const noteN = /^note: (\d+) place\(s\) in the lines above held the runner's legacy command prefix/.exec(notes[0] ?? '')
+    check('...AND THE ALTERATION IS SAID, once, with its count: five places held the prefix (two in the sentence, three in the block), five are printed with a backslash, and a run that had none (the labels run above) prints no note',
+      notes.length === 1 && noteN !== null && Number(noteN[1]) === 5 && others.split('##\\[').length - 1 === 5 && !printed.some(l => /^note: /.test(l)), JSON.stringify({ notes, occurrences: others.split('##\\[').length - 1, labelsRunNotes: printed.filter(l => /^note: /.test(l)) }))
+    const hostileIn = ['a ', MARKER, 'error]b ', MARKER, 'warning]c'].join(''), hashes = `#${MARKER}x`
+    check('`inert` PUTS A BACKSLASH BETWEEN THE HASHES AND THE BRACKET, EVERYWHERE THE PREFIX OCCURS, AND TOUCHES NOTHING ELSE: two in one line, a prefix that follows a third hash, text that only looks like it, a non-string; a second pass changes nothing',
+      MARKER === ['#', '#', '['].join('') && inert(hostileIn) === 'a ##\\[error]b ##\\[warning]c' && inert(hashes) === '###\\[x' && inert('## [ ]  #[ [## :: ##\\[') === '## [ ]  #[ [## :: ##\\[' && inert(12) === '12'
+        && [hostileIn, hashes].every(s => inert(inert(s)) === inert(s) && !inert(s).includes(MARKER)), JSON.stringify([MARKER, inert(hostileIn), inert(hashes)]))
+    const ownSource = readFileSync(fileURLToPath(import.meta.url), 'utf8').split('\n')
+    const spelling = ownSource.flatMap((l, i) => l.includes(MARKER) ? [i + 1] : [])
+    check(`THIS FILE NEVER SPELLS THE LEGACY COMMAND PREFIX: none of the ${ownSource.length} lines of its source holds it (a label or a fixture that did would be a command when it was printed; the hostile lines above are built from MARKER)`, ownSource.length > 400 && spelling.length === 0, `${ownSource.length} source line(s) read; the prefix is on line(s) ${spelling.join(', ') || 'none'}`)
+    const bareVerdict = verdictOf([{ ...mk(1)[0], exit: 1 }, ...mk(29)], okControls)
+    check('A RESULT BUILT BY HAND, WITH NO TAIL, HAS NOTHING TO SHOW AND SAYS SO (a header and `| (nothing)`, no crash), and a verdict with every command clean carries no evidence',
+      !bareVerdict.ok && bareVerdict.evidence.length === 2 && /^what `node s0\.mjs` printed \(exit 1; all of it, 0 characters\):$/.test(bareVerdict.evidence[0]) && bareVerdict.evidence[1] === '| (nothing)' && verdictOf(mk(30), okControls).evidence.length === 0,
+      JSON.stringify(bareVerdict.evidence))
 
     // THE ARTIFACT THE CC-CMD NAMES: scripts/axis-check.mjs with its `--self-test` edited to launch is caught, and the real one is not
     if (existsSync(join(ROOT, 'build'))) {

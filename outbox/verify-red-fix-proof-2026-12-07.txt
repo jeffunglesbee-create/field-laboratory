@@ -1,0 +1,81 @@
+# Runner proof of the verify-red fix, 2026-12-07 (excerpts, kept because a run's log is kept for 90 days)
+#
+# Every line below is copied from the job log, the job's annotations or its step table. WHERE THE LOG HOLDS THE RUNNER'S LEGACY COMMAND PREFIX (two hash signs and an opening bracket) IT IS WRITTEN HERE WITH A
+# BACKSLASH AFTER THE HASHES, so this file is inert too. Line numbers are those of the job log with its timestamps removed: `gh api repos/jeffunglesbee-create/field-laboratory/actions/jobs/<job>/logs`.
+
+## Proof 1: verify run 47760883953, job 146434816978, branch proof-verify-red-fix @ acdcf5c3 (workflow_dispatch)
+
+steps: 2 failure, 76 skipped, 48 success. The ones read:
+   15  failure  The browser-free steps' self-tests and read-only modes launch no browser (a trap, not a reading)
+   16  skipped  Render checks (both captures, including the state transition)
+   17  skipped  No canonical viewport overflows horizontally
+   61  skipped  A card with a brief flips to reveal it
+   99  failure  The sharded mutation run's parts refuse what they must
+  114  success  Render check against the LIVE slate
+
+The defect it found. Line 858 is a LABEL of the no-launch self-test (step 15) that spelled the prefix in the middle of its text; the runner dropped everything before the prefix and ran the rest as a command, so the log shows an
+error line that begins mid-label, and annotation 6 below is the same text. The `| ` in front of the evidence lines did not matter to it: it is the other command syntax.
+  857: PASS  ...WHEN IT PRINTED MORE THAN IS KEPT, the header says how much of it this is (the last N of the total) and the block is the END of the output: its last line is there and its first is not
+  858: ##\[error]` and an indented `::warning` lines is printed behind `| `, and no line of the run starts with `::` or `##\[` (the runner would raise or obey it as this step's own)
+  859: PASS  A RESULT BUILT BY HAND, WITH NO TAIL, HAS NOTHING TO SHOW AND SAYS SO (a header and `| (nothing)`, no crash), and a verdict with every command clean carries no evidence
+
+A line behind `| ` that starts with the other syntax (`::error`) raised nothing, as intended (step 15's evidence block, line 996), and annotation 4 below, the one with `ms":1029`, is step 99's own raw print:
+  996: | ::error title=a double cycle is waited out when the settle window is longer than the gap%2C and the digest is of the final output::{"ok":true,"ms":1032,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+ 1605:       → {"ok":true,"ms":1029,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+
+annotations (7):
+  1. warning | message: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-dotnet@v4, actions/setup-node@v4, actions/upload-artifac
+  2. warning | message: no card on this slate names a real venue (0 card(s): none with a venue) — the venue-table and weather-chip checks are skipped. A placeholder venue has no weather reading in principle, so this is nothi
+  3. failure | message: Process completed with exit code 1.
+  4. failure | title: a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output | message: {"ok":true,"ms":1029,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+  5. failure | message: Process completed with exit code 1.
+  6. failure | message: ` and an indented `::warning` lines is printed behind `| `, and no line of the run starts with `::` or `##\[` (the runner would raise or obey it as this step's own)
+  7. failure | title: no malformed nested payloads | message: TEST_malformed_arc.drama_arc: Given an invalid JSON: Unexpected end of JSON input | TEST_malformed_arc.opening_odds: Error at: `$.moneyline.home` Expecting an int but instead got: "NOT_AN_INT"
+
+## Proof 2: verify run 47765095697, job 146448323941, branch proof-verify-red-fix-2 @ 2cea418a (workflow_dispatch)
+
+The break: `scripts/mutation-lib.mjs` line 737, `dm.cycles === 99`, and the label of that row starts with the legacy prefix followed by `error]HOSTILE-MID-LINE`, so every line that prints the label holds the prefix mid-line.
+
+steps: 2 failure, 76 skipped, 48 success. The ones read:
+   15  failure  The browser-free steps' self-tests and read-only modes launch no browser (a trap, not a reading)
+   16  skipped  Render checks (both captures, including the state transition)
+   17  skipped  No canonical viewport overflows horizontally
+   61  skipped  A card with a brief flips to reveal it
+   99  failure  The sharded mutation run's parts refuse what they must
+  114  success  Render check against the LIVE slate
+
+Step 15 (log lines 791 to 1006), the self-test first: its 68 rows passed and none of them raised an annotation.
+  870: 68/68 checks passed
+Step 15, the real run. The sentence, the evidence header, the block (which holds the row's detail, `"cycles":2`, and its closing annotation, behind `| `), and the note. The prefix is printed with a backslash after the hashes everywhere:
+  949: FAIL: `node scripts/mutation-lib.mjs --self-test` did not complete (exit 1: ::error title=##\[error]HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap%2C an), so it is not established that it launches nothing
+  950: what `node scripts/mutation-lib.mjs --self-test` printed (exit 1; the last 3999 of 7016 characters):
+  986: | FAIL  ##\[error]HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+  987: |       → {"ok":true,"ms":1033,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+ 1000: | 80/81 checks passed
+ 1001: | ::error title=##\[error]HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap%2C and the digest is of the final output::{"ok":true,"ms":1033,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+ 1002: note: 3 place(s) in the lines above held the runner's legacy command prefix (two hash signs and an opening bracket); each is printed with a backslash after the hashes (##\[) so the runner does not take the line for a command
+ 1004: checked 75 of 75 commands: 74 exited 0 with 0 launches; controls: 3 of 3 saw a launch; the guard's list is the pinned 75; scanned 249 scripts: 14 of 14 lines that name the node options are on the list, 0 listed line(s) are gone (.mjs/.cjs/.js under scripts/, this file and .py/.sh excepted)
+ 1005: verdict: NOT ESTABLISHED OR VIOLATED
+Step 15 holds three lines with the prefix, and all three are the runner's own: the group (791), the end of the group (796) and the exit status (1006).
+  791: ##\[group]Run npm run check:no-launch
+  796: ##\[endgroup]
+ 1006: ##\[error]Process completed with exit code 1.
+
+Step 99 (log lines 1531 to 1626) prints the same row RAW (it is mutation-lib's own self-test, not run through the no-launch check): the positive control. The runner read the prefix in the middle of the `FAIL` line, dropped
+`FAIL  ` and ran the rest, which is line 1610 (the log shows the prefix as the runner wrote it, unescaped; the copy here is escaped). Line 1625 is the check's own annotation of the same failure (`::error title=...`), with step 99's timing, `ms":1039`; step 15's copy of the row says `ms":1033`, which is how the annotations are told apart.
+ 1610: ##\[error]HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+ 1611:       → {"ok":true,"ms":1039,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+ 1625: ##\[error]{"ok":true,"ms":1039,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+
+Step 114, `Render check against the LIVE slate`, with steps 15 and 99 red before it: it started its own server and passed.
+ 2272: serving /home/runner/work/field-laboratory/field-laboratory/public/ on http://localhost:8080
+ 2312: 19/19 checks passed
+
+annotations (7). Two mention HOSTILE-MID-LINE (4 and 5) and both are step 99's: 4 is the check's own annotation of the row (its title is the hostile label, its message is step 99's detail, `ms":1039`), and 5 is the runner reading the prefix in line 1610. None is step 15's.
+  1. warning | message: Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-dotnet@v4, actions/setup-node@v4, actions/upload-artifac
+  2. warning | message: no card on this slate names a real venue (0 card(s): none with a venue) — the venue-table and weather-chip checks are skipped. A placeholder venue has no weather reading in principle, so this is nothi
+  3. failure | message: Process completed with exit code 1.
+  4. failure | title: ##\[error]HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output | message: {"ok":true,"ms":1039,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+  5. failure | message: HOSTILE-MID-LINE a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+  6. failure | message: Process completed with exit code 1.
+  7. failure | title: no malformed nested payloads | message: TEST_malformed_arc.drama_arc: Given an invalid JSON: Unexpected end of JSON input | TEST_malformed_arc.opening_odds: Error at: `$.moneyline.home` Expecting an int but instead got: "NOT_AN_INT"

@@ -1391,6 +1391,12 @@ jobs:
         # `Every gate row has teeth`.
         if: "!cancelled() && steps.build.outcome == 'success' && steps.chromium.outcome == 'success'"
         run: |
+          # ITS OWN SERVER. The steps above that start one are skipped after any failure, so with a red step before
+          # them nothing listens on :8080 and this step failed with ERR_CONNECTION_REFUSED on top of the real
+          # failure (run 47490937002, 2026-12-05). On a green run the earlier server is still up, the probe finds
+          # it and nothing is started twice. scripts/workflow-check.mjs refuses a step that can run after a failure,
+          # waits on :8080 and starts no server of its own.
+          curl -sf -o /dev/null http://localhost:8080/ || { node scripts/serve.mjs & }
           for i in $(seq 1 20); do
             curl -sf -o /dev/null http://localhost:8080/ && break
             sleep 1
