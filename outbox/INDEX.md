@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d5a90a4` | 2026-12-07 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-07 [skip ci] |
+| `d5a90a4` | 2026-12-07 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-07 [skip ci] |
+| `d5a90a4` | 2026-12-07 | [sport-vocabulary-2026-12-07T10-03-48-964Z.json](sport-vocabulary-2026-12-07T10-03-48-964Z.json) | drift-sentinel: ok on 2026-12-07 [skip ci] |
+| `8df6cf0` | 2026-12-07 | [cc-session-2026-12-07-verify-red-fix.md](cc-session-2026-12-07-verify-red-fix.md) | docs: record the main verify run for 577d4585 in the verify-red session record |
+| `20145db` | 2026-12-07 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4fa7e66` | 2026-12-07 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 47767240929 |
 | `577d458` | 2026-12-07 | [cc-session-2026-12-07-verify-red-fix.md](cc-session-2026-12-07-verify-red-fix.md) | fix: verify's live-slate render step starts its own server; the no-launch check prints what a failing command printed |
 | `577d458` | 2026-12-07 | [verify-red-fix-proof-2026-12-07.txt](verify-red-fix-proof-2026-12-07.txt) | fix: verify's live-slate render step starts its own server; the no-launch check prints what a failing command printed |
