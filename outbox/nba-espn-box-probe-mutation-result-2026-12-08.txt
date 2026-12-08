@@ -1,0 +1,28 @@
+control: 28 of 28 cases as declared
+M1 AS-DECLARED a row whose id differs from its espnEventId still counts as an id: declared red [C03,C28], observed red [C03,C28], exit 1
+M2 AS-DECLARED a numeric espnEventId is accepted as an id: declared red [C04], observed red [C04], exit 1
+M3 AS-DECLARED per-player points are read from the minutes column: declared red [C01,C11,C19,C20,C23], observed red [C01,C11,C19,C20,C23], exit 1
+M4 AS-DECLARED every athlete counts as a starter: declared red [C01,C11,C20], observed red [C01,C11,C20], exit 1
+M5 AS-DECLARED a player who did not play falls through to the stats check: declared red [C01,C07,C11], observed red [C01,C07,C11], exit 1
+M6 AS-DECLARED the replay reads the entering player from the leaving slot: declared red [C13,C20,C23], observed red [C13,C20,C23], exit 1
+M7 AS-DECLARED the replay applies every substitution to the first team: declared red [C13,C20,C23], observed red [C13,C20,C23], exit 1
+M8 AS-DECLARED the active count is read from the starter flag: declared red [C09,C24,C28], observed red [C09,C24,C28], exit 1
+M9 AS-DECLARED overtime periods are counted one short: declared red [C11,C12,C28], observed red [C11,C12,C28], exit 1
+M10 AS-DECLARED the away-first test always passes: declared red [C16,C28], observed red [C16,C28], exit 1
+M11 AS-DECLARED a changed names array is never flagged: declared red [C10,C28], observed red [C10,C28], exit 1
+M12 AS-DECLARED a premise holds with up to 40 percent exceptions: declared red [C19], observed red [C19], exit 1
+M13 AS-DECLARED a premise with an empty pool holds: declared red [C22], observed red [C22], exit 1
+M14 AS-DECLARED live counts count every team-reading as five active: declared red [C24], observed red [C24], exit 1
+M15 AS-DECLARED live counts count every team-reading as fresh points: declared red [C24], observed red [C24], exit 1
+M16 AS-DECLARED live counts count every team-reading as a matching replay: declared red [C24], observed red [C24], exit 1
+M17 AS-DECLARED live counts count a final as a game in play: declared red [C25], observed red [C25], exit 1
+M18 AS-DECLARED P11 accepts a crew of any size: declared red [C26,C28], observed red [C26,C28], exit 1
+M19 AS-DECLARED fewer than five active in a final is not flagged: declared red [C09,C28], observed red [C09,C28], exit 1
+M20 AS-DECLARED quarter scores that miss the header score are never flagged: declared red [C27,C28], observed red [C27,C28], exit 1
+M21 AS-DECLARED P7 ignores order violations: declared red [C28], observed red [C28], exit 1
+M22 AS-DECLARED P8 always holds: declared red [C28], observed red [C28], exit 1
+M23 AS-DECLARED P5 reads the wrong flag: declared red [C28], observed red [C28], exit 1
+M24 AS-DECLARED P1 accepts an id that does not match its espnEventId: declared red [C28], observed red [C28], exit 1
+M25 AS-DECLARED P2 accepts a 200 that does not read as a box score: declared red [C28], observed red [C28], exit 1
+M26 AS-DECLARED P2 accepts any status with a readable body: declared red [C21], observed red [C21], exit 1
+coverage: 26 of 26 mutants as declared (0 not applied); 26 mutants of one file, the control self-test green first

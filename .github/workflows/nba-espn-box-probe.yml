@@ -1,0 +1,95 @@
+# The probe block of the owner's choice (b), 2026-12-08: field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, entry "DECISION 2026-12-08".
+# What does the relay's /v2/games serve as an ESPN id for NBA games, and does /espn-summary answer a runner with a box score that carries what the client's post-game and live box-score readers consume?
+# The sandbox cannot reach the relay (the agent proxy refuses the host), so a runner reads it and commits outbox/nba-espn-box-probe-<mode>-<UTC>.txt.
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"). mode finals: about 60 requests and 2 minutes. mode live: samples x every_seconds (default 8 x 420 s = 56 minutes), one request or two per sample while a game is in play.
+# The judge is run on designed summaries, and broken on purpose, before the relay is read (Rule 90). The evidence commit carries no skip directive: it adds one file under outbox/, which verify.yml already ignores.
+name: nba-espn-box-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'finals: read the last N days of finals. live: sample the games in play.'
+        required: true
+        default: 'finals'
+        type: choice
+        options: [finals, live]
+      days:
+        description: 'finals: days back from today (ET), plus tomorrow'
+        required: false
+        default: '30'
+      summaries:
+        description: 'finals: how many of the newest finals have their summary read (older overtime finals are added)'
+        required: false
+        default: '30'
+      samples:
+        description: 'live: number of samples'
+        required: false
+        default: '8'
+      every_seconds:
+        description: 'live: seconds between samples'
+        required: false
+        default: '420'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The judge on designed summaries, then broken on purpose
+        run: |
+          node outbox/nba-espn-box-probe-2026-12-08.mjs --self-test
+          node outbox/nba-espn-box-probe-mutation-2026-12-08.mjs
+
+      - name: Read the relay from this runner
+        id: probe
+        continue-on-error: true
+        timeout-minutes: 105
+        env:
+          MODE: ${{ inputs.mode }}
+          DAYS: ${{ inputs.days }}
+          SUMMARIES: ${{ inputs.summaries }}
+          SAMPLES: ${{ inputs.samples }}
+          EVERY: ${{ inputs.every_seconds }}
+        run: |
+          if [ "$MODE" = "live" ]; then
+            node outbox/nba-espn-box-probe-2026-12-08.mjs --mode live --samples "$SAMPLES" --every "$EVERY" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            node outbox/nba-espn-box-probe-2026-12-08.mjs --mode finals --days "$DAYS" --summaries "$SUMMARIES" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        env:
+          MODE: ${{ inputs.mode }}
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add outbox/nba-espn-box-probe-finals-*.txt outbox/nba-espn-box-probe-live-*.txt 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -m "probe: NBA ESPN box-score reads from a runner (${MODE}), run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when a premise is refuted or the relay did not answer
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: a premise is refuted, or in live mode a reading was not a box score; 2: bad input)"
+          exit 1
