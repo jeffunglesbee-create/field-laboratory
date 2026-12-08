@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `98f50d9` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48092119289 |
+| `4f7917f` | 2026-12-08 | [nba-espn-box-probe-2026-12-08.mjs](nba-espn-box-probe-2026-12-08.mjs) | probe: the NBA ESPN box-score probe for the owner's choice (b), its mutation harness, and a dispatch-only runner workflow |
+| `4f7917f` | 2026-12-08 | [nba-espn-box-probe-mutation-2026-12-08.mjs](nba-espn-box-probe-mutation-2026-12-08.mjs) | probe: the NBA ESPN box-score probe for the owner's choice (b), its mutation harness, and a dispatch-only runner workflow |
+| `4f7917f` | 2026-12-08 | [nba-espn-box-probe-mutation-result-2026-12-08.txt](nba-espn-box-probe-mutation-result-2026-12-08.txt) | probe: the NBA ESPN box-score probe for the owner's choice (b), its mutation harness, and a dispatch-only runner workflow |
 | `80af47a` | 2026-12-08 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-08 [skip ci] |
 | `80af47a` | 2026-12-08 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
 | `80af47a` | 2026-12-08 | [sport-vocabulary-2026-12-08T11-59-01-554Z.json](sport-vocabulary-2026-12-08T11-59-01-554Z.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
