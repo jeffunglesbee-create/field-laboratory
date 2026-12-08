@@ -82,15 +82,25 @@ export function readOf(sum) {
 }
 
 // ── the prompt: game blocks and the lines the client builds from the box score ───────────────────────────────────────────────
+// A game's block runs from its header to the next game's header, or to the first line of a section that follows the slate. buildCompoundPrompt joins a game's items with
+// "\n" and the games with "\n\n", and its NBA item (parts30.join('\n  ')) starts at COLUMN 0 and continues indented, so a rule of "indented lines only" ends the block at the
+// first of the three lines and reads none of them. That was this function until run 48169230077: the rehearsal's clean run judged 4 of 4 blocks FAIL on a page that had printed
+// the lines, and its tampered run "failed as expected" for the same wrong reason. C37 holds a prompt in the client's layout, which the client's own three line builders
+// produced when run on the rehearsal's stub (outbox/nba-client-path-probe-2026-12-08.md, "What the first rehearsal found").
+const HEADER_RE = /^- (.+?) (@|vs) (.+)$/
+const LEAGUE_RE = /^\s+\[LEAGUE: ([^\]]+)\]/
+const SLATE_END_RE = /^(SOCCER FIXTURES|REGULAR-SEASON GAMES|Return this exact JSON structure)/
+const TAG_RE = /^\s*\[(LEADERS|FOUL TROUBLE|OFFICIALS|ON COURT)\]/
 export function gameBlocks(prompt) {
   const lines = String(prompt).split('\n')
+  const isHeader = (i) => i + 1 < lines.length && HEADER_RE.test(lines[i]) && LEAGUE_RE.test(lines[i + 1])
   const blocks = []
   for (let i = 0; i < lines.length; i++) {
-    const h = /^- (.+?) (@|vs) (.+)$/.exec(lines[i])
-    const lg = h && i + 1 < lines.length ? /^\s+\[LEAGUE: ([^\]]+)\]/.exec(lines[i + 1]) : null
-    if (!h || !lg) continue
+    if (!isHeader(i)) continue
+    const h = HEADER_RE.exec(lines[i])
+    const lg = LEAGUE_RE.exec(lines[i + 1])
     const body = []
-    for (let j = i + 1; j < lines.length && (/^\s/.test(lines[j]) || lines[j] === ''); j++) body.push(lines[j])
+    for (let j = i + 1; j < lines.length && !isHeader(j) && !SLATE_END_RE.test(lines[j]); j++) body.push(lines[j])
     const pick = (tag) => body.filter((l) => l.trim().startsWith(tag))
     blocks.push({ header: lines[i], away: h[1], home: h[3], neutral: h[2] === 'vs', league: lg[1], body, leaders: pick('[LEADERS]'), foul: pick('[FOUL TROUBLE]'), officials: pick('[OFFICIALS]'), oncourt: pick('[ON COURT]') })
   }
@@ -208,7 +218,8 @@ export function judgeRun(events, meta = {}) {
     for (const blk of gameBlocks(p.prompt).filter((b) => b.league === 'NBA')) {
       const key = `${blk.home}|${blk.away}`
       const ent = (p.board || []).find((g) => g.key === key) || null
-      const rec = { postSeq: p.seq, header: blk.header.trim(), key, eid: ent ? eidOf(ent.gid) : null, boardState: ent ? ent.state : null, status: null, readSeq: null, checks: [], read: null }
+      const rec = { postSeq: p.seq, header: blk.header.trim(), key, eid: ent ? eidOf(ent.gid) : null, boardState: ent ? ent.state : null, status: null, readSeq: null, checks: [], read: null,
+        bodyLines: blk.body.length, printed: blk.body.filter((l) => TAG_RE.test(l)).map((l) => l.trim().slice(0, 400)) }
       if (!ent) { rec.status = 'FAIL'; rec.checks.push({ id: 'map', ok: false, why: `no board entry for ${key}` }); judged.push(rec); continue }
       if (ent.state !== 'in') { rec.status = 'NOT LIVE'; unjudged.push(rec); continue }
       const prior = reads.filter((r) => r.eid === rec.eid && r.status === 200 && r.seq < p.seq && readOf(r.json))
@@ -240,12 +251,22 @@ export function judgeRun(events, meta = {}) {
   return { verdict, reason, counts, judged, unjudged, liveKeys: [...liveKeys.entries()], coverage }
 }
 
+// ── the rehearsal's expectation ──────────────────────────────────────────────────────────────────────────────────────────────
+// A clean rehearsal is met by a PASS. A tampered rehearsal is met only by the tamper's own FAIL: every judged block failed, and only on the printed leaders' points (check ids
+// leader-<TRI>). Run 48169230077 gave a tampered FAIL for another reason (the judge read none of the lines the page had printed), which "any FAIL" called MET.
+export const failedIds = (res) => [...new Set(res.judged.flatMap((r) => r.checks.filter((c) => !c.ok).map((c) => c.id)))].sort()
+export function rehearsalMet(res, expect) {
+  const ids = failedIds(res)
+  if (expect === 'PASS') return { met: res.verdict === 'PASS', ids }
+  return { met: res.judged.length > 0 && res.judged.every((r) => r.status === 'FAIL') && ids.every((id) => /^leader-[A-Z0-9]+$/.test(id)), ids }
+}
+
 // ── the log: what is committed ───────────────────────────────────────────────────────────────────────────────────────────────
 export function renderLog(res, meta = {}) {
   const L = []
   L.push(`nba-client-path probe  ${meta.stamp || ''}  page ${meta.url || FIELD_URL}  sw ${meta.sw || '?'}${meta.rehearse ? '  REHEARSAL (a stubbed board and box score: evidence about the probe, not about the relay or a game)' : ''}`)
   L.push(`verdict: ${meta.rehearse ? 'REHEARSAL ' : ''}${res.verdict} — ${res.reason}`)
-  if (meta.rehearse) L.push(`rehearsal expected ${meta.expect}, observed ${res.verdict}: ${res.verdict === meta.expect ? 'MET' : 'NOT MET'}`)
+  if (meta.rehearse) { const m = rehearsalMet(res, meta.expect); L.push(`rehearsal expected ${meta.expect === 'FAIL' ? "FAIL on the printed leaders' points only" : meta.expect}, observed ${res.verdict}${res.judged.length ? ` (failing checks: ${m.ids.join(', ') || 'none'})` : ''}: ${m.met ? 'MET' : 'NOT MET'}`) }
   L.push(`live NBA games on the board: ${res.liveKeys.length ? res.liveKeys.map(([k, e]) => `${k} (event ${e})`).join('; ') : 'none'}`)
   for (const r of res.judged) {
     L.push(`${r.status}  POST seq ${r.postSeq}  ${r.header}  event ${r.eid}  read seq ${r.readSeq}`)
@@ -257,6 +278,7 @@ export function renderLog(res, meta = {}) {
         L.push(`    ${t} (${R.teams[t].homeAway}) ${R.teams[t].athletes} athletes listed, ${R.teams[t].rows.length} with stats; top by points: ${top.map((x) => `${x.name} ${x.pts}pts/${x.reb}reb/${x.ast}ast/${x.pf}pf${x.starter ? '*' : ''}`).join(' | ')}`)
       }
     }
+    if (r.printed) { L.push(`    block: ${r.bodyLines} line(s), ${r.printed.length} of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])`); for (const p of r.printed) L.push(`    printed: ${p}`) }
     for (const c of r.checks) L.push(`    ${c.ok ? 'ok  ' : 'FAIL'} ${c.id}${c.ok ? '' : ': ' + c.why}`)
   }
   for (const r of res.unjudged) L.push(`SKIPPED  POST seq ${r.postSeq}  ${r.header}  board state ${r.boardState}`)
@@ -323,7 +345,11 @@ const BOARD_PRE = [{ key: 'Atlanta Hawks|Boston Celtics', gid: 'espn:401937079',
 const LEAD_OK = '  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)'
 const FOUL_OK = '  [FOUL TROUBLE] Brown 3 fouls (BOS)'
 const OFF_OK = '  [OFFICIALS] Foster/Brothers/Malloy'
-const prompt = (...lines) => ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', ...lines, '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
+// The layout buildCompoundPrompt prints for a game in play: one item per line, the NBA item (its lines joined by "\n  ") starting at column 0, an indented line after it,
+// and a blank line before the next game. The designed prompts below used to indent every line, which no page prints (see gameBlocks).
+const NBA_ITEM = (parts) => parts.map((l) => l.trim()).filter(Boolean).join('\n  ')
+const GAME_FLOW = '  [GAME FLOW: CHAOTIC — drama swinging significantly this period]'
+const prompt = (...parts) => ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', ...(NBA_ITEM(parts) ? [NBA_ITEM(parts)] : []), GAME_FLOW, '', '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
 const OK_PROMPT = prompt(LEAD_OK, FOUL_OK, OFF_OK)
 // a timeline: board sample, reads, POST; every case builds on it
 const tl = (over = {}) => {
@@ -341,6 +367,24 @@ const S4A = summary({ period: 4, away: AWAY2, home: HOME }) // Brown at 3 fouls 
 const S4B = summary({ period: 4, away: AWAY_PF4, home: HOME }) // Brown at 4 fouls in the 4th: at it
 const S2F = summary({ away: AWAY2, home: [row('Jalen Johnson', 25, 9, 6, 1), row('Dyson Daniels', 10, 4, 3, 4), row('Bench Two', 5, 2, 1, 1, false)] }) // Brown at 3 and Daniels at 4 fouls in period 2
 const BOARD_MEM_PRE = { key: 'San Antonio Spurs|Memphis Grizzlies', gid: 'espn:401937080', state: 'pre', period: 0, clock: '0.0', home: 0, away: 0 }
+// two games in play, as the rehearsal puts them on the board; the second is `- San Antonio Spurs @ Memphis Grizzlies`, so its board key is home|away
+const BOARD_TWO = [BOARD_LIVE[0], { key: 'Memphis Grizzlies|San Antonio Spurs', gid: 'espn:401937080', state: 'in', period: 2, clock: '5:12', home: 41, away: 40 }]
+const TWO_GAMES = (aParts) => ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', NBA_ITEM(aParts), GAME_FLOW, '', '- San Antonio Spurs @ Memphis Grizzlies', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 9:30 PM ET', NBA_ITEM([LEAD_OK, FOUL_OK, OFF_OK]), GAME_FLOW].join('\n')
+// the client's layout and an older one, as literal text (C37 to C39)
+const REAL_LAYOUT = ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', '  [WHEN: tonight]', LEAD_OK.trim(), FOUL_OK, OFF_OK, GAME_FLOW, '', '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
+const ALL_INDENTED = ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', LEAD_OK, FOUL_OK, OFF_OK, GAME_FLOW, '', '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
+const BLANK_INSIDE = ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', LEAD_OK.trim(), '', FOUL_OK, OFF_OK, GAME_FLOW, '', '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
+// results written by hand, so that the cases for the rehearsal's expectation and its log do not depend on the judge (a record of one block, with the checks that failed in it)
+const rec = (status, failing = []) => ({ status, postSeq: 1, header: '- A @ B', key: 'B|A', eid: '1', boardState: 'in', readSeq: 1, read: null, bodyLines: 4, printed: [], checks: failing.length ? failing.map((id) => ({ id, ok: false, why: 'x' })) : [{ id: 'leaders-line', ok: true, why: '' }] })
+const fake = (...recs) => ({ verdict: recs.some((r) => r.status === 'FAIL') ? 'FAIL' : recs.length ? 'PASS' : 'NOT JUDGED', reason: 'written by hand', judged: recs, unjudged: [], liveKeys: [], coverage: 'coverage: written by hand' })
+const R_PASS = fake(rec('PASS'))
+const R_OWN = fake(rec('FAIL', ['leader-ATL', 'leader-BOS']), rec('FAIL', ['leader-BOS'])) // the tamper's own failure: leader points, in every block
+const R_OTHER = fake(rec('FAIL', ['leaders-line', 'foul-line', 'officials-line'])) // what run 48169230077 gave
+const R_MIXED = fake(rec('FAIL', ['leader-ATL', 'officials-line']))
+const R_ONE = fake(rec('FAIL', ['leader-ATL']), rec('PASS'))
+const R_NONE = fake()
+// a verdict with the checks that failed behind it, so that a FAIL for the wrong reason is not the same answer as a FAIL for the right one
+const verdictOn = (r) => (r.verdict === 'FAIL' ? `FAIL on ${failedIds(r).join(',')}` : r.verdict)
 export const CASES = [
   { id: 'C01', what: 'a live game, the prompt built from the latest read: leaders, fouls and officials all match', ev: tl(), want: 'PASS' },
   { id: 'C02', what: 'the printed points differ from the read by one', ev: tl(withPost(prompt('  [LEADERS] Tatum 23pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK))), want: 'FAIL' },
@@ -379,12 +423,28 @@ export const CASES = [
     const a = renderLog(res, { rehearse: true, expect: 'PASS' }).split('\n')
     const live = renderLog(res, {})
     return /REHEARSAL/.test(a[0]) && a[1].startsWith(`verdict: REHEARSAL ${res.verdict} `) && /REHEARSAL/.test(judgeRun(tl(), { rehearse: true }).coverage) && !/REHEARSAL/i.test(live) ? 'labelled' : 'not' } },
-  { id: 'C35', what: 'the expectation line of a rehearsal says MET for the expected verdict and NOT MET for another, and a live log has none', ev: tl(), want: 'right', run: (res) => {
-    const other = res.verdict === 'PASS' ? 'FAIL' : 'PASS'
-    const met = renderLog(res, { rehearse: true, expect: res.verdict }).split('\n')
-    const notMet = renderLog(res, { rehearse: true, expect: other }).split('\n')
-    return met.includes(`rehearsal expected ${res.verdict}, observed ${res.verdict}: MET`) && notMet.includes(`rehearsal expected ${other}, observed ${res.verdict}: NOT MET`) && !renderLog(res, {}).split('\n').some((l) => l.startsWith('rehearsal expected')) ? 'right' : 'wrong' } },
-  { id: 'C36', what: 'a copy of each read with every PTS raised by one, against a prompt built from the untouched reads, is a FAIL (the tampered rehearsal must go red)', ev: [], want: 'FAIL', run: () => judgeRun(tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: tamperedRead(S1) }, { seq: 3, eid: '401937079', status: 200, json: tamperedRead(S2) }] }), {}).verdict },
+  { id: 'C35', what: 'the expectation line of a clean rehearsal says MET for a PASS and NOT MET for a FAIL, names the checks that failed, and a live log has none', ev: [], want: 'right', run: () => {
+    const met = renderLog(R_PASS, { rehearse: true, expect: 'PASS' }).split('\n')
+    const notMet = renderLog(R_OTHER, { rehearse: true, expect: 'PASS' }).split('\n')
+    return met.includes('rehearsal expected PASS, observed PASS (failing checks: none): MET') && notMet.includes('rehearsal expected PASS, observed FAIL (failing checks: foul-line, leaders-line, officials-line): NOT MET')
+      && !renderLog(R_PASS, {}).split('\n').some((l) => l.startsWith('rehearsal expected')) ? 'right' : 'wrong' } },
+  { id: 'C36', what: 'a copy of each read with every PTS raised by one, against a prompt built from the untouched reads, is a FAIL on the printed leaders\' points and on nothing else (the tampered rehearsal must go red for the right reason)', ev: [], want: 'FAIL on leader-ATL,leader-BOS', run: () => verdictOn(judgeRun(tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: tamperedRead(S1) }, { seq: 3, eid: '401937079', status: 200, json: tamperedRead(S2) }] }), {})) },
+  { id: 'C37', what: 'the layout a page prints (first NBA line at column 0, the next ones indented, an indented line after them) is read in full', ev: tl(withPost(REAL_LAYOUT)), want: 'PASS' },
+  { id: 'C38', what: 'every line indented, as an older build printed them, is read in full', ev: tl(withPost(ALL_INDENTED)), want: 'PASS' },
+  { id: 'C39', what: 'a blank line inside a game\'s block does not end it', ev: tl(withPost(BLANK_INSIDE)), want: 'PASS' },
+  { id: 'C40', what: 'the [LEADERS] line of the next game is not this game\'s: a game with no such line fails on that alone while the game below it, complete, passes', ev: [], want: 'FAIL on leaders-line', run: () => verdictOn(judgeRun(tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2 }, { seq: 3, eid: '401937080', status: 200, json: S2 }], board: BOARD_TWO, post: { seq: 5, exposed: true, board: BOARD_TWO, prompt: TWO_GAMES([FOUL_OK, OFF_OK]) } }), {})) },
+  { id: 'C41', what: 'the expectation line of a tampered rehearsal says MET for its own failure and NOT MET for a failure of another kind, and names the checks', ev: [], want: 'right', run: () => {
+    const own = renderLog(R_OWN, { rehearse: true, expect: 'FAIL' }).split('\n')
+    const other = renderLog(R_OTHER, { rehearse: true, expect: 'FAIL' }).split('\n')
+    return own.includes('rehearsal expected FAIL on the printed leaders\' points only, observed FAIL (failing checks: leader-ATL, leader-BOS): MET') && other.includes('rehearsal expected FAIL on the printed leaders\' points only, observed FAIL (failing checks: foul-line, leaders-line, officials-line): NOT MET') ? 'right' : 'wrong' } },
+  { id: 'C42', what: 'a clean rehearsal is met by a PASS and by nothing else', ev: [], want: true, run: () => rehearsalMet(R_PASS, 'PASS').met === true && rehearsalMet(R_OTHER, 'PASS').met === false && rehearsalMet(R_NONE, 'PASS').met === false },
+  { id: 'C43', what: 'a tampered rehearsal is met by a FAIL on the leaders\' points in every judged block', ev: [], want: true, run: () => rehearsalMet(R_OWN, 'FAIL').met },
+  { id: 'C44', what: 'a tampered rehearsal is not met by a FAIL on the lines being missing (what run 48169230077 gave)', ev: [], want: false, run: () => rehearsalMet(R_OTHER, 'FAIL').met },
+  { id: 'C45', what: 'a tampered rehearsal is not met by a PASS, nor by a run that judged nothing', ev: [], want: true, run: () => rehearsalMet(R_PASS, 'FAIL').met === false && rehearsalMet(R_NONE, 'FAIL').met === false },
+  { id: 'C46', what: 'a tampered rehearsal is not met by the leaders\' points failing together with another check', ev: [], want: false, run: () => rehearsalMet(R_MIXED, 'FAIL').met },
+  { id: 'C47', what: 'a tampered rehearsal is not met when one judged block failed and another passed', ev: [], want: false, run: () => rehearsalMet(R_ONE, 'FAIL').met },
+  { id: 'C48', what: 'the log prints the lines the page printed in each judged block, so a FAIL can be read against them', ev: tl(), want: true, run: (res) => { const t = renderLog(res, {}); return t.includes('    printed: [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)') && /block: \d+ line\(s\), 3 of them lines this probe reads/.test(t) } },
+  { id: 'C49', what: 'the record of a judged block carries the lines the page printed and the block\'s length', ev: tl(), want: true, run: (res) => { const r = res.judged[0]; return !!r && r.printed.length === 3 && r.printed[0].startsWith('[LEADERS]') && r.bodyLines >= 5 } },
 ]
 
 function selfTest() {
@@ -416,6 +476,12 @@ function selfTest() {
       return JSON.stringify(live.map((l) => [l.eid, l.period])) === JSON.stringify([['1', 2], ['2', 4]]) && a.state === 'live' && a.clock === '5:30' && a.periodNum === 2 && a.home.score === 52 && a.away.score === 47 && a.start === '2026-12-09T00:00:00.000Z'
         && b.periodNum === 4 && b.home.score === 101 && odd.state === 'pre' && c.state === 'pre' && c.home.score === 0 && JSON.stringify(ans) === keep && liveV2Nba({ games: [] }, 0).live.length === 0 && liveV2Nba(null, 0).live.length === 0 }],
     ['P11', 'tamperedRead raises every numeric PTS by one in a copy and leaves the original alone', () => { const pts = (d, t, n) => readOf(d).teams[t].rows.find((r) => r.name === n).pts; const t = tamperedRead(S1); return pts(S1, 'BOS', 'Jayson Tatum') === 20 && pts(t, 'BOS', 'Jayson Tatum') === 21 && pts(t, 'ATL', 'Jalen Johnson') === 26 }],
+    ['P12', 'a block runs from its header to the next header, past an unindented line, and one game\'s lines are not the next game\'s', () => {
+      const b = gameBlocks('- A @ B\n  [LEAGUE: NBA]\n[LEADERS] x\n  [OFFICIALS] y\n\n- C @ D\n  [LEAGUE: NBA]\n  [FOUL TROUBLE] z')
+      return b.length === 2 && b[0].leaders.length === 1 && b[0].officials.length === 1 && b[0].foul.length === 0 && b[1].foul.length === 1 && b[1].leaders.length === 0 }],
+    ['P13', 'a block ends where the slate ends: a line of the section after it is not the block\'s', () => {
+      const b = gameBlocks('- A @ B\n  [LEAGUE: NBA]\n  x\n\nSOCCER FIXTURES (write a 40-60 word match brief for each):\n[LEADERS] stray')
+      return b.length === 1 && b[0].leaders.length === 0 }],
   ]
   for (const [id, what, f] of pz) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
   const total = CASES.length + pz.length
@@ -455,7 +521,13 @@ if (isMain(import.meta.url)) {
   const boardNow = () => page.evaluate(() => Object.entries(window.espnScores || {})
     .filter(([, v]) => v && v._sport === 'nba')
     .map(([k, v]) => ({ key: k, gid: v._gameId || null, state: v.state || null, period: v.period ?? null, clock: v.clock ?? null, home: v.homeScore ?? null, away: v.awayScore ?? null })))
-  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
+  // a failed resource names its URL in location(), not in the text; the query string is dropped
+  page.on('console', (m) => {
+    if (m.type() !== 'error') return
+    let at = ''
+    try { const l = m.location(); if (l && l.url) { const u = new URL(l.url); at = ` @ ${u.origin}${u.pathname}` } } catch (_) { at = '' }
+    errors.push(m.text().slice(0, 200) + at)
+  })
   await context.route(JOURNALISM_RE, (route) => route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: NO_BRIEF_BODY }))
   await context.route(PROXY_RE, (route) => route.abort('failed'))
   const world = { v2Answers: 0, v2Patched: 0, summaryAnswers: 0 }
@@ -523,9 +595,9 @@ if (isMain(import.meta.url)) {
   fs.mkdirSync(OUT, { recursive: true })
   fs.writeFileSync(`${OUT}/${NAME}.txt`, log)
   const slim = events.map((e) => e.kind === 'read' ? { kind: e.kind, seq: e.seq, t: e.t, eid: e.eid, status: e.status, bodyError: e.bodyError || null, read: e.json ? readOf(e.json) : null }
-    : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt })), board: e.board } : e)
-  fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), events: slim }, null, 2))
+    : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt, body: b.body.slice(0, 16) })), board: e.board } : e)
+  fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), console_errors_total: errors.length, events: slim }, null, 2))
   process.stdout.write(log)
-  // a rehearsal is a control: it passes only when the verdict is the one it was built to give (a clean run PASS, a tampered run FAIL); a live run exits 1 only on FAIL
-  process.exit(REHEARSE ? (res.verdict === expect ? 0 : 1) : (res.verdict === 'FAIL' ? 1 : 0))
+  // a rehearsal is a control: it passes only when its expectation is met (a clean run PASS; a tampered run FAIL on the printed leaders' points and nothing else, see rehearsalMet); a live run exits 1 only on FAIL
+  process.exit(REHEARSE ? (rehearsalMet(res, expect).met ? 0 : 1) : (res.verdict === 'FAIL' ? 1 : 0))
 }

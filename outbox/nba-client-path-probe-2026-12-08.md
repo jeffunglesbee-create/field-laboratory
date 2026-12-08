@@ -115,3 +115,67 @@ the new cases extend were changed before the first run, from their mechanism: M0
 one lets a read tampered by one pass).
 
 Still not covered: the Playwright driver is not mutated, so the stubbed routes, the reload loop and the exit rule are exercised only by a runner. M29 to M41 cover the helpers and the log.
+
+## Added 2026-12-08, 22:1xZ: what the first rehearsal found (run 48169230077), and the fix
+
+Run 48169230077 (workflow commit `2636ddba`, 21:47:54Z to 21:52:11Z) ended `failure` at the step "Fail when the probe or its rehearsal was not green", which is the step built to say so.
+Its self-test (47 of 47) and mutation (41 of 41) steps were green; its commit step landed the evidence as `2d71a74a`. The two rehearsals said:
+
+| rehearsal | log | exit | what it said |
+|---|---|---|---|
+| clean | `outbox/nba-client-path-rehearsal-clean-20261208T214947Z.txt` | 1 | `rehearsal expected PASS, observed FAIL: NOT MET`. 4 of 4 judged blocks failed (2 compound prompts, 2 games each). `leaders-line: 0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer` in all 4; `officials-line: no [OFFICIALS] line, the read lists 3` in all 4; `foul-line` failed in the 2 period-2 blocks and was `ok` in the 2 period-4 blocks |
+| tampered | `outbox/nba-client-path-rehearsal-tampered-20261208T215104Z.txt` | 0 | `rehearsal expected FAIL, observed FAIL: MET`. 2 of 2 blocks failed, on the same three checks as the clean run |
+
+Two defects, both in this probe. Neither was in the page.
+
+1. **The block rule.** The probe took a game's block to be its header and the indented lines after it. The client prints the first NBA line (`[LEADERS]`) at column 0:
+   the NBA item is `parts30.join('\n  ')` (`src/legacy/field.js` lines 27335 to 27359), which indents every line but the first; that is a reading of the source. The block ended before `[LEADERS]`,
+   and `[FOUL TROUBLE]` and `[OFFICIALS]` fell outside it. The self-test's prompts were written from a reading of the source with every line indented, so 47 of 47 could not see it.
+   Executed instead of read (`outbox/nba-client-path-probe-client-lines-vm-2026-12-08.md`: the client's own `lastNameOf`, `shapeNBAEspnBox`, `buildFoulTroubleContext` and
+   `buildNBAScoreLeadersContext` cut from `src/legacy/field.js` and run on the in-play stub): the probe as committed in `2d71a74a` gives `body lines: 3  leaders: 0  foul: 0  officials: 0`,
+   the probe as fixed gives `body lines: 8  leaders: 1  foul: 1  officials: 1`. The first line of the client's NBA item at column 0 is not changed here; it is the client's layout and the probe now reads both. The vm run mirrors the composition by hand, so the column-0 claim is measured from the page only once the re-run's JSON is read: it now carries each NBA block's raw lines (`nbaBlocks[].body`, first 16 lines, indentation kept).
+2. **A tampered rehearsal that could not fail to be met.** Its expectation was "the verdict is FAIL". The block bug made it FAIL for the wrong reason, so the control reported MET.
+   A control that is met by the failure it was not built to detect is not a control. The expectation is now the reason: every judged block fails, and the only failing checks are the printed leaders' points
+   (`leader-<TRI>`). A tampered run that fails on `leaders-line`, `foul-line` or `officials-line` is NOT MET.
+
+Hypotheses that were refuted by one reading each, before the cause was found:
+
+| hypothesis | the reading that refuted it |
+|---|---|
+| the stub is not a box score the page can shape | the vm run above: `shapeNBAEspnBox` accepts it and the builders print leaders, fouls and officials from it |
+| the page could not read the stubbed answer (CORS) | the stub carries `access-control-allow-origin: *`; the log shows 2 reads captured, 2 answered 200, read seq 8 and 9 ordered before POST seq 10 |
+| the page did not treat the stubbed games as in play | both reads exist, one per game, with the V2 ids (events 401937079 and 401937080): the page asked for the box score of exactly those two games |
+
+P6 and P7 above stay "untested" until a clean rehearsal PASSes: this run's reads show the page made the requests, not that it shaped them into the lines the judge reads. The re-run is that test.
+
+What changed in the probe (`scripts/nba-client-path-probe.mjs`):
+
+| change | detail |
+|---|---|
+| block rule | a block runs from its header (a `- A @ B` or `- A vs B` line followed by a `[LEAGUE: …]` line) to the next header or the end of the slate (`SOCCER FIXTURES`, `REGULAR-SEASON GAMES`, `Return this exact JSON structure`); blank lines and unindented lines inside it are the block's |
+| rehearsal expectation | `rehearsalMet(res, expect)`: clean = verdict PASS; tampered = at least one block judged, every judged block FAIL, and every failing check id is `leader-<TRI>`. The log's expectation line names the failing checks and says `FAIL on the printed leaders' points only` |
+| log | per judged block: `block: N line(s), M of them lines this probe reads` and one `printed: <line>` per `[LEADERS]`, `[FOUL TROUBLE]`, `[OFFICIALS]`, `[ON COURT]` line the page printed (the JSON record carries `bodyLines` and `printed`), so a reader sees what was judged and not only the verdict |
+| console errors | each is recorded with the path of the resource that failed (query string dropped) and the JSON carries `console_errors_total` (the list is capped at 20) |
+
+The console-error change answers a question the first rehearsal left open: both rehearsal runs and the dry run record 20 console errors, all `Failed to load resource: the server responded with a status of 404 ()`.
+The list is capped at 20, so the real count was at least 20, and the text names no URL. The dry run (`outbox/nba-client-path-20261208T213514Z.json`) and the live watch (`outbox/nba-client-path-20261208T215205Z.json`)
+answered neither of the rehearsal's two stubs (the V2 board and `/espn-summary`) and record the same 20, so the 404s are not an effect of those two. What they are, the committed logs cannot say. The re-run records the paths.
+
+Evidence for this version:
+
+| file | result |
+|---|---|
+| `outbox/nba-client-path-probe-selftest-blocks-2026-12-08.txt` | 62 of 62 (49 designed timelines C01 to C49, 13 parser and helper cases P1 to P13) |
+| `outbox/nba-client-path-probe-mutation-blocks-2026-12-08.txt` | 56 of 56 mutants applied (anchor unique, text changed) and each turned exactly its declared red set, on the first run; 53 of 62 cases are the declared red case of at least one mutant |
+| `outbox/nba-client-path-probe-client-lines-vm-2026-12-08.md` | the client's own builders executed, before and after (3 body lines and 0 lines read, then 8 and 3) |
+
+Declared before the first run of this harness, from the mechanism: M42 to M56 (the block rule, the rehearsal expectation, the printed lines), the extended red sets of M01, M02, M03, M09, M22 and M35
+(the new rows C37 to C40 read PTS, the leader and the block, so a mutant of those reddens them too), and the re-anchored M39 and M41. No declared set was edited to fit a result.
+The 9 cases no mutant targets are listed by the harness. Still not mutated: the Playwright driver. The stubbed routes, the reload loop, the exit rule and the console-error record are exercised only by a runner,
+and the run that follows is the first test of all four.
+
+What the re-run must show (declared before it ran):
+
+1. clean rehearsal: PASS, exit 0; both patched games judged in each compound prompt; `[FOUL TROUBLE]` printed for the period-2 game and not for the period-4 game; `printed:` lines present for every judged block.
+2. tampered rehearsal: `rehearsal expected FAIL on the printed leaders' points only, observed FAIL (failing checks: leader-…): MET`, exit 0, and `leaders-line`, `foul-line`, `officials-line` not among the failing checks.
+3. live watch (no game in play yet): NOT JUDGED, exit 0.
