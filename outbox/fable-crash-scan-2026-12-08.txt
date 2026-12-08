@@ -1,0 +1,165 @@
+# fable-crash-scan-2026-12-08: the printed results of outbox/fable-crash-scan-2026-12-08.mjs and of three changes to it that must turn its controls red
+# repository jeffunglesbee-create/field-laboratory | window 2026-11-15T00:00:00Z to 2026-12-08T16:27:36Z | workflows verify.yml, live-check.yml, deploy.yml
+# run from a scratch directory outside the repository against a cold cache (every API response and log fetched in this session); the committed script is the file that ran
+
+## 1. the scan: node fable-crash-scan-2026-12-08.mjs --to=2026-12-08T16:27:36Z (expected exit 0)
+listed 472 runs: verify.yml 107/107, live-check.yml 197/197, deploy.yml 168/168 | candidates 94
+--- coverage (denominators)
+verify.yml: listed 107 of total_count 107 | {"success":64,"failure":31,"cancelled":12} | candidates 46 (not-success 43, success with attempt>1 3) | not inspected: 61
+live-check.yml: listed 197 of total_count 197 | {"success":105,"skipped":46,"failure":46} | candidates 46 (not-success 46, success with attempt>1 0) | not inspected: 151
+deploy.yml: listed 168 of total_count 168 | {"success":122,"cancelled":2,"skipped":44} | candidates 2 (not-success 2, success with attempt>1 0) | not inspected: 166
+attempts read 98 | jobs seen 392 {"success":280,"failure":81,"cancelled":29,"skipped":2} | failed jobs read 81 | cancelled jobs 29 (log read 17, never started 12) | classes {"failure:signature-text-only":32,"failure:other-failure":47,"cancelled:other-failure":17,"failure:crash":2,"cancelled:cancelled-not-started":12}
+failed jobs whose failed steps include a Build step: 2 | failed jobs with a compiler-formatted error line at the start of a log line: 2
+signature-text-only jobs: 32 | lines carrying the signature: 235 | of those shaped like compiler output: 0
+  203 lines in 29 jobs | "RETRY build N: the build failed (exit N: ./src/A.fs(N,N): (N,N)"
+  32 lines in 32 jobs | "  build N/N [t] crash N ms — ./src/A.fs(N,N): (N,N)"
+unread (API errors): 0
+--- crashes found: 2 (recorded in the CC-CMD: 2, missing: 0)
+recorded verify.yml run 43712358337 attempt 1/2 (success) 2026-11-15T12:08:57Z on 8f9ba58e main | job 132806489111 12:08:59Z-12:09:38Z | 68 lines {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4} | same as signature log 59/59 (46 at position) | next attempt {"success":6}
+recorded verify.yml run 45058031285 attempt 1/2 (success) 2026-11-22T18:58:04Z on e5a8e479 main | job 137317532470 18:58:07Z-18:59:03Z | 59 lines {"1":1,"41":2,"72":9,"193":43,"752":4} | same as signature log 59/59 (46 at position) | next attempt {"success":7}
+--- failed jobs that need a look (build-failure-other, needs-reading, log-unavailable): 0
+--- controls
+PASS  positive control 2026-11-15 verify, run 43712358337: listed yes, found as a crash yes
+PASS  positive control 2026-11-22 verify, run 45058031285: listed yes, found as a crash yes
+PASS  fixture negative, verify 44649181259 (step 78, the doc-citations check): class signature-text-only
+PASS  fixture negative, verify 47760883953 (branch proof-verify-red-fix): class signature-text-only
+PASS  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): class signature-text-only
+PASS  negative control, live-check 45057926734: 1 failed job(s), classes {"other-failure":1}
+PASS  synthetic: the 2026-11-22 crash log under a cancelled Build step: class needs-reading
+PASS  listing complete: every workflow listed == total_count, distinct, and below the 1000 cap
+SCAN DONE: controls 8 of 8 pass | unread 0 | manifest /home/claude/scratch-131/scan-full.json
+exit code: 0
+
+## 2. the controls alone, the classifier as it is (expected exit 0)
+PASS  2026-11-09 live-check (outside the window): expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-11 live-check (outside the window): expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-15 verify: expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-22 verify: expected crash, got crash | 59 lines, codes {"1":1,"41":2,"72":9,"193":43,"752":4}
+PASS  fixture negative, verify 44649181259 (step 78, the doc-citations check): expected signature-text-only, got signature-text-only | failing 78 Doc citations are anchored, not just numbered | sigAny 8 sigStart 0
+PASS  fixture negative, verify 47760883953 (branch proof-verify-red-fix): expected signature-text-only, got signature-text-only | failing 15 The browser-free steps' self-tests and read-only modes launch no browser (a t | sigAny 1 sigStart 0
+PASS  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): expected signature-text-only, got signature-text-only | failing 105 Render check against the LIVE slate; 108 Weather against the LIVE Open-Meteo | sigAny 8 sigStart 0
+PASS  negative control, live of live-check 45057926734: expected other-failure, got other-failure | failing 16 The pitcher and records rows appear on the deployed page | sigAny 0 sigStart 0
+PASS  synthetic: the 2026-11-22 crash log under a cancelled Build step: expected needs-reading, got needs-reading | sigStart 43
+controls: 9 of 9 as expected
+exit code: 0
+
+## 3. change: a signature that is not the compiler's, --sig=... (expected exit 2)
+FAIL  2026-11-09 live-check (outside the window): expected crash, got build-failure-other | failing 7 Build (the venue table this check derives its expectation from) | sigAny 0 sigStart 0
+FAIL  2026-11-11 live-check (outside the window): expected crash, got build-failure-other | failing 7 Build (the venue table this check derives its expectation from) | sigAny 0 sigStart 0
+FAIL  2026-11-15 verify: expected crash, got build-failure-other | failing 7 Build (F# -> JS, then assemble public/); 113 Install Chromium did not succeed, | sigAny 0 sigStart 0
+FAIL  2026-11-22 verify: expected crash, got build-failure-other | failing 7 Build (F# -> JS, then assemble public/); 122 Install Chromium did not succeed, | sigAny 0 sigStart 0
+FAIL  fixture negative, verify 44649181259 (step 78, the doc-citations check): expected signature-text-only, got other-failure | failing 78 Doc citations are anchored, not just numbered | sigAny 0 sigStart 0
+FAIL  fixture negative, verify 47760883953 (branch proof-verify-red-fix): expected signature-text-only, got other-failure | failing 15 The browser-free steps' self-tests and read-only modes launch no browser (a t | sigAny 0 sigStart 0
+FAIL  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): expected signature-text-only, got other-failure | failing 105 Render check against the LIVE slate; 108 Weather against the LIVE Open-Meteo | sigAny 0 sigStart 0
+PASS  negative control, live of live-check 45057926734: expected other-failure, got other-failure | failing 16 The pitcher and records rows appear on the deployed page | sigAny 0 sigStart 0
+FAIL  synthetic: the 2026-11-22 crash log under a cancelled Build step: expected needs-reading, got build-failure-other | sigStart 0
+controls: 1 of 9 as expected | signature overridden
+exit code: 2
+
+## 4. change: the first classifier, any line carrying the text and no Build-step rule, --any-line --no-build-rule (expected exit 2)
+PASS  2026-11-09 live-check (outside the window): expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-11 live-check (outside the window): expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-15 verify: expected crash, got crash | 68 lines, codes {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4}
+PASS  2026-11-22 verify: expected crash, got crash | 59 lines, codes {"1":1,"41":2,"72":9,"193":43,"752":4}
+FAIL  fixture negative, verify 44649181259 (step 78, the doc-citations check): expected signature-text-only, got crash | 10 lines, codes {"1":1,"72":1,"193":8}
+FAIL  fixture negative, verify 47760883953 (branch proof-verify-red-fix): expected signature-text-only, got crash | 1 lines, codes {"193":1}
+FAIL  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): expected signature-text-only, got crash | 10 lines, codes {"1":1,"72":1,"193":8}
+PASS  negative control, live of live-check 45057926734: expected other-failure, got other-failure | failing 16 The pitcher and records rows appear on the deployed page | sigAny 0 sigStart 0
+FAIL  synthetic: the 2026-11-22 crash log under a cancelled Build step: expected needs-reading, got crash | sigStart 43
+controls: 5 of 9 as expected | classifier loosened
+exit code: 2
+
+## 4b. the same change on the whole scan: how many crashes the first classifier counted (expected exit 2)
+listed 472 runs: verify.yml 107/107, live-check.yml 197/197, deploy.yml 168/168 | candidates 94 (classifier loosened)
+--- coverage (denominators)
+verify.yml: listed 107 of total_count 107 | {"success":64,"failure":31,"cancelled":12} | candidates 46 (not-success 43, success with attempt>1 3) | not inspected: 61
+live-check.yml: listed 197 of total_count 197 | {"success":105,"skipped":46,"failure":46} | candidates 46 (not-success 46, success with attempt>1 0) | not inspected: 151
+deploy.yml: listed 168 of total_count 168 | {"success":122,"cancelled":2,"skipped":44} | candidates 2 (not-success 2, success with attempt>1 0) | not inspected: 166
+attempts read 98 | jobs seen 392 {"success":280,"failure":81,"cancelled":29,"skipped":2} | failed jobs read 81 | cancelled jobs 29 (log read 17, never started 12) | classes {"failure:crash":34,"failure:other-failure":47,"cancelled:other-failure":17,"cancelled:cancelled-not-started":12}
+failed jobs whose failed steps include a Build step: 2 | failed jobs with a compiler-formatted error line at the start of a log line: 2
+signature-text-only jobs: 0 | lines carrying the signature: 0 | of those shaped like compiler output: 0
+unread (API errors): 0
+--- crashes found: 34 (recorded in the CC-CMD: 2, missing: 32)
+MISSING  verify.yml run 43656789565 attempt 1/2 (success) 2026-11-15T00:09:46Z on 5ea7b98b main | job 132636982295 00:09:48Z-00:19:26Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt {"success":6}
+recorded verify.yml run 43712358337 attempt 1/2 (success) 2026-11-15T12:08:57Z on 8f9ba58e main | job 132806489111 12:08:59Z-12:09:38Z | 68 lines {"1":1,"39":4,"41":2,"72":9,"193":44,"752":4,"1129":4} | same as signature log 59/59 (46 at position) | next attempt {"success":6}
+MISSING  verify.yml run 44649181259 attempt 1/1 (failure) 2026-11-20T00:51:33Z on 2f841c5e main | job 135999457006 00:51:36Z-00:59:10Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+recorded verify.yml run 45058031285 attempt 1/2 (success) 2026-11-22T18:58:04Z on e5a8e479 main | job 137317532470 18:58:07Z-18:59:03Z | 59 lines {"1":1,"41":2,"72":9,"193":43,"752":4} | same as signature log 59/59 (46 at position) | next attempt {"success":7}
+MISSING  verify.yml run 45107389122 attempt 1/1 (failure) 2026-11-23T03:40:40Z on 00200dc1 main | job 137471671283 03:40:43Z-03:48:44Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45223616096 attempt 1/1 (failure) 2026-11-23T17:04:36Z on 5e8fd8da main | job 137864140594 17:04:38Z-17:13:09Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45246831384 attempt 1/1 (failure) 2026-11-23T19:14:23Z on c3a5ffa3 main | job 137945689231 19:14:25Z-19:22:33Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45263778407 attempt 1/1 (failure) 2026-11-23T20:52:08Z on 59af6e89 main | job 138005172485 20:52:11Z-21:00:16Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45442481067 attempt 1/1 (failure) 2026-11-24T16:54:09Z on f248b808 main | job 138617128999 16:54:13Z-17:03:59Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45473543164 attempt 1/1 (failure) 2026-11-24T19:45:18Z on 77647dc1 main | job 138727604296 19:45:20Z-19:51:00Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45478103493 attempt 1/1 (failure) 2026-11-24T20:11:10Z on c67aa5cd main | job 138743614011 20:11:12Z-20:19:08Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45535289999 attempt 1/1 (failure) 2026-11-25T02:46:06Z on a2fe413e main | job 138940278216 02:46:08Z-02:54:34Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45638917631 attempt 1/1 (failure) 2026-11-25T14:52:59Z on 49f53f0e main | job 139291809325 14:53:02Z-15:00:28Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45672033558 attempt 1/1 (failure) 2026-11-25T18:08:23Z on 8be63509 main | job 139409597284 18:08:27Z-18:18:53Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45865985796 attempt 1/1 (failure) 2026-11-26T17:14:13Z on e075c09b main | job 140068814482 17:14:16Z-17:17:59Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45894399564 attempt 1/1 (failure) 2026-11-26T20:54:33Z on be2ffb0c main | job 140164598126 20:54:35Z-20:58:01Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45907706915 attempt 1/1 (failure) 2026-11-26T22:54:35Z on 62c28c3b main | job 140208331228 22:54:38Z-22:58:53Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45908694036 attempt 1/1 (failure) 2026-11-26T23:04:21Z on e1bf0e28 main | job 140211555077 23:04:23Z-23:09:19Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45909392442 attempt 1/1 (failure) 2026-11-26T23:11:06Z on 9e09e79b main | job 140213808223 23:11:08Z-23:16:30Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 45948904264 attempt 1/1 (failure) 2026-11-27T05:58:07Z on b0d03a48 main | job 140339918910 05:58:09Z-06:07:45Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46070142220 attempt 1/1 (failure) 2026-11-27T21:24:49Z on 67223115 main | job 140744845164 21:24:52Z-21:33:06Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46071072520 attempt 1/1 (failure) 2026-11-27T21:33:27Z on d90d96bb main | job 140747885203 21:33:31Z-21:41:23Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46093686148 attempt 1/1 (failure) 2026-11-28T01:33:19Z on ef94a1ad main | job 140820161064 01:33:28Z-01:41:39Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46095459796 attempt 1/1 (failure) 2026-11-28T01:54:49Z on b36f19d3 main | job 140825648613 01:54:51Z-02:04:00Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46104143176 attempt 1/1 (failure) 2026-11-28T03:42:36Z on 12a269bb main | job 140852988636 03:42:39Z-03:51:44Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46109505804 attempt 1/1 (failure) 2026-11-28T04:52:08Z on f80deb35 main | job 140869655550 04:52:10Z-05:09:05Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46111972706 attempt 1/1 (failure) 2026-11-28T05:24:32Z on 6a0c29fe main | job 140877353460 05:24:52Z-05:42:22Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46226628845 attempt 1/1 (failure) 2026-11-29T04:51:44Z on ef59fee8 main | job 141233042442 04:51:47Z-05:09:46Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 46702240070 attempt 1/1 (failure) 2026-12-01T17:21:45Z on 043673ad main | job 142838632864 17:21:48Z-17:33:01Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 47022905816 attempt 1/1 (failure) 2026-12-03T02:50:20Z on 0ee4a4b8 main | job 143968760610 02:50:22Z-02:56:13Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 47490937002 attempt 1/1 (failure) 2026-12-05T06:49:44Z on fd1e1355 main | job 145583270303 06:49:46Z-06:55:31Z | 10 lines {"1":1,"72":1,"193":8} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 47598415242 attempt 1/2 (cancelled) 2026-12-06T02:28:42Z on 096efeea main | job 145920793508 02:28:44Z-02:38:37Z | 1 lines {"193":1} | same as signature log 0/59 (0 at position) | next attempt {"success":6,"cancelled":1}
+MISSING  verify.yml run 47760883953 attempt 1/1 (failure) 2026-12-07T06:03:56Z on acdcf5c3 proof-verify-red-fix | job 146434816978 06:03:59Z-06:09:36Z | 1 lines {"193":1} | same as signature log 0/59 (0 at position) | next attempt null
+MISSING  verify.yml run 47765095697 attempt 1/1 (failure) 2026-12-07T06:36:23Z on 2cea418a proof-verify-red-fix-2 | job 146448323941 06:36:27Z-06:42:07Z | 1 lines {"193":1} | same as signature log 0/59 (0 at position) | next attempt null
+--- failed jobs that need a look (build-failure-other, needs-reading, log-unavailable): 0
+--- controls
+PASS  positive control 2026-11-15 verify, run 43712358337: listed yes, found as a crash yes
+PASS  positive control 2026-11-22 verify, run 45058031285: listed yes, found as a crash yes
+FAIL  fixture negative, verify 44649181259 (step 78, the doc-citations check): class crash
+FAIL  fixture negative, verify 47760883953 (branch proof-verify-red-fix): class crash
+FAIL  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): class crash
+PASS  negative control, live-check 45057926734: 1 failed job(s), classes {"other-failure":1}
+FAIL  synthetic: the 2026-11-22 crash log under a cancelled Build step: class crash
+PASS  listing complete: every workflow listed == total_count, distinct, and below the 1000 cap
+SCAN DONE: controls 4 of 8 pass | unread 0 | manifest /home/claude/scratch-131/scan-loose.json
+exit code: 2
+
+## 5. change: the scan of failed runs and their latest attempt only, --no-attempt-rule (expected exit 2)
+listed 472 runs: verify.yml 107/107, live-check.yml 197/197, deploy.yml 168/168 | candidates 91 (naive rule)
+--- coverage (denominators)
+verify.yml: listed 107 of total_count 107 | {"success":64,"failure":31,"cancelled":12} | candidates 43 (not-success 43, success with attempt>1 0) | not inspected: 64
+live-check.yml: listed 197 of total_count 197 | {"success":105,"skipped":46,"failure":46} | candidates 46 (not-success 46, success with attempt>1 0) | not inspected: 151
+deploy.yml: listed 168 of total_count 168 | {"success":122,"cancelled":2,"skipped":44} | candidates 2 (not-success 2, success with attempt>1 0) | not inspected: 166
+attempts read 91 | jobs seen 347 {"success":239,"failure":77,"cancelled":29,"skipped":2} | failed jobs read 77 | cancelled jobs 29 (log read 17, never started 12) | classes {"failure:other-failure":47,"cancelled:other-failure":17,"failure:signature-text-only":30,"cancelled:cancelled-not-started":12}
+failed jobs whose failed steps include a Build step: 0 | failed jobs with a compiler-formatted error line at the start of a log line: 0
+signature-text-only jobs: 30 | lines carrying the signature: 226 | of those shaped like compiler output: 0
+  196 lines in 28 jobs | "RETRY build N: the build failed (exit N: ./src/A.fs(N,N): (N,N)"
+  30 lines in 30 jobs | "  build N/N [t] crash N ms — ./src/A.fs(N,N): (N,N)"
+unread (API errors): 0
+--- crashes found: 0 (recorded in the CC-CMD: 0, missing: 0)
+--- failed jobs that need a look (build-failure-other, needs-reading, log-unavailable): 0
+--- controls
+FAIL  positive control 2026-11-15 verify, run 43712358337: listed yes, found as a crash NO
+FAIL  positive control 2026-11-22 verify, run 45058031285: listed yes, found as a crash NO
+PASS  fixture negative, verify 44649181259 (step 78, the doc-citations check): class signature-text-only
+PASS  fixture negative, verify 47760883953 (branch proof-verify-red-fix): class signature-text-only
+FAIL  fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): class NOT SEEN
+PASS  negative control, live-check 45057926734: 1 failed job(s), classes {"other-failure":1}
+PASS  synthetic: the 2026-11-22 crash log under a cancelled Build step: class needs-reading
+PASS  listing complete: every workflow listed == total_count, distinct, and below the 1000 cap
+SCAN DONE: controls 5 of 8 pass | unread 0 | manifest /home/claude/scratch-131/scan-naive.json
+exit code: 2
+
+## 6. where the text-only lines come from: the self-tests that print them, read from the repository at its HEAD
+git rev-parse --short HEAD: 5156947
+node scripts/build-steady.mjs --self-test, lines carrying the signature: 7
+node scripts/fable-crash-probe.mjs --self-test, lines carrying the signature: 1
+shape "RETRY build N: the build failed (exit N: ./src/A.fs(N,N): (N,N)": 203 lines in 29 jobs = 7 per job
+shape "  build N/N [t] crash N ms — ./src/A.fs(N,N): (N,N)": 32 lines in 32 jobs = 1 per job
+
+## result
+real scan 0 (want 0) | controls alone 0 (want 0) | wrong signature 2 (want 2) | first classifier, controls 2 (want 2) | first classifier, whole scan 2 (want 2) | naive scan 2 (want 2)
+ARTIFACT OK

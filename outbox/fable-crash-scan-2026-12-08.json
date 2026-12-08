@@ -1,0 +1,2284 @@
+{
+ "meta": {
+  "from": "2026-11-15",
+  "to": "2026-12-08T16:27:36Z",
+  "sig": " error FSHARP: internal error: Object reference not set to an instance of an object",
+  "naive": false,
+  "anyLine": false,
+  "noBuildRule": false,
+  "workflows": [
+   "verify.yml",
+   "live-check.yml",
+   "deploy.yml"
+  ],
+  "at": "2026-12-08T16:37:31.562Z"
+ },
+ "perWf": [
+  {
+   "wf": "verify.yml",
+   "range": "2026-11-15T00:00:00Z..2026-12-08T16:27:36Z",
+   "total": 107,
+   "listed": 107,
+   "distinct": 107,
+   "capped": false
+  },
+  {
+   "wf": "live-check.yml",
+   "range": "2026-11-15T00:00:00Z..2026-12-08T16:27:36Z",
+   "total": 197,
+   "listed": 197,
+   "distinct": 197,
+   "capped": false
+  },
+  {
+   "wf": "deploy.yml",
+   "range": "2026-11-15T00:00:00Z..2026-12-08T16:27:36Z",
+   "total": 168,
+   "listed": 168,
+   "distinct": 168,
+   "capped": false
+  }
+ ],
+ "classTally": {
+  "failure:signature-text-only": 32,
+  "failure:other-failure": 47,
+  "cancelled:other-failure": 17,
+  "failure:crash": 2,
+  "cancelled:cancelled-not-started": 12
+ },
+ "shapeTally": {
+  "RETRY build N: the build failed (exit N: ./src/A.fs(N,N): (N,N)": {
+   "lines": 203,
+   "jobs": 29
+  },
+  "  build N/N [t] crash N ms — ./src/A.fs(N,N): (N,N)": {
+   "lines": 32,
+   "jobs": 32
+  }
+ },
+ "controls": [
+  {
+   "label": "positive control 2026-11-15 verify, run 43712358337: listed yes, found as a crash yes",
+   "ok": true
+  },
+  {
+   "label": "positive control 2026-11-22 verify, run 45058031285: listed yes, found as a crash yes",
+   "ok": true
+  },
+  {
+   "label": "fixture negative, verify 44649181259 (step 78, the doc-citations check): class signature-text-only",
+   "ok": true
+  },
+  {
+   "label": "fixture negative, verify 47760883953 (branch proof-verify-red-fix): class signature-text-only",
+   "ok": true
+  },
+  {
+   "label": "fixture negative, verify 43656789565 (steps 105 and 108, the live render and weather checks): class signature-text-only",
+   "ok": true
+  },
+  {
+   "label": "negative control, live-check 45057926734: 1 failed job(s), classes {\"other-failure\":1}",
+   "ok": true
+  },
+  {
+   "label": "synthetic: the 2026-11-22 crash log under a cancelled Build step: class needs-reading",
+   "ok": true
+  },
+  {
+   "label": "listing complete: every workflow listed == total_count, distinct, and below the 1000 cap",
+   "ok": true
+  }
+ ],
+ "errors": [],
+ "crashes": [
+  {
+   "workflow": "verify.yml",
+   "run": 43712358337,
+   "attempt": 1,
+   "runAttempts": 2,
+   "runConclusion": "success",
+   "branch": "main",
+   "event": "push",
+   "sha8": "8f9ba58e",
+   "job": 132806489111,
+   "jobName": "verify",
+   "started": "12:08:59Z",
+   "completed": "12:09:38Z",
+   "created": "2026-11-15T12:08:57Z",
+   "failing": [
+    "7 Build (F# -> JS, then assemble public/)",
+    "113 Install Chromium did not succeed, so the steps that need a browser were skipped"
+   ],
+   "fsharp": 68,
+   "codes": {
+    "1": 1,
+    "39": 4,
+    "41": 2,
+    "72": 9,
+    "193": 44,
+    "752": 4,
+    "1129": 4
+   },
+   "files": {
+    "Thoth.Json.10.5.1/Types.fs": 1,
+    "Thoth.Json.10.5.1/Decode.fs": 22,
+    "Thoth.Json.10.5.1/Encode.fs": 2,
+    "Thoth.Json.10.5.1/Extra.fs": 4,
+    "Journalism.fs": 7,
+    "Scoreline.fs": 8,
+    "Desk.fs": 8,
+    "Lineups.fs": 1,
+    "Stamina.fs": 2,
+    "Scoreboard.fs": 1,
+    "Fixtures.fs": 3,
+    "Suite.fs": 2,
+    "Program.fs": 7
+   },
+   "first": "./build/fable_modules/Thoth.Json.10.5.1/Types.fs(33,1): (37,6)",
+   "entity": 1,
+   "sameFull": 46,
+   "sameNorm": 59,
+   "sigTotal": 59,
+   "runner": {
+    "image": "ubuntu-26.04 20261111.196.1",
+    "sdk": "10.0.404",
+    "fable": "Fable 5.13.0"
+   },
+   "nextAttempt": {
+    "success": 6
+   },
+   "recorded": true
+  },
+  {
+   "workflow": "verify.yml",
+   "run": 45058031285,
+   "attempt": 1,
+   "runAttempts": 2,
+   "runConclusion": "success",
+   "branch": "main",
+   "event": "push",
+   "sha8": "e5a8e479",
+   "job": 137317532470,
+   "jobName": "verify",
+   "started": "18:58:07Z",
+   "completed": "18:59:03Z",
+   "created": "2026-11-22T18:58:04Z",
+   "failing": [
+    "7 Build (F# -> JS, then assemble public/)",
+    "122 Install Chromium did not succeed, so the steps that need a browser were skipped"
+   ],
+   "fsharp": 59,
+   "codes": {
+    "1": 1,
+    "41": 2,
+    "72": 9,
+    "193": 43,
+    "752": 4
+   },
+   "files": {
+    "Thoth.Json.10.5.1/Decode.fs": 20,
+    "Journalism.fs": 7,
+    "Scoreline.fs": 8,
+    "Desk.fs": 8,
+    "Lineups.fs": 1,
+    "Stamina.fs": 2,
+    "Scoreboard.fs": 1,
+    "Fixtures.fs": 3,
+    "Suite.fs": 2,
+    "Program.fs": 7
+   },
+   "first": "./build/fable_modules/Thoth.Json.10.5.1/Decode.fs(201,23): (201,67)",
+   "entity": 0,
+   "sameFull": 46,
+   "sameNorm": 59,
+   "sigTotal": 59,
+   "runner": {
+    "image": "ubuntu-26.04 20261116.202.1",
+    "sdk": "10.0.404",
+    "fable": "Fable 5.13.0"
+   },
+   "nextAttempt": {
+    "success": 7
+   },
+   "recorded": true
+  }
+ ],
+ "needLook": [],
+ "failedJobs": [
+  {
+   "wf": "verify.yml",
+   "run": 43656789565,
+   "attempt": 1,
+   "job": 132636982295,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43658647710,
+   "attempt": 1,
+   "job": 132642776956,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43669286520,
+   "attempt": 1,
+   "job": 132675499848,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 43671132728,
+   "attempt": 1,
+   "job": 132681204027,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43671813126,
+   "attempt": 1,
+   "job": 132683297051,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 43672550065,
+   "attempt": 1,
+   "job": 132685584140,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43673414837,
+   "attempt": 1,
+   "job": 132688221518,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43676533656,
+   "attempt": 1,
+   "job": 132697797108,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 43712358337,
+   "attempt": 1,
+   "job": 132806489111,
+   "jc": "failure",
+   "cls": "crash",
+   "buildFailed": true,
+   "sigAny": 44,
+   "sigStart": 44,
+   "compilerLines": 68
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43712367007,
+   "attempt": 1,
+   "job": 132806516671,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 43862583632,
+   "attempt": 1,
+   "job": 133282924627,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 44195083962,
+   "attempt": 1,
+   "job": 134434277306,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 44301621483,
+   "attempt": 1,
+   "job": 134792513409,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 44321551674,
+   "attempt": 1,
+   "job": 134861535924,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 44407821056,
+   "attempt": 1,
+   "job": 135167644113,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 44649181259,
+   "attempt": 1,
+   "job": 135999457006,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45043449054,
+   "attempt": 1,
+   "job": 137272741884,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45057926734,
+   "attempt": 1,
+   "job": 137317202679,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45058031285,
+   "attempt": 1,
+   "job": 137317532470,
+   "jc": "failure",
+   "cls": "crash",
+   "buildFailed": true,
+   "sigAny": 43,
+   "sigStart": 43,
+   "compilerLines": 59
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45058439044,
+   "attempt": 1,
+   "job": 137318774564,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45064392698,
+   "attempt": 1,
+   "job": 137337185813,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45107389122,
+   "attempt": 1,
+   "job": 137471671283,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45107749792,
+   "attempt": 1,
+   "job": 137472823704,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45198474360,
+   "attempt": 1,
+   "job": 137775204031,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45223616096,
+   "attempt": 1,
+   "job": 137864140594,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45246831384,
+   "attempt": 1,
+   "job": 137945689231,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45263778407,
+   "attempt": 1,
+   "job": 138005172485,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45311168327,
+   "attempt": 1,
+   "job": 138166961444,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45395655828,
+   "attempt": 1,
+   "job": 138450615581,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45411734756,
+   "attempt": 1,
+   "job": 138507053287,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45442481067,
+   "attempt": 1,
+   "job": 138617128999,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45473543164,
+   "attempt": 1,
+   "job": 138727604296,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45473584970,
+   "attempt": 1,
+   "job": 138727762187,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45478103493,
+   "attempt": 1,
+   "job": 138743614011,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45478165204,
+   "attempt": 1,
+   "job": 138743847234,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45506624814,
+   "attempt": 1,
+   "job": 138843387514,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45535289999,
+   "attempt": 1,
+   "job": 138940278216,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45553852918,
+   "attempt": 1,
+   "job": 139001102938,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45623828184,
+   "attempt": 1,
+   "job": 139238674641,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45638917631,
+   "attempt": 1,
+   "job": 139291809325,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45663912109,
+   "attempt": 1,
+   "job": 139380767103,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45672033558,
+   "attempt": 1,
+   "job": 139409597284,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45865985796,
+   "attempt": 1,
+   "job": 140068814482,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45889444951,
+   "attempt": 1,
+   "job": 140148188800,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45894399564,
+   "attempt": 1,
+   "job": 140164598126,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45907706915,
+   "attempt": 1,
+   "job": 140208331228,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45908694036,
+   "attempt": 1,
+   "job": 140211555077,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45909392442,
+   "attempt": 1,
+   "job": 140213808223,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45911515335,
+   "attempt": 1,
+   "job": 140220758081,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45911515335,
+   "attempt": 1,
+   "job": 140222862752,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45929209235,
+   "attempt": 1,
+   "job": 140277641586,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45929209235,
+   "attempt": 1,
+   "job": 140280010500,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45929926989,
+   "attempt": 1,
+   "job": 140280010943,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45929926989,
+   "attempt": 1,
+   "job": 140280011236,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45929926989,
+   "attempt": 1,
+   "job": 140280996079,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "deploy.yml",
+   "run": 45931173669,
+   "attempt": 1,
+   "job": 140283892842,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 45943209973,
+   "attempt": 1,
+   "job": 140321944588,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 45948904264,
+   "attempt": 1,
+   "job": 140339918910,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46000544313,
+   "attempt": 1,
+   "job": 140510767718,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46003829869,
+   "attempt": 1,
+   "job": 140521889461,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46070142220,
+   "attempt": 1,
+   "job": 140744845164,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46071072520,
+   "attempt": 1,
+   "job": 140747885203,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46074275899,
+   "attempt": 1,
+   "job": 140758218738,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46093192596,
+   "attempt": 1,
+   "job": 140818586554,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46093192596,
+   "attempt": 1,
+   "job": 140820160915,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46093686148,
+   "attempt": 1,
+   "job": 140820161064,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46095459796,
+   "attempt": 1,
+   "job": 140825648613,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46104143176,
+   "attempt": 1,
+   "job": 140852988636,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46105332525,
+   "attempt": 1,
+   "job": 140856693746,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46109505804,
+   "attempt": 1,
+   "job": 140869655550,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46111216378,
+   "attempt": 1,
+   "job": 140874957060,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46111216378,
+   "attempt": 1,
+   "job": 140877352681,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46111972706,
+   "attempt": 1,
+   "job": 140877353460,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46143881905,
+   "attempt": 1,
+   "job": 140975574761,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46148327512,
+   "attempt": 1,
+   "job": 140989153782,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46189294394,
+   "attempt": 1,
+   "job": 141116202231,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46214773632,
+   "attempt": 1,
+   "job": 141196242755,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46226628845,
+   "attempt": 1,
+   "job": 141233042442,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46253267505,
+   "attempt": 1,
+   "job": 141316084889,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46262677805,
+   "attempt": 1,
+   "job": 141345654100,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46338185518,
+   "attempt": 1,
+   "job": 141583308089,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472600125,
+   "attempt": 1,
+   "job": 142038183952,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472600125,
+   "attempt": 1,
+   "job": 142038184535,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472600125,
+   "attempt": 1,
+   "job": 142038184760,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472600125,
+   "attempt": 1,
+   "job": 142039695938,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472965673,
+   "attempt": 1,
+   "job": 142040187273,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46472965673,
+   "attempt": 1,
+   "job": 142044401845,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46474324061,
+   "attempt": 1,
+   "job": 142044404618,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46474324061,
+   "attempt": 1,
+   "job": 142044405427,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46474324061,
+   "attempt": 1,
+   "job": 142046720403,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 46702240070,
+   "attempt": 1,
+   "job": 142838632864,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46748630235,
+   "attempt": 1,
+   "job": 143005282868,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 46754093452,
+   "attempt": 1,
+   "job": 143024809878,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47022905816,
+   "attempt": 1,
+   "job": 143968760610,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 47024564426,
+   "attempt": 1,
+   "job": 143974175517,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47490937002,
+   "attempt": 1,
+   "job": 145583270303,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 8,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 47518278751,
+   "attempt": 1,
+   "job": 145668625402,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 47520344094,
+   "attempt": 1,
+   "job": 145675091345,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 47566647848,
+   "attempt": 1,
+   "job": 145819807274,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47593214073,
+   "attempt": 1,
+   "job": 145904163005,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47593214073,
+   "attempt": 1,
+   "job": 145904163039,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47593214073,
+   "attempt": 1,
+   "job": 145905049751,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47595208902,
+   "attempt": 1,
+   "job": 145910470056,
+   "jc": "cancelled",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47595208902,
+   "attempt": 1,
+   "job": 145912397935,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47598415242,
+   "attempt": 1,
+   "job": 145920793508,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 1,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47598415242,
+   "attempt": 2,
+   "job": 145926988261,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  },
+  {
+   "wf": "live-check.yml",
+   "run": 47736975275,
+   "attempt": 1,
+   "job": 146359188761,
+   "jc": "failure",
+   "cls": "other-failure",
+   "buildFailed": false,
+   "sigAny": 0,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47760883953,
+   "attempt": 1,
+   "job": 146434816978,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 1,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "verify.yml",
+   "run": 47765095697,
+   "attempt": 1,
+   "job": 146448323941,
+   "jc": "failure",
+   "cls": "signature-text-only",
+   "buildFailed": false,
+   "sigAny": 1,
+   "sigStart": 0,
+   "compilerLines": 0
+  },
+  {
+   "wf": "deploy.yml",
+   "run": 48095827342,
+   "attempt": 1,
+   "job": 147581520951,
+   "jc": "cancelled",
+   "cls": "cancelled-not-started",
+   "buildFailed": false,
+   "sigAny": null,
+   "sigStart": null,
+   "compilerLines": null
+  }
+ ],
+ "candidates": [
+  {
+   "wf": "verify.yml",
+   "id": 43656789565,
+   "conclusion": "success",
+   "attempt": 2,
+   "sha8": "5ea7b98b",
+   "created": "2026-11-15T00:09:46Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43658647710,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "d298b879",
+   "created": "2026-11-15T00:32:05Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43669286520,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "461ff944",
+   "created": "2026-11-15T02:45:53Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 43671132728,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "5c2021b0",
+   "created": "2026-11-15T03:10:20Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43671813126,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "247ec332",
+   "created": "2026-11-15T03:19:08Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 43672550065,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "2e4c205a",
+   "created": "2026-11-15T03:28:55Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43673414837,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "aacdee2b",
+   "created": "2026-11-15T03:40:27Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43676533656,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "f30d2b99",
+   "created": "2026-11-15T04:23:11Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 43712358337,
+   "conclusion": "success",
+   "attempt": 2,
+   "sha8": "8f9ba58e",
+   "created": "2026-11-15T12:08:57Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43712367007,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "8f9ba58e",
+   "created": "2026-11-15T12:09:04Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 43862583632,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "4225895d",
+   "created": "2026-11-16T11:59:49Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 44195083962,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "357b856f",
+   "created": "2026-11-17T22:58:08Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 44301621483,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a3aacb69",
+   "created": "2026-11-18T12:11:54Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 44321551674,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a3aacb69",
+   "created": "2026-11-18T14:11:32Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 44407821056,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "0db9467d",
+   "created": "2026-11-18T22:03:41Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 44649181259,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "2f841c5e",
+   "created": "2026-11-20T00:51:33Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45043449054,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "65e06379",
+   "created": "2026-11-22T16:22:11Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45057926734,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "f900e829",
+   "created": "2026-11-22T18:56:54Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45058031285,
+   "conclusion": "success",
+   "attempt": 2,
+   "sha8": "e5a8e479",
+   "created": "2026-11-22T18:58:04Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45058439044,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "9bae81d7",
+   "created": "2026-11-22T19:02:21Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45064392698,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "5cfa8cdc",
+   "created": "2026-11-22T20:05:08Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45107389122,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "00200dc1",
+   "created": "2026-11-23T03:40:40Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45107749792,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "00200dc1",
+   "created": "2026-11-23T03:44:33Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45198474360,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "8e5fd05e",
+   "created": "2026-11-23T14:50:11Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45223616096,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "5e8fd8da",
+   "created": "2026-11-23T17:04:36Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45246831384,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "c3a5ffa3",
+   "created": "2026-11-23T19:14:23Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45263778407,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "59af6e89",
+   "created": "2026-11-23T20:52:08Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45311168327,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "1f8dc31a",
+   "created": "2026-11-24T02:16:33Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45395655828,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "aaf2dff0",
+   "created": "2026-11-24T12:39:40Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45411734756,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "5205b46b",
+   "created": "2026-11-24T14:13:44Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45442481067,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "f248b808",
+   "created": "2026-11-24T16:54:09Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45473543164,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "77647dc1",
+   "created": "2026-11-24T19:45:18Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45473584970,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "77647dc1",
+   "created": "2026-11-24T19:45:32Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45478103493,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "c67aa5cd",
+   "created": "2026-11-24T20:11:10Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45478165204,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "c67aa5cd",
+   "created": "2026-11-24T20:11:32Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45506624814,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "521b79b0",
+   "created": "2026-11-24T23:03:44Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45535289999,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a2fe413e",
+   "created": "2026-11-25T02:46:06Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45553852918,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "f2ba811e",
+   "created": "2026-11-25T05:28:45Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45623828184,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "037e224e",
+   "created": "2026-11-25T13:27:47Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45638917631,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "49f53f0e",
+   "created": "2026-11-25T14:52:59Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45663912109,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "b3127b71",
+   "created": "2026-11-25T17:21:38Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45672033558,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "8be63509",
+   "created": "2026-11-25T18:08:23Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45865985796,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "e075c09b",
+   "created": "2026-11-26T17:14:13Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45889444951,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a0b8da0f",
+   "created": "2026-11-26T20:13:25Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45894399564,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "be2ffb0c",
+   "created": "2026-11-26T20:54:33Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45907706915,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "62c28c3b",
+   "created": "2026-11-26T22:54:35Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45908694036,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "e1bf0e28",
+   "created": "2026-11-26T23:04:21Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45909392442,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "9e09e79b",
+   "created": "2026-11-26T23:11:06Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45911515335,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "e29d6cec",
+   "created": "2026-11-26T23:32:14Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45929209235,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "4994ad3d",
+   "created": "2026-11-27T02:35:17Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45929926989,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "d566d24a",
+   "created": "2026-11-27T02:42:39Z"
+  },
+  {
+   "wf": "deploy.yml",
+   "id": 45931173669,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "d671bed6",
+   "created": "2026-11-27T02:55:42Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 45943209973,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "1c569649",
+   "created": "2026-11-27T05:00:37Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 45948904264,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "b0d03a48",
+   "created": "2026-11-27T05:58:07Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46000544313,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "13ef6cc0",
+   "created": "2026-11-27T12:40:03Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46003829869,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "d64cac17",
+   "created": "2026-11-27T13:03:37Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46070142220,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "67223115",
+   "created": "2026-11-27T21:24:49Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46071072520,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "d90d96bb",
+   "created": "2026-11-27T21:33:27Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46074275899,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "714ac17f",
+   "created": "2026-11-27T22:03:56Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46093192596,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "157a680e",
+   "created": "2026-11-28T01:27:21Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46093686148,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "ef94a1ad",
+   "created": "2026-11-28T01:33:19Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46095459796,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "b36f19d3",
+   "created": "2026-11-28T01:54:49Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46104143176,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "12a269bb",
+   "created": "2026-11-28T03:42:36Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46105332525,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "94015200",
+   "created": "2026-11-28T03:58:21Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46109505804,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "f80deb35",
+   "created": "2026-11-28T04:52:08Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46111216378,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "0936bd9c",
+   "created": "2026-11-28T05:14:49Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46111972706,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "6a0c29fe",
+   "created": "2026-11-28T05:24:32Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46143881905,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "21d3b694",
+   "created": "2026-11-28T12:17:07Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46148327512,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "21d3b694",
+   "created": "2026-11-28T13:10:58Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46189294394,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a6c72b9a",
+   "created": "2026-11-28T21:00:15Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46214773632,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "576afc50",
+   "created": "2026-11-29T02:13:21Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46226628845,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "ef59fee8",
+   "created": "2026-11-29T04:51:44Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46253267505,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "6ffc10fc",
+   "created": "2026-11-29T10:37:52Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46262677805,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "d0fe30b8",
+   "created": "2026-11-29T12:30:59Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46338185518,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "10733886",
+   "created": "2026-11-30T02:00:22Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46472600125,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "d319a779",
+   "created": "2026-11-30T17:22:34Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46472965673,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "87c060ae",
+   "created": "2026-11-30T17:24:28Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46474324061,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "a17b414f",
+   "created": "2026-11-30T17:31:46Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 46702240070,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "043673ad",
+   "created": "2026-12-01T17:21:45Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46748630235,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "965ea47d",
+   "created": "2026-12-01T21:25:16Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 46754093452,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "087cf63f",
+   "created": "2026-12-01T21:54:54Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47022905816,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "0ee4a4b8",
+   "created": "2026-12-03T02:50:20Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 47024564426,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "ca5a7d3d",
+   "created": "2026-12-03T03:02:46Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47490937002,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "fd1e1355",
+   "created": "2026-12-05T06:49:44Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 47518278751,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "40341f8c",
+   "created": "2026-12-05T12:11:03Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 47520344094,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "774ec23f",
+   "created": "2026-12-05T12:34:07Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 47566647848,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "2f7855c2",
+   "created": "2026-12-05T20:39:07Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47593214073,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "6621f4b6",
+   "created": "2026-12-06T01:27:58Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47595208902,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "3b6ce513",
+   "created": "2026-12-06T01:51:20Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47598415242,
+   "conclusion": "cancelled",
+   "attempt": 2,
+   "sha8": "096efeea",
+   "created": "2026-12-06T02:28:42Z"
+  },
+  {
+   "wf": "live-check.yml",
+   "id": 47736975275,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "a584460f",
+   "created": "2026-12-07T02:38:34Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47760883953,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "acdcf5c3",
+   "created": "2026-12-07T06:03:56Z"
+  },
+  {
+   "wf": "verify.yml",
+   "id": 47765095697,
+   "conclusion": "failure",
+   "attempt": 1,
+   "sha8": "2cea418a",
+   "created": "2026-12-07T06:36:23Z"
+  },
+  {
+   "wf": "deploy.yml",
+   "id": 48095827342,
+   "conclusion": "cancelled",
+   "attempt": 1,
+   "sha8": "98f50d9f",
+   "created": "2026-12-08T15:37:24Z"
+  }
+ ]
+}
