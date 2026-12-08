@@ -1,0 +1,14 @@
+source: /home/user/jubilant-bassoon/src/legacy/field.js
+client HEAD: ad622a1 (field.js clean); sha256 9f7663131f857e3c; 43539 lines
+unmutated source: 23 of 23 rows as designed
+AS DECLARED  M1  fetchNBALiveBoxscore no longer returns early without an id  red: S5a
+AS DECLARED  M2  fetchNBAPBP no longer returns early without an id  red: S1c S4b S4c S6c
+AS DECLARED  M3  fetchNBAScoreboard throttles even with an empty map (guard drops the map-length term)  red: S6a
+AS DECLARED  M4  fetchNBAScoreboard never throttles (guard always false)  red: S7a
+AS DECLARED  M5  the scoreboard parser stops writing the id map (positive controls must see it)  red: S2a S2b S2c S2e S3a S3b S7a
+AS DECLARED  M6  fetchNBALiveBoxscore asks a different route (the counter must see the box-score request move out of its class)  red: S2b S2c S2e S3a S5c
+AS DECLARED  M7  Tier 0 no longer needs a map id (asks the CDN box score with a fixed id)  red: S1b S2a S2c S6b
+AS DECLARED  M8  fetchNBAScoreboard asks nothing (the gate the client gave fetchNBARelayScores)  red: S1a S2a S2b S2c S2e S3a S3b S4a S6a S7a
+AS DECLARED  M9  the ESPN summary request moves to another path  red: S1d S1e S1f S2d
+AS DECLARED  M10  fetchNBALiveBoxscore returns 0 instead of null without an id  red: S5b
+coverage: 10 mutants, anchors unique and applied 10 of 10, 10 of 10 turned exactly their declared rows red; rows turned red by at least one mutant: 23 of 23

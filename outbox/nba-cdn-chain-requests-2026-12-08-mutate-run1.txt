@@ -1,0 +1,10 @@
+source: /home/user/jubilant-bassoon/src/legacy/field.js
+client HEAD: ad622a1 (field.js clean); sha256 9f7663131f857e3c; 43539 lines
+unmutated source: 23 of 23 rows as designed
+AS DECLARED  M1  fetchNBALiveBoxscore no longer returns early without an id  red: S5a
+MISMATCH     M2  fetchNBAPBP no longer returns early without an id  red: S1c S4b S4c S6c  extra: S4c
+AS DECLARED  M3  fetchNBAScoreboard throttles even with an empty map (guard drops the map-length term)  red: S6a
+AS DECLARED  M4  fetchNBAScoreboard never throttles (guard always false)  red: S7a
+AS DECLARED  M5  the scoreboard parser stops writing the id map (positive controls must see it)  red: S2a S2b S2c S2e S3a S3b S7a
+AS DECLARED  M6  fetchNBALiveBoxscore asks a different route (the counter must see the box-score request move out of its class)  red: S2b S2c S2e S3a S5c
+coverage: 6 mutants, anchors unique and applied 6 of 6, 5 of 6 turned exactly their declared rows red; rows turned red by at least one mutant: 14 of 23 (never red: S1a S1b S1d S1e S1f S2d S4a S5b S6b)
