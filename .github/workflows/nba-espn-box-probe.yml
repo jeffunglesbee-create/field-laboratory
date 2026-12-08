@@ -3,7 +3,7 @@
 # The sandbox cannot reach the relay (the agent proxy refuses the host), so a runner reads it and commits outbox/nba-espn-box-probe-<mode>-<UTC>.txt.
 #
 # DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"). mode finals: about 60 requests and 2 minutes. mode live: samples x every_seconds (default 8 x 420 s = 56 minutes), one request or two per sample while a game is in play.
-# The judge is run on designed summaries, and broken on purpose, before the relay is read (Rule 90). The evidence commit carries no skip directive: it adds one file under outbox/, which verify.yml already ignores.
+# The judge is run on designed summaries, and broken on purpose, before the relay is read (Rule 90); so is the evidence-commit step below, which is cut out of this file and run against a temp origin (outbox/nba-espn-box-probe-commit-step-test-2026-12-08.mjs). The evidence commit carries no skip directive: it adds one file under outbox/, which verify.yml already ignores.
 name: nba-espn-box-probe
 
 on:
@@ -50,6 +50,7 @@ jobs:
         run: |
           node outbox/nba-espn-box-probe-2026-12-08.mjs --self-test
           node outbox/nba-espn-box-probe-mutation-2026-12-08.mjs
+          node outbox/nba-espn-box-probe-commit-step-test-2026-12-08.mjs
 
       - name: Read the relay from this runner
         id: probe
@@ -76,8 +77,12 @@ jobs:
         run: |
           git config user.email "claude@field.dev"
           git config user.name "FIELD CI"
-          git add outbox/nba-espn-box-probe-finals-*.txt outbox/nba-espn-box-probe-live-*.txt 2>/dev/null || true
-          git diff --staged --quiet && exit 0
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130: the finals evidence was lost this way, and the old `|| true` plus `exit 0` hid it).
+          # So the shell expands the globs, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/nba-espn-box-probe-finals-*.txt outbox/nba-espn-box-probe-live-*.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the probe wrote none, or one identical to a tracked file)"; exit 1; }
           git commit -m "probe: NBA ESPN box-score reads from a runner (${MODE}), run ${GITHUB_RUN_ID}"
           for i in 1 2 3; do
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
