@@ -12,6 +12,19 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `80af47a` | 2026-12-08 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `80af47a` | 2026-12-08 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `80af47a` | 2026-12-08 | [sport-vocabulary-2026-12-08T11-59-01-554Z.json](sport-vocabulary-2026-12-08T11-59-01-554Z.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `5e67f27` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-espn-final-summary.txt](nba-scoreboard-route-series-2026-12-08-espn-final-summary.txt) | evidence: ESPN's summary for a final NBA game carries the fields the client's post-game trigger reads |
+| `5e67f27` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08.md](nba-scoreboard-route-series-2026-12-08.md) | evidence: ESPN's summary for a final NBA game carries the fields the client's post-game trigger reads |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-deploy-runs.tsv](nba-scoreboard-route-series-2026-12-08-deploy-runs.tsv) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-layer3-entries.sh](nba-scoreboard-route-series-2026-12-08-layer3-entries.sh) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-layer3-entries.txt](nba-scoreboard-route-series-2026-12-08-layer3-entries.txt) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-live-page.txt](nba-scoreboard-route-series-2026-12-08-live-page.txt) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-probeA-series.sh](nba-scoreboard-route-series-2026-12-08-probeA-series.sh) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-probeA.sorted.tsv](nba-scoreboard-route-series-2026-12-08-probeA.sorted.tsv) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08-probeA.tsv](nba-scoreboard-route-series-2026-12-08-probeA.tsv) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
+| `bc59fce` | 2026-12-08 | [nba-scoreboard-route-series-2026-12-08.md](nba-scoreboard-route-series-2026-12-08.md) | evidence: the relay's NBA scoreboard route over time (PROBE A, 60 runs) and what asks for it |
 | `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run1.txt](nba-cdn-chain-requests-2026-12-08-mutate-run1.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
 | `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run2.txt](nba-cdn-chain-requests-2026-12-08-mutate-run2.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
 | `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run3.txt](nba-cdn-chain-requests-2026-12-08-mutate-run3.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
