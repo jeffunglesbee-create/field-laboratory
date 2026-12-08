@@ -1,0 +1,1222 @@
+{
+  "stamp": "20261208T215205Z",
+  "url": "https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt",
+  "sw": "2026-12-08g",
+  "windowSec": 60,
+  "reloadEverySec": 30,
+  "rehearse": false,
+  "tamper": false,
+  "expect": null,
+  "fixtureSha256": null,
+  "world": null,
+  "verdict": "NOT JUDGED",
+  "reason": "no NBA game was in play on the board in any sample",
+  "counts": {
+    "loads": 2,
+    "boards": 12,
+    "reads": 0,
+    "reads200": 0,
+    "posts": 29,
+    "compound": 1,
+    "exposedEqual": 1,
+    "exposedUnequal": 0,
+    "liveGames": 0,
+    "liveGamesNamed": 0,
+    "judged": 0,
+    "pass": 0,
+    "fail": 0,
+    "notLive": 2
+  },
+  "coverage": "coverage: 2 page load(s); 1 compound prompt(s) of 29 POST(s) to the proxy; 0 live NBA game block(s) judged (0 pass, 0 fail) and 2 block(s) skipped as not in play; 0 of 0 live NBA game(s) on the board named in a prompt; 0 /espn-summary read(s) captured (0 answered 200); 12 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; window 60 s",
+  "judged": [],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "events": [
+    {
+      "kind": "load",
+      "seq": 1,
+      "t": 0
+    },
+    {
+      "kind": "post",
+      "seq": 2,
+      "t": 3626,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 3,
+      "t": 3631,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 4,
+      "t": 3633,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 5,
+      "t": 3633,
+      "exposed": null,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 6,
+      "t": 3634,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 7,
+      "t": 3636,
+      "exposed": null,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 8,
+      "t": 3642,
+      "exposed": null,
+      "promptChars": 9643,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 9,
+      "t": 4005,
+      "exposed": true,
+      "promptChars": 22771,
+      "compound": true,
+      "nbaBlocks": [
+        {
+          "header": "- Boston Celtics @ Atlanta Hawks",
+          "leaders": [],
+          "foul": [],
+          "officials": [],
+          "oncourt": []
+        },
+        {
+          "header": "- San Antonio Spurs @ Memphis Grizzlies",
+          "leaders": [],
+          "foul": [],
+          "officials": [],
+          "oncourt": []
+        }
+      ],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 10,
+      "t": 5461,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 11,
+      "t": 6929,
+      "exposed": false,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 12,
+      "t": 6930,
+      "exposed": false,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 13,
+      "t": 6931,
+      "exposed": false,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 14,
+      "t": 6932,
+      "exposed": false,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 15,
+      "t": 6933,
+      "exposed": false,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 16,
+      "t": 6933,
+      "exposed": false,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 17,
+      "t": 10463,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 18,
+      "t": 15464,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 19,
+      "t": 20467,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 20,
+      "t": 25471,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 21,
+      "t": 30476,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "load",
+      "seq": 22,
+      "t": 30477
+    },
+    {
+      "kind": "post",
+      "seq": 23,
+      "t": 33274,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 24,
+      "t": 33276,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 25,
+      "t": 33278,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 26,
+      "t": 33278,
+      "exposed": null,
+      "promptChars": 7623,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 27,
+      "t": 33280,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 28,
+      "t": 33281,
+      "exposed": null,
+      "promptChars": 7597,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 29,
+      "t": 34853,
+      "exposed": null,
+      "promptChars": 10079,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 30,
+      "t": 35704,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 31,
+      "t": 36643,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 32,
+      "t": 36644,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 33,
+      "t": 36645,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 34,
+      "t": 36646,
+      "exposed": null,
+      "promptChars": 7623,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 35,
+      "t": 36646,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 36,
+      "t": 36648,
+      "exposed": null,
+      "promptChars": 7597,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 37,
+      "t": 36686,
+      "exposed": null,
+      "promptChars": 10058,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 38,
+      "t": 36720,
+      "exposed": null,
+      "promptChars": 9657,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 39,
+      "t": 40707,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 40,
+      "t": 45711,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 41,
+      "t": 50714,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 42,
+      "t": 55714,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 43,
+      "t": 60718,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "pre",
+          "period": 0,
+          "clock": "0.0",
+          "home": 0,
+          "away": 0
+        }
+      ]
+    }
+  ]
+}

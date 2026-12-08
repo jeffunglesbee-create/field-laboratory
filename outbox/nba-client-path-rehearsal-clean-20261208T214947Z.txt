@@ -1,0 +1,33 @@
+nba-client-path probe  20261208T214947Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08g  REHEARSAL (a stubbed board and box score: evidence about the probe, not about the relay or a game)
+verdict: REHEARSAL FAIL — 4 of 4 judged game block(s) failed
+rehearsal expected PASS, observed FAIL: NOT MET
+live NBA games on the board: Atlanta Hawks|Boston Celtics (event 401937079); Memphis Grizzlies|San Antonio Spurs (event 401937080)
+FAIL  POST seq 10  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 8
+    box score read: period 2 clock 5:30 state in; officials Jacyn Goble, Karl Lane, Scott Twardoski
+    MIA (away) 15 athletes listed, 12 with stats; top by points: Bam Adebayo 20pts/1reb/1ast/3pf* | Pelle Larsson 14pts/6reb/2ast/0pf* | Nikola Jovic 12pts/5reb/9ast/4pf | Bobby Portis 11pts/6reb/0ast/1pf* | Davion Mitchell 11pts/2reb/8ast/2pf*
+    IND (home) 13 athletes listed, 13 with stats; top by points: Tyrese Haliburton 33pts/3reb/4ast/1pf* | Pascal Siakam 22pts/1reb/4ast/2pf* | Aaron Nesmith 17pts/2reb/4ast/3pf* | Ivica Zubac 16pts/12reb/4ast/3pf* | Kelly Oubre Jr. 16pts/5reb/1ast/3pf
+    FAIL leaders-line: 0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer
+    FAIL foul-line: no [FOUL TROUBLE] line, the read has 4 starter(s) at 3+ fouls in period 2: Bam Adebayo 3, Ivica Zubac 3, Andrew Nembhard 3, Aaron Nesmith 3
+    FAIL officials-line: no [OFFICIALS] line, the read lists 3
+FAIL  POST seq 10  - San Antonio Spurs @ Memphis Grizzlies  event 401937080  read seq 9
+    box score read: period 4 clock 2:10 state in; officials Jacyn Goble, Karl Lane, Scott Twardoski
+    MIA (away) 15 athletes listed, 12 with stats; top by points: Bam Adebayo 20pts/1reb/1ast/3pf* | Pelle Larsson 14pts/6reb/2ast/0pf* | Nikola Jovic 12pts/5reb/9ast/4pf | Bobby Portis 11pts/6reb/0ast/1pf* | Davion Mitchell 11pts/2reb/8ast/2pf*
+    IND (home) 13 athletes listed, 13 with stats; top by points: Tyrese Haliburton 33pts/3reb/4ast/1pf* | Pascal Siakam 22pts/1reb/4ast/2pf* | Aaron Nesmith 17pts/2reb/4ast/3pf* | Ivica Zubac 16pts/12reb/4ast/3pf* | Kelly Oubre Jr. 16pts/5reb/1ast/3pf
+    FAIL leaders-line: 0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer
+    ok   foul-line
+    FAIL officials-line: no [OFFICIALS] line, the read lists 3
+FAIL  POST seq 18  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 8
+    box score read: period 2 clock 5:30 state in; officials Jacyn Goble, Karl Lane, Scott Twardoski
+    MIA (away) 15 athletes listed, 12 with stats; top by points: Bam Adebayo 20pts/1reb/1ast/3pf* | Pelle Larsson 14pts/6reb/2ast/0pf* | Nikola Jovic 12pts/5reb/9ast/4pf | Bobby Portis 11pts/6reb/0ast/1pf* | Davion Mitchell 11pts/2reb/8ast/2pf*
+    IND (home) 13 athletes listed, 13 with stats; top by points: Tyrese Haliburton 33pts/3reb/4ast/1pf* | Pascal Siakam 22pts/1reb/4ast/2pf* | Aaron Nesmith 17pts/2reb/4ast/3pf* | Ivica Zubac 16pts/12reb/4ast/3pf* | Kelly Oubre Jr. 16pts/5reb/1ast/3pf
+    FAIL leaders-line: 0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer
+    FAIL foul-line: no [FOUL TROUBLE] line, the read has 4 starter(s) at 3+ fouls in period 2: Bam Adebayo 3, Ivica Zubac 3, Andrew Nembhard 3, Aaron Nesmith 3
+    FAIL officials-line: no [OFFICIALS] line, the read lists 3
+FAIL  POST seq 18  - San Antonio Spurs @ Memphis Grizzlies  event 401937080  read seq 9
+    box score read: period 4 clock 2:10 state in; officials Jacyn Goble, Karl Lane, Scott Twardoski
+    MIA (away) 15 athletes listed, 12 with stats; top by points: Bam Adebayo 20pts/1reb/1ast/3pf* | Pelle Larsson 14pts/6reb/2ast/0pf* | Nikola Jovic 12pts/5reb/9ast/4pf | Bobby Portis 11pts/6reb/0ast/1pf* | Davion Mitchell 11pts/2reb/8ast/2pf*
+    IND (home) 13 athletes listed, 13 with stats; top by points: Tyrese Haliburton 33pts/3reb/4ast/1pf* | Pascal Siakam 22pts/1reb/4ast/2pf* | Aaron Nesmith 17pts/2reb/4ast/3pf* | Ivica Zubac 16pts/12reb/4ast/3pf* | Kelly Oubre Jr. 16pts/5reb/1ast/3pf
+    FAIL leaders-line: 0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer
+    ok   foul-line
+    FAIL officials-line: no [OFFICIALS] line, the read lists 3
+coverage: 2 page load(s); 2 compound prompt(s) of 27 POST(s) to the proxy; 4 live NBA game block(s) judged (0 pass, 4 fail) and 0 block(s) skipped as not in play; 2 of 2 live NBA game(s) on the board named in a prompt; 2 /espn-summary read(s) captured (2 answered 200); 15 board sample(s); window._lastCompoundPrompt equal to the POST on 2 of 2; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture; this is evidence about the probe, not about the relay or a game; window 75 s

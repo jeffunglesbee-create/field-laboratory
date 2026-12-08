@@ -1,0 +1,1735 @@
+{
+  "stamp": "20261208T215104Z",
+  "url": "https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt",
+  "sw": "2026-12-08g",
+  "windowSec": 75,
+  "reloadEverySec": 30,
+  "rehearse": true,
+  "tamper": true,
+  "expect": "FAIL",
+  "fixtureSha256": "da73c9b055b6937e0689cf332069fbe51849a0c91faf5e443500667ab4d027f4",
+  "world": {
+    "v2Answers": 3,
+    "v2Patched": 2,
+    "summaryAnswers": 2
+  },
+  "verdict": "FAIL",
+  "reason": "2 of 2 judged game block(s) failed",
+  "counts": {
+    "loads": 2,
+    "boards": 15,
+    "reads": 2,
+    "reads200": 2,
+    "posts": 26,
+    "compound": 1,
+    "exposedEqual": 1,
+    "exposedUnequal": 0,
+    "liveGames": 2,
+    "liveGamesNamed": 2,
+    "judged": 2,
+    "pass": 0,
+    "fail": 2,
+    "notLive": 0
+  },
+  "coverage": "coverage: 2 page load(s); 1 compound prompt(s) of 26 POST(s) to the proxy; 2 live NBA game block(s) judged (0 pass, 2 fail) and 0 block(s) skipped as not in play; 2 of 2 live NBA game(s) on the board named in a prompt; 2 /espn-summary read(s) captured (2 answered 200); 15 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture, and the judge was given a copy of each read with every PTS raised by one; this is evidence about the probe, not about the relay or a game; window 75 s",
+  "judged": [
+    {
+      "postSeq": 11,
+      "header": "- Boston Celtics @ Atlanta Hawks",
+      "key": "Atlanta Hawks|Boston Celtics",
+      "eid": "401937079",
+      "boardState": "in",
+      "status": "FAIL",
+      "readSeq": 9,
+      "checks": [
+        {
+          "id": "leaders-line",
+          "ok": false,
+          "why": "0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer"
+        },
+        {
+          "id": "foul-line",
+          "ok": false,
+          "why": "no [FOUL TROUBLE] line, the read has 4 starter(s) at 3+ fouls in period 2: Bam Adebayo 3, Ivica Zubac 3, Andrew Nembhard 3, Aaron Nesmith 3"
+        },
+        {
+          "id": "officials-line",
+          "ok": false,
+          "why": "no [OFFICIALS] line, the read lists 3"
+        }
+      ]
+    },
+    {
+      "postSeq": 11,
+      "header": "- San Antonio Spurs @ Memphis Grizzlies",
+      "key": "Memphis Grizzlies|San Antonio Spurs",
+      "eid": "401937080",
+      "boardState": "in",
+      "status": "FAIL",
+      "readSeq": 10,
+      "checks": [
+        {
+          "id": "leaders-line",
+          "ok": false,
+          "why": "0 [LEADERS] lines in the block, the read has 2 side(s) with a scorer"
+        },
+        {
+          "id": "foul-line",
+          "ok": true,
+          "why": ""
+        },
+        {
+          "id": "officials-line",
+          "ok": false,
+          "why": "no [OFFICIALS] line, the read lists 3"
+        }
+      ]
+    }
+  ],
+  "console_errors": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Failed to load resource: the server responded with a status of 404 ()"
+  ],
+  "events": [
+    {
+      "kind": "load",
+      "seq": 1,
+      "t": 0
+    },
+    {
+      "kind": "post",
+      "seq": 2,
+      "t": 3251,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 3,
+      "t": 3255,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 4,
+      "t": 3256,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 5,
+      "t": 3256,
+      "exposed": null,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 6,
+      "t": 3256,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 7,
+      "t": 3260,
+      "exposed": null,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 8,
+      "t": 3268,
+      "exposed": null,
+      "promptChars": 9643,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "read",
+      "seq": 9,
+      "t": 3768,
+      "eid": "401937079",
+      "status": 200,
+      "bodyError": null,
+      "read": {
+        "state": "in",
+        "period": 2,
+        "clock": "5:30",
+        "teams": {
+          "MIA": {
+            "abbr": "MIA",
+            "homeAway": "away",
+            "athletes": 15,
+            "rows": [
+              {
+                "name": "Bobby Portis",
+                "pts": 11,
+                "reb": 6,
+                "ast": 0,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Bam Adebayo",
+                "pts": 20,
+                "reb": 1,
+                "ast": 1,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Klay Thompson",
+                "pts": 6,
+                "reb": 1,
+                "ast": 4,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Davion Mitchell",
+                "pts": 11,
+                "reb": 2,
+                "ast": 8,
+                "pf": 2,
+                "starter": true
+              },
+              {
+                "name": "Pelle Larsson",
+                "pts": 14,
+                "reb": 6,
+                "ast": 2,
+                "pf": 0,
+                "starter": true
+              },
+              {
+                "name": "Andrew Wiggins",
+                "pts": 10,
+                "reb": 5,
+                "ast": 2,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Simone Fontecchio",
+                "pts": 10,
+                "reb": 3,
+                "ast": 1,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Myron Gardner",
+                "pts": 6,
+                "reb": 4,
+                "ast": 0,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Nikola Jovic",
+                "pts": 12,
+                "reb": 5,
+                "ast": 9,
+                "pf": 4,
+                "starter": false
+              },
+              {
+                "name": "Nick Richards",
+                "pts": 2,
+                "reb": 2,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Dru Smith",
+                "pts": 0,
+                "reb": 0,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Ryan Conwell",
+                "pts": 8,
+                "reb": 3,
+                "ast": 1,
+                "pf": 3,
+                "starter": false
+              }
+            ]
+          },
+          "IND": {
+            "abbr": "IND",
+            "homeAway": "home",
+            "athletes": 13,
+            "rows": [
+              {
+                "name": "Pascal Siakam",
+                "pts": 22,
+                "reb": 1,
+                "ast": 4,
+                "pf": 2,
+                "starter": true
+              },
+              {
+                "name": "Ivica Zubac",
+                "pts": 16,
+                "reb": 12,
+                "ast": 4,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Andrew Nembhard",
+                "pts": 5,
+                "reb": 2,
+                "ast": 6,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Aaron Nesmith",
+                "pts": 17,
+                "reb": 2,
+                "ast": 4,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Tyrese Haliburton",
+                "pts": 33,
+                "reb": 3,
+                "ast": 4,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Larry Nance Jr.",
+                "pts": 7,
+                "reb": 4,
+                "ast": 1,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Obi Toppin",
+                "pts": 13,
+                "reb": 6,
+                "ast": 1,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Jalen Slawson",
+                "pts": 3,
+                "reb": 1,
+                "ast": 0,
+                "pf": 0,
+                "starter": false
+              },
+              {
+                "name": "Jarace Walker",
+                "pts": 1,
+                "reb": 3,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Jay Huff",
+                "pts": 0,
+                "reb": 2,
+                "ast": 1,
+                "pf": 0,
+                "starter": false
+              },
+              {
+                "name": "T.J. McConnell",
+                "pts": 5,
+                "reb": 1,
+                "ast": 6,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Kelly Oubre Jr.",
+                "pts": 16,
+                "reb": 5,
+                "ast": 1,
+                "pf": 3,
+                "starter": false
+              },
+              {
+                "name": "Braden Smith",
+                "pts": 0,
+                "reb": 0,
+                "ast": 0,
+                "pf": 0,
+                "starter": false
+              }
+            ]
+          }
+        },
+        "officials": [
+          "Jacyn Goble",
+          "Karl Lane",
+          "Scott Twardoski"
+        ]
+      }
+    },
+    {
+      "kind": "read",
+      "seq": 10,
+      "t": 3769,
+      "eid": "401937080",
+      "status": 200,
+      "bodyError": null,
+      "read": {
+        "state": "in",
+        "period": 4,
+        "clock": "2:10",
+        "teams": {
+          "MIA": {
+            "abbr": "MIA",
+            "homeAway": "away",
+            "athletes": 15,
+            "rows": [
+              {
+                "name": "Bobby Portis",
+                "pts": 11,
+                "reb": 6,
+                "ast": 0,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Bam Adebayo",
+                "pts": 20,
+                "reb": 1,
+                "ast": 1,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Klay Thompson",
+                "pts": 6,
+                "reb": 1,
+                "ast": 4,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Davion Mitchell",
+                "pts": 11,
+                "reb": 2,
+                "ast": 8,
+                "pf": 2,
+                "starter": true
+              },
+              {
+                "name": "Pelle Larsson",
+                "pts": 14,
+                "reb": 6,
+                "ast": 2,
+                "pf": 0,
+                "starter": true
+              },
+              {
+                "name": "Andrew Wiggins",
+                "pts": 10,
+                "reb": 5,
+                "ast": 2,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Simone Fontecchio",
+                "pts": 10,
+                "reb": 3,
+                "ast": 1,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Myron Gardner",
+                "pts": 6,
+                "reb": 4,
+                "ast": 0,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Nikola Jovic",
+                "pts": 12,
+                "reb": 5,
+                "ast": 9,
+                "pf": 4,
+                "starter": false
+              },
+              {
+                "name": "Nick Richards",
+                "pts": 2,
+                "reb": 2,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Dru Smith",
+                "pts": 0,
+                "reb": 0,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Ryan Conwell",
+                "pts": 8,
+                "reb": 3,
+                "ast": 1,
+                "pf": 3,
+                "starter": false
+              }
+            ]
+          },
+          "IND": {
+            "abbr": "IND",
+            "homeAway": "home",
+            "athletes": 13,
+            "rows": [
+              {
+                "name": "Pascal Siakam",
+                "pts": 22,
+                "reb": 1,
+                "ast": 4,
+                "pf": 2,
+                "starter": true
+              },
+              {
+                "name": "Ivica Zubac",
+                "pts": 16,
+                "reb": 12,
+                "ast": 4,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Andrew Nembhard",
+                "pts": 5,
+                "reb": 2,
+                "ast": 6,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Aaron Nesmith",
+                "pts": 17,
+                "reb": 2,
+                "ast": 4,
+                "pf": 3,
+                "starter": true
+              },
+              {
+                "name": "Tyrese Haliburton",
+                "pts": 33,
+                "reb": 3,
+                "ast": 4,
+                "pf": 1,
+                "starter": true
+              },
+              {
+                "name": "Larry Nance Jr.",
+                "pts": 7,
+                "reb": 4,
+                "ast": 1,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Obi Toppin",
+                "pts": 13,
+                "reb": 6,
+                "ast": 1,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Jalen Slawson",
+                "pts": 3,
+                "reb": 1,
+                "ast": 0,
+                "pf": 0,
+                "starter": false
+              },
+              {
+                "name": "Jarace Walker",
+                "pts": 1,
+                "reb": 3,
+                "ast": 0,
+                "pf": 1,
+                "starter": false
+              },
+              {
+                "name": "Jay Huff",
+                "pts": 0,
+                "reb": 2,
+                "ast": 1,
+                "pf": 0,
+                "starter": false
+              },
+              {
+                "name": "T.J. McConnell",
+                "pts": 5,
+                "reb": 1,
+                "ast": 6,
+                "pf": 2,
+                "starter": false
+              },
+              {
+                "name": "Kelly Oubre Jr.",
+                "pts": 16,
+                "reb": 5,
+                "ast": 1,
+                "pf": 3,
+                "starter": false
+              },
+              {
+                "name": "Braden Smith",
+                "pts": 0,
+                "reb": 0,
+                "ast": 0,
+                "pf": 0,
+                "starter": false
+              }
+            ]
+          }
+        },
+        "officials": [
+          "Jacyn Goble",
+          "Karl Lane",
+          "Scott Twardoski"
+        ]
+      }
+    },
+    {
+      "kind": "post",
+      "seq": 11,
+      "t": 3821,
+      "exposed": true,
+      "promptChars": 23218,
+      "compound": true,
+      "nbaBlocks": [
+        {
+          "header": "- Boston Celtics @ Atlanta Hawks",
+          "leaders": [],
+          "foul": [],
+          "officials": [],
+          "oncourt": []
+        },
+        {
+          "header": "- San Antonio Spurs @ Memphis Grizzlies",
+          "leaders": [],
+          "foul": [],
+          "officials": [],
+          "oncourt": []
+        }
+      ],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 12,
+      "t": 5408,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 13,
+      "t": 6637,
+      "exposed": false,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 14,
+      "t": 6638,
+      "exposed": false,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 15,
+      "t": 6639,
+      "exposed": false,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 16,
+      "t": 6641,
+      "exposed": false,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 17,
+      "t": 6642,
+      "exposed": false,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 18,
+      "t": 6644,
+      "exposed": false,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 19,
+      "t": 10410,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 20,
+      "t": 15414,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 21,
+      "t": 20418,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 22,
+      "t": 25423,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 23,
+      "t": 30428,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "load",
+      "seq": 24,
+      "t": 30429
+    },
+    {
+      "kind": "post",
+      "seq": 25,
+      "t": 33577,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 26,
+      "t": 33579,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 27,
+      "t": 33579,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 28,
+      "t": 33580,
+      "exposed": null,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 29,
+      "t": 33581,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 30,
+      "t": 33582,
+      "exposed": null,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 31,
+      "t": 35748,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 32,
+      "t": 36778,
+      "exposed": null,
+      "promptChars": 7618,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 33,
+      "t": 36780,
+      "exposed": null,
+      "promptChars": 7615,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 34,
+      "t": 36782,
+      "exposed": null,
+      "promptChars": 7627,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 35,
+      "t": 36784,
+      "exposed": null,
+      "promptChars": 7621,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 36,
+      "t": 36785,
+      "exposed": null,
+      "promptChars": 7591,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "post",
+      "seq": 37,
+      "t": 36791,
+      "exposed": null,
+      "promptChars": 7620,
+      "compound": false,
+      "nbaBlocks": [],
+      "board": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 38,
+      "t": 40749,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 39,
+      "t": 45754,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 40,
+      "t": 50757,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 41,
+      "t": 55760,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 42,
+      "t": 60763,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 43,
+      "t": 65764,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 44,
+      "t": 70771,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    },
+    {
+      "kind": "board",
+      "seq": 45,
+      "t": 75774,
+      "nba": [
+        {
+          "key": "Atlanta Hawks|Boston Celtics",
+          "gid": "espn:401937079",
+          "state": "in",
+          "period": 2,
+          "clock": "5:30",
+          "home": 52,
+          "away": 47
+        },
+        {
+          "key": "Memphis Grizzlies|San Antonio Spurs",
+          "gid": "espn:401937080",
+          "state": "in",
+          "period": 4,
+          "clock": "2:10",
+          "home": 101,
+          "away": 98
+        }
+      ]
+    }
+  ]
+}
