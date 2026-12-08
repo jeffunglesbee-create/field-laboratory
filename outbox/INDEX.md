@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-capture-2026-12-08.browser.js](nba-espn-summary-fixture-capture-2026-12-08.browser.js) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
+| `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-hash-2026-12-08.browser.js](nba-espn-summary-fixture-hash-2026-12-08.browser.js) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
+| `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-provenance-2026-12-08.md](nba-espn-summary-fixture-provenance-2026-12-08.md) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
+| `9bf6e0d` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48096841559 |
+| `9fe3e77` | 2026-12-08 | [nba-espn-box-probe-finals-20261208T154303Z.txt](nba-espn-box-probe-finals-20261208T154303Z.txt) | probe: NBA ESPN box-score reads from a runner (finals), run 48096891376 |
+| `af9827d` | 2026-12-08 | [nba-espn-box-probe-commit-step-test-2026-12-08.mjs](nba-espn-box-probe-commit-step-test-2026-12-08.mjs) | probe: the evidence-commit step adds only the files that exist and fails on an empty stage; it is run against a temp origin before the relay is read |
+| `5fbf67e` | 2026-12-08 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `98f50d9` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48092119289 |
 | `4f7917f` | 2026-12-08 | [nba-espn-box-probe-2026-12-08.mjs](nba-espn-box-probe-2026-12-08.mjs) | probe: the NBA ESPN box-score probe for the owner's choice (b), its mutation harness, and a dispatch-only runner workflow |
 | `4f7917f` | 2026-12-08 | [nba-espn-box-probe-mutation-2026-12-08.mjs](nba-espn-box-probe-mutation-2026-12-08.mjs) | probe: the NBA ESPN box-score probe for the owner's choice (b), its mutation harness, and a dispatch-only runner workflow |
