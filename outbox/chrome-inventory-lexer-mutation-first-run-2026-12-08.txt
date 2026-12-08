@@ -1,0 +1,54 @@
+HARNESS  50 of 50 mutants selected; harness sha256 3ba4c7942c59c389…; script under test sha256 5071f0d2aa2d5601…
+ANCHORS  each found exactly once, each changing the text, each mutated copy parsing: 50 of 50
+BASELINE  self-test 98 PASS, 0 FAIL (exit 0); oracle compared 1363 of 1364, mismatches 0; live fixtures as expected: clean true, lostsync true, giant true
+CAUGHT  M01 a removed comment is kept, not replaced                  self-test red  4 declared 4  oracle green
+CAUGHT  M28 a removed comment leaves nothing, not a space            self-test red  1 declared 1  oracle green
+CAUGHT  M29 removed comments are not counted                         self-test red  1 declared 1  oracle green
+CAUGHT  M31 a string extra body is not stripped                      self-test red  1 declared 1  oracle green
+CAUGHT  M25 an extra body ignores its jsx flag                       self-test red  1 declared 1  oracle green
+CAUGHT  M52 an extra body does not say which file it is              self-test red  1 declared 1  oracle green
+CAUGHT  M26 the comment-length guard never fires                     self-test red  1 declared 1  oracle green
+CAUGHT  M27 markup keeps its comment lines                           self-test red  1 declared 1  oracle green
+CAUGHT  M02 script bodies are read by the markup rule                self-test red  5 declared 4  oracle green
+CAUGHT  M22 an HTML comment is not recognised outside scripts        self-test red  2 declared 2  oracle green
+CAUGHT  M23 every script type is JavaScript                          self-test red  1 declared 1  oracle green
+CAUGHT  M24 a module script is not JavaScript                        self-test red  1 declared 1  oracle green
+CAUGHT  M36 HTML comments are removed before scripts are found       self-test red  1 declared 1  oracle green
+CAUGHT  M38 the page router does not name the script                 self-test red  1 declared 1  oracle green
+CAUGHT  M30 a refusal does not say where                             self-test red  2 declared 2  oracle green
+CAUGHT  M03 a slash never starts a regex                             self-test red 10 declared 8  oracle RED 321 (declared red)
+CAUGHT  M04 a slash always starts a regex                            self-test red  3 declared 3  oracle RED 251 (declared red)
+CAUGHT  M05 a word after a dot may be a keyword                      self-test red  1 declared 1  oracle green
+CAUGHT  M06 `?.` does not mark a property name                       self-test red  1 declared 1  oracle green
+CAUGHT  M07 no parenthesis is a control parenthesis                  self-test red  1 declared 1  oracle green
+CAUGHT  M08 only `if` is a control word                              self-test red  1 declared 1  oracle green
+CAUGHT  M09 no `}` closes a block                                    self-test red  2 declared 2  oracle green
+CAUGHT  M10 every `}` closes a block                                 self-test red  1 declared 1  oracle green
+CAUGHT  M11 `else {` is not a block                                  self-test red  1 declared 1  oracle green
+CAUGHT  M12 `typeof` does not start an expression                    self-test red  1 declared 1  oracle green
+CAUGHT  M49 no keyword starts an expression                          self-test red  1 declared 1  oracle RED 4
+CAUGHT  M13 a slash after `++` starts a regex                        self-test red  1 declared 1  oracle green
+MISSED  M45 a number is not a value                                  self-test red  0 declared 1 MISSING: after a value a slash divides  oracle RED 42
+CAUGHT  M46 a `]` is not a value                                     self-test red  1 declared 1  oracle RED 6
+CAUGHT  M47 a `)` is not a value                                     self-test red  2 declared 1  oracle RED 162
+MISSED  M50 a `{` after `=>` is an object                            self-test red  0 declared 1 MISSING: a { after =>, ; or { is a block  oracle green
+CAUGHT  M14 a regex class is not tracked                             self-test red  5 declared 5  oracle RED 35
+CAUGHT  M15 a backslash in a regex does not escape                   self-test red  2 declared 2  oracle RED 148
+CAUGHT  M16 a backslash in a string skips one character, not two     self-test red  2 declared 2  oracle RED 368 (declared red)
+MISSED  M17 a template substitution is not entered                   self-test red  2 declared 2 MISSING: templates nest  oracle RED 31
+CAUGHT  M18 a line comment ends only at LF                           self-test red  1 declared 1  oracle green
+CAUGHT  M21 an unterminated regex is accepted                        self-test red  1 declared 1  oracle green
+MISSED  M39 a hashbang line is not skipped                           self-test red  0 declared 1 MISSING: a hashbang line is not code  oracle green
+CAUGHT  M20 an unbalanced `)` is accepted                            self-test red  1 declared 1  oracle green
+CAUGHT  M40 an unbalanced `]` is accepted                            self-test red  1 declared 1  oracle green
+CAUGHT  M41 an unbalanced `}` is accepted                            self-test red  1 declared 1  oracle green
+CAUGHT  M42 input that ends inside a bracket is accepted             self-test red  1 declared 1  oracle green
+CAUGHT  M19 JSX elements are never entered                           self-test red  3 declared 2  oracle RED 1
+CAUGHT  M54 a comment inside a JSX tag is not recognised             self-test red  1 declared 1  oracle green
+CAUGHT  M55 a { } container in JSX children is not entered           self-test red  2 declared 1  oracle RED 1
+CAUGHT  ML1 the live run exits 0 after a lex failure                 self-test red  0 declared 0  oracle n/a  live lostsync:red
+CAUGHT  ML2 the live run lets a lex failure crash                    self-test red  0 declared 0  oracle n/a  live lostsync:red
+CAUGHT  ML3 the live run drops the error detail                      self-test red  0 declared 0  oracle n/a  live lostsync:red
+CAUGHT  ML4 the live run never applies the comment-length guard      self-test red  0 declared 0  oracle n/a  live giant:red
+CAUGHT  ML5 the live run does not collect statistics                 self-test red  0 declared 0  oracle n/a  live clean:red,giant:red
+RESULT  46 of 50 mutants as declared; NOT as declared: M45, M50, M17, M39; anchors unique and applied 50 of 50; baseline clean

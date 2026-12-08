@@ -1,0 +1,6 @@
+PASS  page extraction: a script mentioned inside an HTML comment is not a block, a real one after it is; the test page yielded 2 blocks (2 expected), starting "var a = 1 // c" "var s = \"<!-- "
+COVERAGE  compared 1365 texts of 1365 (1366 candidate files in 3 roots, 7 of them HTML holding 6 JavaScript <script> blocks); 0 not parseable by the oracle
+          by oracle: espree-module 1363, babel-ts 2; by extension: .js 193, .mjs 1143, .cjs 25, .ts 2, .jsx 2
+          scanner module: /home/user/jubilant-bassoon/scripts/check-chrome-inventory.mjs
+          agreed on 96869 comments in 28.5 MB of source; mismatches 0; 3.7 s
+PASS  scanner agrees with the parsers on 1365 of 1365 texts
