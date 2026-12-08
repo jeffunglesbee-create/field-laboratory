@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run1.txt](nba-cdn-chain-requests-2026-12-08-mutate-run1.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run2.txt](nba-cdn-chain-requests-2026-12-08-mutate-run2.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate-run3.txt](nba-cdn-chain-requests-2026-12-08-mutate-run3.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-mutate.txt](nba-cdn-chain-requests-2026-12-08-mutate.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08-run.txt](nba-cdn-chain-requests-2026-12-08-run.txt) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
+| `aff2072` | 2026-12-08 | [nba-cdn-chain-requests-2026-12-08.mjs](nba-cdn-chain-requests-2026-12-08.mjs) | proof: the client's NBA box-score and play-by-play chain under a 403 scoreboard, requests counted (relay TASK 0 item 1) |
 | `8d36674` | 2026-12-08 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-07 [skip ci] |
 | `8d36674` | 2026-12-08 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-07 [skip ci] |
 | `8d36674` | 2026-12-08 | [sport-vocabulary-2026-12-08T01-45-09-973Z.json](sport-vocabulary-2026-12-08T01-45-09-973Z.json) | drift-sentinel: ok on 2026-12-07 [skip ci] |
