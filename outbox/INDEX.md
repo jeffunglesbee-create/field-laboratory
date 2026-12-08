@@ -12,6 +12,24 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3f2c57e` | 2026-12-08 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `3f2c57e` | 2026-12-08 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `3f2c57e` | 2026-12-08 | [sport-vocabulary-2026-12-08T23-26-14-942Z.json](sport-vocabulary-2026-12-08T23-26-14-942Z.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-mutation-2026-12-08.mjs](chrome-inventory-lexer-mutation-2026-12-08.mjs) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-mutation-result-after-move-2026-12-08.json](chrome-inventory-lexer-mutation-result-after-move-2026-12-08.json) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-mutation-result-after-move-2026-12-08.txt](chrome-inventory-lexer-mutation-result-after-move-2026-12-08.txt) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-oracle-2026-12-08.mjs](chrome-inventory-lexer-oracle-2026-12-08.mjs) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-oracle-result-after-move-2026-12-08.json](chrome-inventory-lexer-oracle-result-after-move-2026-12-08.json) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-lexer-oracle-result-after-move-2026-12-08.txt](chrome-inventory-lexer-oracle-result-after-move-2026-12-08.txt) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-new-fixtures-2026-12-08.mjs](chrome-inventory-new-fixtures-2026-12-08.mjs) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-new-fixtures-after-move-2026-12-08.txt](chrome-inventory-new-fixtures-after-move-2026-12-08.txt) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-task6-2026-12-08.md](chrome-inventory-task6-2026-12-08.md) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-task6-phase-2026-12-08.mjs](chrome-inventory-task6-phase-2026-12-08.mjs) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-task6-phase-2026-12-08.txt](chrome-inventory-task6-phase-2026-12-08.txt) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-task6-readers-2026-12-08.mjs](chrome-inventory-task6-readers-2026-12-08.mjs) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `bbe9da3` | 2026-12-08 | [chrome-inventory-task6-readers-2026-12-08.txt](chrome-inventory-task6-readers-2026-12-08.txt) | outbox: chrome inventory Task 6, step 1 evidence - the scanner moved to scripts/lib/js-comments.mjs (client 3a73fa6) |
+| `1c49771` | 2026-12-08 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `0ed7020` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | outbox: lab verify green on e9423585, the mutate-copy red is closed (run 48179812025) |
 | `0cd5f22` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48179812025 |
 | `e942358` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | fix: the NBA client path mutation script obeys the lab's mutate-copy gate |
 | `e942358` | 2026-12-08 | [nba-client-path-probe-mutate-copy-gate-2026-12-08.txt](nba-client-path-probe-mutate-copy-gate-2026-12-08.txt) | fix: the NBA client path mutation script obeys the lab's mutate-copy gate |
