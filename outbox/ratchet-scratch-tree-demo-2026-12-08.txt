@@ -1,0 +1,31 @@
+# ratchet vs a gitignored scratch tree, 2026-12-08T20:46:01Z
+# script: outbox/ratchet-scratch-tree-demo-2026-12-08.sh (this file is its output; the run is in this sandbox, on clones of the two local checkouts)
+
+client 41fe774, relay 4956a94; the invocation is scripts/pre-push lines 35 to 39
+
+== 1. control: clean clones
+require OK: field-relay-nba/src/index.js flagged as || [] (field-relay-nba/src/index.js:2880)
+
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+== 2. a mutation scratch tree in the relay's src/ (a copy of src/index.js in src/.mutant-tree-demo/; the relay's .gitignore line 13 ignores .mutant-*)
+   git status in the relay clone before: []  after creating it: []
+    field-relay-nba/src/.mutant-tree-demo/index.js :: const body = await request.json().catch(() => ({})); // absence-ok: an unparseable body and an empty one both reach the same required-field 
+    field-relay-nba/src/.mutant-tree-demo/index.js :: const body = await request.json().catch(() => ({})); // absence-ok: an unparseable body and an empty one both reach the same required-field 
+    field-relay-nba/src/.mutant-tree-demo/index.js :: { waitUntil: 'domcontentloaded', timeout: 30000 }).catch(() => {}); // absence-ok: navigation timeout is fire-and-forget; the screenshot bel
+
+RATCHET FAILED: field-relay-nba suppressed [?? 0] 2 > baseline 1. New site(s):
+    field-relay-nba/src/.mutant-tree-demo/index.js :: JSON.stringify({ ok: true, count: rows.results?.length ?? 0, rows: rows.results }),   // absence-ok: `rows` is passed through undistorted al
+exit code: 1
+
+== 3. the scratch tree removed, nothing else changed
+require OK: field-relay-nba/src/index.js flagged as || [] (field-relay-nba/src/index.js:2880)
+
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+scenarios read as declared (control 0, scratch tree non-zero with an empty git status, removed 0): yes  (exit codes 0 1 0)
+coverage: 3 of 3 scenarios, one invocation each, on clones of the two repositories as they were when this ran; the real hook was not run here, its argument list is copied from scripts/pre-push
+
+script exit code: 0

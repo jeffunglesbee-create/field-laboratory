@@ -1,0 +1,32 @@
+# SELF-TEST of outbox/ratchet-scratch-tree-demo-2026-12-08.sh (the check has to fail on purpose too), 2026-12-08T20:46:57Z
+# SCRATCH_NAME=node_modules: scenario 2 puts its copy of src/index.js in a directory the scanner's walk skips (scripts/check-absence-collapse.mjs:97), so the ratchet passes there.
+# Expected: the script reports 'NO' for the declared reading and exits 1.
+
+client 41fe774, relay 4956a94; the invocation is scripts/pre-push lines 35 to 39
+
+== 1. control: clean clones
+require OK: field-relay-nba/src/index.js flagged as || [] (field-relay-nba/src/index.js:2880)
+
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+== 2. a mutation scratch tree in the relay's src/ (a copy of src/index.js in src/node_modules/; the relay's .gitignore line 13 ignores .mutant-*)
+   git status in the relay clone before: []  after creating it: []
+
+require OK: src/legacy/field.js flagged as catch-collapse (./src/legacy/field.js:5764)
+
+require OK: field-relay-nba/src/index.js flagged as || [] (field-relay-nba/src/index.js:2880)
+
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+== 3. the scratch tree removed, nothing else changed
+require OK: field-relay-nba/src/index.js flagged as || [] (field-relay-nba/src/index.js:2880)
+
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+scenarios read as declared (control 0, scratch tree non-zero with an empty git status, removed 0): NO  (exit codes 0 0 0)
+coverage: 3 of 3 scenarios, one invocation each, on clones of the two repositories as they were when this ran; the real hook was not run here, its argument list is copied from scripts/pre-push
+
+script exit code: 1
