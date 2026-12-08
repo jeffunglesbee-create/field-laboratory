@@ -1,0 +1,30 @@
+Readings of 2026-12-08 of the relay's NBA scoreboard route, copied from the tool outputs as printed.
+Route: https://field-relay-nba.jeffunglesbee.workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json (the URL the client's fetchNBAScoreboard asks).
+
+== 1. probe_relay_route (the handoff tool's self-fetch on the relay), argument /nba/liveData/scoreboard/todaysScoreboard_00.json
+Issued in the same turn as the navigation in section 2, so at about 05:36:4xZ (the navigation began at 05:36:43.404Z by the arithmetic below).
+{
+  "target": "https://field-relay-nba.jeffunglesbee.workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json",
+  "status": 403,
+  "contentType": "text/plain;charset=UTF-8",
+  "bodyBytes": 16,
+  "body": "nba returned 403"
+}
+
+== 2. headless browser of the handoff tool (browser_navigate, waitUntil load) on https://jubilant-bassoon.jeffunglesbee.workers.dev/ ; page title "FIELD — Global Sports Intelligence"
+Navigation start, by arithmetic: the evaluate below started a fetch at 2026-12-08T05:36:55.225Z and Resource Timing recorded that fetch with startTime 11821 ms and duration 2347 ms, so the page's time origin is 05:36:55.225Z - 11.821 s = 05:36:43.404Z (and 05:36:55.225Z + 2.347 s = 05:36:57.572Z, which equals the fetch result's own timestamp).
+
+-- 2a. evaluate, start of a fetch from the page's own context
+expression: (()=>{window.__sb='pending';fetch('https://field-relay-nba.jeffunglesbee.workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json',{cache:'no-store'}).then(async r=>{const t=await r.text();window.__sb={status:r.status,ct:r.headers.get('content-type'),bytes:t.length,head:t.slice(0,80),at:new Date().toISOString()}}).catch(e=>{window.__sb={err:String(e),at:new Date().toISOString()}});return 'started '+new Date().toISOString()})()
+data: "started 2026-12-08T05:36:55.225Z"
+
+-- 2b. evaluate, read at 05:36:57.570Z (the fetch of 2a still pending; the page's own entries)
+expression: JSON.stringify({now:new Date().toISOString(),fetchResult:window.__sb,pageEntries:performance.getEntriesByType('resource').filter(e=>/todaysScoreboard_00/.test(e.name)).map(e=>({t:Math.round(e.startTime),status:e.responseStatus,type:e.initiatorType,name:e.name.slice(-60)})),totalResourceEntries:performance.getEntriesByType('resource').length})
+data: {"now":"2026-12-08T05:36:57.570Z","fetchResult":"pending","pageEntries":[{"t":3515,"status":403,"type":"fetch","name":"workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json"},{"t":3516,"status":403,"type":"fetch","name":"workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json"},{"t":3516,"status":403,"type":"fetch","name":"workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json"},{"t":3517,"status":0,"type":"fetch","name":"workers.dev/nba/liveData/scoreboard/todaysScoreboard_00.json"}],"totalResourceEntries":188}
+
+-- 2c. evaluate, read at 05:37:09.234Z
+expression: JSON.stringify({now:new Date().toISOString(),fetchResult:window.__sb,pageEntries:performance.getEntriesByType('resource').filter(e=>/todaysScoreboard_00/.test(e.name)).map(e=>({t:Math.round(e.startTime),dur:Math.round(e.duration),status:e.responseStatus,type:e.initiatorType}))})
+data: {"now":"2026-12-08T05:37:09.234Z","fetchResult":{"status":403,"ct":"text/plain;charset=UTF-8","bytes":16,"head":"nba returned 403","at":"2026-12-08T05:36:57.572Z"},"pageEntries":[{"t":3515,"dur":340,"status":403,"type":"fetch"},{"t":3516,"dur":1034,"status":403,"type":"fetch"},{"t":3516,"dur":3187,"status":403,"type":"fetch"},{"t":3517,"dur":4000,"status":0,"type":"fetch"},{"t":11821,"dur":2347,"status":403,"type":"fetch"}]}
+
+Reading of 2c: the first four entries are the page's own requests, started 1-2 ms apart at t = 3515 to 3517 ms after navigation start (statuses 403, 403, 403 and 0; the entry with status 0 ran 4000 ms, which is the length of an abort, not an HTTP answer); none followed in the 25.8 s from navigation start to this read. The fifth entry (t = 11821 ms) is the fetch of 2a.
+What 2c does not show: the stack of any of the four; the page's own list of final games at that load.

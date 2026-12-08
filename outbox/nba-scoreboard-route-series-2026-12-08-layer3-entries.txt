@@ -1,0 +1,36 @@
+job 146439409154 | run 47761613687 | run created 2026-12-07T06:09:42Z | head 2b6f13f | does NOT contain 9278e0c (compare status: behind)
+   job 2026-12-07T06:15:16Z -> 2026-12-07T06:17:18Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 4 line(s) with 0 entries (0 naming the route);8 line(s) with 8 entries (8 naming the route)
+   result lines: 5 failed,6 skipped,23 passed | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F04 — window._fieldErrors empty after full load |Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Structural — always blocking › F10 — ?debug=1 panel renders without error; every non|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips 
+job 146466510686 | run 47769965132 | run created 2026-12-07T07:12:34Z | head 0c3de33 | does NOT contain 9278e0c (compare status: behind)
+   job 2026-12-07T07:18:44Z -> 2026-12-07T07:22:22Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 4 line(s) with 0 entries (0 naming the route);8 line(s) with 8 entries (8 naming the route)
+   result lines: 4 failed,5 skipped,23 passed (1.6m) | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F04 — window._fieldErrors empty after full load |Structural — always blocking › F10 — ?debug=1 panel renders without error; every non|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips |Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Data-dependent — skip if no games › F16 — Game card tap opens bottom sheet 
+job 146467277903 | run 47770222401 | run created 2026-12-07T07:14:29Z | head 0bc5bc8 | does NOT contain 9278e0c (compare status: behind)
+   job 2026-12-07T07:20:37Z -> 2026-12-07T07:23:38Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 4 line(s) with 0 entries (0 naming the route);2 line(s) with 1 entries (1 naming the route);6 line(s) with 8 entries (8 naming the route)
+   result lines: 4 failed,5 skipped,24 passed (1.5m) | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F04 — window._fieldErrors empty after full load |Structural — always blocking › F10 — ?debug=1 panel renders without error; every non|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips |Data-dependent — skip if no games › F16 — Game card tap opens bottom sheet 
+job 146519272955 | run 47785914855 | run created 2026-12-07T09:02:07Z | head 8273927 | does NOT contain 9278e0c (compare status: behind)
+   job 2026-12-07T09:08:17Z -> 2026-12-07T09:10:48Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 4 line(s) with 0 entries (0 naming the route);8 line(s) with 1 entries (1 naming the route)
+   result lines: 5 failed,10 skipped,19 passed | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F04 — window._fieldErrors empty after full load |Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Structural — always blocking › F10 — ?debug=1 panel renders without error; every non|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips 
+job 146634742584 | run 47819668442 | run created 2026-12-07T12:23:59Z | head 6f45761 | does NOT contain 9278e0c (compare status: behind)
+   job 2026-12-07T12:31:00Z -> 2026-12-07T12:33:00Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 4 line(s) with 0 entries (0 naming the route);8 line(s) with 1 entries (1 naming the route)
+   result lines: 5 failed,10 skipped,19 passed | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F04 — window._fieldErrors empty after full load |Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Structural — always blocking › F10 — ?debug=1 panel renders without error; every non|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips 
+job 146700494427 | run 47838565008 | run created 2026-12-07T14:09:41Z | head 9278e0c | contains 9278e0c
+   job 2026-12-07T14:16:27Z -> 2026-12-07T14:19:15Z, conclusion failure
+   log lines naming the URL: 0 | Received array lines: none
+   result lines: 2 failed,10 skipped,22 passed | failing tests: Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips 
+job 146708533360 | run 47840938673 | run created 2026-12-07T14:21:36Z | head 46fc3a7 | contains 9278e0c
+   job 2026-12-07T14:28:01Z -> 2026-12-07T14:30:18Z, conclusion failure
+   log lines naming the URL: 0 | Received array lines: none
+   result lines: 2 failed,10 skipped,22 passed | failing tests: Structural — always blocking › F05 — Pipeline B deployed: broadcast chips on game ca|Data-dependent — skip if no games › F13 — game cards have broadcast stream chips 
+job 147167812865 | run 47973542600 | run created 2026-12-08T02:46:37Z | head ad622a1 | contains 9278e0c
+   job 2026-12-08T02:52:26Z -> 2026-12-08T02:54:52Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 8 line(s) with 1 entries (1 naming the route)
+   result lines: 2 failed,4 skipped,35 passed | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F10 — ?debug=1 panel renders without error; every non
+job 147230562162 | run 47992500873 | run created 2026-12-08T05:12:56Z | head d3ee7b1 | contains 9278e0c
+   job 2026-12-08T05:19:14Z -> 2026-12-08T05:21:30Z, conclusion failure
+   log lines naming the URL: 8 | Received array lines: 8 line(s) with 4 entries (4 naming the route)
+   result lines: 2 failed,4 skipped,35 passed | failing tests: Structural — always blocking › F03 — no unexpected console errors after load; every |Structural — always blocking › F10 — ?debug=1 panel renders without error; every non
