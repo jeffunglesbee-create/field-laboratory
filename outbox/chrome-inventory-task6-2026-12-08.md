@@ -35,3 +35,23 @@ The mutation list is the one that was run against the single file, row for row; 
 What the lab scripts changed for this: the oracle's and the fixtures judge's default `--module` is now `scripts/lib/js-comments.mjs`; the harness is described above; the premises script is new.
 
 Not covered (Rule 91): the oracle reads 1,380 texts of three repositories as they are now and moves with them; the harness is not exhaustive (the first run missed four rows); nothing here tests `deploy-gate.yml` step 27 itself on a runner, which runs the same two commands as `chrome-inventory.yml` and is next triggered by a change to `index.html`.
+
+## Step 2: `check-v2-section-labels.mjs` (client `bd5db43`)
+
+Written red first. Two rows were added to the client's `scripts/mutate-v2-section-labels.mjs` before the gate changed: L6, green-expected (a `// each of these is served under /v2/*` comment and a `/* the last key */` comment inside the `FIELD_V2_SOURCES` block, which change no key) and L7 (an unterminated string in the block). Against the old two-regex strip: L1 to L5 caught, **L6 FALSE ALARM** (`FAIL — parsed only 5 FIELD_V2_SOURCES keys; the parse is wrong, nothing was checked.`) and **L7 NOT CAUGHT**. After the gate moved onto `stripJsComments`: 7 of 7 as declared. The gate's output on today's tree is 482 bytes before and after, `cmp` identical. P3 of this note's table (the old strip misreads today's block) stays refuted: the block holds 17 `//` comments and no `/*`, so the defect is latent, and L6 is the proof that it is a defect.
+
+## Step 3: `check-js-var-tokens.mjs` (client `de5e71f`)
+
+Written red first, in the client's new `scripts/mutate-js-var-tokens.mjs` (7 rows, each in a temporary copy of `field.js`, read against the unmutated copy's counts). Against the old state machine plus its `isProseLine` backstop: **J1 NOT CAUGHT** (a phantom `var()` after a URL on a line that follows a regex literal holding an apostrophe), **J2 FALSE ALARM** (a `var()` in a trailing `//` comment after such a regex), J3 caught and J4 held (the two controls), **J5, J6, J7 NOT CAUGHT** (an unterminated string; a 10,100-character "comment"; a template line beginning `*` that the prose filter hid). After the move onto `jsCommentRanges`: 7 of 7 as declared. On today's tree: `comments blanked by the scanner first: 11665 (768223 characters, longest 863)`, one fatal and two silent references as before, exit 1.
+
+The cause of the old machine's misreads is the apostrophe in `/'/g` at `field.js:883` (`chrome-inventory-task6-phase-2026-12-08.txt`: 1,829 of 43,430 lines in 22 stretches). This note's earlier row for lines 1337 and 6010 gave a cause that had not been measured; it was replaced by that measurement.
+
+On a runner, `token-resolution-probe.yml` run 48187740522 (dispatch on `de5e71f`): the harness step `success`, the gate step `failure` on the one real finding, `field.js:28941  --c-live`.
+
+## What the repaired gate found: not a missing token
+
+`--c-live` is defined nowhere, and fixing that would not fix the chart. `chart-stroke-scratch-probe-2026-12-08.cjs` (output beside it, `…-08.txt`, and `…-second-engine.txt`) renders uPlot 1.6.32 with the two call sites' strokes as written. On the canvas API alone, assigning `var(--c-nba)`, `var(--missing,#f97316)` or `var(--missing)` after `#123456` leaves `#123456`. In uPlot, a 200×40 chart with line width 3 has 606 opaque pixels in every row: **606 × (0,0,0) for `var(--c-nba,#f97316)` and for `var(--c-live)`**, 570 × (249,115,22) plus 36 × (249,114,21) for the literal `#f97316` and for the token read first with `getComputedStyle`. Same numbers under HeadlessChrome 153.0.0.0 (the committed output) and 157.0.8103.78 (the second-engine file). `--c-nba` exists, so the EPA chart is black too.
+
+The first version of the probe read 0 opaque pixels in all four rows, the literal control included: uPlot commits its draw in a queued microtask and the read came first. The control is what showed it. The committed script exits 2 with `VOID` when its literal control does not read `(249,115,22)`.
+
+Not measured: WebKit and Firefox; the served page's copy of the strings (the sandbox's proxy refuses `workers.dev`); the product card behind the line. The fix and its proof are the client CC-CMD `docs/CC-CMD-2026-12-08-chart-stroke-var-unresolved.md`, whose Task 0 replaces this hand-built probe with one that bundles the real `src/utils/chart.js` and takes the `colors` arrays from the call sites.

@@ -1,0 +1,13 @@
+engine HeadlessChrome/157.0.8103.78; uPlot 1.6.32; client /home/user/jubilant-bassoon
+canvas API, strokeStyle after "#123456" then the value:
+  var(--c-nba)             -> #123456
+  var(--missing,#f97316)   -> #123456
+  var(--missing)           -> #123456
+  #abcdef                  -> #abcdef
+uPlot, one 200x40 chart per row, line width 3, opaque pixels (alpha >= 250):
+  var(--c-nba,#f97316)  (field.js:7347 as written)   606  606 x (0,0,0)
+  var(--c-live)         (field.js:28941 as written)   606  606 x (0,0,0)
+  #f97316               (control: a literal)   606  570 x (249,115,22), 36 x (249,114,21)
+  token read first      (control: what chart.js token() does)   606  570 x (249,115,22), 36 x (249,114,21)
+checked 4 of 4 rows; positive control read: yes
+RESULT  both var() strokes draw in the canvas default, (0,0,0); the two controls draw (249,115,22)
