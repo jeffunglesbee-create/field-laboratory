@@ -1,0 +1,6 @@
+nba-client-path probe  20261208T221706Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08g
+verdict: NOT JUDGED — no NBA game was in play on the board in any sample
+live NBA games on the board: none
+SKIPPED  POST seq 16  - Boston Celtics @ Atlanta Hawks  board state pre
+SKIPPED  POST seq 16  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+coverage: 1 page load(s); 1 compound prompt(s) of 21 POST(s) to the proxy; 0 live NBA game block(s) judged (0 pass, 0 fail) and 2 block(s) skipped as not in play; 0 of 0 live NBA game(s) on the board named in a prompt; 0 /espn-summary read(s) captured (0 answered 200); 12 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; window 60 s
