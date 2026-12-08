@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.json](fable-crash-scan-2026-12-08.json) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
+| `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.mjs](fable-crash-scan-2026-12-08.mjs) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
+| `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.txt](fable-crash-scan-2026-12-08.txt) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
+| `70c701e` | 2026-12-08 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-capture-2026-12-08.browser.js](nba-espn-summary-fixture-capture-2026-12-08.browser.js) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
 | `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-hash-2026-12-08.browser.js](nba-espn-summary-fixture-hash-2026-12-08.browser.js) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
 | `bf1146e` | 2026-12-08 | [nba-espn-summary-fixture-provenance-2026-12-08.md](nba-espn-summary-fixture-provenance-2026-12-08.md) | probe: how the NBA ESPN summary fixture was captured, and one wire-size reading |
