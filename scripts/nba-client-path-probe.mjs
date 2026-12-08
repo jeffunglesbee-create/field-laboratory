@@ -19,13 +19,19 @@
 //   P2  the prompt's game blocks name tonight's NBA games                   refuted by: a live NBA game on the board named in no compound prompt (the coverage line says so)
 //   P3  the latest 200 read of the event before the POST is what the client used   refuted by: a [LEADERS] line that matches an earlier read and not that one (case C03)
 //   P4  window._lastCompoundPrompt is the prompt that was sent               refuted by: exposed_equals_post false on a compound POST
+//   P5  a relay-held brief ends the client's compound path before the prompt is built (the reason for the journalism stub)   refuted by: one load without the stub that POSTs a compound prompt while the relay holds a brief (read from source, not yet run)
+//   P6  the page treats a V2 NBA game with state "live", a clock and a period as in play, and takes its box-score event id from the V2 id   refuted by: the clean rehearsal does not PASS
+//   P7  a real ESPN summary restated as in play is shaped by the page like a live one                                      refuted by: the clean rehearsal does not PASS
 //
 // WHAT A PASS MEANS, and what it does not (Rule 91): every live NBA game block found in a compound prompt was judged. Games on the board that no prompt named, or that were not
 // in play when the prompt was built, are counted and named in the coverage line (the last line of the log). [ON COURT] is not judged: it is STAGED until U0 to U3 are read.
 //
 //   node scripts/nba-client-path-probe.mjs --self-test          no browser, no network: designed timelines, the judge only
-//   node scripts/nba-client-path-probe.mjs [--window 420]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
+//   node scripts/nba-client-path-probe.mjs [--window 420] [--reload-every 120]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
+//   node scripts/nba-client-path-probe.mjs --rehearse --fixture <espn nba summary.json> [--tamper] [--window 75] [--reload-every 30]
+//        the rehearsal: a stubbed board and box score, the clean run must PASS and the tampered run must FAIL (exit 0 when the verdict is the expected one); files are nba-client-path-rehearsal-*
 import fs from 'node:fs'
+import crypto from 'node:crypto'
 import { isMain } from './checks.mjs'
 
 const FIELD_URL = (process.env.FIELD_URL || 'https://jubilant-bassoon.jeffunglesbee.workers.dev') + '?wpt'
@@ -191,6 +197,7 @@ export function judgeRun(events, meta = {}) {
   const reads = ev.filter((e) => e.kind === 'read')
   const posts = ev.filter((e) => e.kind === 'post')
   const boards = ev.filter((e) => e.kind === 'board')
+  const loads = ev.filter((e) => e.kind === 'load')
   const eidOf = (gid) => { const m = /^espn:(\d+)$/.exec(String(gid || '')); return m ? m[1] : null }
   const liveKeys = new Map()
   for (const b of [...boards, ...posts.map((p) => ({ nba: p.board || [] }))]) for (const g of b.nba || []) if (g.state === 'in') liveKeys.set(g.key, eidOf(g.gid))
@@ -224,20 +231,21 @@ export function judgeRun(events, meta = {}) {
   else if (!judged.length) { verdict = 'NOT JUDGED'; reason = compound.length ? 'a live NBA game was on the board and no compound prompt carried a block for one' : 'a live NBA game was on the board and the page built no compound prompt' }
   else if (failN) { verdict = 'FAIL'; reason = `${failN} of ${judged.length} judged game block(s) failed` }
   else { verdict = 'PASS'; reason = `${passN} judged game block(s) passed` }
-  const counts = { boards: boards.length, reads: reads.length, reads200: reads.filter((r) => r.status === 200).length, posts: posts.length, compound: compound.length,
+  const counts = { loads: loads.length, boards: boards.length, reads: reads.length, reads200: reads.filter((r) => r.status === 200).length, posts: posts.length, compound: compound.length,
     exposedEqual: compound.filter((p) => p.exposed === true).length, exposedUnequal: compound.filter((p) => p.exposed === false).length, liveGames: liveN, liveGamesNamed: [...named].filter((k) => liveKeys.has(k)).length,
     judged: judged.length, pass: passN, fail: failN, notLive: unjudged.length }
-  const coverage = `coverage: ${counts.compound} compound prompt(s) of ${counts.posts} POST(s) to the proxy; ${counts.judged} live NBA game block(s) judged (${passN} pass, ${failN} fail) and ${counts.notLive} block(s) skipped as not in play; ` +
+  const coverage = `coverage: ${counts.loads} page load(s); ${counts.compound} compound prompt(s) of ${counts.posts} POST(s) to the proxy; ${counts.judged} live NBA game block(s) judged (${passN} pass, ${failN} fail) and ${counts.notLive} block(s) skipped as not in play; ` +
     `${counts.liveGamesNamed} of ${counts.liveGames} live NBA game(s) on the board named in a prompt; ${counts.reads} /espn-summary read(s) captured (${counts.reads200} answered 200); ${counts.boards} board sample(s); ` +
-    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
+    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.rehearse ? `; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture${meta.tamper ? ', and the judge was given a copy of each read with every PTS raised by one' : ''}; this is evidence about the probe, not about the relay or a game` : ''}${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
   return { verdict, reason, counts, judged, unjudged, liveKeys: [...liveKeys.entries()], coverage }
 }
 
 // ── the log: what is committed ───────────────────────────────────────────────────────────────────────────────────────────────
 export function renderLog(res, meta = {}) {
   const L = []
-  L.push(`nba-client-path probe  ${meta.stamp || ''}  page ${meta.url || FIELD_URL}  sw ${meta.sw || '?'}`)
-  L.push(`verdict: ${res.verdict} — ${res.reason}`)
+  L.push(`nba-client-path probe  ${meta.stamp || ''}  page ${meta.url || FIELD_URL}  sw ${meta.sw || '?'}${meta.rehearse ? '  REHEARSAL (a stubbed board and box score: evidence about the probe, not about the relay or a game)' : ''}`)
+  L.push(`verdict: ${meta.rehearse ? 'REHEARSAL ' : ''}${res.verdict} — ${res.reason}`)
+  if (meta.rehearse) L.push(`rehearsal expected ${meta.expect}, observed ${res.verdict}: ${res.verdict === meta.expect ? 'MET' : 'NOT MET'}`)
   L.push(`live NBA games on the board: ${res.liveKeys.length ? res.liveKeys.map(([k, e]) => `${k} (event ${e})`).join('; ') : 'none'}`)
   for (const r of res.judged) {
     L.push(`${r.status}  POST seq ${r.postSeq}  ${r.header}  event ${r.eid}  read seq ${r.readSeq}`)
@@ -254,6 +262,47 @@ export function renderLog(res, meta = {}) {
   for (const r of res.unjudged) L.push(`SKIPPED  POST seq ${r.postSeq}  ${r.header}  board state ${r.boardState}`)
   L.push(res.coverage)
   return L.join('\n') + '\n'
+}
+
+// ── the rehearsal's world: the two answers the driver gives in place of the relay's, as pure functions ─────────────────────────────
+// WHY A REHEARSAL. Nothing in the self-test runs the page's own code: its prompt strings are written from a reading of the client's source, and a reading is not an
+// execution (CLAUDE.md, "Probe-first"). With no NBA game in play the live path cannot be exercised by waiting, so the driver answers GET /v2/games?sport=nba with the
+// relay's own answer patched so the first two games are in play, and GET /espn-summary (NBA) with a real ESPN summary (jubilant-bassoon docs/adapter-fixtures-espn-nba-
+// summary-ok.json, captured per outbox/nba-espn-summary-fixture-provenance-2026-12-08.md) restated as in play. The page's code does the rest, and the prompt it builds is read and
+// judged like any other. A second, tampered run gives the judge a copy of each read with every PTS raised by one: it must go red, or the judge cannot see a wrong number
+// in a real prompt. The log says REHEARSAL on its first two lines and in its coverage line, and its files are named nba-client-path-rehearsal-*.
+export const REHEARSAL_SPECS = [{ period: 2, clock: '5:30', label: 'Q2', home: 52, away: 47 }, { period: 4, clock: '2:10', label: 'Q4', home: 101, away: 98 }]
+export function liveV2Nba(answer, nowMs) {
+  const body = answer === undefined ? null : JSON.parse(JSON.stringify(answer))
+  const live = []
+  const games = body && Array.isArray(body.games) ? body.games : []
+  for (const fg of games) {
+    if (live.length >= REHEARSAL_SPECS.length) break
+    const m = fg && typeof fg.id === 'string' ? /^espn:(\d+)$/.exec(fg.id) : null
+    if (!m) continue
+    const spec = REHEARSAL_SPECS[live.length]
+    fg.state = 'live'; fg.clock = spec.clock; fg.periodNum = spec.period; fg.periodLabel = spec.label
+    fg.home = { ...fg.home, score: spec.home }; fg.away = { ...fg.away, score: spec.away }
+    if (typeof fg.start === 'string') fg.start = new Date(nowMs - 3600000).toISOString()
+    live.push({ eid: m[1], ...spec })
+  }
+  return { body, live }
+}
+export function inPlaySummary(fixture, spec) {
+  const s = JSON.parse(JSON.stringify(fixture))
+  s.header.competitions[0].status = { type: { id: '2', name: 'STATUS_IN_PROGRESS', state: 'in', completed: false }, period: spec.period, displayClock: spec.clock }
+  return s
+}
+export function tamperedRead(doc) {
+  const s = JSON.parse(JSON.stringify(doc))
+  for (const e of (s && s.boxscore && s.boxscore.players) || []) {
+    for (const g of e.statistics || []) {
+      const i = (g.names || []).indexOf('PTS')
+      if (i < 0) continue
+      for (const a of g.athletes || []) if (Array.isArray(a.stats) && /^\d+$/.test(String(a.stats[i]))) a.stats[i] = String(Number(a.stats[i]) + 1)
+    }
+  }
+  return s
 }
 
 // ── designed timelines for the self-test ─────────────────────────────────────────────────────────────────────────────────────
@@ -325,6 +374,17 @@ export const CASES = [
   { id: 'C31', what: 'three officials printed, the third a different person from the document\'s third', ev: tl(withPost(prompt(LEAD_OK, FOUL_OK, '  [OFFICIALS] Foster/Brothers/Smith'))), want: 'FAIL' },
   { id: 'C32', what: 'two starters in foul trouble printed highest fouls first', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2F }], ...withPost(prompt(LEAD_OK, '  [FOUL TROUBLE] Daniels 4 fouls (ATL) · Brown 3 fouls (BOS)', OFF_OK)) }), want: 'PASS' },
   { id: 'C28', what: 'a game not yet in play is skipped and the game in play beside it is judged', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2 }], board: [BOARD_LIVE[0], BOARD_MEM_PRE], post: { seq: 5, exposed: true, board: [BOARD_LIVE[0], BOARD_MEM_PRE], prompt: OK_PROMPT + '\n- Memphis Grizzlies @ San Antonio Spurs\n  [LEAGUE: NBA]\n  Start: Tue, Dec 8, 9:30 PM ET' } }), want: 'PASS' },
+  { id: 'C33', what: 'page loads are counted from the load events, not from the POSTs', ev: [...tl(), { kind: 'load', seq: 0, t: 0 }, { kind: 'load', seq: 9, t: 120 }], want: 2, run: (res) => res.counts.loads },
+  { id: 'C34', what: 'the log of a rehearsal says REHEARSAL in its title, its verdict and its coverage line, and the log of a live run says it nowhere', ev: tl(), want: 'labelled', run: (res) => {
+    const a = renderLog(res, { rehearse: true, expect: 'PASS' }).split('\n')
+    const live = renderLog(res, {})
+    return /REHEARSAL/.test(a[0]) && a[1].startsWith(`verdict: REHEARSAL ${res.verdict} `) && /REHEARSAL/.test(judgeRun(tl(), { rehearse: true }).coverage) && !/REHEARSAL/i.test(live) ? 'labelled' : 'not' } },
+  { id: 'C35', what: 'the expectation line of a rehearsal says MET for the expected verdict and NOT MET for another, and a live log has none', ev: tl(), want: 'right', run: (res) => {
+    const other = res.verdict === 'PASS' ? 'FAIL' : 'PASS'
+    const met = renderLog(res, { rehearse: true, expect: res.verdict }).split('\n')
+    const notMet = renderLog(res, { rehearse: true, expect: other }).split('\n')
+    return met.includes(`rehearsal expected ${res.verdict}, observed ${res.verdict}: MET`) && notMet.includes(`rehearsal expected ${other}, observed ${res.verdict}: NOT MET`) && !renderLog(res, {}).split('\n').some((l) => l.startsWith('rehearsal expected')) ? 'right' : 'wrong' } },
+  { id: 'C36', what: 'a copy of each read with every PTS raised by one, against a prompt built from the untouched reads, is a FAIL (the tampered rehearsal must go red)', ev: [], want: 'FAIL', run: () => judgeRun(tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: tamperedRead(S1) }, { seq: 3, eid: '401937079', status: 200, json: tamperedRead(S2) }] }), {}).verdict },
 ]
 
 function selfTest() {
@@ -346,6 +406,16 @@ function selfTest() {
     ['P6', 'officials split on the slash', () => JSON.stringify(parseOfficials('  [OFFICIALS] A/B/C')) === JSON.stringify(['A', 'B', 'C'])],
     ['P7', 'expectedPrinted keeps the suffix and nothing else', () => expectedPrinted('Jaren Jackson Jr.') === 'Jackson Jr.' && expectedPrinted('Gary Payton II') === 'Payton II' && expectedPrinted('Karl-Anthony Towns') === 'Towns' && expectedPrinted('Nene') === 'Nene' && expectedPrinted('Jr.') === 'Jr.'],
     ['P8', 'a block is found only with a [LEAGUE:] line under its header', () => gameBlocks('- A @ B · extra\n- C @ D\n  [LEAGUE: NBA]\n  x').length === 1],
+    ['P9', 'inPlaySummary restates a final document as in play with the given period and clock, and leaves the original alone', () => { const fin = summary({ state: 'post', period: null, away: AWAY1, home: HOME }); const r = readOf(inPlaySummary(fin, { period: 3, clock: '1:02' })); return !!r && r.state === 'in' && r.period === 3 && r.clock === '1:02' && readOf(fin).state === 'post' }],
+    ['P10', 'liveV2Nba puts the first two NBA games in play (state, clock, period, scores, a start in the past) and leaves a third game, an id that is not an ESPN one, and the input alone', () => {
+      const g = (id) => ({ id, state: 'pre', clock: '0:00', periodNum: 0, periodLabel: '', start: '2026-12-09T00:00:00Z', home: { name: 'H' + id, score: 0 }, away: { name: 'A' + id, score: 0 }, sport: 'nba' })
+      const ans = { games: [g('espn:1'), g('nope'), g('espn:2'), g('espn:3')] }
+      const keep = JSON.stringify(ans)
+      const { body, live } = liveV2Nba(ans, Date.parse('2026-12-09T01:00:00Z'))
+      const [a, odd, b, c] = body.games
+      return JSON.stringify(live.map((l) => [l.eid, l.period])) === JSON.stringify([['1', 2], ['2', 4]]) && a.state === 'live' && a.clock === '5:30' && a.periodNum === 2 && a.home.score === 52 && a.away.score === 47 && a.start === '2026-12-09T00:00:00.000Z'
+        && b.periodNum === 4 && b.home.score === 101 && odd.state === 'pre' && c.state === 'pre' && c.home.score === 0 && JSON.stringify(ans) === keep && liveV2Nba({ games: [] }, 0).live.length === 0 && liveV2Nba(null, 0).live.length === 0 }],
+    ['P11', 'tamperedRead raises every numeric PTS by one in a copy and leaves the original alone', () => { const pts = (d, t, n) => readOf(d).teams[t].rows.find((r) => r.name === n).pts; const t = tamperedRead(S1); return pts(S1, 'BOS', 'Jayson Tatum') === 20 && pts(t, 'BOS', 'Jayson Tatum') === 21 && pts(t, 'ATL', 'Jalen Johnson') === 26 }],
   ]
   for (const [id, what, f] of pz) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
   const total = CASES.length + pz.length
@@ -359,6 +429,21 @@ if (isMain(import.meta.url)) {
   const wi = process.argv.indexOf('--window')
   const WINDOW = wi >= 0 ? parseInt(process.argv[wi + 1], 10) : 420
   if (!Number.isInteger(WINDOW) || WINDOW < 30 || WINDOW > 1500) { console.error('ABORT: --window must be an integer from 30 to 1500 seconds'); process.exit(2) }
+  // One page load builds at most one compound prompt (measured 2026-12-08, run 48166392877: 1 in 100 s), so a long window reloads the page to build more of them.
+  const ri = process.argv.indexOf('--reload-every')
+  const RELOAD = ri >= 0 ? parseInt(process.argv[ri + 1], 10) : 0
+  if (!Number.isInteger(RELOAD) || (RELOAD !== 0 && (RELOAD < 30 || RELOAD > 1500))) { console.error('ABORT: --reload-every must be 0 (never) or an integer from 30 to 1500 seconds'); process.exit(2) }
+  const REHEARSE = process.argv.includes('--rehearse')
+  const TAMPER = process.argv.includes('--tamper')
+  if (TAMPER && !REHEARSE) { console.error('ABORT: --tamper belongs to --rehearse'); process.exit(2) }
+  let FIXTURE = null
+  let FIXTURE_SHA = null
+  if (REHEARSE) {
+    const fi = process.argv.indexOf('--fixture')
+    if (fi < 0 || !process.argv[fi + 1]) { console.error('ABORT: --rehearse needs --fixture <path to an ESPN NBA summary>'); process.exit(2) }
+    try { const raw = fs.readFileSync(process.argv[fi + 1]); FIXTURE = JSON.parse(raw.toString('utf8')); FIXTURE_SHA = crypto.createHash('sha256').update(raw).digest('hex') } catch (e) { console.error('ABORT: the fixture is not readable JSON: ' + e.message); process.exit(2) }
+    if (!readOf(FIXTURE) || !readOf(inPlaySummary(FIXTURE, REHEARSAL_SPECS[0]))) { console.error('ABORT: the fixture is not a box score the judge can read'); process.exit(2) }
+  }
   const { chromium } = await import('playwright')
   const browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
@@ -373,6 +458,29 @@ if (isMain(import.meta.url)) {
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
   await context.route(JOURNALISM_RE, (route) => route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: NO_BRIEF_BODY }))
   await context.route(PROXY_RE, (route) => route.abort('failed'))
+  const world = { v2Answers: 0, v2Patched: 0, summaryAnswers: 0 }
+  if (REHEARSE) {
+    const liveByEid = new Map()
+    const JSON_HEADERS = { 'content-type': 'application/json', 'access-control-allow-origin': '*', 'cache-control': 'no-store' }
+    await context.route(/\/v2\/games\?sport=nba(&|$)/, async (route) => {
+      try {
+        const real = await route.fetch()
+        let answer = null
+        try { answer = await real.json() } catch (_) { answer = null }
+        const { body, live } = liveV2Nba(answer, Date.now())
+        world.v2Answers++
+        world.v2Patched = Math.max(world.v2Patched, live.length)
+        for (const l of live) liveByEid.set(l.eid, l)
+        if (live.length) await route.fulfill({ status: real.status(), headers: JSON_HEADERS, body: JSON.stringify(body) })
+        else await route.fulfill({ response: real })
+      } catch (e) { errors.push('v2-stub: ' + String(e.message || e).slice(0, 120)); await route.abort('failed').catch(() => {}) }
+    })
+    await context.route(SUMMARY_RE, async (route) => {
+      const m = SUMMARY_RE.exec(route.request().url())
+      world.summaryAnswers++
+      await route.fulfill({ status: 200, headers: JSON_HEADERS, body: JSON.stringify(inPlaySummary(FIXTURE, (m && liveByEid.get(m[1])) || REHEARSAL_SPECS[0])) })
+    })
+  }
   const pending = []
   page.on('response', (resp) => {
     const m = SUMMARY_RE.exec(resp.url())
@@ -390,22 +498,34 @@ if (isMain(import.meta.url)) {
     rec.prompt = body && body.messages && body.messages[0] && typeof body.messages[0].content === 'string' ? body.messages[0].content : ''
     pending.push(Promise.all([page.evaluate(() => window._lastCompoundPrompt || null), boardNow()]).then(([exp, b]) => { rec.exposed = exp === null ? null : exp === rec.prompt; rec.board = b }).catch((e) => { errors.push('post-state: ' + String(e.message || e).slice(0, 120)) }))
   })
+  events.push({ kind: 'load', seq: ++seq, t: 0 })
+  let lastLoad = Date.now()
   await page.goto(FIELD_URL, { waitUntil: 'domcontentloaded', timeout: 30000 })
   while (Date.now() - t0 < WINDOW * 1000) {
     await page.waitForTimeout(5000)
     try { events.push({ kind: 'board', seq: ++seq, t: Date.now() - t0, nba: await boardNow() }) } catch (e) { errors.push('board: ' + String(e.message || e).slice(0, 120)) }
+    // not within 25 s of the end: a prompt built after the window closes would be cut off
+    if (RELOAD && Date.now() - lastLoad >= RELOAD * 1000 && Date.now() - t0 + 25000 < WINDOW * 1000) {
+      try { events.push({ kind: 'load', seq: ++seq, t: Date.now() - t0 }); await page.reload({ waitUntil: 'domcontentloaded', timeout: 30000 }) } catch (e) { errors.push('reload: ' + String(e.message || e).slice(0, 120)) }
+      lastLoad = Date.now()
+    }
   }
   const sw = await page.evaluate(() => window.SW_VERSION || null).catch(() => null)
   await Promise.allSettled(pending)
   await browser.close()
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
-  const res = judgeRun(events, { windowSec: WINDOW })
-  const log = renderLog(res, { stamp, sw })
+  const expect = REHEARSE ? (TAMPER ? 'FAIL' : 'PASS') : null
+  // the tampered rehearsal: the judge is given a copy of each read with every PTS raised by one, the page keeps what it was served
+  const judgeInput = TAMPER ? events.map((e) => (e.kind === 'read' && e.json ? { ...e, json: tamperedRead(e.json) } : e)) : events
+  const res = judgeRun(judgeInput, { windowSec: WINDOW, rehearse: REHEARSE, tamper: TAMPER })
+  const log = renderLog(res, { stamp, sw, rehearse: REHEARSE, expect })
+  const NAME = REHEARSE ? `nba-client-path-rehearsal-${TAMPER ? 'tampered' : 'clean'}-${stamp}` : `nba-client-path-${stamp}`
   fs.mkdirSync(OUT, { recursive: true })
-  fs.writeFileSync(`${OUT}/nba-client-path-${stamp}.txt`, log)
+  fs.writeFileSync(`${OUT}/${NAME}.txt`, log)
   const slim = events.map((e) => e.kind === 'read' ? { kind: e.kind, seq: e.seq, t: e.t, eid: e.eid, status: e.status, bodyError: e.bodyError || null, read: e.json ? readOf(e.json) : null }
     : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt })), board: e.board } : e)
-  fs.writeFileSync(`${OUT}/nba-client-path-${stamp}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), events: slim }, null, 2))
+  fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), events: slim }, null, 2))
   process.stdout.write(log)
-  process.exit(res.verdict === 'FAIL' ? 1 : 0)
+  // a rehearsal is a control: it passes only when the verdict is the one it was built to give (a clean run PASS, a tampered run FAIL); a live run exits 1 only on FAIL
+  process.exit(REHEARSE ? (res.verdict === expect ? 0 : 1) : (res.verdict === 'FAIL' ? 1 : 0))
 }

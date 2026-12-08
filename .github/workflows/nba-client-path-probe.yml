@@ -10,7 +10,10 @@
 # compound prompt, and the POST that would carry the prompt to field-claude-proxy is aborted before it leaves the runner: no AI call is made. The evidence is
 # outbox/nba-client-path-<UTC>.txt (the log, ending in its coverage line) and .json (the manifest).
 #
-# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 10 minutes of runner time for the default window.
+# Every run first REHEARSES the live path (step "Rehearse the live path on a stubbed board"): the page's own code builds its prompt from a board and a box score the driver supplies, and the clean run
+# must PASS while the tampered run must FAIL. The live watch follows. Rehearsal evidence is outbox/nba-client-path-rehearsal-*; live evidence is outbox/nba-client-path-<UTC>.*.
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 10 minutes of runner time for the default window, plus about 4 for the rehearsal.
 name: nba-client-path-probe
 
 on:
@@ -20,6 +23,10 @@ on:
         description: 'Seconds the page is watched, 30 to 1500. A game in play is needed for a verdict; without one the log says NOT JUDGED.'
         required: false
         default: '420'
+      reload_every:
+        description: 'Seconds between page loads, 0 for one load. Each load builds at most one compound prompt (measured 2026-12-08: 1 in 100 s), so a long watch of a game in play reloads. 0, or 30 to 1500.'
+        required: false
+        default: '120'
 
 permissions:
   contents: write
@@ -38,7 +45,7 @@ jobs:
 
       - run: npm ci
 
-      # browser-gate: exempt 1 -- a failed install ends the job red (no continue-on-error on it or its job) before the probe runs; the one step it skips that needs no browser is the verdict step, which only reports the outcome of the probe step, and a probe that never ran has no outcome to report.
+      # browser-gate: exempt 1 -- a failed install ends the job red (no continue-on-error on it or its job) before the probe runs; the one step it skips that needs no browser is the verdict step, which only reports the outcomes of the rehearsal and probe steps, and steps that never ran have no outcome to report.
       # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
       - name: Install Chromium
         timeout-minutes: 3
@@ -50,13 +57,34 @@ jobs:
           node scripts/mutate-nba-client-path-probe.mjs
           node scripts/nba-client-path-commit-step-test.mjs
 
+      # The rehearsal: the same page, with GET /v2/games?sport=nba answered by the relay's own answer patched so two games are in play and GET /espn-summary answered by a real ESPN summary
+      # (jubilant-bassoon docs/adapter-fixtures-espn-nba-summary-ok.json, pinned by commit and by hash) restated as in play. The clean run must PASS and the tampered run, whose judge is given
+      # a copy of each read with every PTS raised by one, must FAIL: an instrument that has only ever said NOT JUDGED, or only ever said PASS, has proven nothing about a game in play.
+      # Its evidence is outbox/nba-client-path-rehearsal-*; it is about the probe, not about the relay or a game, and its logs say so.
+      - name: Rehearse the live path on a stubbed board, clean then tampered
+        id: rehearsal
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          FIXTURE_REF: 4d568970600e4caca098331d034ebf5483d1fe8e
+          FIXTURE_SHA256: da73c9b055b6937e0689cf332069fbe51849a0c91faf5e443500667ab4d027f4
+        run: |
+          F="$RUNNER_TEMP/espn-nba-summary-fixture.json"
+          curl -fsS --retry 3 -o "$F" "https://raw.githubusercontent.com/jeffunglesbee-create/jubilant-bassoon/${FIXTURE_REF}/docs/adapter-fixtures-espn-nba-summary-ok.json"
+          echo "${FIXTURE_SHA256}  ${F}" | sha256sum -c - | tee -a "$GITHUB_STEP_SUMMARY"
+          node scripts/nba-client-path-probe.mjs --rehearse --fixture "$F" --window 75 --reload-every 30 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; clean=${PIPESTATUS[0]}
+          node scripts/nba-client-path-probe.mjs --rehearse --tamper --fixture "$F" --window 75 --reload-every 30 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; tampered=${PIPESTATUS[0]}
+          echo "rehearsal: the clean run exited ${clean} (0 = PASS as expected), the tampered run exited ${tampered} (0 = FAIL as expected)" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$clean" = 0 ] && [ "$tampered" = 0 ]
+
       - name: Watch the live client
         id: probe
         continue-on-error: true
         timeout-minutes: 27
         env:
           WINDOW: ${{ inputs.window }}
-        run: node scripts/nba-client-path-probe.mjs --window "$WINDOW" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+          RELOAD: ${{ inputs.reload_every }}
+        run: node scripts/nba-client-path-probe.mjs --window "$WINDOW" --reload-every "$RELOAD" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
 
       - name: Commit the evidence
         if: always()
@@ -79,8 +107,8 @@ jobs:
           git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
             || { echo "FAIL: push did not land after retries"; exit 1; }
 
-      - name: Fail when the probe was not green
-        if: steps.probe.outcome != 'success'
+      - name: Fail when the probe or its rehearsal was not green
+        if: steps.probe.outcome != 'success' || steps.rehearsal.outcome != 'success'
         run: |
-          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: a judged game block failed or the run crashed; 2: bad input)"
+          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: a judged game block failed or the run crashed; 2: bad input); rehearsal outcome: ${{ steps.rehearsal.outcome }} (the clean run must PASS and the tampered run must FAIL)"
           exit 1
