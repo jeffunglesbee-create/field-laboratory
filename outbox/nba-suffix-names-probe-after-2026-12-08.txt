@@ -1,0 +1,34 @@
+# NBA suffix names probe, 2026-12-08
+client HEAD 41fe774a808e2d5dfd799472b019b92523c1783a (the two files read are unmodified)
+src/legacy/field.js sha256[0:16] 7c2884b1a78ade81; docs/adapter-fixtures-espn-nba-summary-ok.json sha256[0:16] da73c9b055b6937e
+functions cut from the client's text and run in a vm: espnEventIdOf, shapeNBAEspnBox, fetchNBAEspnSummary, fetchNBALiveBoxscore, fetchNBAFinalBox, lastNameOf, buildFoulTroubleContext, buildNBAOncourtContext, buildNBAScoreLeadersContext, buildNBAPlayerContext (+ _MLB_SUFFIX_TOKENS)
+stand-ins: fetch (returns the fixture), the four caches, teamNick, _gameSport, captureFieldError, ESPN_SUMMARY_RELAY, NBA_LIVE_BS_TTL, FIELD_DEBUG
+
+## names in the real summary: 28 athletes, 3 end in a suffix token: Tim Hardaway Jr., Larry Nance Jr., Kelly Oubre Jr.
+officials: 3 (Jacyn Goble, Karl Lane, Scott Twardoski), 0 with a suffix token
+
+## the two last-name rules, on every suffixed name in the real summary
+name                 | the NBA builders today: split(" ").slice(-1)[0] | the client helper lastNameOf(name)
+Tim Hardaway Jr.     | "Jr."                                          | "Hardaway Jr."
+Larry Nance Jr.      | "Jr."                                          | "Nance Jr."
+Kelly Oubre Jr.      | "Jr."                                          | "Oubre Jr."
+today's rule returns a bare suffix for 3 of 3; lastNameOf keeps the surname beside the suffix for 3 of 3
+
+## path A: fetchNBAFinalBox -> shapeNBAEspnBox -> the display builders, on the REAL summary
+requests made: ["http://mock/espn-summary/sports/basketball/nba/summary?event=401800001"]
+buildNBAPlayerContext  -> "[NBA BOX] Haliburton 33pts (Pacers) · Siakam 22pts (Pacers) · Adebayo 20pts (Heat)"
+buildNBAScoreLeadersContext -> "[LEADERS] Adebayo 20pts/1reb/1ast (MIA) · Haliburton 33pts/3reb/4ast (IND)"
+the top scorers the box holds, as the client stored them: Tyrese Haliburton, Pascal Siakam, Bam Adebayo, Pelle Larsson
+
+## path B (DESIGNED, not an ESPN game in play): status.period 2, state in, 2 suffixed player(s) with a stat line made starters with PF 3, every other athlete with a stat line at PF 0; Tim Hardaway Jr. has no stat line (did not play) and cannot be in foul trouble
+buildFoulTroubleContext -> "[FOUL TROUBLE] Nance Jr. 3 fouls (IND) · Oubre Jr. 3 fouls (IND)"
+buildNBAOncourtContext (staged: ships empty; this is the text it would print for these designed players) -> "[ON COURT] Pacers: Nance Jr./Oubre Jr. · Heat: "
+
+## what path A shows and does not
+In the real summary none of the four top scorers is a suffixed player, so the two builders that read them print no suffix for THIS game. The defect appears when a suffixed player is a top-two scorer, a foul-trouble
+starter or on the floor; path B and the name table above show the text for those cases from designed inputs. How often a suffixed player is a top-two scorer over real games is NOT measured here.
+
+## coverage (Rule 91)
+EXECUTED, from the client's own function text: 4 of 8 sites: buildFoulTroubleContext, buildNBAOncourtContext, buildNBAScoreLeadersContext, buildNBAPlayerContext.
+READ, not run: the officials line (inline in a long function, field.js "[OFFICIALS]"), the two qMap matchers (closures in fetchRosterAdvantage: Tier 0 and computeQuality), and getNBAClutchProfile(name?.split(' ').pop()).
+NOT COVERED: a live game; the real teamNick and _gameSport (stand-ins); what ESPN calls a player in prose; BDL season-average names (the qMap keys).

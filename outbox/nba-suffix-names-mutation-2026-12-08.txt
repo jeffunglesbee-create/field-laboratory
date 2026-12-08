@@ -1,0 +1,74 @@
+# NBA suffix names, mutation proof for smoke A764, 2026-12-08
+harness sha256[0:16] c54d8e48b56b69e0; client /home/user/jubilant-bassoon
+client HEAD 41fe774a808e2d5dfd799472b019b92523c1783a; files read: index.html sha256[0:16] 48431605cf5b9287, smoke.js 0eae296b4a17aad0, src/legacy/field.js 7c2884b1a78ade81
+those files are unmodified relative to HEAD
+client working tree before and after the runs: identical (the harness wrote nothing into it)
+
+Z0  AS-DECLARED failed= 0  control: the page as committed
+      declared: []
+      observed: []
+E1  AS-DECLARED failed= 1  [FOUL TROUBLE] takes the last token again (the old rule at the foul line)
+      declared: [N1]
+      observed: [N1]
+E2  AS-DECLARED failed= 1  [ON COURT] home side takes the last token again
+      declared: [N3]
+      observed: [N3]
+E3  AS-DECLARED failed= 1  [ON COURT] away side takes the last token again
+      declared: [N3]
+      observed: [N3]
+E4  AS-DECLARED failed= 1  [LEADERS] takes the last token again
+      declared: [N2]
+      observed: [N2]
+E5  AS-DECLARED failed= 1  [NBA BOX] takes the last token again
+      declared: [N2]
+      observed: [N2]
+E6  AS-DECLARED failed= 1  the compound prompt's officials line takes the last token again
+      declared: [N5]
+      observed: [N5]
+H1  AS-DECLARED failed= 6  the helper's token set is empty: no suffix is ever recognised
+      declared: [N1, N2, N3, N4, N5, MLBKEY-002]
+      observed: [N1, N2, N3, N4, N5, MLBKEY-002]
+H2  AS-DECLARED failed= 6  the helper recognises the suffix but returns the surname alone
+      declared: [N1, N2, N3, N4, N5, MLBKEY-002]
+      observed: [N1, N2, N3, N4, N5, MLBKEY-002]
+H3  AS-DECLARED failed= 6  the helper compares the token with the set case-sensitively (every token in the set is lower case, the names are not)
+      declared: [N1, N2, N3, N4, N5, MLBKEY-002]
+      observed: [N1, N2, N3, N4, N5, MLBKEY-002]
+H4  AS-DECLARED failed= 9  the helper returns the FIRST token of a name that has no suffix (a plain name prints its given name)
+      declared: [A762/F1, A762/R2, A762/R4, N1, N2, N3, N4, N5, MLBKEY-002]
+      observed: [A762/F1, A762/R2, A762/R4, N1, N2, N3, N4, N5, MLBKEY-002]
+H5  AS-DECLARED failed= 0  EQUIVALENT: the seven tokens in another order (the set is the same)
+      declared: []
+      observed: []
+T1  AS-DECLARED failed= 1  the token 'jr' (no dot) is dropped
+      declared: [N4]
+      observed: [N4]
+T2  AS-DECLARED failed= 6  the token 'jr.' is dropped
+      declared: [N1, N2, N3, N4, N5, MLBKEY-002]
+      observed: [N1, N2, N3, N4, N5, MLBKEY-002]
+T3  AS-DECLARED failed= 1  the token 'sr' (no dot) is dropped
+      declared: [N4]
+      observed: [N4]
+T4  AS-DECLARED failed= 1  the token 'sr.' is dropped
+      declared: [N4]
+      observed: [N4]
+T5  AS-DECLARED failed= 3  the token 'ii' is dropped
+      declared: [N1, N3, N4]
+      observed: [N1, N3, N4]
+T6  AS-DECLARED failed= 1  the token 'iii' is dropped
+      declared: [N4]
+      observed: [N4]
+T7  AS-DECLARED failed= 2  the token 'iv' is dropped
+      declared: [N4, MLBKEY-002]
+      observed: [N4, MLBKEY-002]
+P1  AS-DECLARED failed=26  lastNameOf cannot be cut out of the page (renamed): neither A762 nor A764 can run (one shared sandbox), and the two labels that read its text go red
+      declared: [A762, A762/F1, A762/F2, A762/F3, A762/F4, A762/F5, A762/F6, A762/F7, A762/R1, A762/R10, A762/R2, A762/R3, A762/R4, A762/R5, A762/R6, A762/R7, A762/R8, A762/R9, A764, N1, N2, N3, N4, N5, MLBKEY-002, SCOUT-ARSENAL-1]
+      observed: [A762, A762/F1, A762/F2, A762/F3, A762/F4, A762/F5, A762/F6, A762/F7, A762/R1, A762/R10, A762/R2, A762/R3, A762/R4, A762/R5, A762/R6, A762/R7, A762/R8, A762/R9, A764, N1, N2, N3, N4, N5, MLBKEY-002, SCOUT-ARSENAL-1]
+P2  AS-DECLARED failed= 6  the officials statement cannot be cut out of the page (variable renamed): A764 cannot run
+      declared: [A764, N1, N2, N3, N4, N5]
+      observed: [A764, N1, N2, N3, N4, N5]
+
+coverage: 21 of 21 rows run (19 mutants that must turn labels red, 1 equivalent survivor declared, 1 control); anchors found exactly once and applied: 20 of 20; every mutated page parses
+21 of 21 rows behaved as declared (the red set compared exactly, other labels included).
+not mutated: the sandbox in A764 (vm, stubs), the caches' designed entries, teamNick/_gameSport/_multiWordNicks (unchanged code the cases run), and the places this fix does not touch (the two qMap matchers, the clutch lookup, the loader, the NHL and soccer name expressions).
+harness exit code: 0
