@@ -3,6 +3,9 @@
 // The red sets below were declared from each mutation's mechanism BEFORE the first run; the probe's case list (C01 to C49, P1 to P13) is the other half. M29 to M41 (the rehearsal's helpers and its log) were declared the same way, from each mutation's mechanism, before they were first run.
 // M42 to M56, and the added entries of M01, M02, M03, M09, M22, M35 and M39, were written after the rehearsal of run 48169230077 found the judge's block rule wrong (a block ended at the first unindented line, but a page prints its first NBA line at column 0) and the tampered rehearsal "failing as expected" for that same wrong reason. They were declared from each mutation's mechanism before the new case list was first run against them; no declared set was changed to fit a result.
 // ABORTS unless the control self-test is green, each anchor occurs once and changes the text, and the declared sets name only cases that exist.
+// scripts/mutate-copy-check.mjs runs this script as it runs every scripts/mutate-*: $TMPDIR behind a symlink, a guard that refuses any write under scripts/, and two more runs in which every copy's --self-test
+// exits 1, or exits 0 printing nothing. So the temporary directory is the real path, the control requires the tally line the self-test prints at its end (not only exit 0) and stops with UNMUTATED in its line and
+// exit 1, the directory is removed on every way out, and `N of M mutations caught` counts the mutants that turned exactly their declared red set.
 // Prints its coverage: it exercises the judge, the parsers and the log. The Playwright driver at the bottom of the probe is not run by any mutant.
 //
 //   node scripts/mutate-nba-client-path-probe.mjs        (from the repository root)
@@ -86,15 +89,28 @@ const abort = (msg) => { console.error(`ABORT: ${msg}`); process.exit(3) }
 for (const m of M) for (const id of m.red) if (!known.has(id)) abort(`${m.id} declares ${id}, which is not a case of ${FILE}`)
 if (new Set(M.map((m) => m.id)).size !== M.length) abort('duplicate mutant ids')
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nbacp-'))
+// THE TEMPORARY DIRECTORY IS THE REAL PATH, and it is removed on every way out. Reached through a symlink (macOS's $TMPDIR is under /var, which is one; scripts/mutate-copy-check.mjs runs this
+// script with $TMPDIR behind one) node reports a copy's import.meta.url as its real path and leaves process.argv[1] as the symlinked one, so isMain() in the copy is false, its self-test block is
+// skipped, and it exits 0 printing nothing. The first version of this script took that for a control that passed, and then for every mutant left unchanged (verify run 48173828944, step 71).
+const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'nbacp-')))
+process.on('exit', () => fs.rmSync(dir, { recursive: true, force: true }))
 fs.copyFileSync('scripts/checks.mjs', path.join(dir, 'checks.mjs'))
 const run = (f) => spawnSync(process.execPath, [f, '--self-test'], { encoding: 'utf8' })
 const copy = path.join(dir, 'control.mjs')
 fs.writeFileSync(copy, SRC)
+// POSITIVE CONTROL, and it must SEE A RUN. Exit 0 and no red case is also what a copy that never ran produces, so the tally line the self-test prints when it reached its end is required.
+// Stopping here prints UNMUTATED in a line of its own and exits 1: scripts/mutate-copy-check.mjs looks for both.
+const TALLY = /^self-test: ([1-9]\d*)\/\1$/m
 const control = run(copy)
-const controlRed = idsIn((control.stdout || '') + (control.stderr || ''))
-if (control.status !== 0 || controlRed.length) abort(`the control self-test is not green (exit ${control.status}, red [${controlRed}])`)
-console.log(`control: ${(control.stdout.match(/self-test: (.*)/) || [])[1]}  (${caseIds.length} cases + ${parserIds.length} parser cases)`)
+const controlOut = (control.stdout || '') + (control.stderr || '')
+const controlRed = idsIn(controlOut)
+const tallied = TALLY.test(controlOut)
+if (control.status !== 0 || controlRed.length || !tallied) {
+  console.log(`FAIL — the UNMUTATED copy is red, or its --self-test never ran, so no verdict below would be about the mutation (exit ${control.status}, red [${controlRed}], tally line ${tallied ? 'present' : 'absent'}).`)
+  process.exit(1)
+}
+console.log('positive control: the unmutated copy passes')
+console.log(`control: ${controlOut.match(TALLY)[0]}  (${caseIds.length} cases + ${parserIds.length} parser cases)`)
 
 let applied = 0
 let asDeclared = 0
@@ -113,6 +129,6 @@ for (const m of M) {
   if (ok) asDeclared += 1
   console.log(`${ok ? 'ok  ' : 'MISS'}  ${m.id} ${m.what}: red [${red.join(',')}]${ok ? '' : `, declared [${declared.join(',')}], exit ${r.status}`}`)
 }
-fs.rmSync(dir, { recursive: true, force: true })
+console.log(`\n${asDeclared} of ${M.length} mutations caught: each turned exactly its declared red set (a mutant that turned any other set red is not counted)`)
 console.log(`coverage: ${applied} of ${M.length} mutants applied (anchors unique, text changed); ${asDeclared} turned exactly their declared red set; ${new Set(M.flatMap((m) => m.red)).size} of ${known.size} cases are the declared red case of at least one mutant; mutated: the judge, the parsers and the log; not mutated: the Playwright driver (run on a runner, see the workflow)`)
 process.exit(asDeclared === M.length ? 0 : 1)

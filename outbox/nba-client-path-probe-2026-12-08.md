@@ -218,3 +218,21 @@ treats as definitive and caches for 7 days, and a fresh runner context has no ca
 
 Covered by this result: the page's own code turns a restated real ESPN summary into `[LEADERS]`, `[FOUL TROUBLE]` and `[OFFICIALS]` lines, and the judge reads them. Not covered: a real game in play. The relay's route has been measured in play
 (`nba-espn-box-probe`), the page's reading of it has not. Tonight's dispatches of this workflow are that measurement; each commits `outbox/nba-client-path-<UTC>.txt` ending in its coverage line.
+
+## The lab's verify was red at this script's gate on each of its three pushes: found 22:35Z, fixed (evidence: `nba-client-path-probe-mutate-copy-gate-2026-12-08.txt`)
+
+`verify` failed at "The mutate scripts break a copy, never the tracked tree" (`npm run check:mutate-copy`) on 51fbbdea (run 48166389366), 2636ddba (run 48169232213) and 9765242f (run 48173828944), the first at 21:32Z.
+The step failed 5 of its 7 clauses for `scripts/mutate-nba-client-path-probe.mjs`, and the 51 steps behind it did not run in any of the three. I read `guards` and the probe's own runs on those commits and did not read `verify`
+until 22:35Z, an hour after the first red: the gate that applies to every `scripts/mutate-*` file is a CI step, and I had not run it against the new file before pushing.
+
+Cause, reproduced here by running the committed script with `TMPDIR` behind a symlink (what the gate does): the script put its copy of the probe in `os.tmpdir()` unresolved. A copy reached through a symlinked path is not the entry
+point of its own file (`isMain` compares `process.argv[1]` with the real path), so the copy's `--self-test` block is skipped and the copy exits 0 printing nothing. The script took that for a control that passed (`control: undefined`
+was printed and the run went on), and then read every one of the 56 mutants as unchanged (`red []`, exit 0), so all 56 read MISS and the script exited 1. The harness had not met this because it had only ever been run with the real `/tmp`: here (measured: `/tmp` is not a symlink, `os.tmpdir()` is `/tmp`) and in the workflow's step on a runner (run 48173840514, green). The same defect made the control vacuous: on a copy that could not run it would still have printed a control line.
+
+Three changes, all in `scripts/mutate-nba-client-path-probe.mjs` and none in the probe: the temporary directory is `realpathSync` of the made one; it is removed by an `exit` handler, so a stop at the control removes it too (the gate found
+`nbacp-zLF1MD` left behind); and the control requires the tally line the self-test prints when it reached its end (`self-test: N/N`), not only exit 0 with no red case, and stops with `FAIL — the UNMUTATED copy ...` on stdout and
+exit 1 as every other `mutate-*` script does. The script also now prints `56 of 56 mutations caught`, counting the mutants that turned exactly their declared red set, which is what the gate reads.
+
+Shown: the gate on this script, `node scripts/mutate-copy-check.mjs --only nba-client-path-probe`: 9 of 9 (all seven clauses, including the red-copy and silent-copy runs that fail a control which is only printed); the script run
+natively and with `TMPDIR` behind a symlink: 56 of 56, nothing left in `TMPDIR`; 42 of the 51 steps behind the failing one run here, 40 pass. Not shown: `check:separation` and `check:window` need an app server and the network, which
+this sandbox does not have, so they are read from the verify run on the fixing commit; 9 steps (multi-line, LIVE, browser) were not run here at all. That run is the proof this section is closed.

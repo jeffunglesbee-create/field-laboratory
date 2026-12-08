@@ -1,0 +1,63 @@
+scripts/mutate-nba-client-path-probe.mjs under scripts/mutate-copy-check.mjs
+(npm run check:mutate-copy; verify.yml step "The mutate scripts break a copy, never the tracked tree"), measured 2026-12-08
+
+== BEFORE: the CI log
+verify was red at this step on each of the three pushes that carried the script: run 48166389366 (51fbbdea), run 48169232213 (2636ddba), run 48173828944 (9765242f).
+Clause lines for this script in the job log of the last of them (job 147858460925), timestamps removed:
+    FAIL  nba-client-path-probe: runs to the end and every mutation is caught, with $TMPDIR behind a symlink
+          → exit 1; no tally
+    FAIL  nba-client-path-probe: prints the positive control
+          → exit 1; no tally
+    FAIL  nba-client-path-probe: a copy that cannot run stops it (the control is enforced, not only printed)
+          → second run, every copy made red: exit 3; no tally
+    FAIL  nba-client-path-probe: a copy whose self-test never ran stops it too (exit 0 and no output is not a pass)
+          → third run, every copy's self-test made to exit 0 saying nothing: exit 1; no tally
+    PASS  nba-client-path-probe: writes nothing under scripts/ that its guard can see (the coverage is printed at the end)
+    PASS  nba-client-path-probe: wrote somewhere else, so the clause above is not vacuous
+    FAIL  nba-client-path-probe: removes its temporary copy when it ends, whether it passes or stops (nothing is left in $TMPDIR)
+          → a write under $TMPDIR was logged; left in $TMPDIR by the three runs: nbacp-zLF1MD
+    123/128 checks passed
+
+== BEFORE: the committed script (9765242f), run here the way the gate runs it (TMPDIR behind a symlink)
+    exit 1
+    first line: control: undefined  (49 cases + 13 parser cases)
+    mutants reading MISS: 56 of 56 (each: red [], exit 0)
+    last line: coverage: 56 of 56 mutants applied (anchors unique, text changed); 0 turned exactly their declared red set; 53 of 62 cases are the declared ...
+    cause: a copy reached through a symlinked TMPDIR is not the entry point of its own file (isMain compares process.argv[1] with the real path), so the copy's --self-test block is skipped, it exits 0 printing nothing, and the script took that for a control that passed.
+
+== AFTER: node scripts/mutate-nba-client-path-probe.mjs (native)
+    exit 0
+    positive control: the unmutated copy passes
+    control: self-test: 62/62  (49 cases + 13 parser cases)
+    56 of 56 mutations caught: each turned exactly its declared red set (a mutant that turned any other set red is not counted)
+    coverage: 56 of 56 mutants applied (anchors unique, text changed); 56 turned exactly their declared red set; 53 of 62 cases are the declared red case of at least one mutant; mutated: the judge, the parsers and the log; not mutated: the Playwright driver (run on a runner, see the workflow)
+
+== AFTER: the same with TMPDIR behind a symlink
+    exit 0
+    positive control: the unmutated copy passes
+    control: self-test: 62/62  (49 cases + 13 parser cases)
+    56 of 56 mutations caught: each turned exactly its declared red set (a mutant that turned any other set red is not counted)
+    coverage: 56 of 56 mutants applied (anchors unique, text changed); 56 turned exactly their declared red set; 53 of 62 cases are the declared red case of at least one mutant; mutated: the judge, the parsers and the log; not mutated: the Playwright driver (run on a runner, see the workflow)
+    left in the real TMPDIR afterwards: []
+
+== AFTER: node scripts/mutate-copy-check.mjs --only nba-client-path-probe
+    exit 0
+    checked 1 of 18 mutate scripts (24 files named scripts/mutate-*, 6 exempt); 56 of 56 mutations caught inside them
+    PASS  there are scripts to check
+    PASS  EVERY scripts/mutate-* FILE IS CHECKED OR EXEMPT WITH A REASON, AND EVERY WORKFLOW RUN LINE NAMES ONE (18 checked + 6 exempt = 24 files; 21 distinct run lines in .github/workflows)
+    PASS  nba-client-path-probe: runs to the end and every mutation is caught, with $TMPDIR behind a symlink
+    PASS  nba-client-path-probe: prints the positive control
+    PASS  nba-client-path-probe: a copy that cannot run stops it (the control is enforced, not only printed)
+    PASS  nba-client-path-probe: a copy whose self-test never ran stops it too (exit 0 and no output is not a pass)
+    PASS  nba-client-path-probe: writes nothing under scripts/ that its guard can see (the coverage is printed at the end)
+    PASS  nba-client-path-probe: wrote somewhere else, so the clause above is not vacuous
+    PASS  nba-client-path-probe: removes its temporary copy when it ends, whether it passes or stops (nothing is left in $TMPDIR)
+    9/9 checks passed
+
+== COVERAGE (Rule 91): what this file does not show
+    The verify job has 121 steps; the failing one is number 70 of them (71 in the runner's numbering, which counts Set up job), so 51 steps after it never ran in any of the three red runs.
+    Run here, outside a runner, in order: 42 of those 51: 40 pass, 2 fail.
+      The zone choice changes the slate (window simulation) (npm run check:window)
+      Games are separated from each other (npm run check:separation)
+    The two failures need what only a runner has (checked by running each alone): check:separation exits at page.goto ERR_CONNECTION_REFUSED http://localhost:8080 (no app server here), and check:window reports 'fetch failed' for 2026-11-27 and 2026-11-28 (no route to the source from here). Neither is shown to pass; the verify run on the fixing commit is what reads them.
+    Not run here: 9 steps (multi-line steps, the LIVE and browser steps, Chromium).
