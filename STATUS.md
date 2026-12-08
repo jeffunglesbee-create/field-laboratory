@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `51fbbde` at "The mutate scripts break a copy, never the tracked tree" — 22 of 121 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 48166389366](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48166389366)
+**FAILURE** on `2636ddb` at "The mutate scripts break a copy, never the tracked tree" — 22 of 121 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 48169232213](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48169232213)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `ea9f671` — failing step unknown: the run's steps could not be read — [run 48168887666](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48168887666)
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `6d92487` — failing step unknown: the run's steps could not be read — [run 48171514617](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48171514617)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `bf1146e` — behind newest deployable `51fbbde` (deploy not landed) |
+| Cloudflare Workers | live | `bf1146e` — behind newest deployable `2636ddb` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

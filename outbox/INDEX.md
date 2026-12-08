@@ -12,6 +12,17 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6d92487` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48169232213 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-20261208T215205Z.json](nba-client-path-20261208T215205Z.json) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-20261208T215205Z.txt](nba-client-path-20261208T215205Z.txt) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-rehearsal-clean-20261208T214947Z.json](nba-client-path-rehearsal-clean-20261208T214947Z.json) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-rehearsal-clean-20261208T214947Z.txt](nba-client-path-rehearsal-clean-20261208T214947Z.txt) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-rehearsal-tampered-20261208T215104Z.json](nba-client-path-rehearsal-tampered-20261208T215104Z.json) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2d71a74` | 2026-12-08 | [nba-client-path-rehearsal-tampered-20261208T215104Z.txt](nba-client-path-rehearsal-tampered-20261208T215104Z.txt) | probe: the NBA client path read through the deployed page, run 48169230077 |
+| `2636ddb` | 2026-12-08 | [nba-client-path-commit-step-test-rehearsal-2026-12-08.txt](nba-client-path-commit-step-test-rehearsal-2026-12-08.txt) | proof: a rehearsal of the live path for the NBA client path probe, and page reloads |
+| `2636ddb` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | proof: a rehearsal of the live path for the NBA client path probe, and page reloads |
+| `2636ddb` | 2026-12-08 | [nba-client-path-probe-mutation-rehearsal-2026-12-08.txt](nba-client-path-probe-mutation-rehearsal-2026-12-08.txt) | proof: a rehearsal of the live path for the NBA client path probe, and page reloads |
+| `2636ddb` | 2026-12-08 | [nba-client-path-probe-selftest-rehearsal-2026-12-08.txt](nba-client-path-probe-selftest-rehearsal-2026-12-08.txt) | proof: a rehearsal of the live path for the NBA client path probe, and page reloads |
 | `ea9f671` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48166389366 |
 | `6d8b1e1` | 2026-12-08 | [nba-client-path-20261208T213514Z.json](nba-client-path-20261208T213514Z.json) | probe: the NBA client path read through the deployed page, run 48166392877 |
 | `6d8b1e1` | 2026-12-08 | [nba-client-path-20261208T213514Z.txt](nba-client-path-20261208T213514Z.txt) | probe: the NBA client path read through the deployed page, run 48166392877 |
