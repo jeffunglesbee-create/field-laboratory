@@ -1,0 +1,9 @@
+COVERAGE  1 text read (src/legacy/field.js: 2413099 chars, 43430 lines, 11665 comments by the lexer), outputs compared against the lexer: the state machine of check-js-var-tokens.mjs on the whole text (P1) and the two regexes of check-v2-section-labels.mjs on the FIELD_V2_SOURCES block (P3); smoke.js's two copies are shown TEXTUALLY equal to the machine (P2), not run; scanner module /home/user/jubilant-bassoon/scripts/lib/js-comments.mjs
+P1 check-js-var-tokens state machine vs the lexer:
+   field.js: length equal; code blanked or altered by the reader: 359 chars on 2 line(s); comment text the reader kept: 45257 chars on 773 line(s)
+   first lines with code blanked: 1337, 6010
+   first lines with comment text kept: 895, 896, 897, 898, 899, 900, 910, 911, 912, 913, 914, 915
+P2 smoke.js copies: blankComments body equals check-js-var-tokens body: true; blank body equals: true (sizes 761, 761, 761)
+P3 FIELD_V2_SOURCES block: 1769 chars, 26 lines; old rule leaves 682 chars and 23 keys; lexer leaves 699 chars and 23 keys; keys only the old rule sees: []; keys only the lexer sees: []
+   the lexer finds 17 comment(s) in the block: // // // // // // // // // // // // // // // // //; "*/" occurrences in the block: 0; "/*" occurrences: 0
+   old and lexer outputs equal after collapsing whitespace: true

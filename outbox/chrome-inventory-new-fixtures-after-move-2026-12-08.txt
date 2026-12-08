@@ -1,0 +1,7 @@
+OK      number then division, with a // inside a string: want ["// c"] | espree ["// c"] | scanner ["// c"]
+OK      a comment after an inner template, inside the outer substitution: want ["/* c1 */","// c2"] | espree ["/* c1 */","// c2"] | scanner ["/* c1 */","// c2"]
+OK      a hashbang line holding a quote: want ["// c"] | espree ["// c"] | scanner ["// c"]
+OK      a { after => is a block: want ["// c"] | espree ["// c"] | scanner ["// c"]
+OK      a { after ; is a block: want ["// c"] | espree ["// c"] | scanner ["// c"]
+OK      a { after { is a block: want ["// c"] | espree ["// c"] | scanner ["// c"]
+PASS  6 of 6 fixtures are valid JavaScript and mean what they claim

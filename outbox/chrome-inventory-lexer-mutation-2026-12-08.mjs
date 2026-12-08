@@ -1,6 +1,12 @@
 #!/usr/bin/env node
-// RULE 90 HARNESS for jubilant-bassoon's scripts/check-chrome-inventory.mjs (the comment scanner, its page
-// router, its self-test and its live-run guards).
+// RULE 90 HARNESS for jubilant-bassoon's scripts/check-chrome-inventory.mjs (its page router, its self-test and its
+// live-run guards) and, since 2026-12-08 (Task 6 of docs/CC-CMD-2026-12-08-chrome-inventory-comment-scanner.md),
+// for scripts/lib/js-comments.mjs, where the comment scanner itself now lives. The scanner was MOVED, not rewritten:
+// the mutation list below is the list that was run against the single file, unchanged. What changed is the
+// harness's reading of it: each row's anchor must occur exactly once in exactly ONE of the two files (a row whose
+// anchor is in neither, in both, or twice aborts the run), that file is the one mutated in its copy, and the oracle
+// is pointed at the copy of the scanner module. A copy directory holds both files, the untouched one included,
+// because the script imports `./lib/js-comments.mjs` relative to itself.
 //
 // "An assertion is not trusted until it has failed on purpose." Every row below breaks ONE thing the scanner
 // is supposed to get right, in a COPY of the script, and then asks the instruments that are meant to notice:
@@ -50,10 +56,13 @@ const anchorsOnly = args.includes('--anchors-only')
 const here = dirname(fileURLToPath(import.meta.url))
 const oracle = join(here, 'chrome-inventory-lexer-oracle-2026-12-08.mjs')
 const target = join(client, 'scripts/check-chrome-inventory.mjs')
+const targetLib = join(client, 'scripts/lib/js-comments.mjs')
 const original = readFileSync(target, 'utf8')
+const originalLib = readFileSync(targetLib, 'utf8')
 const R = String.raw
 const harnessSha = createHash('sha256').update(readFileSync(fileURLToPath(import.meta.url))).digest('hex').slice(0, 16)
 const scriptSha = createHash('sha256').update(original).digest('hex').slice(0, 16)
+const libSha = createHash('sha256').update(originalLib).digest('hex').slice(0, 16)
 
 // ── the self-test labels, by the fragment that identifies each ──────────────
 const L = {
@@ -170,7 +179,7 @@ async function selfTest(file) {
   const summary = /^(PASS|FAIL)  chrome inventory self-test: \d+ failing/m.test(r.text)
   return { exit: r.exit, timedOut: r.timedOut, fails, passes, summary, text: r.text }
 }
-async function oracleRun(file) {
+async function oracleRun(file) {                      // `file` is a copy of the scanner module (scripts/lib/js-comments.mjs)
   const r = await exec(oracle, ['--client', client, '--module', file], client, 300000)
   const m = r.text.match(/mismatches (\d+)/)
   return { exit: r.exit, timedOut: r.timedOut, mismatches: m ? +m[1] : null, compared: (r.text.match(/compared (\d+) texts of (\d+)/) || []).slice(1).join(' of '), text: r.text }
@@ -191,13 +200,13 @@ let rows = [], base = null, baseOracle = null
 function finish(code) {
   if (out) {
     writeFileSync(`${out}.txt`, lines.join('\n') + '\n')
-    writeFileSync(`${out}.json`, JSON.stringify({ code, harnessSha256_16: harnessSha, scriptSha256_16: scriptSha, rows, baseline: { selfTestPass: base?.passes, oracle: baseOracle?.compared, oracleMismatches: baseOracle?.mismatches } }, null, 2) + '\n')
+    writeFileSync(`${out}.json`, JSON.stringify({ code, harnessSha256_16: harnessSha, scriptSha256_16: scriptSha, scannerModuleSha256_16: libSha, rows, baseline: { selfTestPass: base?.passes, oracle: baseOracle?.compared, oracleMismatches: baseOracle?.mismatches } }, null, 2) + '\n')
   }
   process.exit(code)
 }
 
 const list = only ? MUTANTS.filter(m => only.has(m.id)) : MUTANTS
-say(`HARNESS  ${list.length} of ${MUTANTS.length} mutants selected; harness sha256 ${harnessSha}…; script under test sha256 ${scriptSha}…`)
+say(`HARNESS  ${list.length} of ${MUTANTS.length} mutants selected; harness sha256 ${harnessSha}…; script under test sha256 ${scriptSha}…; scanner module sha256 ${libSha}…`)
 
 // ── anchors first: every one unique and applied, and every mutated copy must parse ──
 const ids = new Set()
@@ -206,25 +215,31 @@ for (const m of MUTANTS) {
   if (ids.has(m.id)) { problems++; say(`ANCHOR  ${m.id}: duplicate id`) }
   ids.add(m.id)
 }
+const IN_SCRIPT = 'check-chrome-inventory.mjs', IN_LIB = 'lib/js-comments.mjs'
 for (const m of list) {
-  const n = occurrences(original, m.anchor)
+  const nScript = occurrences(original, m.anchor), nLib = occurrences(originalLib, m.anchor)
   const changed = m.anchor !== m.repl
-  if (n !== 1 || !changed) { problems++; say(`ANCHOR  ${m.id} ${m.name}: found ${n} time(s), changes the text: ${changed}`); continue }
-  const dir = join(tmp, m.id); mkdirSync(dir, { recursive: true })
-  const file = join(dir, 'check-chrome-inventory.mjs')
-  const mutated = original.replace(m.anchor, () => m.repl)
-  if (mutated === original) { problems++; say(`ANCHOR  ${m.id}: the mutated copy is byte-identical to the original`); continue }
-  writeFileSync(file, mutated)
+  // exactly once in exactly one of the two files, and the text changes
+  if (nScript + nLib !== 1 || !changed) { problems++; say(`ANCHOR  ${m.id} ${m.name}: found ${nScript} time(s) in the script and ${nLib} in the scanner module (exactly 1 in total is required), changes the text: ${changed}`); continue }
+  m.in = nScript === 1 ? 'script' : 'lib'
+  if (m.oracle === 'red' && m.in !== 'lib') { problems++; say(`ANCHOR  ${m.id}: declared oracle-red but the anchor is not in the scanner module, which is all the oracle reads`); continue }
+  const dir = join(tmp, m.id); mkdirSync(join(dir, 'lib'), { recursive: true })
+  const mutated = m.in === 'script' ? original.replace(m.anchor, () => m.repl) : originalLib.replace(m.anchor, () => m.repl)
+  if (mutated === (m.in === 'script' ? original : originalLib)) { problems++; say(`ANCHOR  ${m.id}: the mutated copy is byte-identical to the original`); continue }
+  // BOTH files go into the copy: the script imports ./lib/js-comments.mjs relative to itself
+  writeFileSync(join(dir, IN_SCRIPT), m.in === 'script' ? mutated : original)
+  writeFileSync(join(dir, IN_LIB), m.in === 'lib' ? mutated : originalLib)
+  const file = join(dir, m.in === 'script' ? IN_SCRIPT : IN_LIB)
   const chk = spawnSync(process.execPath, ['--check', file], { encoding: 'utf8' })
   if (chk.status !== 0) { problems++; say(`ANCHOR  ${m.id} ${m.name}: the mutated copy does not parse: ${String(chk.stderr).split('\n').find(l => /Error/.test(l)) || ''}`) }
 }
 if (problems) { say(`ABORT  ${problems} problem(s) in the mutation list; nothing was run`); finish(2) }
-say(`ANCHORS  each found exactly once, each changing the text, each mutated copy parsing: ${list.length} of ${list.length}`)
+say(`ANCHORS  each found exactly once in exactly one of the two files (${list.filter(m => m.in === 'lib').length} in the scanner module, ${list.filter(m => m.in === 'script').length} in the script), each changing the text, each mutated copy parsing: ${list.length} of ${list.length}`)
 if (anchorsOnly) finish(0)
 
 // ── baseline: the script as it is ───────────────────────────────────────────
 base = await selfTest(target)
-baseOracle = await oracleRun(target)
+baseOracle = await oracleRun(targetLib)
 const baseLive = {}
 for (const fx of Object.keys(FIXTURES)) baseLive[fx] = await live(target, fx, 'base')
 const baseLiveOk = Object.keys(FIXTURES).every(fx => meets(baseLive[fx], fx))
@@ -236,10 +251,12 @@ if (!(base.exit === 0 && base.fails.length === 0 && baseOracle.exit === 0 && bas
 
 // ── the mutants, in a small pool ────────────────────────────────────────────
 async function runOne(m) {
-  const file = join(tmp, m.id, 'check-chrome-inventory.mjs')
+  const file = join(tmp, m.id, IN_SCRIPT)
   const st = await selfTest(file)
-  const needOracle = m.oracle === 'red' || !m.live
-  const orc = needOracle ? await oracleRun(file) : { exit: null, mismatches: null, compared: 'not run (live-block mutant)', timedOut: false }
+  // the oracle reads only the scanner module's ranges, so it is run for the mutants that are IN the scanner module
+  const needOracle = m.in === 'lib' && (m.oracle === 'red' || !m.live)
+  const orc = needOracle ? await oracleRun(join(tmp, m.id, IN_LIB))
+    : { exit: null, mismatches: null, compared: m.in === 'lib' ? 'not run (live-block mutant)' : 'not run (the mutant is outside the scanner module)', timedOut: false }
   const lv = {}
   if (m.live) for (const fx of m.live) { const r = await live(file, fx, m.id); lv[fx] = { red: !meets(r, fx), exit: r.exit } }
   const crashed = st.exit !== 0 && !st.summary                // the self-test died before its summary line

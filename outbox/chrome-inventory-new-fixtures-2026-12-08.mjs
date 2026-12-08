@@ -13,7 +13,7 @@ import { resolve, join } from 'node:path'
 const argv = process.argv.slice(2)
 const opt = (k, d) => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : d }
 const client = resolve(opt('--client', '/home/user/jubilant-bassoon'))
-const mod = resolve(opt('--module', join(client, 'scripts/check-chrome-inventory.mjs')))
+const mod = resolve(opt('--module', join(client, 'scripts/lib/js-comments.mjs')))
 const espree = createRequire(join(client, 'package.json'))('espree')
 const { jsCommentRanges } = await import(pathToFileURL(mod).href)
 

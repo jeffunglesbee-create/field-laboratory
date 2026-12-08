@@ -1,0 +1,9 @@
+COVERAGE  1 text read (src/legacy/field.js: 2413099 chars, 43430 lines); the state machine of check-js-var-tokens.mjs run over every character of it; the state at the start of 43430 of 43430 lines recorded
+lines that start inside a quote-delimited (not template) string: 1829 of 43430, in 22 stretch(es)
+   first stretches: 884-888, 906-971, 973-980, 982-1337, 1507-1518, 1607-1913, 2558, 4102-4122
+line 1337: starts in state str "\""; inside a stretch of misread line starts: 982-1337; text: nbc:       ["NBC",           "https://www.nbc.com/sports",            
+line 6010: starts in state str "\""; inside a stretch of misread line starts: 5631-6010; text: fox:        "foxsports://",     // Fox Sports app (FIFA World Cup, NFL
+first loss of phase: the stretch 884-888 follows line 883:
+   883: const showEsc = (c.show || '').replace(/'/g, "\\'");
+   strings the machine opened on that line: ' at column 31; ' at column 44; " at column 53
+   the line holds the regex literal /'/ at column 43; the machine opened a string at its apostrophe (column 44) because it cannot tell a regex from a string

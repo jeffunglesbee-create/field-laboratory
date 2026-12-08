@@ -1,0 +1,27 @@
+{
+  "compared": 1380,
+  "unparseable": [],
+  "candidates": 1381,
+  "htmlFiles": 7,
+  "scriptBlocks": 6,
+  "comments": 97438,
+  "megabytes": 28.79,
+  "mismatches": [],
+  "byOracle": {
+    "espree-module": 1378,
+    "babel-ts": 2
+  },
+  "byExt": {
+    ".js": 193,
+    ".mjs": 1158,
+    ".cjs": 25,
+    ".ts": 2,
+    ".jsx": 2
+  },
+  "roots": [
+    "/home/user/jubilant-bassoon",
+    "/home/user/field-relay-nba",
+    "/home/user/field-laboratory"
+  ],
+  "ok": true
+}

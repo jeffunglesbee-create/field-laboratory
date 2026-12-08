@@ -1,5 +1,7 @@
 #!/usr/bin/env node
-// PARITY ORACLE for the comment scanner in jubilant-bassoon's scripts/check-chrome-inventory.mjs.
+// PARITY ORACLE for the comment scanner in jubilant-bassoon's scripts/lib/js-comments.mjs (written in
+// scripts/check-chrome-inventory.mjs and moved out of it on 2026-12-08, Task 6 of
+// docs/CC-CMD-2026-12-08-chrome-inventory-comment-scanner.md; the code was moved, not rewritten).
 //
 // THE CLAIM UNDER TEST. The scanner finds every comment in a piece of JavaScript by lexing it, and the one
 // thing the characters alone cannot decide is whether a `/` divides or opens a regular expression. The scanner
@@ -17,7 +19,7 @@
 //
 // usage: node chrome-inventory-lexer-oracle-2026-12-08.mjs [--client DIR] [--module FILE] [--roots A,B,C] [--out PREFIX]
 //   --client  the jubilant-bassoon checkout (default /home/user/jubilant-bassoon)
-//   --module  the scanner module to test (default <client>/scripts/check-chrome-inventory.mjs); the mutation
+//   --module  the scanner module to test (default <client>/scripts/lib/js-comments.mjs); the mutation
 //             harness points this at mutated copies
 //   --roots   comma-separated directories to walk (default: the client, field-relay-nba, field-laboratory)
 //   --out     write <PREFIX>.txt and <PREFIX>.json
@@ -165,7 +167,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const args = process.argv.slice(2)
   const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d }
   const client = resolve(opt('--client', '/home/user/jubilant-bassoon'))
-  const modulePath = resolve(opt('--module', join(client, 'scripts/check-chrome-inventory.mjs')))
+  const modulePath = resolve(opt('--module', join(client, 'scripts/lib/js-comments.mjs')))
   const roots = (opt('--roots', `${client},/home/user/field-relay-nba,/home/user/field-laboratory`)).split(',').map(r => resolve(r))
   const out = opt('--out', '')
 
