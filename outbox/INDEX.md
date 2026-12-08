@@ -12,6 +12,37 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `ea9f671` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48166389366 |
+| `6d8b1e1` | 2026-12-08 | [nba-client-path-20261208T213514Z.json](nba-client-path-20261208T213514Z.json) | probe: the NBA client path read through the deployed page, run 48166392877 |
+| `6d8b1e1` | 2026-12-08 | [nba-client-path-20261208T213514Z.txt](nba-client-path-20261208T213514Z.txt) | probe: the NBA client path read through the deployed page, run 48166392877 |
+| `51fbbde` | 2026-12-08 | [nba-client-path-commit-step-test-2026-12-08.txt](nba-client-path-commit-step-test-2026-12-08.txt) | proof: the NBA client path read through the deployed page, probe and 28-mutation harness |
+| `51fbbde` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | proof: the NBA client path read through the deployed page, probe and 28-mutation harness |
+| `51fbbde` | 2026-12-08 | [nba-client-path-probe-mutation-2026-12-08.txt](nba-client-path-probe-mutation-2026-12-08.txt) | proof: the NBA client path read through the deployed page, probe and 28-mutation harness |
+| `51fbbde` | 2026-12-08 | [nba-client-path-probe-selftest-2026-12-08.txt](nba-client-path-probe-selftest-2026-12-08.txt) | proof: the NBA client path read through the deployed page, probe and 28-mutation harness |
+| `f6956ec` | 2026-12-08 | [ratchet-scratch-tree-demo-2026-12-08.sh](ratchet-scratch-tree-demo-2026-12-08.sh) | proof: a gitignored mutation scratch tree in the relay's src/ makes the client's pre-push ratchet refuse |
+| `f6956ec` | 2026-12-08 | [ratchet-scratch-tree-demo-2026-12-08.txt](ratchet-scratch-tree-demo-2026-12-08.txt) | proof: a gitignored mutation scratch tree in the relay's src/ makes the client's pre-push ratchet refuse |
+| `f6956ec` | 2026-12-08 | [ratchet-scratch-tree-demo-selftest-2026-12-08.txt](ratchet-scratch-tree-demo-selftest-2026-12-08.txt) | proof: a gitignored mutation scratch tree in the relay's src/ makes the client's pre-push ratchet refuse |
+| `6a6a923` | 2026-12-08 | [nba-suffix-names-mutation-2026-12-08.json](nba-suffix-names-mutation-2026-12-08.json) | proof: the NBA suffix-name fix, 21 mutations of the client page, and the after-probe |
+| `6a6a923` | 2026-12-08 | [nba-suffix-names-mutation-2026-12-08.mjs](nba-suffix-names-mutation-2026-12-08.mjs) | proof: the NBA suffix-name fix, 21 mutations of the client page, and the after-probe |
+| `6a6a923` | 2026-12-08 | [nba-suffix-names-mutation-2026-12-08.txt](nba-suffix-names-mutation-2026-12-08.txt) | proof: the NBA suffix-name fix, 21 mutations of the client page, and the after-probe |
+| `6a6a923` | 2026-12-08 | [nba-suffix-names-mutation-selftest-2026-12-08.txt](nba-suffix-names-mutation-selftest-2026-12-08.txt) | proof: the NBA suffix-name fix, 21 mutations of the client page, and the after-probe |
+| `6a6a923` | 2026-12-08 | [nba-suffix-names-probe-after-2026-12-08.txt](nba-suffix-names-probe-after-2026-12-08.txt) | proof: the NBA suffix-name fix, 21 mutations of the client page, and the after-probe |
+| `a1f2f7b` | 2026-12-08 | [nba-suffix-names-probe-2026-12-08.mjs](nba-suffix-names-probe-2026-12-08.mjs) | outbox: probe of how the NBA builders take a player's last name, with the result before any client change |
+| `a1f2f7b` | 2026-12-08 | [nba-suffix-names-probe-before-2026-12-08.txt](nba-suffix-names-probe-before-2026-12-08.txt) | outbox: probe of how the NBA builders take a player's last name, with the result before any client change |
+| `e818de8` | 2026-12-08 | [nba-live-log-fixtures-2026-12-08.mjs](nba-live-log-fixtures-2026-12-08.mjs) | outbox: generator for the NBA live-log fixtures that field-relay-nba's check 19 is pinned to |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-mutation-2026-12-08.mjs](chrome-inventory-lexer-mutation-2026-12-08.mjs) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-mutation-first-run-2026-12-08.json](chrome-inventory-lexer-mutation-first-run-2026-12-08.json) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-mutation-first-run-2026-12-08.txt](chrome-inventory-lexer-mutation-first-run-2026-12-08.txt) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-mutation-result-2026-12-08.json](chrome-inventory-lexer-mutation-result-2026-12-08.json) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-mutation-result-2026-12-08.txt](chrome-inventory-lexer-mutation-result-2026-12-08.txt) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-oracle-2026-12-08.mjs](chrome-inventory-lexer-oracle-2026-12-08.mjs) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-oracle-result-2026-12-08.json](chrome-inventory-lexer-oracle-result-2026-12-08.json) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-lexer-oracle-result-2026-12-08.txt](chrome-inventory-lexer-oracle-result-2026-12-08.txt) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-new-fixtures-2026-12-08.mjs](chrome-inventory-new-fixtures-2026-12-08.mjs) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-new-fixtures-2026-12-08.txt](chrome-inventory-new-fixtures-2026-12-08.txt) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-old-swallow-2026-12-08.mjs](chrome-inventory-old-swallow-2026-12-08.mjs) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `2474be3` | 2026-12-08 | [chrome-inventory-old-swallow-2026-12-08.txt](chrome-inventory-old-swallow-2026-12-08.txt) | proof: the chrome inventory's comment scanner, checked against two parsers and broken on purpose 52 ways |
+| `087dade` | 2026-12-08 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-08T19:03 [skip ci] |
 | `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.json](fable-crash-scan-2026-12-08.json) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
 | `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.mjs](fable-crash-scan-2026-12-08.mjs) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
 | `b17c118` | 2026-12-08 | [fable-crash-scan-2026-12-08.txt](fable-crash-scan-2026-12-08.txt) | docs: scan verify, live-check and deploy since 2026-11-15 for the Fable crash: no occurrence missing from the CC-CMD |
