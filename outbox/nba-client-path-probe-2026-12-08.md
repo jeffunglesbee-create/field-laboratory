@@ -179,3 +179,42 @@ What the re-run must show (declared before it ran):
 1. clean rehearsal: PASS, exit 0; both patched games judged in each compound prompt; `[FOUL TROUBLE]` printed for the period-2 game and not for the period-4 game; `printed:` lines present for every judged block.
 2. tampered rehearsal: `rehearsal expected FAIL on the printed leaders' points only, observed FAIL (failing checks: leader-…): MET`, exit 0, and `leaders-line`, `foul-line`, `officials-line` not among the failing checks.
 3. live watch (no game in play yet): NOT JUDGED, exit 0.
+
+## Result of the re-run, 2026-12-08, 22:17Z: run 48173840514, success
+
+Run 48173840514 (workflow commit `9765242f`, 22:12:37Z to 22:17:10Z) ended `success`; its evidence landed as `4d87f2fb`. On the runner: self-test 62 of 62, mutation 56 of 56 and the commit-step test green (step 6), the
+rehearsal step green (clean exit 0, tampered exit 0), the live watch step green (NOT JUDGED), "Fail when the probe or its rehearsal was not green" skipped. Against the three expectations declared above before the run:
+
+| declared | observed (file) |
+|---|---|
+| 1 clean rehearsal PASS, both patched games judged, `[FOUL TROUBLE]` for the period-2 game only, `printed:` lines present | `nba-client-path-rehearsal-clean-20261208T221449Z.txt`: `verdict: REHEARSAL PASS — 2 judged game block(s) passed`; `rehearsal expected PASS, observed PASS (failing checks: none): MET`. ATL at BOS (period 2, 5:30): `[LEADERS] Adebayo 20pts/1reb/1ast (MIA) · Haliburton 33pts/3reb/4ast (IND)`, `[FOUL TROUBLE] Zubac 3 fouls (IND) · Nembhard 3 fouls (IND) · Nesmith 3 fouls (IND)`, `[OFFICIALS] Goble/Lane/Twardoski`, 18 checks ok. MEM at SA (period 4, 2:10): leaders and officials printed, `foul-line` ok with no `[FOUL TROUBLE]` line (the read has no starter at 4 fouls) |
+| 2 tampered rehearsal MET on the leaders' points only, exit 0 | `nba-client-path-rehearsal-tampered-20261208T221605Z.txt`: `rehearsal expected FAIL on the printed leaders' points only, observed FAIL (failing checks: leader-IND, leader-MIA): MET`. `FAIL leader-MIA: printed Adebayo 20pts, the read's top scorer for MIA: Bam Adebayo 21`; `FAIL leader-IND: printed Haliburton 33pts, the read's top scorer for IND: Tyrese Haliburton 34`; every other check `ok` |
+| 3 live watch NOT JUDGED, exit 0 | `nba-client-path-20261208T221706Z.txt`: `NOT JUDGED — no NBA game was in play on the board in any sample`; both NBA games `SKIPPED ... board state pre` |
+
+So the instrument gives PASS on a prompt the page built and FAIL, for the right reason and only that reason, when the leaders' points it is judged against differ by one. Premises P6 and P7 (above) were not refuted:
+the refuting reading was a clean rehearsal that does not PASS, and it PASSed. P5 (a relay-held brief ends the client's compound path) is still a reading of source, not a measurement.
+
+Measured from the page, not read from the source: the compound prompt's NBA block as the page printed it (JSON `nbaBlocks[].body`, indentation kept, first block of the clean run):
+
+```
+"  [LEAGUE: NBA]"
+"  Start: Tue, Dec 8, 4:13 PM ET"
+"  [WHEN: tonight]"
+"Live: Hawks lead Celtics (52–47 Q2 5:30)"
+"  Network: Prime Video"
+"[LEADERS] Adebayo 20pts/1reb/1ast (MIA) · Haliburton 33pts/3reb/4ast (IND)"
+"  [FOUL TROUBLE] Zubac 3 fouls (IND) · Nembhard 3 fouls (IND) · Nesmith 3 fouls (IND)"
+"  [OFFICIALS] Goble/Lane/Twardoski"
+"  [COACH: Hawks — Quin Snyder; Celtics — Joe Mazzulla]"
+""
+```
+
+`[LEADERS]` is at column 0, and so are `Live:` and `[WCF CHAMPION]` in the other block: column-0 lines inside a game's block are ordinary in the page's prompt, which is what the old block rule could not read.
+(The stubbed games carry the stub's own score, start time and board state; only the box-score lines come from the fixture.)
+
+The 404s that every earlier log showed 20 of: 144 console errors in each rehearsal and 99 in the live watch, of which the probe records the first 20. Those 20 are all `GET https://field-relay-nba.jeffunglesbee.workers.dev/fifa-rankings/<club>`
+(PSG, Port Vale, Wrexham, Bayern, Millwall, ...); the 124 and 79 beyond the cap are not named. `src/legacy/field.js` `fetchTeamRank` (about line 23925) documents that answer: the relay's not-found body for a club is an HTTP 404 that the client
+treats as definitive and caches for 7 days, and a fresh runner context has no cache, so it asks once per team per load. The NBA path is not in it.
+
+Covered by this result: the page's own code turns a restated real ESPN summary into `[LEADERS]`, `[FOUL TROUBLE]` and `[OFFICIALS]` lines, and the judge reads them. Not covered: a real game in play. The relay's route has been measured in play
+(`nba-espn-box-probe`), the page's reading of it has not. Tonight's dispatches of this workflow are that measurement; each commits `outbox/nba-client-path-<UTC>.txt` ending in its coverage line.
