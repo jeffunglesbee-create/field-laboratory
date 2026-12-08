@@ -1,0 +1,101 @@
+# NBA ESPN box-score probe, finals, 20261208T154303Z
+relay https://field-relay-nba.jeffunglesbee.workers.dev; today (ET) 2026-12-08; 30 days back plus tomorrow; up to 30 newest finals plus up to 4 overtime finals; 1200 ms between summary reads
+command: node outbox/nba-espn-box-probe-2026-12-08.mjs --mode finals --days 30 --summaries 30 --ot 4 --gap-ms 1200
+runner: https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48096891376 sha af9827dd12dc1fa3646be1608ca9964391df7193; node v22.23.5
+
+## /v2/games?sport=nba, one read per date
+2026-11-09 status 200 games 8, with espnEventId 8, id matches 8, final 8, overtime 0, source espn-wc
+2026-11-10 status 200 games 6, with espnEventId 6, id matches 6, final 6, overtime 0, source espn-wc
+2026-11-11 status 200 games 10, with espnEventId 10, id matches 10, final 10, overtime 0, source espn-wc
+2026-11-12 status 200 games 4, with espnEventId 4, id matches 4, final 4, overtime 1, source espn-wc
+2026-11-13 status 200 games 9, with espnEventId 9, id matches 9, final 9, overtime 1, source espn-wc
+2026-11-14 status 200 games 5, with espnEventId 5, id matches 5, final 5, overtime 0, source espn-wc
+2026-11-15 status 200 games 9, with espnEventId 9, id matches 9, final 9, overtime 1, source espn-wc
+2026-11-16 status 200 games 8, with espnEventId 8, id matches 8, final 8, overtime 0, source espn-wc
+2026-11-17 status 200 games 5, with espnEventId 5, id matches 5, final 5, overtime 1, source espn-wc
+2026-11-18 status 200 games 12, with espnEventId 12, id matches 12, final 12, overtime 0, source espn-wc
+2026-11-19 status 200 games 4, with espnEventId 4, id matches 4, final 4, overtime 0, source espn-wc
+2026-11-20 status 200 games 9, with espnEventId 9, id matches 9, final 9, overtime 0, source espn-wc
+2026-11-21 status 200 games 6, with espnEventId 6, id matches 6, final 6, overtime 0, source espn-wc
+2026-11-22 status 200 games 7, with espnEventId 7, id matches 7, final 7, overtime 1, source espn-wc
+2026-11-23 status 200 games 10, with espnEventId 10, id matches 10, final 10, overtime 1, source espn-wc
+2026-11-24 status 200 games 3, with espnEventId 3, id matches 3, final 3, overtime 0, source espn-wc
+2026-11-25 status 200 games 9, with espnEventId 9, id matches 9, final 9, overtime 0, source espn-wc
+2026-11-26 status 200 games 0, with espnEventId 0, id matches 0, final 0, overtime 0, source espn-wc
+2026-11-27 status 200 games 11, with espnEventId 11, id matches 11, final 11, overtime 0, source espn-wc
+2026-11-28 status 200 games 5, with espnEventId 5, id matches 5, final 5, overtime 0, source espn-wc
+2026-11-29 status 200 games 10, with espnEventId 10, id matches 10, final 10, overtime 0, source espn-wc
+2026-11-30 status 200 games 7, with espnEventId 7, id matches 7, final 7, overtime 0, source espn-wc
+2026-12-01 status 200 games 8, with espnEventId 8, id matches 8, final 8, overtime 0, source espn-wc
+2026-12-02 status 200 games 11, with espnEventId 11, id matches 11, final 11, overtime 0, source espn-wc
+2026-12-03 status 200 games 3, with espnEventId 3, id matches 3, final 3, overtime 0, source espn-wc
+2026-12-04 status 200 games 2, with espnEventId 2, id matches 2, final 2, overtime 0, source espn-wc
+2026-12-05 status 200 games 2, with espnEventId 2, id matches 2, final 2, overtime 0, source espn-wc
+2026-12-06 status 200 games 7, with espnEventId 7, id matches 7, final 7, overtime 0, source espn-wc
+2026-12-07 status 200 games 4, with espnEventId 4, id matches 4, final 4, overtime 0, source espn-wc
+2026-12-08 status 200 games 2, with espnEventId 2, id matches 2, final 0, overtime 0, source espn-wc
+2026-12-09 status 200 games 0, with espnEventId 0, id matches 0, final 0, overtime 0, source espn-wc
+
+## /espn-summary/sports/basketball/nba/summary, 34 reads (newest 30 of 194 finals, plus 4 older overtime finals)
+2026-12-07 BKN @CHI  401937105 status 200  440839 B   134 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 118/118/118,91/91/91 minDev 1,-1 subs 66 replay match order-violations 0 officials 3 | flags []
+2026-12-07 GS  @NO   401937106 status 200  529506 B   201 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 120/120/120,119/119/119 minDev 0,-1 subs 87 replay DIFF order-violations 0 officials 3 | flags []
+2026-12-07 CHA @TOR  401937104 status 200  514432 B   135 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 111/111/111,117/117/117 minDev -1,-1 subs 77 replay match order-violations 0 officials 3 | flags []
+2026-12-07 MIA @IND  401937103 status 200  457095 B   132 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 110/110/110,138/138/138 minDev 0,-2 subs 70 replay match order-violations 0 officials 3 | flags []
+2026-12-06 SAC @DEN  401937102 status 200  454776 B   127 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 102/102/102,115/115/115 minDev 1,0 subs 51 replay match order-violations 0 officials 3 | flags []
+2026-12-06 LAC @MIN  401937100 status 200  479326 B   130 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 104/104/104,105/105/105 minDev 0,-1 subs 60 replay match order-violations 0 officials 3 | flags []
+2026-12-06 LAL @OKC  401937101 status 200  484509 B   125 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 117/117/117,113/113/113 minDev 0,0 subs 70 replay DIFF order-violations 0 officials 3 | flags []
+2026-12-06 ORL @CLE  401937098 status 200  444343 B   133 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 118/118/118,105/105/105 minDev 0,-1 subs 66 replay match order-violations 0 officials 3 | flags []
+2026-12-06 WSH @NY   401937099 status 200  466350 B   138 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 115/115/115,112/112/112 minDev 0,0 subs 69 replay match order-violations 0 officials 3 | flags []
+2026-12-06 MIL @UTAH 401937097 status 200  463800 B   125 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 109/109/109,136/136/136 minDev 1,1 subs 64 replay match order-violations 0 officials 3 | flags []
+2026-12-06 PHX @HOU  401937096 status 200  439613 B   116 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 110/110/110,121/121/121 minDev 1,1 subs 58 replay match order-violations 0 officials 3 | flags []
+2026-12-05 MEM @POR  401909453 status 200  460364 B   128 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 102/102/102,88/88/88 minDev 2,-2 subs 81 replay match order-violations 0 officials 3 | flags []
+2026-12-05 BOS @DET  401909452 status 200  440875 B   145 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 117/117/117,103/103/103 minDev 1,1 subs 78 replay match order-violations 0 officials 3 | flags []
+2026-12-04 SA  @DAL  401909451 status 200  451725 B   134 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 129/129/129,122/122/122 minDev 0,-1 subs 66 replay match order-violations 0 officials 3 | flags []
+2026-12-04 PHI @ATL  401909450 status 200  454119 B   116 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 98/98/98,107/107/107 minDev 1,0 subs 48 replay match order-violations 0 officials 3 | flags []
+2026-12-03 UTAH@POR  401910089 status 200  466857 B   105 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 109/109/109,118/118/118 minDev -1,2 subs 67 replay match order-violations 0 officials 3 | flags []
+2026-12-03 CLE @CHI  401910087 status 200  495188 B   123 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 116/116/116,104/104/104 minDev 1,1 subs 80 replay match order-violations 0 officials 3 | flags []
+2026-12-03 WSH @MIA  401910086 status 200  503480 B   127 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 121/121/121,125/125/125 minDev 0,-1 subs 65 replay DIFF order-violations 5 officials 3 | flags []
+2026-12-02 MIN @LAC  401910084 status 200  507382 B   127 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 124/124/124,122/122/122 minDev 0,0 subs 58 replay match order-violations 0 officials 3 | flags []
+2026-12-02 SAC @PHX  401910083 status 200  425507 B   196 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 101/101/101,116/116/116 minDev 0,-2 subs 65 replay match order-violations 0 officials 3 | flags []
+2026-12-02 ORL @DAL  401910079 status 200  441884 B   196 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 104/104/104,96/96/96 minDev 0,0 subs 65 replay match order-violations 0 officials 3 | flags []
+2026-12-02 NY  @MIL  401910080 status 200  428631 B   125 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 103/103/103,114/114/114 minDev 0,-1 subs 55 replay match order-violations 0 officials 3 | flags []
+2026-12-02 LAL @NO   401910081 status 200  520254 B   176 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 129/129/129,123/123/123 minDev -1,1 subs 54 replay match order-violations 0 officials 3 | flags []
+2026-12-02 BKN @OKC  401910082 status 200  481769 B   130 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 119/119/119,111/111/111 minDev 0,0 subs 82 replay match order-violations 0 officials 3 | flags []
+2026-12-02 IND @ATL  401910085 status 200  427224 B   139 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 127/127/127,119/119/119 minDev -1,0 subs 59 replay DIFF order-violations 0 officials 3 | flags []
+2026-12-02 TOR @SA   401910088 status 200  488787 B   184 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 109/109/109,120/120/120 minDev 0,0 subs 68 replay match order-violations 0 officials 3 | flags []
+2026-12-02 CHA @BOS  401910078 status 200  447291 B   144 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 99/99/99,105/105/105 minDev 0,1 subs 94 replay match order-violations 0 officials 3 | flags []
+2026-12-02 MEM @DET  401910076 status 200  466616 B   112 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 89/89/89,97/97/97 minDev -2,0 subs 95 replay match order-violations 0 officials 3 | flags []
+2026-12-02 DEN @PHI  401910077 status 200  457275 B    85 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 103/103/103,119/119/119 minDev 0,-1 subs 60 replay match order-violations 0 officials 3 | flags []
+2026-12-01 MIN @POR  401910074 status 200  472041 B   132 ms ray BOS err - | state post OT 0 active 5,5 starters 5,5 pts 113/113/113,104/104/104 minDev 1,1 subs 58 replay match order-violations 0 officials 3 | flags []
+2026-11-23 PHX @NO   401910042 status 200  519519 B   142 ms ray BOS err - | state post OT 1 active 5,5 starters 5,5 pts 123/123/123,119/119/119 minDev 0,0 subs 61 replay match order-violations 0 officials 3 | flags []
+2026-11-22 DEN @CHI  401910032 status 200  490705 B   182 ms ray BOS err - | state post OT 1 active 5,5 starters 5,5 pts 151/151/151,145/145/145 minDev 1,0 subs 64 replay match order-violations 0 officials 3 | flags []
+2026-11-17 CHA @LAL  401910005 status 200  482544 B   128 ms ray BOS err - | state post OT 1 active 5,5 starters 5,5 pts 114/114/114,118/118/118 minDev 0,0 subs 86 replay match order-violations 0 officials 3 | flags []
+2026-11-15 NY  @TOR  401909990 status 200  518560 B   141 ms ray BOS err - | state post OT 1 active 5,5 starters 5,5 pts 112/112/112,108/108/108 minDev 0,1 subs 84 replay match order-violations 0 officials 3 | flags []
+
+## premises
+P1   HOLDS    196 of 196 rows  a /v2/games NBA row carries espnEventId (digits, a string) and id === 'espn:' + espnEventId
+P2   HOLDS    34 of 34 summaries requested  the summary route answers 200 with a readable box score to this runner
+P3   HOLDS    34 of 34 final games read  per-player PTS sum to the totals row and to the header score, both teams
+P3b  HOLDS    34 of 34 final games read  the header's quarter scores sum to the header score, both teams
+P4   HOLDS    34 of 34 final games read  the stats names array is the same fourteen names in the same order
+P5   HOLDS    34 of 34 final games read  five athletes per team have starter: true
+P6   HOLDS    34 of 34 final games read  five athletes per team have active: true in a final
+P7   REFUTED  33 of 34 final games read (first exceptions: 401910086)  no Substitution play is inconsistent with the lineup before it (participants read as [enters, leaves])
+P8   REFUTED  30 of 34 final games read (first exceptions: 401937106, 401937101, 401910086)  replaying the Substitution plays from the starters gives exactly the active set, both teams
+P9   HOLDS    34 of 34 final games read  a team's minutes sum to 240 + 25 per overtime period, within one minute per player counted
+P10  HOLDS    34 of 34 final games read  boxscore.players[0] is the away team
+P11  HOLDS    34 of 34 final games read  a final lists at least three officials, each with a position name
+
+## measured, not judged
+summary statuses: 200 x34
+summary bytes (decoded): min 425507, median 466616, max 529506; content-encoding as seen by this client: br x34; content-length present: 0 of 34
+summary read time ms: median 132, max 201; cf-cache-status: null x34; data centres: BOS x34
+stats names arrays: MIN,PTS,FG,3PT,FT,REB,AST,TO,STL,BLK,OREB,DREB,PF,+/- x68
+active per team: 5 x68; starters per team: 5 x68
+athletes listed per team: 13 x26, 12 x25, 14 x12, 15 x4, 11 x1; did-not-play per team: 2 x19, 3 x19, 0 x10, 1 x10, 4 x9, 5 x1; athletes with neither stats nor did-not-play: 0
+overtime periods per game: 0 x30, 1 x4; minutes deviation from 240+25*OT per team: 0 x32, 1 x17, -1 x13, -2 x4, 2 x2
+officials per game: 3 x34; positions: Referee x102
++/- values that are not an integer with optional sign: -
+Substitution plays per game: min 48, median 66, max 95; V2 response source: espn-wc x31
+
+coverage: 31 of 31 dates answered (30 days to 2026-12-08 plus tomorrow); 196 rows, 196 with espnEventId, 196 with id == 'espn:'+espnEventId; 194 finals in the window; 34 summaries requested (newest 30 plus 4 overtime), 34 answered 200, 34 read as a box score, 34 were finals with the replay compared; one runner, one reading per summary. NOT covered: a game in play (--mode live), other seasons, other sports, any browser outside a GitHub runner.
