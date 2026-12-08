@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0cd5f22` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48179812025 |
+| `e942358` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | fix: the NBA client path mutation script obeys the lab's mutate-copy gate |
+| `e942358` | 2026-12-08 | [nba-client-path-probe-mutate-copy-gate-2026-12-08.txt](nba-client-path-probe-mutate-copy-gate-2026-12-08.txt) | fix: the NBA client path mutation script obeys the lab's mutate-copy gate |
 | `a519169` | 2026-12-08 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48173828944 |
 | `7c88e9c` | 2026-12-08 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | proof: the NBA client path probe's rehearsal re-run on a runner, run 48173840514, success |
 | `4d87f2f` | 2026-12-08 | [nba-client-path-20261208T221706Z.json](nba-client-path-20261208T221706Z.json) | probe: the NBA client path read through the deployed page, run 48173840514 |
