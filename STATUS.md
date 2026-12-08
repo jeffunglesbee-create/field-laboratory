@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `98f50d9` — failing step unknown: the run's steps could not be read — [run 48095882938](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48095882938)
+`live-check` (post-deploy, against the deployed page): **running** on `821256e`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `1367dc5` — behind newest deployable `4f7917f` (deploy not landed) |
+| Cloudflare Workers | live | `98f50d9` — newest deployable `4f7917f` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
