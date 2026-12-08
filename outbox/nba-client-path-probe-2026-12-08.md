@@ -236,3 +236,16 @@ exit 1 as every other `mutate-*` script does. The script also now prints `56 of 
 Shown: the gate on this script, `node scripts/mutate-copy-check.mjs --only nba-client-path-probe`: 9 of 9 (all seven clauses, including the red-copy and silent-copy runs that fail a control which is only printed); the script run
 natively and with `TMPDIR` behind a symlink: 56 of 56, nothing left in `TMPDIR`; 42 of the 51 steps behind the failing one run here, 40 pass. Not shown: `check:separation` and `check:window` need an app server and the network, which
 this sandbox does not have, so they are read from the verify run on the fixing commit; 9 steps (multi-line, LIVE, browser) were not run here at all. That run is the proof this section is closed.
+
+### Closed: verify run 48179812025 on `e9423585` ended `success` (read 22:59Z)
+
+Run 48179812025 (`e9423585`, job `verify`, finished before 22:59:59Z): 126 steps, 124 `success`, 0 `failure`, 2 not run. Step 71 "The mutate scripts break a copy, never the tracked tree" was `success`
+(22:54:31Z to 22:57:00Z, 2 min 29 s), where it had failed on 51fbbdea, 2636ddba and 9765242f. Steps 72 to 121, which had never run on those three, all ran and passed, among them step 88 "The zone choice changes the
+slate (window simulation)" (`check:window`) and step 92 "Games are separated from each other" (`check:separation`, gated on the Chromium install, so it ran and did not skip), the three LIVE reads (114, 115, 121) and the
+LIVE weather read (117). The two steps not run are both written to run only after a failure and nothing failed: step 60 "Keep the screenshot when the tints check fails" (`if: failure()`) and step 122 "Install Chromium did
+not succeed, so the steps that need a browser were skipped" (`if: always() && steps.chromium.outcome != 'success'`), read from `.github/workflows/verify.yml` lines 764 to 765 and 1501 to 1502.
+Every workflow run on `e9423585`, listed by head sha: `guards` 48179811984 `success` and `verify` 48179812025 `success`; there are no others. The "Not shown" sentence above is answered by this run: `check:separation`,
+`check:window` and the 9 steps that were not run here all ran on the runner and passed.
+
+The lesson is in the process, not the script: a new `scripts/mutate-*` file is judged by a CI gate that the file's own harness never calls, so `node scripts/mutate-copy-check.mjs --only <name>` is run before the push, and all
+workflows on a pushed sha are read, not only the ones expected to concern the change.
