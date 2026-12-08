@@ -1,0 +1,41 @@
+ok    C01 a live game, the prompt built from the latest read: leaders, fouls and officials all match
+ok    C02 the printed points differ from the read by one
+ok    C03 the prompt carries the numbers of the first read although a second 200 read arrived before the POST
+ok    C04 a live game with scorers and no [LEADERS] line
+ok    C05 a suffix name printed as the suffix alone
+ok    C06 a suffix name printed with its surname
+ok    C07 the only NBA game is not in play: not judged, never a pass
+ok    C08 a game in play and no compound prompt captured: not judged, never a pass
+ok    C09 a starter at 3 fouls in period 2 and no [FOUL TROUBLE] line
+ok    C10 a [FOUL TROUBLE] line naming a starter who is below the threshold
+ok    C11 two officials printed of the three the document lists
+ok    C12 only a read AFTER the POST matches the printed numbers
+ok    C13 two scorers tie for the lead: either is accepted
+ok    C14 the prompt's game has no board entry under its names
+ok    C15 a [LEADERS] line for a game whose event was never requested
+ok    C16 home leader printed before the away leader
+ok    C17 the latest read answered 503 with a readable body of older numbers: the earlier 200 read is the source
+ok    C18 one side with a scorer left out of the line
+ok    C19 a rebounds cell ESPN left unreadable is left out of the line
+ok    C20 the last line of the log is the coverage line
+ok    C21 the coverage line names the live games it did and did not reach
+ok    C22 a live NBA game on the board that no prompt names is counted, not passed
+ok    C23 the exposed copy that differs from the POST is counted
+ok    C24 a [FOUL TROUBLE] name printed under the other team's tricode
+ok    C25 period 4, a starter at 3 fouls: below the threshold, no [FOUL TROUBLE] line expected
+ok    C26 period 4, a starter at 4 fouls and no [FOUL TROUBLE] line
+ok    C27 the printed rebounds differ from the read
+ok    C29 the printed assists differ from the read
+ok    C30 two starters in foul trouble printed lowest fouls first
+ok    C31 three officials printed, the third a different person from the document's third
+ok    C32 two starters in foul trouble printed highest fouls first
+ok    C28 a game not yet in play is skipped and the game in play beside it is judged
+ok    P1 leaders with all three stats
+ok    P2 leaders with a missing rebounds
+ok    P3 a suffix name in a leaders line
+ok    P4 an unreadable leaders part is reported
+ok    P5 foul trouble entries
+ok    P6 officials split on the slash
+ok    P7 expectedPrinted keeps the suffix and nothing else
+ok    P8 a block is found only with a [LEAGUE:] line under its header
+self-test: 40/40

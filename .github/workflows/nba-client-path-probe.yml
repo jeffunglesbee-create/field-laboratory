@@ -1,0 +1,86 @@
+# Does the CLIENT, with an NBA game in play, read the box score from the relay and put per-player lines into the prompt it builds?
+# scripts/nba-client-path-probe.mjs, run against the deployed client in Chromium: the page requests /espn-summary itself, the probe reads those answers off the wire,
+# and compares the [LEADERS], [FOUL TROUBLE] and [OFFICIALS] lines of the compound prompt the page builds with per-player lines derived from the same answer.
+#
+# Proof (ii) of the owner's choice (b) of 2026-12-08: field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, "Done condition", item 3 ("a live NBA game's
+# box score read through the client's path with per-player lines, committed as a probe log"). The relay-side reading of the same route from a runner is
+# nba-espn-box-probe.yml (mode live); this is the page's own reading. LAB-FIRST-A: the proof lives here, not in the client.
+#
+# What the run changes: nothing outside this repository. The page's GET /journalism/tonight is answered with the relay's own "no brief yet" body so the client builds its
+# compound prompt, and the POST that would carry the prompt to field-claude-proxy is aborted before it leaves the runner: no AI call is made. The evidence is
+# outbox/nba-client-path-<UTC>.txt (the log, ending in its coverage line) and .json (the manifest).
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 10 minutes of runner time for the default window.
+name: nba-client-path-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      window:
+        description: 'Seconds the page is watched, 30 to 1500. A game in play is needed for a verdict; without one the log says NOT JUDGED.'
+        required: false
+        default: '420'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      # browser-gate: exempt 1 -- a failed install ends the job red (no continue-on-error on it or its job) before the probe runs; the one step it skips that needs no browser is the verdict step, which only reports the outcome of the probe step, and a probe that never ran has no outcome to report.
+      # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
+      - name: Install Chromium
+        timeout-minutes: 3
+        run: npx playwright install chromium
+
+      - name: The judge on designed timelines, then broken on purpose; the evidence-commit step likewise
+        run: |
+          node scripts/nba-client-path-probe.mjs --self-test
+          node scripts/mutate-nba-client-path-probe.mjs
+          node scripts/nba-client-path-commit-step-test.mjs
+
+      - name: Watch the live client
+        id: probe
+        continue-on-error: true
+        timeout-minutes: 27
+        env:
+          WINDOW: ${{ inputs.window }}
+        run: node scripts/nba-client-path-probe.mjs --window "$WINDOW" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130: the finals evidence of the sibling probe was lost this way).
+          # So the shell expands the globs, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/nba-client-path-*.txt outbox/nba-client-path-*.json)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the probe wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the NBA client path read through the deployed page, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe was not green
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: a judged game block failed or the run crashed; 2: bad input)"
+          exit 1

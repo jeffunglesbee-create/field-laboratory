@@ -1,0 +1,411 @@
+#!/usr/bin/env node
+// PROOF (ii) of the owner's choice (b), 2026-12-08: field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, "Done condition", item 3:
+// "a live NBA game's box score read through the client's path with per-player lines, committed as a probe log".
+//
+// nba-espn-box-probe-2026-12-08.mjs reads the RELAY from a runner. This file reads the CLIENT: it loads the deployed page in Chromium, lets the page's own code request
+// /espn-summary for the games in play, and judges the prompt the page then builds. The per-player lines the client takes out of the box score ([LEADERS], [FOUL TROUBLE],
+// [OFFICIALS]) are compared with per-player lines this file derives from the same answer on the wire. It holds no copy of the client's shaping code: the page runs it.
+//
+// HOW THE PAGE IS MADE TO BUILD THE PROMPT (measured 2026-12-08, jubilant-bassoon src/legacy/field.js):
+//   initFIELDBrief -> fetchPrerenderedJournalism -> when the relay holds a brief the client returns before fetchCompoundEditorial (the hash it compares is set in the block above it),
+//   so on a normal evening the compound prompt is never built. This probe answers GET /journalism/tonight with the relay's own documented "no brief yet" body
+//   {"brief":null,"generatedAt":null} (the client treats that exact body as "not a fault"), so fetchCompoundEditorial runs: it reads the box score of up to two live NBA games
+//   (fetchNBALiveBoxscore) and builds the prompt. The POST that carries it to field-claude-proxy is read and then ABORTED: no AI call is made, nothing is written.
+//   The module-scoped caches (_nbaLiveBoxscoreCache, _nbaScoreLeaders) are not reachable from a page script (the page is a module: measured 2026-10-24, 2026-12-08), so the
+//   prompt is the observable. window._lastCompoundPrompt is the page's own copy of it, read at each POST and compared.
+//
+// PREMISES (Rule 100), each with the one reading that refutes it:
+//   P1  with the journalism stub the page builds a compound prompt          refuted by: zero POSTs to the proxy in the window (the survey run, no live game needed)
+//   P2  the prompt's game blocks name tonight's NBA games                   refuted by: a live NBA game on the board named in no compound prompt (the coverage line says so)
+//   P3  the latest 200 read of the event before the POST is what the client used   refuted by: a [LEADERS] line that matches an earlier read and not that one (case C03)
+//   P4  window._lastCompoundPrompt is the prompt that was sent               refuted by: exposed_equals_post false on a compound POST
+//
+// WHAT A PASS MEANS, and what it does not (Rule 91): every live NBA game block found in a compound prompt was judged. Games on the board that no prompt named, or that were not
+// in play when the prompt was built, are counted and named in the coverage line (the last line of the log). [ON COURT] is not judged: it is STAGED until U0 to U3 are read.
+//
+//   node scripts/nba-client-path-probe.mjs --self-test          no browser, no network: designed timelines, the judge only
+//   node scripts/nba-client-path-probe.mjs [--window 420]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
+import fs from 'node:fs'
+import { isMain } from './checks.mjs'
+
+const FIELD_URL = (process.env.FIELD_URL || 'https://jubilant-bassoon.jeffunglesbee.workers.dev') + '?wpt'
+const OUT = process.env.OUT_DIR || 'outbox'
+const PROXY_RE = /field-claude-proxy\.jeffunglesbee\.workers\.dev/
+const JOURNALISM_RE = /\/journalism\/tonight(\?|$)/
+export const SUMMARY_RE = /\/espn-summary\/sports\/basketball\/nba\/summary\?event=(\d+)/
+const NO_BRIEF_BODY = '{"brief":null,"generatedAt":null}'
+
+const toInt = (x) => (Number.isInteger(x) ? x : (typeof x === 'string' && /^-?\d+$/.test(x.trim()) ? parseInt(x, 10) : null))
+// The contract the printed name follows (jubilant-bassoon docs/CC-CMD-2026-12-08-nba-suffix-names-last-token.md): the last token of the display name, and the last two when the
+// last is a generational suffix. Written here from the CC-CMD's rule, not from the client's lastNameOf.
+const SUFFIX = /^(?:Jr\.?|Sr\.?|II|III|IV)$/i
+export function expectedPrinted(displayName) {
+  const t = String(displayName).trim().split(/\s+/)
+  const last = t[t.length - 1]
+  return t.length >= 2 && SUFFIX.test(last) ? t.slice(-2).join(' ') : last
+}
+
+// ── the reader: one ESPN summary -> what a person would read off its box score ───────────────────────────────────────────────
+export function readOf(sum) {
+  const comp = sum && sum.header && Array.isArray(sum.header.competitions) ? sum.header.competitions[0] : null
+  const cps = comp && Array.isArray(comp.competitors) ? comp.competitors : null
+  const bp = sum && sum.boxscore && Array.isArray(sum.boxscore.players) ? sum.boxscore.players : null
+  if (!comp || !cps || cps.length !== 2 || !bp || bp.length !== 2) return null
+  const st = comp.status || {}
+  const out = { state: st.type && st.type.state ? st.type.state : null, period: toInt(st.period), clock: st.displayClock != null ? String(st.displayClock) : null, teams: {}, officials: [] }
+  for (const e of bp) {
+    const abbr = e && e.team && e.team.abbreviation
+    const grp = e && Array.isArray(e.statistics) ? e.statistics[0] : null
+    if (typeof abbr !== 'string' || !abbr || !grp || !Array.isArray(grp.names) || !Array.isArray(grp.athletes)) return null
+    const [iPts, iReb, iAst, iPf] = ['PTS', 'REB', 'AST', 'PF'].map((n) => grp.names.indexOf(n))
+    if ([iPts, iReb, iAst, iPf].some((i) => i < 0)) return null
+    const cp = cps.find((c) => c && c.team && String(c.team.id) === String(e.team.id)) || null
+    const rows = []
+    for (const a of grp.athletes) {
+      const name = a && a.athlete && a.athlete.displayName
+      if (typeof name !== 'string' || !name) continue
+      if (!Array.isArray(a.stats) || a.stats.length !== grp.names.length) continue // a did-not-play row has no stats
+      rows.push({ name, pts: toInt(a.stats[iPts]), reb: toInt(a.stats[iReb]), ast: toInt(a.stats[iAst]), pf: toInt(a.stats[iPf]), starter: a.starter === true })
+    }
+    out.teams[abbr] = { abbr, homeAway: cp ? cp.homeAway : null, athletes: grp.athletes.length, rows }
+  }
+  if (Object.keys(out.teams).length !== 2) return null
+  const offs = sum && sum.gameInfo && sum.gameInfo.officials
+  out.officials = Array.isArray(offs) ? offs.map((o) => o && o.displayName).filter((n) => typeof n === 'string' && n) : []
+  return out
+}
+
+// ── the prompt: game blocks and the lines the client builds from the box score ───────────────────────────────────────────────
+export function gameBlocks(prompt) {
+  const lines = String(prompt).split('\n')
+  const blocks = []
+  for (let i = 0; i < lines.length; i++) {
+    const h = /^- (.+?) (@|vs) (.+)$/.exec(lines[i])
+    const lg = h && i + 1 < lines.length ? /^\s+\[LEAGUE: ([^\]]+)\]/.exec(lines[i + 1]) : null
+    if (!h || !lg) continue
+    const body = []
+    for (let j = i + 1; j < lines.length && (/^\s/.test(lines[j]) || lines[j] === ''); j++) body.push(lines[j])
+    const pick = (tag) => body.filter((l) => l.trim().startsWith(tag))
+    blocks.push({ header: lines[i], away: h[1], home: h[3], neutral: h[2] === 'vs', league: lg[1], body, leaders: pick('[LEADERS]'), foul: pick('[FOUL TROUBLE]'), officials: pick('[OFFICIALS]'), oncourt: pick('[ON COURT]') })
+  }
+  return blocks
+}
+export function parseLeaders(line) {
+  const m = /^\s*\[LEADERS\] (.+)$/.exec(line)
+  if (!m) return null
+  const entries = []
+  for (const p of m[1].split(' · ')) {
+    const q = /^(.+?) (\d+)pts(?:\/(\d+)reb)?(?:\/(\d+)ast)? \(([A-Z0-9]{2,4})\)$/.exec(p)
+    if (!q) return { bad: p, entries }
+    entries.push({ name: q[1], pts: +q[2], reb: q[3] == null ? null : +q[3], ast: q[4] == null ? null : +q[4], tri: q[5] })
+  }
+  return { bad: null, entries }
+}
+export function parseFoul(line) {
+  const m = /^\s*\[FOUL TROUBLE\] (.+)$/.exec(line)
+  if (!m) return null
+  const entries = []
+  for (const p of m[1].split(' · ')) {
+    const q = /^(.+?) (\d+) fouls \(([A-Z0-9]{2,4})\)$/.exec(p)
+    if (!q) return { bad: p, entries }
+    entries.push({ name: q[1], fouls: +q[2], tri: q[3] })
+  }
+  return { bad: null, entries }
+}
+export function parseOfficials(line) {
+  const m = /^\s*\[OFFICIALS\] (.+)$/.exec(line)
+  return m ? m[1].split('/') : null
+}
+
+// ── the judge: one game block against the latest 200 read of its event before the POST ──────────────────────────────────────
+const nameOk = (displayName, printed) => printed === expectedPrinted(displayName) && (displayName === printed || displayName.endsWith(' ' + printed))
+export function judgeBlock(block, R, boardEntry) {
+  const checks = []
+  const add = (id, ok, why) => checks.push({ id, ok: !!ok, why: ok ? '' : why })
+  const tris = Object.keys(R.teams)
+  const awayTri = tris.find((t) => R.teams[t].homeAway === 'away') || null
+  const homeTri = tris.find((t) => R.teams[t].homeAway === 'home') || null
+  // [LEADERS]: the top scorer of each side that has one, away first, with the stats the line prints
+  const expectLead = {}
+  for (const t of tris) {
+    const sc = R.teams[t].rows.filter((r) => r.pts != null && r.pts > 0)
+    if (sc.length) { const top = Math.max(...sc.map((r) => r.pts)); expectLead[t] = sc.filter((r) => r.pts === top) }
+  }
+  const nLead = Object.keys(expectLead).length
+  if (block.leaders.length !== 1) add('leaders-line', nLead === 0 && block.leaders.length === 0, `${block.leaders.length} [LEADERS] lines in the block, the read has ${nLead} side(s) with a scorer`)
+  else {
+    const p = parseLeaders(block.leaders[0])
+    if (!p || p.bad) add('leaders-parse', false, `unreadable part: ${p && p.bad}`)
+    else {
+      add('leaders-sides', p.entries.length === nLead && p.entries.every((e) => expectLead[e.tri]), `printed ${p.entries.map((e) => e.tri).join('+')}, the read has scorers for ${Object.keys(expectLead).join('+')}`)
+      const order = p.entries.map((e) => (R.teams[e.tri] ? R.teams[e.tri].homeAway : '?'))
+      add('leaders-order', order.every((x, i) => i === 0 || order[i - 1] !== 'home' || x === 'home') && !order.includes('?'), `away must print before home, printed ${order.join(',')}`)
+      for (const e of p.entries) {
+        const cand = expectLead[e.tri] || []
+        const hit = cand.find((r) => r.pts === e.pts && nameOk(r.name, e.name))
+        add(`leader-${e.tri}`, !!hit, `printed ${e.name} ${e.pts}pts, the read's top scorer for ${e.tri}: ${cand.map((r) => `${r.name} ${r.pts}`).join(' / ') || 'none'}`)
+        if (hit) {
+          add(`leader-${e.tri}-reb`, e.reb === hit.reb, `printed reb ${e.reb}, the read has ${hit.reb}`)
+          add(`leader-${e.tri}-ast`, e.ast === hit.ast, `printed ast ${e.ast}, the read has ${hit.ast}`)
+        }
+      }
+    }
+  }
+  // [FOUL TROUBLE]: starters at 3+ fouls in period 1 or 2, 4+ after; none when the period is unknown; the three highest
+  const thr = R.period == null ? null : R.period <= 2 ? 3 : 4
+  const qual = thr == null ? [] : tris.flatMap((t) => R.teams[t].rows.filter((r) => r.starter && r.pf != null && r.pf >= thr).map((r) => ({ name: r.name, fouls: r.pf, tri: t })))
+  const wantN = Math.min(3, qual.length)
+  if (block.foul.length > 1) add('foul-line', false, `${block.foul.length} [FOUL TROUBLE] lines`)
+  else if (!block.foul.length) add('foul-line', wantN === 0, `no [FOUL TROUBLE] line, the read has ${qual.length} starter(s) at ${thr}+ fouls in period ${R.period}: ${qual.map((q) => `${q.name} ${q.fouls}`).join(', ')}`)
+  else {
+    const p = parseFoul(block.foul[0])
+    if (!p || p.bad) add('foul-parse', false, `unreadable part: ${p && p.bad}`)
+    else {
+      const topSum = qual.map((q) => q.fouls).sort((a, b) => b - a).slice(0, 3).reduce((n, x) => n + x, 0)
+      add('foul-count', p.entries.length === wantN, `printed ${p.entries.length}, expected ${wantN}`)
+      add('foul-sum', p.entries.reduce((n, e) => n + e.fouls, 0) === topSum, `printed fouls sum ${p.entries.reduce((n, e) => n + e.fouls, 0)}, the top ${wantN} qualifying starters sum to ${topSum}`)
+      add('foul-order', p.entries.every((e, i) => i === 0 || p.entries[i - 1].fouls >= e.fouls), 'printed order is not by fouls, highest first')
+      for (const e of p.entries) {
+        const hit = qual.find((q) => q.tri === e.tri && q.fouls === e.fouls && nameOk(q.name, e.name))
+        add(`foul-${e.tri}-${e.name}`, !!hit, `printed ${e.name} ${e.fouls} fouls (${e.tri}), no starter of that team at that count in period ${R.period}`)
+      }
+    }
+  }
+  // [OFFICIALS]: every official the document lists, in order
+  if (block.officials.length > 1) add('officials-line', false, `${block.officials.length} [OFFICIALS] lines`)
+  else if (!block.officials.length) add('officials-line', R.officials.length === 0, `no [OFFICIALS] line, the read lists ${R.officials.length}`)
+  else {
+    const printed = parseOfficials(block.officials[0])
+    add('officials-count', printed.length === R.officials.length, `printed ${printed.length}, the read lists ${R.officials.length}`)
+    printed.forEach((n, i) => add(`official-${i + 1}`, i < R.officials.length && nameOk(R.officials[i], n), `printed ${n}, the read's official ${i + 1} is ${R.officials[i]}`))
+  }
+  return { ok: checks.every((c) => c.ok), checks, awayTri, homeTri, expectLead }
+}
+
+// ── the run: events in arrival order -> a verdict and its coverage ───────────────────────────────────────────────────────────
+// events: { kind: 'board', seq, t, nba: [{ key, gid, state, period, clock, home, away }] }
+//         { kind: 'read',  seq, t, eid, status, json }
+//         { kind: 'post',  seq, t, prompt, exposed: boolean|null, board: [...] }
+export function judgeRun(events, meta = {}) {
+  const ev = [...events].sort((a, b) => a.seq - b.seq)
+  const reads = ev.filter((e) => e.kind === 'read')
+  const posts = ev.filter((e) => e.kind === 'post')
+  const boards = ev.filter((e) => e.kind === 'board')
+  const eidOf = (gid) => { const m = /^espn:(\d+)$/.exec(String(gid || '')); return m ? m[1] : null }
+  const liveKeys = new Map()
+  for (const b of [...boards, ...posts.map((p) => ({ nba: p.board || [] }))]) for (const g of b.nba || []) if (g.state === 'in') liveKeys.set(g.key, eidOf(g.gid))
+  const judged = []
+  const unjudged = []
+  const compound = posts.filter((p) => /\[LEAGUE: /.test(String(p.prompt)))
+  for (const p of compound) {
+    for (const blk of gameBlocks(p.prompt).filter((b) => b.league === 'NBA')) {
+      const key = `${blk.home}|${blk.away}`
+      const ent = (p.board || []).find((g) => g.key === key) || null
+      const rec = { postSeq: p.seq, header: blk.header.trim(), key, eid: ent ? eidOf(ent.gid) : null, boardState: ent ? ent.state : null, status: null, readSeq: null, checks: [], read: null }
+      if (!ent) { rec.status = 'FAIL'; rec.checks.push({ id: 'map', ok: false, why: `no board entry for ${key}` }); judged.push(rec); continue }
+      if (ent.state !== 'in') { rec.status = 'NOT LIVE'; unjudged.push(rec); continue }
+      const prior = reads.filter((r) => r.eid === rec.eid && r.status === 200 && r.seq < p.seq && readOf(r.json))
+      const last = prior[prior.length - 1] || null
+      if (!last) { rec.status = 'FAIL'; rec.checks.push({ id: 'read', ok: false, why: `no readable 200 answer for event ${rec.eid} before the POST (${reads.filter((r) => r.eid === rec.eid && r.seq < p.seq).map((r) => r.status).join(',') || 'no request at all'})` }); judged.push(rec); continue }
+      rec.readSeq = last.seq
+      rec.read = readOf(last.json)
+      const j = judgeBlock(blk, rec.read, ent)
+      rec.checks = j.checks
+      rec.status = j.ok ? 'PASS' : 'FAIL'
+      judged.push(rec)
+    }
+  }
+  const liveN = liveKeys.size
+  const named = new Set(judged.concat(unjudged).filter((r) => r.boardState === 'in').map((r) => r.key))
+  const failN = judged.filter((r) => r.status === 'FAIL').length
+  const passN = judged.filter((r) => r.status === 'PASS').length
+  let verdict, reason
+  if (liveN === 0) { verdict = 'NOT JUDGED'; reason = 'no NBA game was in play on the board in any sample' }
+  else if (!judged.length) { verdict = 'NOT JUDGED'; reason = compound.length ? 'a live NBA game was on the board and no compound prompt carried a block for one' : 'a live NBA game was on the board and the page built no compound prompt' }
+  else if (failN) { verdict = 'FAIL'; reason = `${failN} of ${judged.length} judged game block(s) failed` }
+  else { verdict = 'PASS'; reason = `${passN} judged game block(s) passed` }
+  const counts = { boards: boards.length, reads: reads.length, reads200: reads.filter((r) => r.status === 200).length, posts: posts.length, compound: compound.length,
+    exposedEqual: compound.filter((p) => p.exposed === true).length, exposedUnequal: compound.filter((p) => p.exposed === false).length, liveGames: liveN, liveGamesNamed: [...named].filter((k) => liveKeys.has(k)).length,
+    judged: judged.length, pass: passN, fail: failN, notLive: unjudged.length }
+  const coverage = `coverage: ${counts.compound} compound prompt(s) of ${counts.posts} POST(s) to the proxy; ${counts.judged} live NBA game block(s) judged (${passN} pass, ${failN} fail) and ${counts.notLive} block(s) skipped as not in play; ` +
+    `${counts.liveGamesNamed} of ${counts.liveGames} live NBA game(s) on the board named in a prompt; ${counts.reads} /espn-summary read(s) captured (${counts.reads200} answered 200); ${counts.boards} board sample(s); ` +
+    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
+  return { verdict, reason, counts, judged, unjudged, liveKeys: [...liveKeys.entries()], coverage }
+}
+
+// ── the log: what is committed ───────────────────────────────────────────────────────────────────────────────────────────────
+export function renderLog(res, meta = {}) {
+  const L = []
+  L.push(`nba-client-path probe  ${meta.stamp || ''}  page ${meta.url || FIELD_URL}  sw ${meta.sw || '?'}`)
+  L.push(`verdict: ${res.verdict} — ${res.reason}`)
+  L.push(`live NBA games on the board: ${res.liveKeys.length ? res.liveKeys.map(([k, e]) => `${k} (event ${e})`).join('; ') : 'none'}`)
+  for (const r of res.judged) {
+    L.push(`${r.status}  POST seq ${r.postSeq}  ${r.header}  event ${r.eid}  read seq ${r.readSeq}`)
+    const R = r.read
+    if (R) {
+      L.push(`    box score read: period ${R.period} clock ${R.clock} state ${R.state}; officials ${R.officials.join(', ') || 'none'}`)
+      for (const t of Object.keys(R.teams)) {
+        const top = [...R.teams[t].rows].filter((x) => x.pts != null).sort((a, b) => b.pts - a.pts).slice(0, 5)
+        L.push(`    ${t} (${R.teams[t].homeAway}) ${R.teams[t].athletes} athletes listed, ${R.teams[t].rows.length} with stats; top by points: ${top.map((x) => `${x.name} ${x.pts}pts/${x.reb}reb/${x.ast}ast/${x.pf}pf${x.starter ? '*' : ''}`).join(' | ')}`)
+      }
+    }
+    for (const c of r.checks) L.push(`    ${c.ok ? 'ok  ' : 'FAIL'} ${c.id}${c.ok ? '' : ': ' + c.why}`)
+  }
+  for (const r of res.unjudged) L.push(`SKIPPED  POST seq ${r.postSeq}  ${r.header}  board state ${r.boardState}`)
+  L.push(res.coverage)
+  return L.join('\n') + '\n'
+}
+
+// ── designed timelines for the self-test ─────────────────────────────────────────────────────────────────────────────────────
+const NAMES = ['MIN', 'PTS', 'FG', '3PT', 'FT', 'REB', 'AST', 'TO', 'STL', 'BLK', 'OREB', 'DREB', 'PF', '+/-']
+const row = (name, pts, reb, ast, pf, starter = true, dnp = false, rebCell = null) => ({ athlete: { id: name, displayName: name }, starter, stats: dnp ? [] : ['20', String(pts), '1-2', '0-1', '0-0', rebCell != null ? rebCell : String(reb), String(ast), '0', '0', '0', '0', '0', String(pf), '0'] })
+const summary = ({ state = 'in', period = 2, away, home, officials = ['Scott Foster', 'Tony Brothers', 'Ed Malloy'] }) => ({
+  header: { competitions: [{ status: { type: { state }, period, displayClock: '5:12' }, competitors: [{ homeAway: 'home', team: { id: '1' }, score: '41' }, { homeAway: 'away', team: { id: '2' }, score: '40' }] }] },
+  boxscore: { players: [{ team: { id: '2', abbreviation: 'BOS' }, statistics: [{ names: NAMES, athletes: away }] }, { team: { id: '1', abbreviation: 'ATL' }, statistics: [{ names: NAMES, athletes: home }] }] },
+  gameInfo: { officials: officials.map((n) => ({ displayName: n, position: { name: 'Referee' } })) },
+})
+const AWAY1 = [row('Jayson Tatum', 20, 7, 5, 2), row('Jaylen Brown', 12, 3, 2, 3), row('Derrick White', 8, 2, 4, 1), row('Bench Guy', 3, 1, 0, 0, false), row('Never Played', 0, 0, 0, 0, false, true)]
+const AWAY2 = [row('Jayson Tatum', 24, 7, 5, 2), row('Jaylen Brown', 12, 3, 2, 3), row('Derrick White', 8, 2, 4, 1), row('Bench Guy', 3, 1, 0, 0, false), row('Never Played', 0, 0, 0, 0, false, true)]
+const HOME = [row('Jalen Johnson', 25, 9, 6, 1), row('Dyson Daniels', 10, 4, 3, 2), row('Bench Two', 5, 2, 1, 1, false)]
+const S1 = summary({ away: AWAY1, home: HOME })
+const S2 = summary({ away: AWAY2, home: HOME })
+const BOARD_LIVE = [{ key: 'Atlanta Hawks|Boston Celtics', gid: 'espn:401937079', state: 'in', period: 2, clock: '5:12', home: 41, away: 40 }]
+const BOARD_PRE = [{ key: 'Atlanta Hawks|Boston Celtics', gid: 'espn:401937079', state: 'pre', period: 0, clock: '0.0', home: 0, away: 0 }]
+const LEAD_OK = '  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)'
+const FOUL_OK = '  [FOUL TROUBLE] Brown 3 fouls (BOS)'
+const OFF_OK = '  [OFFICIALS] Foster/Brothers/Malloy'
+const prompt = (...lines) => ['Tonight\'s slate', '- Boston Celtics @ Atlanta Hawks', '  [LEAGUE: NBA]', '  Start: Tue, Dec 8, 7:00 PM ET', ...lines, '- Other Away @ Other Home', '  [LEAGUE: NHL]', '  plain'].join('\n')
+const OK_PROMPT = prompt(LEAD_OK, FOUL_OK, OFF_OK)
+// a timeline: board sample, reads, POST; every case builds on it
+const tl = (over = {}) => {
+  const o = { reads: [{ seq: 2, eid: '401937079', status: 200, json: S1 }, { seq: 3, eid: '401937079', status: 200, json: S2 }], post: { seq: 5, prompt: OK_PROMPT, exposed: true, board: BOARD_LIVE }, board: BOARD_LIVE, ...over }
+  const ev = [{ kind: 'board', seq: 1, t: 0, nba: o.board }]
+  for (const r of o.reads) ev.push({ kind: 'read', t: 0, ...r })
+  if (o.post) ev.push({ kind: 'post', t: 0, ...o.post })
+  return ev
+}
+const withPost = (p, extra = {}) => ({ post: { seq: 5, exposed: true, board: BOARD_LIVE, prompt: p, ...extra } })
+const SUFFIX_HOME = [row('Jaren Jackson Jr.', 25, 9, 6, 1), row('Dyson Daniels', 10, 4, 3, 2)]
+const SUF = summary({ away: AWAY2, home: SUFFIX_HOME })
+const AWAY_PF4 = [row('Jayson Tatum', 24, 7, 5, 2), row('Jaylen Brown', 12, 3, 2, 4), row('Derrick White', 8, 2, 4, 1), row('Bench Guy', 3, 1, 0, 0, false)]
+const S4A = summary({ period: 4, away: AWAY2, home: HOME }) // Brown at 3 fouls in the 4th: below the threshold of 4
+const S4B = summary({ period: 4, away: AWAY_PF4, home: HOME }) // Brown at 4 fouls in the 4th: at it
+const S2F = summary({ away: AWAY2, home: [row('Jalen Johnson', 25, 9, 6, 1), row('Dyson Daniels', 10, 4, 3, 4), row('Bench Two', 5, 2, 1, 1, false)] }) // Brown at 3 and Daniels at 4 fouls in period 2
+const BOARD_MEM_PRE = { key: 'San Antonio Spurs|Memphis Grizzlies', gid: 'espn:401937080', state: 'pre', period: 0, clock: '0.0', home: 0, away: 0 }
+export const CASES = [
+  { id: 'C01', what: 'a live game, the prompt built from the latest read: leaders, fouls and officials all match', ev: tl(), want: 'PASS' },
+  { id: 'C02', what: 'the printed points differ from the read by one', ev: tl(withPost(prompt('  [LEADERS] Tatum 23pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C03', what: 'the prompt carries the numbers of the first read although a second 200 read arrived before the POST', ev: tl(withPost(prompt('  [LEADERS] Tatum 20pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C04', what: 'a live game with scorers and no [LEADERS] line', ev: tl(withPost(prompt(FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C05', what: 'a suffix name printed as the suffix alone', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: SUF }], ...withPost(prompt('  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Jr. 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK)) }), want: 'FAIL' },
+  { id: 'C06', what: 'a suffix name printed with its surname', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: SUF }], ...withPost(prompt('  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Jackson Jr. 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK)) }), want: 'PASS' },
+  { id: 'C07', what: 'the only NBA game is not in play: not judged, never a pass', ev: tl({ board: BOARD_PRE, post: { seq: 5, exposed: true, board: BOARD_PRE, prompt: prompt() } }), want: 'NOT JUDGED' },
+  { id: 'C08', what: 'a game in play and no compound prompt captured: not judged, never a pass', ev: tl({ post: null }), want: 'NOT JUDGED' },
+  { id: 'C09', what: 'a starter at 3 fouls in period 2 and no [FOUL TROUBLE] line', ev: tl(withPost(prompt(LEAD_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C10', what: 'a [FOUL TROUBLE] line naming a starter who is below the threshold', ev: tl(withPost(prompt(LEAD_OK, '  [FOUL TROUBLE] Brown 3 fouls (BOS) · White 1 fouls (BOS)', OFF_OK))), want: 'FAIL' },
+  { id: 'C11', what: 'two officials printed of the three the document lists', ev: tl(withPost(prompt(LEAD_OK, FOUL_OK, '  [OFFICIALS] Foster/Brothers'))), want: 'FAIL' },
+  { id: 'C12', what: 'only a read AFTER the POST matches the printed numbers', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S1 }, { seq: 9, eid: '401937079', status: 200, json: S2 }], ...withPost(prompt(LEAD_OK, FOUL_OK, OFF_OK)) }), want: 'FAIL' },
+  { id: 'C13', what: 'two scorers tie for the lead: either is accepted', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: summary({ away: AWAY2, home: [row('Jalen Johnson', 25, 9, 6, 1), row('Dyson Daniels', 25, 4, 3, 2)] }) }], ...withPost(prompt('  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Daniels 25pts/4reb/3ast (ATL)', FOUL_OK, OFF_OK)) }), want: 'PASS' },
+  { id: 'C14', what: 'the prompt\'s game has no board entry under its names', ev: tl({ board: [{ ...BOARD_LIVE[0], key: 'Some Other|Pair' }], post: { seq: 5, exposed: true, board: [{ ...BOARD_LIVE[0], key: 'Some Other|Pair' }], prompt: OK_PROMPT } }), want: 'FAIL' },
+  { id: 'C15', what: 'a [LEADERS] line for a game whose event was never requested', ev: tl({ reads: [] }), want: 'FAIL' },
+  { id: 'C16', what: 'home leader printed before the away leader', ev: tl(withPost(prompt('  [LEADERS] Johnson 25pts/9reb/6ast (ATL) · Tatum 24pts/7reb/5ast (BOS)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C17', what: 'the latest read answered 503 with a readable body of older numbers: the earlier 200 read is the source', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2 }, { seq: 3, eid: '401937079', status: 503, json: S1 }] }), want: 'PASS' },
+  { id: 'C18', what: 'one side with a scorer left out of the line', ev: tl(withPost(prompt('  [LEADERS] Tatum 24pts/7reb/5ast (BOS)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C19', what: 'a rebounds cell ESPN left unreadable is left out of the line', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: summary({ away: AWAY2, home: [row('Jalen Johnson', 25, 9, 6, 1, true, false, '--'), row('Dyson Daniels', 10, 4, 3, 2)] }) }], ...withPost(prompt('  [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Johnson 25pts/6ast (ATL)', FOUL_OK, OFF_OK)) }), want: 'PASS' },
+  { id: 'C20', what: 'the last line of the log is the coverage line', run: (res) => renderLog(res).trimEnd().split('\n').pop().startsWith('coverage: '), ev: tl(), want: true },
+  { id: 'C21', what: 'the coverage line names the live games it did and did not reach', run: (res) => /1 of 1 live NBA game\(s\) on the board named in a prompt/.test(res.coverage) && /1 live NBA game block\(s\) judged \(1 pass, 0 fail\)/.test(res.coverage), ev: tl(), want: true },
+  { id: 'C22', what: 'a live NBA game on the board that no prompt names is counted, not passed', ev: tl({ board: [...BOARD_LIVE, { key: 'San Antonio Spurs|Memphis Grizzlies', gid: 'espn:401937080', state: 'in', period: 1, clock: '9:00', home: 2, away: 4 }], post: { seq: 5, exposed: true, board: BOARD_LIVE, prompt: OK_PROMPT } }), run: (res) => /1 of 2 live NBA game\(s\) on the board named in a prompt/.test(res.coverage), want: true },
+  { id: 'C23', what: 'the exposed copy that differs from the POST is counted', ev: tl(withPost(OK_PROMPT, { exposed: false })), run: (res) => res.counts.exposedUnequal === 1 && res.counts.exposedEqual === 0, want: true },
+  { id: 'C24', what: 'a [FOUL TROUBLE] name printed under the other team\'s tricode', ev: tl(withPost(prompt(LEAD_OK, '  [FOUL TROUBLE] Brown 3 fouls (ATL)', OFF_OK))), want: 'FAIL' },
+  { id: 'C25', what: 'period 4, a starter at 3 fouls: below the threshold, no [FOUL TROUBLE] line expected', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S4A }], ...withPost(prompt(LEAD_OK, OFF_OK)) }), want: 'PASS' },
+  { id: 'C26', what: 'period 4, a starter at 4 fouls and no [FOUL TROUBLE] line', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S4B }], ...withPost(prompt(LEAD_OK, OFF_OK)) }), want: 'FAIL' },
+  { id: 'C27', what: 'the printed rebounds differ from the read', ev: tl(withPost(prompt('  [LEADERS] Tatum 24pts/6reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C29', what: 'the printed assists differ from the read', ev: tl(withPost(prompt('  [LEADERS] Tatum 24pts/7reb/4ast (BOS) · Johnson 25pts/9reb/6ast (ATL)', FOUL_OK, OFF_OK))), want: 'FAIL' },
+  { id: 'C30', what: 'two starters in foul trouble printed lowest fouls first', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2F }], ...withPost(prompt(LEAD_OK, '  [FOUL TROUBLE] Brown 3 fouls (BOS) · Daniels 4 fouls (ATL)', OFF_OK)) }), want: 'FAIL' },
+  { id: 'C31', what: 'three officials printed, the third a different person from the document\'s third', ev: tl(withPost(prompt(LEAD_OK, FOUL_OK, '  [OFFICIALS] Foster/Brothers/Smith'))), want: 'FAIL' },
+  { id: 'C32', what: 'two starters in foul trouble printed highest fouls first', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2F }], ...withPost(prompt(LEAD_OK, '  [FOUL TROUBLE] Daniels 4 fouls (ATL) · Brown 3 fouls (BOS)', OFF_OK)) }), want: 'PASS' },
+  { id: 'C28', what: 'a game not yet in play is skipped and the game in play beside it is judged', ev: tl({ reads: [{ seq: 2, eid: '401937079', status: 200, json: S2 }], board: [BOARD_LIVE[0], BOARD_MEM_PRE], post: { seq: 5, exposed: true, board: [BOARD_LIVE[0], BOARD_MEM_PRE], prompt: OK_PROMPT + '\n- Memphis Grizzlies @ San Antonio Spurs\n  [LEAGUE: NBA]\n  Start: Tue, Dec 8, 9:30 PM ET' } }), want: 'PASS' },
+]
+
+function selfTest() {
+  let bad = 0
+  for (const c of CASES) {
+    const res = judgeRun(c.ev, {})
+    const got = c.run ? c.run(res) : res.verdict
+    const ok = got === c.want
+    if (!ok) bad++
+    console.log(`${ok ? 'ok  ' : 'FAIL'}  ${c.id} ${c.what}${ok ? '' : `  (want ${c.want}, got ${got}${res.judged.length ? '; ' + res.judged.flatMap((r) => r.checks.filter((k) => !k.ok).map((k) => k.id)).join(',') : ''})`}`)
+  }
+  // the parsers, on the client's own formats
+  const pz = [
+    ['P1', 'leaders with all three stats', () => JSON.stringify(parseLeaders('  [LEADERS] A 24pts/7reb/5ast (BOS) · B 3pts (ATL)')) === JSON.stringify({ bad: null, entries: [{ name: 'A', pts: 24, reb: 7, ast: 5, tri: 'BOS' }, { name: 'B', pts: 3, reb: null, ast: null, tri: 'ATL' }] })],
+    ['P2', 'leaders with a missing rebounds', () => JSON.stringify(parseLeaders('  [LEADERS] A 24pts/5ast (BOS)').entries) === JSON.stringify([{ name: 'A', pts: 24, reb: null, ast: 5, tri: 'BOS' }])],
+    ['P3', 'a suffix name in a leaders line', () => parseLeaders('  [LEADERS] Jackson Jr. 25pts/9reb/6ast (MEM)').entries[0].name === 'Jackson Jr.'],
+    ['P4', 'an unreadable leaders part is reported', () => parseLeaders('  [LEADERS] nonsense').bad === 'nonsense'],
+    ['P5', 'foul trouble entries', () => JSON.stringify(parseFoul('  [FOUL TROUBLE] Brown 3 fouls (BOS) · White 4 fouls (ATL)').entries) === JSON.stringify([{ name: 'Brown', fouls: 3, tri: 'BOS' }, { name: 'White', fouls: 4, tri: 'ATL' }])],
+    ['P6', 'officials split on the slash', () => JSON.stringify(parseOfficials('  [OFFICIALS] A/B/C')) === JSON.stringify(['A', 'B', 'C'])],
+    ['P7', 'expectedPrinted keeps the suffix and nothing else', () => expectedPrinted('Jaren Jackson Jr.') === 'Jackson Jr.' && expectedPrinted('Gary Payton II') === 'Payton II' && expectedPrinted('Karl-Anthony Towns') === 'Towns' && expectedPrinted('Nene') === 'Nene' && expectedPrinted('Jr.') === 'Jr.'],
+    ['P8', 'a block is found only with a [LEAGUE:] line under its header', () => gameBlocks('- A @ B · extra\n- C @ D\n  [LEAGUE: NBA]\n  x').length === 1],
+  ]
+  for (const [id, what, f] of pz) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
+  const total = CASES.length + pz.length
+  console.log(`self-test: ${total - bad}/${total}`)
+  process.exit(bad ? 1 : 0)
+}
+
+// ── the driver ───────────────────────────────────────────────────────────────────────────────────────────────────────────────
+if (isMain(import.meta.url)) {
+  if (process.argv.includes('--self-test')) selfTest()
+  const wi = process.argv.indexOf('--window')
+  const WINDOW = wi >= 0 ? parseInt(process.argv[wi + 1], 10) : 420
+  if (!Number.isInteger(WINDOW) || WINDOW < 30 || WINDOW > 1500) { console.error('ABORT: --window must be an integer from 30 to 1500 seconds'); process.exit(2) }
+  const { chromium } = await import('playwright')
+  const browser = await chromium.launch()
+  const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
+  const page = await context.newPage()
+  const events = []
+  const errors = []
+  let seq = 0
+  const t0 = Date.now()
+  const boardNow = () => page.evaluate(() => Object.entries(window.espnScores || {})
+    .filter(([, v]) => v && v._sport === 'nba')
+    .map(([k, v]) => ({ key: k, gid: v._gameId || null, state: v.state || null, period: v.period ?? null, clock: v.clock ?? null, home: v.homeScore ?? null, away: v.awayScore ?? null })))
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
+  await context.route(JOURNALISM_RE, (route) => route.fulfill({ status: 200, headers: { 'content-type': 'application/json', 'access-control-allow-origin': '*' }, body: NO_BRIEF_BODY }))
+  await context.route(PROXY_RE, (route) => route.abort('failed'))
+  const pending = []
+  page.on('response', (resp) => {
+    const m = SUMMARY_RE.exec(resp.url())
+    if (!m) return
+    const rec = { kind: 'read', seq: ++seq, t: Date.now() - t0, eid: m[1], status: resp.status(), json: null }
+    events.push(rec)
+    pending.push(resp.json().then((j) => { rec.json = j }).catch((e) => { rec.bodyError = String(e.message || e).slice(0, 120) }))
+  })
+  page.on('request', (req) => {
+    if (req.method() !== 'POST' || !PROXY_RE.test(req.url())) return
+    const rec = { kind: 'post', seq: ++seq, t: Date.now() - t0, prompt: '', exposed: null, board: [] }
+    events.push(rec)
+    let body = null
+    try { body = JSON.parse(req.postData() || 'null') } catch (_) { /* recorded as an empty prompt */ }
+    rec.prompt = body && body.messages && body.messages[0] && typeof body.messages[0].content === 'string' ? body.messages[0].content : ''
+    pending.push(Promise.all([page.evaluate(() => window._lastCompoundPrompt || null), boardNow()]).then(([exp, b]) => { rec.exposed = exp === null ? null : exp === rec.prompt; rec.board = b }).catch((e) => { errors.push('post-state: ' + String(e.message || e).slice(0, 120)) }))
+  })
+  await page.goto(FIELD_URL, { waitUntil: 'domcontentloaded', timeout: 30000 })
+  while (Date.now() - t0 < WINDOW * 1000) {
+    await page.waitForTimeout(5000)
+    try { events.push({ kind: 'board', seq: ++seq, t: Date.now() - t0, nba: await boardNow() }) } catch (e) { errors.push('board: ' + String(e.message || e).slice(0, 120)) }
+  }
+  const sw = await page.evaluate(() => window.SW_VERSION || null).catch(() => null)
+  await Promise.allSettled(pending)
+  await browser.close()
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+Z$/, 'Z')
+  const res = judgeRun(events, { windowSec: WINDOW })
+  const log = renderLog(res, { stamp, sw })
+  fs.mkdirSync(OUT, { recursive: true })
+  fs.writeFileSync(`${OUT}/nba-client-path-${stamp}.txt`, log)
+  const slim = events.map((e) => e.kind === 'read' ? { kind: e.kind, seq: e.seq, t: e.t, eid: e.eid, status: e.status, bodyError: e.bodyError || null, read: e.json ? readOf(e.json) : null }
+    : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt })), board: e.board } : e)
+  fs.writeFileSync(`${OUT}/nba-client-path-${stamp}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), events: slim }, null, 2))
+  process.stdout.write(log)
+  process.exit(res.verdict === 'FAIL' ? 1 : 0)
+}
