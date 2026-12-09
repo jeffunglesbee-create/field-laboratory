@@ -1,0 +1,28 @@
+ok    C01 the full name is found by its exact lowercased key
+ok    C02 a last token that one key ends with finds that key (last-unique)
+ok    C03 a last token two keys end with picks the FIRST of them, and says it could have picked two (last-ambiguous)
+ok    C04 an accented name finds nothing against an unaccented key: the client lowercases and does nothing else
+ok    C05 a name without its suffix finds nothing against a key with one, and with it is exact
+ok    C06 the exact full name wins over an earlier key that only shares the last token
+ok    C07 an empty name finds nothing
+ok    C08 qKeysOf drops a player with a null plus_minus, keeps 0, collapses a repeated name to its first position, and lowercases
+ok    C09 qKeysOfName lowercases and trims one name field and keeps an accent
+ok    C10 strictKey folds accents, drops periods and apostrophes, reads a hyphen as a space and removes a generational suffix
+ok    C11 classify: exact
+ok    C12 classify: last-confirmed (found by the last token, and the strict join names the same player: "P.J. Washington" against the key "pj washington")
+ok    C13 classify: missed (the ESPN name carries a suffix the list lacks: the client finds nobody, the strict join finds the player)
+ok    C14 classify: last-differs when the last token is ambiguous and the FIRST key is the wrong player ("P.J. Williams" is given Jalen Williams)
+ok    C15 classify: last-differs when the last token is unique and the key it names is the wrong player ("Jaylin Williams" is given Jalen Williams because the list holds "jaylin williams jr.")
+ok    C16 classify: an ambiguous last token that happens to choose the right first key is last-confirmed, and still counted ambiguous
+ok    C17 classify: last-unconfirmed (found by the last token, nobody for the strict join to confirm: "Alex Sarr" against "alexandre sarr")
+ok    C18 classify: missed (the client finds nobody, the strict join does) and absent (neither does)
+ok    C19 tally: matched counts exact and every last-* class, sure counts only exact and last-confirmed, ambiguousLast counts the ambiguous ones
+ok    C20 activeTop: a player who did not play, an inactive player and a bench player with no minutes are left out; a starter with none stays; most minutes first; "32:41" reads 32; top n only
+ok    C21 activeTop: a starter with no minutes is kept, and two players with equal minutes keep ESPN's order
+ok    C22 dist: n, min, median (the mean of the middle two when n is even), max and mean over the numbers only
+ok    C23 gateCounts counts the rows at or above each gate and skips a row with no number
+ok    C24 parseResultSet reads resultSets (a named set, or the first) and resultSet, maps headers to values, and refuses anything else
+ok    C25 ageHours is the hours between an ISO time and now to one place, and null for a time that is not one
+ok    C26 driftCheck: every anchor once is clean; one removed is named as found 0; one doubled is named as found 2
+ok    C27 coverageLine prints every denominator: games read of games on the board, players, teams, both list sizes, the reach of stats.nba.com, the drift state
+self-test: 27/27

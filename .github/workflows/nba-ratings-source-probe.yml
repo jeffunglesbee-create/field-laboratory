@@ -1,0 +1,80 @@
+# Can the quality signal behind the client's "Lineup Edge" come from stats.nba.com, and does it cover the players the page shows?
+# scripts/nba-ratings-source-probe.mjs, run on a runner (the sandbox reaches neither *.workers.dev nor stats.nba.com): TASK 0 of jubilant-bassoon docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md.
+#
+# It reads, once each: the relay's /bdl season averages (the client's own request, season 2025, and season 2026 beside it), the relay's /nba-clutch R2 objects (their `updated` says whether the
+# Worker's own egress to stats.nba.com works now), stats.nba.com leaguedashplayerstats (Base and Advanced) and leaguedashlineups from this runner with the relay's headers, tonight's NBA board and
+# the box score of each game on it. It commits counts, distributions and per-ESPN-player join outcomes, never a per-player NBA statistic (the script's header says why). Nothing in production changes.
+#
+# Rule 90: the pure functions are exercised by --self-test and broken on purpose by scripts/mutate-nba-ratings-source-probe.mjs before the probe reads anything; a red either stops the run.
+# The driver (the network reads, the parameter sets, the log and the manifest) is not covered by a mutant, and the log's last line says so (Rule 91).
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 2 to 8 minutes of runner time depending on how many of stats.nba.com's answers time out.
+name: nba-ratings-source-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      et_date:
+        description: 'The ET date whose NBA board is read (YYYY-MM-DD). Empty reads today in America/New_York. A date with a game in play or final gives box scores to join; one with none says NOT JUDGED.'
+        required: false
+        default: ''
+      client_ref:
+        description: 'The jubilant-bassoon ref whose src/legacy/field.js is checked against the rules the probe copies (the drift sentinel).'
+        required: false
+        default: 'main'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The pure functions on designed cases, then broken on purpose
+        run: |
+          node scripts/nba-ratings-source-probe.mjs --self-test
+          node scripts/mutate-nba-ratings-source-probe.mjs
+
+      - name: Read the sources
+        id: probe
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          ET_DATE: ${{ inputs.et_date }}
+          CLIENT_REF: ${{ inputs.client_ref }}
+        run: |
+          node scripts/nba-ratings-source-probe.mjs 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130: the finals evidence of the sibling probe was lost this way)
+          # So the shell expands the globs, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/nba-ratings-source-*.txt outbox/nba-ratings-source-*.json)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the probe wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the NBA ratings sources and the join coverage, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe was not green
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: the run crashed; 2: nothing could be read at all). A source that did not ANSWER is a measurement and exits 0; this step is for an instrument that did not run."
+          exit 1
