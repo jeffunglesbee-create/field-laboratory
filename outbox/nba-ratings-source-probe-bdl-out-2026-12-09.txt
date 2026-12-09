@@ -1,0 +1,194 @@
+nba-ratings-source-probe: the provider arm removed (owner's order 2026-12-09), proof run offline
+================================================================================================
+
+ORDER (verbatim, 2026-12-09): "Or to put it more directly, don't use BDL for any process, item or feature"
+WHAT THIS PROVES, and only this: with the network replaced by fixtures, the edited probe (a) passes its self-test and mutation harness, (b) runs its whole driver, and (c) makes no request to the retired
+provider's route or host. It says nothing about the live network paths (stats.nba.com, the relay, raw.githubusercontent.com): those run for the first time as the re-read armed for 2026-12-09T15:35Z.
+COVERAGE (Rule 91): ONE designed game (BOS@NYK), TEN designed players (7 exact, 2 missed, 1 last-unconfirmed by construction), a 12-row list; requests recorded: see the line 'requests recorded' below, of which the provider's: see its check.
+HOW TO REPEAT: save the three scripts below as stub-fetch.mjs, verify-run.mjs and mutate-and-verify.mjs; from the repository root run
+  RELAY_URL=https://relay.stub.invalid OUT_DIR=out ET_DATE=2026-12-08 CLIENT_FIELD_JS=<a checkout's src/legacy/field.js of jubilant-bassoon> node --import ./stub-fetch.mjs scripts/nba-ratings-source-probe.mjs
+  node verify-run.mjs out 'CLEAN (5 of 5'
+  node mutate-and-verify.mjs scripts/nba-ratings-source-probe.mjs scripts/checks.mjs ./stub-fetch.mjs ./verify-run.mjs <field.js> ./mut
+
+---- 1. self-test of the pure functions (30 cases; C08 left with the provider's name-map function)
+ok    C30 relayListCall: no set answering is ok false with no list, every attempt kept with its status or error, and a timeout is kept as its error
+ok    C31 listDist: players, the largest GP over every player, players with GP of 10 or more (10 counts, a numeric string counts, null does not), and the value and MIN distributions among those players only
+self-test: 30/30
+selftest exit 0
+
+---- 2. mutation harness (48 mutants; M08 and M09 left with that function)
+48 of 48 mutations caught: each turned exactly its declared red set (a mutant that turned any other set red is not counted)
+coverage: 48 of 48 mutants applied (anchors unique, text changed); 48 turned exactly their declared red set; 30 of 30 cases are turned red by at least one mutant; the driver (network, parameter sets, log, manifest) is not run by any mutant
+harness exit 0
+
+---- 3. the driver run on fixtures: its own log
+nba-ratings-source-probe  2026-12-09T13:36:53.980Z  ET date 2026-12-08  season 2026-27  relay https://relay.stub.invalid
+
+R2  the Worker's own egress to stats.nba.com, read from the R2 clutch objects its cron writes (src/nba-clutch-r2.js)
+    clutch_regular.json: HTTP 200, X-Source r2, updated 2026-12-09T12:45:23Z (0.9 h ago), source "stats.nba.com", 2 teams, largest games-played 20
+    clutch_playoffs.json: HTTP 200, X-Source r2, updated 2026-12-09T12:45:23Z (0.9 h ago), source "stats.nba.com", 2 teams, largest games-played 20
+
+R1  stats.nba.com from this runner, with the relay's headers, season 2026-27
+    base: answered; full parameter set -> HTTP 200 in 0 ms, 138 bytes; 2 rows
+      headers: GROUP_NAME,MIN
+    adv: answered; full parameter set -> HTTP 200 in 0 ms, 138 bytes; 2 rows
+      headers: GROUP_NAME,MIN
+    lineups: answered; full parameter set -> HTTP 200 in 1 ms, 138 bytes; 2 rows
+      headers: GROUP_NAME,MIN
+    base, players with GP >= 10: 0 of 2; largest GP null; PLUS_MINUS per game {"n":0,"min":null,"median":null,"max":null,"mean":null}
+    advanced, players with GP >= 10: 0 of 2; NET_RATING (per 100 possessions) {"n":0,"min":null,"median":null,"max":null,"mean":null}
+    5-man lineups: 2; MIN {"n":2,"min":30,"median":75,"max":120,"mean":75}; with MIN at least a gate: {">=20":2,">=50":1,">=100":1,">=200":0}
+
+R1w the player list through the relay's /nba-stats/leaguedashplayerstats (the Worker's own egress), season 2026-27; the minimal parameter set first, then the full one, each at most once
+    base: answered by the minimal parameter set
+      minimal parameter set: GET /nba-stats/leaguedashplayerstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base -> HTTP 200 in 1 ms, 646 bytes
+        response headers, every one by name: cache-control: max-age=21600 | content-type: application/json
+      body: top-level keys ["resource","parameters","resultSets"], resource "leaguedashplayerstats", Season echoed "2026-27", result set "LeagueDashPlayerStats" with 12 rows
+      headers: PLAYER_ID,PLAYER_NAME,TEAM_ABBREVIATION,GP,MIN,PLUS_MINUS
+    adv: answered by the minimal parameter set
+      minimal parameter set: GET /nba-stats/leaguedashplayerstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Advanced -> HTTP 200 in 0 ms, 635 bytes
+        response headers, every one by name: cache-control: max-age=21600 | content-type: application/json
+      body: top-level keys ["resource","parameters","resultSets"], resource "leaguedashplayerstats", Season echoed "2026-27", result set "LeagueDashPlayerStats" with 12 rows
+      headers: PLAYER_ID,PLAYER_NAME,TEAM_ABBREVIATION,GP,MIN,NET_RATING
+    base list: 12 players, largest GP 16, players with GP of 10 or more 12; PLUS_MINUS per game among them {"n":12,"min":-2,"median":-0.75,"max":2,"mean":-0.37}; MIN per game {"n":12,"min":24,"median":29.5,"max":35,"mean":29.5}
+    advanced list: 12 players, largest GP 16, players with GP of 10 or more 12; NET_RATING per 100 possessions among them {"n":12,"min":-3,"median":-0.5,"max":3,"mean":-0.42}
+
+R4  join coverage on tonight's box scores
+    drift sentinel: CLEAN (5 of 5 expressions found once in field.js at main, sha256 62d1a5230158)
+    board 2026-12-08: HTTP 200, 1 NBA game(s): BOS@NYK post
+    stats.nba.com PLAYER_NAME via the relay, 12 keys: of 10 players the client's rule finds 8 (exact 7, by last token 1, of which ambiguous 1); same player as the strict join: 7; a DIFFERENT player: 0; unconfirmed: 1; missed though the strict join finds them: 2; not in the list: 0
+      BOS@NYK BOS (post): 4/5 matched, 3 sure, 0 different, 1 missed, 0 absent  [ziaire williams: last-unconfirmed of 2; nikola jokic: missed]
+      BOS@NYK NYK (post): 4/5 matched, 4 sure, 0 different, 1 missed, 0 absent  [jaren jackson: missed]
+
+coverage: 1 of 1 NBA games on the board read a box score; 10 players judged (top 5 per team, 2 teams); list: stats.nba.com base 12 rows; stats.nba.com from this runner: base HTTP 200, advanced HTTP 200, lineups HTTP 200; through the relay route: base HTTP 200 (minimal parameter set), advanced HTTP 200 (minimal parameter set); client drift sentinel: CLEAN (5 of 5 expressions found once in field.js at main, sha256 62d1a5230158); this is ONE evening's rosters, not the season's
+(exit: probe exit 0)
+
+---- 4. the verifier on that run
+ok    the probe wrote its two evidence files (nba-ratings-source-20261209T133653Z.txt, nba-ratings-source-20261209T133653Z.json)
+requests recorded: 10
+ok    0 requests to the retired provider's route or host (0 found) of 10
+ok    the list was read through the relay /nba-stats route
+ok    the R2 clutch object was read
+ok    the board was read
+ok    a box score was read
+ok    the client file was read for the drift sentinel
+ok    the log names neither the retired provider nor R3
+ok    the manifest has no bdl section and no bdl join
+ok    the coverage object has no bdlRows
+ok    both teams are in joins.perTeam with an nba array and no bdl key
+ok    joins.nba judged 10 players (designed: 10)
+ok    designed classes: exact 7, missed 2, lastUnconfirmed 1 (read: exact 7, missed 2, lastUnconfirmed 1)
+ok    listSource is "relay" (designed: relay)
+ok    drift sentinel reads "CLEAN (5 of 5 expressions found once in field.js at main, sh" (expected prefix "CLEAN (5 of 5")
+ok    the coverage line prints the games, the players, the teams and the single list
+VERIFY PASSED: every check above
+verify exit 0
+
+---- 5. the verifier broken on purpose: five mutants of a COPY of the probe, each re-adding one thing the order removed (anchor unique and applied, or the script aborts)
+caught  X1 a request to the retired provider is made at the start of main(): probe exit 0, verifier exit 1, red lines: 0 requests to the retired provider's route or host (1 found: htt
+caught  X2 the two-field name-map expression returns to DRIFT (the sentinel counts 6 expressions): probe exit 0, verifier exit 1, red lines: drift sentinel reads "CLEAN (6 of 6 expressions found once in fi
+caught  X3 the log names the provider again: probe exit 0, verifier exit 1, red lines: the log names neither the retired provider nor R3
+caught  X4 the manifest gets a bdl section again: probe exit 0, verifier exit 1, red lines: the manifest has no bdl section and no bdl join
+caught  X5 the list is read from a different route (the relay prefix is dropped): probe exit 0, verifier exit 1, red lines: the list was read through the relay /nba-stats route | both teams are in joins.perTeam with an nba array and no bdl key | joins.nba judged undefined players (designed: 10) | designed classes: exact 7, missed 2, lastUnconfirmed 1 (read: ex | listSource is "null" (designed: relay) | the coverage line prints the games, the players, the teams and t
+5 of 5 mutants turned the verifier red on the declared check
+mutate exit 0
+
+================================================================================================
+SOURCE 1 of 3: stub-fetch.mjs
+// Offline stand-in for the network, loaded with `node --import ./stub-fetch.mjs scripts/nba-ratings-source-probe.mjs`.
+// Serves fixtures for every host the probe's driver reads, records every URL it is asked for, and writes the record to $OUT_DIR/requests.json on exit.
+// A request to the retired provider's route or host is ANSWERED (so a regression would not crash the run) and RECORDED (so the verifier can fail on it).
+import fs from 'node:fs'
+import path from 'node:path'
+const OUT = process.env.OUT_DIR || '.'
+const CLIENT_FIELD = process.env.CLIENT_FIELD_JS
+const asked = []
+const j = (obj, status = 200, extra = {}) => new Response(JSON.stringify(obj), { status, headers: { 'content-type': 'application/json', ...extra } })
+const names = ['Jayson Tatum', 'Jaylen Brown', 'Jalen Williams', 'Jaylin Williams', 'Nikola Jokić', 'P.J. Washington', 'Jaren Jackson Jr.', 'Jalen Brunson', 'Karl-Anthony Towns', 'Josh Hart', 'Derrick White', 'Mikal Bridges']
+const listDoc = (adv) => ({ resource: 'leaguedashplayerstats', parameters: { Season: '2026-27' }, resultSets: [{ name: 'LeagueDashPlayerStats', headers: ['PLAYER_ID', 'PLAYER_NAME', 'TEAM_ABBREVIATION', 'GP', 'MIN', adv ? 'NET_RATING' : 'PLUS_MINUS'],
+  rowSet: names.map((n, i) => [i + 1, n, 'XXX', 12 + (i % 5), 24 + i, adv ? (i % 7) - 3 : ((i % 9) - 4) / 2]) }] })
+const athlete = (name, mins, o = {}) => ({ athlete: { displayName: name }, stats: [mins], starter: !!o.starter, didNotPlay: !!o.dnp, ...(o.active === false ? { active: false } : {}) })
+const box = { boxscore: { players: [
+  { team: { abbreviation: 'BOS' }, statistics: [{ athletes: [athlete('Jayson Tatum', '36:10', { starter: true }), athlete('Jaylen Brown', '34:00', { starter: true }), athlete('Ziaire Williams', '20:00'), athlete('Nikola Jokic', '18:30'), athlete('Derrick White', '30:00'), athlete('Bench Guy', '0', { dnp: true })] }] },
+  { team: { abbreviation: 'NYK' }, statistics: [{ athletes: [athlete('Jalen Brunson', '38:00', { starter: true }), athlete('Karl-Anthony Towns', '35:00', { starter: true }), athlete('Josh Hart', '33:00'), athlete('Jaren Jackson', '15:00'), athlete('Mikal Bridges', '32:00')] }] } ] } }
+globalThis.fetch = async (url, opts = {}) => {
+  const u = new URL(String(url))
+  asked.push(String(url))
+  if (/balldontlie/i.test(u.host) || /\/bdl(\/|$)/i.test(u.pathname)) return j({ data: [], meta: { stub: 'a request to the retired provider was made' } })
+  if (u.host === 'relay.stub.invalid') {
+    if (u.pathname === '/nba-stats/leaguedashplayerstats') return j(listDoc(u.searchParams.get('MeasureType') === 'Advanced'), 200, { 'cache-control': 'max-age=21600' })
+    if (u.pathname.startsWith('/nba-clutch/')) return j({ updated: '2026-12-09T12:45:23Z', source: 'stats.nba.com', seasonType: 'Regular Season', teams: { a: { gp: 20 }, b: { gp: 19 } } }, 200, { 'x-source': 'r2' })
+    if (u.pathname === '/v2/games') return j({ games: [{ espnEventId: '401000001', state: 'post', away: { abbr: 'BOS' }, home: { abbr: 'NYK' } }] })
+    if (u.pathname.startsWith('/espn-summary/')) return j(box)
+  }
+  if (u.host === 'stats.nba.com') return j({ resultSets: [{ name: 'LeagueDashLineups', headers: ['GROUP_NAME', 'MIN'], rowSet: [['a - b - c - d - e', 120], ['f - g - h - i - j', 30]] }] })
+  if (u.host === 'raw.githubusercontent.com') return new Response(fs.readFileSync(CLIENT_FIELD, 'utf8'), { status: 200 })
+  return j({ stub: 'unexpected host' }, 599)
+}
+process.on('exit', () => { fs.mkdirSync(OUT, { recursive: true }); fs.writeFileSync(path.join(OUT, 'requests.json'), JSON.stringify(asked, null, 1)) })
+
+SOURCE 2 of 3: verify-run.mjs
+// Verifies one stubbed run of the probe. Usage: node verify-run.mjs <OUT_DIR> <expected drift prefix>
+import fs from 'node:fs'
+import path from 'node:path'
+const [dir, driftPrefix] = process.argv.slice(2)
+const reqs = JSON.parse(fs.readFileSync(path.join(dir, 'requests.json'), 'utf8'))
+const files = fs.readdirSync(dir)
+const txtF = files.find((f) => /^nba-ratings-source-.*\.txt$/.test(f)), jsonF = files.find((f) => /^nba-ratings-source-.*\.json$/.test(f))
+const bad = []
+const check = (ok, what) => { console.log(`${ok ? 'ok  ' : 'FAIL'}  ${what}`); if (!ok) bad.push(what) }
+check(!!txtF && !!jsonF, `the probe wrote its two evidence files (${txtF}, ${jsonF})`)
+const txt = txtF ? fs.readFileSync(path.join(dir, txtF), 'utf8') : '', M = jsonF ? JSON.parse(fs.readFileSync(path.join(dir, jsonF), 'utf8')) : {}
+console.log(`requests recorded: ${reqs.length}`)
+const hitsBdl = reqs.filter((r) => /balldontlie|\/bdl(\/|\?|$)/i.test(r))
+check(hitsBdl.length === 0, `0 requests to the retired provider's route or host (${hitsBdl.length} found${hitsBdl.length ? ': ' + hitsBdl.join(', ') : ''}) of ${reqs.length}`)
+const has = (re) => reqs.some((r) => re.test(r))
+check(has(/relay\.stub\.invalid\/nba-stats\/leaguedashplayerstats\?/), 'the list was read through the relay /nba-stats route')
+check(has(/relay\.stub\.invalid\/nba-clutch\/clutch_regular\.json/), 'the R2 clutch object was read')
+check(has(/relay\.stub\.invalid\/v2\/games\?sport=nba/), 'the board was read')
+check(has(/relay\.stub\.invalid\/espn-summary\//), 'a box score was read')
+check(has(/raw\.githubusercontent\.com\/.*\/src\/legacy\/field\.js/), 'the client file was read for the drift sentinel')
+check(!/\bBDL\b|balldontlie|\bR3\b/i.test(txt), 'the log names neither the retired provider nor R3')
+check(M.sections && M.sections.bdl === undefined && M.joins && M.joins.bdl === undefined, 'the manifest has no bdl section and no bdl join')
+check(M.coverage && M.coverage.bdlRows === undefined, 'the coverage object has no bdlRows')
+check(Array.isArray(M.joins && M.joins.perTeam) && M.joins.perTeam.length === 2 && M.joins.perTeam.every((r) => !('bdl' in r) && Array.isArray(r.nba)), 'both teams are in joins.perTeam with an nba array and no bdl key')
+check(M.joins && M.joins.nba && M.joins.nba.n === 10, `joins.nba judged ${M.joins && M.joins.nba && M.joins.nba.n} players (designed: 10)`)
+check(M.joins && M.joins.nba && M.joins.nba.exact === 7 && M.joins.nba.missed === 2 && M.joins.nba.lastUnconfirmed === 1, `designed classes: exact 7, missed 2, lastUnconfirmed 1 (read: exact ${M.joins && M.joins.nba && M.joins.nba.exact}, missed ${M.joins && M.joins.nba && M.joins.nba.missed}, lastUnconfirmed ${M.joins && M.joins.nba && M.joins.nba.lastUnconfirmed})`)
+check(M.listSource === 'relay', `listSource is "${M.listSource}" (designed: relay)`)
+check(M.coverage && String(M.coverage.drift).startsWith(driftPrefix), `drift sentinel reads "${M.coverage && String(M.coverage.drift).slice(0, 60)}" (expected prefix "${driftPrefix}")`)
+check(/coverage: 1 of 1 NBA games on the board read a box score; 10 players judged \(top 5 per team, 2 teams\); list: stats\.nba\.com base 12 rows;/.test(txt), 'the coverage line prints the games, the players, the teams and the single list')
+console.log(bad.length ? `VERIFY FAILED: ${bad.length} of the checks above` : 'VERIFY PASSED: every check above')
+process.exit(bad.length ? 1 : 0)
+
+SOURCE 3 of 3: mutate-and-verify.mjs
+// Each mutant re-adds one thing the owner's order removed, to a COPY of the probe; the verifier must turn red on it. The anchor must occur once and the text must change, or this aborts.
+import fs from 'node:fs'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+const [probe, checks, stub, verify, field, work] = process.argv.slice(2)
+const SRC = fs.readFileSync(probe, 'utf8')
+const M = [
+  { id: 'X1', what: 'a request to the retired provider is made at the start of main()', from: "log(`nba-ratings-source-probe  ${now.toISOString()}", to: "await get(`${RELAY}/bdl/nba/v1/season_averages?season=2025&per_page=100`, { timeoutMs: 20000 })\n  log(`nba-ratings-source-probe  ${now.toISOString()}", expectRed: /0 requests to the retired provider/ },
+  { id: 'X2', what: 'the two-field name-map expression returns to DRIFT (the sentinel counts 6 expressions)', from: "export const DRIFT = [\n", to: "export const DRIFT = [\n  { id: 'D1', what: 'x', re: /const lastName = name\\.split\\(' '\\)\\.slice\\(-1\\)\\[0\\] \\|\\| '';/g },\n", expectRed: /drift sentinel reads/ },
+  { id: 'X3', what: 'the log names the provider again', from: "log('R4  join coverage on tonight\\'s box scores')", to: "log('R3  BDL as the client asks for it')\n  log('R4  join coverage on tonight\\'s box scores')", expectRed: /the log names neither/ },
+  { id: 'X4', what: 'the manifest gets a bdl section again', from: "M.sections.r2 = {}", to: "M.sections.r2 = {}; M.sections.bdl = { 2025: { rows: 0 } }", expectRed: /no bdl section/ },
+  { id: 'X5', what: 'the list is read from a different route (the relay prefix is dropped)', from: '`${relay}/nba-stats/${endpoint}?${qs}`', to: '`${relay}/${endpoint}?${qs}`', expectRed: /read through the relay \/nba-stats route/ },
+]
+let caught = 0
+fs.mkdirSync(work, { recursive: true })
+for (const m of M) {
+  const n = SRC.split(m.from).length - 1
+  if (n !== 1) { console.error(`ABORT ${m.id}: the anchor occurs ${n} times`); process.exit(3) }
+  const text = SRC.replace(m.from, () => m.to)
+  if (text === SRC) { console.error(`ABORT ${m.id}: nothing changed`); process.exit(3) }
+  const d = path.join(work, m.id); fs.rmSync(d, { recursive: true, force: true }); fs.mkdirSync(d, { recursive: true })
+  fs.copyFileSync(checks, path.join(d, 'checks.mjs')); fs.writeFileSync(path.join(d, 'probe.mjs'), text)
+  const out = path.join(d, 'out')
+  const run = spawnSync(process.execPath, ['--import', stub, path.join(d, 'probe.mjs')], { encoding: 'utf8', env: { ...process.env, RELAY_URL: 'https://relay.stub.invalid', OUT_DIR: out, ET_DATE: '2026-12-08', CLIENT_FIELD_JS: field }, timeout: 120000 })
+  const v = spawnSync(process.execPath, [verify, out, 'CLEAN (5 of 5'], { encoding: 'utf8' })
+  const red = v.status !== 0 && m.expectRed.test(v.stdout.split('\n').filter((l) => l.startsWith('FAIL')).join('\n'))
+  if (red) caught++
+  console.log(`${red ? 'caught' : 'MISSED'}  ${m.id} ${m.what}: probe exit ${run.status}, verifier exit ${v.status}, red lines: ${v.stdout.split('\n').filter((l) => l.startsWith('FAIL')).map((l) => l.slice(6, 70)).join(' | ') || '(none)'}`)
+}
+console.log(`${caught} of ${M.length} mutants turned the verifier red on the declared check`)
+process.exit(caught === M.length ? 0 : 1)

@@ -25,8 +25,6 @@ const M = [
   { id: 'M05', what: 'the age is divided by the wrong number of milliseconds per hour', from: 'Math.round(((nowMs - t) / 3.6e6) * 10) / 10', to: 'Math.round(((nowMs - t) / 3.6e5) * 10) / 10', red: ['C25'] },
   { id: 'M06', what: 'the singular resultSet shape is refused', from: ': doc && doc.resultSet ? [doc.resultSet] : null', to: ': null', red: ['C24'] },
   { id: 'M07', what: 'a row takes each header\'s value from the next column', from: '[h, r[i]]', to: '[h, r[i + 1]]', red: ['C24', 'C28'] }, // C28 added 2026-12-09 (A2): the first A2 run showed it red, and it reads rows[0].PLAYER_NAME through parseResultSet
-  { id: 'M08', what: 'a player whose plus_minus is 0 is dropped from the qMap keys', from: 'if (key && p.plus_minus != null) q[key] = 1', to: 'if (key && p.plus_minus) q[key] = 1', red: ['C08'] },
-  { id: 'M09', what: 'the qMap key is not lowercased', from: ".last_name) || ''}`.trim().toLowerCase()", to: ".last_name) || ''}`.trim()", red: ['C08'] },
   { id: 'M10', what: 'a name field is not trimmed before it becomes a key', from: "String(r[field] == null ? '' : r[field]).trim().toLowerCase()", to: "String(r[field] == null ? '' : r[field]).toLowerCase()", red: ['C09'] },
   { id: 'M11', what: 'the exact full-name hit is never taken first', from: "if (keys.includes(name)) return { key: name, via: 'exact', candidates: 1 }", to: "if (false) return { key: name, via: 'exact', candidates: 1 }", red: ['C01', 'C05', 'C06', 'C11'] },
   { id: 'M12', what: 'the last name is the FIRST token of the name', from: "const lastName = name.split(' ').slice(-1)[0] || ''\n  if (keys.includes(name))", to: "const lastName = name.split(' ')[0] || ''\n  if (keys.includes(name))", red: ['C02', 'C03', 'C12', 'C14', 'C15', 'C16', 'C17'] },

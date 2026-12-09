@@ -1,14 +1,15 @@
 #!/usr/bin/env node
 // TASK 0 of the Lineup Edge quality-signal CC-CMD (jubilant-bassoon docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md), filed with this probe. LAB-FIRST-A: the measurement lives here.
 //
-// The question the owner's note of 2026-12-09 raises: can the one number "Lineup Edge" takes from BallDontLie (a season plus/minus per player, 100 players, fetched once a day) come
-// from stats.nba.com for $0 and for all ~450 players instead, and does that change what the page prints? Five things are measured, each by one read, none of them assumed:
+// The question the owner's note of 2026-12-09 raises: can the one number "Lineup Edge" draws (a season plus/minus per player) come from stats.nba.com for $0 and for all ~450 players,
+// and does that change what the page prints? Four things are measured, each by one read, none of them assumed. A fifth, R3, read the third-party provider that number came from; it was
+// removed 2026-12-09 on the owner's order that no process, item or feature use that provider (docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md in jubilant-bassoon, section 13).
+// R1, R2, R4 and R5 keep their names so that the outputs already recorded still read.
 //
 //   R1  does stats.nba.com answer a runner, with the headers the relay sends (field-relay-nba src/index.js:345)?        leaguedashplayerstats Base and Advanced, leaguedashlineups (5-man)
 //   R2  does the Worker's own egress to stats.nba.com work now?   the relay's R2 clutch object (`updated`, `source`, `gp`) is written only by the Worker's cron (src/nba-clutch-r2.js)
-//   R3  what does the client's BDL request return, and for which season?          the client sends season=2025 (field.js fetchBDLSeasonAverages); season=2026 is read beside it
 //   R4  JOIN COVERAGE on tonight's real box scores: of the five players the page reads out of each team's box score (field.js bsTeamActive), how many does the client's own match
-//       rule (computeQuality: exact lowercased full name, else the FIRST key that ends with " " + the last token) find in each list, how many of those are the same player a strict
+//       rule (computeQuality: exact lowercased full name, else the FIRST key that ends with " " + the last token) find in the stats.nba.com list, how many of those are the same player a strict
 //       name join finds, and how many are a different one?   The last-token fallback is the reason this is measured: it picks the first of several "williams".
 //   R5  how many 5-man lineups carry enough minutes to be worth looking up
 //
@@ -16,12 +17,12 @@
 // note on the stats.nba.com source (src/index.js:328-342, ADR-003) records terms that restrict redistribution, and whether anything beyond measurement is covered is a Rule 45 decision
 // for the owner, not one this probe makes. It reads three stats.nba.com endpoints once each from a runner; nothing in production changes.
 //
-// THE CLIENT'S RULES ARE COPIES. qKeysOf, clientMatch and activeTop below are written from field.js at the commit the driver reads; a copy is locally true and says nothing about the
+// THE CLIENT'S RULES ARE COPIES. clientMatch and activeTop below are written from field.js at the commit the driver reads; a copy is locally true and says nothing about the
 // source (CLAUDE.md, "Is this the source, or a copy of the source?"). So the driver fetches the client's file at run time and checks that each expression this file copies is still
 // there exactly once (DRIFT, below); a missing or doubled expression makes R4 NOT JUDGED and names it. The sha256 of the file read is printed.
 //
 // PREMISES (Rule 100), each with the one reading that refutes it:
-//   P1  the client keys a player by the lowercased "first last" of the BDL record and keeps one with a non-null plus_minus            refuted by: DRIFT D1 or D2 not found once
+//   P1  (retired 2026-12-09 with the provider it was about: how the client built its name map from that provider's records; its two expressions, D1 and D2, left the list with it)
 //   P2  it finds a player by exact key, else by the first key ending with " " + the last space-separated token                      refuted by: DRIFT D3 or D4 not found once
 //   P3  it reads the box score's five most-minutes active players per team                                                           refuted by: DRIFT D5 to D7 not found once
 //   P4  stats.nba.com answers a GitHub runner                                                                                        refuted by: R1 reads a timeout or a non-200 (printed, and R4 for the NBA list is then NOT MEASURED)
@@ -63,16 +64,8 @@ export function parseResultSet(doc, name) {
 }
 
 // ── pure: the client's rules (COPIES of jubilant-bassoon src/legacy/field.js, fetchRosterAdvantage; DRIFT below says when the source moved) ──────────────────────────────────
-// D1, D2: the qMap a BDL season-averages answer builds. Only the KEYS matter to a join, and they are kept in insertion order, which is the order Object.entries walks.
-export function qKeysOf(rows) {
-  const q = {}
-  for (const p of rows) {
-    const key = `${(p.player && p.player.first_name) || ''} ${(p.player && p.player.last_name) || ''}`.trim().toLowerCase()
-    if (key && p.plus_minus != null) q[key] = 1
-  }
-  return Object.keys(q)
-}
-// The same construction for a source with one name field (stats.nba.com PLAYER_NAME): lowercased and trimmed, nothing else, so a diacritic stays.
+// The keys a name map would hold for a source with one name field (stats.nba.com PLAYER_NAME): lowercased and trimmed, nothing else, so a diacritic stays. Only the KEYS matter to a join, and they are
+// kept in insertion order, which is the order Object.entries walks. (D1 and D2, the construction from the retired provider's two-field records, were removed 2026-12-09.)
 export function qKeysOfName(rows, field) {
   const q = {}
   for (const r of rows) { const key = String(r[field] == null ? '' : r[field]).trim().toLowerCase(); if (key) q[key] = 1 }
@@ -138,8 +131,6 @@ export function tally(results) {
 
 // ── pure: drift sentinel ───────────────────────────────────────────────────────────────────────────────────────────────────────
 export const DRIFT = [
-  { id: 'D1', what: 'a qMap key is the lowercased "first last" of the BDL player', re: /const key = `\$\{p\.player\?\.first_name\|\|''\} \$\{p\.player\?\.last_name\|\|''\}`\.trim\(\)\.toLowerCase\(\);/g },
-  { id: 'D2', what: 'a player enters qMap only with a non-null plus_minus', re: /if \(key && p\.plus_minus != null\) qMap\[key\] = parseFloat\(p\.plus_minus\) \|\| 0;/g },
   { id: 'D3', what: 'the last name is the last space-separated token', re: /const lastName = name\.split\(' '\)\.slice\(-1\)\[0\] \|\| '';/g },
   { id: 'D4', what: 'a player is found by exact key, else the first key ending with " " + last name', re: /const qVal = qMap\[name\]\s*\?\? Object\.entries\(qMap\)\.find\(\(\[k\]\) => k\.endsWith\(' ' \+ lastName\)\)\?\.\[1\]/g },
   { id: 'D5', what: 'a box-score player counts when not DNP and not inactive', re: /\.filter\(a => !a\.didNotPlay && a\.active !== false\)/g },
@@ -171,7 +162,7 @@ export function listDist(rows, valueField) {
 
 // ── pure: the log────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function coverageLine(c) {
-  return `coverage: ${c.gamesRead} of ${c.gamesOnBoard} NBA games on the board read a box score; ${c.playersJudged} players judged (top ${c.topN} per team, ${c.teamsJudged} teams); lists: BDL ${c.bdlRows} rows, stats.nba.com base ${c.nbaRows == null ? 'NOT READ' : c.nbaRows + ' rows'}; ` +
+  return `coverage: ${c.gamesRead} of ${c.gamesOnBoard} NBA games on the board read a box score; ${c.playersJudged} players judged (top ${c.topN} per team, ${c.teamsJudged} teams); list: stats.nba.com base ${c.nbaRows == null ? 'NOT READ' : c.nbaRows + ' rows'}; ` +
     `stats.nba.com from this runner: ${c.nbaReach}; client drift sentinel: ${c.drift}; this is ONE evening's rosters, not the season's`
 }
 
@@ -192,9 +183,6 @@ async function selfTest() {
     ['C05', 'a name without its suffix finds nothing against a key with one, and with it is exact', () => clientMatch(['jaren jackson jr.'], 'Jaren Jackson').via === 'none' && clientMatch(['jaren jackson jr.'], 'Jaren Jackson Jr.').via === 'exact'],
     ['C06', 'the exact full name wins over an earlier key that only shares the last token', () => { const m = clientMatch(['jalen williams', 'ziaire williams'], 'Ziaire Williams'); return m.via === 'exact' && m.key === 'ziaire williams' }],
     ['C07', 'an empty name finds nothing', () => clientMatch(['jayson tatum'], '').via === 'none'],
-    ['C08', 'qKeysOf drops a player with a null plus_minus, keeps 0, collapses a repeated name to its first position, and lowercases', () => {
-      const k = qKeysOf([{ player: { first_name: 'Jayson', last_name: 'Tatum' }, plus_minus: 5.1 }, { player: { first_name: 'No', last_name: 'Value' }, plus_minus: null }, { player: { first_name: 'Zero', last_name: 'Pm' }, plus_minus: 0 }, { player: { first_name: 'Jayson', last_name: 'TATUM' }, plus_minus: 4 }, { player: { first_name: 'Ann', last_name: 'Other' }, plus_minus: 1 }])
-      return JSON.stringify(k) === JSON.stringify(['jayson tatum', 'zero pm', 'ann other']) }],
     ['C09', 'qKeysOfName lowercases and trims one name field and keeps an accent', () => JSON.stringify(qKeysOfName([{ PLAYER_NAME: ' Nikola Jokić ' }, { PLAYER_NAME: '' }, { PLAYER_NAME: null }, { PLAYER_NAME: 'Nikola Jokić' }], 'PLAYER_NAME')) === JSON.stringify(['nikola jokić'])],
     ['C10', 'strictKey folds accents, drops periods and apostrophes, reads a hyphen as a space and removes a generational suffix', () => [['Nikola Jokić', 'nikola jokic'], ["De'Aaron Fox", 'deaaron fox'], ['P.J. Washington', 'pj washington'], ['Jaren Jackson Jr.', 'jaren jackson'], ['Karl-Anthony Towns', 'karl anthony towns'], ['Marvin Bagley III', 'marvin bagley'], ['Alperen Şengün', 'alperen sengun'], ['Jr', 'jr']].every(([a, b]) => strictKey(a) === b)],
     ['C11', 'classify: exact', () => classify(['jayson tatum'], sIdx(['jayson tatum']), 'Jayson Tatum').cls === 'exact'],
@@ -220,14 +208,14 @@ async function selfTest() {
       return a.rows.length === 2 && a.rows[1].Y === 4 && b.rows[0].Z === 9 && c.rows[0].Q === 7 && parseResultSet({}) === null && parseResultSet({ resultSets: [{ name: 'A', headers: 'no', rowSet: [] }] }) === null && parseResultSet(doc, 'nope') === null }],
     ['C25', 'ageHours is the hours between an ISO time and now to one place, and null for a time that is not one', () => ageHours('2026-12-01T00:00:00Z', Date.parse('2026-12-02T12:00:00Z')) === 36 && ageHours('nope', 1) === null],
     ['C26', 'driftCheck: every anchor once is clean; one removed is named as found 0; one doubled is named as found 2', () => {
-      const text = ["const key = `${p.player?.first_name||''} ${p.player?.last_name||''}`.trim().toLowerCase();", 'if (key && p.plus_minus != null) qMap[key] = parseFloat(p.plus_minus) || 0;', "const lastName = name.split(' ').slice(-1)[0] || '';",
+      const text = ["const lastName = name.split(' ').slice(-1)[0] || '';",
         "const qVal = qMap[name]\n          ?? Object.entries(qMap).find(([k]) => k.endsWith(' ' + lastName))?.[1]", '.filter(a => !a.didNotPlay && a.active !== false)', "mins: parseFloat((a.stats||[])[0]||'0') || 0,",
         '.filter(a => a.mins > 0 || a.starter)\n        .sort((a,b) => b.mins - a.mins)\n        .slice(0, 5)'].join('\n')
-      const clean = driftCheck(text), without = driftCheck(text.replace('.filter(a => !a.didNotPlay && a.active !== false)', '')), doubled = driftCheck(text + '\n' + text.split('\n')[2])
+      const clean = driftCheck(text), without = driftCheck(text.replace('.filter(a => !a.didNotPlay && a.active !== false)', '')), doubled = driftCheck(text + '\n' + text.split('\n')[0])
       return clean.length === 0 && without.length === 1 && without[0].id === 'D5' && without[0].found === 0 && doubled.length === 1 && doubled[0].id === 'D3' && doubled[0].found === 2 }],
-    ['C27', 'coverageLine prints every denominator: games read of games on the board, players, teams, both list sizes, the reach of stats.nba.com, the drift state', () => {
-      const l = coverageLine({ gamesRead: 2, gamesOnBoard: 3, playersJudged: 20, topN: 5, teamsJudged: 4, bdlRows: 100, nbaRows: 540, nbaReach: 'base 200 in 900 ms', drift: 'CLEAN (7 of 7 expressions found once)' })
-      return ['2 of 3 NBA games', '20 players judged (top 5 per team, 4 teams)', 'BDL 100 rows', 'stats.nba.com base 540 rows', 'base 200 in 900 ms', 'CLEAN (7 of 7', 'ONE evening'].every((s) => l.includes(s)) && coverageLine({ gamesRead: 0, gamesOnBoard: 0, playersJudged: 0, topN: 5, teamsJudged: 0, bdlRows: 0, nbaRows: null, nbaReach: 'timeout', drift: 'NOT CHECKED' }).includes('NOT READ') }],
+    ['C27', 'coverageLine prints every denominator: games read of games on the board, players, teams, the list size, the reach of stats.nba.com, the drift state', () => {
+      const l = coverageLine({ gamesRead: 2, gamesOnBoard: 3, playersJudged: 20, topN: 5, teamsJudged: 4, nbaRows: 540, nbaReach: 'base 200 in 900 ms', drift: 'CLEAN (5 of 5 expressions found once)' })
+      return ['2 of 3 NBA games', '20 players judged (top 5 per team, 4 teams)', 'list: stats.nba.com base 540 rows', 'base 200 in 900 ms', 'CLEAN (5 of 5', 'ONE evening'].every((s) => l.includes(s)) && coverageLine({ gamesRead: 0, gamesOnBoard: 0, playersJudged: 0, topN: 5, teamsJudged: 0, nbaRows: null, nbaReach: 'timeout', drift: 'NOT CHECKED' }).includes('NOT READ') }],
     ['C28', 'relayListCall: the first parameter set answering ends the reading after ONE request, the request is the relay route with that set\'s own query string, and the response headers pass through', async () => {
       const s = stub(answer([{ PLAYER_NAME: 'A', GP: 20 }]))
       const r = await relayListCall(s.get, 'https://r.example', 'leaguedashplayerstats', SETS)
@@ -303,21 +291,6 @@ async function main() {
   const ref = process.env.CLIENT_REF || 'main'
   const M = { stamp, etDate, season, relay: RELAY, clientRef: ref, sections: {}, joins: {} }
   log(`nba-ratings-source-probe  ${now.toISOString()}  ET date ${etDate}  season ${season}  relay ${RELAY}`)
-
-  // R3: the client's BDL request, and the other season beside it
-  const bdl = {}
-  for (const s of [2025, 2026]) {
-    const r = await get(`${RELAY}/bdl/nba/v1/season_averages?season=${s}&per_page=100`, { timeoutMs: 20000 })
-    const rows = r.json && Array.isArray(r.json.data) ? r.json.data : null
-    const gp = rows ? rows.map((p) => (p.games_played != null ? p.games_played : p.gp)) : []
-    bdl[s] = { status: r.status, ms: r.ms, rows: rows ? rows.length : null, withPlusMinus: rows ? rows.filter((p) => p.plus_minus != null).length : null, plusMinus: dist(rows ? rows.map((p) => p.plus_minus) : []),
-      gamesPlayed: dist(gp), topLevelKeys: rows && rows[0] ? Object.keys(rows[0]).slice(0, 40) : null, head: r.head, error: r.error || null, _rows: rows }
-  }
-  M.sections.bdl = Object.fromEntries(Object.entries(bdl).map(([k, v]) => { const { _rows, ...rest } = v; return [k, rest] }))
-  log('')
-  log('R3  BDL as the client asks for it (GET /bdl/nba/v1/season_averages?season=<s>&per_page=100)')
-  for (const s of [2025, 2026]) { const b = bdl[s]; log(`    season=${s}${s === 2025 ? ' (the client\'s literal)' : ''}: HTTP ${b.status} in ${b.ms} ms, ${b.rows == null ? 'no data array' : b.rows + ' rows'}, plus_minus present on ${b.withPlusMinus}, plus_minus ${JSON.stringify(b.plusMinus)}, games played ${JSON.stringify(b.gamesPlayed)}${b.error ? `, error ${b.error}` : ''}${b.head ? `, head "${b.head}"` : ''}`) }
-  log(`    first row's top-level keys (season=2025): ${JSON.stringify(bdl[2025].topLevelKeys)}`)
 
   // R2: the Worker's own egress, read from what the Worker last wrote
   M.sections.r2 = {}
@@ -409,8 +382,8 @@ async function main() {
   const board = await get(`${RELAY}/v2/games?sport=nba&date=${etDate}`, { timeoutMs: 20000 })
   const games = board.json && Array.isArray(board.json.games) ? board.json.games : []
   log(`    board ${etDate}: HTTP ${board.status}, ${games.length} NBA game(s): ${games.map((g) => `${g.away && g.away.abbr}@${g.home && g.home.abbr} ${g.state}`).join(', ')}`)
-  const lists = { bdl: qKeysOf(bdl[2025]._rows || []), nba: relayCalls.base.rs ? qKeysOfName(relayCalls.base.rs.rows, 'PLAYER_NAME') : null }
-  const idx = { bdl: strictIndex(lists.bdl), nba: lists.nba ? strictIndex(lists.nba) : null }
+  const nbaKeys = relayCalls.base.rs ? qKeysOfName(relayCalls.base.rs.rows, 'PLAYER_NAME') : null
+  const nbaIdx = nbaKeys ? strictIndex(nbaKeys) : null
   const judged = drift.startsWith('CLEAN')
   const perTeam = []
   let gamesRead = 0
@@ -424,23 +397,22 @@ async function main() {
       const top = activeTop(t.statistics && t.statistics[0] ? t.statistics[0].athletes : [], 5)
       const names = top.map((a) => a.name)
       const row = { game: `${g.away.abbr}@${g.home.abbr}`, event: g.espnEventId, state: g.state, team: t.team && t.team.abbreviation, players: names.length }
-      for (const key of ['bdl', 'nba']) row[key] = lists[key] ? names.map((n) => classify(lists[key], idx[key], n)) : null
+      row.nba = nbaKeys ? names.map((n) => classify(nbaKeys, nbaIdx, n)) : null
       perTeam.push(row)
     }
   }
   const playersJudged = perTeam.reduce((n, r) => n + r.players, 0)
-  M.joins.perTeam = perTeam.map((r) => ({ game: r.game, event: r.event, state: r.state, team: r.team, players: r.players, bdl: r.bdl, nba: r.nba }))
+  M.joins.perTeam = perTeam.map((r) => ({ game: r.game, event: r.event, state: r.state, team: r.team, players: r.players, nba: r.nba }))
   if (!judged) log('    NOT JUDGED: the client\'s rules are not confirmed at ' + ref + ' (the drift sentinel above), so no join count is printed')
-  else for (const key of ['bdl', 'nba']) {
-    if (!lists[key]) { log(`    ${key === 'bdl' ? 'BDL' : 'stats.nba.com'} list: NOT MEASURED (the list was not read)`); continue }
-    const all = perTeam.flatMap((r) => r[key])
-    const T = tally(all)
-    M.joins[key] = T
-    log(`    ${key === 'bdl' ? 'BDL season=2025, ' + lists.bdl.length + ' keys' : 'stats.nba.com PLAYER_NAME via the relay, ' + lists.nba.length + ' keys'}: of ${T.n} players the client's rule finds ${T.matched} (exact ${T.exact}, by last token ${T.matched - T.exact}, of which ambiguous ${T.ambiguousLast}); same player as the strict join: ${T.sure}; a DIFFERENT player: ${T.lastDiffers}; unconfirmed: ${T.lastUnconfirmed}; missed though the strict join finds them: ${T.missed}; not in the list: ${T.absent}`)
-    for (const r of perTeam) { const ts = tally(r[key]); log(`      ${r.game} ${r.team} (${r.state}): ${ts.matched}/${ts.n} matched, ${ts.sure} sure, ${ts.lastDiffers} different, ${ts.missed} missed, ${ts.absent} absent${r[key].filter((x) => x.cls !== 'exact').length ? '  [' + r[key].filter((x) => x.cls !== 'exact').map((x) => `${x.name}: ${x.cls}${x.candidates > 1 ? ' of ' + x.candidates : ''}`).join('; ') + ']' : ''}`) }
+  else if (!nbaKeys) log('    stats.nba.com list: NOT MEASURED (the list was not read)')
+  else {
+    const T = tally(perTeam.flatMap((r) => r.nba))
+    M.joins.nba = T
+    log(`    stats.nba.com PLAYER_NAME via the relay, ${nbaKeys.length} keys: of ${T.n} players the client's rule finds ${T.matched} (exact ${T.exact}, by last token ${T.matched - T.exact}, of which ambiguous ${T.ambiguousLast}); same player as the strict join: ${T.sure}; a DIFFERENT player: ${T.lastDiffers}; unconfirmed: ${T.lastUnconfirmed}; missed though the strict join finds them: ${T.missed}; not in the list: ${T.absent}`)
+    for (const r of perTeam) { const ts = tally(r.nba); log(`      ${r.game} ${r.team} (${r.state}): ${ts.matched}/${ts.n} matched, ${ts.sure} sure, ${ts.lastDiffers} different, ${ts.missed} missed, ${ts.absent} absent${r.nba.filter((x) => x.cls !== 'exact').length ? '  [' + r.nba.filter((x) => x.cls !== 'exact').map((x) => `${x.name}: ${x.cls}${x.candidates > 1 ? ' of ' + x.candidates : ''}`).join('; ') + ']' : ''}`) }
   }
 
-  const cov = { gamesRead, gamesOnBoard: games.length, playersJudged, topN: 5, teamsJudged: perTeam.length, bdlRows: bdl[2025].rows == null ? 0 : bdl[2025].rows, nbaRows: relayCalls.base.rs ? relayCalls.base.rs.rows.length : null, nbaReach, drift }
+  const cov = { gamesRead, gamesOnBoard: games.length, playersJudged, topN: 5, teamsJudged: perTeam.length, nbaRows: relayCalls.base.rs ? relayCalls.base.rs.rows.length : null, nbaReach, drift }
   M.coverage = cov
   log('')
   log(coverageLine(cov))
@@ -449,7 +421,7 @@ async function main() {
   fs.writeFileSync(`${OUT}/nba-ratings-source-${stamp}.txt`, L.join('\n') + '\n')
   fs.writeFileSync(`${OUT}/nba-ratings-source-${stamp}.json`, JSON.stringify(M, null, 1) + '\n')
   // exit 2: nothing could be read at all (an instrument that read nothing says nothing); a source that did not answer is a MEASUREMENT and exits 0
-  process.exitCode = bdl[2025].rows == null && !rs.base && !relayCalls.base.rs && gamesRead === 0 ? 2 : 0
+  process.exitCode = !rs.base && !relayCalls.base.rs && gamesRead === 0 ? 2 : 0
 }
 
 if (isMain(import.meta.url)) {

@@ -1,7 +1,7 @@
 # Can the quality signal behind the client's "Lineup Edge" come from stats.nba.com, and does it cover the players the page shows?
 # scripts/nba-ratings-source-probe.mjs, run on a runner (the sandbox reaches neither *.workers.dev nor stats.nba.com): TASK 0 of jubilant-bassoon docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md.
 #
-# It reads, once each: the relay's /bdl season averages (the client's own request, season 2025, and season 2026 beside it), the relay's /nba-clutch R2 objects (their `updated` says whether the
+# It reads, once each: the relay's /nba-clutch R2 objects (their `updated` says whether the
 # Worker's own egress to stats.nba.com works now), stats.nba.com leaguedashplayerstats (Base and Advanced) and leaguedashlineups from this runner with the relay's headers, tonight's NBA board and
 # the box score of each game on it. Since Amendment A2 (2026-12-09) it also reads leaguedashplayerstats (Base and Advanced) THROUGH the relay's /nba-stats route, the Worker's own egress and the list that
 # rules 2 to 4 are read on. It commits counts, distributions and per-ESPN-player join outcomes, never a per-player NBA statistic (the script's header says why). Nothing in production changes.
