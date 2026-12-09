@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0b4c456` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48333041214 |
+| `0f3efc7` | 2026-12-09 | [served-text-census-20261209T151304Z.txt](served-text-census-20261209T151304Z.txt) | probe: the served text read for the removed provider across every tracked path, run 48333072741 |
+| `7203742` | 2026-12-09 | [served-text-census-2026-12-09.mjs](served-text-census-2026-12-09.mjs) | probe: the served-text census, every tracked path asked of the site, with its mutation harness |
+| `7203742` | 2026-12-09 | [served-text-census-mutation-2026-12-09-run1-before-fix.txt](served-text-census-mutation-2026-12-09-run1-before-fix.txt) | probe: the served-text census, every tracked path asked of the site, with its mutation harness |
+| `7203742` | 2026-12-09 | [served-text-census-mutation-2026-12-09.mjs](served-text-census-mutation-2026-12-09.mjs) | probe: the served-text census, every tracked path asked of the site, with its mutation harness |
+| `7203742` | 2026-12-09 | [served-text-census-mutation-2026-12-09.txt](served-text-census-mutation-2026-12-09.txt) | probe: the served-text census, every tracked path asked of the site, with its mutation harness |
+| `3bc5d47` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `e9e1ba7` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3254dff` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48315209285 |
 | `8457e88` | 2026-12-09 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: Gate B's reason no longer says production reads the provider the owner ordered out of use |
