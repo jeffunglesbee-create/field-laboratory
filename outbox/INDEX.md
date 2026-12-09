@@ -12,6 +12,16 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b1030b4` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48217410495 |
+| `639d5af` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: the ratings-source probe's first result, the rule applied as declared (STOP), and amendment A1 declared before Test W |
+| `c13e666` | 2026-12-09 | [nba-ratings-source-20261209T025950Z.json](nba-ratings-source-20261209T025950Z.json) | probe: the NBA ratings sources and the join coverage, run 48217416952 |
+| `c13e666` | 2026-12-09 | [nba-ratings-source-20261209T025950Z.txt](nba-ratings-source-20261209T025950Z.txt) | probe: the NBA ratings sources and the join coverage, run 48217416952 |
+| `085650f` | 2026-12-09 | [nba-ratings-source-probe-2026-12-09.md](nba-ratings-source-probe-2026-12-09.md) | probe: Lineup Edge quality-signal source (Task 0): stats.nba.com reach and name-join coverage, decision rule declared before the first run |
+| `085650f` | 2026-12-09 | [nba-ratings-source-probe-mutation-2026-12-09.txt](nba-ratings-source-probe-mutation-2026-12-09.txt) | probe: Lineup Edge quality-signal source (Task 0): stats.nba.com reach and name-join coverage, decision rule declared before the first run |
+| `085650f` | 2026-12-09 | [nba-ratings-source-probe-selftest-2026-12-09.txt](nba-ratings-source-probe-selftest-2026-12-09.txt) | probe: Lineup Edge quality-signal source (Task 0): stats.nba.com reach and name-join coverage, decision rule declared before the first run |
+| `5b3730d` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | docs: the run 48208750410 note's coverage line states the game clock the 13 judged blocks span (period 3 0.0 to period 4 8:13), not the draft's 'changed little' |
+| `ea6020c` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | docs: run 48208750410, the first clear-storage run: live PASS on SW h, rehearsals NOT JUDGED, cause of the rehearsal's missing NBA blocks not shown |
+| `ff5cedb` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `70927a2` | 2026-12-09 | [nba-client-path-20261209T021033Z.json](nba-client-path-20261209T021033Z.json) | probe: the NBA client path read through the deployed page, run 48208750410 |
 | `70927a2` | 2026-12-09 | [nba-client-path-20261209T021033Z.txt](nba-client-path-20261209T021033Z.txt) | probe: the NBA client path read through the deployed page, run 48208750410 |
 | `70927a2` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T015757Z.json](nba-client-path-rehearsal-clean-20261209T015757Z.json) | probe: the NBA client path read through the deployed page, run 48208750410 |
