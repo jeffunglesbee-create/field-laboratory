@@ -1,0 +1,35 @@
+no-launch pin row, run by hand in a throwaway worktree: the mutation row's own find and replace, over the fixed file
+================================================================================================================
+row:        scripts/mutation-check.mjs  id no-launch-check-pin-constant-stale  (find "export const EXPECTED_COMMANDS = 76", replace "... = 75", expect `node scripts/no-launch-check.mjs --self-test` FAILS)
+anchor:     occurs exactly once in scripts/no-launch-check.mjs (asserted before the replace, and the replace asserted applied)
+tree:       git worktree of lab HEAD with the two edited scripts copied in; it has no build/ and no node_modules, so two checks fail there on the CONTROL too (they need those directories)
+date:       2026-12-09 07:3xZ by date -u; node v22.23.5
+
+CONTROL (the fixed file, pin 76):  63/65 checks passed  exit 1
+MUTANT  (the row applied, pin 75): 56/65 checks passed  exit 1
+
+FAIL lines of the control (2):
+  FAIL  A LAUNCH THROUGH A PATH TO THE LIBRARY ENTRY IS A LAUNCH (require of the absolute path, import of its file URL): two lines, not the real library
+  FAIL  the axis-check mutation needs build/ (run `npm run build` first)
+
+FAIL lines of the mutant (9):
+  FAIL  A LAUNCH THROUGH A PATH TO THE LIBRARY ENTRY IS A LAUNCH (require of the absolute path, import of its file URL): two lines, not the real library
+  FAIL  THE PIN IS THE GUARD'S COUNT TODAY: `python3 scripts/check-browser-gate.py --plain-commands` lists exactly EXPECTED_COMMANDS commands (change the constant with the step that changes the list)
+  FAIL  MAIN ASKS OF THE GUARD'S LIST WHAT IT ASKS, BY KEY (not by the order of the keys, round 5, A5): a floor of MIN_COMMANDS (20), the pinned count (76) and the scan of scripts/; `--commands FILE` as
+  FAIL  planFor, BY KEY, hands measure() the commands, the trap, the width and the directory it was given, and for the guard's list the floor 20, the pin 76 and a scan of scripts/ that read real scripts
+  FAIL  THE REAL ENTRY, GUARD LIST OF 20 (the floor is met, the pin is 76): exits non-zero and says the guard listed 20 and this check pins 76, and is not the floor that refused it
+  FAIL  ...A LIST OF 76 CLEAN COMMANDS exits 0, prints its denominator, the pin it was held to and the scan it made of the fixture root's scripts/
+  FAIL  ...A LIST OF 77 exits non-zero and names both numbers (77 listed, 76 pinned)
+  FAIL  ...A LIST OF 3 is refused by the FLOOR as well as the pin (both messages): the floor MIN_COMMANDS reaches measure() from main() unchanged
+  FAIL  the axis-check mutation needs build/ (run `npm run build` first)
+
+FAIL lines in the mutant and not in the control (7): the pin's own check and the six rows that tie the literal sizes 76 and 77 to the constant
+  FAIL  ...A LIST OF 3 is refused by the FLOOR as well as the pin (both messages): the floor MIN_COMMANDS reache
+  FAIL  ...A LIST OF 76 CLEAN COMMANDS exits 0, prints its denominator, the pin it was held to and the scan it m
+  FAIL  ...A LIST OF 77 exits non-zero and names both numbers (77 listed, 76 pinned)
+  FAIL  MAIN ASKS OF THE GUARD'S LIST WHAT IT ASKS, BY KEY (not by the order of the keys, round 5, A5): a floor 
+  FAIL  THE PIN IS THE GUARD'S COUNT TODAY: `python3 scripts/check-browser-gate.py --plain-commands` lists exact
+  FAIL  THE REAL ENTRY, GUARD LIST OF 20 (the floor is met, the pin is 76): exits non-zero and says the guard li
+  FAIL  planFor, BY KEY, hands measure() the commands, the trap, the width and the directory it was given, and f
+
+In the full tree (with build/ and node_modules), the fixed file's self-test reads: 68/68 checks passed  exit 0
