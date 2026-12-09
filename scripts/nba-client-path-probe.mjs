@@ -24,7 +24,7 @@
 //   P7  a real ESPN summary restated as in play is shaped by the page like a live one                                      refuted by: the clean rehearsal does not PASS
 //
 // WHAT A PASS MEANS, and what it does not (Rule 91): every live NBA game block found in a compound prompt was judged. Games on the board that no prompt named, or that were not
-// in play when the prompt was built, are counted and named in the coverage line (the last line of the log). [ON COURT] is not judged: it is STAGED until U0 to U3 are read.
+// in play when the prompt was built, are counted and named in the coverage line (the last line of the log). [ON COURT] is not judged: the client no longer prints it (retired 2026-12-09, field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, section 6).
 //
 //   node scripts/nba-client-path-probe.mjs --self-test          no browser, no network: designed timelines, the judge only
 //   node scripts/nba-client-path-probe.mjs [--window 420] [--reload-every 120 [--clear-storage]]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
@@ -257,7 +257,7 @@ export function judgeRun(events, meta = {}) {
     judged: judged.length, pass: passN, fail: failN, notLive: unjudged.length }
   const coverage = `coverage: ${counts.loads} page load(s); ${counts.compound} compound prompt(s) of ${counts.posts} POST(s) to the proxy; ${counts.judged} live NBA game block(s) judged (${passN} pass, ${failN} fail) and ${counts.notLive} block(s) skipped as not in play; ` +
     `${counts.liveGamesNamed} of ${counts.liveGames} live NBA game(s) on the board named in a prompt; ${counts.reads} /espn-summary read(s) captured (${counts.reads200} answered 200); ${counts.boards} board sample(s); ` +
-    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.clearStorage ? '; storage emptied at the start of every page load' : ''}${meta.rehearse ? `; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture${meta.tamper ? ', and the judge was given a copy of each read with every PTS raised by one' : ''}; this is evidence about the probe, not about the relay or a game` : ''}${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
+    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (retired from the client 2026-12-09; it prints no such line); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.clearStorage ? '; storage emptied at the start of every page load' : ''}${meta.rehearse ? `; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture${meta.tamper ? ', and the judge was given a copy of each read with every PTS raised by one' : ''}; this is evidence about the probe, not about the relay or a game` : ''}${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
   return { verdict, reason, counts, judged, unjudged, liveKeys: [...liveKeys.entries()], coverage }
 }
 

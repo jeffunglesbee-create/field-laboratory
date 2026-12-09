@@ -1,0 +1,15 @@
+control C1 ok  only the text log written
+control C2 ok  only the JSON manifest written
+control C3 ok  both files written (the log and the manifest)
+control C4 ok  the probe wrote nothing, nothing tracked
+control C5 ok  the probe wrote nothing, an older file is tracked
+control C6 ok  an older file is tracked, a manifest is written
+control C7 ok  origin moves between the pull and the push
+control C8 ok  origin refuses every push
+MUT-A AS-DECLARED the code that lost the evidence: pathspecs given to git as they are, failure hidden, an empty stage exits 0: declared red [C1,C2,C4,C5], observed red [C1,C2,C4,C5]
+MUT-B AS-DECLARED the landing check is gone: declared red [C8], observed red [C8]
+MUT-C AS-DECLARED an empty stage exits 0: declared red [C4,C5], observed red [C4,C5]
+MUT-D AS-DECLARED the globs are not expanded to nothing when they match nothing: declared red [C1,C2], observed red [C1,C2]
+MUT-E AS-DECLARED nothing is committed: declared red [C1,C2,C3,C6,C7,C8], observed red [C1,C2,C3,C6,C7,C8]
+MUT-F AS-DECLARED the pull fetches but does not integrate: declared red [C7], observed red [C7]
+coverage: 6 of 6 mutants as declared; 8 cases each, the control green on all 8 first; one run: block cut from .github/workflows/nba-client-path-probe.yml

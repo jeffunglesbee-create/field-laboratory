@@ -1,0 +1,66 @@
+ok    C01 a live game, the prompt built from the latest read: leaders, fouls and officials all match
+ok    C02 the printed points differ from the read by one
+ok    C03 the prompt carries the numbers of the first read although a second 200 read arrived before the POST
+ok    C04 a live game with scorers and no [LEADERS] line
+ok    C05 a suffix name printed as the suffix alone
+ok    C06 a suffix name printed with its surname
+ok    C07 the only NBA game is not in play: not judged, never a pass
+ok    C08 a game in play and no compound prompt captured: not judged, never a pass
+ok    C09 a starter at 3 fouls in period 2 and no [FOUL TROUBLE] line
+ok    C10 a [FOUL TROUBLE] line naming a starter who is below the threshold
+ok    C11 two officials printed of the three the document lists
+ok    C12 only a read AFTER the POST matches the printed numbers
+ok    C13 two scorers tie for the lead: either is accepted
+ok    C14 the prompt's game has no board entry under its names
+ok    C15 a [LEADERS] line for a game whose event was never requested
+ok    C16 home leader printed before the away leader
+ok    C17 the latest read answered 503 with a readable body of older numbers: the earlier 200 read is the source
+ok    C18 one side with a scorer left out of the line
+ok    C19 a rebounds cell ESPN left unreadable is left out of the line
+ok    C20 the last line of the log is the coverage line
+ok    C21 the coverage line names the live games it did and did not reach
+ok    C22 a live NBA game on the board that no prompt names is counted, not passed
+ok    C23 the exposed copy that differs from the POST is counted
+ok    C24 a [FOUL TROUBLE] name printed under the other team's tricode
+ok    C25 period 4, a starter at 3 fouls: below the threshold, no [FOUL TROUBLE] line expected
+ok    C26 period 4, a starter at 4 fouls and no [FOUL TROUBLE] line
+ok    C27 the printed rebounds differ from the read
+ok    C29 the printed assists differ from the read
+ok    C30 two starters in foul trouble printed lowest fouls first
+ok    C31 three officials printed, the third a different person from the document's third
+ok    C32 two starters in foul trouble printed highest fouls first
+ok    C28 a game not yet in play is skipped and the game in play beside it is judged
+ok    C33 page loads are counted from the load events, not from the POSTs
+ok    C34 the log of a rehearsal says REHEARSAL in its title, its verdict and its coverage line, and the log of a live run says it nowhere
+ok    C35 the expectation line of a clean rehearsal says MET for a PASS and NOT MET for a FAIL, names the checks that failed, and a live log has none
+ok    C36 a copy of each read with every PTS raised by one, against a prompt built from the untouched reads, is a FAIL on the printed leaders' points and on nothing else (the tampered rehearsal must go red for the right reason)
+ok    C37 the layout a page prints (first NBA line at column 0, the next ones indented, an indented line after them) is read in full
+ok    C38 every line indented, as an older build printed them, is read in full
+ok    C39 a blank line inside a game's block does not end it
+ok    C40 the [LEADERS] line of the next game is not this game's: a game with no such line fails on that alone while the game below it, complete, passes
+ok    C41 the expectation line of a tampered rehearsal says MET for its own failure and NOT MET for a failure of another kind, and names the checks
+ok    C42 a clean rehearsal is met by a PASS and by nothing else
+ok    C43 a tampered rehearsal is met by a FAIL on the leaders' points in every judged block
+ok    C44 a tampered rehearsal is not met by a FAIL on the lines being missing (what run 48169230077 gave)
+ok    C45 a tampered rehearsal is not met by a PASS, nor by a run that judged nothing
+ok    C46 a tampered rehearsal is not met by the leaders' points failing together with another check
+ok    C47 a tampered rehearsal is not met when one judged block failed and another passed
+ok    C48 the log prints the lines the page printed in each judged block, so a FAIL can be read against them
+ok    C49 the record of a judged block carries the lines the page printed and the block's length
+ok    C50 the coverage line says the storage was emptied at the start of every page load when the run was started with --clear-storage, and does not say so otherwise
+ok    P1 leaders with all three stats
+ok    P2 leaders with a missing rebounds
+ok    P3 a suffix name in a leaders line
+ok    P4 an unreadable leaders part is reported
+ok    P5 foul trouble entries
+ok    P6 officials split on the slash
+ok    P7 expectedPrinted keeps the suffix and nothing else
+ok    P8 a block is found only with a [LEAGUE:] line under its header
+ok    P9 inPlaySummary restates a final document as in play with the given period and clock, and leaves the original alone
+ok    P10 liveV2Nba puts the first two NBA games in play (state, clock, period, scores, a start in the past) and leaves a third game, an id that is not an ESPN one, and the input alone
+ok    P11 tamperedRead raises every numeric PTS by one in a copy and leaves the original alone
+ok    P12 a block runs from its header to the next header, past an unindented line, and one game's lines are not the next game's
+ok    P13 a block ends where the slate ends: a line of the section after it is not the block's
+ok    P14 leagueCounts counts the game blocks of a prompt by league tag, and a header with no league line under it is not a block
+ok    P15 resetStorage empties both stores of the window it is given; a store whose clear() throws, and a window whose store cannot be read, do not stop the other store being emptied
+self-test: 65/65
