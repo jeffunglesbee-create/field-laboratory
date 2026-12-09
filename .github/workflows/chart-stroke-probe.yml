@@ -1,0 +1,102 @@
+# Does the CLIENT's own chart module draw the colour its call sites ask for?
+# outbox/chart-stroke-probe-2026-12-08.mjs bundles the real src/utils/chart.js of a jubilant-bassoon checkout with that checkout's own esbuild, mounts it in a page that defines the
+# product's tokens, calls fieldChart with each call site's own `colors` array (copied from src/legacy/field.js by the script) and with twelve enumerated input/output pairs, reads the
+# canvas's pixels once uPlot's draw has committed, and fetches the DEPLOYED page to count the two call-site strings. Its positive controls (a literal orange and a literal black) must
+# read their own colours or the run says VOID.
+#
+# Task 0 of jubilant-bassoon docs/CC-CMD-2026-12-08-chart-stroke-var-unresolved.md (LAB-FIRST-A: the proof lives here, not in the client). The CC-CMD's Done condition 1 asks for a
+# committed BEFORE-log that ends FAIL and names both call sites, and an AFTER-log that ends PASS with `checked 2 of 2 call sites`: the same workflow, dispatched twice, once before
+# the fix lands and once after (with expect_sw set to the SW_VERSION the fix ships, so a page the deploy has not reached is NOT JUDGED instead of counted).
+#
+# What the run changes: nothing outside this repository. The evidence is outbox/chart-stroke-probe-<UTC>.txt, committed by the last-but-one step; the log ends with the bare verdict.
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 4 minutes of runner time.
+name: chart-stroke-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      client_ref:
+        description: 'The jubilant-bassoon commit, branch or tag whose src/utils/chart.js and src/legacy/field.js are bundled and read. Default main.'
+        required: false
+        default: 'main'
+      expect_sw:
+        description: 'The SW_VERSION the SERVED page must carry for its call-site counts to be judged, for example 2026-12-09b. Empty judges whatever is served.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          ref: ${{ inputs.client_ref }}
+          path: client
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      # The probe needs only the client's esbuild and uPlot (pure JavaScript and a platform binary): no lifecycle scripts, which would set git hooks and build native parsers it never uses.
+      - name: The client's own dependencies (its esbuild and its uPlot)
+        working-directory: client
+        run: npm ci --ignore-scripts
+
+      # browser-gate: exempt 2 -- a failed install ends the job red (no continue-on-error) before the probe runs; the steps it skips are the probe's own self-test, which needs no browser, and the verdict step, which only reports the probe's outcome and has none when the probe never ran.
+      # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
+      - name: Install Chromium
+        timeout-minutes: 3
+        run: npx playwright install chromium
+
+      - name: The probe's own logic on designed inputs (no browser)
+        run: node outbox/chart-stroke-probe-2026-12-08.mjs --self-test
+
+      - name: Read the chart module's pixels and the served page
+        id: probe
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          EXPECT_SW: ${{ inputs.expect_sw }}
+        run: |
+          flags=()
+          if [ -n "$EXPECT_SW" ]; then flags+=(--expect-sw "$EXPECT_SW"); fi
+          node outbox/chart-stroke-probe-2026-12-08.mjs --client client --served https://jubilant-bassoon.jeffunglesbee.workers.dev/ "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130).
+          # So the shell expands the glob, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/chart-stroke-probe-*.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the probe wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the chart stroke read through the client's own chart module, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe did not pass
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "chart-stroke-probe: the probe's outcome was ${{ steps.probe.outcome }} (exit 1: a row or the served page FAILED; exit 2: VOID, NOT JUDGED or bad input). The log it committed says which."
+          exit 1
