@@ -130,3 +130,21 @@ A diagnostic, not a new judgment: it does not change A2's STOP. Rule 77 asks for
 | any other mix | reported as measured, with no reading |
 
 A 200 on 1 or 2 is read as "answered", not as "fresh": the run prints no cache header, and the client may have asked the same URL before.
+
+## Result of Amendment A3, and Amendment A3b (declared 2026-12-09 at about 04:42Z, before the run it governs)
+
+**A3's result** (`probe-url.yml` run 48229684757, head `77009c96`, step 04:36:02Z to 04:37:32Z). Each of the three URLs read "unreachable: curl: (28) Operation timed out after 30002 milliseconds with 0 bytes received": `leaguedashteamstats` 2026-27 Base; `leaguedashplayerclutch` 2026-27 Base; `leaguedashplayerstats` 2025-26 Base. Row "none answers" of the table above: the Worker is not answered by stats.nba.com for this family at this moment, and Test W's 200 stands as a different path at a different moment. **What it does not show:** the status each request would have ended with (curl stopped at 30 s; the Worker's own 520 came at about 41 s in the A2 run), and whether the probe could have seen an answer at all: A3 had no positive control, so three timeouts read the same if the Worker's route as a whole were slow at that moment. That is a defect in A3's design, found on reading its result, and A3b mends it.
+
+**A3b.** One dispatch of `probe-url.yml`, two URLs, once each, read within the same minute:
+
+1. `/nba-stats/leagueLeaders?LeagueID=00&PerMode=PerGame&Scope=S&Season=2026-27&SeasonType=Regular%20Season&StatCategory=BLK`: Test W's path and parameters with a category the client does not ask for (it asks for PTS, REB, AST and FG3M, `src/legacy/field.js` line 30243). The positive control: the one `/nba-stats` path that answered earlier.
+2. `/nba-stats/leaguedashplayerstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base`: the A2 minimal request again.
+
+| outcome | reading |
+|---|---|
+| (1) answers HTTP 200 and (2) does not | the Worker reaches stats.nba.com for `leagueLeaders` and not for the `leaguedash*` family, now |
+| (1) does not answer | the Worker's reach to the host is down or throttled at this moment for both; Test W's 200 was one moment (03:11Z); nothing here separates the two families |
+| (1) and (2) both answer HTTP 200 | the 520s and timeouts of 04:22Z to 04:37Z were not persistent; the A2 driver is dispatched again at once for the full read |
+| (1) answers with a non-200 status | reported as measured, with no reading |
+
+A 200 on (1) is read as "answered", not as "fresh": no cache header is printed, and BLK is a category I found no caller for in this session's greps of the client and the relay, which is not proof that no earlier request used it.
