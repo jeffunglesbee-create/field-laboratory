@@ -1,0 +1,98 @@
+# NBA ESPN box-score probe, live, started 20261209T040938Z
+relay https://field-relay-nba.jeffunglesbee.workers.dev; 30 samples, 180 s apart; a row is read as in play when state is live, or it is not final and has a period and a score (the client's own test in mapV2ToESPN)
+command: node outbox/nba-espn-box-probe-2026-12-08.mjs --mode live --samples 30 --every 180
+runner: https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48226304243 sha ce6d5bcc00d5f76ab5a761b4789e8d84cd2242d3; node v22.23.5
+
+## sample 1 of 30 at 2026-12-09T04:09:38.068Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 2 clock 0.1 score 62-49 | summary status 200 273588 B 92 ms state in period 2 clock 0.1 | teams away: active 5 starters 5 pts 62 vs header 62 ; home: active 5 starters 5 pts 49 vs header 49 | replay match subs 40 order-violations 0 | flags []
+
+## sample 2 of 30 at 2026-12-09T04:12:39.075Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 2 clock 0.1 score 62-49 | summary status 200 273588 B 119 ms state in period 2 clock 0.1 | teams away: active 5 starters 5 pts 62 vs header 62 ; home: active 5 starters 5 pts 49 vs header 49 | replay match subs 40 order-violations 0 | flags []
+
+## sample 3 of 30 at 2026-12-09T04:15:39.898Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 2 clock 0.1 score 62-49 | summary status 200 273588 B 113 ms state in period 2 clock 0.1 | teams away: active 5 starters 5 pts 62 vs header 62 ; home: active 5 starters 5 pts 49 vs header 49 | replay match subs 40 order-violations 0 | flags []
+
+## sample 4 of 30 at 2026-12-09T04:18:40.758Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 10:14 score 62-51 | summary status 200 280566 B 137 ms state in period 3 clock 10:37 | teams away: active 5 starters 5 pts 62 vs header 62 ; home: active 5 starters 5 pts 49 vs header 51 | replay match subs 42 order-violations 0 | flags []
+
+## sample 5 of 30 at 2026-12-09T04:21:41.568Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 8:56 score 67-53 | summary status 200 288536 B 85 ms state in period 3 clock 8:56 | teams away: active 5 starters 5 pts 67 vs header 67 ; home: active 5 starters 5 pts 53 vs header 53 | replay match subs 42 order-violations 0 | flags []
+
+## sample 6 of 30 at 2026-12-09T04:24:42.313Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 6:55 score 74-58 | summary status 200 298549 B 109 ms state in period 3 clock 6:55 | teams away: active 5 starters 5 pts 74 vs header 74 ; home: active 5 starters 5 pts 58 vs header 58 | replay match subs 42 order-violations 0 | flags []
+
+## sample 7 of 30 at 2026-12-09T04:27:43.044Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 6:55 score 74-58 | summary status 200 298553 B 121 ms state in period 3 clock 6:55 | teams away: active 5 starters 5 pts 74 vs header 74 ; home: active 5 starters 5 pts 58 vs header 58 | replay match subs 42 order-violations 0 | flags []
+
+## sample 8 of 30 at 2026-12-09T04:30:43.766Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 5:32 score 77-59 | summary status 200 310688 B 85 ms state in period 3 clock 5:33 | teams away: active 5 starters 5 pts 77 vs header 77 ; home: active 5 starters 5 pts 59 vs header 59 | replay match subs 48 order-violations 0 | flags []
+
+## sample 9 of 30 at 2026-12-09T04:33:44.562Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 4:07 score 78-61 | summary status 200 321001 B 96 ms state in period 3 clock 4:07 | teams away: active 5 starters 5 pts 78 vs header 78 ; home: active 6 starters 5 pts 61 vs header 61 | replay DIFF 24: replay-only [] active-only [] ; 29: replay-only [] active-only [4595400] subs 50 order-violations 0 | flags []
+
+## sample 10 of 30 at 2026-12-09T04:36:45.517Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 2:44 score 80-65 | summary status 200 330284 B 114 ms state in period 3 clock 2:44 | teams away: active 5 starters 5 pts 80 vs header 80 ; home: active 5 starters 5 pts 65 vs header 65 | replay match subs 54 order-violations 0 | flags []
+
+## sample 11 of 30 at 2026-12-09T04:39:46.222Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 2:44 score 80-65 | summary status 200 331341 B 160 ms state in period 3 clock 2:44 | teams away: active 5 starters 5 pts 80 vs header 80 ; home: active 5 starters 5 pts 65 vs header 65 | replay DIFF 24: replay-only [5104157,6578] active-only [5061568,5105809] ; 29: replay-only [4903027] active-only [4431785] subs 54 order-violations 0 | flags []
+
+## sample 12 of 30 at 2026-12-09T04:42:47.143Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 1:45 score 84-65 | summary status 200 337008 B 127 ms state in period 3 clock 1:45 | teams away: active 5 starters 5 pts 84 vs header 84 ; home: active 5 starters 5 pts 65 vs header 65 | replay match subs 55 order-violations 0 | flags []
+
+## sample 13 of 30 at 2026-12-09T04:45:47.926Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 21.8 score 86-68 | summary status 200 347314 B 93 ms state in period 3 clock 21.8 | teams away: active 5 starters 5 pts 86 vs header 86 ; home: active 5 starters 5 pts 68 vs header 68 | replay match subs 56 order-violations 0 | flags []
+
+## sample 14 of 30 at 2026-12-09T04:48:48.740Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 3 clock 0.0 score 88-70 | summary status 200 352399 B 118 ms state in period 3 clock 0.0 | teams away: active 5 starters 5 pts 88 vs header 88 ; home: active 5 starters 5 pts 70 vs header 70 | replay match subs 59 order-violations 0 | flags []
+
+## sample 15 of 30 at 2026-12-09T04:51:49.559Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 11:14 score 90-70 | summary status 200 355911 B 95 ms state in period 4 clock 11:14 | teams away: active 5 starters 5 pts 88 vs header 90 ; home: active 5 starters 5 pts 70 vs header 70 | replay match subs 63 order-violations 0 | flags []
+
+## sample 16 of 30 at 2026-12-09T04:54:50.550Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 9:33 score 90-75 | summary status 200 366134 B 94 ms state in period 4 clock 9:33 | teams away: active 5 starters 5 pts 90 vs header 90 ; home: active 5 starters 5 pts 72 vs header 75 | replay match subs 65 order-violations 0 | flags []
+
+## sample 17 of 30 at 2026-12-09T04:57:51.246Z: 6 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 9:01 score 90-78 | summary status 200 370056 B 70 ms state in period 4 clock 9:01 | teams away: active 5 starters 5 pts 90 vs header 90 ; home: active 5 starters 5 pts 78 vs header 78 | replay match subs 65 order-violations 0 | flags []
+
+## sample 18 of 30 at 2026-12-09T05:00:51.974Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 7:28 score 95-80 | summary status 200 376376 B 126 ms state in period 4 clock 7:28 | teams away: active 5 starters 5 pts 93 vs header 95 ; home: active 5 starters 5 pts 80 vs header 80 | replay match subs 67 order-violations 0 | flags []
+
+## sample 19 of 30 at 2026-12-09T05:03:52.726Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 5:40 score 98-82 | summary status 200 385179 B 74 ms state in period 4 clock 5:40 | teams away: active 5 starters 5 pts 98 vs header 98 ; home: active 5 starters 5 pts 82 vs header 82 | replay match subs 67 order-violations 0 | flags []
+
+## sample 20 of 30 at 2026-12-09T05:06:53.592Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 5:17 score 98-82 | summary status 200 388434 B 71 ms state in period 4 clock 5:17 | teams away: active 5 starters 5 pts 98 vs header 98 ; home: active 5 starters 5 pts 82 vs header 82 | replay match subs 72 order-violations 0 | flags []
+
+## sample 21 of 30 at 2026-12-09T05:09:54.438Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 3:27 score 101-89 | summary status 200 398276 B 74 ms state in period 4 clock 3:27 | teams away: active 5 starters 5 pts 101 vs header 101 ; home: active 5 starters 5 pts 89 vs header 89 | replay match subs 73 order-violations 0 | flags []
+
+## sample 22 of 30 at 2026-12-09T05:12:55.227Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 3:15 score 101-89 | summary status 200 403841 B 188 ms state in period 4 clock 3:15 | teams away: active 5 starters 5 pts 101 vs header 101 ; home: active 5 starters 5 pts 89 vs header 89 | replay DIFF 24: replay-only [4592479,4845367] active-only [6578,5061568] ; 29: replay-only [4431785,5112087,4432810] active-only [4594326,4600663,4684806] subs 75 order-violations 0 | flags []
+
+## sample 23 of 30 at 2026-12-09T05:15:56.086Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 2:35 score 106-89 | summary status 200 409665 B 127 ms state in period 4 clock 2:35 | teams away: active 5 starters 5 pts 106 vs header 106 ; home: active 5 starters 5 pts 89 vs header 89 | replay match subs 76 order-violations 0 | flags []
+
+## sample 24 of 30 at 2026-12-09T05:18:56.790Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 1:27 score 108-91 | summary status 200 420591 B 146 ms state in period 4 clock 1:27 | teams away: active 5 starters 5 pts 108 vs header 108 ; home: active 5 starters 5 pts 91 vs header 91 | replay DIFF 24: replay-only [4395630,4845367,4066259] active-only [4713010,5061568,3134916] ; 29: replay-only [] active-only [] subs 77 order-violations 0 | flags []
+
+## sample 25 of 30 at 2026-12-09T05:21:57.631Z: 2 rows read, 1 in play
+SA@MEM 401937080 V2: period 4 clock 25.1 score 109-91 | summary status 200 430669 B 122 ms state in period 4 clock 25.1 | teams away: active 5 starters 5 pts 109 vs header 109 ; home: active 5 starters 5 pts 91 vs header 91 | replay match subs 85 order-violations 0 | flags []
+
+## sample 26 of 30 at 2026-12-09T05:24:58.294Z: 2 rows read, 0 in play
+
+## sample 27 of 30 at 2026-12-09T05:27:58.950Z: 2 rows read, 0 in play
+
+## sample 28 of 30 at 2026-12-09T05:30:59.526Z: 2 rows read, 0 in play
+
+## sample 29 of 30 at 2026-12-09T05:34:00.126Z: 2 rows read, 0 in play
+
+## sample 30 of 30 at 2026-12-09T05:37:00.862Z: 2 rows read, 0 in play
+
+## live counts
+L1 summary read as a box score in play: 25 of 25 readings (200 and readable: 25)
+L2 five active:true per team: 49 of 50 team-readings
+L3 replay of Substitution plays equals active: 44 of 50 team-readings
+L4 per-player points equal the header score: 46 of 50 team-readings
+L5 no inconsistent Substitution play: 25 of 25 readable readings
+
+coverage: 30 samples requested, 25 with at least one game in play; 25 summary readings, 50 team-readings; one runner. NOT covered: any browser outside a GitHub runner, games on other dates, the client's own parse of the summary.
