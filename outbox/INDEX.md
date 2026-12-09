@@ -12,6 +12,37 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e18e7cd` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48201480914 |
+| `41607e6` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | probe: record the game and league counts of each compound prompt (NBA client path) |
+| `18cb029` | 2026-12-09 | [nba-client-path-20261209T004607Z.json](nba-client-path-20261209T004607Z.json) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `18cb029` | 2026-12-09 | [nba-client-path-20261209T004607Z.txt](nba-client-path-20261209T004607Z.txt) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `18cb029` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T003745Z.json](nba-client-path-rehearsal-clean-20261209T003745Z.json) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `18cb029` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T003745Z.txt](nba-client-path-rehearsal-clean-20261209T003745Z.txt) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `18cb029` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T003902Z.json](nba-client-path-rehearsal-tampered-20261209T003902Z.json) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `18cb029` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T003902Z.txt](nba-client-path-rehearsal-tampered-20261209T003902Z.txt) | probe: the NBA client path read through the deployed page, run 48197453139 |
+| `51c3a00` | 2026-12-09 | [chrome-inventory-task8-2026-12-09.md](chrome-inventory-task8-2026-12-09.md) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [chrome-inventory-task8-measure-2026-12-09.mjs](chrome-inventory-task8-measure-2026-12-09.mjs) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [chrome-inventory-task8-measure-2026-12-09.txt](chrome-inventory-task8-measure-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-before-task8-45aaed6-2026-12-09.txt](smoke-before-task8-45aaed6-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-first-draft-with-A765-2026-12-09.txt](smoke-first-draft-with-A765-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-2026-12-09.json](smoke-page-comments-mutation-2026-12-09.json) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-2026-12-09.mjs](smoke-page-comments-mutation-2026-12-09.mjs) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-2026-12-09.txt](smoke-page-comments-mutation-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-first-run-2026-12-09.json](smoke-page-comments-mutation-first-run-2026-12-09.json) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-first-run-2026-12-09.txt](smoke-page-comments-mutation-first-run-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-second-run-2026-12-09.json](smoke-page-comments-mutation-second-run-2026-12-09.json) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-page-comments-mutation-second-run-2026-12-09.txt](smoke-page-comments-mutation-second-run-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `51c3a00` | 2026-12-09 | [smoke-reader-swapped-no-A765-2026-12-09.txt](smoke-reader-swapped-no-A765-2026-12-09.txt) | outbox: chrome inventory Task 8, smoke.js reads the page's comments with the lexer (client 01fd44a) |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-20261209T002533Z.json](nba-client-path-20261209T002533Z.json) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-20261209T002533Z.txt](nba-client-path-20261209T002533Z.txt) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T000411Z.json](nba-client-path-rehearsal-clean-20261209T000411Z.json) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T000411Z.txt](nba-client-path-rehearsal-clean-20261209T000411Z.txt) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T000528Z.json](nba-client-path-rehearsal-tampered-20261209T000528Z.json) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `38c3cf0` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T000528Z.txt](nba-client-path-rehearsal-tampered-20261209T000528Z.txt) | probe: the NBA client path read through the deployed page, run 48192287299 |
+| `52ce1ad` | 2026-12-08 | [chart-stroke-scratch-probe-2026-12-08-second-engine.txt](chart-stroke-scratch-probe-2026-12-08-second-engine.txt) | outbox: chrome inventory Task 6, steps 2 and 3, and the chart stroke measurement (client bd5db43, de5e71f) |
+| `52ce1ad` | 2026-12-08 | [chart-stroke-scratch-probe-2026-12-08.cjs](chart-stroke-scratch-probe-2026-12-08.cjs) | outbox: chrome inventory Task 6, steps 2 and 3, and the chart stroke measurement (client bd5db43, de5e71f) |
+| `52ce1ad` | 2026-12-08 | [chart-stroke-scratch-probe-2026-12-08.txt](chart-stroke-scratch-probe-2026-12-08.txt) | outbox: chrome inventory Task 6, steps 2 and 3, and the chart stroke measurement (client bd5db43, de5e71f) |
+| `52ce1ad` | 2026-12-08 | [chrome-inventory-task6-2026-12-08.md](chrome-inventory-task6-2026-12-08.md) | outbox: chrome inventory Task 6, steps 2 and 3, and the chart stroke measurement (client bd5db43, de5e71f) |
 | `3f2c57e` | 2026-12-08 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-08 [skip ci] |
 | `3f2c57e` | 2026-12-08 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
 | `3f2c57e` | 2026-12-08 | [sport-vocabulary-2026-12-08T23-26-14-942Z.json](sport-vocabulary-2026-12-08T23-26-14-942Z.json) | drift-sentinel: ok on 2026-12-08 [skip ci] |
