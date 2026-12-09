@@ -1,0 +1,118 @@
+served-text census  2026-12-09T17:01:39.310Z
+served      https://jubilant-bassoon.jeffunglesbee.workers.dev
+client      /home/runner/work/field-laboratory/field-laboratory/client  HEAD 478cbd45   tracked paths 5832   .assetsignore leaves 77
+control     30162ad6  (the page before the removal)
+expect sw   2026-12-09f
+classes     host=balldontlie   route=/bdl   const=BDL_   ident=identifier forms   (case-insensitive, the CC-CMD guard's patterns)
+registry    4 entries; naming this provider: "BDL_API_KEY literal (BallDontLie, dead)" (max 0)
+
+CONTROLS  (an instrument that cannot see its target says VOID)
+  K0 counter on the old page   host 6   route 3   const 35   ident 195   each must be >= 1   OK
+  K1 secret scan on the old page   "BDL_API_KEY literal (BallDontLie, dead)" FAIL   must be FAIL (it finds the key there)   OK
+
+READ  (5832 tracked paths, plus the root document and what it references; concurrency 16)
+  tracked paths 5832: 200 x 77, 404 x 5761
+  root document /: HTTP 200, 2120810 bytes
+  referenced by the root document: 7 same-origin paths, 6 not tracked (${app.url}, ${chipHref}, ${deeplink}, ${m.link}, ${src}, ${watchHref})
+
+IDENTITY
+  /sw.js SW_VERSION 2026-12-09f   root document SW_VERSION 2026-12-09f   expected 2026-12-09f   OK
+
+SERVED FILES  (78 answered 200)   bytes  sha256[0:12]  host route const ident
+  .coderabbit.yaml                                    2168  79334b195f5d    0   0   0   0
+  .eslintrc.json                                      2902  89a09e7c505b    0   0   0   0
+  .gitignore                                           287  2b5391905f27    0   0   0   0
+  /                                                2120810  56abf342d256    0   0   0   0
+  ambient_skeleton_probe.js                           5744  ecfb89175f7d    0   0   0   0
+  apply_skim_fix.py                                   2577  9e9add03e55f    0   0   0   0
+  arsenal_coverage_probe.js                           8329  86558dabc171    0   0   0   0
+  badge_token_sweep_probe.js                          9099  87263b64080a    0   0   0   0
+  badge_visual_probe.js                               5849  806ae4deff41    0   0   0   0
+  bracketdo_visibilitychange_probe.js                 6957  7ca0170c6415    0   0   0   0
+  bsd_pitch_probe.js                                 19641  2a94f8ae57c0    0   0   0   0
+  cfl_wire_verify_probe.js                            3565  afee461f84f1    0   0   0   0
+  chip_overflow_probe.js                              6362  f47ec6ff545e    0   0   0   0
+  cls_probe.js                                        6745  4139f61515d2    0   0   0   0
+  CODE_MAP.json                                     351733  5f750c8b4298    0   0   0   0
+  comeback_liveness_probe.js                          7173  f7e0f3a5a249    0   0   0   0
+  CONTRACTS.md                                      186203  2f4b241b6533    0   0   0   0
+  CONTRIBUTING.md                                     5312  3de4be5df822    0   0   0   0
+  eu_season_gate_live_probe.js                        9212  cd165f349460    0   0   0   0
+  fa_cup_live_probe.js                               14544  c134b35d6429    0   0   0   0
+  field_smoke_daily.js                                5622  11f268b6072b    0   0   0   0
+  field_utils.js                                     57073  7f53467d3fcd    0   0   0   0
+  generate-codemap.js                                 5754  09ce7ee7c6b8    0   0   0   0
+  GOVERNANCE.json                                     4637  f36dbbf031d6    0   0   0   0
+  index_gemini_final.html                             5208  362d88c2e1f4    0   0   0   0   (redirected)
+  index.html                                       2120810  56abf342d256    0   0   0   0   (redirected)
+  layer2_gate.js                                      9965  b42b9f1041e8    0   0   0   0
+  live_score_probe.js                                 8461  7e42449e0ab3    0   0   0   0
+  m5_ticker_probe.js                                  5421  824f2c971953    0   0   0   0
+  mlb_hydrate_variant_probe.js                        5001  d1b9f418cc01    0   0   0   0
+  mlb_people_stats_probe.js                           6720  93ff493092a8    0   0   0   0
+  mlb_pitcher_source_probe.js                         5467  d51b4d78d0cf    0   0   0   0
+  nav_mode_consolidate_verify_probe.js                8382  3a6b5c78ff4a    0   0   0   0
+  nfl_bdb_scout_probe.js                              9636  a8602a6ab495    0   0   0   0
+  nfl_epa_probe.js                                    5825  42100aac5da9    0   0   0   0
+  nfl_standings_render_probe.js                      11741  24cef5878447    0   0   0   0
+  odds_line_probe.js                                 51543  8b319d44c1c6    0   0   0   0
+  park_abbr_resolution_probe.js                       5361  f43ea9ae4790    0   0   0   0
+  past_date_cups_probe.js                            11183  51a494ea1cc2    0   0   0   0
+  pickem_circadian_coverage_check.js                  8682  8723bf8cd041    0   0   0   0
+  pickem_jsdom_display_check.js                       8338  3d00c6f728b3    0   0   0   0
+  pickem_surface_verify_probe.js                      5783  ac89436432ee    0   0   0   0
+  pl_client_verify.js                                12692  92e77d7a617e    0   0   0   0
+  retry_telemetry_probe.js                            5371  982d7917ae71    0   0   0   0
+  scoreboard_games_probe.js                           4851  f5dd6e2afefa    0   0   0   0
+  skim_probe.js                                       6610  4f78251e08ec    0   0   0   0
+  sort_order_verify_probe.js                          7246  51c708148ede    0   0   0   0
+  standings_match_probe.js                            7885  0501bef60e45    0   0   0   0
+  stats_tab_scouting_probe.js                         6473  90783d3723e0    0   0   0   0
+  surface_render_probe.js                             9540  a577a239f0bf    0   0   0   0
+  sw.js                                              16776  f96ca558d10a    0   0   0   0
+  team_drama_profiles_nfl.json                         474  d93ed2832b1e    0   0   0   0
+  tennis_draw_probe.js                               19862  7133a1ac492a    0   0   0   0
+  tennis_live_probe.js                               26907  e0c7c27818b0    0   0   0   0
+  tests/adapter-proof.playwright.config.js             928  4e322ca4bf51    0   0   0   0
+  tests/adapter-visible-value.spec.js                20182  6026b03dcec1    0   0   0   0
+  tests/android-chrome-viewport.js                   11150  7fb0bb8f62c7    0   0   0   0
+  tests/bundesliga-bapi-verify.playwright.config.js       924  e99be961472d    0   0   0   0
+  tests/bundesliga-bapi-verify.spec.js               13214  24cde9ce8b97    0   0   0   0
+  tests/bundesliga-matchday-url-decisive.playwright.config.js       891  ec73c0466a26    0   0   0   0
+  tests/bundesliga-matchday-url-decisive.spec.js      3428  1da10d078606    0   0   0   0
+  tests/client-live-invariant.js                      4362  30f4b0b71e78    0   0   0   0
+  tests/client-live-invariant.playwright.config.js       807  f346a7542a5a    0   0   0   0
+  tests/desktop-chrome-viewport.js                   16780  1d505e5ed959    0   0   0   0
+  tests/desktop-safari-viewport.js                   14476  edd251bedd1e    0   0   0   0
+  tests/ios-safari-viewport.js                       12123  d45d934c1566    0   0   0   0
+  tests/laliga-apim-verify.playwright.config.js        922  c4c3b27c3f45    0   0   0   0
+  tests/laliga-apim-verify.spec.js                    5013  9bd492b6fc06    0   0   0   0
+  tests/viewport-all.spec.js                         19901  79cdd027b8ea    0   0   0   0
+  tests/viewport.playwright.config.js                  879  b981d562f948    0   0   0   0
+  token_resolution_probe.js                          20619  9db4b8382f46    0   0   0   0
+  ufl_epa_render_probe.js                             7529  9d8977001eaa    0   0   0   0
+  wc_score_probe.js                                   4522  8d0262957c5e    0   0   0   0
+  wdio.desktop-chrome.conf.js                         1194  c4e5a575a093    0   0   0   0
+  wdio.desktop-safari.conf.js                          941  8cf9b1429a09    0   0   0   0
+  window_bridge_probe.js                              4158  1df7d3176b87    0   0   0   0
+  workers/field-betfair-relay/wrangler.toml           1457  f9a029e34f73    0   0   0   0
+  workers/field-claude-proxy/wrangler.toml             656  6e9cca27a24d    0   0   0   0
+
+EXPECTED VS SERVED  (the .assetsignore reading beside the site's answer)
+  .assetsignore leaves 77; the site answered 200 for 77 tracked paths
+  served but not expected (0): none
+  expected but not served (0): none
+
+ABSENT  (must not answer 200)
+  /indexreview.html  HTTP 404   OK
+
+SECRET SCAN  (the client's scripts/check-exposed-secrets.mjs over 78 served bodies; entry names and counts only)
+  PASS  ODDS_API_KEY (exhausted free tier): at most 0
+  PASS  ODDS_API_KEY_FALLBACK (Starter plan, 500 credits/month): at most 0
+  PASS  RELAY_SHARED_SECRET (relay cron/self-call shared secret): at most 5
+  PASS  BDL_API_KEY literal (BallDontLie, dead): at most 0
+
+coverage: checked 5832 of 5832 tracked paths, the root document, and 6 untracked paths the root document names; 78 answered 200 and were counted (host 0   route 0   const 0   ident 0); 1 of 1 absent path read; 78 bodies scanned for the key; 2 of 2 controls read their target
+not covered: a response to a crawler user agent (the Worker rewrites HTML for those; this asks as itself); a copy an installed browser or its service worker still holds (this reads the network, not a cache); a file the site serves that is neither a tracked path nor referenced by the root document (a path nobody names); any host other than the one read (custom domains, the relay); the meaning of a binary body (it is decoded as UTF-8 text and counted as text)
+reason: every served file reads 0 in every class, the absent paths do not answer 200, and the secret scan finds no key
+PASS
