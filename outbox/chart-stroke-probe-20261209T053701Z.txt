@@ -1,0 +1,43 @@
+chart-stroke-probe 2026-12-08  (jubilant-bassoon CC-CMD-2026-12-08-chart-stroke-var-unresolved, Task 0)
+run        2026-12-09T05:37:01.615Z   lab HEAD 76f4fd015ff6
+client     bc816cd6e3beec3df8c29822a51d9b789d26a09d   (/home/runner/work/field-laboratory/field-laboratory/client)
+sources    src/utils/chart.js 7795 bytes sha256:6f328a339d25   src/legacy/field.js 2413968 bytes sha256:f9e66c1ecfb3
+libraries  uPlot 1.6.32 (client node_modules)   esbuild 0.28.1 (client node_modules)
+tokens     --white #f2f2fa (index.html:68)   --smoke #6a6a8a (index.html:66)   --c-nba #f97316 (index.html:76)
+scan       2 fieldChart calls in src/legacy/field.js (comments blanked with the client's own lexer): line 7346, line 28939
+bundle     src/utils/chart.js and uPlot as one script, 150731 bytes
+engine     HeadlessChrome/151.0.7922.34   devicePixelRatio 2   line pixel = alpha >= 128   same colour = within 3 per channel   VOID under 20 line pixels
+
+controls (the instrument must read a colour it was given)
+  C0  a literal #f97316   want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+  C1  a literal #000000   want (0,0,0) #000000  drew (0,0,0) x 1844 (100% of the line)  PASS
+
+call sites in src/legacy/field.js (each one's own colors array, through the real module)
+  S1  field.js:7346 colors ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+       expected because: the page's own --c-nba
+  S2  field.js:28939 colors ["var(--c-live)"]  want (242,242,250) #f2f2fa  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+       expected because: --c-live does not resolve on the page and no fallback is written: the module default (--white)
+
+enumerated pairs (each through the real fieldChart; the page group is what the page defines)
+  P1  [tok] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P2  [green] ["var(--c-nba,#f97316)"]  want (0,255,0) #00ff00  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P3  [unset] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P4  [unset] ["var(--c-live)"]  want (242,242,250) #f2f2fa  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P5  [tok] ["#abcdef"]  want (171,205,239) #abcdef  drew (171,205,239) x 1844 (100% of the line)  PASS
+  P6  [tok] ["rgb(1,2,3)"]  want (1,2,3) rgb(1,2,3)  drew (1,2,3) x 1844 (100% of the line)  PASS
+  P7  [tok] [""]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P8  [tok] ["@undefined"]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P9  [tok] (no colors option)  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P10 [tok] ["var(--c-nba"]  want (242,242,250) #f2f2fa  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P11 [detached] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+  P12 [detached] ["var(--c-live)"]  want (242,242,242) #f2f2f2  drew (0,0,0) x 1844 (100% of the line)  FAIL  (the line is not the expected colour)
+
+served     https://jubilant-bassoon.jeffunglesbee.workers.dev/  HTTP 200  2141090 bytes  SW_VERSION 2026-12-09a
+           colors:[var(--c-live)] call-site pattern: 1 match   (must be 0 for PASS)
+           colors:[var(--c-nba,#f97316)] control pattern: 1 match   (the control: at least 1, or the count above is void)
+           FAIL: the served page still carries 1 colors:[var(--c-live)] call site
+
+coverage: checked 2 of 2 call sites (field.js:7346, field.js:28939); 12 of 12 enumerated pairs, 5 read as expected; 2 of 2 controls read their own colour; served page 1 of 1 fetched
+not covered: WebKit and Firefox (one engine, Chromium); the product card behind the line; a fieldChart caller outside src/legacy/field.js; fieldChart's setData update path (a mounted chart keeps the stroke it was mounted with)
+reason: failing rows: S1, S2, P1, P2, P3, P4, P10, P11, P12, served page
+FAIL
