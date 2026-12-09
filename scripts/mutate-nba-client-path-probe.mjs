@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rule 90 for scripts/nba-client-path-probe.mjs's judge: each mutant of a COPY must turn exactly its declared self-test cases red.
-// The red sets below were declared from each mutation's mechanism BEFORE the first run; the probe's case list (C01 to C49, P1 to P13) is the other half. M29 to M41 (the rehearsal's helpers and its log) were declared the same way, from each mutation's mechanism, before they were first run.
+// The red sets below were declared from each mutation's mechanism BEFORE the first run; the probe's case list (C01 to C50, P1 to P15) is the other half. M29 to M41 (the rehearsal's helpers and its log) were declared the same way, from each mutation's mechanism, before they were first run.
 // M42 to M56, and the added entries of M01, M02, M03, M09, M22, M35 and M39, were written after the rehearsal of run 48169230077 found the judge's block rule wrong (a block ended at the first unindented line, but a page prints its first NBA line at column 0) and the tampered rehearsal "failing as expected" for that same wrong reason. They were declared from each mutation's mechanism before the new case list was first run against them; no declared set was changed to fit a result.
 // ABORTS unless the control self-test is green, each anchor occurs once and changes the text, and the declared sets name only cases that exist.
 // scripts/mutate-copy-check.mjs runs this script as it runs every scripts/mutate-*: $TMPDIR behind a symlink, a guard that refuses any write under scripts/, and two more runs in which every copy's --self-test
@@ -81,6 +81,13 @@ const M = [
   // the league counts a compound prompt records (declared before the first run; P14 is the only case that reads leagueCounts, so each mutant of it must turn P14 red and nothing else)
   { id: 'M57', what: 'the count of a league is 1 however many blocks it has', from: 'leagues[b.league] = (leagues[b.league] || 0) + 1', to: 'leagues[b.league] = 1', red: ['P14'] },
   { id: 'M58', what: 'the number of games is the number of leagues', from: 'return { games: blocks.length, leagues }', to: 'return { games: Object.keys(leagues).length, leagues }', red: ['P14'] },
+  // --clear-storage (declared 2026-12-09 BEFORE the first run: P15 is the only case that calls resetStorage, C50 the only one that reads the coverage phrase, so each mutant of one turns that case red and nothing else)
+  { id: 'M59', what: 'resetStorage never empties localStorage', from: 'try { w.localStorage.clear() } catch (_) { /* a store that will not clear is read as it is */ }', to: '/* mutated: localStorage is never emptied */', red: ['P15'] },
+  { id: 'M60', what: 'resetStorage never empties sessionStorage', from: 'try { w.sessionStorage.clear() } catch (_) { /* the same */ }', to: '/* mutated: sessionStorage is never emptied */', red: ['P15'] },
+  { id: 'M61', what: 'resetStorage empties both stores in one try, so a store that throws stops the other being emptied', from: 'try { w.localStorage.clear() } catch (_) { /* a store that will not clear is read as it is */ }\n  try { w.sessionStorage.clear() } catch (_) { /* the same */ }', to: 'try { w.localStorage.clear(); w.sessionStorage.clear() } catch (_) { /* mutated: one try for both */ }', red: ['P15'] },
+  { id: 'M62', what: 'resetStorage reads the store outside its try, so a window whose store cannot be read throws', from: 'try { w.localStorage.clear() } catch (_) { /* a store that will not clear is read as it is */ }', to: 'const ls = w.localStorage; try { ls.clear() } catch (_) { /* mutated */ }', red: ['P15'] },
+  { id: 'M63', what: 'the coverage line says the storage was emptied on a run that did not empty it', from: "${meta.clearStorage ? '; storage emptied at the start of every page load' : ''}", to: "${true ? '; storage emptied at the start of every page load' : ''}", red: ['C50'] },
+  { id: 'M64', what: 'the coverage line never says the storage was emptied', from: "${meta.clearStorage ? '; storage emptied at the start of every page load' : ''}", to: "${false ? '; storage emptied at the start of every page load' : ''}", red: ['C50'] },
 ]
 
 const idsIn = (out) => [...out.matchAll(/^FAIL {2}(\S+) /gm)].map((m) => m[1]).sort()

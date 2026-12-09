@@ -24,9 +24,13 @@ on:
         required: false
         default: '420'
       reload_every:
-        description: 'Seconds between page loads, 0 for one load. Each load builds at most one compound prompt (measured 2026-12-08: 1 in 100 s), so a long watch of a game in play reloads. 0, or 30 to 1500.'
+        description: 'Seconds between page loads, 0 for one load, or 30 to 1500. A reload in the same browser context builds NO compound prompt (measured 2026-12-09, runs 48197453139 and 48203926137), so without clear_storage a long watch judges only its first load.'
         required: false
         default: '120'
+      clear_storage:
+        description: "'true' starts every page load with empty localStorage and sessionStorage (an init script, scripts/nba-client-path-probe.mjs resetStorage), so each reload is a first visit and builds its own compound prompt. Ignored when reload_every is 0. 'false' is the instrument as it was on 2026-12-08."
+        required: false
+        default: 'true'
 
 permissions:
   contents: write
@@ -72,8 +76,10 @@ jobs:
           F="$RUNNER_TEMP/espn-nba-summary-fixture.json"
           curl -fsS --retry 3 -o "$F" "https://raw.githubusercontent.com/jeffunglesbee-create/jubilant-bassoon/${FIXTURE_REF}/docs/adapter-fixtures-espn-nba-summary-ok.json"
           echo "${FIXTURE_SHA256}  ${F}" | sha256sum -c - | tee -a "$GITHUB_STEP_SUMMARY"
-          node scripts/nba-client-path-probe.mjs --rehearse --fixture "$F" --window 75 --reload-every 30 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; clean=${PIPESTATUS[0]}
-          node scripts/nba-client-path-probe.mjs --rehearse --tamper --fixture "$F" --window 75 --reload-every 30 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; tampered=${PIPESTATUS[0]}
+          # Window 150 s with a reload every 30 s and the storage emptied at every load: five loads, each a first visit, instead of one (75 s gave two loads and ONE compound prompt, and run 48203926137's
+          # clean and tampered rehearsals both read NOT JUDGED because that prompt held two NHL games and no NBA game: the page's sections had not yet received the NBA games when it built it).
+          node scripts/nba-client-path-probe.mjs --rehearse --fixture "$F" --window 150 --reload-every 30 --clear-storage 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; clean=${PIPESTATUS[0]}
+          node scripts/nba-client-path-probe.mjs --rehearse --tamper --fixture "$F" --window 150 --reload-every 30 --clear-storage 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; tampered=${PIPESTATUS[0]}
           echo "rehearsal: the clean run exited ${clean} (0 = PASS as expected), the tampered run exited ${tampered} (0 = FAIL as expected)" | tee -a "$GITHUB_STEP_SUMMARY"
           [ "$clean" = 0 ] && [ "$tampered" = 0 ]
 
@@ -84,7 +90,11 @@ jobs:
         env:
           WINDOW: ${{ inputs.window }}
           RELOAD: ${{ inputs.reload_every }}
-        run: node scripts/nba-client-path-probe.mjs --window "$WINDOW" --reload-every "$RELOAD" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+          CLEAR: ${{ inputs.clear_storage }}
+        run: |
+          flags=()
+          if [ "$CLEAR" = "true" ] && [ "$RELOAD" != "0" ]; then flags+=(--clear-storage); fi
+          node scripts/nba-client-path-probe.mjs --window "$WINDOW" --reload-every "$RELOAD" "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
 
       - name: Commit the evidence
         if: always()

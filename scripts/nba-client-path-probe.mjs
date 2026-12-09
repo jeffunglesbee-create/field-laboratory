@@ -27,7 +27,7 @@
 // in play when the prompt was built, are counted and named in the coverage line (the last line of the log). [ON COURT] is not judged: it is STAGED until U0 to U3 are read.
 //
 //   node scripts/nba-client-path-probe.mjs --self-test          no browser, no network: designed timelines, the judge only
-//   node scripts/nba-client-path-probe.mjs [--window 420] [--reload-every 120]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
+//   node scripts/nba-client-path-probe.mjs [--window 420] [--reload-every 120 [--clear-storage]]       FIELD_URL, OUT_DIR   needs the network and Chromium: run it on a runner
 //   node scripts/nba-client-path-probe.mjs --rehearse --fixture <espn nba summary.json> [--tamper] [--window 75] [--reload-every 30]
 //        the rehearsal: a stubbed board and box score, the clean run must PASS and the tampered run must FAIL (exit 0 when the verdict is the expected one); files are nba-client-path-rehearsal-*
 import fs from 'node:fs'
@@ -257,7 +257,7 @@ export function judgeRun(events, meta = {}) {
     judged: judged.length, pass: passN, fail: failN, notLive: unjudged.length }
   const coverage = `coverage: ${counts.loads} page load(s); ${counts.compound} compound prompt(s) of ${counts.posts} POST(s) to the proxy; ${counts.judged} live NBA game block(s) judged (${passN} pass, ${failN} fail) and ${counts.notLive} block(s) skipped as not in play; ` +
     `${counts.liveGamesNamed} of ${counts.liveGames} live NBA game(s) on the board named in a prompt; ${counts.reads} /espn-summary read(s) captured (${counts.reads200} answered 200); ${counts.boards} board sample(s); ` +
-    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.rehearse ? `; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture${meta.tamper ? ', and the judge was given a copy of each read with every PTS raised by one' : ''}; this is evidence about the probe, not about the relay or a game` : ''}${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
+    `window.${'_lastCompoundPrompt'} equal to the POST on ${counts.exposedEqual} of ${counts.compound}; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted${meta.clearStorage ? '; storage emptied at the start of every page load' : ''}${meta.rehearse ? `; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture${meta.tamper ? ', and the judge was given a copy of each read with every PTS raised by one' : ''}; this is evidence about the probe, not about the relay or a game` : ''}${meta.windowSec ? `; window ${meta.windowSec} s` : ''}`
   return { verdict, reason, counts, judged, unjudged, liveKeys: [...liveKeys.entries()], coverage }
 }
 
@@ -335,6 +335,15 @@ export function tamperedRead(doc) {
     }
   }
   return s
+}
+// --clear-storage: the driver installs this as an init script, so EVERY document the page loads starts with empty localStorage and sessionStorage, whatever the page wrote while it unloaded.
+// Measured 2026-12-09 (runs 48197453139 and 48203926137, 10 loads in the second): a browser context that has made one compound attempt makes no second one on a reload, so a long watch judged
+// only the moment of its first load. fetchCompoundEditorial returns before it builds a prompt when the day's budget or a 429 back-off says so (field.js:27493; both are kept in the page's storage,
+// read from source, NOT yet shown to be the guard that holds: the run with this flag is that measurement). The helper takes the window so that reading a store that throws (an opaque origin
+// at about:blank) happens inside its own try, and so that the self-test can hand it a window that behaves like that.
+export const resetStorage = (w) => {
+  try { w.localStorage.clear() } catch (_) { /* a store that will not clear is read as it is */ }
+  try { w.sessionStorage.clear() } catch (_) { /* the same */ }
 }
 
 // ── designed timelines for the self-test ─────────────────────────────────────────────────────────────────────────────────────
@@ -455,6 +464,9 @@ export const CASES = [
   { id: 'C47', what: 'a tampered rehearsal is not met when one judged block failed and another passed', ev: [], want: false, run: () => rehearsalMet(R_ONE, 'FAIL').met },
   { id: 'C48', what: 'the log prints the lines the page printed in each judged block, so a FAIL can be read against them', ev: tl(), want: true, run: (res) => { const t = renderLog(res, {}); return t.includes('    printed: [LEADERS] Tatum 24pts/7reb/5ast (BOS) · Johnson 25pts/9reb/6ast (ATL)') && /block: \d+ line\(s\), 3 of them lines this probe reads/.test(t) } },
   { id: 'C49', what: 'the record of a judged block carries the lines the page printed and the block\'s length', ev: tl(), want: true, run: (res) => { const r = res.judged[0]; return !!r && r.printed.length === 3 && r.printed[0].startsWith('[LEADERS]') && r.bodyLines >= 5 } },
+  { id: 'C50', what: 'the coverage line says the storage was emptied at the start of every page load when the run was started with --clear-storage, and does not say so otherwise', ev: tl(), want: true, run: () => {
+    const on = judgeRun(tl(), { clearStorage: true }).coverage, off = judgeRun(tl(), {}).coverage
+    return on.includes('; storage emptied at the start of every page load') && !off.includes('storage emptied') } },
 ]
 
 function selfTest() {
@@ -495,6 +507,15 @@ function selfTest() {
     ['P14', 'leagueCounts counts the game blocks of a prompt by league tag, and a header with no league line under it is not a block', () => {
       const c = leagueCounts('Tonight\'s slate\n- A @ B\n  [LEAGUE: NBA]\n  x\n\n- C @ D\n  [LEAGUE: NHL]\n\n- E @ F\n  [LEAGUE: NBA]\n- G @ H\n  Start: tonight')
       return c.games === 3 && JSON.stringify(c.leagues) === JSON.stringify({ NBA: 2, NHL: 1 }) && leagueCounts('nothing here').games === 0 && JSON.stringify(leagueCounts('').leagues) === '{}' }],
+    ['P15', 'resetStorage empties both stores of the window it is given; a store whose clear() throws, and a window whose store cannot be read, do not stop the other store being emptied', () => {
+      const store = (boom) => { const s = { cleared: 0, clear() { s.cleared++; if (boom) throw new Error('blocked') } }; return s }
+      const win = (l, se) => ({ get localStorage() { if (l === 'unreadable') throw new Error('SecurityError'); return l }, get sessionStorage() { if (se === 'unreadable') throw new Error('SecurityError'); return se } })
+      const a = store(false), b = store(false); resetStorage(win(a, b))
+      const c = store(true), d = store(false); resetStorage(win(c, d))
+      const e = store(false), f = store(true); resetStorage(win(e, f))
+      const g = store(false); resetStorage(win('unreadable', g))
+      const h = store(false); resetStorage(win(h, 'unreadable'))
+      return [a, b, c, d, e, f, g, h].every((s) => s.cleared === 1) }],
   ]
   for (const [id, what, f] of pz) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
   const total = CASES.length + pz.length
@@ -508,10 +529,13 @@ if (isMain(import.meta.url)) {
   const wi = process.argv.indexOf('--window')
   const WINDOW = wi >= 0 ? parseInt(process.argv[wi + 1], 10) : 420
   if (!Number.isInteger(WINDOW) || WINDOW < 30 || WINDOW > 1500) { console.error('ABORT: --window must be an integer from 30 to 1500 seconds'); process.exit(2) }
-  // One page load builds at most one compound prompt (measured 2026-12-08, run 48166392877: 1 in 100 s), so a long window reloads the page to build more of them.
+  // One page load builds at most one compound prompt (measured 2026-12-08, run 48166392877: 1 in 100 s). A reload in the SAME browser context builds none: measured 2026-12-09 (runs 48197453139 and 48203926137, 10 loads
+  // in the second, one compound prompt), so a long window judges only the moment of its first load unless --clear-storage starts every load with empty storage (resetStorage, above).
   const ri = process.argv.indexOf('--reload-every')
   const RELOAD = ri >= 0 ? parseInt(process.argv[ri + 1], 10) : 0
   if (!Number.isInteger(RELOAD) || (RELOAD !== 0 && (RELOAD < 30 || RELOAD > 1500))) { console.error('ABORT: --reload-every must be 0 (never) or an integer from 30 to 1500 seconds'); process.exit(2) }
+  const CLEAR = process.argv.includes('--clear-storage')
+  if (CLEAR && !RELOAD) { console.error('ABORT: --clear-storage belongs to --reload-every (a run that never reloads has nothing to clear the storage for)'); process.exit(2) }
   const REHEARSE = process.argv.includes('--rehearse')
   const TAMPER = process.argv.includes('--tamper')
   if (TAMPER && !REHEARSE) { console.error('ABORT: --tamper belongs to --rehearse'); process.exit(2) }
@@ -526,6 +550,8 @@ if (isMain(import.meta.url)) {
   const { chromium } = await import('playwright')
   const browser = await chromium.launch()
   const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' })
+  // runs before any page script of every document this context loads, so the page's budget and back-off (kept in its storage) are never there to be read; see resetStorage
+  if (CLEAR) await context.addInitScript(`(${resetStorage.toString()})(window)`)
   const page = await context.newPage()
   const events = []
   const errors = []
@@ -602,14 +628,14 @@ if (isMain(import.meta.url)) {
   const expect = REHEARSE ? (TAMPER ? 'FAIL' : 'PASS') : null
   // the tampered rehearsal: the judge is given a copy of each read with every PTS raised by one, the page keeps what it was served
   const judgeInput = TAMPER ? events.map((e) => (e.kind === 'read' && e.json ? { ...e, json: tamperedRead(e.json) } : e)) : events
-  const res = judgeRun(judgeInput, { windowSec: WINDOW, rehearse: REHEARSE, tamper: TAMPER })
+  const res = judgeRun(judgeInput, { windowSec: WINDOW, rehearse: REHEARSE, tamper: TAMPER, clearStorage: CLEAR })
   const log = renderLog(res, { stamp, sw, rehearse: REHEARSE, expect })
   const NAME = REHEARSE ? `nba-client-path-rehearsal-${TAMPER ? 'tampered' : 'clean'}-${stamp}` : `nba-client-path-${stamp}`
   fs.mkdirSync(OUT, { recursive: true })
   fs.writeFileSync(`${OUT}/${NAME}.txt`, log)
   const slim = events.map((e) => e.kind === 'read' ? { kind: e.kind, seq: e.seq, t: e.t, eid: e.eid, status: e.status, bodyError: e.bodyError || null, read: e.json ? readOf(e.json) : null }
     : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), ...leagueCounts(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt, body: b.body.slice(0, 16) })), board: e.board } : e)
-  fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), console_errors_total: errors.length, events: slim }, null, 2))
+  fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, clearStorage: CLEAR, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), console_errors_total: errors.length, events: slim }, null, 2))
   process.stdout.write(log)
   // a rehearsal is a control: it passes only when its expectation is met (a clean run PASS; a tampered run FAIL on the printed leaders' points and nothing else, see rehearsalMet); a live run exits 1 only on FAIL
   process.exit(REHEARSE ? (rehearsalMet(res, expect).met ? 0 : 1) : (res.verdict === 'FAIL' ? 1 : 0))
