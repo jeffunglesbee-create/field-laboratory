@@ -12,6 +12,15 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `8aa1851` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48227980980 |
+| `77009c9` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: run 48227996720 read under Amendment A2: the Worker answers /leaguedashplayerstats with 520 four times, the rule STOPs; Amendment A3 declares the diagnostic before it runs |
+| `95fa9b4` | 2026-12-09 | [nba-ratings-source-20261209T042245Z.json](nba-ratings-source-20261209T042245Z.json) | probe: the NBA ratings sources and the join coverage, run 48227996720 |
+| `95fa9b4` | 2026-12-09 | [nba-ratings-source-20261209T042245Z.txt](nba-ratings-source-20261209T042245Z.txt) | probe: the NBA ratings sources and the join coverage, run 48227996720 |
+| `79d3e0d` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | probe: the player list is read through the Worker (Amendment A2): relayListCall, listDist, cases C28 to C31, mutants M41 to M50 |
+| `ce6d5bc` | 2026-12-09 | [nba-ratings-source-probe-2026-12-09.md](nba-ratings-source-probe-2026-12-09.md) | docs: correct three sentences in the ratings-source probe note that went past the session log |
+| `f3953e1` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: Test W read, the Worker reaches stats.nba.com on request (run 48218981468), declared criterion met |
+| `f3953e1` | 2026-12-09 | [nba-ratings-source-testW-20261209T031135Z.txt](nba-ratings-source-testW-20261209T031135Z.txt) | docs: Test W read, the Worker reaches stats.nba.com on request (run 48218981468), declared criterion met |
+| `c769f85` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b1030b4` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48217410495 |
 | `639d5af` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: the ratings-source probe's first result, the rule applied as declared (STOP), and amendment A1 declared before Test W |
 | `c13e666` | 2026-12-09 | [nba-ratings-source-20261209T025950Z.json](nba-ratings-source-20261209T025950Z.json) | probe: the NBA ratings sources and the join coverage, run 48217416952 |
