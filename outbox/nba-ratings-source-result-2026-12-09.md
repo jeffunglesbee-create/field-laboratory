@@ -148,3 +148,18 @@ A 200 on 1 or 2 is read as "answered", not as "fresh": the run prints no cache h
 | (1) answers with a non-200 status | reported as measured, with no reading |
 
 A 200 on (1) is read as "answered", not as "fresh": no cache header is printed, and BLK is a category I found no caller for in this session's greps of the client and the relay, which is not proof that no earlier request used it.
+
+## Result of Amendment A3b (read 2026-12-09 at about 04:41Z)
+
+`probe-url.yml` run 48230182302 (dispatched 04:40:03Z, head `6e026fd0`), two URLs once each, in the same minute:
+
+1. `/nba-stats/leagueLeaders?LeagueID=00&PerMode=PerGame&Scope=S&Season=2026-27&SeasonType=Regular%20Season&StatCategory=BLK`: **HTTP 200, 37,311 bytes.** The first 400 bytes, as the workflow printed them: `{"resource":"leagueleaders","parameters":{"LeagueID":"00","PerMode":"PerGame","StatCategory":"BLK","Season":"2026-27","SeasonType":"Regular Season","Scope":"S","ActiveFlag":null},"resultSet":{"name":"LeagueLeaders","headers":["PLAYER_ID","RANK","PLAYER","TEAM_`. The parameter echo names BLK and 2026-27.
+2. `/nba-stats/leaguedashplayerstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base`: "unreachable: curl: (28) Operation timed out after 30002 milliseconds with 0 bytes received".
+
+**Reading, by the table declared before the run:** row 1. The Worker reaches stats.nba.com for `leagueLeaders` and not for the `leaguedash*` family, at 04:40Z. The positive control A3 lacked is present: the same route, the same minute, a stats.nba.com path that answered.
+
+**Tally of what the Worker was asked, 04:27Z to 04:40Z, and what it answered.** `leaguedash*` family: 8 requests, none answered with a 200 (A2: four 520s after about 41 s; A3 and A3b: no answer within 30 s). Paths of the family: `leaguedashplayerstats` (2026-27 Base and Advanced, each with the minimal and the full set; 2025-26 Base; 2026-27 Base again), `leaguedashteamstats` and `leaguedashplayerclutch` (2026-27). `leagueLeaders`: the 2 requests this session made, both HTTP 200 (Test W at 03:11Z for STL; this run at 04:40Z for BLK).
+
+**What it does not show.** Why: by endpoint, by colo, by request weight or by something else is not read; the one request of each kind that answered is not evidence of a cause. Whether the Worker's weekly clutch cron (a `leaguedash` endpoint, last written 2026-12-02T12:45:23Z, run from its own colo) still succeeds: its next tick is 2026-12-09 12:45Z, and this driver's R2 section reads the object's age afterwards. **What it corrects in my own records:** the runner's 12 of 12 timeouts are all `leaguedash*` requests (R1 reads Base, Advanced and lineups only), so "a runner cannot reach stats.nba.com" (ADR-006, "Alternative paths not taken", and the client CC-CMD's premise R2) says more than was measured. What was measured is that a runner got no answer for the `leaguedash*` family, 12 of 12; no runner read of `leagueLeaders` has been made.
+
+**What follows, without a decision being taken here.** The rule STOPs the build item as A2 declares. A path that answers today under an acceptance the owner already gave (ADR-003, `/leagueLeaders`) exists. Which columns it carries is UNMEASURED: the workflow printed 400 bytes of a 37,311-byte body and the header list stops at `"TEAM_`; no figure that could stand in for `PLUS_MINUS` is claimed (a `git grep` for `AST_TOV` and `"EFF"` over the three repositories' tracked files finds nothing, so no recorded column list contradicts or supports one). Reading the whole header list and the row count is one request. Whether any column of it can be Lineup Edge's quality figure is a product decision (the thresholds 0.5, 2, 4 and 8 were written for a per-game plus-minus) and the owner's.
