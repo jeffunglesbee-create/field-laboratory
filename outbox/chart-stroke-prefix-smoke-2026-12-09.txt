@@ -1,0 +1,10 @@
+chart-stroke pre-fix check: the client's smoke block A766 and the laboratory's pixel probe on a copy of the client tree whose src/utils/chart.js is bc816cd6:src/utils/chart.js
+client /home/user/jubilant-bassoon @ 3cfcdb1a; pre-fix chart.js 7795 bytes sha256[0:16] 6f328a339d25e7eb; fixed chart.js 9772 bytes sha256[0:16] 145f98fbbdff398c; smoke.js 9574edf6039608fa; probe 4b8db926654061f8; this script 68ad89eb09d275cc
+AS DECLARED  smoke   ── Results: 1305 passed, 24 failed ──────────────; exit 1
+             declared red (24) A766/C1 .. A766/C21, A766/P, A766/S1, A766
+             observed red (24) A766, A766/C1, A766/C10, A766/C11, A766/C12, A766/C13, A766/C14, A766/C15, A766/C16, A766/C17, A766/C18, A766/C19, A766/C2, A766/C20, A766/C21, A766/C3, A766/C4, A766/C5, A766/C6, A766/C7, A766/C8, A766/C9, A766/P, A766/S1
+AS DECLARED  probe   16 labels read; verdict FAIL; exit 1
+             declared red (8) P1, P10, P11, P12, P2, P3, P4, S1
+             observed red (8) P1, P10, P11, P12, P2, P3, P4, S1   {"P1":"FAIL","P10":"FAIL","P11":"FAIL","P12":"FAIL","P2":"FAIL","P3":"FAIL","P4":"FAIL","S1":"FAIL"}
+coverage: 1 pre-fix text (bc816cd6) run through 2 checks; the smoke block's 1329 labels and the probe's 16 labels read; not covered: any other pre-fix state of chart.js, WebKit and Firefox
+RESULT  both checks fail on the pre-fix chart.js as declared: true
