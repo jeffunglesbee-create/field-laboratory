@@ -1,0 +1,363 @@
+{
+  "spec": "A764",
+  "harnessSha": "f46820b492af1c84",
+  "clientHead": "7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1",
+  "pageSha": "d452bb0680d60b44",
+  "rows": [
+    {
+      "id": "Z0",
+      "what": "control: the page as committed",
+      "declared": [],
+      "observed": [],
+      "passed": 1329,
+      "failed": 0,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E1",
+      "what": "[FOUL TROUBLE] takes the last token again (the old rule at the foul line)",
+      "declared": [
+        "A764/N1"
+      ],
+      "observed": [
+        "A764/N1"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E4",
+      "what": "[LEADERS] takes the last token again",
+      "declared": [
+        "A764/N2"
+      ],
+      "observed": [
+        "A764/N2"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E5",
+      "what": "[NBA BOX] takes the last token again",
+      "declared": [
+        "A764/N2"
+      ],
+      "observed": [
+        "A764/N2"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E6",
+      "what": "the compound prompt's officials line takes the last token again",
+      "declared": [
+        "A764/N5"
+      ],
+      "observed": [
+        "A764/N5"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "H1",
+      "what": "the helper's token set is empty: no suffix is ever recognised",
+      "declared": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "passed": 1324,
+      "failed": 5,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "H2",
+      "what": "the helper recognises the suffix but returns the surname alone",
+      "declared": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "passed": 1324,
+      "failed": 5,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "H3",
+      "what": "the helper compares the token with the set case-sensitively (every token in the set is lower case, the names are not)",
+      "declared": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "passed": 1324,
+      "failed": 5,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "H4",
+      "what": "the helper returns the FIRST token of a name that has no suffix (a plain name prints its given name)",
+      "declared": [
+        "A762/F1",
+        "A762/R2",
+        "A762/R4",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A762/F1",
+        "A762/R2",
+        "A762/R4",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "passed": 1321,
+      "failed": 8,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "H5",
+      "what": "EQUIVALENT: the seven tokens in another order (the set is the same)",
+      "declared": [],
+      "observed": [],
+      "passed": 1329,
+      "failed": 0,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T1",
+      "what": "the token 'jr' (no dot) is dropped",
+      "declared": [
+        "A764/N4"
+      ],
+      "observed": [
+        "A764/N4"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T2",
+      "what": "the token 'jr.' is dropped",
+      "declared": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002"
+      ],
+      "passed": 1324,
+      "failed": 5,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T3",
+      "what": "the token 'sr' (no dot) is dropped",
+      "declared": [
+        "A764/N4"
+      ],
+      "observed": [
+        "A764/N4"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T4",
+      "what": "the token 'sr.' is dropped",
+      "declared": [
+        "A764/N4"
+      ],
+      "observed": [
+        "A764/N4"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T5",
+      "what": "the token 'ii' is dropped",
+      "declared": [
+        "A764/N1",
+        "A764/N4"
+      ],
+      "observed": [
+        "A764/N1",
+        "A764/N4"
+      ],
+      "passed": 1327,
+      "failed": 2,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T6",
+      "what": "the token 'iii' is dropped",
+      "declared": [
+        "A764/N4"
+      ],
+      "observed": [
+        "A764/N4"
+      ],
+      "passed": 1328,
+      "failed": 1,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "T7",
+      "what": "the token 'iv' is dropped",
+      "declared": [
+        "A764/N4",
+        "MLBKEY-002"
+      ],
+      "observed": [
+        "A764/N4",
+        "MLBKEY-002"
+      ],
+      "passed": 1327,
+      "failed": 2,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "P1",
+      "what": "lastNameOf cannot be cut out of the page (renamed): neither A762 nor A764 can run (one shared sandbox), and the two labels that read its text go red",
+      "declared": [
+        "A762",
+        "A762/F1",
+        "A762/F2",
+        "A762/F3",
+        "A762/F4",
+        "A762/F5",
+        "A762/F6",
+        "A762/F7",
+        "A762/R1",
+        "A762/R10",
+        "A762/R11",
+        "A762/R12",
+        "A762/R13",
+        "A762/R14",
+        "A762/R2",
+        "A762/R3",
+        "A762/R4",
+        "A762/R5",
+        "A762/R6",
+        "A762/R7",
+        "A762/R8",
+        "A762/R9",
+        "A764",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002",
+        "SCOUT-ARSENAL-1"
+      ],
+      "observed": [
+        "A762",
+        "A762/F1",
+        "A762/F2",
+        "A762/F3",
+        "A762/F4",
+        "A762/F5",
+        "A762/F6",
+        "A762/F7",
+        "A762/R1",
+        "A762/R10",
+        "A762/R11",
+        "A762/R12",
+        "A762/R13",
+        "A762/R14",
+        "A762/R2",
+        "A762/R3",
+        "A762/R4",
+        "A762/R5",
+        "A762/R6",
+        "A762/R7",
+        "A762/R8",
+        "A762/R9",
+        "A764",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5",
+        "MLBKEY-002",
+        "SCOUT-ARSENAL-1"
+      ],
+      "passed": 1300,
+      "failed": 29,
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "P2",
+      "what": "the officials statement cannot be cut out of the page (variable renamed): A764 cannot run",
+      "declared": [
+        "A764",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5"
+      ],
+      "observed": [
+        "A764",
+        "A764/N1",
+        "A764/N2",
+        "A764/N4",
+        "A764/N5"
+      ],
+      "passed": 1324,
+      "failed": 5,
+      "verdict": "AS-DECLARED"
+    }
+  ],
+  "anchorsOk": 18,
+  "anchorsNeeded": 18
+}

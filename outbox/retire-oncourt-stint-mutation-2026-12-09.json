@@ -1,0 +1,354 @@
+{
+ "spec": "A762 retire 2026-12-09",
+ "harnessSha": "2371044e3ec939d5",
+ "clientHead": "7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1",
+ "pageSha": "d452bb0680d60b44",
+ "rows": [
+  {
+   "id": "Z0",
+   "what": "control: the page as it is (retired)",
+   "declared": [],
+   "observed": [],
+   "passed": 1329,
+   "failed": 0,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N01",
+   "what": "the name \"buildNBAOncourtContext\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N02",
+   "what": "the name \"homeOncourt\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N03",
+   "what": "the name \"awayOncourt\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N04",
+   "what": "the name \"homeStintPM\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N05",
+   "what": "the name \"awayStintPM\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N06",
+   "what": "the name \"homeStintNet\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N07",
+   "what": "the name \"awayStintNet\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N08",
+   "what": "the name \"stintLabel\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N09",
+   "what": "the name \"hStint\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N10",
+   "what": "the name \"aStint\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N11",
+   "what": "the name \"rai-stint\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N12",
+   "what": "the name \"tier0Data\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N13",
+   "what": "the name \"pm30-nba-rai-tier0\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N14",
+   "what": "the name \"pm30-nba-rai-stint-blend\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N15",
+   "what": "the name \"[ON COURT]\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N16",
+   "what": "the name \"0.4 * p.plusMinus\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "N17",
+   "what": "the name \"oncourt\" comes back as a comment line",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "W1",
+   "what": "the warm-up read is commented out: no request, nothing cached; the pin loses its statement",
+   "declared": [
+    "A762/R14",
+    "A762/S4"
+   ],
+   "observed": [
+    "A762/R14",
+    "A762/S4"
+   ],
+   "passed": 1327,
+   "failed": 2,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "W2",
+   "what": "the warm-up read sits behind a guard that is never true: the text survives, the read is dead (the survivor R14 exists to kill)",
+   "declared": [
+    "A762/R14"
+   ],
+   "observed": [
+    "A762/R14"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "W3",
+   "what": "the warm-up read is not awaited: the request is still issued and the read still lands (declared SURVIVOR of R14); the pin needs the await",
+   "declared": [
+    "A762/S4"
+   ],
+   "observed": [
+    "A762/S4"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "K1",
+   "what": "the key `oncourt: [],` comes back in the live-box result",
+   "declared": [
+    "A762/R1",
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/R1",
+    "A762/S5"
+   ],
+   "passed": 1327,
+   "failed": 2,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "K2",
+   "what": "the CSS rule .rai-stint{...} comes back (page only: CSS is outside the sync)",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "K3",
+   "what": "homeStintNet and awayStintNet come back in parseESPNPlays' return",
+   "declared": [
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/S5"
+   ],
+   "passed": 1328,
+   "failed": 1,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "K4",
+   "what": "the lineup result carries homeStintNet again",
+   "declared": [
+    "A762/R14",
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/R14",
+    "A762/S5"
+   ],
+   "passed": 1327,
+   "failed": 2,
+   "verdict": "AS-DECLARED"
+  },
+  {
+   "id": "K5",
+   "what": "the old Tier 0 hand-off comes back as CODE (`let pbpData = tier0Data;` with no tier0Data): fetchRosterAdvantage throws, returns null (the failure R14 first showed)",
+   "declared": [
+    "A762/R14",
+    "A762/S5"
+   ],
+   "observed": [
+    "A762/R14",
+    "A762/S5"
+   ],
+   "passed": 1327,
+   "failed": 2,
+   "verdict": "AS-DECLARED"
+  }
+ ],
+ "anchorsOk": 25,
+ "anchorsNeeded": 25,
+ "rowsDeclared": 26,
+ "rowsRun": 26
+}

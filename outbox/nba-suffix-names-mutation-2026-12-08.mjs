@@ -19,6 +19,13 @@
 //   labels red (R2, R4, F1, F4) because A762's sandbox did not yet hold lastNameOf; A762's piece list gained the token set and the helper, and A764 now reuses A762's sandbox text.
 //   AMENDED 2026-12-09, before the re-run: A762 gained R11, R12 and R13 (the single-flight wrapper on fetchNBALiveBoxscore; client commit to follow, harness rows W1 to W7 in the client's outbox/nba-espn-box-mutation-2026-12-08.mjs).
 //      They are labels of the same block and of the same sandbox, so row P1 (a rename that stops the cut) lists them with the rest of A762_ALL. No other row here is declared to move them: none of the three prints a name.
+//   AMENDED 2026-12-09 for the retire of the NBA on-court list and the stint figure (field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, section 6; live probe 48226304243: U1 fails, "L2 five active:true per team: 49 of 50 team-readings").
+//      Declared BEFORE the re-run, from the mechanism. Before this amendment the harness ABORTED on its first anchor, as it must: `node outbox/nba-suffix-names-mutation-2026-12-08.mjs --anchors-only` printed
+//      `ABORT E2: the anchor occurs 0 times` (the on-court builder is gone, kept in outbox/nba-suffix-names-mutation-abort-before-amendment-2026-12-09.txt).
+//      (a) buildNBAOncourtContext was removed, so smoke case A764/N3 was retired with it (the case ids keep their numbers) and the two rows that mutated its name expressions, E2 and E3, are dropped with their anchors HOME and AWAY.
+//      (b) Every row that declared all five A764 cases declares the four that remain (ALL5 became ALL4): H1 to H4, T2, P1, P2. T5 (the token 'ii' dropped) declared N1, N3 and N4: N3 held the on-court names, so it declares N1 and N4.
+//      (c) A762 gained R14 (fetchRosterAdvantage over the in-play document), a case of the same sandbox: row P1 lists it with the rest of A762_ALL. R14 prints no name through lastNameOf (the leaders it reads are the shaper's own strings), so row H4 does not gain it.
+//      (d) Every other row is declared unchanged.
 //
 // THE ANCHORS ARE ASSERTED: a mutation whose anchor is not found exactly once in the page, that changes nothing, or whose result no longer parses, ABORTS the run (exit 3). "NOT CAUGHT" with no mutation applied would
 // be worse than no test (Rule 90, corollary). The control row Z0 (the page as committed) must be green or nothing below means anything.
@@ -50,8 +57,6 @@ const git = (...a) => { try { return execFileSync('git', ['-C', CLIENT, ...a], {
 const OLDX = "split(' ').slice(-1)[0]";
 const A = {
   FOUL: '.map(p => `${lastNameOf(p.name)} ${p.fouls} fouls (${p.tricode})`);',
-  HOME: "const hFmt = bs.homeOncourt.map(p => lastNameOf(p.name)).join('/');",
-  AWAY: "const aFmt = bs.awayOncourt.map(p => lastNameOf(p.name)).join('/');",
   LDR: 'return `${lastNameOf(l.name)} ${stats.join(\'/\')} (${l.tricode})`;',
   BOX: 'const last = lastNameOf(p.name);',
   OFF: "const _refs=_bs30.officials.map(o=>lastNameOf(o.name)).join('/');",
@@ -65,34 +70,32 @@ const A = {
 const e = (find, repl) => ({ find, repl });
 const dropToken = (tok) => e(A.TOKENS, A.TOKENS.replace(new RegExp(`'${tok.replace('.', '\\.')}',?`), '').replace(',]', ']'));
 const N = (...xs) => xs.map((x) => `A764/${x}`);
-const ALL5 = N('N1', 'N2', 'N3', 'N4', 'N5');
+const ALL4 = N('N1', 'N2', 'N4', 'N5');   // N3 (the on-court builder's case) was retired 2026-12-09
 const MLB = ['MLBKEY-002'];
 const A762 = (...xs) => xs.map((x) => `A762/${x}`);
-const A762_ALL = [...A762('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'), 'A762'];
+const A762_ALL = [...A762('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'R14', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'), 'A762'];
 
 // ── the rows: the red set of each is declared here, before any run ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const ROWS = [
   { id: 'Z0', what: 'control: the page as committed', edits: [], red: [] },
   { id: 'E1', what: '[FOUL TROUBLE] takes the last token again (the old rule at the foul line)', edits: [e(A.FOUL, A.FOUL.replace('lastNameOf(p.name)', `p.name.${OLDX}`))], red: N('N1') },
-  { id: 'E2', what: '[ON COURT] home side takes the last token again', edits: [e(A.HOME, A.HOME.replace('lastNameOf(p.name)', `p.name.${OLDX}`))], red: N('N3') },
-  { id: 'E3', what: '[ON COURT] away side takes the last token again', edits: [e(A.AWAY, A.AWAY.replace('lastNameOf(p.name)', `p.name.${OLDX}`))], red: N('N3') },
   { id: 'E4', what: '[LEADERS] takes the last token again', edits: [e(A.LDR, A.LDR.replace('lastNameOf(l.name)', `l.name.${OLDX}`))], red: N('N2') },
   { id: 'E5', what: '[NBA BOX] takes the last token again', edits: [e(A.BOX, A.BOX.replace('lastNameOf(p.name)', `p.name.${OLDX}`))], red: N('N2') },
   { id: 'E6', what: 'the compound prompt\'s officials line takes the last token again', edits: [e(A.OFF, A.OFF.replace('lastNameOf(o.name)', `o.name.${OLDX}`))], red: N('N5') },
-  { id: 'H1', what: 'the helper\'s token set is empty: no suffix is ever recognised', edits: [e(A.TOKENS, 'const _MLB_SUFFIX_TOKENS = new Set([]);')], red: [...ALL5, ...MLB] },
-  { id: 'H2', what: 'the helper recognises the suffix but returns the surname alone', edits: [e(A.KEEP, "return `${parts.pop() || ''}`.trim();")], red: [...ALL5, ...MLB] },
-  { id: 'H3', what: 'the helper compares the token with the set case-sensitively (every token in the set is lower case, the names are not)', edits: [e(A.LOWER, '_MLB_SUFFIX_TOKENS.has(parts[parts.length - 1])')], red: [...ALL5, ...MLB] },
-  { id: 'H4', what: 'the helper returns the FIRST token of a name that has no suffix (a plain name prints its given name)', edits: [e(A.LASTRET, "  return parts.shift() || '';\n}")], red: [...ALL5, ...MLB, ...A762('R2', 'R4', 'F1')] },
+  { id: 'H1', what: 'the helper\'s token set is empty: no suffix is ever recognised', edits: [e(A.TOKENS, 'const _MLB_SUFFIX_TOKENS = new Set([]);')], red: [...ALL4, ...MLB] },
+  { id: 'H2', what: 'the helper recognises the suffix but returns the surname alone', edits: [e(A.KEEP, "return `${parts.pop() || ''}`.trim();")], red: [...ALL4, ...MLB] },
+  { id: 'H3', what: 'the helper compares the token with the set case-sensitively (every token in the set is lower case, the names are not)', edits: [e(A.LOWER, '_MLB_SUFFIX_TOKENS.has(parts[parts.length - 1])')], red: [...ALL4, ...MLB] },
+  { id: 'H4', what: 'the helper returns the FIRST token of a name that has no suffix (a plain name prints its given name)', edits: [e(A.LASTRET, "  return parts.shift() || '';\n}")], red: [...ALL4, ...MLB, ...A762('R2', 'R4', 'F1')] },
   { id: 'H5', what: 'EQUIVALENT: the seven tokens in another order (the set is the same)', edits: [e(A.TOKENS, "const _MLB_SUFFIX_TOKENS = new Set(['iv','iii','ii','sr.','sr','jr.','jr']);")], red: [] },
   { id: 'T1', what: "the token 'jr' (no dot) is dropped", edits: [dropToken('jr')], red: N('N4') },
-  { id: 'T2', what: "the token 'jr.' is dropped", edits: [dropToken('jr.')], red: [...ALL5, ...MLB] },
+  { id: 'T2', what: "the token 'jr.' is dropped", edits: [dropToken('jr.')], red: [...ALL4, ...MLB] },
   { id: 'T3', what: "the token 'sr' (no dot) is dropped", edits: [dropToken('sr')], red: N('N4') },
   { id: 'T4', what: "the token 'sr.' is dropped", edits: [dropToken('sr.')], red: N('N4') },
-  { id: 'T5', what: "the token 'ii' is dropped", edits: [dropToken('ii')], red: N('N1', 'N3', 'N4') },
+  { id: 'T5', what: "the token 'ii' is dropped", edits: [dropToken('ii')], red: N('N1', 'N4') },
   { id: 'T6', what: "the token 'iii' is dropped", edits: [dropToken('iii')], red: N('N4') },
   { id: 'T7', what: "the token 'iv' is dropped", edits: [dropToken('iv')], red: [...N('N4'), ...MLB] },
-  { id: 'P1', what: 'lastNameOf cannot be cut out of the page (renamed): neither A762 nor A764 can run (one shared sandbox), and the two labels that read its text go red', edits: [e(A.FN, 'function lastNameOfX(fullNameOrObj) {')], red: [...ALL5, 'A764', ...A762_ALL, 'SCOUT-ARSENAL-1', ...MLB] },
-  { id: 'P2', what: 'the officials statement cannot be cut out of the page (variable renamed): A764 cannot run', edits: [e(A.OFFCUT, 'const _refs2=_bs30.officials.map(')], red: [...ALL5, 'A764'] },
+  { id: 'P1', what: 'lastNameOf cannot be cut out of the page (renamed): neither A762 nor A764 can run (one shared sandbox), and the two labels that read its text go red', edits: [e(A.FN, 'function lastNameOfX(fullNameOrObj) {')], red: [...ALL4, 'A764', ...A762_ALL, 'SCOUT-ARSENAL-1', ...MLB] },
+  { id: 'P2', what: 'the officials statement cannot be cut out of the page (variable renamed): A764 cannot run', edits: [e(A.OFFCUT, 'const _refs2=_bs30.officials.map(')], red: [...ALL4, 'A764'] },
 ];
 
 // ── apply: every anchor must occur exactly once, every edit must change the text, the result must still parse ──────────────────────────────────────────────────────────────────────────────────────────────────

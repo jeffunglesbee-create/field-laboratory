@@ -7,10 +7,17 @@
 // HOW. The functions are the CLIENT'S OWN TEXT, cut out of src/legacy/field.js by name and run in a vm; nothing is re-typed here. The only stand-ins are the network (fetch returns the real ESPN summary the client keeps as
 // docs/adapter-fixtures-espn-nba-summary-ok.json) and four globals the functions read (the caches, teamNick, _gameSport, captureFieldError). Path A runs fetchNBAFinalBox -> shapeNBAEspnBox -> buildNBAPlayerContext and
 // buildNBAScoreLeadersContext on that real summary. Path B (DESIGNED, labelled as designed) sets the summary's status to in play, period 2, and gives the three suffixed starters three fouls, then runs fetchNBALiveBoxscore
-// -> buildFoulTroubleContext; it also puts the suffixed players in homeOncourt and runs buildNBAOncourtContext (the staged feature ships empty, so this is the text it WOULD print).
+// -> buildFoulTroubleContext.
 //
-// WHAT IT DOES NOT COVER (printed again in the output, Rule 91): the officials line (inline in a long function, not extractable), the two qMap name matchers (closures inside fetchRosterAdvantage) and the clutch lookup are READ,
-// not run: see the CC-CMD. 4 of the 8 sites are executed here.
+// WHAT IT DOES NOT COVER (printed again in the output, Rule 91): the officials line (inline in a long function, not extractable), the qMap name matcher (a closure inside fetchRosterAdvantage) and the clutch lookup are READ,
+// not run: see the CC-CMD. 3 of the 6 sites are executed here (4 of 8 until 2026-12-09, see AMENDED).
+//
+// AMENDED 2026-12-09, declared before the re-run. Two things broke this probe and neither was a defect of its own: (1) the NBA on-court list was retired from the client (field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, section 6),
+//   so buildNBAOncourtContext and its designed entry are gone; run on the retired page the unamended probe stops with "function buildNBAOncourtContext found 0 times" (outbox/nba-suffix-names-probe-abort-before-amendment-2026-12-09.txt).
+//   (2) fetchNBALiveBoxscore became a single-flight wrapper over readNBALiveBoxscore (client, A762 R11 to R13) and this probe was not re-run then: run on the page as committed before the retire (7e392f7c), path B stops with
+//   "ReferenceError: _nbaLiveBoxscoreInflight is not defined" (outbox/nba-suffix-names-probe-abort-single-flight-2026-12-09.txt). It now cuts readNBALiveBoxscore as well and hands the vm the in-flight map.
+//   Declared: every line of the output that does not name the client commit, a file hash, the list of cut functions, the stand-ins or the on-court builder is the same as outbox/nba-suffix-names-probe-after-2026-12-08.txt;
+//   the sites executed fall from 4 of 8 to 3 of 6 (the on-court builder and Tier 0's qMap matcher left the client).
 //
 //   node outbox/nba-suffix-names-probe-2026-12-08.mjs --client <path to a jubilant-bassoon checkout> [--out <file>]
 import fs from 'node:fs';
@@ -39,7 +46,7 @@ const fnText = (name) => {
 };
 const constText = (re, what) => { const m = re.exec(src); if (!m) throw new Error(`${what} not found`); return m[0]; };
 
-const NAMES = ['espnEventIdOf', 'shapeNBAEspnBox', 'fetchNBAEspnSummary', 'fetchNBALiveBoxscore', 'fetchNBAFinalBox', 'lastNameOf', 'buildFoulTroubleContext', 'buildNBAOncourtContext', 'buildNBAScoreLeadersContext', 'buildNBAPlayerContext'];
+const NAMES = ['espnEventIdOf', 'shapeNBAEspnBox', 'fetchNBAEspnSummary', 'readNBALiveBoxscore', 'fetchNBALiveBoxscore', 'fetchNBAFinalBox', 'lastNameOf', 'buildFoulTroubleContext', 'buildNBAScoreLeadersContext', 'buildNBAPlayerContext'];
 const code = [constText(/const _MLB_SUFFIX_TOKENS = new Set\(\[[^\]]*\]\);/, '_MLB_SUFFIX_TOKENS'), ...NAMES.map(fnText)].join('\n');
 
 const fixture = JSON.parse(fixtureText);
@@ -54,7 +61,7 @@ const makeCtx = (summary) => {
     teamNick: (s) => String(s || '').split(' ').pop(),  // stand-in: the real one maps a team label to its nickname
     _gameSport: (g) => (g && g.sport) || '',
     fetch: async (url) => { calls.push(String(url)); return { ok: true, json: async () => summary }; },
-    _nbaLiveBoxscoreCache: {}, _nbaLiveBoxscoreTs: {}, _nbaBoxscoreCache: {}, _nbaScoreLeaders: {},
+    _nbaLiveBoxscoreCache: {}, _nbaLiveBoxscoreTs: {}, _nbaBoxscoreCache: {}, _nbaScoreLeaders: {}, _nbaLiveBoxscoreInflight: {},
   };
   vm.createContext(ctx);
   vm.runInContext(code, ctx);
@@ -73,7 +80,7 @@ const dirty = git('status', '--porcelain', '--', 'src/legacy/field.js', 'docs/ad
 say(`client HEAD ${git('rev-parse', 'HEAD')}${dirty === '' ? ' (the two files read are unmodified)' : ` (the two files read have uncommitted changes: ${dirty.replace(/\s+/g, ' ')})`}`);
 say(`src/legacy/field.js sha256[0:16] ${sha(src)}; docs/adapter-fixtures-espn-nba-summary-ok.json sha256[0:16] ${sha(fixtureText)}`);
 say(`functions cut from the client's text and run in a vm: ${NAMES.join(', ')} (+ _MLB_SUFFIX_TOKENS)`);
-say('stand-ins: fetch (returns the fixture), the four caches, teamNick, _gameSport, captureFieldError, ESPN_SUMMARY_RELAY, NBA_LIVE_BS_TTL, FIELD_DEBUG');
+say('stand-ins: fetch (returns the fixture), the four caches, the in-flight map, teamNick, _gameSport, captureFieldError, ESPN_SUMMARY_RELAY, NBA_LIVE_BS_TTL, FIELD_DEBUG');
 say();
 
 // The names in the real summary.
@@ -112,7 +119,7 @@ say();
   say();
 }
 
-// Path B: DESIGNED in-play variant (period 2, the suffixed starters at three fouls), then the foul-trouble and on-court builders.
+// Path B: DESIGNED in-play variant (period 2, the suffixed starters at three fouls), then the foul-trouble builder.
 {
   const s = clone(fixture);
   const c = s.header.competitions[0];
@@ -131,10 +138,6 @@ say();
   await run(ctx, `fetchNBALiveBoxscore(${JSON.stringify(EID)})`);
   say(`## path B (DESIGNED, not an ESPN game in play): status.period 2, state in, ${designed} suffixed player(s) with a stat line made starters with PF 3, every other athlete with a stat line at PF 0` + (noLine.length ? `; ${noLine.join(', ')} has no stat line (did not play) and cannot be in foul trouble` : ''));
   say(`buildFoulTroubleContext -> ${JSON.stringify(run(ctx, `buildFoulTroubleContext(${JSON.stringify(EID)})`))}`);
-  const homeTeamAthletes = s.boxscore.players.find((t) => t.team.id === home.team.id).statistics[0].athletes.map((a) => a.athlete.displayName);
-  const pick = suffixed.filter((n) => homeTeamAthletes.includes(n));
-  run(ctx, `(function(){ var b = _nbaLiveBoxscoreCache[${JSON.stringify(EID)}]; b.oncourt = [1]; b.homeOncourt = ${JSON.stringify(pick.map((n) => ({ name: n })))}; b.awayOncourt = []; })()`);
-  say(`buildNBAOncourtContext (staged: ships empty; this is the text it would print for these designed players) -> ${JSON.stringify(run(ctx, `buildNBAOncourtContext(${JSON.stringify(EID)}, ${JSON.stringify(game.home)}, ${JSON.stringify(game.away)})`))}`);
   say();
 }
 
@@ -143,8 +146,8 @@ say('In the real summary none of the four top scorers is a suffixed player, so t
 say('starter or on the floor; path B and the name table above show the text for those cases from designed inputs. How often a suffixed player is a top-two scorer over real games is NOT measured here.');
 say();
 say('## coverage (Rule 91)');
-say('EXECUTED, from the client\'s own function text: 4 of 8 sites: buildFoulTroubleContext, buildNBAOncourtContext, buildNBAScoreLeadersContext, buildNBAPlayerContext.');
-say('READ, not run: the officials line (inline in a long function, field.js "[OFFICIALS]"), the two qMap matchers (closures in fetchRosterAdvantage: Tier 0 and computeQuality), and getNBAClutchProfile(name?.split(\' \').pop()).');
+say('EXECUTED, from the client\'s own function text: 3 of 6 sites: buildFoulTroubleContext, buildNBAScoreLeadersContext, buildNBAPlayerContext.');
+say('READ, not run: the officials line (inline in a long function, field.js "[OFFICIALS]"), the qMap matcher (a closure in fetchRosterAdvantage: computeQuality; Tier 0\'s matcher was retired 2026-12-09), and getNBAClutchProfile(name?.split(\' \').pop()).');
 say('NOT COVERED: a live game; the real teamNick and _gameSport (stand-ins); what ESPN calls a player in prose; BDL season-average names (the qMap keys).');
 
 if (OUT) fs.writeFileSync(OUT, lines.join('\n') + '\n');

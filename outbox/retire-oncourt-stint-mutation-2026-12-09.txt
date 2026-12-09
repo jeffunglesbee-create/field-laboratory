@@ -1,0 +1,89 @@
+# Retire of the NBA on-court list and the stint figure, mutation proof for smoke A762 (R1, R14, S4, S5), 2026-12-09
+harness sha256[0:16] 2371044e3ec939d5; client /home/user/jubilant-bassoon
+client HEAD 7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1; files read: index.html sha256[0:16] d452bb0680d60b44, smoke.js df255e5963209c8c, src/legacy/field.js 8dcc7e3319cdde64
+uncommitted changes in the files read: M index.html M smoke.js M src/legacy/field.js M sw.js
+client working tree before and after the runs: identical (the harness wrote nothing into it)
+
+Z0  AS-DECLARED failed= 0  control: the page as it is (retired)
+      declared: []
+      observed: []
+N01 AS-DECLARED failed= 1  the name "buildNBAOncourtContext" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N02 AS-DECLARED failed= 1  the name "homeOncourt" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N03 AS-DECLARED failed= 1  the name "awayOncourt" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N04 AS-DECLARED failed= 1  the name "homeStintPM" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N05 AS-DECLARED failed= 1  the name "awayStintPM" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N06 AS-DECLARED failed= 1  the name "homeStintNet" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N07 AS-DECLARED failed= 1  the name "awayStintNet" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N08 AS-DECLARED failed= 1  the name "stintLabel" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N09 AS-DECLARED failed= 1  the name "hStint" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N10 AS-DECLARED failed= 1  the name "aStint" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N11 AS-DECLARED failed= 1  the name "rai-stint" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N12 AS-DECLARED failed= 1  the name "tier0Data" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N13 AS-DECLARED failed= 1  the name "pm30-nba-rai-tier0" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N14 AS-DECLARED failed= 1  the name "pm30-nba-rai-stint-blend" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N15 AS-DECLARED failed= 1  the name "[ON COURT]" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N16 AS-DECLARED failed= 1  the name "0.4 * p.plusMinus" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+N17 AS-DECLARED failed= 1  the name "oncourt" comes back as a comment line
+      declared: [A762/S5]
+      observed: [A762/S5]
+W1  AS-DECLARED failed= 2  the warm-up read is commented out: no request, nothing cached; the pin loses its statement
+      declared: [A762/R14, A762/S4]
+      observed: [A762/R14, A762/S4]
+W2  AS-DECLARED failed= 1  the warm-up read sits behind a guard that is never true: the text survives, the read is dead (the survivor R14 exists to kill)
+      declared: [A762/R14]
+      observed: [A762/R14]
+W3  AS-DECLARED failed= 1  the warm-up read is not awaited: the request is still issued and the read still lands (declared SURVIVOR of R14); the pin needs the await
+      declared: [A762/S4]
+      observed: [A762/S4]
+K1  AS-DECLARED failed= 2  the key `oncourt: [],` comes back in the live-box result
+      declared: [A762/R1, A762/S5]
+      observed: [A762/R1, A762/S5]
+K2  AS-DECLARED failed= 1  the CSS rule .rai-stint{...} comes back (page only: CSS is outside the sync)
+      declared: [A762/S5]
+      observed: [A762/S5]
+K3  AS-DECLARED failed= 1  homeStintNet and awayStintNet come back in parseESPNPlays' return
+      declared: [A762/S5]
+      observed: [A762/S5]
+K4  AS-DECLARED failed= 2  the lineup result carries homeStintNet again
+      declared: [A762/R14, A762/S5]
+      observed: [A762/R14, A762/S5]
+K5  AS-DECLARED failed= 2  the old Tier 0 hand-off comes back as CODE (`let pbpData = tier0Data;` with no tier0Data): fetchRosterAdvantage throws, returns null (the failure R14 first showed)
+      declared: [A762/R14, A762/S5]
+      observed: [A762/R14, A762/S5]
+
+coverage: 26 of 26 rows run (1 control, 17 name rows, 3 warm-up rows, 5 key/CSS/code rows); anchors found exactly once and applied: 25 of 25; every mutated page parses; 0 row(s) declared to leave the smoke green
+26 of 26 rows behaved as declared (the red set compared exactly, other labels included).
+not mutated: the sandbox in A762 (vm, stubs: fetch, the clock, AbortSignal, captureFieldError, fetchBDLSeasonAverages), the fixture, the Tier 2 and Tier 3 lineup code (unchanged), the render code of Lineup Edge (buildRaiCardLine, buildRaiSheetSection: no smoke label runs them; the retire removed the two template insertions, and S5 pins the names).
+declared survivor of R14: W3 (the await). The pin S4 catches it; a runtime effect of the missing await would be the caches landing after the lineup read, which no case here observes.

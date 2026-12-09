@@ -1,0 +1,5 @@
+# the suffix-names mutation harness, UNAMENDED, run against the retired client tree before the 2026-12-09 amendment
+# command: node outbox/nba-suffix-names-mutation-2026-12-08.mjs --anchors-only   (cwd field-laboratory, --client /home/user/jubilant-bassoon default)
+# run at 2026-12-09T06:49:15Z; harness sha256[0:16] 88689d1b52955028
+ABORT E2: the anchor occurs 0 times (must be exactly 1): "const hFmt = bs.homeOncourt.map(p => lastNameOf(p.name)).join('/');"
+exit=3

@@ -1,0 +1,34 @@
+# the suffix-names probe, UNAMENDED, run against the client's field.js AT HEAD 7e392f7c (before the retire; single-flight is in) on 2026-12-09
+# command: node outbox/nba-suffix-names-probe-2026-12-08.mjs --client <a directory holding `git show 7e392f7c:src/legacy/field.js` and docs/adapter-fixtures-espn-nba-summary-ok.json>
+# run at 2026-12-09T06:50:15Z; probe sha256[0:16] 221446b80f4d1277; that field.js sha256[0:16] adc960b5af147cd7
+# NBA suffix names probe, 2026-12-08
+fatal: not a git repository (or any of the parent directories): .git
+fatal: not a git repository (or any of the parent directories): .git
+client HEAD unreadable (Command failed: git -C /tmp/claude-0/-home-user/7beb3c5b-25a3-51d8-aaa5-0e60686228de/scratchpad/headclient rev-parse HEAD) (the two files read have uncommitted changes: unreadable (Command failed: git -C /tmp/claude-0/-home-user/7beb3c5b-25a3-51d8-aaa5-0e60686228de/scratchpad/headclient status --porcelain -- src/legacy/field.js docs/adapter-fixtures-espn-nba-summary-ok.json))
+src/legacy/field.js sha256[0:16] adc960b5af147cd7; docs/adapter-fixtures-espn-nba-summary-ok.json sha256[0:16] da73c9b055b6937e
+functions cut from the client's text and run in a vm: espnEventIdOf, shapeNBAEspnBox, fetchNBAEspnSummary, fetchNBALiveBoxscore, fetchNBAFinalBox, lastNameOf, buildFoulTroubleContext, buildNBAOncourtContext, buildNBAScoreLeadersContext, buildNBAPlayerContext (+ _MLB_SUFFIX_TOKENS)
+stand-ins: fetch (returns the fixture), the four caches, teamNick, _gameSport, captureFieldError, ESPN_SUMMARY_RELAY, NBA_LIVE_BS_TTL, FIELD_DEBUG
+## names in the real summary: 28 athletes, 3 end in a suffix token: Tim Hardaway Jr., Larry Nance Jr., Kelly Oubre Jr.
+officials: 3 (Jacyn Goble, Karl Lane, Scott Twardoski), 0 with a suffix token
+## the two last-name rules, on every suffixed name in the real summary
+name                 | the NBA builders today: split(" ").slice(-1)[0] | the client helper lastNameOf(name)
+Tim Hardaway Jr.     | "Jr."                                          | "Hardaway Jr."
+Larry Nance Jr.      | "Jr."                                          | "Nance Jr."
+Kelly Oubre Jr.      | "Jr."                                          | "Oubre Jr."
+today's rule returns a bare suffix for 3 of 3; lastNameOf keeps the surname beside the suffix for 3 of 3
+## path A: fetchNBAFinalBox -> shapeNBAEspnBox -> the display builders, on the REAL summary
+requests made: ["http://mock/espn-summary/sports/basketball/nba/summary?event=401800001"]
+buildNBAPlayerContext  -> "[NBA BOX] Haliburton 33pts (Pacers) · Siakam 22pts (Pacers) · Adebayo 20pts (Heat)"
+buildNBAScoreLeadersContext -> "[LEADERS] Adebayo 20pts/1reb/1ast (MIA) · Haliburton 33pts/3reb/4ast (IND)"
+the top scorers the box holds, as the client stored them: Tyrese Haliburton, Pascal Siakam, Bam Adebayo, Pelle Larsson
+evalmachine.<anonymous>:62
+  if (!_nbaLiveBoxscoreInflight[eid]) {
+  ^
+ReferenceError: _nbaLiveBoxscoreInflight is not defined
+    at fetchNBALiveBoxscore (evalmachine.<anonymous>:62:3)
+    at evalmachine.<anonymous>:1:1
+    at Script.runInContext (node:vm:149:12)
+    at Object.runInContext (node:vm:301:6)
+    at run (file:///home/user/field-laboratory/outbox/nba-suffix-names-probe-2026-12-08.mjs:63:31)
+    at file:///home/user/field-laboratory/outbox/nba-suffix-names-probe-2026-12-08.mjs:131:9
+exit=1
