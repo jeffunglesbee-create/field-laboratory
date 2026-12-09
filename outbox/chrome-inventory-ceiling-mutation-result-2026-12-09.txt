@@ -1,0 +1,17 @@
+client /home/user/jubilant-bassoon
+sha256 f4be2200d310dc4a  index.html
+sha256 50ec7d66f9e92c1e  docs/chrome-inventory.txt
+sha256 722f2d04c9552b67  scripts/check-chrome-inventory.mjs
+sha256 35e6e1d1c0f9d35a  scripts/lib/js-comments.mjs
+copy dir /tmp/cic-EfxMer
+AS DECLARED  C0  exit 0  red []  declared []  — control: the unmutated copy
+AS DECLARED  M1  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — the cross mark is put back in the no-start-time toast
+AS DECLARED  M2  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — the lightning bolt is put back in the mobile live bar header
+AS DECLARED  M3  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — the magnifier is put back in the Scout's Pick note
+AS DECLARED  M4  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — the check mark is put back in the .ics toast
+AS DECLARED  M5  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — the muted speaker is put back in the MUTED chip
+AS DECLARED  M6  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 9 of 4; decorative-emoji-labelled 5 of 0; glyph-singleton 5 of 0  — all five are put back (the page as it was before 2026-12-09: 9, 5, 5)
+AS DECLARED  M7  exit 1  red [decorative-emoji, decorative-emoji-labelled]  declared [decorative-emoji, decorative-emoji-labelled]  readings: decorative-emoji 6 of 4; decorative-emoji-labelled 2 of 0  — the cross mark is used TWICE (put back, and added to the .ics toast): no longer a singleton
+AS DECLARED  M8  exit 1  red [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  declared [decorative-emoji, decorative-emoji-labelled, glyph-singleton]  readings: decorative-emoji 5 of 4; decorative-emoji-labelled 1 of 0; glyph-singleton 1 of 0  — a NEW captioned glyph (not one of the five) is added once, in the live bar header
+AS DECLARED  M9  exit 1  red [decorative-emoji, decorative-emoji-alone, emoji-announced]  declared [decorative-emoji, decorative-emoji-alone, emoji-announced]  readings: decorative-emoji 5 of 4; decorative-emoji-alone 5 of 4; emoji-announced 3 of 2  — a NEW uncaptioned glyph is added beside the two that already live in dramaTierMark: the labelled and singleton lines must stay green
+RESULT  10 of 10 rows as declared (1 control + 9 mutants); anchors unique and applied in every row; coverage: 9 mutants of 3 inventory lines, one moment, the four files above
