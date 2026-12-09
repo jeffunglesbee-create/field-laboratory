@@ -12,6 +12,15 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c733609` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48278277688 |
+| `6454790` | 2026-12-09 | [uefa-candidate-e-progress-20261209T101220Z.txt](uefa-candidate-e-progress-20261209T101220Z.txt) | data: Candidate E's progress (counts only, or completed events for the history; no model number) |
+| `0bf80cc` | 2026-12-09 | [espn-soccer-logo-census-20261209T101106Z.txt](espn-soccer-logo-census-20261209T101106Z.txt) | probe: the client's soccer logo ids read against ESPN's records, run 48278287514 |
+| `0bf80cc` | 2026-12-09 | [espn-soccer-logo-census-raw-20261209T101106Z.json](espn-soccer-logo-census-raw-20261209T101106Z.json) | probe: the client's soccer logo ids read against ESPN's records, run 48278287514 |
+| `e7153a9` | 2026-12-09 | [espn-soccer-logo-census-2026-12-09.md](espn-soccer-logo-census-2026-12-09.md) | probe: the ESPN soccer logo census, a dispatch-only instrument for the client's SOCCER_ESPNID map |
+| `e7153a9` | 2026-12-09 | [espn-soccer-logo-census-mutation-2026-12-09.mjs](espn-soccer-logo-census-mutation-2026-12-09.mjs) | probe: the ESPN soccer logo census, a dispatch-only instrument for the client's SOCCER_ESPNID map |
+| `e7153a9` | 2026-12-09 | [espn-soccer-logo-census-mutation-2026-12-09.txt](espn-soccer-logo-census-mutation-2026-12-09.txt) | probe: the ESPN soccer logo census, a dispatch-only instrument for the client's SOCCER_ESPNID map |
+| `e7153a9` | 2026-12-09 | [espn-soccer-logo-census-mutation-first-run-2026-12-09.txt](espn-soccer-logo-census-mutation-first-run-2026-12-09.txt) | probe: the ESPN soccer logo census, a dispatch-only instrument for the client's SOCCER_ESPNID map |
+| `74c0bc5` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `fc61c86` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48273272077 |
 | `d547291` | 2026-12-09 | [lab-door-no-launch-pin-2026-12-09.md](lab-door-no-launch-pin-2026-12-09.md) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
 | `d547291` | 2026-12-09 | [no-launch-pin-door-2026-12-09.patch](no-launch-pin-door-2026-12-09.patch) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
