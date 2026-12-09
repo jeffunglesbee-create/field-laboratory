@@ -1,0 +1,54 @@
+# espn-soccer-logo-census mutation proof, 2026-12-09T10:03:39.786Z. 33 rows over a scratch copy of scripts/espn-soccer-logo-census.mjs (74196 characters).
+
+control: exit 0, 80 of 80 checks passed, 0 FAIL line(s), 0.6 s
+
+CAUGHT AS DECLARED  crest-png-signature-not-required-in-grade  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  reader-never-checks-the-png-signature  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  match-exact-never  floor 2/2 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  match-core-never  floor 4/4 red, 0 extra, exit 1, 0.6 s
+NOT AS DECLARED    match-contained-one-way  floor 0/2 red, 0 extra, exit 1, 0.1 s (exit non-zero with no FAIL line: the self-test crashed)  stderr: TypeError: Cannot read properties of null (reading 'kind')
+      NOT RED (declared): match: Athletic Club is EXACT
+      NOT RED (declared): grade: an id only a weak match names is CONFIRMED-WEAK
+CAUGHT AS DECLARED  match-abbreviation-by-containment  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  generic-words-not-dropped  floor 3/3 red, 3 extra, exit 1, 0.6 s
+      extra red: grade: two clubs on one id. The record is Leicester; "leicester city" MATCHes, "leicester" is weak, both Sunderland keys are OTHER-CLUB proposing the 
+      extra red: grade: the ordinary good id is MATCH for both its keys and CONFIRMED   [["fc barcelona","MATCH-WEAK"],["barcelona","MATCH"]]
+      extra red: grade: a key that is CORE with its own record is MATCH even when another listed club shares two of its words   {"key":"new york city","id":"1","line":
+CAUGHT AS DECLARED  list-hits-include-the-id-itself  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  proposal-ignores-the-proposed-crest  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  other-club-is-never-reached  floor 12/12 red, 1 extra, exit 1, 0.6 s
+      extra red: run: a served page that was asked for and not read is NOT JUDGED   VOID control(s) C2 did not read as they must, so no row is trusted
+CAUGHT AS DECLARED  unconfirmed-keys-stay-aliases  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  no-record-is-graded-weak-match  floor 3/3 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  record-id-echo-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  record-crest-mismatch-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  controls-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  required-lists-ignored  floor 2/2 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  read-errors-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  uncovered-ids-ignored  floor 2/2 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  failing-rows-pass  floor 3/3 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  row-count-guard-removed  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  stale-served-page-ignored  floor 2/2 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  served-id-prefix-matches  floor 1/1 red, 0 extra, exit 1, 0.6 s
+NOT AS DECLARED    different-index-html-ignored  floor 1/2 red, 0 extra, exit 1, 0.6 s
+      NOT RED (declared): run: an index.html whose literal differs
+CAUGHT AS DECLARED  builder-count-ignored-by-the-verdict  floor 3/3 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  unread-tokens-ignored-by-the-verdict  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  decimal-value-read-as-integer  floor 1/1 red, 1 extra, exit 1, 0.6 s
+      extra red: run: a literal with a token the scan cannot read is NOT JUDGED before any read, naming the token   NOT JUDGED the scan could not read 1 token(s) of th
+CAUGHT AS DECLARED  conflicting-duplicate-not-a-conflict  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  reads-are-not-retried  floor 1/1 red, 4 extra, exit 1, 0.6 s
+      extra red: run: a fake ESPN with the incident in it ends FAIL (exit 1): 77 does not answer 200   1 read(s) failed on the network, not at ESPN: crest 96: socket h
+      extra red: regrade: the corrected map passes offline against the recorded reads, and the log says the statuses are recorded   NOT JUDGED 1 read(s) failed on the 
+      extra red: run: the corrected map against the fake ESPN, with a served page that carries every pair, is PASS (exit 0) and the log says so   NOT JUDGED 1 read(s) 
+      extra red: run: the same map against a served page still carrying the old id is FAIL, and the log names the missing pair   NOT JUDGED 1 read(s) failed on the net
+CAUGHT AS DECLARED  read-pool-unbounded  floor 1/1 red, 0 extra, exit 1, 0.2 s
+CAUGHT AS DECLARED  log-does-not-end-with-the-verdict  floor 2/2 red, 1 extra, exit 1, 0.6 s
+      extra red: run: with every read failing the run is VOID or NOT JUDGED (a dead network is not a verdict on the map), exit 2, the log ends with the word   VOID con
+CAUGHT AS DECLARED  coverage-line-prints-the-wrong-count  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  unjudgeable-input-still-reads-espn  floor 2/2 red, 0 extra, exit 1, 0.8 s
+NOT AS DECLARED    list-named-ids-not-used-as-records  floor 1/3 red, 0 extra, exit 1, 0.6 s
+      NOT RED (declared): run: the corrected map against the fake ESPN
+      NOT RED (declared): run: the same map against a served page still carrying the old id
+
+30 of 33 rows caught as declared; control green

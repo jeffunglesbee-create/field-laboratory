@@ -1,0 +1,90 @@
+# Does every id in the client's SOCCER_ESPNID map name the club its key says, and does ESPN's CDN serve that logo?
+# scripts/espn-soccer-logo-census.mjs reads the map out of a jubilant-bassoon checkout (src/legacy/field.js, with index.html checked to carry the same literal), then reads ESPN: the CDN
+# crest at https://a.espncdn.com/i/teamlogos/soccer/500/{id}.png for every distinct id (the URL the page requests), the core-API record of every id (which club ESPN says it is), and the
+# team lists of the six top-flight leagues and seven lower tiers (which id ESPN gives a club by its name, for the proposals). Controls: a known club must grade MATCH, an id ESPN does not
+# have must read as missing, and a designed wrong id must grade OTHER-CLUB through the live grader; any of the three failing is VOID.
+#
+# Found by the client's Layer 3 judge F03 on 2026-12-09: 404 for .../soccer/500/77.png and .../3843.png. The map was written from memory (its own comment says missing ids are handled by
+# onerror), so the repair is every id read against ESPN, not two. LAB-FIRST-A: the instrument lives here; the client keeps the map.
+#
+# What the run changes: nothing outside this repository. The evidence is outbox/espn-soccer-logo-census-<UTC>.txt and the responses it read, outbox/espn-soccer-logo-census-raw-<UTC>.json,
+# committed by the last-but-one step; the log ends with the bare verdict (PASS, FAIL, VOID or NOT JUDGED). The raw file lets a corrected map be graded offline before it is pushed:
+#   node scripts/espn-soccer-logo-census.mjs --client <checkout> --regrade outbox/espn-soccer-logo-census-raw-<UTC>.json
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 2 minutes of runner time, no browser, no credential, public ESPN endpoints only.
+name: espn-soccer-logo-census
+
+on:
+  workflow_dispatch:
+    inputs:
+      client_ref:
+        description: 'The jubilant-bassoon commit, branch or tag whose src/legacy/field.js and index.html are read. Default main.'
+        required: false
+        default: 'main'
+      served_url:
+        description: 'The deployed page whose text must carry every "key": id pair of the map, for the proof that a fix has shipped. Empty skips that check.'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          ref: ${{ inputs.client_ref }}
+          path: client
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The census uses only Node's own modules: no `npm ci`.
+      - name: The census's own logic on designed inputs and a fake ESPN (no network)
+        run: node scripts/espn-soccer-logo-census.mjs --self-test
+
+      - name: Read the map, ESPN's CDN, core API and team lists
+        id: census
+        continue-on-error: true
+        timeout-minutes: 8
+        env:
+          SERVED_URL: ${{ inputs.served_url }}
+        run: |
+          flags=()
+          if [ -n "$SERVED_URL" ]; then flags+=(--served "$SERVED_URL"); fi
+          node scripts/espn-soccer-logo-census.mjs --client client "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130).
+          # So the shell expands the globs, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/espn-soccer-logo-census-*.txt outbox/espn-soccer-logo-census-raw-*.json)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the census wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the client's soccer logo ids read against ESPN's records, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the census did not pass
+        if: steps.census.outcome != 'success'
+        run: |
+          echo "espn-soccer-logo-census: the census's outcome was ${{ steps.census.outcome }} (exit 1: a key or id FAILED, or the served page lacks the map's pairs; exit 2: VOID, NOT JUDGED or bad input). The log it committed says which."
+          exit 1
