@@ -130,7 +130,7 @@ const MUTATIONS = [
     id: 'gate-unanswerable-b',
     file: 'src/Scout.fs',
     claim: 'Gate B reports what it needs rather than claiming a real answer',
-    find: '      Answer = Unanswerable "player milestone data (production reads BDL; not in /context/date)" }',
+    find: '      Answer = Unanswerable "player milestone data (production has no source for it; not in /context/date)" }',
     replace: '      Answer = DoesNotQualify "no milestone" }',
     expect: "URL='http://localhost:8080/?data=games-2026-08-09' node scripts/tab-check.mjs",
   },

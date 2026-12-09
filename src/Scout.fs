@@ -21,7 +21,7 @@ open Desk
 //
 //   Gate 0  isNationalGame AND NOT WC          -> disqualify
 //   Gate A  hasSeriesContext                   -> qualify
-//   Gate B  hasMilestone (BDL within 5%)       -> qualify
+//   Gate B  hasMilestone (within 5% of a milestone) -> qualify
 //   Gate C  hasStatAnomaly (deviation >= 0.25) -> qualify
 //   Gate D  hasWCStakes (MD2/MD3 pAdv variance)-> qualify
 //
@@ -237,7 +237,7 @@ let gateSeries (league: string option) (seriesEntries: int) : Gate =
 
 let gateMilestone : Gate =
     { Name = "Gate B — milestone within 5%"
-      Answer = Unanswerable "player milestone data (production reads BDL; not in /context/date)" }
+      Answer = Unanswerable "player milestone data (production has no source for it; not in /context/date)" }
 
 let gateStatAnomaly : Gate =
     { Name = "Gate C — stat anomaly >= 0.25"
