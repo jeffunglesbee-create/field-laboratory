@@ -1,0 +1,25 @@
+nba-client-path probe  20261209T004607Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08g
+verdict: PASS — 1 judged game block(s) passed
+live NBA games on the board: Atlanta Hawks|Boston Celtics (event 401937079)
+PASS  POST seq 9  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 8
+    box score read: period 1 clock 0.0 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 9 with stats; top by points: Jayson Tatum 7pts/4reb/2ast/0pf* | Payton Pritchard 7pts/2reb/1ast/0pf | Neemias Queta 5pts/3reb/0ast/0pf* | Derrick White 4pts/0reb/1ast/0pf* | Paul George 3pts/0reb/2ast/0pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Corey Kispert 5pts/2reb/0ast/1pf | Nickeil Alexander-Walker 4pts/1reb/2ast/1pf* | Dyson Daniels 4pts/2reb/2ast/1pf* | Kingston Flemings 3pts/0reb/0ast/0pf* | Aaron Wiggins 3pts/0reb/0ast/1pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 7pts/4reb/2ast (BOS) · Kispert 5pts/2reb/0ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+SKIPPED  POST seq 9  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+coverage: 14 page load(s); 1 compound prompt(s) of 177 POST(s) to the proxy; 1 live NBA game block(s) judged (1 pass, 0 fail) and 1 block(s) skipped as not in play; 1 of 1 live NBA game(s) on the board named in a prompt; 1 /espn-summary read(s) captured (1 answered 200); 84 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; window 420 s
