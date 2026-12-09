@@ -1,0 +1,277 @@
+nba-client-path probe  20261209T021033Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08h
+verdict: PASS — 13 judged game block(s) passed
+live NBA games on the board: Atlanta Hawks|Boston Celtics (event 401937079)
+PASS  POST seq 17  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 16
+    box score read: period 3 clock 0.0 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/6ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/6reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 25  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 16
+    box score read: period 3 clock 0.0 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/6ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/6reb/0ast/4pf
+    block: 10 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 50  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 49
+    box score read: period 3 clock 0.0 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/6reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 74  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 73
+    box score read: period 4 clock 12:00 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/7reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 75  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 73
+    box score read: period 4 clock 12:00 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/7reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 115  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 114
+    box score read: period 4 clock 11:32 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/7reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 153  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 152
+    box score read: period 4 clock 10:52 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/2pf* | Payton Pritchard 9pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/3reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 217  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 216
+    box score read: period 4 clock 9:42 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/3pf* | Payton Pritchard 13pts/1reb/5ast/1pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/4reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/5reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 305  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 304
+    box score read: period 4 clock 9:03 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/3pf* | Payton Pritchard 13pts/1reb/5ast/2pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/4reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/6reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 306  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 304
+    box score read: period 4 clock 9:03 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/2ast/3pf* | Payton Pritchard 13pts/1reb/5ast/2pf | Neemias Queta 8pts/6reb/2ast/2pf* | Paul George 7pts/4reb/3ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/6reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 346  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 345
+    box score read: period 4 clock 8:13 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/3ast/3pf* | Payton Pritchard 13pts/1reb/5ast/2pf | Hugo Gonzalez 9pts/0reb/0ast/2pf | Neemias Queta 8pts/6reb/2ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/6reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 378  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 377
+    box score read: period 4 clock 8:13 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/3ast/3pf* | Payton Pritchard 13pts/1reb/5ast/2pf | Hugo Gonzalez 9pts/0reb/0ast/2pf | Neemias Queta 8pts/6reb/2ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/6reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+PASS  POST seq 379  - Boston Celtics @ Atlanta Hawks  event 401937079  read seq 377
+    box score read: period 4 clock 8:13 state in; officials Ben Taylor, Mitchell Ervin, Marat Kogut
+    BOS (away) 14 athletes listed, 10 with stats; top by points: Jayson Tatum 33pts/7reb/2ast/2pf* | Derrick White 14pts/1reb/3ast/3pf* | Payton Pritchard 13pts/1reb/5ast/2pf | Hugo Gonzalez 9pts/0reb/0ast/2pf | Neemias Queta 8pts/6reb/2ast/2pf*
+    ATL (home) 12 athletes listed, 8 with stats; top by points: Onyeka Okongwu 19pts/12reb/7ast/2pf* | Aaron Wiggins 16pts/0reb/2ast/3pf | Jalen Johnson 13pts/4reb/3ast/0pf* | Nickeil Alexander-Walker 13pts/6reb/4ast/1pf* | Corey Kispert 9pts/8reb/0ast/4pf
+    block: 9 line(s), 2 of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])
+    printed: [LEADERS] Tatum 33pts/7reb/2ast (BOS) · Okongwu 19pts/12reb/7ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+    ok   leaders-sides
+    ok   leaders-order
+    ok   leader-BOS
+    ok   leader-BOS-reb
+    ok   leader-BOS-ast
+    ok   leader-ATL
+    ok   leader-ATL-reb
+    ok   leader-ATL-ast
+    ok   foul-line
+    ok   officials-count
+    ok   official-1
+    ok   official-2
+    ok   official-3
+SKIPPED  POST seq 17  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 25  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 50  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 74  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 75  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 115  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 153  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 217  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 305  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 306  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 346  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 378  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+SKIPPED  POST seq 379  - San Antonio Spurs @ Memphis Grizzlies  board state pre
+coverage: 13 page load(s); 17 compound prompt(s) of 283 POST(s) to the proxy; 13 live NBA game block(s) judged (13 pass, 0 fail) and 13 block(s) skipped as not in play; 1 of 1 live NBA game(s) on the board named in a prompt; 13 /espn-summary read(s) captured (13 answered 200); 120 board sample(s); window._lastCompoundPrompt equal to the POST on 17 of 17; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; storage emptied at the start of every page load; window 600 s
