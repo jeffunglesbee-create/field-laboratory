@@ -12,6 +12,21 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `fc61c86` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48273272077 |
+| `d547291` | 2026-12-09 | [lab-door-no-launch-pin-2026-12-09.md](lab-door-no-launch-pin-2026-12-09.md) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-2026-12-09.patch](no-launch-pin-door-2026-12-09.patch) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-hook-replay-2026-12-09.mjs](no-launch-pin-door-hook-replay-2026-12-09.mjs) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-hook-replay-2026-12-09.txt](no-launch-pin-door-hook-replay-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-hook-replay-first-run-2026-12-09.txt](no-launch-pin-door-hook-replay-first-run-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-mutation-2026-12-09.mjs](no-launch-pin-door-mutation-2026-12-09.mjs) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-mutation-2026-12-09.txt](no-launch-pin-door-mutation-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-mutation-first-run-2026-12-09.txt](no-launch-pin-door-mutation-first-run-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-door-node-without-register-hooks-2026-12-09.txt](no-launch-pin-door-node-without-register-hooks-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-list-inputs-2026-12-09.mjs](no-launch-pin-list-inputs-2026-12-09.mjs) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-list-inputs-2026-12-09.txt](no-launch-pin-list-inputs-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `d547291` | 2026-12-09 | [no-launch-pin-list-inputs-first-run-2026-12-09.txt](no-launch-pin-list-inputs-first-run-2026-12-09.txt) | ci: the pre-commit hook asks the no-launch pin on every commit (check:no-launch-pin) |
+| `0b6e9c5` | 2026-12-09 | [lab-verify-no-launch-pin-run-2026-12-09.md](lab-verify-no-launch-pin-run-2026-12-09.md) | outbox: lab verify run 48253425010 on fd7f5fd9 read to its last step, success |
+| `420ea1b` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `45c9fb7` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48253425010 |
 | `fd7f5fd` | 2026-12-09 | [lab-verify-no-launch-pin-2026-12-09.md](lab-verify-no-launch-pin-2026-12-09.md) | fix: verify's no-launch pin moves with the command the chart-stroke workflow added (75 to 76) |
 | `fd7f5fd` | 2026-12-09 | [no-launch-check-real-76-2026-12-09.txt](no-launch-check-real-76-2026-12-09.txt) | fix: verify's no-launch pin moves with the command the chart-stroke workflow added (75 to 76) |
