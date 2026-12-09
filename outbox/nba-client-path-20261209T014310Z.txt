@@ -1,0 +1,4 @@
+nba-client-path probe  20261209T014310Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08h
+verdict: NOT JUDGED — a live NBA game was on the board and no compound prompt carried a block for one
+live NBA games on the board: Atlanta Hawks|Boston Celtics (event 401937079)
+coverage: 10 page load(s); 1 compound prompt(s) of 128 POST(s) to the proxy; 0 live NBA game block(s) judged (0 pass, 0 fail) and 0 block(s) skipped as not in play; 0 of 1 live NBA game(s) on the board named in a prompt; 1 /espn-summary read(s) captured (1 answered 200); 240 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; window 1200 s

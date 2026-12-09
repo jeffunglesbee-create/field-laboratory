@@ -1,0 +1,5 @@
+nba-client-path probe  20261209T012148Z  page https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt  sw 2026-12-08h  REHEARSAL (a stubbed board and box score: evidence about the probe, not about the relay or a game)
+verdict: REHEARSAL NOT JUDGED — a live NBA game was on the board and no compound prompt carried a block for one
+rehearsal expected PASS, observed NOT JUDGED: NOT MET
+live NBA games on the board: Atlanta Hawks|Boston Celtics (event 401937079); Memphis Grizzlies|San Antonio Spurs (event 401937080)
+coverage: 2 page load(s); 2 compound prompt(s) of 34 POST(s) to the proxy; 0 live NBA game block(s) judged (0 pass, 0 fail) and 0 block(s) skipped as not in play; 0 of 2 live NBA game(s) on the board named in a prompt; 2 /espn-summary read(s) captured (2 answered 200); 15 board sample(s); window._lastCompoundPrompt equal to the POST on 2 of 2; [ON COURT] not judged (STAGED, U0 to U3); service worker blocked; journalism route answered with the no-brief body; proxy POSTs aborted; REHEARSAL: /v2/games (NBA) and /espn-summary (NBA) were answered by the driver from a fixture; this is evidence about the probe, not about the relay or a game; window 75 s
