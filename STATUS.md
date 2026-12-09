@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `79d3e0d` — but that is not `main` HEAD
+**FAILURE** on `76f4fd0` at "The browser-free steps' self-tests and read-only modes launch no browser (a trap, not a reading)" — 74 of 121 steps did not run behind it — [run 48237202449](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48237202449)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `8aa1851`
+`live-check` (post-deploy, against the deployed page): **green** on `8aa1851` — but that is not `main` HEAD
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `8aa1851` — newest deployable `79d3e0d` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `8aa1851` — behind newest deployable `76f4fd0` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

@@ -12,6 +12,17 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3600d98` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48237202449 |
+| `9b17f25` | 2026-12-09 | [chart-stroke-probe-20261209T053701Z.txt](chart-stroke-probe-20261209T053701Z.txt) | probe: the chart stroke read through the client's own chart module, run 48237211994 |
+| `8a9d363` | 2026-12-09 | [nba-espn-box-probe-live-20261209T040938Z.txt](nba-espn-box-probe-live-20261209T040938Z.txt) | probe: NBA ESPN box-score reads from a runner (live), run 48226304243 |
+| `76f4fd0` | 2026-12-09 | [chart-stroke-probe-2026-12-08.mjs](chart-stroke-probe-2026-12-08.mjs) | probe: the chart-stroke probe and its dispatch-only workflow (Task 0 of the client's chart CC-CMD) |
+| `ed15c75` | 2026-12-09 | [chrome-inventory-ceiling-mutation-2026-12-09.mjs](chrome-inventory-ceiling-mutation-2026-12-09.mjs) | proof: the chrome inventory's three lowered ceilings, broken on purpose nine ways (client affa2ece) |
+| `ed15c75` | 2026-12-09 | [chrome-inventory-ceiling-mutation-first-run-2026-12-09.txt](chrome-inventory-ceiling-mutation-first-run-2026-12-09.txt) | proof: the chrome inventory's three lowered ceilings, broken on purpose nine ways (client affa2ece) |
+| `ed15c75` | 2026-12-09 | [chrome-inventory-ceiling-mutation-result-2026-12-09.txt](chrome-inventory-ceiling-mutation-result-2026-12-09.txt) | proof: the chrome inventory's three lowered ceilings, broken on purpose nine ways (client affa2ece) |
+| `45d2672` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: A3b result note: the clutch cron ticks four times in UTC hour 12 on Wednesdays, not once at 12:45Z |
+| `c0caef7` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: A3b read: the Worker answers leagueLeaders (200, 37,311 bytes) and not the leaguedash family (8 of 8 unanswered), at the same minute |
+| `6e026fd` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: A3 read (three timeouts through the Worker, no positive control) and Amendment A3b declared before its run |
+| `5cf03a4` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `8aa1851` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48227980980 |
 | `77009c9` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: run 48227996720 read under Amendment A2: the Worker answers /leaguedashplayerstats with 520 four times, the rule STOPs; Amendment A3 declares the diagnostic before it runs |
 | `95fa9b4` | 2026-12-09 | [nba-ratings-source-20261209T042245Z.json](nba-ratings-source-20261209T042245Z.json) | probe: the NBA ratings sources and the join coverage, run 48227996720 |
