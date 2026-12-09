@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `70927a2` | 2026-12-09 | [nba-client-path-20261209T021033Z.json](nba-client-path-20261209T021033Z.json) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `70927a2` | 2026-12-09 | [nba-client-path-20261209T021033Z.txt](nba-client-path-20261209T021033Z.txt) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `70927a2` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T015757Z.json](nba-client-path-rehearsal-clean-20261209T015757Z.json) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `70927a2` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T015757Z.txt](nba-client-path-rehearsal-clean-20261209T015757Z.txt) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `70927a2` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T020028Z.json](nba-client-path-rehearsal-tampered-20261209T020028Z.json) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `70927a2` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T020028Z.txt](nba-client-path-rehearsal-tampered-20261209T020028Z.txt) | probe: the NBA client path read through the deployed page, run 48208750410 |
+| `330f0ad` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48208737827 |
 | `6b0fe89` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | probe: --clear-storage, so every page load of the NBA client-path watch is a first visit (runs 48197453139, 48203926137) |
 | `5a41525` | 2026-12-09 | [nba-client-path-20261209T014310Z.json](nba-client-path-20261209T014310Z.json) | probe: the NBA client path read through the deployed page, run 48203926137 |
 | `5a41525` | 2026-12-09 | [nba-client-path-20261209T014310Z.txt](nba-client-path-20261209T014310Z.txt) | probe: the NBA client path read through the deployed page, run 48203926137 |
