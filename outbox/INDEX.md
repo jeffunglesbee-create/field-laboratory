@@ -12,6 +12,17 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6b0fe89` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | probe: --clear-storage, so every page load of the NBA client-path watch is a first visit (runs 48197453139, 48203926137) |
+| `5a41525` | 2026-12-09 | [nba-client-path-20261209T014310Z.json](nba-client-path-20261209T014310Z.json) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `5a41525` | 2026-12-09 | [nba-client-path-20261209T014310Z.txt](nba-client-path-20261209T014310Z.txt) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `5a41525` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T012148Z.json](nba-client-path-rehearsal-clean-20261209T012148Z.json) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `5a41525` | 2026-12-09 | [nba-client-path-rehearsal-clean-20261209T012148Z.txt](nba-client-path-rehearsal-clean-20261209T012148Z.txt) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `5a41525` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T012304Z.json](nba-client-path-rehearsal-tampered-20261209T012304Z.json) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `5a41525` | 2026-12-09 | [nba-client-path-rehearsal-tampered-20261209T012304Z.txt](nba-client-path-rehearsal-tampered-20261209T012304Z.txt) | probe: the NBA client path read through the deployed page, run 48203926137 |
+| `2c9890a` | 2026-12-09 | [nba-suffix-names-mutation-2026-12-08.mjs](nba-suffix-names-mutation-2026-12-08.mjs) | proof: the A764 harness re-run on the client page with the single-flight wrapper (client 8d76f20) |
+| `2c9890a` | 2026-12-09 | [nba-suffix-names-mutation-rerun-single-flight-2026-12-09.json](nba-suffix-names-mutation-rerun-single-flight-2026-12-09.json) | proof: the A764 harness re-run on the client page with the single-flight wrapper (client 8d76f20) |
+| `2c9890a` | 2026-12-09 | [nba-suffix-names-mutation-rerun-single-flight-2026-12-09.txt](nba-suffix-names-mutation-rerun-single-flight-2026-12-09.txt) | proof: the A764 harness re-run on the client page with the single-flight wrapper (client 8d76f20) |
+| `ece25cf` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `e18e7cd` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48201480914 |
 | `41607e6` | 2026-12-09 | [nba-client-path-probe-2026-12-08.md](nba-client-path-probe-2026-12-08.md) | probe: record the game and league counts of each compound prompt (NBA client path) |
 | `18cb029` | 2026-12-09 | [nba-client-path-20261209T004607Z.json](nba-client-path-20261209T004607Z.json) | probe: the NBA client path read through the deployed page, run 48197453139 |
