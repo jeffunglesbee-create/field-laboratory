@@ -62,7 +62,7 @@ The shapes it reads were read from ESPN on 2026-12-09 (core record of id 93, Ath
 
 ## Not covered (printed in every log)
 
-An alias that matches no ESPN name (listed, not judged; a person reads the list); a club in none of the lists that were read (judged by its record alone); the pixels of any crest (a 200 is checked for the PNG signature, not decoded); ESPN after the run; the page's other soccer logo source (`sportsdbTeamLogos`).
+An alias that matches no ESPN name (listed, not judged; a person reads the list); a club in none of the lists that were read (judged by its record alone); the pixels of any crest (a 200 is checked for the PNG signature, not decoded); ESPN after the run; the page's other soccer logo source (`sportsdbTeamLogos`: measured 2026-12-09, it is declared `{}` in the client source and never assigned, so today nothing is served from it).
 
 ## Results (2026-12-09)
 
@@ -71,6 +71,4 @@ An alias that matches no ESPN name (listed, not judged; a person reads the list)
 3. **Regrade of the corrected map offline** against the recorded reads, client `0b4201d8`: PASS, 252 of 252 keys on 138 ids (228 MATCH, 19 MATCH-WEAK, 5 ALIAS-UNVERIFIED, 0 failing), `outbox/espn-soccer-logo-regrade-20261209T102711Z.txt`. A regrade reads the recorded crest and record statuses, not new ones; the served read below is the live one.
 4. **Two defects in the instrument, both found by using it** (rows 34 to 37 above): the grader proposed nothing for a LOGO-MISMATCH row, and the served check could not match an accented key in an esbuild bundle. Both were fixed red-first.
 
-## Next
-
-Dispatch the workflow on `main` with `client_ref=main` and `served_url` set to the deployed page, read the committed log for `served ... 252 of 252` and the bare verdict, then read F03 on a deployed Layer 3 job. Open at the time of writing; the outcome is appended in the client's CC-CMD for this fix.
+5. **The served page and F03.** The census dispatched with `client_ref=main` and `served_url` set (run 48281838771, 10:31Z, lab `f202c84a`, evidence `outbox/espn-soccer-logo-census-20261209T103140Z.txt`): 431 reads, 0 retries, 0 errors; `served     252 of 252 of the map's "key": id pairs stand in the served page text`; the same coverage line as the regrade; verdict PASS. The client's Layer 3 job on the deployed page (run 48279974629, job 148223814797, 10:28Z): the F03 line is `✓` with `87 recorded over data-ready + 3000 ms, 15 with status >= 400, 15 accounted for by KNOWN_RESPONSES, 0 not`, and the job totals `38 pass · 0 fail · 4 skip · 0 flaky`. All six workflows on client `0b4201d8` are `success`. The client's CC-CMD for this fix is `docs/CC-CMD-2026-12-09-soccer-logo-ids.md` in jubilant-bassoon.
