@@ -57,3 +57,11 @@ Counts, distributions, header lists, and per-player join outcomes keyed by ESPN'
 ## Done condition for the probe's first run (Rule 89)
 
 A committed `outbox/nba-ratings-source-<stamp>.json` whose `coverage.drift` starts with `CLEAN` and whose `coverage.playersJudged` is 10 or more, from which rule 1 to 4 above can each be read as met or not met. Or the line NOT JUDGED with its reason printed, in which case the run is repeated. Dispatch: `gh api -X POST repos/jeffunglesbee-create/field-laboratory/actions/workflows/nba-ratings-source-probe.yml/dispatches -f ref=main` (default ET date; the board's date rolls at 05:00Z).
+
+## Correction, appended 2026-12-09 about 03:45Z (three sentences above went past what the sources show)
+
+1. "in answer to the Rule 45 gate" (section "Owner decision, recorded verbatim"). The session log shows no Rule 45 question put to the owner before the reply. The reply "NBA stats, accept the risk." followed the owner's own note (queued 2026-12-09T02:25:59Z), which proposed the stats.nba.com endpoints. field-relay-nba `outbox/ADR-006-nba-stats-player-averages-2026-12-09.md`, section HOW IT WAS REACHED, lists the chat lines in between and the words searched for.
+2. "This is the mechanism ADR-003 already used on 2026-06-01 and for the 2026-06-10 extension." For 2026-06-01 it holds (ADR-003 records the owner's "A1" decision). For the extension, the relay's code comment says "ADR-003 Rule 45 extension approved June 10 2026" and the 2026-11-26 precedents search found no record of how it was approved (`outbox/precedents-source-clearance-2026-11-26.md` in field-relay-nba). So the mechanism is not shown to have been used there.
+3. "I read the decision as covering `leaguedashplayerstats` and `leaguedashlineups`." That is my reading and nothing the owner wrote: the reply names no endpoint. ADR-006 narrows it to `leaguedashplayerstats` and asks the owner to confirm (its OPEN 1).
+
+Nothing else in this note changes: the declared rule, its dating (02:54Z, before the first run) and the reads stand as committed in `085650f1`.
