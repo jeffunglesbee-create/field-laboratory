@@ -53,3 +53,21 @@ The owner's reply of 2026-12-09, "NBA stats, accept the risk.", is recorded in t
 - One run, one runner at one moment: 6 of 6 timeouts say nothing about another time or another host class.
 - Test W reaches the host through one allow-listed endpoint; it says nothing about `leaguedashplayerstats`, and nothing about the join.
 - The join coverage of the stats.nba.com list (rules 2 to 4) is unmeasured: no list has been read.
+
+## Test W result (read 2026-12-09, after the run; amendment A1's declared criterion applied as written)
+
+One request through the relay's existing `/nba-stats/leagueLeaders` route, Season 2026-27, `StatCategory=STL`, from a runner (`probe-url.yml`, run 48218981468, job 148013984985, 03:11:34Z to 03:11:37Z). Raw log lines: `outbox/nba-ratings-source-testW-20261209T031135Z.txt`.
+
+| A1 criterion | Read |
+|---|---|
+| HTTP 200 | `RESULT: HTTP 200` |
+| at least 5,000 bytes | 37312 bytes |
+| first 400 bytes contain `leagueleaders` (case-insensitive) | the body opens `{"resource":"leagueleaders","parameters":{"LeagueID":"00","PerMode":"PerGame","StatCategory":"STL","Season":"2026-27",` and goes on into `"resultSet":{"name":"LeagueLeaders"` |
+
+All three met. By A1, the Worker half of rule 1 passes and the build path is the relay's `/nba-stats` proxy with a time-limited cache, not a stored object. Rule 1 does not stop item 3. The relay change that adds `/leaguedashplayerstats` is field-relay-nba `10ea449` (pushed 03:33Z; its deploy had not been read when this section was written).
+
+Coverage, in the same breath as the pass (Rule 91): one request, one endpoint, one moment (03:11Z).
+
+- It does not show that `leaguedashplayerstats` answers through the Worker. The relay refused that path until `10ea449`; the first read of it is the next measurement.
+- It does not show the answer was fetched upstream at that moment rather than served from the relay's cache. The instrument printed the status code and size and kept no response headers. The season and category were chosen because the client never asks for them, which makes a cache hit unlikely, and that is a premise, not a measurement. A hit would also have been a recent success by the Worker, but it would not be a fresh test of reach.
+- It says nothing about rules 2 to 4: no list has been read, so the season check, the strict-join coverage and the wrong-player check are still unmeasured.

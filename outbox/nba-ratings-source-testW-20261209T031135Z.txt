@@ -1,0 +1,12 @@
+Test W (Amendment A1), the relay's /nba-stats route read from a GitHub runner. Raw job-log lines, unedited.
+Declared at 03:10Z in outbox/nba-ratings-source-result-2026-12-09.md (639d5af1), before this run.
+workflow: probe-url   run: 48218981468   job: 148013984985   head_sha: 639d5af17dfc2c375aac89b1c707b97bb2e15ca0
+job started 2026-12-09T03:11:34Z, completed 2026-12-09T03:11:37Z (GitHub run record)
+log fetched 2026-12-09 with: gh api repos/jeffunglesbee-create/field-laboratory/actions/jobs/148013984985/logs
+NOT CAPTURED by this instrument: the response headers (cache status, X-FIELD-* stamps). curl wrote the body to a file and printed the status code and size only.
+----- job log lines 61 to 65 -----
+2026-12-09T03:11:35.6322033Z GET https://field-relay-nba.jeffunglesbee.workers.dev/nba-stats/leagueLeaders?LeagueID=00&PerMode=PerGame&Scope=S&Season=2026-27&SeasonType=Regular%20Season&StatCategory=STL
+2026-12-09T03:11:36.0059361Z   RESULT: HTTP 200, 37312 bytes
+2026-12-09T03:11:36.0059925Z   --- first 400 bytes ---
+2026-12-09T03:11:36.0084145Z {"resource":"leagueleaders","parameters":{"LeagueID":"00","PerMode":"PerGame","StatCategory":"STL","Season":"2026-27","SeasonType":"Regular Season","Scope":"S","ActiveFlag":null},"resultSet":{"name":"LeagueLeaders","headers":["PLAYER_ID","RANK","PLAYER","TEAM_ID","TEAM","GP","MIN","FGM","FGA","FG_PCT","FG3M","FG3A","FG3_PCT","FTM","FTA","FT_PCT","OREB","DREB","REB","AST","STL","BLK","TOV","PTS","E
+2026-12-09T03:11:36.0199748Z Cleaning up orphan processes
