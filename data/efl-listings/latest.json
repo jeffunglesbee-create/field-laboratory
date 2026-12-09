@@ -1,24 +1,10 @@
 {
- "capturedAt": "2026-12-08T20:58:49.969Z",
+ "capturedAt": "2026-12-09T23:45:15.960Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 57,
+   "declaredTotal": 52,
    "events": [
-    {
-     "title": "Lincoln City vs. Stoke City",
-     "home": "Lincoln City",
-     "away": "Stoke City",
-     "streamStart": "2026-12-09T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Southampton vs. Burnley",
-     "home": "Southampton",
-     "away": "Burnley",
-     "streamStart": "2026-12-09T19:20:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Leicester City vs. Sheffield Wednesday",
      "home": "Leicester City",
@@ -58,35 +44,35 @@
      "title": "West Ham United vs. Bristol City",
      "home": "West Ham United",
      "away": "Bristol City",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Cardiff City vs. Southampton",
-     "home": "Cardiff City",
-     "away": "Southampton",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wolves vs. Millwall",
-     "home": "Wolves",
-     "away": "Millwall",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Charlton Athletic vs. Swansea City",
-     "home": "Charlton Athletic",
-     "away": "Swansea City",
-     "streamStart": "2026-12-12T14:20:00.000Z",
+     "streamStart": "2026-12-12T14:15:00.000Z",
      "upcoming": true
     },
     {
      "title": "Sheffield United vs. Burnley",
      "home": "Sheffield United",
      "away": "Burnley",
-     "streamStart": "2026-12-12T14:20:00.000Z",
+     "streamStart": "2026-12-12T14:15:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Cardiff City vs. Southampton",
+     "home": "Cardiff City",
+     "away": "Southampton",
+     "streamStart": "2026-12-12T14:15:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Charlton Athletic vs. Swansea City",
+     "home": "Charlton Athletic",
+     "away": "Swansea City",
+     "streamStart": "2026-12-12T14:15:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wolves vs. Millwall",
+     "home": "Wolves",
+     "away": "Millwall",
+     "streamStart": "2026-12-12T14:15:00.000Z",
      "upcoming": true
     },
     {
@@ -109,45 +95,47 @@
      "away": "Crawley Town",
      "streamStart": "2026-12-15T19:05:00.000Z",
      "upcoming": true
+    },
+    {
+     "title": "Crewe Alexandra vs. Salford City",
+     "home": "Crewe Alexandra",
+     "away": "Salford City",
+     "streamStart": "2026-12-17T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Cambridge United vs. Stevenage",
+     "home": "Cambridge United",
+     "away": "Stevenage",
+     "streamStart": "2026-12-18T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "West Bromwich Albion vs. Sheffield United",
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United",
+     "streamStart": "2026-12-18T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Birmingham City vs. West Ham United",
+     "home": "Birmingham City",
+     "away": "West Ham United",
+     "streamStart": "2026-12-19T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Swansea City vs. Preston North End",
+     "home": "Swansea City",
+     "away": "Preston North End",
+     "streamStart": "2026-12-19T11:50:00.000Z",
+     "upcoming": true
     }
    ]
   },
   "wst": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 8,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Queens Park Rangers",
-     "away": "Wolverhampton Wanderers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 8,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Wrexham AFC",
-     "away": "Charlton Athletic",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 8,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "West Ham United",
-     "away": "Middlesbrough",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 9,
@@ -208,8 +196,19 @@
      "day": 12,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Charlton Athletic",
-     "away": "Swansea City",
+     "home": "Sheffield United",
+     "away": "Burnley",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "West Ham United",
+     "away": "Bristol City",
      "services": [
       "Paramount+"
      ]
@@ -241,19 +240,8 @@
      "day": 12,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Sheffield United",
-     "away": "Burnley",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 12,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "West Ham United",
-     "away": "Bristol City",
+     "home": "Charlton Athletic",
+     "away": "Swansea City",
      "services": [
       "Paramount+"
      ]
@@ -285,6 +273,17 @@
      "day": 19,
      "year": 2026,
      "timeEt": "07:30 AM",
+     "home": "Birmingham City",
+     "away": "West Ham United",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "07:30 AM",
      "home": "Swansea City",
      "away": "Preston North End",
      "services": [
@@ -295,9 +294,31 @@
      "month": "December",
      "day": 19,
      "year": 2026,
-     "timeEt": "07:30 AM",
-     "home": "Birmingham City",
-     "away": "West Ham United",
+     "timeEt": "10:00 AM",
+     "home": "Burnley",
+     "away": "Stoke City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Southampton",
+     "away": "Blackburn Rovers",
      "services": [
       "Paramount+"
      ]
@@ -320,39 +341,6 @@
      "timeEt": "10:00 AM",
      "home": "Wrexham AFC",
      "away": "Queens Park Rangers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 19,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Burnley",
-     "away": "Stoke City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 19,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Southampton",
-     "away": "Blackburn Rovers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 19,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Middlesbrough",
-     "away": "Portsmouth",
      "services": [
       "Paramount+"
      ]
@@ -384,8 +372,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Stoke City",
-     "away": "Wrexham AFC",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
      "services": [
       "Paramount+"
      ]
@@ -406,6 +394,17 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Blackburn Rovers",
      "away": "Birmingham City",
      "services": [
@@ -417,19 +416,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Charlton Athletic",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Swansea City",
+     "home": "Stoke City",
+     "away": "Wrexham AFC",
      "services": [
       "Paramount+"
      ]
@@ -461,8 +449,8 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
      "services": [
       "Paramount+"
      ]
@@ -483,8 +471,8 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -544,16 +532,16 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Why is Harry Kane not playing for Bayern Munich vs Slavia Praha in 2026-27 UEFA Champions League?",
-      "Christian Pulisic’s role against Sunderland revealed as Ruben Amorim plans major UEFA Europa League rotation",
-      "Barcelona vs Manchester City: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Manchester United vs RB Leipzig: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Cristiano Ronaldo goes scoreless as Al Nassr secure vital 3-1 win over Al Gharafa in AFC Champions League",
-      "Video: Cristiano Ronaldo’s son makes U-18 debut before showing why Al-Nassr believes in his potential and why Real Madrid aims to bet on him",
-      "Why is Lamine Yamal not playing for Barcelona vs Manchester City in 2026-27 UEFA Champions League?",
-      "Why Christian Pulisic won’t feature for USMNT in final game of 2026 as Steve Cherundolo’s new-look squad is revealed",
-      "Cristiano Ronaldo and nine other captains never included Lionel Messi in their votes as surprising Ballon d’Or list comes to light",
-      "Lionel Messi casts doubt on Inter Miami future after contract ends in 2028: ‘I think year to year’",
+      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
+      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
+      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
+      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
+      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
+      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
+      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
+      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
+      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
+      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -671,16 +659,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Why is Harry Kane not playing for Bayern Munich vs Slavia Praha in 2026-27 UEFA Champions League?",
-      "Christian Pulisic’s role against Sunderland revealed as Ruben Amorim plans major UEFA Europa League rotation",
-      "Barcelona vs Manchester City: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Manchester United vs RB Leipzig: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Cristiano Ronaldo goes scoreless as Al Nassr secure vital 3-1 win over Al Gharafa in AFC Champions League",
-      "Video: Cristiano Ronaldo’s son makes U-18 debut before showing why Al-Nassr believes in his potential and why Real Madrid aims to bet on him",
-      "Why is Lamine Yamal not playing for Barcelona vs Manchester City in 2026-27 UEFA Champions League?",
-      "Why Christian Pulisic won’t feature for USMNT in final game of 2026 as Steve Cherundolo’s new-look squad is revealed",
-      "Cristiano Ronaldo and nine other captains never included Lionel Messi in their votes as surprising Ballon d’Or list comes to light",
-      "Lionel Messi casts doubt on Inter Miami future after contract ends in 2028: ‘I think year to year’",
+      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
+      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
+      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
+      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
+      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
+      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
+      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
+      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
+      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
+      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -688,10 +676,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
-      "Harry Kane remains out after ankle surgery as Lennart Karl leads Bayern Munich's attack against Slavia Praha.",
-      "With the Rossoneri balancing its European ambitions against a demanding domestic schedule, Thursday's encounter could bring some significant changes to the starting lineup.",
-      "Al Nassr needed two late goals from Joao Felix and Rakan Al Ghamdi to beat Al Gharafa in Qatar, leaving Cristiano Ronaldo with two goals in the competition.",
-      "A minor right-thigh injury sidelines Lamine Yamal for Barcelona's Champions League clash with Manchester City at Camp Nou.",
+      "Kylian Mbappe needed two goals at the Emirates to pass the mark Lionel Messi set at 77 Champions League goals before turning 28, and he found them in the first half.",
+      "The Al-Nassr forward is approaching a Manchester United benchmark that once seemed firmly tied to his years at Old Trafford, despite spending considerably less time in Saudi Arabia.",
+      "With the Riyadh side looking to maintain its strong run of results, Ange Postecoglou has been handed a selection headache that could affect his plans for the upcoming clash against Al-Shabab.",
+      "Virgil van Dijk was left out of the matchday squad for the Champions League clash with Porto, with reports pointing to load management rather than an injury.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -787,16 +775,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Why is Harry Kane not playing for Bayern Munich vs Slavia Praha in 2026-27 UEFA Champions League?",
-      "Christian Pulisic’s role against Sunderland revealed as Ruben Amorim plans major UEFA Europa League rotation",
-      "Barcelona vs Manchester City: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Manchester United vs RB Leipzig: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Cristiano Ronaldo goes scoreless as Al Nassr secure vital 3-1 win over Al Gharafa in AFC Champions League",
-      "Video: Cristiano Ronaldo’s son makes U-18 debut before showing why Al-Nassr believes in his potential and why Real Madrid aims to bet on him",
-      "Why is Lamine Yamal not playing for Barcelona vs Manchester City in 2026-27 UEFA Champions League?",
-      "Why Christian Pulisic won’t feature for USMNT in final game of 2026 as Steve Cherundolo’s new-look squad is revealed",
-      "Cristiano Ronaldo and nine other captains never included Lionel Messi in their votes as surprising Ballon d’Or list comes to light",
-      "Lionel Messi casts doubt on Inter Miami future after contract ends in 2028: ‘I think year to year’",
+      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
+      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
+      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
+      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
+      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
+      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
+      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
+      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
+      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
+      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -804,10 +792,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
-      "Al Nassr needed two late goals from Joao Felix and Rakan Al Ghamdi to beat Al Gharafa in Qatar, leaving Cristiano Ronaldo with two goals in the competition.",
-      "A minor right-thigh injury sidelines Lamine Yamal for Barcelona's Champions League clash with Manchester City at Camp Nou.",
-      "Cristiano Ronaldo and his son are continuing to share an important chapter of their soccer journeys in Saudi Arabia, with the teenager attracting increasing attention as he progresses through Al-Nassr’s academy.",
-      "With a new interim head coach taking charge following Mauricio Pochettino’s departure, the upcoming friendly against Jamaica is set to look very different from the team's recent outings.",
+      "Inter Miami will play all three Phase One matches at Nu Stadium in a span of just over a week, with the Leagues Cup 2027 final set for Sept. 5.",
+      "Kylian Mbappe needed two goals at the Emirates to pass the mark Lionel Messi set at 77 Champions League goals before turning 28, and he found them in the first half.",
+      "The Al-Nassr forward is approaching a Manchester United benchmark that once seemed firmly tied to his years at Old Trafford, despite spending considerably less time in Saudi Arabia.",
+      "With the Riyadh side looking to maintain its strong run of results, Ange Postecoglou has been handed a selection headache that could affect his plans for the upcoming clash against Al-Shabab.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -826,67 +814,11 @@
    "days": 8,
    "events": [
     {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Wrexham",
-     "away": "Charlton Athletic",
-     "time": "WRE 0 - 0 CHA - 54'",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Blackburn Rovers",
-     "away": "Norwich City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Queens Park",
-     "away": "Wolverhampton",
-     "time": "QPR 0 - 0 WLV - 54'",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Swansea City",
-     "away": "Bolton Wanderers",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "West Bromwich Albion",
-     "away": "Cardiff City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Millwall",
-     "away": "Sheffield United",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "Birmingham City",
-     "away": "Watford",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 8, 2026",
-     "home": "West Ham United",
-     "away": "Middlesbrough",
-     "time": "WHU 0 - 1 MID - HT",
-     "tv": "Paramount+"
-    },
-    {
      "date": "Wednesday, December 9, 2026",
      "home": "Lincoln City",
      "away": "Stoke City",
-     "time": "2:45 pm",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Wednesday, December 9, 2026",
@@ -906,8 +838,8 @@
      "date": "Wednesday, December 9, 2026",
      "home": "Southampton",
      "away": "Burnley",
-     "time": "3:00 pm",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, December 11, 2026",
@@ -998,168 +930,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-08T20:00:00Z",
-     "stop": "2026-12-08T22:00:00Z",
-     "title": "UEFA Champions League: Napoli vs Club Brugge",
-     "desc": "From Diego Armando Maradona Stadium in Naples, Campania, Italy.",
-     "competition": "UEFA Champions League",
-     "home": "Napoli",
-     "away": "Club Brugge"
-    },
-    {
-     "start": "2026-12-08T22:00:00Z",
-     "stop": "2026-12-09T00:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T00:00:00Z",
-     "stop": "2026-12-09T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T01:00:00Z",
-     "stop": "2026-12-09T02:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T02:00:00Z",
-     "stop": "2026-12-09T04:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T04:00:00Z",
-     "stop": "2026-12-09T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T05:00:00Z",
-     "stop": "2026-12-09T06:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T06:00:00Z",
-     "stop": "2026-12-09T08:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T08:00:00Z",
-     "stop": "2026-12-09T09:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T09:00:00Z",
-     "stop": "2026-12-09T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T10:00:00Z",
-     "stop": "2026-12-09T11:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T11:00:00Z",
-     "stop": "2026-12-09T13:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T13:00:00Z",
-     "stop": "2026-12-09T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T15:00:00Z",
-     "stop": "2026-12-09T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T17:00:00Z",
-     "stop": "2026-12-09T17:45:00Z",
-     "title": "Champions League Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T17:45:00Z",
-     "stop": "2026-12-09T19:45:00Z",
-     "title": "UEFA Champions League: Real Betis vs Como",
-     "desc": "From Estadio Olímpico in Seville, Andalusia, Spain.",
-     "competition": "UEFA Champions League",
-     "home": "Real Betis",
-     "away": "Como"
-    },
-    {
-     "start": "2026-12-09T19:45:00Z",
-     "stop": "2026-12-09T20:00:00Z",
-     "title": "Champions League Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-09T20:00:00Z",
-     "stop": "2026-12-09T22:00:00Z",
-     "title": "UEFA Champions League: Borussia Dortmund vs Internazionale",
-     "desc": "From Signal Iduna Park in Dortmund, North Rhine-Westphalia, Germany.",
-     "competition": "UEFA Champions League",
-     "home": "Borussia Dortmund",
-     "away": "Internazionale"
-    },
     {
      "start": "2026-12-09T22:00:00Z",
      "stop": "2026-12-10T00:00:00Z",
@@ -1287,15 +1057,6 @@
      "away": null
     },
     {
-     "start": "2026-12-10T17:00:00Z",
-     "stop": "2026-12-10T23:00:00Z",
-     "title": "The Golazo! Show",
-     "desc": "Features every goal from every UEFA match as they are played simultaneously.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
      "start": "2026-12-10T23:00:00Z",
      "stop": "2026-12-11T00:00:00Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
@@ -1325,11 +1086,11 @@
     {
      "start": "2026-12-11T02:00:00Z",
      "stop": "2026-12-11T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "title": "Liga BBVA MX: Cruz Azul vs Guadalajara",
+     "desc": "Final, 1st Leg.",
+     "competition": "Liga BBVA MX",
+     "home": "Cruz Azul",
+     "away": "Guadalajara"
     },
     {
      "start": "2026-12-11T04:00:00Z",
@@ -1456,6 +1217,213 @@
      "competition": "Barclays WSL",
      "home": "Everton",
      "away": "Arsenal"
+    },
+    {
+     "start": "2026-12-11T21:00:00Z",
+     "stop": "2026-12-11T22:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T22:00:00Z",
+     "stop": "2026-12-11T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T23:00:00Z",
+     "stop": "2026-12-12T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T00:00:00Z",
+     "stop": "2026-12-12T02:30:00Z",
+     "title": "MASL Soccer: Lehigh Valley Spirits at Utica City FC",
+     "desc": "From Adirondack Bank Center in Utica, N.Y.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T02:30:00Z",
+     "stop": "2026-12-12T03:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T03:30:00Z",
+     "stop": "2026-12-12T04:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T04:00:00Z",
+     "stop": "2026-12-12T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T05:00:00Z",
+     "stop": "2026-12-12T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T06:00:00Z",
+     "stop": "2026-12-12T07:00:00Z",
+     "title": "Attacking Third",
+     "desc": "A studio show dedicated exclusively to comprehensive coverage of women's soccer competitions.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T07:00:00Z",
+     "stop": "2026-12-12T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T08:00:00Z",
+     "stop": "2026-12-12T09:00:00Z",
+     "title": "Attacking Third",
+     "desc": "A studio show dedicated exclusively to comprehensive coverage of women's soccer competitions.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T09:00:00Z",
+     "stop": "2026-12-12T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T10:00:00Z",
+     "stop": "2026-12-12T11:00:00Z",
+     "title": "Attacking Third",
+     "desc": "A studio show dedicated exclusively to comprehensive coverage of women's soccer competitions.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T11:00:00Z",
+     "stop": "2026-12-12T11:15:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T11:15:00Z",
+     "stop": "2026-12-12T11:45:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T11:45:00Z",
+     "stop": "2026-12-12T12:45:00Z",
+     "title": "Attacking Third",
+     "desc": "A studio show dedicated exclusively to comprehensive coverage of women's soccer competitions.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T12:45:00Z",
+     "stop": "2026-12-12T14:45:00Z",
+     "title": "Barclays WSL: Chelsea vs London City Lionesses",
+     "desc": "From Stamford Bridge in London.",
+     "competition": "Barclays WSL",
+     "home": "Chelsea",
+     "away": "London City Lionesses"
+    },
+    {
+     "start": "2026-12-12T14:45:00Z",
+     "stop": "2026-12-12T15:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T15:00:00Z",
+     "stop": "2026-12-12T17:00:00Z",
+     "title": "Sky Bet Championship: Wolverhampton Wanderers vs Millwall",
+     "desc": "From Molineux Stadium in Wolverhampton, West Midlands, England.",
+     "competition": "Sky Bet Championship",
+     "home": "Wolverhampton Wanderers",
+     "away": "Millwall"
+    },
+    {
+     "start": "2026-12-12T17:00:00Z",
+     "stop": "2026-12-12T19:00:00Z",
+     "title": "Serie A: Lecce vs Sassuolo",
+     "desc": "From Via del Mare Stadium in Lecce, Apulia, Italy.",
+     "competition": "Serie A",
+     "home": "Lecce",
+     "away": "Sassuolo"
+    },
+    {
+     "start": "2026-12-12T19:00:00Z",
+     "stop": "2026-12-12T19:45:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-12T19:45:00Z",
+     "stop": "2026-12-12T22:00:00Z",
+     "title": "Serie A: Como vs Bologna",
+     "desc": "From Giuseppe Sinigaglia Stadium in Como, Lombardy, Italy.",
+     "competition": "Serie A",
+     "home": "Como",
+     "away": "Bologna"
+    },
+    {
+     "start": "2026-12-12T22:00:00Z",
+     "stop": "2026-12-12T23:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1463,18 +1431,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-08T20:00:00.000Z",
-     "stop": "2026-12-08T22:00:00.000Z",
-     "title": "UEFA Champions League Soccer",
-     "episode": "Napoli vs. Club Brugge",
-     "desc": "From Diego Armando Maradona Stadium in Naples, Campania, Italy.",
-     "competition": "UEFA Champions League Soccer",
-     "home": "Napoli",
-     "away": "Club Brugge"
-    },
-    {
-     "start": "2026-12-08T22:00:00.000Z",
-     "stop": "2026-12-09T00:00:00.000Z",
+     "start": "2026-12-09T22:00:00.000Z",
+     "stop": "2026-12-10T00:00:00.000Z",
      "title": "The Champions Club",
      "episode": "The Champions Club",
      "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
@@ -1483,8 +1441,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T00:00:00.000Z",
-     "stop": "2026-12-09T01:00:00.000Z",
+     "start": "2026-12-10T00:00:00.000Z",
+     "stop": "2026-12-10T01:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1493,8 +1451,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T01:00:00.000Z",
-     "stop": "2026-12-09T02:00:00.000Z",
+     "start": "2026-12-10T01:00:00.000Z",
+     "stop": "2026-12-10T02:00:00.000Z",
      "title": "UEFA Champions League Post Match Show",
      "episode": "UEFA Champions League Post Match Show",
      "desc": "Highlights and analysis of the day's matchups.",
@@ -1503,8 +1461,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T02:00:00.000Z",
-     "stop": "2026-12-09T04:00:00.000Z",
+     "start": "2026-12-10T02:00:00.000Z",
+     "stop": "2026-12-10T04:00:00.000Z",
      "title": "The Champions Club",
      "episode": "The Champions Club",
      "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
@@ -1513,8 +1471,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T04:00:00.000Z",
-     "stop": "2026-12-09T05:00:00.000Z",
+     "start": "2026-12-10T04:00:00.000Z",
+     "stop": "2026-12-10T05:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1523,8 +1481,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T05:00:00.000Z",
-     "stop": "2026-12-09T06:00:00.000Z",
+     "start": "2026-12-10T05:00:00.000Z",
+     "stop": "2026-12-10T06:00:00.000Z",
      "title": "UEFA Champions League Post Match Show",
      "episode": "UEFA Champions League Post Match Show",
      "desc": "Highlights and analysis of the day's matchups.",
@@ -1533,8 +1491,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T06:00:00.000Z",
-     "stop": "2026-12-09T08:00:00.000Z",
+     "start": "2026-12-10T06:00:00.000Z",
+     "stop": "2026-12-10T08:00:00.000Z",
      "title": "The Champions Club",
      "episode": "The Champions Club",
      "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
@@ -1543,8 +1501,8 @@
      "away": null
     },
     {
-     "start": "2026-12-09T08:00:00.000Z",
-     "stop": "2026-12-09T09:00:00.000Z",
+     "start": "2026-12-10T08:00:00.000Z",
+     "stop": "2026-12-10T09:00:00.000Z",
      "title": "UEFA Champions League Post Match Show",
      "episode": "UEFA Champions League Post Match Show",
      "desc": "Highlights and analysis of the day's matchups.",
@@ -1553,11 +1511,31 @@
      "away": null
     },
     {
-     "start": "2026-12-09T09:00:00.000Z",
-     "stop": "2026-12-09T10:00:00.000Z",
+     "start": "2026-12-10T09:00:00.000Z",
+     "stop": "2026-12-10T10:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-10T10:00:00.000Z",
+     "stop": "2026-12-10T11:00:00.000Z",
+     "title": "UEFA Champions League Post Match Show",
+     "episode": "UEFA Champions League Post Match Show",
+     "desc": "Highlights and analysis of the day's matchups.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-10T11:00:00.000Z",
+     "stop": "2026-12-10T13:00:00.000Z",
+     "title": "The Champions Club",
+     "episode": "The Champions Club",
+     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
      "competition": null,
      "home": null,
      "away": null
