@@ -1,6 +1,6 @@
-# espn-soccer-logo-census mutation proof, 2026-12-09T10:04:33.012Z. 33 rows over a scratch copy of scripts/espn-soccer-logo-census.mjs (74376 characters).
+# espn-soccer-logo-census mutation proof, 2026-12-09T10:27:05.760Z. 37 rows over a scratch copy of scripts/espn-soccer-logo-census.mjs (77572 characters).
 
-control: exit 0, 80 of 80 checks passed, 0 FAIL line(s), 0.6 s
+control: exit 0, 84 of 84 checks passed, 0 FAIL line(s), 0.6 s
 
 CAUGHT AS DECLARED  crest-png-signature-not-required-in-grade  floor 1/1 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  reader-never-checks-the-png-signature  floor 1/1 red, 0 extra, exit 1, 0.6 s
@@ -12,14 +12,17 @@ CAUGHT AS DECLARED  generic-words-not-dropped  floor 3/3 red, 3 extra, exit 1, 0
       extra red: grade: two clubs on one id. The record is Leicester; "leicester city" MATCHes, "leicester" is weak, both Sunderland keys are OTHER-CLUB proposing the 
       extra red: grade: the ordinary good id is MATCH for both its keys and CONFIRMED   [["fc barcelona","MATCH-WEAK"],["barcelona","MATCH"]]
       extra red: grade: a key that is CORE with its own record is MATCH even when another listed club shares two of its words   {"key":"new york city","id":"1","line":
-CAUGHT AS DECLARED  list-hits-include-the-id-itself  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  list-hits-include-the-id-itself  floor 1/1 red, 1 extra, exit 1, 0.6 s
+      extra red: grade: a LOGO-MISMATCH row whose only listed club is its own id proposes nothing (a club does not propose itself)   {"key":"barcelona","id":"83","line
 CAUGHT AS DECLARED  proposal-ignores-the-proposed-crest  floor 1/1 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  other-club-is-never-reached  floor 12/12 red, 1 extra, exit 1, 0.6 s
       extra red: run: a served page that was asked for and not read is NOT JUDGED   VOID control(s) C2 did not read as they must, so no row is trusted
 CAUGHT AS DECLARED  unconfirmed-keys-stay-aliases  floor 1/1 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  no-record-is-graded-weak-match  floor 3/3 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  record-id-echo-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
-CAUGHT AS DECLARED  record-crest-mismatch-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  record-crest-mismatch-ignored  floor 1/1 red, 2 extra, exit 1, 0.6 s
+      extra red: grade: the 2026-12-09 Lyon row. Id 5765 is another entity that carries the name (an NCAA team): "lyon" is LOGO-MISMATCH and proposes the id the list g
+      extra red: grade: a LOGO-MISMATCH row whose only listed club is its own id proposes nothing (a club does not propose itself)   {"key":"barcelona","id":"83","line
 CAUGHT AS DECLARED  controls-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  required-lists-ignored  floor 2/2 red, 0 extra, exit 1, 0.6 s
 CAUGHT AS DECLARED  read-errors-ignored  floor 1/1 red, 0 extra, exit 1, 0.6 s
@@ -43,7 +46,11 @@ CAUGHT AS DECLARED  read-pool-unbounded  floor 1/1 red, 0 extra, exit 1, 0.2 s
 CAUGHT AS DECLARED  log-does-not-end-with-the-verdict  floor 2/2 red, 1 extra, exit 1, 0.6 s
       extra red: run: with every read failing the run is VOID or NOT JUDGED (a dead network is not a verdict on the map), exit 2, the log ends with the word   VOID con
 CAUGHT AS DECLARED  coverage-line-prints-the-wrong-count  floor 1/1 red, 0 extra, exit 1, 0.6 s
-CAUGHT AS DECLARED  unjudgeable-input-still-reads-espn  floor 2/2 red, 0 extra, exit 1, 0.8 s
+CAUGHT AS DECLARED  unjudgeable-input-still-reads-espn  floor 2/2 red, 0 extra, exit 1, 0.7 s
 CAUGHT AS DECLARED  list-named-ids-not-used-as-records  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  logo-mismatch-proposes-nothing  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  served-escapes-not-decoded  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  served-u-escapes-not-decoded  floor 1/1 red, 0 extra, exit 1, 0.6 s
+CAUGHT AS DECLARED  served-decodes-ascii-escapes  floor 1/1 red, 0 extra, exit 1, 0.6 s
 
-33 of 33 rows caught as declared; control green
+37 of 37 rows caught as declared; control green

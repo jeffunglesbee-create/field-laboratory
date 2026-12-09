@@ -1,0 +1,201 @@
+espn-soccer-logo-census 2026-12-09  (jubilant-bassoon SOCCER_ESPNID against ESPN's CDN, core API and team lists)
+run        2026-12-09T10:27:11.948Z   lab HEAD 6454790b160f
+client     0b4201d8efdea66882b9771262157eb3cbcc7fa1   map src/legacy/field.js
+mode       OFFLINE REGRADE of the responses recorded at 2026-12-09T10:11:06.808Z: crest and record statuses below are the RECORDED ones, not read now
+map        SOCCER_ESPNID at line 6437, 5339 characters sha256:1cfa53fdc126
+builder    the page's URL template stands 1 time(s) in src/legacy/field.js (must be 1): https://a.espncdn.com/i/teamlogos/soccer/500/${sid}.png
+index.html literal 5339 characters sha256:1cfa53fdc126 at line 11506: identical to the source copy
+literal    252 entries, 138 distinct ids, 251 distinct keys, 0 unread token(s)
+lists
+  eng.1  required  HTTP 200  20 teams  season 2026  English Premier League
+  esp.1  required  HTTP 200  20 teams  season 2026  Spanish LALIGA
+  ger.1  required  HTTP 200  18 teams  season 2026  German Bundesliga
+  fra.1  required  HTTP 200  18 teams  season 2026  French Ligue 1
+  ita.1  required  HTTP 200  20 teams  season 2026  Italian Serie A
+  usa.1  required  HTTP 200  32 teams  season 2026  MLS
+  eng.2  extra     HTTP 200  24 teams  season 2026  English League Championship
+  eng.3  extra     HTTP 200  24 teams  season 2026  English League One
+  eng.4  extra     HTTP 200  24 teams  season 2026  English League Two
+  esp.2  extra     HTTP 200  22 teams  season 2026  Spanish LALIGA 2
+  ger.2  extra     HTTP 200  18 teams  season 2026  German 2. Bundesliga
+  fra.2  extra     HTTP 200  18 teams  season 2026  French Ligue 2
+  ita.2  extra     HTTP 200  20 teams  season 2026  Italian Serie B
+controls
+  C0 ok   a known club (barcelona, id 83) must grade MATCH  (crest 200, record 200, match EXACT)
+  C1 ok   an id ESPN does not have (99999999) must read as missing, in the CDN and in the core API  (crest 404, record 404)
+  C2 ok   a designed wrong id (real madrid under another club's id) must grade OTHER-CLUB with the right id proposed  (graded OTHER-CLUB, proposal 222)
+
+ids (138 distinct, worst first)
+  83     CONFIRMED      crest 200 png 25584B     "Barcelona" / BAR  [logo ok]  keys: fc barcelona=MATCH; barcelona=MATCH
+  84     CONFIRMED      crest 200 png 54942B     "Mallorca" / MLL  [logo ok, names from a team list]  keys: real mallorca=MATCH-WEAK; mallorca=MATCH
+  85     CONFIRMED      crest 200 png 32741B     "Celta Vigo" / CEL  [logo ok, names from a team list]  keys: celta vigo=MATCH; celta=MATCH-WEAK
+  86     CONFIRMED      crest 200 png 43601B     "Real Madrid" / RMA  [logo ok]  keys: real madrid=MATCH
+  88     CONFIRMED      crest 200 png 32620B     "Espanyol" / ESP  [logo ok, names from a team list]  keys: rcd espanyol=MATCH; espanyol=MATCH
+  89     CONFIRMED      crest 200 png 44781B     "Real Sociedad" / RSO  [logo ok, names from a team list]  keys: real sociedad=MATCH
+  93     CONFIRMED      crest 200 png 42036B     "Athletic Club" / "Athletic" / ATH  [logo ok, names from a team list]  keys: athletic bilbao=MATCH-WEAK; athletic club=MATCH
+  94     CONFIRMED      crest 200 png 66579B     "Valencia" / VAL  [logo ok, names from a team list]  keys: valencia cf=MATCH; valencia=MATCH
+  96     CONFIRMED      crest 200 png 103718B    "Alavés" / ALA  [logo ok, names from a team list]  keys: deportivo alavés=MATCH-WEAK; alavés=MATCH; alaves=MATCH
+  97     CONFIRMED      crest 200 png 25635B     "Osasuna" / OSA  [logo ok, names from a team list]  keys: ca osasuna=MATCH; osasuna=MATCH
+  98     CONFIRMED      crest 200 png 141809B    "Las Palmas" / LPA  [logo ok, names from a team list]  keys: ud las palmas=MATCH; las palmas=MATCH
+  101    CONFIRMED      crest 200 png 29165B     "Rayo Vallecano" / "Rayo" / RAY  [logo ok, names from a team list]  keys: rayo vallecano=MATCH
+  102    CONFIRMED      crest 200 png 100657B    "Villarreal" / VIL  [logo ok]  keys: villarreal cf=MATCH; villarreal=MATCH
+  103    CONFIRMED      crest 200 png 65777B     "AC Milan" / "Milan" / MIL  [logo ok]  keys: ac milan=MATCH; milan=MATCH; ac milan=MATCH
+  104    CONFIRMED      crest 200 png 76247B     "AS Roma" / ROMA  [logo ok]  keys: as roma=MATCH; roma=MATCH
+  105    CONFIRMED      crest 200 png 17663B     "Atalanta" / ATA  [logo ok]  keys: atalanta bc=MATCH-WEAK; atalanta=MATCH
+  107    CONFIRMED      crest 200 png 34384B     "Bologna" / BOL  [logo ok]  keys: bologna fc 1909=MATCH; bologna=MATCH
+  109    CONFIRMED      crest 200 png 17390B     "Fiorentina" / FIO  [logo ok, names from a team list]  keys: acf fiorentina=MATCH-WEAK; fiorentina=MATCH
+  110    CONFIRMED      crest 200 png 43426B     "Internazionale" / "Inter Milan" / INT  [logo ok]  keys: fc internazionale milano=MATCH-WEAK; inter milan=MATCH; inter=MATCH-WEAK; internazionale=MATCH
+  111    CONFIRMED      crest 200 png 8610B      "Juventus" / JUV  [logo ok]  keys: juventus fc=MATCH; juventus=MATCH
+  112    CONFIRMED      crest 200 png 47949B     "Lazio" / LAZ  [logo ok, names from a team list]  keys: ss lazio=MATCH; lazio=MATCH
+  113    CONFIRMED      crest 200 png 30558B     "Lecce" / LEC  [logo ok]  keys: us lecce=MATCH; lecce=MATCH
+  114    CONFIRMED      crest 200 png 16309B     "Napoli" / NAP  [logo ok, names from a team list]  keys: ssc napoli=MATCH; napoli=MATCH
+  115    CONFIRMED      crest 200 png 10551B     "Parma" / PAR  [logo ok, names from a team list]  keys: parma calcio 1913=MATCH; parma=MATCH
+  118    CONFIRMED      crest 200 png 44188B     "Udinese" / UDI  [logo ok, names from a team list]  keys: udinese calcio=MATCH; udinese=MATCH
+  119    CONFIRMED      crest 200 png 14880B     "Hellas Verona" / "Verona" / VER  [logo ok, names from a team list]  keys: hellas verona=MATCH; verona=MATCH
+  121    CONFIRMED      crest 200 png 94461B     "VfL Bochum" / "Bochum" / BOC  [logo ok, names from a team list]  keys: vfl bochum=MATCH; bochum=MATCH
+  124    CONFIRMED      crest 200 png 45044B     "Borussia Dortmund" / "Dortmund" / DOR  [logo ok]  keys: borussia dortmund=MATCH; dortmund=MATCH
+  125    CONFIRMED      crest 200 png 79536B     "Eintracht Frankfurt" / "Frankfurt" / SGE  [logo ok, names from a team list]  keys: eintracht frankfurt=MATCH; frankfurt=MATCH
+  126    CONFIRMED      crest 200 png 27497B     "SC Freiburg" / "Freiburg" / SCF  [logo ok, names from a team list]  keys: sc freiburg=MATCH; freiburg=MATCH
+  129    CONFIRMED      crest 200 png 53506B     "Hertha Berlin" / "Hertha" / BSC  [logo ok, names from a team list]  keys: hertha bsc=MATCH-WEAK; hertha berlin=MATCH
+  131    CONFIRMED      crest 200 png 68738B     "Bayer Leverkusen" / "Leverkusen" / B04  [logo ok, names from a team list]  keys: bayer 04 leverkusen=MATCH; bayer leverkusen=MATCH; leverkusen=MATCH
+  132    CONFIRMED      crest 200 png 93000B     "Bayern Munich" / "Bayern" / MUN  [logo ok]  keys: fc bayern münchen=MATCH-WEAK; fc bayern=MATCH; bayern munich=MATCH; bavern munich=ALIAS-UNVERIFIED
+  133    CONFIRMED      crest 200 png 15089B     "Schalke 04" / "Schalke" / S04  [logo ok, names from a team list]  keys: fc schalke 04=MATCH; schalke=MATCH
+  134    CONFIRMED      crest 200 png 54812B     "VfB Stuttgart" / "Stuttgart" / VFB  [logo ok, names from a team list]  keys: vfb stuttgart=MATCH; stuttgart=MATCH
+  137    CONFIRMED      crest 200 png 20194B     "Werder Bremen" / "Bremen" / SVW  [logo ok, names from a team list]  keys: sv werder bremen=MATCH; werder bremen=MATCH; bremen=MATCH
+  138    CONFIRMED      crest 200 png 37776B     "VfL Wolfsburg" / "Wolfsburg" / WOB  [logo ok, names from a team list]  keys: vfl wolfsburg=MATCH; wolfsburg=MATCH
+  160    CONFIRMED      crest 200 png 59170B     "Paris Saint-Germain" / "PSG" / PSG  [logo ok]  keys: paris saint-germain=MATCH; paris saint-germain fc=MATCH; psg=MATCH
+  165    CONFIRMED      crest 200 png 32680B     "Nantes" / NAN  [logo ok, names from a team list]  keys: fc nantes=MATCH; nantes=MATCH
+  166    CONFIRMED      crest 200 png 108528B    "Lille" / LILL  [logo ok, names from a team list]  keys: losc lille=MATCH-WEAK; lille=MATCH
+  167    CONFIRMED      crest 200 png 22330B     "Lyon" / LYON  [logo ok, names from a team list]  keys: olympique lyonnais=ALIAS-UNVERIFIED; lyon=MATCH
+  169    CONFIRMED      crest 200 png 26300B     "Stade Rennais" / "Rennes" / REN  [logo ok, names from a team list]  keys: stade rennais fc=MATCH; rennes=MATCH
+  172    CONFIRMED      crest 200 png 22238B     "AJ Auxerre" / "Auxerre" / AUX  [logo ok, names from a team list]  keys: aj auxerre=MATCH; auxerre=MATCH
+  174    CONFIRMED      crest 200 png 19606B     "AS Monaco" / "Monaco" / MON  [logo ok, names from a team list]  keys: as monaco=MATCH; monaco=MATCH
+  175    CONFIRMED      crest 200 png 41414B     "Lens" / RCL  [logo ok, names from a team list]  keys: rc lens=MATCH; lens=MATCH
+  176    CONFIRMED      crest 200 png 51919B     "Marseille" / OLM  [logo ok, names from a team list]  keys: olympique de marseille=MATCH-WEAK; marseille=MATCH
+  177    CONFIRMED      crest 200 png 20622B     "Metz" / METZ  [logo ok, names from a team list]  keys: fc metz=MATCH; metz=MATCH
+  178    CONFIRMED      crest 200 png 56918B     "Saint-Étienne" / "St. Étienne" / ASSE  [logo ok, names from a team list]  keys: as saint-étienne=MATCH; saint-etienne=MATCH; st etienne=MATCH
+  179    CONFIRMED      crest 200 png 127777B    "Toulouse" / TOU  [logo ok, names from a team list]  keys: toulouse fc=MATCH; toulouse=MATCH
+  180    CONFIRMED      crest 200 png 12670B     "Strasbourg" / STR  [logo ok, names from a team list]  keys: rc strasbourg alsace=MATCH-WEAK; rc strasbourg=MATCH; strasbourg=MATCH
+  182    CONFIRMED      crest 200 png 48903B     "Chicago Fire FC" / "Chicago" / CHI  [logo ok, names from a team list]  keys: chicago fire fc=MATCH; chicago fire=MATCH
+  183    CONFIRMED      crest 200 png 20940B     "Columbus Crew" / "Columbus" / CLB  [logo ok, names from a team list]  keys: columbus crew=MATCH
+  184    CONFIRMED      crest 200 png 32677B     "Colorado Rapids" / "Colorado" / COL  [logo ok, names from a team list]  keys: colorado rapids=MATCH
+  185    CONFIRMED      crest 200 png 69775B     "FC Dallas" / "Dallas" / DAL  [logo ok, names from a team list]  keys: fc dallas=MATCH
+  186    CONFIRMED      crest 200 png 85187B     "Sporting Kansas City" / "Kansas City" / SKC  [logo ok, names from a team list]  keys: sporting kansas city=MATCH
+  187    CONFIRMED      crest 200 png 28066B     "LA Galaxy" / LA  [logo ok, names from a team list]  keys: la galaxy=MATCH; los angeles galaxy=MATCH-WEAK
+  189    CONFIRMED      crest 200 png 115609B    "New England Revolution" / "New England" / NE  [logo ok, names from a team list]  keys: new england revolution=MATCH
+  190    CONFIRMED      crest 200 png 85720B     "Red Bull New York" / "Red Bull NY" / RBNY  [logo ok, names from a team list]  keys: new york red bulls=MATCH-WEAK; red bull new york=MATCH
+  191    CONFIRMED      crest 200 png 52164B     "San Jose Earthquakes" / "San Jose" / SJ  [logo ok, names from a team list]  keys: san jose earthquakes=MATCH
+  239    CONFIRMED      crest 200 png 32607B     "Torino" / TOR  [logo ok, names from a team list]  keys: torino fc=MATCH; torino=MATCH
+  243    CONFIRMED      crest 200 png 64740B     "Sevilla" / SEV  [logo ok, names from a team list]  keys: sevilla=MATCH; sevilla fc=MATCH
+  244    CONFIRMED      crest 200 png 25867B     "Real Betis" / "Betis" / BET  [logo ok]  keys: real betis=MATCH; betis=MATCH
+  268    CONFIRMED      crest 200 png 23230B     "Borussia Mönchengladbach" / "Gladbach" / BMG  [logo ok, names from a team list]  keys: borussia mönchengladbach=MATCH; gladbach=MATCH
+  273    CONFIRMED      crest 200 png 27379B     "Lorient" / LOR  [logo ok, names from a team list]  keys: fc lorient=MATCH; lorient=MATCH
+  274    CONFIRMED      crest 200 png 44606B     "Montpellier" / MON  [logo ok, names from a team list]  keys: montpellier hsc=MATCH-WEAK; montpellier=MATCH
+  331    CONFIRMED      crest 200 png 77720B     "Brighton & Hove Albion" / "Brighton" / BHA  [logo ok]  keys: brighton & hove albion=MATCH; brighton=MATCH
+  337    CONFIRMED      crest 200 png 121058B    "Brentford" / BRE  [logo ok, names from a team list]  keys: brentford=MATCH
+  349    CONFIRMED      crest 200 png 61133B     "AFC Bournemouth" / "Bournemouth" / BOU  [logo ok]  keys: afc bournemouth=MATCH; bournemouth=MATCH
+  357    CONFIRMED      crest 200 png 237616B    "Leeds United" / "Leeds" / LEE  [logo ok]  keys: leeds united=MATCH; leeds=MATCH
+  359    CONFIRMED      crest 200 png 36280B     "Arsenal" / ARS  [logo ok]  keys: arsenal=MATCH
+  360    CONFIRMED      crest 200 png 73159B     "Manchester United" / "Man Utd" / MAN  [logo ok]  keys: manchester united=MATCH
+  361    CONFIRMED      crest 200 png 189751B    "Newcastle United" / "Newcastle" / NEW  [logo ok]  keys: newcastle united=MATCH; newcastle=MATCH
+  362    CONFIRMED      crest 200 png 78018B     "Aston Villa" / AVL  [logo ok]  keys: aston villa=MATCH
+  363    CONFIRMED      crest 200 png 59969B     "Chelsea" / CHE  [logo ok]  keys: chelsea=MATCH
+  364    CONFIRMED      crest 200 png 35827B     "Liverpool" / LIV  [logo ok]  keys: liverpool=MATCH
+  366    CONFIRMED      crest 200 png 53898B     "Sunderland" / SUN  [logo ok, names from a team list]  keys: sunderland afc=MATCH; sunderland=MATCH
+  367    CONFIRMED      crest 200 png 26224B     "Tottenham Hotspur" / "Spurs" / TOT  [logo ok]  keys: tottenham hotspur=MATCH; tottenham=MATCH-WEAK; spurs=MATCH
+  368    CONFIRMED      crest 200 png 146091B    "Everton" / EVE  [logo ok]  keys: everton=MATCH
+  370    CONFIRMED      crest 200 png 16696B     "Fulham" / FUL  [logo ok]  keys: fulham=MATCH
+  371    CONFIRMED      crest 200 png 89392B     "West Ham United" / "West Ham" / WHU  [logo ok]  keys: west ham united=MATCH; west ham=MATCH
+  373    CONFIRMED      crest 200 png 22565B     "Ipswich Town" / "Ipswich" / IPS  [logo ok, names from a team list]  keys: ipswich town=MATCH; ipswich=MATCH
+  375    CONFIRMED      crest 200 png 54813B     "Leicester City" / "Leicester" / LEI  [logo ok]  keys: leicester city=MATCH; leicester=MATCH
+  379    CONFIRMED      crest 200 png 49386B     "Burnley" / BUR  [logo ok, names from a team list]  keys: burnley=MATCH
+  380    CONFIRMED      crest 200 png 35485B     "Wolverhampton Wanderers" / "Wolves" / WOL  [logo ok]  keys: wolverhampton wanderers=MATCH; wolves=MATCH
+  382    CONFIRMED      crest 200 png 130387B    "Manchester City" / "Man City" / MNC  [logo ok]  keys: manchester city=MATCH
+  384    CONFIRMED      crest 200 png 80572B     "Crystal Palace" / "C Palace" / CRY  [logo ok]  keys: crystal palace=MATCH
+  393    CONFIRMED      crest 200 png 20645B     "Nottingham Forest" / "Nottm Forest" / NFO  [logo ok]  keys: nottingham forest=MATCH; nottm forest=MATCH
+  598    CONFIRMED      crest 200 png 60840B     "1. FC Union Berlin" / "Union Berlin" / FCU  [logo ok, names from a team list]  keys: union berlin=MATCH; 1. fc union berlin=MATCH
+  1068   CONFIRMED      crest 200 png 34532B     "Atlético Madrid" / "Atlético" / ATM  [logo ok]  keys: atlético madrid=MATCH; atletico madrid=MATCH; atletico de madrid=MATCH
+  1538   CONFIRMED      crest 200 png 30963B     "Levante" / LEV  [logo ok, names from a team list]  keys: levante=MATCH
+  2502   CONFIRMED      crest 200 png 140613B    "Nice" / NICE  [logo ok, names from a team list]  keys: ogc nice=MATCH; nice=MATCH
+  2572   CONFIRMED      crest 200 png 44308B     "Como" / COMO  [logo ok, names from a team list]  keys: como 1907=MATCH; como=MATCH
+  2574   CONFIRMED      crest 200 png 37657B     "Empoli" / EMP  [logo ok, names from a team list]  keys: empoli fc=MATCH; empoli=MATCH
+  2734   CONFIRMED      crest 200 png 22840B     "Sampdoria" / SAM  [logo ok, names from a team list]  keys: uc sampdoria=MATCH-WEAK; sampdoria=MATCH
+  2922   CONFIRMED      crest 200 png 127543B    "Getafe" / GET  [logo ok, names from a team list]  keys: getafe cf=MATCH; getafe=MATCH
+  2925   CONFIRMED      crest 200 png 22534B     "Cagliari" / CAG  [logo ok, names from a team list]  keys: cagliari calcio=MATCH; cagliari=MATCH
+  2950   CONFIRMED      crest 200 png 28646B     "Mainz" / M05  [logo ok, names from a team list]  keys: 1. fsv mainz 05=MATCH; mainz=MATCH
+  3171   CONFIRMED      crest 200 png 87849B     "Clermont Foot" / CLE  [logo ok, names from a team list]  keys: clermont foot 63=MATCH; clermont=MATCH-WEAK
+  3236   CONFIRMED      crest 200 png 93890B     "Le Havre AC" / HAC  [logo ok, names from a team list]  keys: le havre ac=MATCH; le havre=MATCH
+  3747   CONFIRMED      crest 200 png 14410B     "Granada" / GRA  [logo ok, names from a team list]  keys: granada=MATCH
+  3751   CONFIRMED      crest 200 png 32195B     "Elche" / ELC  [logo ok, names from a team list]  keys: elche cf=MATCH; elche=MATCH
+  3752   CONFIRMED      crest 200 png 25066B     "Eibar" / EIB  [logo ok, names from a team list]  keys: eibar=MATCH
+  3812   CONFIRMED      crest 200 png 118513B    "SV Darmstadt 98" / "Darmstadt" / SVD  [logo ok]  keys: sv darmstadt 98=MATCH; darmstadt=MATCH
+  3841   CONFIRMED      crest 200 png 24973B     "FC Augsburg" / "Augsburg" / FCA  [logo ok]  keys: fc augsburg=MATCH; augsburg=MATCH
+  3842   CONFIRMED      crest 200 png 87306B     "Cádiz" / CAD  [logo ok]  keys: cadiz=MATCH
+  4007   CONFIRMED      crest 200 png 63137B     "Monza" / MON  [logo ok, names from a team list]  keys: ac monza=MATCH; monza=MATCH
+  4050   CONFIRMED      crest 200 png 75743B     "Cremonese" / CRE  [logo ok, names from a team list]  keys: us cremonese=MATCH; cremonese=MATCH
+  4057   CONFIRMED      crest 200 png 52802B     "Frosinone" / FRO  [logo ok, names from a team list]  keys: frosinone calcio=MATCH; frosinone=MATCH
+  4771   CONFIRMED      crest 200 png 54838B     "Real Salt Lake" / "Salt Lake" / RSL  [logo ok, names from a team list]  keys: real salt lake=MATCH
+  6077   CONFIRMED      crest 200 png 49040B     "Houston Dynamo FC" / "Houston" / HOU  [logo ok, names from a team list]  keys: houston dynamo fc=MATCH; houston dynamo=MATCH
+  6418   CONFIRMED      crest 200 png 83610B     "1. FC Heidenheim 1846" / "Heidenheim" / HDH  [logo ok, names from a team list]  keys: 1. fc heidenheim 1846=MATCH; heidenheim=MATCH
+  6832   CONFIRMED      crest 200 png 54231B     "Almería" / ALM  [logo ok, names from a team list]  keys: ud almería=MATCH; almeria=MATCH
+  6851   CONFIRMED      crest 200 png 109705B    "Paris FC" / PAR  [logo ok, names from a team list]  keys: paris fc=MATCH
+  6997   CONFIRMED      crest 200 png 34336B     "Brest" / BRE  [logo ok, names from a team list]  keys: stade brestois 29=ALIAS-UNVERIFIED; brest=MATCH
+  7318   CONFIRMED      crest 200 png 65557B     "Toronto FC" / "Toronto" / TOR  [logo ok, names from a team list]  keys: toronto fc=MATCH; toronto=MATCH
+  7868   CONFIRMED      crest 200 png 65012B     "Angers" / ANG  [logo ok, names from a team list]  keys: sco angers=MATCH; angers=MATCH
+  7884   CONFIRMED      crest 200 png 192375B    "Holstein Kiel" / KSV  [logo ok, names from a team list]  keys: holstein kiel=MATCH
+  7911   CONFIRMED      crest 200 png 25719B     "TSG Hoffenheim" / "Hoffenheim" / TSG  [logo ok, names from a team list]  keys: tsg hoffenheim=MATCH; hoffenheim=MATCH
+  9720   CONFIRMED      crest 200 png 102401B    "CF Montréal" / MTL  [logo ok]  keys: cf montréal=MATCH; cf montreal=MATCH; fc montreal=MATCH
+  9723   CONFIRMED      crest 200 png 64674B     "Portland Timbers" / "Portland" / POR  [logo ok, names from a team list]  keys: portland timbers=MATCH
+  9726   CONFIRMED      crest 200 png 55362B     "Seattle Sounders FC" / "Seattle" / SEA  [logo ok]  keys: seattle sounders fc=MATCH
+  9727   CONFIRMED      crest 200 png 73542B     "Vancouver Whitecaps" / "Vancouver" / VAN  [logo ok, names from a team list]  keys: vancouver whitecaps fc=MATCH; vancouver whitecaps=MATCH
+  9812   CONFIRMED      crest 200 png 215630B    "Girona" / GIR  [logo ok, names from a team list]  keys: girona fc=MATCH; girona=MATCH
+  10739  CONFIRMED      crest 200 png 128883B    "Philadelphia Union" / "Philadelphia" / PHI  [logo ok, names from a team list]  keys: philadelphia union=MATCH
+  11420  CONFIRMED      crest 200 png 62907B     "RB Leipzig" / RBL  [logo ok]  keys: rb leipzig=MATCH; rasenballsport leipzig=ALIAS-UNVERIFIED
+  12011  CONFIRMED      crest 200 png 63019B     "Orlando City SC" / "Orlando" / ORL  [logo ok, names from a team list]  keys: orlando city sc=MATCH
+  17362  CONFIRMED      crest 200 png 52639B     "Minnesota United FC" / "Minnesota" / MIN  [logo ok, names from a team list]  keys: minnesota united fc=MATCH; minnesota united=MATCH
+  17530  CONFIRMED      crest 200 png 41097B     "Venezia" / VEN  [logo ok, names from a team list]  keys: venezia fc=MATCH; venezia=MATCH
+  17606  CONFIRMED      crest 200 png 135728B    "New York City FC" / "NYCFC" / NYC  [logo ok, names from a team list]  keys: new york city fc=MATCH; new york city=MATCH
+  18267  CONFIRMED      crest 200 png 66989B     "FC Cincinnati" / "Cincinnati" / CIN  [logo ok, names from a team list]  keys: fc cincinnati=MATCH
+  18418  CONFIRMED      crest 200 png 102261B    "Atlanta United FC" / "Atlanta" / ATL  [logo ok, names from a team list]  keys: atlanta united fc=MATCH
+  18966  CONFIRMED      crest 200 png 70496B     "LAFC" / LAFC  [logo ok, names from a team list]  keys: los angeles fc=ALIAS-UNVERIFIED; lafc=MATCH
+  18986  CONFIRMED      crest 200 png 20788B     "Nashville SC" / "Nashville" / NSH  [logo ok, names from a team list]  keys: nashville sc=MATCH
+  20232  CONFIRMED      crest 200 png 52451B     "Inter Miami CF" / "Miami" / MIA  [logo ok, names from a team list]  keys: inter miami cf=MATCH; inter miami=MATCH
+  20906  CONFIRMED      crest 200 png 47316B     "Austin FC" / "Austin" / ATX  [logo ok, names from a team list]  keys: austin fc=MATCH
+  21300  CONFIRMED      crest 200 png 69217B     "Charlotte FC" / "Charlotte" / CLT  [logo ok, names from a team list]  keys: charlotte fc=MATCH
+  21812  CONFIRMED      crest 200 png 42255B     "St. Louis CITY SC" / "St. Louis" / STL  [logo ok, names from a team list]  keys: st. louis city sc=MATCH
+  22529  CONFIRMED      crest 200 png 102913B    "San Diego FC" / "San Diego" / SD  [logo ok, names from a team list]  keys: san diego fc=MATCH
+
+keys that are not a plain MATCH
+  MATCH-WEAK       "tottenham"                    id 367    (line 6440)  CONTAINED displayName "Tottenham Hotspur"
+  MATCH-WEAK       "athletic bilbao"              id 93     (line 6451)  CONTAINED shortDisplayName "Athletic"
+  MATCH-WEAK       "real mallorca"                id 84     (line 6453)  CONTAINED displayName "Mallorca"
+  MATCH-WEAK       "deportivo alavés"             id 96     (line 6453)  CONTAINED displayName "Alavés"
+  MATCH-WEAK       "celta"                        id 85     (line 6454)  CONTAINED displayName "Celta Vigo"
+  MATCH-WEAK       "fc bayern münchen"            id 132    (line 6460)  CONTAINED shortDisplayName "Bayern"
+  ALIAS-UNVERIFIED "bavern munich"                id 132    (line 6460)  the id is "Bayern Munich"; the key matches no ESPN name here or in the lists
+  ALIAS-UNVERIFIED "rasenballsport leipzig"       id 11420  (line 6461)  the id is "RB Leipzig"; the key matches no ESPN name here or in the lists
+  MATCH-WEAK       "hertha bsc"                   id 129    (line 6468)  CONTAINED shortDisplayName "Hertha"
+  ALIAS-UNVERIFIED "olympique lyonnais"           id 167    (line 6474)  the id is "Lyon"; the key matches no ESPN name here or in the lists
+  MATCH-WEAK       "olympique de marseille"       id 176    (line 6474)  CONTAINED displayName "Marseille"
+  MATCH-WEAK       "losc lille"                   id 166    (line 6476)  CONTAINED displayName "Lille"
+  ALIAS-UNVERIFIED "stade brestois 29"            id 6997   (line 6477)  the id is "Brest"; the key matches no ESPN name here or in the lists
+  MATCH-WEAK       "rc strasbourg alsace"         id 180    (line 6478)  CONTAINED displayName "Strasbourg"
+  MATCH-WEAK       "montpellier hsc"              id 274    (line 6479)  CONTAINED displayName "Montpellier"
+  MATCH-WEAK       "clermont"                     id 3171   (line 6483)  CONTAINED displayName "Clermont Foot"
+  MATCH-WEAK       "fc internazionale milano"     id 110    (line 6486)  CONTAINED displayName "Internazionale"
+  MATCH-WEAK       "inter"                        id 110    (line 6486)  CONTAINED shortDisplayName "Inter Milan"
+  MATCH-WEAK       "atalanta bc"                  id 105    (line 6489)  CONTAINED displayName "Atalanta"
+  MATCH-WEAK       "acf fiorentina"               id 109    (line 6490)  CONTAINED displayName "Fiorentina"
+  MATCH-WEAK       "uc sampdoria"                 id 2734   (line 6492)  CONTAINED displayName "Sampdoria"
+  MATCH-WEAK       "los angeles galaxy"           id 187    (line 6499)  CONTAINED nickname "Galaxy"
+  ALIAS-UNVERIFIED "los angeles fc"               id 18966  (line 6500)  the id is "LAFC"; the key matches no ESPN name here or in the lists
+  MATCH-WEAK       "new york red bulls"           id 190    (line 6505)  CONTAINED nickname "Red Bulls"
+
+duplicate keys
+  "ac milan" lines 6487 and 6487: ids 103 and 103  (same id)
+
+coverage: checked 252 of 252 map keys on 138 distinct ids: 228 MATCH, 19 MATCH-WEAK, 5 ALIAS-UNVERIFIED (listed above for a person to read, not judged), 0 failing; 1 duplicate key(s), 0 conflicting
+lists: 6 of 6 required, 7 of 7 extra answered 200
+not covered: an alias that matches no ESPN name (listed, not judged); a club in none of the lists that were read (judged by its record alone); the pixels of any crest (a 200 is checked for the PNG signature, not decoded); ESPN after this run; the page's other soccer logo source (sportsdbTeamLogos)
+reason: 252 of 252 keys on 138 ids: none fails
+PASS

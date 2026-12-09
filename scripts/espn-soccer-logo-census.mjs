@@ -287,6 +287,7 @@ export function gradeAll({ entries, raw, lists }) {
       if (logoState === 'MISMATCH') {
         row.verdict = 'LOGO-MISMATCH';
         row.detail = `the record's own crest is ${rec.logo}, not the URL the page requests`;
+        row.proposal = proposalOf(hits, cdnOk);
         continue;
       }
       const m = matchKey(e.key, rec.forms);
@@ -385,9 +386,20 @@ export function composeVerdict({ parse, builder, sameCopy, controls, lists, unco
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
+/** A page's text with the escapes a bundler writes for non-ASCII characters turned back into the characters. The deployed page is esbuild's output, which writes "alavés" as "alav\xE9s" and
+ *  "ć" as "\u0107" (its default charset is ASCII), so a key with an accent is on the page and not under the spelling the map uses. Only characters above 0x7F are decoded: an escaped
+ *  quote or backslash stays as written, so decoding cannot make a `"key": id` pair out of text that is not one. */
+export function unescapeNonAscii(text) {
+  return text.replace(/\\x([0-9A-Fa-f]{2})|\\u\{([0-9A-Fa-f]{1,6})\}|\\u([0-9A-Fa-f]{4})/g, (m, x, braced, u) => {
+    const cp = parseInt(x ?? braced ?? u, 16);
+    return cp >= 0x80 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : m;
+  });
+}
+
 /** How many of the map's `"key": id` pairs stand in a page's text. */
 export function servedPairs(html, entries) {
-  const missing = entries.filter((e) => !new RegExp(`["']${escapeRe(e.key)}["']\\s*:\\s*${e.id}(?![0-9])`).test(html));
+  const text = unescapeNonAscii(html);
+  const missing = entries.filter((e) => !new RegExp(`["']${escapeRe(e.key)}["']\\s*:\\s*${e.id}(?![0-9])`).test(text));
   return { checked: entries.length, found: entries.length - missing.length, missing };
 }
 
@@ -671,6 +683,11 @@ function selfTest() {
   check('grade: a crest that could not be read at all is BROKEN with the read error in its detail', g.rows[0].verdict === 'BROKEN' && /timed out/.test(g.rows[0].detail), J(g.rows[0]));
   g = gradeAll({ entries: [E('barcelona', 83, 1)], raw: { cdn: { 83: png }, rec: { 83: REC('83', N('Barcelona', { abbr: 'BAR' }), 'https://a.espncdn.com/i/teamlogos/soccer/500/84.png') } }, lists: {} });
   check('grade: a record whose own crest is another URL than the page requests is LOGO-MISMATCH', g.rows[0].verdict === 'LOGO-MISMATCH' && g.groups[0].state === 'LOGO-MISMATCH', J(g.rows[0]));
+  g = gradeAll({ entries: [E('lyon', 5765, 1), E('olympique lyonnais', 5765, 2)], raw: { cdn: { 5765: png, 167: png }, rec: { 5765: REC('5765', N('Lyon'), 'https://a.espncdn.com/i/teamlogos/ncaa/500/56.png') } }, lists: { 'fra.1': { status: 200, teams: [team(167, 'Lyon', { abbr: 'LYON' })] } } });
+  check('grade: the 2026-12-09 Lyon row. Id 5765 is another entity that carries the name (an NCAA team): "lyon" is LOGO-MISMATCH and proposes the id the list gives the club, its alias has none of its own and the group carries the proposal',
+    g.rows[0].verdict === 'LOGO-MISMATCH' && g.rows[0].proposal?.id === '167' && g.rows[1].verdict === 'LOGO-MISMATCH' && g.rows[1].proposal === null && g.groups[0].proposals.join() === '167', J(g.rows));
+  g = gradeAll({ entries: [E('barcelona', 83, 1)], raw: { cdn: { 83: png }, rec: { 83: REC('83', N('Barcelona', { abbr: 'BAR' }), CDN_URL(84)) } }, lists: { 'esp.1': { status: 200, teams: [team(83, 'Barcelona', { abbr: 'BAR' })] } } });
+  check('grade: a LOGO-MISMATCH row whose only listed club is its own id proposes nothing (a club does not propose itself)', g.rows[0].verdict === 'LOGO-MISMATCH' && g.rows[0].proposal === null, J(g.rows[0]));
   g = gradeAll({ entries: [E('barcelona', 83, 1)], raw: { cdn: { 83: png }, rec: { 83: { status: 200, error: null, idEcho: false, names: N('Barcelona'), logo: CDN_URL(83) } } }, lists: {} });
   check('grade: a record that answers as another id is no record (premise 4)', g.rows[0].verdict === 'NO-RECORD', J(g.rows[0]));
   g = gradeAll({ entries: [E('ac milan', 103, 1), E('milan', 103, 2), E('ac milan', 103, 3), E('lyon', 5, 4), E('lyon', 6, 5)], raw: { cdn: { 103: png, 5: png, 6: png }, rec: { 103: REC('103', N('AC Milan')), 5: REC('5', N('Lyon')), 6: REC('6', N('Lyon')) } }, lists: {} });
@@ -746,6 +763,13 @@ function selfTest() {
   const html = '<script>const x={"arsenal":359,"st. louis city sc": 20128,\'ac milan\':103,"brighton":3310};</script>';
   const sp = servedPairs(html, [E('arsenal', 359), E('st. louis city sc', 20128), E('ac milan', 103), E('brighton', 331), E('chelsea', 363)]);
   check('served: finds quoted pairs with either quote and any spacing, not a longer id that starts the same, not an absent key', sp.found === 3 && sp.missing.map((m) => m.key).join() === 'brighton,chelsea', J(sp));
+  // the deployed page is esbuild's output, not field.js: it writes a non-ASCII character as an escape ("alavés" as "alav\xE9s"), which the 2026-12-09 build in a scratch copy of the client showed
+  const escHtml = 'const x={"alav\\xE9s": 96,"fc bayern m\\xFCnchen":132,"dinamo \\u0107":7,"\\u{E9}toile":8,"\\u{1F600}":9};';
+  const spEsc = servedPairs(escHtml, [E('alavés', 96), E('fc bayern münchen', 132), E('dinamo ć', 7), E('étoile', 8), E('\u{1F600}', 9), E('alaves', 96)]);
+  check('served: a key the bundler wrote as an escape (\\xNN, \\uNNNN, \\u{N}) is found under its own spelling, and the unaccented spelling of it is not', spEsc.found === 5 && spEsc.missing.map((m) => m.key).join() === 'alaves', J(spEsc));
+  const asciiHtml = 'const s="\\x22arsenal\\x22: 359 and \\x27chelsea\\x27: 363 and \\u0022brighton\\u0022: 331";';
+  const spAscii = servedPairs(asciiHtml, [E('arsenal', 359), E('chelsea', 363), E('brighton', 331)]);
+  check('served: an escape of an ASCII character is left as written, so a quote written as an escape inside a string does not make a pair', spAscii.found === 0 && spAscii.missing.length === 3, J(spAscii));
 
   // the reads, against a fake fetch
   const fakeRes = (status, body) => {

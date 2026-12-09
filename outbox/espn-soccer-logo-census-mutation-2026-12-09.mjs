@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-// Rule 90 for scripts/espn-soccer-logo-census.mjs: thirty-three mutations of the census, each run against the census's own --self-test, to show that the self-test can fail where the
+// Rule 90 for scripts/espn-soccer-logo-census.mjs: thirty-seven mutations of the census, each run against the census's own --self-test, to show that the self-test can fail where the
 // census's decisions are made. A self-test that has only ever passed has proven nothing.
 //
 //   node outbox/espn-soccer-logo-census-mutation-2026-12-09.mjs [--out FILE]      (from the repository root; it copies the one script to a scratch directory and mutates the copy)
 //
 // WHAT IT DOES, per row: the script is copied to a scratch directory; the row's `find` is asserted to occur EXACTLY ONCE in the copy and the mutated text is asserted to differ from the
 // original and to be what is on disk BEFORE the self-test runs (NOT AS DECLARED, never a quiet NOT CAUGHT, when an anchor is missing or matches twice); then `node <copy> --self-test`
-// runs. A control run of the unmutated copy comes first and must be green, 80 of 80 at the time of writing.
+// runs. A control run of the unmutated copy comes first and must be green, 84 of 84 at the time of writing.
 //
 // DECLARED BEFORE THE FIRST RUN (written into this file before it was ever run): the self-test checks each row must turn red, the FLOOR below. A row is CAUGHT AS DECLARED when every
 // declared check is red in the mutant and the self-test exited non-zero. Checks that turn red beyond the floor are EXTRAS: listed, not failed, because a mutation of a decision that the
@@ -21,7 +21,17 @@
 //   list-named-ids-not-used-as-records: my floor was wrong. A LIVE run reads the core record of every id the map uses, so only --regrade needs the record a team list supplies. The floor is
 //     corrected from three checks to the one that does depend on it (regrade: the corrected map passes offline).
 //
-// Output: one line per row, then `N of 33 rows caught as declared`. Exit 0 only when all 33 are, and the control is green.
+// ROW 34 WAS ADDED AFTER THE CENSUS'S FIRST LIVE RUN (2026-12-09 10:11Z), which showed the grader proposes nothing for a LOGO-MISMATCH row (the Lyon keys, whose id 5765 is an NCAA team that carries the
+// name). Its floor, `lyonProp`, was declared in this file before the self-test check of that name existed; the check was then written and run on the unfixed grader, where it was the one red check of
+// 82 (81 of 82); the one-line fix made it green. Rows 1 to 33 and their floors are unchanged.
+//
+// ROWS 35 TO 37 WERE ADDED AFTER THE SERVED-PAGE CHECK WAS TESTED AGAINST THE DEPLOY WORKFLOW'S OWN OUTPUT (2026-12-09, before the first --served dispatch). The check had only ever read hand-written
+// HTML with ASCII keys. The deploy workflow bundles with esbuild, whose default charset writes a non-ASCII character as an escape; running its two build steps in a scratch copy of the client gave
+// `"alav\xE9s": 96` where the map says `"alavés"`, so every accented key would have read as missing from a page that carries it. Their floors, `servedEsc` and `servedAscii`, were declared in this
+// file before the two self-test checks of those names existed; the escape check was then written and run on the unfixed code, where it was the one red check of 84 (83 of 84); `servedAscii`
+// cannot be red on code that decodes nothing, so its proof is row 37, which removes the guard that leaves ASCII escapes alone. Rows 1 to 34 and their floors are unchanged.
+//
+// Output: one line per row, then `N of 37 rows caught as declared`. Exit 0 only when all 37 are, and the control is green.
 import { spawn } from 'node:child_process';
 import { copyFileSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -51,6 +61,7 @@ const L = {
   self: 'grade: a crest with no record whose own id a list names does not propose itself',
   echo: 'grade: a record that answers as another id is no record',
   logo: 'grade: a record whose own crest is another URL',
+  lyonProp: 'grade: the 2026-12-09 Lyon row',
   dupe: 'grade: a repeated key with the same id is a duplicate',
   litUnread: 'literal: an unquoted key, a string value, a decimal',
   vVoid: 'verdict: a control that does not read as it must is VOID',
@@ -83,6 +94,8 @@ const L = {
   builderGone: 'run: a source whose builder template is gone',
   unreadRun: 'run: a literal with a token the scan cannot read',
   indexDiffers: 'run: an index.html whose literal differs',
+  servedEsc: 'served: a key the bundler wrote as an escape',
+  servedAscii: 'served: an escape of an ASCII character is left as written',
 };
 
 // [id, find, replace, floor (keys of L)]
@@ -120,6 +133,10 @@ export const ROWS = [
   ['coverage-line-prints-the-wrong-count', 'checked ${graded.rows.length} of ${entries.length} map keys', 'checked ${s.match} of ${entries.length} map keys', ['runCover']],
   ['unjudgeable-input-still-reads-espn', 'if (!parse.ok || parse.unread.length || entries.length === 0 || builder !== 1) {', 'if (!parse.ok) {', ['builderGone', 'unreadRun']],
   ['list-named-ids-not-used-as-records', "const recs = { ...Object.fromEntries([...buildListIndex(lists).values()].map((t) => [t.id, { status: 200, error: null, idEcho: true, names: t.names, logo: t.logo || null, from: 'list' }])), ...raw.rec };", 'const recs = { ...raw.rec };', ['regradeOk']],
+  ['logo-mismatch-proposes-nothing', "row.detail = `the record's own crest is ${rec.logo}, not the URL the page requests`;\n        row.proposal = proposalOf(hits, cdnOk);", "row.detail = `the record's own crest is ${rec.logo}, not the URL the page requests`;", ['lyonProp']],
+  ['served-escapes-not-decoded', 'const text = unescapeNonAscii(html);', 'const text = html;', ['servedEsc']],
+  ['served-u-escapes-not-decoded', '|\\\\u\\{([0-9A-Fa-f]{1,6})\\}|\\\\u([0-9A-Fa-f]{4})/g', '/g', ['servedEsc']],
+  ['served-decodes-ascii-escapes', 'return cp >= 0x80 && cp <= 0x10FFFF ? String.fromCodePoint(cp) : m;', 'return cp <= 0x10FFFF ? String.fromCodePoint(cp) : m;', ['servedAscii']],
 ];
 
 const run = (cmd, args, cwd) => new Promise((done) => {
