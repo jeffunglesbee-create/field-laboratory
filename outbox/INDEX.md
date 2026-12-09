@@ -12,6 +12,16 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7f595f4` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48281819420 |
+| `3920c82` | 2026-12-09 | [espn-soccer-logo-census-2026-12-09.md](espn-soccer-logo-census-2026-12-09.md) | docs: the logo census's served read and F03 outcome, and Candidate E follow-up 2 of 6 |
+| `8b253cf` | 2026-12-09 | [espn-soccer-logo-census-20261209T103140Z.txt](espn-soccer-logo-census-20261209T103140Z.txt) | probe: the client's soccer logo ids read against ESPN's records, run 48281838771 |
+| `8b253cf` | 2026-12-09 | [espn-soccer-logo-census-raw-20261209T103140Z.json](espn-soccer-logo-census-raw-20261209T103140Z.json) | probe: the client's soccer logo ids read against ESPN's records, run 48281838771 |
+| `f202c84` | 2026-12-09 | [espn-soccer-logo-census-2026-12-09.md](espn-soccer-logo-census-2026-12-09.md) | fix: the logo census proposes an id for a LOGO-MISMATCH row and reads an esbuild bundle; the repair and its evidence |
+| `f202c84` | 2026-12-09 | [espn-soccer-logo-census-mutation-2026-12-09.mjs](espn-soccer-logo-census-mutation-2026-12-09.mjs) | fix: the logo census proposes an id for a LOGO-MISMATCH row and reads an esbuild bundle; the repair and its evidence |
+| `f202c84` | 2026-12-09 | [espn-soccer-logo-census-mutation-2026-12-09.txt](espn-soccer-logo-census-mutation-2026-12-09.txt) | fix: the logo census proposes an id for a LOGO-MISMATCH row and reads an esbuild bundle; the repair and its evidence |
+| `f202c84` | 2026-12-09 | [espn-soccer-logo-regrade-20261209T102711Z.txt](espn-soccer-logo-regrade-20261209T102711Z.txt) | fix: the logo census proposes an id for a LOGO-MISMATCH row and reads an esbuild bundle; the repair and its evidence |
+| `f202c84` | 2026-12-09 | [espn-soccer-logo-repair-2026-12-09.mjs](espn-soccer-logo-repair-2026-12-09.mjs) | fix: the logo census proposes an id for a LOGO-MISMATCH row and reads an esbuild bundle; the repair and its evidence |
+| `8b26a78` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `c733609` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48278277688 |
 | `6454790` | 2026-12-09 | [uefa-candidate-e-progress-20261209T101220Z.txt](uefa-candidate-e-progress-20261209T101220Z.txt) | data: Candidate E's progress (counts only, or completed events for the history; no model number) |
 | `0bf80cc` | 2026-12-09 | [espn-soccer-logo-census-20261209T101106Z.txt](espn-soccer-logo-census-20261209T101106Z.txt) | probe: the client's soccer logo ids read against ESPN's records, run 48278287514 |
