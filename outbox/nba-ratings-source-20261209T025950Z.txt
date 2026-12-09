@@ -1,0 +1,27 @@
+nba-ratings-source-probe  2026-12-09T02:59:50.952Z  ET date 2026-12-08  season 2026-27  relay https://field-relay-nba.jeffunglesbee.workers.dev
+
+R3  BDL as the client asks for it (GET /bdl/nba/v1/season_averages?season=<s>&per_page=100)
+    season=2025 (the client's literal): HTTP 200 in 470 ms, 0 rows, plus_minus present on 0, plus_minus {"n":0,"min":null,"median":null,"max":null,"mean":null}, games played {"n":0,"min":null,"median":null,"max":null,"mean":null}
+    season=2026: HTTP 200 in 165 ms, 0 rows, plus_minus present on 0, plus_minus {"n":0,"min":null,"median":null,"max":null,"mean":null}, games played {"n":0,"min":null,"median":null,"max":null,"mean":null}
+    first row's top-level keys (season=2025): null
+
+R2  the Worker's own egress to stats.nba.com, read from the R2 clutch objects its cron writes (src/nba-clutch-r2.js)
+    clutch_regular.json: HTTP 200, X-Source r2, updated 2026-12-02T12:45:23.026Z (158.2 h ago), source "stats.nba.com via CF Worker (relay-native — no GH Actions needed)", 30 teams, largest games-played 45
+    clutch_playoffs.json: HTTP 200, X-Source r2, updated 2026-12-02T12:45:23.026Z (158.2 h ago), source "stats.nba.com via CF Worker (relay-native — no GH Actions needed)", 15 teams, largest games-played 11
+
+R1  stats.nba.com from this runner, with the relay's headers, season 2026-27
+    base: NOT ANSWERED; full parameter set -> TimeoutError in 40001 ms, 0 bytes; minimal parameter set -> TimeoutError in 40001 ms, 0 bytes; no result set
+    adv: NOT ANSWERED; full parameter set -> TimeoutError in 40001 ms, 0 bytes; minimal parameter set -> TimeoutError in 40000 ms, 0 bytes; no result set
+    lineups: NOT ANSWERED; full parameter set -> TimeoutError in 40001 ms, 0 bytes; minimal parameter set -> TimeoutError in 40000 ms, 0 bytes; no result set
+
+R4  join coverage on tonight's box scores
+    drift sentinel: CLEAN (7 of 7 expressions found once in field.js at main, sha256 e83fd1c2ca43)
+    board 2026-12-08: HTTP 200, 2 NBA game(s): BOS@ATL final, SA@MEM live
+    BDL season=2025, 0 keys: of 19 players the client's rule finds 0 (exact 0, by last token 0, of which ambiguous 0); same player as the strict join: 0; a DIFFERENT player: 0; unconfirmed: 0; missed though the strict join finds them: 0; not in the list: 19
+      BOS@ATL BOS (final): 0/5 matched, 0 sure, 0 different, 0 missed, 5 absent  [jayson tatum: absent; paul george: absent; payton pritchard: absent; derrick white: absent; mitchell robinson: absent]
+      BOS@ATL ATL (final): 0/5 matched, 0 sure, 0 different, 0 missed, 5 absent  [onyeka okongwu: absent; jalen johnson: absent; nickeil alexander-walker: absent; dyson daniels: absent; aaron wiggins: absent]
+      SA@MEM SA (live): 0/5 matched, 0 sure, 0 different, 0 missed, 5 absent  [devin vassell: absent; stephon castle: absent; dylan harper: absent; julian champagnie: absent; tarris reed jr.: absent]
+      SA@MEM MEM (live): 0/4 matched, 0 sure, 0 different, 0 missed, 4 absent  [isaiah stewart: absent; scotty pippen jr.: absent; jahmai mashack: absent; javon small: absent]
+    stats.nba.com list: NOT MEASURED (the list was not read)
+
+coverage: 2 of 2 NBA games on the board read a box score; 19 players judged (top 5 per team, 4 teams); lists: BDL 0 rows, stats.nba.com base NOT READ; stats.nba.com from this runner: base TimeoutError/TimeoutError, advanced NOT ANSWERED, lineups NOT ANSWERED; client drift sentinel: CLEAN (7 of 7 expressions found once in field.js at main, sha256 e83fd1c2ca43); this is ONE evening's rosters, not the season's

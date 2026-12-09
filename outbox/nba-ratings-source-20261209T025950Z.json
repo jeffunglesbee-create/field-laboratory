@@ -1,0 +1,340 @@
+{
+ "stamp": "20261209T025950Z",
+ "etDate": "2026-12-08",
+ "season": "2026-27",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "clientRef": "main",
+ "sections": {
+  "bdl": {
+   "2025": {
+    "status": 200,
+    "ms": 470,
+    "rows": 0,
+    "withPlusMinus": 0,
+    "plusMinus": {
+     "n": 0,
+     "min": null,
+     "median": null,
+     "max": null,
+     "mean": null
+    },
+    "gamesPlayed": {
+     "n": 0,
+     "min": null,
+     "median": null,
+     "max": null,
+     "mean": null
+    },
+    "topLevelKeys": null,
+    "head": null,
+    "error": null
+   },
+   "2026": {
+    "status": 200,
+    "ms": 165,
+    "rows": 0,
+    "withPlusMinus": 0,
+    "plusMinus": {
+     "n": 0,
+     "min": null,
+     "median": null,
+     "max": null,
+     "mean": null
+    },
+    "gamesPlayed": {
+     "n": 0,
+     "min": null,
+     "median": null,
+     "max": null,
+     "mean": null
+    },
+    "topLevelKeys": null,
+    "head": null,
+    "error": null
+   }
+  },
+  "r2": {
+   "clutch_regular.json": {
+    "status": 200,
+    "xSource": "r2",
+    "updated": "2026-12-02T12:45:23.026Z",
+    "ageHours": 158.2,
+    "source": "stats.nba.com via CF Worker (relay-native — no GH Actions needed)",
+    "seasonType": "Regular Season",
+    "teams": 30,
+    "gpMax": 45,
+    "error": null
+   },
+   "clutch_playoffs.json": {
+    "status": 200,
+    "xSource": "r2",
+    "updated": "2026-12-02T12:45:23.026Z",
+    "ageHours": 158.2,
+    "source": "stats.nba.com via CF Worker (relay-native — no GH Actions needed)",
+    "seasonType": "Playoffs",
+    "teams": 15,
+    "gpMax": 11,
+    "error": null
+   }
+  },
+  "stats": {
+   "base": {
+    "ok": false,
+    "attempts": [
+     {
+      "label": "full parameter set",
+      "status": null,
+      "ms": 40001,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     },
+     {
+      "label": "minimal parameter set",
+      "status": null,
+      "ms": 40001,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     }
+    ],
+    "rows": null,
+    "headers": null
+   },
+   "adv": {
+    "ok": false,
+    "attempts": [
+     {
+      "label": "full parameter set",
+      "status": null,
+      "ms": 40001,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     },
+     {
+      "label": "minimal parameter set",
+      "status": null,
+      "ms": 40000,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     }
+    ],
+    "rows": null,
+    "headers": null
+   },
+   "lineups": {
+    "ok": false,
+    "attempts": [
+     {
+      "label": "full parameter set",
+      "status": null,
+      "ms": 40001,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     },
+     {
+      "label": "minimal parameter set",
+      "status": null,
+      "ms": 40000,
+      "bytes": 0,
+      "error": "TimeoutError",
+      "head": null
+     }
+    ],
+    "rows": null,
+    "headers": null
+   }
+  }
+ },
+ "joins": {
+  "perTeam": [
+   {
+    "game": "BOS@ATL",
+    "event": "401937079",
+    "state": "final",
+    "team": "BOS",
+    "players": 5,
+    "bdl": [
+     {
+      "name": "jayson tatum",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "paul george",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "payton pritchard",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "derrick white",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "mitchell robinson",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     }
+    ],
+    "nba": null
+   },
+   {
+    "game": "BOS@ATL",
+    "event": "401937079",
+    "state": "final",
+    "team": "ATL",
+    "players": 5,
+    "bdl": [
+     {
+      "name": "onyeka okongwu",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "jalen johnson",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "nickeil alexander-walker",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "dyson daniels",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "aaron wiggins",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     }
+    ],
+    "nba": null
+   },
+   {
+    "game": "SA@MEM",
+    "event": "401937080",
+    "state": "live",
+    "team": "SA",
+    "players": 5,
+    "bdl": [
+     {
+      "name": "devin vassell",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "stephon castle",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "dylan harper",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "julian champagnie",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "tarris reed jr.",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     }
+    ],
+    "nba": null
+   },
+   {
+    "game": "SA@MEM",
+    "event": "401937080",
+    "state": "live",
+    "team": "MEM",
+    "players": 4,
+    "bdl": [
+     {
+      "name": "isaiah stewart",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "scotty pippen jr.",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "jahmai mashack",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     },
+     {
+      "name": "javon small",
+      "via": "none",
+      "candidates": 0,
+      "cls": "absent"
+     }
+    ],
+    "nba": null
+   }
+  ],
+  "bdl": {
+   "n": 19,
+   "exact": 0,
+   "lastConfirmed": 0,
+   "lastDiffers": 0,
+   "lastUnconfirmed": 0,
+   "missed": 0,
+   "absent": 19,
+   "matched": 0,
+   "sure": 0,
+   "ambiguousLast": 0
+  }
+ },
+ "drift": {
+  "checked": true,
+  "ref": "main",
+  "bytes": 2414015,
+  "sha256": "e83fd1c2ca439c5ff3f740a56abc6cf3e15049cfc7647331d4fc30facec799a3",
+  "missing": []
+ },
+ "coverage": {
+  "gamesRead": 2,
+  "gamesOnBoard": 2,
+  "playersJudged": 19,
+  "topN": 5,
+  "teamsJudged": 4,
+  "bdlRows": 0,
+  "nbaRows": null,
+  "nbaReach": "base TimeoutError/TimeoutError, advanced NOT ANSWERED, lineups NOT ANSWERED",
+  "drift": "CLEAN (7 of 7 expressions found once in field.js at main, sha256 e83fd1c2ca43)"
+ }
+}
