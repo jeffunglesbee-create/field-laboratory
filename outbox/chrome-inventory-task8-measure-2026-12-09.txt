@@ -1,0 +1,28 @@
+P  the real page at 45aaed6: 2706495 characters; after the old machine 2706495; after the reader 1882588
+PASS  P1  the page as committed: its JavaScript parses  (parses)
+PASS  P2  after the reader: what is left parses (removing only comments from a program that parses)  (parses)
+PASS  P3  after the OLD machine: what is left does NOT parse (it removed code, not only comments)  (Invalid or unexpected token)
+F  designed page      old machine  reader
+   N1  a regular expression holding an apostrophe, then a URL string and two comm  WRONG  right
+PASS  F1  N1: the reader is right
+PASS  F1b N1: the old machine is WRONG (the page discriminates)
+   N2  a block comment holding an apostrophe inside the ${…} of a template litera  WRONG  right
+PASS  F2  N2: the reader is right
+PASS  F2b N2: the old machine is WRONG (the page discriminates)
+   N3  control: URL strings and trailing comments in a script the old machine rea  right  right
+PASS  F3  N3: the reader is right
+PASS  F3b N3: the old machine is right (a control)
+   N4  an HTML comment that names a <script> tag, then a real script: the comment  WRONG  right
+PASS  F4  N4: the reader is right
+PASS  F4b N4: the old machine is WRONG (the page discriminates)
+   N5  control: a JSON <script> holds // inside its strings and is left as it is;  right  right
+PASS  F5  N5: the reader is right
+PASS  F5b N5: the old machine is right (a control)
+   N6  control: a CSS comment goes and the rule beside it stays                    right  right
+PASS  F6  N6: the reader is right
+PASS  F6b N6: the old machine is right (a control)
+   N7  an unterminated string in a <script> is an error that names the problem, n  WRONG  right
+PASS  F7  N7: the reader is right
+PASS  F7b N7: the old machine is WRONG (the page discriminates)
+coverage: 7 of 7 designed pages read both ways; the real page read three ways (page, old machine, reader); 17 of 17 expectations held
+PASS  Task 8.0 evidence: the old machine corrupts the real page and misreads 4 of 7 designed pages; the reader gets all 7 right

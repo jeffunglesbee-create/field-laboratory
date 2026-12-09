@@ -1,0 +1,43 @@
+smoke-page-comments mutation harness (jubilant-bassoon smoke A765; page reader behind FA-3/FA-4/FA-7/FA-8, PD-1/PD-2/PD-3)
+client /home/user/jubilant-bassoon @ 9895f93 (smoke.js modified in the working tree); smoke.js sha256[0:16] 41e8e647700c238c; harness sha256[0:16] 9ba3afe878813424
+old machine: 45aaed6:smoke.js, 23 lines, sha256[0:16] 2459a0b04765f20c
+AS DECLARED  R0  control: smoke.js as committed
+             declared red []
+             observed red []   exit 0; ── Results: 1301 passed, 0 failed ──────────────; 3391 ms
+AS DECLARED  R1  the reader removes nothing (returns the page as it came)
+             declared red [A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R]
+             observed red [A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R]   exit 1; ── Results: 1293 passed, 8 failed ──────────────; 2998 ms
+MISMATCH     R2  the OLD state machine is the reader again (the 22-line copy from the client history, run in the child)
+             declared red [A765/N1, A765/N2, A765/N4, A765/N7, A765/R]
+             observed red [A765/N1, A765/N2, A765/N4, A765/N7, A765/R, A765/W]   exit 1; ── Results: 1295 passed, 6 failed ──────────────; 3540 ms
+             missing from the observed: []  extra in the observed: [A765/W]
+             ❌ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go — missing: ["\"https://example.test/a\""]
+             ❌ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes — missing: []; still there: ["folded-note-two"]
+             ❌ A765/N4 — an HTML comment that names a <script> tag, then a real script: the comment goes whole, the real script keeps its code and loses its comment — missing: []; still there: ["loads-the-app"]
+AS DECLARED  R3  a scan error is swallowed: the reader hands back the raw page as a text (a fallback)
+             declared red [A765/N7]
+             observed red [A765/N7]   exit 1; ── Results: 1300 passed, 1 failed ──────────────; 3128 ms
+AS DECLARED  R4  the child imports a module path that does not exist
+             declared red [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]
+             observed red [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]   exit 1; ── Results: 1285 passed, 16 failed ──────────────; 3001 ms
+AS DECLARED  R5  the FA block bypasses the helper (reads the raw page as `code`)
+             declared red [A765/W]
+             observed red [A765/W]   exit 1; ── Results: 1300 passed, 1 failed ──────────────; 3166 ms
+AS DECLARED  R6  a hand-written state machine is pasted back into smoke.js (unused)
+             declared red [A765/W]
+             observed red [A765/W]   exit 1; ── Results: 1300 passed, 1 failed ──────────────; 3291 ms
+AS DECLARED  R7  EQUIVALENT: the child output buffer is 128 MiB instead of 256 MiB (the page reads back at 1.9 MB)
+             declared red []
+             observed red []   exit 0; ── Results: 1301 passed, 0 failed ──────────────; 3309 ms
+AS DECLARED  R8  the PD block bypasses the helper (reads the raw page as `code`)
+             declared red [A765/W]
+             observed red [A765/W]   exit 1; ── Results: 1300 passed, 1 failed ──────────────; 3106 ms
+MISMATCH     R9  the child is not told it runs a module (`import` in a CommonJS -e program)
+             declared red [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]
+             observed red []   exit 0; ── Results: 1301 passed, 0 failed ──────────────; 3286 ms
+             missing from the observed: [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]  extra in the observed: []
+AS DECLARED  R10 the output buffer option is removed (the default is 1 MiB; the page reads back at 1.9 MB)
+             declared red [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]
+             observed red [A765, A765/N1, A765/N2, A765/N3, A765/N4, A765/N5, A765/N6, A765/N7, A765/R, FA-3, FA-4, FA-7, FA-8, PD-1, PD-2, PD-3]   exit 1; ── Results: 1285 passed, 16 failed ──────────────; 2900 ms
+coverage: 11 of 11 rows run; anchors found exactly once and applied 10 of 10; baseline clean (1301 passed, 0 failed)
+FAIL    9 of 11 rows as declared

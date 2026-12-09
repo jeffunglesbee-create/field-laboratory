@@ -1,0 +1,1308 @@
+
+── FIELD Smoke Test (GitHub Actions) ──────────────
+
+  ✅ File size in range
+  ✅ Has DOCTYPE
+  ✅ Has </html>
+  ✅ <title>FIELD present
+  ✅ buildTodaySchedule defined
+  ✅ goToDate defined
+  ✅ renderAll defined
+  ✅ fetchESPNScores defined
+  ✅ MLB_STATS_BASE defined
+  ✅ parseBroadcasts defined
+  ✅ normalizeMLBGame defined
+  ✅ loadMLBSlate defined
+  ✅ MLB_TEAM_RSN defined
+  ✅ ESPN_GOTD_SCHEDULE defined
+  ✅ AVV-MLB-001 — adapter-proof.manifest.json exists in docs/
+  ✅ AVV-MLB-002 — normalizeMLBGame assigns source: 'mlb-stats'
+  ✅ AVV-MLB-003 — normalizeMLBGame assigns homeScore and awayScore
+  ✅ AVV-MLB-004 — parseBroadcasts returns mlbnShowcase for MLB Network
+  ✅ AVV-MLB-005 — fetchMLBFixtures tries MLB Stats API before ESPN fallback
+  ✅ AVV-MLB-006 — ESPN_GOTD_SCHEDULE declared with espnGOTD and peacockGOTD
+  ✅ AVV-MLB-007 — buildFieldHealthPanel defined
+  ✅ AVV-MLB-008 — 'adapter-proof-mlb-stats-api' in Feature Registry
+  ✅ AVV-PW-INFRA-1 — _proofMode const declared in index.html
+  ✅ AVV-PW-INFRA-2 — _MLB_PROOF_FIXTURES object defined
+  ✅ AVV-PW-INFRA-3 — window.__FIELD_PROOF__ set in proof mode
+  ✅ AVV-PW-INFRA-4 — data-proof-adapter emitted on game card HTML
+  ✅ AVV-PW-INFRA-5 — adapter-visible-value.spec.js exists
+  ✅ AVV-DS-001 — _dataSource carried through card schema
+  ✅ MLB-SIMP-001 — isPlayoff derived from gameType in normalizeMLBGame
+  ✅ MLB-SIMP-002 — parseBroadcasts reads b.isNational
+  ✅ MLB-SIMP-003 — fetchMLBStandingsParsed reads magicNumber and clinchIndicator
+  ✅ AVV-BSD-001 — docs/adapter-proof.manifest.json contains bsd-soccer entry
+  ✅ AVV-BSD-002 — _bsdActivateForWC defined in client
+  ✅ AVV-BSD-003 — _bsdRepaint defined in client (SVG pitch renderer)
+  ✅ AVV-BSD-004 — bsdEventId carried through client game objects
+  ✅ AVV-BSD-005 — BSD momentum route confirmed fixed (relay cd68c60)
+  ✅ AVV-BSD-006 — Win probability bar exists for WC cards
+  ✅ AVV-BSD-007 — BSD source registry entry exists
+  ✅ AVV-BSD-008 — 'adapter-proof-bsd-soccer' in Feature Registry
+  ✅ AVV-KALI-001 — docs/adapter-proof.manifest.json contains kali-afl entry
+  ✅ AVV-KALI-002 — AFL relay infrastructure wired (SQUIGGLE_RELAY + afl V2 enabled)
+  ✅ AVV-KALI-003 — fetchV2Games wires AFL relay fetch path (carries journalism field in raw response)
+  ✅ AVV-KALI-004 — AFL journalism pipeline wired: Squiggle + V2 relay fetch
+  ✅ AVV-KALI-005 — Kali source registry entry exists
+  ✅ AVV-KALI-006 — adapter-fixtures-kali-ok.json exists with real data
+  ✅ AVV-KALI-007 — SQUIGGLE_RELAY + fetchV2Games confirm AFL relay proxy active
+  ✅ AVV-KALI-008 — 'adapter-proof-kali-afl' in Feature Registry
+  ✅ AVV-ODDS-001 — docs/adapter-proof.manifest.json contains odds-api entry
+  ✅ AVV-ODDS-002 — ODDS_SPORT_KEYS referenced in client
+  ✅ AVV-ODDS-003 — moneyline + bookmakers schema present in client
+  ✅ AVV-ODDS-004 — opening_odds archive schema consumed in client
+  ✅ AVV-ODDS-005 — odds-api named as WP source or [ODDS] journalism block wired
+  ✅ AVV-ODDS-006 — Odds source registry entry exists
+  ✅ AVV-ODDS-007 — adapter-fixtures-odds-story-wnba.json exists with [ODDS STORY] output
+  ✅ AVV-ODDS-008 — 'adapter-proof-odds-api' in Feature Registry
+  ✅ AVV-SAVANT-001 — ok fixture proves pitch_arsenals fix produces non-empty data
+  ✅ AVV-SAVANT-002 — empty fixture reproduces the real pre-fix broken state
+  ✅ AVV-SAVANT-003 — getPitchArsenal/getMLBAnalyticsContext render a pitcher-arsenal line from PITCHER_ARSENAL
+  ✅ AVV-SAVANT-004 — fetchSavantGameFeed wp is distinguishable from odds-derived wp via _savantWP
+  ✅ SCOUT-ARSENAL-1 — shared lastNameOf() helper exists and fmtP uses it for both getPitchTempo and getPitchArsenal
+  ✅ SCOUT-ARSENAL-2 — At-Bat Edge pitcher row shows live arsenal/tempo via the same shared helper
+  ✅ MLBKEY-001 — _mlbPlayerKey exactly mirrors name_key() (Python), including its Jr./Sr./II/III-substring quirk
+  ✅ MLBKEY-002 — lastNameOf reattaches a trailing suffix token instead of discarding the real surname
+  ✅ RELAY_BASE defined
+  ✅ relayHealthCheck defined
+  ✅ fetchNBAScoreboardViaRelay defined
+  ✅ fetchNBARelayScores defined
+  ✅ RELAY_CUTOVER_DATE defined
+  ✅ JavaScript syntax valid
+  ✅ resolveBundle defined
+  ✅ NBA_ABC in bundles
+  ✅ MLB_APPLE in bundles
+  ✅ A622 — MLB_FS1 bundle defined (non-exclusive, distinct from MLB_FOX)
+  ✅ A623 — MLB_ESPN_CABLE bundle defined (exclusive, 30 games/season)
+  ✅ A624 — MLB_ABC bundle defined (ESPN Saturday/Monday national ABC games)
+  ✅ A625 — MLB_NETFLIX bundle defined (Opening Night, Field of Dreams, HR Derby)
+  ✅ A626 — _lookupEspnCableSlot defined in loadMLBSlate (client-side ESPN cable detection)
+  ✅ A627 — ESPN_CABLE_SCHEDULE lookup table defined (30 confirmed dates)
+  ✅ A628 — ESPN_GOTD_SCHEDULE June 2026 backfill present (29 entries)
+  ✅ A629 — day-of-week fallback ABSENT from assignMLBBroadcast (no switch(dow) broadcast assignment)
+  ✅ renderAll calls buildTodaySchedule
+  ✅ buildFilters defined
+  ✅ SPORT_CHIP_LABELS defined
+  ✅ MLS excluded from match briefs
+  ✅ BRIEF_LEAGUES defined
+  ✅ fetchNBARelayScores wired into ESPN cycle
+  ✅ relayHealthCheck called at session start
+  ✅ Bundle key integrity — no broken SR refs
+  ✅ SW_VERSION constant present
+  ✅ QW-7: BriefCache key includes game status
+  ✅ localStorage prune function present
+  ✅ Drama Arc storage layer present
+  ✅ FIELD_FEATURES registry declared
+  ✅ FIELD_FEATURES contains j-series
+  ✅ FIELD_FEATURES contains relay-nba
+  ✅ Drama score smoothing present
+  ✅ Compound editorial call present
+  ✅ Journalism resilience present
+  ✅ BNI present
+  ✅ Watch Window Why present
+  ✅ Standings context in J3/J5 prompts (relay-first)
+  ✅ Broadcaster Registry (DA-01)
+  ✅ Page Visibility API
+  ✅ First Lead Change Drama Burst
+  ✅ Double Feature Detection
+  ✅ NBA relay primary cutover
+  ✅ French Open 2026 WBD bundle
+  ✅ NHL/NBA finals lists retired: no hardcoded NBA/NHL Playoffs section creator
+  ✅ A51 — weather bonus uses wxCache (not _weatherCache)
+  ✅ A52 — espnScores._gameId stored + used in ticker trend sort
+  ✅ A53 — bdlInjuryContextSync function retained but no live call sites (replaced by ESPN injuries feed)
+  ✅ A54 — Night Owl save/load uses ET timezone key consistently
+  ✅ A55 — Runtime capture: _fieldErrors + onerror + debug panel present
+  ✅ A56 — field_utils.js loaded in index.html
+  ✅ A57 — getEl DOM helper present in utility block
+  ✅ A58 — no bare document.getElementById without null guard
+  ✅ A59 — getEl() store-once: no double-call same id on same line
+  ✅ A60 — captureFieldError: error capture helper present
+  ✅ A62 — relay fetch captures: NBA relay errors captured
+  ✅ A63 — Seasonal L0: getCalendarContext defined
+  ✅ A64 — Seasonal L0: calendarContextSentence defined
+  ✅ A65 — MLB pitcher hydration: probablePitcher(stats) in schedule URL
+  ✅ A66 — MLB team momentum: fetchMLBTeamMomentum defined
+  ✅ A67 — Ambient panel: #ambient-panel element in HTML
+  ✅ A68 — Ambient panel: renderAmbientPanel function defined
+  ✅ A69 — Arbitrage Finder: #field-arb element in HTML
+  ✅ A70 — Arbitrage Finder: buildArbitrageReport function defined
+  ✅ A71 — Arbitrage Finder: renderArbitrageBar function defined
+  ✅ A72 — Pipeline B: resolveGameBroadcast function defined
+  ✅ A73 — OTW Watch button: otw-watch-btn CSS class defined
+  ✅ A60 — standing-velocity: recordStandingsSnapshot defined
+  ✅ A61 — standing-velocity: getStandingVelocity defined
+  ✅ A62 — volatility-index: getVolatilityIndex defined
+  ✅ A63 — mlbn-live-drama-alert: shouldShowMLBNAlert defined
+  ✅ A64 — mlbn-live-drama-alert: buildMLBNAlertChip defined
+  ✅ A65 — bottom-sheet: openBottomSheet defined
+  ✅ A66 — card-drama-pulse: applyCardPulse defined
+  ✅ A67 — card-life-stages: updateCardLifeStages defined
+  ✅ A68 — card-story-moments: detectAndStoreStoryMoment defined
+  ✅ A69 — comeback-probability: buildComebackProbability defined
+  ✅ A70 — bdl-relay: bdlPrefetchAll defined
+  ✅ A71 — live-score-ticker: renderScoreTicker defined
+  ✅ A72 — pin-floating-widget: pinGame defined
+  ✅ A73 — share-card: shareGame defined
+  ✅ A74 — drama-sparkline: buildDramaSparklineSVG defined
+  ✅ A74b — drama-arc-amnesty: bottom-sheet Drama Arc section gated on _bsIsFinal (ADR-002 Step 4)
+  ✅ A74c — drama-arc-amnesty: isAmnestyState is the gate source in index.html
+  ✅ A75 — series-margins: buildSeriesMarginsDots defined
+  ✅ A75b — forward-window: field-data accept gate admits schema 2.0 AND 2.1
+  ✅ A75c — forward-window: MLB source is keyed on viewingISO, not TODAY_ISO
+  ✅ A75d — forward-window: scheduleForDate is pure and falls back to day-0 schedules
+  ✅ A75e — forward-window: ESPN sweep stays the base for forward days (enrich, not replace)
+  ✅ A75f — forward-window: mlbRaw is the override list, not a schedule
+  ✅ A-SLATE-1 — slate date: TODAY_ISO steps back a calendar day before 4am ET, as the relay does
+  ✅ A75g — uplot: fieldChart imported from the shared chart module
+  ✅ A75h — uplot: EPA drive chart mounts separately from the re-rendered chip
+  ✅ A75i — uplot: EPA chart uses a FIXED domain, never the series maximum
+  ✅ A75j — uplot: vendored CSS present with FIELD overrides
+  ✅ A75k — uplot: WP trend chart reads the existing wp_update ring buffer
+  ✅ A75l — uplot: WP chart uses the FIXED 0-1 probability domain
+  ✅ A76 — ember-buried-lead: evaluateEMBER defined
+  ✅ A76b — ember-patent-fix: dramaScore absent from evaluateEMBER return + compound tag
+  ✅ A77 — build-game-context: buildGameContext defined
+  ✅ A78 — drama-score-live: dramaScoreLive defined
+  ✅ A79 — situation-drama-bonus: SPORT_CRUNCH_RULES + isCrunchTime
+  ✅ A80 — statistical-extreme-notes: getStatisticalExtremes defined
+  ✅ A81 — b1plus-crunch-time: ViewingConditions + CRUNCH TIME
+  ✅ A82 — b1plus-garbage-time: isFinalPeriod + garbage-time cap
+  ✅ A83 — b1plus-j5-isblowout: isBlowout in ViewingConditions
+  ✅ A84 — b1plus-pulse: applyCardPulse + badge-pulse
+  ✅ A85 — weather-drama-bonus: wxCache + weather alert bonus
+  ✅ A86 — ember-fields-compound: EMBER BURIED LEAD in prompt
+  ✅ A87 — franchise-misery-index: FRANCHISE_MISERY + getFranchiseMisery
+  ✅ A88 — j1-anti-hype-cards: anti-hype badge present
+  ✅ A89 — j2-series-preview: buildSeriesPreviewStatic + card
+  ✅ A90 — j3-field-brief: initFIELDBrief + field-brief slot
+  ✅ A91 — j3-momentum-briefs: DRAMA: RISING + COOLING in prompt
+  ✅ A92 — j4-scouts-pick: scout-pick-badge + Scout's Pick
+  ✅ A93 — j4-scouts-pick-cards: scout-pick-card class
+  ✅ A94 — j5-night-owl: renderNightOwlRecap + night-owl-card
+  ✅ A95 — j6-smt-notes: MEDIA_SPECIALS array
+  ✅ A96 — j7-cdw-notes: cdw-notes + matchupNote
+  ✅ A97 — night-owl-peak-time: getDramaPeakWithTime defined
+  ✅ A98 — night-owl-sustained-drama: getDramaSustained defined
+  ✅ A99 — afl-drama-v5: refreshAFLSection + _aflDramaScore
+  ✅ A100 — atp-live-scores: fetchATPLiveScores + atpIntervalId
+  ✅ A101 — bdl-injury-compound: bdlInjuryContextSync defined
+  ✅ A102 — bdl-milestones-p2c: _bdlMilestonesCache present
+  ✅ A103 — bni-strength-otw: getBNIStrength + computeBroadcastNarrativeIndex
+  ✅ A104 — detect-arc-type: detectArcType defined
+  ✅ A105 — halftime-switch-polling: halftime-switch + _quietHourActive
+  ✅ A106 — quiet-hour-detection: _quietHourActive + QUIET_CYCLES_GATE
+  ✅ A107 — per-league-polling: _espnLeagueState + leaguesToPoll
+  ✅ A108 — concurrent-espn-fetch: Promise.all + leaguesToPoll
+  ✅ A109 — period-score-extraction: homeLinescores + awayLinescores
+  ✅ A110 — ticker-trend-sort: renderScoreTicker defined
+  ✅ A111 — qw7-briefcache: fieldBriefCacheKey + field_brief_ key
+  ✅ A112 — relay-fd: FD_RELAY present
+  ✅ A113 — relay-fpl: FPL_RELAY_BASE present
+  ✅ A114 — relay-nhl: NHL_RELAY_BASE present
+  ✅ A124 — relay-pl: PL_RELAY_BASE + fetchPLFixtures wired
+  ✅ A115 — mlb-stats-adapter: fetchMLBSchedule + MLB_STATS_BASE
+  ✅ A116 — mlb-thin-client: fetchMLBLiveGame + feed/live
+  ✅ A117 — my-teams-brief: buildMyTeamsBriefLine defined
+  ✅ A118 — layer3-templates: buildLayer3Rules defined
+  ✅ A119 — card-mini-dashboard: updatePinWidget + _pinWidgetExpanded
+  ✅ A120 — ics-export: BEGIN:VCALENDAR + .ics download
+  ✅ A121 — sw-version-cache-bust: SW_VERSION cache-bust query param
+  ✅ A123 — scout-pick-market-tip: scoutTitle present
+  ✅ A124 — Rule24: injectDramaBadges wired to renderESPNScores
+  ✅ A122 — auto-deploy-guard-v5: pre-commit smoke gate exists
+  ✅ A141 — GOVERNANCE.json exists in repo root
+  ✅ A142 — GOVERNANCE.json is valid JSON with canonical_docs array
+  ✅ A143 — FIELD-CURRENT-STATE.md exists in repo root
+  ✅ A144 — GOVERNANCE.json canonical doc IDs are non-empty strings
+  ✅ A145 — JQ Layer 1: BANNED_PHRASES array defined
+  ✅ A146 — JQ Layer 1: FIELD_PROSE_STYLE constant defined
+  ✅ A147 — JQ Layer 2: hasCliche function defined
+  ✅ A148 — JQ Layer 2: retryWithoutCliches function defined
+  ✅ A149 — JQ Layer 3: scoreProse function defined
+  ✅ A149b — JQ Layer 3: Statistical Depth 5th dimension present
+  ✅ A150 — JQ Layer 3: renderProseScore function defined
+  ✅ A151 — JQ wired: J3 Brief uses FIELD_PROSE_STYLE
+  ✅ A152 — JQ wired: J5 Night Owl uses FIELD_PROSE_STYLE
+  ✅ A153 — Wikimedia: bulk relay fetch replaces per-team WIKI_TITLES mapping
+  ✅ A154 — Wikimedia: wiki trending feeds compound prompt
+  ✅ A155 — Wikimedia: editorial rules include wiki instructions
+  ✅ A156 — Mobile Intel: mobile-live-bar element in HTML
+  ✅ A157 — Mobile Intel: renderMobileLiveBar function defined
+  ✅ A158 — Mobile Intel: wired into ESPN polling cycle
+  ✅ A159 — Mobile Intel: CSS for mobile-live-bar
+  ✅ A160 — O(1) L2: JOURNALISM_RELAY constant defined
+  ✅ A161 — O(1) L2: fetchPrerenderedJournalism function defined
+  ✅ A162 — O(1) L2: relay-first wired in initFIELDBrief
+  ✅ A163 — O(1) L3: delta hash function defined
+  ✅ A164 — O(1) L3: delta check wired before client AI call
+  ✅ A165 — O(1) L4: Accept-Encoding Brotli hint in relay fetch
+  ✅ A166 — Item 1: ESPN leaders extracted into espnScores
+  ✅ A167 — Item 1: Leaders wired into compound prompt game lines
+  ✅ A168 — Item 2: MLB pitchers wired into compound prompt
+  ✅ A169 — Item 3: Cliché check extended to series previews
+  ✅ A170 — Item 4: BDL relay base constant defined
+  ✅ A171 — Item 4: fetchBDLPlayerContext function defined
+  ✅ A172 — Item 5: fetchNHLLiveStats function defined
+  ✅ A173 — Item 5: NHL live stats wired into compound prompt
+  ✅ A174 — Item 6: fetchMLBBoxscoreContext function defined
+  ✅ A175 — Item 6: MLB boxscore wired into compound prompt
+  ✅ A176 — BUG-01: NBA/NHL teams in _teamAbbr for elimination attribution
+  ✅ A177 — BUG-01: awayLeads uses leadToken not empty-string match
+  ✅ A178 — BUG-02: chipHTML null-guard for undefined name
+  ✅ A179 — BUG-03: espnPeriodLabel defined — no longer missing function
+  ✅ A180 — BUG-03: espnPeriodLabel uses Inn N for baseball not OT
+  ✅ A181 — BUG-04: Night Owl explicit sport prohibitions
+  ✅ A182 — BUG-07: Conference Finals tier boost in preGameScore
+  ✅ A183 — BUG-09: Playoff count uses league string not only _gameImportance
+  ✅ A184 — New banned phrases from screenshots
+  ✅ A186 — M2: isScoutsPick boolean gate function defined
+  ✅ A187 — M2: preGameScore>70 threshold no longer used for Scout's Pick classification
+  ✅ A188 — M2: isScoutsPick wired into injectJ1J4Badges
+  ✅ A190 — sw.js SW_VERSION matches index.html (Rule 23b: both must be in sync)
+  ✅ A75m — chart.js reclaims detached charts rather than leaking them
+  ✅ A75n — chart.js updates via setData instead of remounting
+  ✅ A191 — field_utils.js functions used in index.html must be defined there
+  ✅ A190 — Layer 2b: sport vocab violation detection function defined
+  ✅ A191 — Layer 2b: sport vocab retry wired into Night Owl
+  ✅ A192 — Layer 2b: baseball forbidden terms include one-possession
+  ✅ A193 — DA-01: BROADCASTER_REGISTRY declared with NBA/MLB/NHL entries
+  ✅ A194 — DA-01: getCrewForGame + isMarqueeBroadcast + getCrewContext functions present
+  ✅ A195 — DA-01: Crew context injected into compound prompt gameLines
+  ✅ A196 — UFL-EPA: module functions present
+  ✅ A197 — UFL-EPA: EPA table relay route referenced
+  ✅ A198 — UFL-EPA: SR UFL PBP relay route referenced
+  ✅ A199 — UFL-EPA: card template EPA block present
+  ✅ A-NFLEPA-1 — NFL-EPA: relay EPA route wired (formatter + poll + route + gate + startup)
+  ✅ A-NFLEPA-2 — NFL-EPA: the browser-side ESPN EP model is gone, not duplicated
+  ✅ A-NFLINJ-1 — NFL-INJ: injury designations wired (init + accessor + fetch + render + boot)
+  ✅ A-NFLRUSH-1 — NFL-NGS: rushing (RYOE) wired (fetch + accessor + scout row)
+  ✅ A-NFLQBEPA-1 — NFL: QB season passing EPA wired (fetch + accessor + scout row)
+  ✅ A-NFLTEAM-1 — NFL: team EPA + snap + depth-chart tables wired (init + accessors + rows)
+  ✅ A-NFLBDB-1 — NFL BDB player-keyed rows are NOT shown (2022 rosters in a current game)
+  ✅ A-NFLTEND-1 — NFL BDB tendency: fetched, and labelled with its envelope season
+  ✅ A-NFLTTT-1 — NFL BDB time-to-throw: fetched, and labelled with its envelope season
+  ✅ A-NFLSPD-1 — NFL BDB speed: per current starter, as a floor, season-labelled, ambiguous names dropped
+  ✅ A-SUPPMERGE-1 — the supplemental merge keeps sections the V2 poll injected since boot
+  ✅ A-NFLBDB-2 — a BDB table whose envelope declares no season renders no row
+  ✅ A-NFLSEED-1 — NFL playoff tracker wired (gated init + store + Stats-tab consumer)
+  ✅ A-STANDPROXY-1 — standings dropdown fetches ESPN through the relay, never direct
+  ✅ A-WINBRIDGE-1 — every inline on*= handler function is bridged to window (ESM bundle has no implicit globals)
+  ✅ A-NFLSEED-2 — playoff tracker gates on ESPN seasonType===2, not a games-played heuristic
+  ✅ A-NFLSEED-3 — clinch read from displayValue/description, never .value
+  ✅ A-NFLPART-1 — NFL P3: participation (formation/pressure) wired (fetch + accessor + row)
+  ✅ A200 — MLB Wave 1: lookup tables present
+  ✅ A201 — MLB Wave 1: getter functions present
+  ✅ A202 — MLB Wave 1: analytics wired into compound prompt
+  ✅ A203 — MLB Wave 1: park + ump badges in card template
+  ✅ A204 — MLB automation: mlbStatsInit present and called at startup
+  ✅ A205 — MLB automation: /mlb-stats/ relay route referenced
+  ✅ A206 — MLB umpire: real weekly-synced last-name-keyed ratings, no dead runtime patch attempt
+  ✅ A207 — NHL Wave 1: NHL_SPECIAL_TEAMS table present with confirmed probe keys
+  ✅ A208 — NHL Wave 1: NHL_GOALIE_RATINGS with probe-confirmed field names
+  ✅ A209 — NHL Wave 1: getNHLAbbrev with accent normalisation
+  ✅ A210 — NHL Wave 1: nhlAnalyticsInit wired into startup + compound prompt
+  ✅ A211 — Stats revamp: buildScoutingReport present in bottom sheet
+  ✅ A213 — Functional: NHL_SPECIAL_TEAMS CAR data correct (probe-confirmed values)
+  ✅ A214 — Functional: NHL_SPECIAL_TEAMS VGK data correct
+  ✅ A215 — Functional: NHL_SPECIAL_TEAMS has all 16 playoff teams
+  ✅ A216 — Functional: NHL_GOALIE_RATINGS key goalies with correct sv% values
+  ✅ A217 — Functional: NHL_GOALIE_RATINGS has 19 entries (GP>=3 threshold)
+  ✅ A218 — Functional: Samsung tap fix — no onclick on card-body, data-open present
+  ✅ A219 — Functional: Samsung tap fix — touchend approach with preventDefault
+  ✅ A221 — Functional: --muted CSS variable defined in :root
+  ✅ A222 — Functional: touch-action:manipulation on .card-body directly (not just inherited)
+  ✅ A223 — Phase2: _fieldDataCache module-level var declared
+  ✅ A224 — Phase2: _mlbnDataCache module-level var declared
+  ✅ A225 — Phase2: fetchScheduleData function defined
+  ✅ A226 — Phase2: _fieldDataCache used in mlbGames source selection
+  ✅ A227 — WC26: wc26Raw contains all 72 group stage games
+  ✅ A228 — WC26: WC26_FREE bundle used for Mexico-SA and USA-Paraguay
+  ✅ A229 — WC26: Group labels correct (A–L, no repeats from old draft)
+  ✅ A230 — QW-1: applyQW1SituationBonus function defined
+  ✅ A231 — QW-1: dramaScoreLive wired to applyQW1SituationBonus
+  ✅ A232 — QW-1: situation bonus uses named game-state facts (not thresholds)
+  ✅ A234 — console.log gating: ≤4 ungated (line-level FIELD_DEBUG required)
+  ✅ A235 — VIBE-A: buildVibeChips defined
+  ✅ A236 — VIBE-A: isCrunchTimeGame defined (QW-1 enablement)
+  ✅ A237 — VIBE-A: .vibe class in stylesheet
+  ✅ A240 — PGA Tour GraphQL relay REMOVED (ToS compliance, 2026-05-29)
+  ✅ A242 — G-INF-1: ESPN golf leaderboard extraction present
+  ✅ A243 — Betting engine REMOVED (ToS/patent compliance, 2026-05-29)
+  ✅ A244 — Phase 2: V2 standalone poll loop, ESPN reduced to NCAA/NFL/F1/Golf only
+  ✅ A346 — JQ-INFRA-3: scoreProse(..., X||null) calls reference an in-scope identifier (no silent ReferenceError)
+  ✅ A347 — JQ-INFRA-2: column-0 function declarations are actually hoisted to top scope (catches injectSquiggleTips-style scope-trap)
+  ✅ A348 — JQ-1: fetchGameBriefOnDemand checks KV (fetchPrerenderedGameBrief) before any sport-specific live LLM dispatch
+  ✅ A245 — V2 in-game leaders REMOVED (API-Sports.io subscription lapsed, 2026-06-30)
+  ✅ A246 — NHL in-game leaders: pickSkaterLeader in fetchNHLLiveStats, writes homeLeader/awayLeader from playerByGameStats
+  ✅ A247 — MLB in-game leaders: fetchMLBLeader + _mlbLeaderCache + wired in V2 poll loop for live MLB
+  ✅ A248 — Journalism: MLB at-bat context in compound prompt (Item 6b — platoon cache)
+  ✅ A249 — Journalism: BDL PPG leaders in compound prompt (Item 6c — pre-game)
+  ✅ A250 — fetchMLBLiveGame: includes batter and pitcher from currentPlay.matchup
+  ✅ A251 — Journalism quota fix: journalismCallsToday.canCall() respects _compoundRetryAfter backoff
+  ✅ A252 — isScoutsPick: hasMilestone defined from _bdlMilestonesCache (was undefined after betting removal)
+  ✅ A253 — Squiggle engine restored: all functions defined (dropped in betting removal)
+  ✅ A254 — FIELD Desk: scheduleFieldDesk called after Claude fallback J3 path
+  ✅ A255 — AFL engine complete: AFL_TEAM_ABBR + renderAFLStandingsWidget present
+  ✅ A256 — injectSquiggleTips is a hoisted function declaration (not var expression)
+  ✅ A257 — scheduleFieldDesk triggered in all 4 journalism paths (relay KV, compound, J3 fallback, cached reload)
+  ✅ A258 — Layer 2c: checkLeadSentence detects and retries generic leads via per-sentence specificity scoring
+  ✅ A259 — Layer 2d: checkStatVerification ensures injected stats appear in output
+  ✅ A260 — Layer 3b: maybeScoreRetry fires rewrite when score below threshold
+  ✅ A261 — BANNED_PHRASES expanded: 16 new entries including variants that slipped through
+  ✅ A262 — SPARINGLY_PHRASES + countSparingly: use-sparingly list with 2x threshold enforcement
+  ✅ A263 — Rule 76: Night Owl sport normalized once at selection, no downstream chains
+  ✅ A264 — Night Owl cache validation: contaminated cached brief is busted on sport vocab violations
+  ✅ A265 — P1: Night Owl cache key versioned with SW_VERSION (busts on deploy)
+  ✅ A266 — Rule 76: Secondary capsule sport detection uses _gameSport centralizer
+  ✅ A267 — JQ rule: prose score persists to localStorage but NEVER renders technical info in brief UI (Jeff rule, June 1 2026)
+  ✅ A268 — P3: checkLeadSentence wired into journalism quality chain
+  ✅ A269 — P2: extractStatsFromContext also reads Context/Matchup/Series lines (matchupNote stats)
+  ✅ A270 — P5: FIELD Desk shows static brief placeholder before AI journalism resolves
+  ✅ A271 — Tier 1A: Night Owl injects box score / PPG / analytics stat context into prompt with mandatory citation
+  ✅ A272 — Tier 1B: Health Panel shows Prose Quality rolling avg with best/worst/stat
+  ✅ A273 — Tier 2A: EPL brief runs full Layer 2 chain (cliche, sport vocab, lead check, score)
+  ✅ A274 — Tier 2B: compound game_briefs log sport vocab violations before caching
+  ✅ A275 — Tier 3: low-score review queue writes flagged phrases to localStorage
+  ✅ A276 — Fix 1: buildCompoundPrompt captured once, reused in quality closure (no double build)
+  ✅ A277 — Fix 2: saveEspnFinal saves sourceId + matchupNote (MLB box score + Night Owl context)
+  ✅ A278 — Fix 3: fetchESPNWinProb gated on !FIELD_V2_SOURCES.nba (D3 dead call removed)
+  ✅ A279 — Fix 4: SPARINGLY_PHRASES uses specific phrases not overbroad single word defensive
+  ✅ A280 — Fix 5: FIELD_PROSE_STYLE not spread in prompt arrays (it is a string, not array)
+  ✅ A281 — parseSeriesRecord matches short abbreviations (CAR, MTL, VGK ≤3 chars)
+  ✅ A282 — mapV2ToESPN marks null scores on final games with _scoresNull flag
+  ✅ A283 — seriesPreviewCacheKey includes game number from league string (G4 vs G5 get separate entries)
+  ✅ A284 — J2 series prompt includes matchupNote and explicit stakes lead instruction
+  ✅ A285 — journalism completeness: MLB has full quality chain (sportVocab+leadCheck+statVerify+scoreRetry+scoreProse)
+  ✅ A286 — journalism completeness: Stakes has leadCheck+statVerify+scoreRetry+scoreProse+matchupNote
+  ✅ A287 — journalism completeness: WNBA+J2+J3+EPL all have FIELD_PROSE_STYLE
+  ✅ A288 — journalNote injected into J2 series prompt as Series history context
+  ✅ A289 — sport-specific voice arrays defined: FIELD_BASEBALL_VOICE, FIELD_HOCKEY_VOICE, FIELD_SOCCER_VOICE + getFieldVoice()
+  ✅ A290 — sport voices wired into MLB brief, Night Owl, J2 series, EPL
+  ✅ A291 — J3 and J2 have mandatory three-part arc structure rules
+  ✅ A292 — EPL brief has richer context: GD, position zone, matchupNote
+  ✅ A293 — Active prompt evolution: _bannedExtension reads from review queue + score history
+  ✅ A294 — UCL/UEFA finals get showpiece label not elimination label in stakes brief
+  ✅ A295 — cardBriefCallsToday separate from journalismCallsToday (50 call limit, Tier 1)
+  ✅ A296 — Stakes brief: UCL Final renders card (bypasses imp guard) under its own label, not MUST WIN
+  ✅ A297 — Stakes brief prompt explicitly forbids semifinal/elimination framing for finals
+  ✅ A298 — MLB brief: umpLine declared before use in prompt array (was ReferenceError → silent null)
+  ✅ A299 — MLB/WNBA/Stakes card renderers always remove card on null (no stuck Loading brief)
+  ✅ A300 — venue injected into EPL, stakes, J2 series, and Night Owl prompts with DO NOT INVENT guard
+  ✅ A301 — WNBA brief suppressed when no standings/matchupNote context; DO NOT EXPLAIN in FIELD_PROSE_STYLE
+  ✅ A302 — MLB brief: getMLBAnalyticsContext + fetchMLBTeamMomentum injected; Vary the angle rule
+  ✅ A303 — RSN accuracy: MLB_TEAM_RSN updated for 15 post-Main Street corrections
+  ✅ A304 — Stream Discovery: SERVICE_FAMILIES + buildStreamingDiscovery() defined
+  ✅ A305 — SMT time-phase: getCurrentSMTPhase + scoreSMTCard + sort in renderMedia
+  ✅ A306 — Night Owl: extra innings score handled — no tie for baseball, winner detected correctly
+  ✅ A307 — Athletics: OAK uses Athletics.TV not NBCS California
+  ✅ A308 — MCP relay section in health panel: fetchMCPStatus + fhp-mcp placeholder + auto-fetch on open
+  ✅ A309 — settings-btn long-press uses pointerdown not touchstart+preventDefault (Android fix)
+  ✅ A310 — all journalism calls use claude-haiku-4-5-20251001 not claude-sonnet-4-6
+  ✅ A311 — _jqDelay stagger: 200ms between quality chain retry fetches (Tier 1: 4000 RPM)
+  ✅ A312 — O(1) per-game briefs: fetchPrerenderedGameBrief + KV check in MLB/WNBA/Stakes renderers
+  ✅ A313 — PWA-A: icons split into any + maskable purposes
+  ✅ A314 — PWA-A: prefer_related_applications:false in manifest
+  ✅ A315 — PWA-A: dismissal uses timestamp not permanent flag
+  ✅ A316 — PWA-A: appinstalled event tracked
+  ✅ A317 — MOBILE-INTEL-A: Right Now section in DOM
+  ✅ A318 — MOBILE-INTEL-A: renderRightNow + indexRightNow + selectRightNowGames defined
+  ✅ A319 — MOBILE-INTEL-A: Right Now wired into renderAll
+  ✅ A320 — MOBILE-INTEL-A: Right Now CSS has correct viewport rules
+  ✅ A321 — stripMarkdown defined + applied to stakes/card brief renderers
+  ✅ A322 — JQ v2: scoreProse accepts game parameter
+  ✅ A323 — JQ v2: computeNarrativeArc removed (analytics-only, Dim 6 retired 2026-07-17)
+  ✅ A324 — JQ v2: computeContextAnchoring defined
+  ✅ A325 — JQ v3: score ceiling present (8-dimension scale after Dim 6+9 removal)
+  ✅ A326 — JQ v3: JQ_SCORE_THRESHOLD updated to 135
+  ✅ A327 — JQ v2: arc-targeted retry instructions in maybeScoreRetry
+  ✅ A328 — WOW 1: GameSocket class defined
+  ✅ A329 — WOW 1: dual-mode fallback (polling preserved alongside GameSocket)
+  ✅ A330 — WOW 1+2: score-push-do + crunch-push-do registered in FIELD_FEATURES
+  ✅ A331 — WOW 2: page-side CRUNCH TIME signal emitter wired in badge path
+  ✅ A332 — WOW 1: ensureGameSocket / dropGameSocket helpers defined
+  ✅ A333 — S0: fieldEvents EventTarget + _fieldEventCache + _dispatchIfChanged defined
+  ✅ A334 — S0: detectAndStoreStoryMoment emits to bus (polling path)
+  ✅ A335 — S0: subscribers wired (field:lead_change burst + field:final Night Owl)
+  ✅ A336 — S0: GameSocket default onFacts routes through emitScoreEvent (WebSocket path)
+  ✅ A337 — S0: update-s0-event-bus registered in FIELD_FEATURES
+  ✅ A338 — Layer A: FIELD_PROSE_STYLE includes LEAGUE BOUNDARIES rule
+  ✅ A339 — Layer B: hasCrossSportHallucination + checkCrossSport defined and wired
+  ✅ A340 — Layer C: buildCompoundPrompt emits [LEAGUE: X] tag per game + isolation rule in prompt
+  ✅ A341 — WOW 6: JOURNALISM_GENERATE_RELAY constant + generateJournalismViaRelay wrapper defined
+  ✅ A342 — WOW 6: live-path migration — 5 brief chains route through relay first (J5 + J2 + J3 + MLB + Stakes)
+  ✅ A343 — WOW 6: journalism-quality-gate registered in FIELD_FEATURES
+  ✅ A344 — WOW 6: relay fallback preserved — every relay-routed brief still has CLAUDE_PROXY_URL path beneath
+  ✅ A345 — WOW 7: journalism-quality-analytics registered in FIELD_FEATURES
+  ✅ A349 — JQ-3: getQualityTarget function defined (reads field_jq_scores, returns calibration line)
+  ✅ A350 — JQ-3: getQualityTarget wired into J2 series + Night Owl prompts
+  ✅ A351 — JQ-5: prose intelligence lives only in My Services (zero technical surfacing in brief UI)
+  ✅ A352 — JQ-5: My Services Journalism Quality section reads all three stores (scores, review, ext)
+  ✅ A353 — JQ-ACTION-C: retryWithSportVocab logs voice violations to field_jq_review
+  ✅ A354 — Domestic European league break gate constant + helper defined
+  ✅ A355 — fetchSoccerFixtures: drops events not for today + skips leagues in break
+  ✅ A356 — renderScoreTicker prunes stale espnScoreTs entries before reading
+  ✅ A357 — buildCompoundPrompt soccerGames gates by isToday and isDomesticLeagueInBreak
+  ✅ A358 — FIELD_PROSE_STYLE: TIME-PERIOD ANCHORING rule + J3 SLATE BOUNDARY rule both present
+  ✅ A359 — standalone J3 (fetchFIELDBriefFromClaude) honors isBigGame word budget
+  ✅ A360 — Axis 3 Phase A: buildSeriesContextTags helper defined and wired into both J3 paths
+  ✅ A361 — Axis 3 Phase B subtask 6: NHL + NBA head-coach lookup tables defined with playoff-team coverage
+  ✅ A362 — Axis 3 Phase B subtask 7: SERIES_HISTORICAL_ANCHORS defined for NHL_SCF_2026 + NBA_FINALS_2026
+  ✅ A363 — Axis 3 Phase B: populateSeriesContext defined and wired into both J3 paths before buildSeriesContextTags
+  ✅ A364 — Phase B subtask 8 final state: inline bdlInjuryContextSync retired, injuries now routed through ESPN feed via buildSeriesContextTags
+  ✅ A365 — Axis 3 Phase B subtask 9: NHL playoff leaders feed wired (cache + fetcher + sync getter + prefetch + populateSeriesContext hook)
+  ✅ A366 — ESPN injuries feed (NHL + NBA): cache + fetcher + builder + getter + prefetch + populateSeriesContext routing
+  ✅ A367 — Axis 3 Phase B subtask 9 NBA half: NBA playoff leaders feed wired via /nba-stats/leagueLeaders (ADR-003) + attribution surface
+  ✅ A368 — ADR-003 attribution guardrail: _enforceNBAAttributionFooter wraps all three J3 Brief render paths (relay KV / compound / fallback)
+  ✅ A369 — ADR-003 attribution extended to compound series + scouts_pick + game_briefs
+  ✅ A370 — Voice Positioning v4: warm/wise/uplifting/cheeky/wry register + joy synthesis
+  ✅ A371 — Voice Positioning Move 1: TIME-PERIOD ANCHORING loosened to permit elided constructions
+  ✅ A372 — Voice Positioning v2 Move A: FIELD_VOICE_EXEMPLARS hoisted to top of long-form prompts
+  ✅ A373 — Voice Positioning v3 Moves E1+E2: numbers-in-prose grammar block + one-number-per-sentence ratio
+  ✅ A374 — NHL Tier A #1: predictGoaliePullState present + wired into getNHLAnalyticsContext
+  ✅ A375 — NHL Tier A #2: getNHLPDOSignal forward-looking variance call wired
+  ✅ A376 — NHL Tier A #3: computePenaltyDriftSignal function shipped (data wiring deferred)
+  ✅ A377 — Tier A FIELD_FEATURES dated entries present
+  ✅ A378 — JQ Layer 2f: hasWireCopy detector + retryWithoutWireCopy retry function present
+  ✅ A379 — JQ Layer 2f: retryWithoutWireCopy wired into J3 + J2 + compound brief retry chains
+  ✅ A380 — JQ Layer 2f: telemetry on compound game_briefs + series previews (Phase 1 — log only, retry/re-render is Phase 2)
+  ✅ A381 — Item A: buildSeriesStateClause wired into J2 + compound per-game line emission
+  ✅ A382 — Item D: Layer 2g hasNarrativeHallucination + retryWithoutNarrativeHallucination + 3-path wiring
+  ✅ A383 — Item E: Layer 2h hasRecordAttributionError + retryWithRecordAttribution + J2 wiring
+  ✅ A384 — Item F: Phase 2 per-card retry IIFE on compound game_briefs + series previews with DOM/cache refresh
+  ✅ A385 — PM-19 Journalism Tab: toggleJournalismView + body.journalism-mode CSS hide rules + localStorage persistence
+  ✅ A386 — PM-19 Journalism Tab: laptop + desktop centered reading layout with companion rail
+  ✅ A387 — PM-19 Journalism Tab: bottom-sheet "Read full coverage →" cross-link + openJournalismForGame helper
+  ✅ A388 — PM-19 Journalism Tab: four render functions present + companion content blocks + journalism-tab-v1 in FIELD_FEATURES
+  ✅ A389 — PM-19 retro: J3/J2/J1 patent-visibility badges + Active Layers companion block
+  ✅ A390 — PM-19 retro: Health panel uses public GitHub API for CI/smoke (no auth-gated /mcp POST from client)
+  ✅ A391 — PM-19 production fix: state tautology detector (Layer 2g extension) + State Clause prompt update
+  ✅ A392 — PM-19 retro: TZ canonicalization (FIELD_TZ + fieldDateKey + localTz US-guard)
+  ✅ A393 — PM-19 brief fix: compound prompt has temporal anchor + per-game ET startLine + [WHEN:] tag
+  ✅ A394 — PM-19 retro: state-aware card time slot + live-state fallback for ESPN-data gaps
+  ✅ A395 — PM-20 Step 1: source-tagged score store + findScore confidence helper + findESPNScore wrapper
+  ✅ A396 — PM-20 Step 2: ESPN-native scoreboard writer wires to _scoresBySource[key].espn (parallel)
+  ✅ A397 — PM-20 Step 3: V2 (api-sports) writers wire to _scoresBySource[key].apisports (both paths)
+  ✅ A398 — PM-20 Step 4: FIELD Health panel Score Confidence row + verified/mismatch/single tallies
+  ✅ A399 — PM-20 Step 5: card-time confidence glyph from eData.confidence
+  ✅ A400 — PM-22 L1 band-aid: verdict gate blocks "def." on tied scores (DO NOT INVENT)
+  ✅ A404 — P7: global prefers-reduced-motion override (startup polish bundle)
+  ✅ A407 — P3: static skeleton cards (startup polish bundle)
+  ✅ A406 — P2: choreographed reveal (startup polish bundle)
+  ✅ A403 — P6: score-incoming crossfade on initial injection (startup polish bundle)
+  ✅ A402 — P4: service worker pre-warm on activation (startup polish bundle)
+  ✅ A408 — P1: last-known-state hydration (startup polish bundle)
+  ✅ A405 — P5: anticipatory pre-fetch (startup polish bundle)
+  ✅ A409 — PM-26-A: ?wpt test mode parsing exists in bootstrap
+  ✅ A410 — PM-26-A: ?wpt setup_done write is guarded against clobber
+  ✅ A411 — PM-26-A: maybeShowSetup trigger reads field_setup_done (not regressed)
+  ✅ A412 — PM-26-B: SW install does not pre-cache the shell URL
+  ✅ A413 — PM-26-C6: :has()-based grid collapse removed (CLS at laptop viewport)
+  ✅ A414 — PM-26-C1: freshness strip slot reserved via min-height + visibility
+  ✅ A415 — PM-26-C2: live cards pre-reserve grid-row 2 for score-wrap arrival
+  ✅ A416 — PM-26-C5: LCP anchor preserved across main.innerHTML transitions (skeleton morph)
+  ✅ A417 — PM-26-J-1: per-card layout containment on base .game-card rule (cuts session-lifetime CLS cascade)
+  ✅ A418 — V1: typography cascade — Chakra Petch + DM Sans (Playfair/Barlow superseded)
+  ✅ A419 — PM-26-L-1 + R-1: min-height:220px on base .game-card (absorbs editorial-injection growth)
+  ✅ A420 — PM-26-M-1: #upper-slots wrapper reserves 120px between controls and schedule
+  ✅ A421 — PM-26-O-2: cross-engine layout-shift observer (native + geometric fallback)
+  ✅ A422 — PM-26-N-2: reserve space + contain:layout on bottom sections + dividers
+  ✅ A423 — PM-26-S-1: defer bottom-region rendering until schedule has real .game-card elements (CSS-only via :has())
+  ✅ A317 — WC D1: fetchWCStandings function defined
+  ✅ A318 — WC D1: _wcStandings cache variable declared
+  ✅ A319 — WC D1: fetchWCStandings uses /wc/standings relay endpoint
+  ✅ A320 — WC tab: #wc-section present in DOM
+  ✅ A321 — WC tab: toggleWCView function defined
+  ✅ A322 — WC tab: wc-nav-link in controls bar
+  ✅ A323 — WC tab: renderWCGroups function defined
+  ✅ A324 — WC tab: buildWCGroupBlock or buildWCGroupShell defined
+  ✅ A325 — WC tab: fetchWCStandings called inside renderWCSection
+  ✅ A326 — WC tab: body.wc-mode CSS hides .main on mobile
+  ✅ A327 — WC tab: wc-back-pill present in #wc-section
+  ✅ A328 — WC tab: wcActive flag defined
+  ✅ A329 — WC tab: getWCPhase function defined
+  ✅ A330 — WC tab: mutual exclusion — wc-mode dismissed when journalism activates
+  ✅ A331 — WC tab: WC_TEAMS constant defined with group keys A-H
+  ✅ A332 — WC tab: wc-back-pill onclick calls toggleWCView
+  ✅ A424 — Permutations Engine: computeGroupScenarios defined in field_utils.js
+  ✅ A425 — Permutations Engine: tiebreaker helper defined in field_utils.js
+  ✅ A426 — Permutations Engine: enumeration helper defined in field_utils.js
+  ✅ A427 — Permutations Engine: exports include engine functions for unit tests
+  ✅ A428 — Permutations Engine: margin model documented in source
+  ✅ A429 — Permutations Engine v1.1: outcomeProbabilities path defined
+  ✅ A430 — Permutations Engine v1.1: pFirst/pSecond/pQualifyTop2 surfaced when weighted
+  ✅ A431 — Permutations Engine v1.2: computeBest3rdRanking defined
+  ✅ A432 — Permutations Engine v1.2: Mulberry32 PRNG for deterministic tests
+  ✅ A433 — Permutations Engine v1.2: per-sample 3rd-place sampler defined
+  ✅ A434 — Permutations Engine v1.2: exports include best-3rd functions
+  ✅ A435 — Permutations Engine v1.3: engine inlined into index.html
+  ✅ A436 — Permutations Engine v1.3: scenario badge renderer present
+  ✅ A437 — Permutations Engine v1.3: scenarios computed in renderWCGroups
+  ✅ A438 — Permutations Engine v1.3: badge CSS state classes defined
+  ✅ A438b — WC badge second-line layout: wc-sb-line class and wrap() defined
+  ✅ A438c — Gap D: MD3 FINAL MATCHDAY tag injected in buildCompoundPrompt
+  ✅ A444a — mlbProbablePitcherInit two-phase defined and wired
+  ✅ A444b — getStatOfDay MLB pitcher signals present
+  ✅ A443a — nbaPlayerCluichInit defined and wired
+  ✅ A443b — NBA_CLUTCH_PLAYERS [VERIFY] notes remain (editorial content preserved)
+  ✅ A445 — stale-final guard in findESPNScore
+  ✅ A442a — bottom sheet: swipe-to-dismiss function defined
+  ✅ A442b — bottom sheet: focus trap + aria-modal present
+  ✅ A442c — bottom sheet: drag handle row in markup
+  ✅ A438w — R2 client: nhlSeriesInit + nbaCluichInit wired at startup
+  ✅ A438x — R2 client: getNHLEffectiveST prefers series-adjusted rates
+  ✅ A438y — R2 client: soccer FBref xG injected into compound prompt
+  ✅ A438v — WC journalism tab brief: fetchWCTabBrief defined and wired
+  ✅ A438z — Option A: sp-analytics-footer CSS + chip helper defined
+  ✅ A439a — Option C: Analytics Edge desk card in renderFieldDesk
+  ✅ A438e — Scout Pick item 1: NBA DRTG + NHL FO% in getStatOfDay
+  ✅ A438f — Scout Pick item 2: isScoutsPick WC carveout + Gate C + Gate D
+  ✅ A438g — Scout Pick item 3: buildSlateScoutsPick defined
+  ✅ A438h — Scout Pick item 4: Desk Card 4 single editorial pick
+  ✅ A438o — SMW item 1: dynamic journalNote in buildDynamicPregames
+  ✅ A438p — SMW item 2: Scout Pick signal in scoreSMTCard
+  ✅ A438q — SMW item 3: buildPlayoffSpecials defined
+  ✅ A438r — SMW item 4: buildWCMediaCards defined
+  ✅ A438s — SMW item 5: buildDynamicPostgames defined
+  ✅ A438t — SMW item 6: live-state suppression in scoreSMTCard
+  ✅ A438u — SMW renderMedia wires all new functions
+  ✅ A438k — Night Owl item 1: getStatOfDay injected into _owlStatCtx
+  ✅ A438l — Night Owl item 2: enriched Scout Pick localStorage payload
+  ✅ A438m — Night Owl item 3: Queue enqueue in saveEspnFinal + poll in renderNightOwlRecap
+  ✅ A438n — Night Owl item 4: WC context in Night Owl stat block
+  ✅ A438j — Scout Pick item 6: stat integrated into badge text (Option B)
+  ✅ A438i — Scout Pick item 5: Queue-backed brief enqueue+poll
+  ✅ A438d — Finals Desk: Queue-backed enqueue+poll pattern
+  ✅ A439 — Permutations Engine v1.3.1: relay /wc/results handler defined
+  ✅ A440 — Permutations Engine v1.3.1: browser fetchWCResults defined in index.html
+  ✅ A441 — Permutations Engine v1.3.1: played[] threaded from matchResults in _wcBuildGroupInput
+  ✅ A442 — Permutations Engine v1.4: wcPoissonExpectedGoals defined in field_utils.js
+  ✅ A443 — Permutations Engine v1.4: wcApplyOutcome accepts matchMeta for margin model
+  ✅ A444 — Permutations Engine v1.5: fairPlayPoints param in wcSortByTiebreakers
+  ✅ A445 — Permutations Engine v1.5: fairPlayPoints threaded to computeGroupScenarios
+  ✅ A446 — Permutations Engine v1.7: simultaneous-kickoff detection in _wcBuildGroupInput
+  ✅ A447 — Permutations Engine v1.7: simultaneous banner rendered in renderWCGroups
+  ✅ A448 — Permutations Engine v1.3.2: fetchWCOddsProbabilities defined
+  ✅ A449 — Permutations Engine v1.3.2: team-name matcher for odds-to-fixture linking
+  ✅ A450 — Permutations Engine v1.3.2: badge distinguishes weighted vs uniform display
+  ✅ A451 — Permutations Engine v1.6: WC26_R32 bracket constant defined
+  ✅ A452 — Permutations Engine v1.6: _wcBracketImplication helper defined
+  ✅ A453 — Permutations Engine v1.6: bracket implication surfaced in badge for qualified teams
+  ✅ A454 — Level 1: fetchWCLiveGames defined and calls /v2/games?sport=wc26
+  ✅ A455 — Level 1: _wcBuildWPBar renders live win probability bar
+  ✅ A456 — Level 1: WP bar CSS includes pulse animation for live state
+  ✅ A457 — Level 1: live WP injected as outcomeProbabilities for live fixture
+  ✅ A458 — Level 1: liveGames threaded through renderWCGroups → _wcComputeAllScenarios → _wcBuildGroupInput
+  ✅ A459 — Level 1: buildWCGroupRows injects WP bar between live-game teams
+  ✅ A460 — _wcMatchTeamName: bidirectional alias table covers all confirmed mismatches
+  ✅ A461 — _wcMatchOdds returns lambdaHome/lambdaAway alongside probs
+  ✅ A462 — outcomeProbabilities entries include lambda fields for v1.4 Poisson margin model
+  ✅ A463 — v1.4: matchMeta wired in wcEnumerateScenarios (field_utils.js)
+  ✅ A464 — v1.4: matchMeta wired in inlined engine (index.html)
+  ✅ A465 — GameDO: openingAdvanceProb stored alongside openingWP in /wp handler
+  ✅ A466 — relay: openingAdvanceProb consumed in advancement bar
+  ✅ A467 — Surprise Layer: advancement context from Permutations + relay in WP bar
+  ✅ A468 — Surprise Layer: opening advance baseline delta shown in advancement bar
+  ✅ A469 — Surprise Layer: L3a WP surprise — opening WP vs current (≥5pp)
+  ✅ A470 — Surprise Layer: scenarios + groupId threaded into _wcBuildWPBar
+  ✅ A471 — _wcAdvancementProb helper: Permutations primary, relay fallback
+  ✅ A472 — _wcBuildAdvBar: dedicated advancement bar below WP bar
+  ✅ A473 — advancement bar wired into _wcBuildWPBar
+  ✅ A474 — true P(advance) in badge = pQualifyTop2 + pQualifyAsBest3rd
+  ✅ A475 — relay computeAdvancementProb: cross-group thirdPlaceRate from D1 rank
+  ✅ A476 — Watch Engine: _wcLiveGamesCache global + populated by fetchWCLiveGames
+  ✅ A477 — Watch Engine: _otwFindWCLiveGame RUWT-compliant WC selector
+  ✅ A478 — Watch Engine: WC FIRE injected into STATE 1 (tier 1-3: named CRUNCH conditions)
+  ✅ A479 — Watch Engine: WC LIVE injected into STATE 2
+  ✅ A480 — Watch Engine: STATE 5 QUIET guarded when WC is live
+  ✅ A481 — Watch Engine: preGameScore WC tier boost (group stage >= 40)
+  ✅ A482 — RUWT: getOTWMomentum replaced with score-event detector (no drama score read)
+  ✅ A483 — RUWT: _otwFindWCLiveGame uses categorical tier hierarchy, not composite sel score
+  ✅ A484 — RUWT: Permutations Engine patent defense comment in field_utils.js
+  ✅ A485 — CI speedup: _fieldDataReady sentinel set after first renderAll
+  ✅ A486 — PM-24: findScore comment block documents read-time aggregation fix
+  ✅ A487 — PM-24: findScore aggregates witnesses across matched keys before evaluating confidence
+  ✅ A488 — PM-24: _pm24_matched diagnostic field exposed in findScore return shape
+  ✅ A489 — PM-23 R2 Finals Narrative: matchupNote injects into buildCompoundPrompt as a Context line
+  ✅ A490 — Drama Dial OTW wiring: both FIRE callsites use getDramaDial() not hardcoded 50
+  ✅ A492 — RUWT compliance: dial manifest + preview text have no numeric score exposure
+  ✅ A493 — PM-25 Card Render Slot: renderCardBadges exists as named function
+  ✅ A494 — PM-25 categorical tier refactor: _otwGetLiveTier + _otwTierLabel exist
+  ✅ A495 — RUWT Rule 95 RESOLVED: OTW FIRE state uses _otwGetLiveTier not raw dramaTier
+  ✅ DRAMA-COMPLIANCE-001 — dramaTier returns only the 4 named tiers, never a raw number
+  ✅ DRAMA-COMPLIANCE-002 — no raw dramaScoreLive() output is template-interpolated into display text
+  ✅ DRAMA-BACKFILL-001 — computeDramaRetroactive tags every snapshot state:'in' before calling dramaScoreLive
+  ✅ DRAMA-BACKFILL-002 — getDramaSustained accepts an optional nowOverride, backward compatible with all existing callers
+  ✅ DRAMA-BACKFILL-003 — backfill discovery loop hard-caps at 20 games per session
+  ✅ A496 — PM-25 rich-visual confidence glyph: CSS + DOM injection in renderCardBadges
+  ✅ A497 — PM-27 CRUNCH Fan-Out: field:crunch emitter + fan-out chip subscriber + data-gameimportance
+  ✅ A498 — PM-27 OTW Changeover: field:otw_changed emitter + _prevOTWId + beat subscriber
+  ✅ A499 — PM-27 WS Pulse: field:ws_fresh emitter + _lastWSMessageTime + updateWsPulseDot
+  ✅ A500 — PM-28 Context Richness: recordLinescores/getLinescores/buildLinescoreContext/buildGoalTimeline/buildNBAPlayerContext + injections
+  ✅ A501 — PM-29 Postgame Drama Context: buildScoreNarrativeContext + buildDramaArcDescription + Night Owl + bottom sheet + compound
+  ✅ A502 — PM-30 NBA Live Boxscore: fetchNBALiveBoxscore + oncourt Tier0 in RAI + gameLeaders + foul trouble + officials + stint blend
+  ✅ A503 — PM-26-P: performance.mark at load-phase transitions + CLS phase tagging in recordShift
+  ✅ A504 — PM-26-P CLS budget: per-phase shift constraints from cls-probe calibration
+  ✅ A505 — PM-31-JQ: brand-safe fallback renders editorial attribution when all journalism paths fail
+  ✅ A506 — PM-31-DD → PM-32-VI: drama-dial-chip superseded by Viewer Intelligence chip system
+  ✅ A507 — PM-32-VI: Viewer Intelligence chip with three-mode user-controlled priority ordering
+  ✅ A508 — WOW8/statCtx: saveEspnFinal persists stat snapshot so Night Owl survives cold ESPN cache
+  ✅ A509 — WOW8/all_final: checkForNewFinals emits field:all_final when last live game goes final
+  ✅ A510 — WOW8/sub5: Subscriber 5 triggers nightly wrap and ambient panel re-render on field:all_final
+  ✅ A511 — WC/fixture-path: maybePushWorldCup called inside fetchESPNFixturesForDate
+  ✅ A512 — WC/tab-gate: wcActive opens June 8 for pre-tournament draw reference
+  ✅ A513 — WC/empty-state: pre-tournament editorial header in renderWCGroupsEmpty
+  ✅ A514 — J1/brief-tiers: buildCompoundPrompt enforces named-tier sort + tiered word budget
+  ✅ A515 — SW_VERSION is a YYYY-MM-DD date with an optional revision letter
+  ✅ A516 — WC/filter-pill: Groups pill in buildFilters for all viewports
+  ✅ A517 — JQ v3/temporal: computeTemporalPrecision scores temporal stat anchoring
+  ✅ A518 — JQ v3/voice: computeVoiceConsistency removed (Dim 9 retired 2026-07-17)
+  ✅ A519 — JQ v3/matchup: computeMatchupDepth rewards secondary player/role-stat
+  ✅ A520 — WC card variant: buildWCBars function and CSS shipped
+  ✅ A521 — Score TBD fallback: .score-tbd CSS and wire in buildCardTimeDisplay
+  ✅ A522 — html scroll-behavior: no global smooth on html element
+  ✅ A523 — UserDO: getFieldUserId uses crypto.randomUUID with localStorage
+  ✅ A524 — UserDO: _userDoRelay is fire-and-forget (no await, keepalive:true)
+  ✅ A525 — UserDO: recordWatchOpen wired into openBottomSheet
+  ✅ A526 — UserDO: visibilitychange peak_missed hook present
+  ✅ A527 — WC Bracket: WC_R32_SLOTS constant with 16 matchups defined
+  ✅ A528 — WC Bracket: switchWCTab + renderWCConditionalBracket defined
+  ✅ A529 — WC Bracket: sub-tab DOM elements present in WC section
+  ✅ A530 — WC Projections: renderWCTournamentBracket defined and fetches /wc/projections
+  ✅ A531 — WC Projections: probability table CSS present
+  ✅ A532 — WC Projections: switchWCTab calls renderWCTournamentBracket (not conditional bracket)
+  ✅ A533 — WHOLE FIELD: #wf-toggle button in nav controls
+  ✅ A534 — WHOLE FIELD: initWFToggle IIFE defined
+  ✅ A535 — WHOLE FIELD: body.wf-mode CSS at 1200px
+  ✅ A536 — WHOLE FIELD: field_desktop_mode localStorage key
+  ✅ A537 — WC Bracket Tree: renderWCBracketTree function defined
+  ✅ A538 — WC Bracket Tree: WCT_R32_SLOTS constant defined
+  ✅ A539 — WC Bracket Tree: WCT_FLAGS emoji map defined
+  ✅ A540 — WC Bracket Tree: .wc-bracket-tree CSS defined
+  ✅ A541 — WC Bracket Tree: switchWCTab calls renderWCBracketTree at wide viewport
+  ✅ A542 — BracketDO WS: window._bracketWS singleton defined
+  ✅ A543 — BracketDO WS: ENDPOINT points to /wc/bracket/live
+  ✅ A544 — BracketDO WS: open() called in renderWCSection
+  ✅ A545 — BracketDO WS: close() called in toggleWCView on deactivate
+  ✅ A546 — BracketDO WS: bracket-live CSS class defined with animation
+  ✅ A547 — AmbientES: window._ambientES singleton defined
+  ✅ A548 — AmbientES: ENDPOINT points to /live/ambient
+  ✅ A549 — AmbientES: emitScoreEvent called on score event
+  ✅ A550 — AmbientES: emitScoreEvent called on final event
+  ✅ A551 — AmbientES: all_final dispatched to fieldEvents
+  ✅ A552 — AmbientES: velocity tracking via _sseScoreTs
+  ✅ A553 — AmbientES: computeLiveInterval does NOT reduce polling for SSE (espnScores writeback required first)
+  ✅ A554 — AmbientES: ensureGameSocket called proactively on live card render
+  ✅ A555 — AmbientES: espnScores writeback on score/lead_change event
+  ✅ A556 — AmbientES: _sseRenderTimer coalesces renderESPNScores calls
+  ✅ A557 — AmbientES: final event writes state post to espnScores
+  ✅ A558 — AmbientES: connected seed writes to espnScores if key exists
+  ✅ A559 — fetchWCStandings uses V2_RELAY_BASE not RELAY_BASE (Incident 12 fix)
+  ✅ A560 — D1 standings merge: _WC_NAME_FIX normalizes Czech Republic → Czechia
+  ✅ A561 — D1 standings merge: WC_TEAMS fallback for groups without D1 data
+  ✅ A562 — teamNick: _multiWordNicks includes WC national team overrides
+  ✅ A563 — WC section injection: _wcSectionInjected guard prevents duplicate FIFA sections
+  ✅ A564 — WC section injection: FIFA section inserted into allData.sports from V2 polling
+  ✅ A565 — WC filter pill: SPORT_CHIP_LABELS gives FIFA World Cup a short chip label
+  ✅ A566 — WC Tournament Brief card: _wcTournBrief marker + async fetch
+  ✅ A567 — WC Tournament Brief: fetches /wc/brief/tournament + /wc/bracket for USA path
+  ✅ A568 — Champion spot: Final as centerpiece with trophy, projected champion subtitle
+  ✅ A569 — buildWCMediaCards: hasWCGames flag + tournament brief card unshift
+  ✅ A570 — WC game brief consumption: dedup Set + final-state fetch + matchupNote inject
+  ✅ A571 — NBA post-game brief consumption: dedup Set + final-state fetch + matchupNote inject
+  ✅ A572 — NHL post-game brief consumption: dedup Set + final-state fetch + matchupNote inject
+  ✅ A573 — Live odds wp_update SSE handler: writeback to espnScores + field:wp_update dispatch
+  ✅ A574 — Live odds wp_update SSE listener registered on AmbientEventSource
+  ✅ A575 — Live WP bar: injection in renderESPNScores for live games with WP data
+  ✅ A576 — Live WP bar: comeback badge on peakCollapse > 15pp
+  ✅ A577 — Attention bar: field-attention-bar element + urgency chip rendering
+  ✅ A578 — Attention bar: populated from field:wp_update events + sorted by urgency
+  ✅ A579 — fieldNowET: Temporal-inspired DST-correct ET date/hour helper
+  ✅ A580 — fieldDatesToQuery: replaces hardcoded -4h offset in V2 poll dual-date logic
+  ✅ A581 — fetchV2AllScores uses fieldDatesToQuery (no hardcoded UTC offset)
+  ✅ A601 — iPad-9: 2026 U.S. Open venue locked + prompt hardened + cache key bumped
+  ✅ A600 — iPad-8: WNBA teams present in _multiWordNicks + _teamAbbr
+  ✅ A599 — iPad-7: _isModelRefusal filter wired into generateJournalismViaRelay + sport-specific exemplars
+  ✅ A613 — WC name fix: _WC_NAME_FIX + _wcFixTeamName normalize D1 names (Cape Verde Islands → Cape Verde) in standings + results
+  ✅ A638 — getCalendarContext NBA & NHL Finals branch gated by FINALS_SEASON_CONTEXT_EXPIRES
+  ✅ A637 — buildLifeStageContent live case skips "In progress · Xh Ym in" when eData.state === "post"
+  ✅ A636 — Vibe chip post label is "DEBRIEF"; AMNESTY/NIGHT OWL no longer rendered as chip labels
+  ✅ A639 — DEBRIEF chip onclick references toggleJournalismView so clicking opens the journalism tab
+  ✅ A646 — buildGolfPromptContext defined and does NOT reference strokes-gained (not in ESPN payload)
+  ✅ A649 — ESPN enriched loadPGASlate callback creates Golf section in allData.sports when missing
+  ✅ A651 — buildLinescoreContext emits explicit team-labelled output; buildScoreNarrativeContext flags wire-to-wire
+  ✅ A663 — _sseScoreTs stores typed events; getPulseChip emits 4 signal types; chip rendered on live cards
+  ✅ A664 — renderCascadeNarrative consumes bracket:updated delta and renders ripple lines on bracket tab
+  ✅ A692 — fetchNewspaper top-level async; GET /analytics/newspaper/{date} with 5s AbortSignal
+  ✅ A693 — renderNewspaper top-level; stashes bundle; assembles 7 sections; prepends #field-newspaper to #field-journalism-section
+  ✅ A693b — Streak Board reads record_streak_board (real win/loss), not streak_board (journalism quality)
+  ✅ A694 — getWhatYouMissed top-level; uses field_last_visit; structural notability only; caps at 5
+  ✅ A695 — bootNewspaper IIFE awaits fetchNewspaper and renders before fetchSchedule fires
+  ✅ A696 — .field-newspaper CSS + applyFieldPickBadge + renderAll re-tag hook + 11-viewport coverage
+  ✅ A665 — getLinkedWCGame + renderWCMiniCard + renderESPNScores hook for simultaneous WC kickoffs
+  ✅ A662 — Rule 76: no dead pgaData.event/tournament sub-object paths
+  ✅ A661 — saveGolfRoundFinal + _isGolfRoundComplete + boot wire after injectPGALeaderboard
+  ✅ A660 — afl key enabled in FIELD_V2_SOURCES so fetchV2AllScores polls AFL alongside other V2 sports
+  ✅ A659 — saveEspnFinal POSTs drama summary to /archive/drama with arc classification + downsampled samples
+  ✅ A658 — fetchUserState + visibilitychange re-fetch + USER CONTEXT gating
+  ✅ A657 — fetchCountryContext function + cache + edge-case map + Night Owl injection
+  ✅ A656 — computeCutLineProjection returns null pre-R2; injectPGALeaderboard renders projection/final/historical badge; prompt context emits cut line
+  ✅ A655 — computeGolfPackDensity computes field compression; injectPGALeaderboard renders chip; buildGolfPromptContext emits a line
+  ✅ A654 — WC card group pill has onclick → openWcGroup with stopPropagation + keyboard handler + data-group on group blocks
+  ✅ A653 — journalism + WC back pills are visible at desktop widths (no display:none in 1200px+ media)
+  ✅ A652 — mergedStandings aggregates D1 rows that share a normalized team name (Czech Republic + Czechia → one Czechia row)
+  ✅ A650 — loadPGASlate consumes canonical /v2/golf/enriched shape with no band-aids; derived metrics in standalone computeGolfDerivedMetrics
+  ✅ A648 — fetchGameBriefOnDemand golf path reads window._pgaDataCache through buildGolfPromptContext
+  ✅ A647 — injectPGALeaderboard(pgaData) defined and emits .pga-leaderboard-block alongside .golf-leaderboard
+  ✅ A645 — renderPGALeaderboard(data) and async loadPGASlate() defined; both branches present
+  ✅ A644 — V2_LEAGUES registers pga with { sport:"golf", league:"pga", label:"PGA TOUR", espnSource:true }
+  ✅ A641 — desktop-chrome-audit.yml D1+D3 matrix job has continue-on-error:true (viewport flake mitigation)
+  ✅ A642 — desktop-safari-audit.yml D1+D3 matrix job has continue-on-error:true (viewport flake mitigation)
+  ✅ A640 — DEBRIEF chip renders for every post-state game; no _gameBriefCache render-gate; scroll degrades to journalism section root
+  ✅ A633 — J2 series preview: _archiveBrief({briefType:'series_preview',...}) wired after sessionStorage.setItem
+  ✅ A632 — _archiveBrief({briefType,sport,gameId,briefText,qualityScore,model}) helper defined at module scope
+  ✅ A631 — Companion Quality panel: prose-score denominator is /300 (was /180); /110 absent
+  ✅ A630 — Journalism-mode hide list gated inside @media(max-width:1199px); desktop schedule co-resides
+  ✅ A618 — Upset Archaeology: renderUpsets + loadUpsets wired into Journal tab
+  ✅ A619 — Market Consensus Tracker: computeMarketConsensus + Market Watch label render
+  ✅ A620 — Brief Corpus: fhp-brief-quality row + loadBriefQualityRow with 7-day trend
+  ✅ A621 — Crew Tracker: .crew-chip class + g.crew render in card-right
+  ✅ A615 — Archive Timeline: renderArchiveTimeline + loadArchiveTimeline wired into Journal tab
+  ✅ A616 — Broadcast Archaeology: buildBroadcastSummary + renderBroadcastArchaeology in #streaming-section
+  ✅ A617 — Schedule Conflict Map: findConflicts + renderConflictChip wired into renderAll
+  ✅ A614 — Brief archive: archiveBrief() fire-and-forget helper wired to brief call sites
+  ✅ A612 — Desktop layout fix: WC tab + journalism own viewport at >=1200px, ambient panel responds to ESSENTIALS/WHOLE FIELD toggle
+  ✅ A611 — Archive D1: enrichChampionshipFromArchive wraps champCtx with path-to-finals; wired into J2 + card-tap + static Night Owl + Claude Night Owl
+  ✅ A610 — Archive D1: fetchSeriesArchive + fetchLastMeeting + fetchArchiveDate scaffolded behind ARCHIVE_RELAY_READY flag
+  ✅ A609 — Cross-engine viewport test infrastructure: iOS Safari + Android Chrome Appium suites
+  ✅ A608 — CC-CMD-2026-06-15 Task 3: championship context wired into Night Owl path (static + Claude)
+  ✅ A607 — Score overlay L1+L2: explicit null-score skip + allData.sports fallback + start_time guard
+  ✅ A606 — Score overlay: pre-existing _scoresNull merge guard in V2 write path
+  ✅ A605 — CHAMPIONSHIP-BRIEF: buildChampionshipContext wired into fetchSeriesPreviewFromClaude (J2)
+  ✅ A604 — CHAMPIONSHIP-BRIEF: buildChampionshipContext + FRANCHISE_LAST_TITLE + prompt injection
+  ✅ A603 — iPad-20: buildTodaySchedule pushes WC/FrenchOpen/AFLFinals via maybePush*
+  ✅ A602 — CC-CMD-2026-07-20-solid-2: renderAmbientPanel mounts a persistent Solid island instead of replacing .ambient-scroll-inner via innerHTML (STANDARDS Rule 24)
+  ✅ A602b — CC-CMD-2026-07-21-ambient-skeleton-overlap: .ambient-skeleton explicitly removed inside _solidMounted block (Rule 89 RENDER-CHROME-A)
+  ✅ A598 — iPad-18: .ambient-scroll-inner is position:absolute with all insets pinned; #ambient-panel is the fixed shell
+  ✅ A597 — iPad-5: hover styles gated behind (hover: hover) — single-tap on iPad
+  ✅ A596 — iPad-4: nav-link 44px tap floor on iPad
+  ✅ A595 — iPad-3: contain:layout + overflow-anchor on .games-list and .game-card
+  ✅ A594 — iPad-2: _expandedCards Set + _restoreCardExpandState() hooked into renderAll
+  ✅ A593 — iPad-1 reverted: _openGameSheetTablet preserved, routing disabled
+  ✅ A592 — V12: typography role tokens (--type-verdict/headline/data/label/chip/context)
+  ✅ A591 — V11: motion + opacity semantic tokens defined in :root
+  ✅ A590 — V10: drama / access / angle / card-highlight tokens defined in :root
+  ✅ A589 — V9: --caution token defined in :root (spec line 160)
+  ✅ A588 — V8: 3-col game grid at min-width:1440px (was 1800px)
+  ✅ A587 — V7: 44px min-height on .filter-btn / .date-nav-btn / .share-btn / .watch-btn at mobile
+  ✅ A586 — V6: --sport-* tokens defined and SPORT_COLORS reads them
+  ✅ A585 — V5: card-brief-inline-text MID tier — 2-line clamp at 414-819 + tier gating
+  ✅ A584 — V4: card-tier-{featured,standard,compact} classes scaffolded on .game-card
+  ✅ A583 — V3 reverted: bottom-sheet restored on iPad (ambient panel injection pending)
+  ✅ A582 — V2: explicit P2 / T1 portrait / T2 landscape breakpoint sentinels
+  ✅ A700 — CLAUDE.md contains PRIME DIRECTIVE (Rule 77 elevated)
+  ✅ A701 — CLAUDE.md references Rules 1-79 (governance completeness)
+  ✅ A702 — CLAUDE.md contains all 11 governance codes from Rules 69-79
+  ✅ A703 — STANDARDS.md contains Rule 72-79 section headers
+  ✅ A704 — HANDOFF.md exists and contains required fields
+  ✅ A705 — CLAUDE.md DO NOT INVENT and DO NOT ASSUME present
+  ✅ A706 — Rule 63: saveEspnFinal is defined AND called
+  ✅ A707 — Rule 63: saveGolfRoundFinal is defined AND called
+  ✅ A708 — Rule 63: fetchCountryContext is defined AND called
+  ✅ A709 — Rule 63: fetchUserState is defined AND called
+  ✅ A710 — Rule 63: computeGolfPackDensity is defined AND called
+  ✅ A711 — Rule 63: hydrateMissedRecaps is defined AND called
+  ✅ A712 — Rule 78: no direct client fetch to api-sports.io (must go through relay)
+  ✅ A713 — Rule 78: no direct client fetch to api.the-odds-api.com (must go through relay)
+  ✅ A714 — Rule 60: no FIELD_NAME_MAP or fieldMap remapping objects
+  ✅ A715 — Rule 76: _gameSport centralizer defined and no raw sport fallback chains remain
+  ✅ A716 — WC named states: advancementState() defined
+  ✅ A717 — WC named states: wc-proj-state CSS class defined
+  ✅ A718 — WC named states: R32 column uses stateLabel not pct
+  ✅ A719 — WC TRAP chip: wc-trap-chip CSS defined
+  ✅ A720 — WC elimination traps: /wc/elimination-traps fetched in renderWCTournamentBracket
+  ✅ A721 — JQ game context: generateJournalismViaRelay sends opts.game
+  ✅ A722 — JQ game context: Night Owl passes topGame to relay
+  ✅ A723 — WC MD3: _wcScenariosCache pre-populated outside renderWCGroups
+  ✅ A724 — WC MD3: night owl uses _pAdv threshold instead of pure alwaysEliminated
+  ✅ A725 — WC MD3: night owl emits P(advance) % label for mid-range teams
+  ✅ A726 — permutations: WC_DRAW_AVG_LAMBDA = 1.1 defined
+  ✅ A727 — permutations: draw branch uses ?? fallback not : 0
+  ✅ A728 — permutations: wcPoissonSample defined
+  ✅ A729 — permutations: FP accumulated in wcApplyOutcome when rand provided
+  ✅ A730 — permutations: wcSortThirdPlaceAcrossGroups uses 5 criteria
+  ✅ A731 — permutations: wcSampleScenario passes rand to wcApplyOutcome
+  ✅ A732 — WC matchup: client POSTs matchupNote to /wc/matchup/cache on schedule load
+  ✅ A733 — night owl: WC sport strings added to soccer isFinalPeriod check
+  ✅ A734 — night owl: preGameScore fallback in topGame sort
+  ✅ A735 — WC debrief: renderWCBracketImpact function defined
+  ✅ A736 — WC debrief: bracket-replay endpoint called with triggered_by key
+  ✅ A737 — WC debrief: CSS class wc-bracket-impact-card present
+  ✅ A738 — applyMainHTML preserves #field-newspaper: save+remove+prepend pattern present
+  ✅ A739 — win probability chip uses 0-1 scale threshold (not 0-100)
+  ✅ A_BSD_7 — bsdEventId in mapV2ToESPN return object
+  ✅ A_BSD_8 — bsd:ball SSE listener in _connect()
+  ✅ A_BSD_9 — Stats tab Today's Games renders bsd-pitch container gated on bsdEventId (relocated from bottom sheet per CC-CMD-2026-07-19-bottom-sheet-stats-reconciliation)
+  ✅ A_BSD_10 — Stats tab Today's Games fetches /bsd/r2/read with a sport-parameterized key and feeds _bsdRepaint (relocated from bottom sheet per CC-CMD-2026-07-19-bottom-sheet-stats-reconciliation)
+  ✅ A_BSD_11 — the ball is read from the relay's nested coords, a frame without a point keeps the last one, and the dot has a measured age bound (CC-CMD-2026-10-28-bsd-pitch-renderer-fields)
+  ✅ A_BSD_12 — a bsd frame for another match is ignored (AmbientDO fans every subscribed match out to every client)
+  ✅ A_BSD_13 — the CI probe's hook exposes the real _bsdActivate and nothing else
+  ✅ A_BSD_14 — shots are placed from pos + home with the contract's sharedPitch transform (home rotated, away as sent), never from a bare x/y/team (CC-CMD-2026-10-28-bsd-pitch-renderer-fields Task 2)
+  ✅ A_BSD_15 — the ball and the shots are mapped INTO the inset pitch rectangle by one helper, and the lines are drawn from the same constant (CC-CMD-2026-10-29-bsd-pitch-inset)
+  ✅ A_DEV_1 — _isFieldDevMode helper defined (?dev=1 or field_dev localStorage)
+  ✅ A_DEV_2 — BRIEF QUALITY block gated on _isFieldDevMode()
+  ✅ A_DEV_3 — long-press on .np-stars-glyphs toggles field_dev + reloads
+  ✅ A_BR_1 — brief always-render: initFIELDBrief receives full sports[], not filtered subset
+  ✅ A_BR_5 — brief shown regardless of activeFilter: activeFilter gate removed at L28864
+  ✅ A_BR_2 — brief cache key TZ-invariant: fieldBriefCacheKey uses FIELD_TZ not localTz
+  ✅ A_BR_3 — journalismCallsToday uses ET key: fieldDateKey not toISOString
+  ✅ A_BR_4 — J3 brief bypasses compound backoff: no _compoundRetryAfter in fetchFIELDBriefFromClaude ceiling
+  ✅ A-TOURN-1 — scripts/seed-mls-tournaments-2026.py exists and non-empty
+  ✅ A-TOURN-2 — .github/workflows/mls-tournaments-seed.yml exists with daily schedule
+  ✅ A-TOURN-3 — get_tournament_competitions() discovers competitions generically (no hardcoded comp-ID allowlist), CC-CMD-2026-07-15-mls-tournament-refresh
+  ✅ A-TOURN-4 — tournament script does not set source_id in /archive/game payload
+  ✅ A-ROUND-1 — buildRoundBadge defined and wired into card template
+  ✅ A-ROUND-2 — aggregate score line gated on game.series.homeAggregate + leg !== 1
+  ✅ A_CARD_BRIEF_LINE_1 — buildLiveCardLine defined
+  ✅ A_CARD_BRIEF_LINE_2 — _gameBriefCache read in card template
+  ✅ A_CARD_BRIEF_LINE_3 — game-lines batch pre-population present
+  ✅ A_CARD_BRIEF_LINE_4 — scheduleRenderAll in fetchGameBriefOnDemand.then
+  ✅ A-CIRCADIAN-1 — isGameOver function exists
+  ✅ A-CIRCADIAN-2 — getCardCircadian function exists
+  ✅ A-CIRCADIAN-3 — getCardCircadian treats both 'live' and 'in' as PRIME for WC26/V2 (v2.1 fix — the client normalizes relay 'live' to 'in' before card-render code ever sees it, confirmed via mapV2ToESPN)
+  ✅ A-CIRCADIAN-4 — getCardCircadian pre state maps to PREVIEW (WC26/V2)
+  ✅ A-CIRCADIAN-5 — getCardCircadian handles MLB (game.status, not game.state — v2.2 cross-sport fix)
+  ✅ A-CIRCADIAN-6 — getCardCircadian handles AFL (game._aflComplete numeric 0-100 — v2.2 cross-sport fix)
+  ✅ A-CIRCADIAN-7 — getCardCircadian degrades to LATE for unrecognized shapes (CFL/Golf — no invented field guessing)
+  ✅ A-CIRCADIAN-8 — isGameOver handles MLB status and AFL _aflComplete terminal values (v2.2)
+  ✅ A-CIRCADIAN-9 — getNewspaperVoice function exists
+  ✅ A-CIRCADIAN-10 — renderESPNScores refreshes circadian classification on live-score updates (v2.3, generalized via the card-attribute sync registry in the CC-CMD-2026-07-04-card-attribute-sync-registry pass)
+  ✅ A-CARDSYNC-1 — syncCardAttributes function exists
+  ✅ A-CARDSYNC-2 — CARD_ATTRIBUTE_SYNC registry exists and is non-empty
+  ✅ A-CARDSYNC-3 — circadian is registered in CARD_ATTRIBUTE_SYNC
+  ✅ A-MLBSTATUS-1 — refreshMLBStatus function exists
+  ✅ A-MLBSTATUS-2 — MLB status poll is initialized
+  ✅ A-MLBSTATUS-3 — refreshMLBStatus does NOT trigger a full re-render (targeted patch only, matches its own design intent)
+  ✅ A-PHASE2-1 — applyMainHTML has card-level DOM reconciliation logic
+  ✅ A-PHASE2-2 — reconciliation compares OUTPUT html, not a hand-picked input field list
+  ✅ A-PHASE2-3 — reconciliation failure path is defensive and does not block rendering
+  ✅ A-PHASE2-4 — per-card string cache exists
+  ✅ A-PHASE2-5 — renderAll clears the cache on every direct (non-scheduled) call — the single centralized invalidation point this design relies on for safety against MY_TEAMS/activeFilter/viewport changes
+  ✅ A-PHASE2-6 — scheduleRenderAll is the ONLY call site passing true (cache-preserving) — every other call site must default to full-clear
+  ✅ A-CIRCVIS-1 — circadian PRIME has visual accent treatment
+  ✅ A-CIRCVIS-2 — circadian PREVIEW has visual accent treatment
+  ✅ A-CIRCVIS-3 — circadian NIGHT has visual accent treatment
+  ✅ A-CIRCVIS-4 — circadian accent rules are placed AFTER espn-live/espn-final in source order (cascade-order regression guard)
+  ✅ A-SOCCERDRAMA-1 — soccer dramaScoreLive has an extra-time bonus tier, threshold verified against a real WC26 knockout extra-time game
+  ✅ A-SOCCERDRAMA-2 — soccer dramaScoreLive branch also matches the real WC26 sport string ("FIFA World Cup 2026"), not just generic soccer leagues
+  ✅ A-SOCCERDRAMA-3 — fetchSoccerHistoricalStates interpolates quiet stretches, preserving real event data points unchanged
+  ✅ A-SOCCERDRAMA-4 — soccer upset-factor bonus exists and is conditional on the underdog actually competing now, not a flat pre-game bonus
+  ✅ A-SOCCERDRAMA-5 — FIFA rank fetch/cache exists and threads homeRank/awayRank into eData at all three real dramaScoreLive call sites
+  ✅ A-NPWIPE-1 — renderAll empty-filter branch preserves the newspaper via applyMainHTML
+  ✅ A-NPWIPE-2 — no remaining direct main.innerHTML bypasses in goToDate — all route through applyMainHTML
+  ✅ A-NPWIPE-3 — renderAll's second empty-check (post-render) also preserves the newspaper via applyMainHTML
+  ✅ A-SWUPDATE-1 — service worker registration actively checks for updates on visibilitychange, not just the browser's own background cycle
+  ✅ A-NPVOICE-1 — getNewspaperVoice counts LATE games
+  ✅ A-NPVOICE-2 — an all-LATE slate (no live/finals/upcoming) resolves to recap, not the morning show-everything default
+  ✅ A-NPLATE-1 — newspaper prefers bundle.late over morning_report without duplicating content
+  ✅ A-NPLATE-2 — no separate np-late section was added
+  ✅ A-CIRCSORT-1 — circadian card sort rank map exists with the spec-correct tier order
+  ✅ A-CIRCSORT-2 — games are sorted by circadian tier before the per-card render map
+  ✅ A-CFLWIRE-1 — loadCFLScoreboard fetches the real live relay endpoint
+  ✅ A-CFLWIRE-2 — buildCFLStaticFallback exists as a fallback-only path
+  ✅ A-CFLWIRE-3 — single push-gate prevents live+fallback from ever coexisting
+  ✅ A-CFLWIRE-4 — no synchronous top-level CFL section push remains in buildTodaySchedule
+  ✅ A-PICKEM-1 — pick widget is gated to circadian PREVIEW state inside the pick-em surface, and the old card call site is gone
+  ✅ A-PICKEM-2 — pick_made fires via the existing _userDoRelay helper, no new fetch call
+  ✅ A-PICKEM-3 — pick_resolved sends only wasCorrect, never a client-computed probability
+  ✅ A-PICKEM-4 — resolution is hooked into the existing saveEspnFinal() completion point
+  ✅ A-PICKEM-5 — reveal displays the server-echoed probabilityLabel verbatim, not renamed
+  ✅ A-PICKEM-6 — zero streak/consecutive-day/current-run UI in the pick-em feature itself
+  ✅ A-PICKEMSURF-1 — togglePickEmView/renderPickEmSection exist, matching the existing mode pattern
+  ✅ A-PICKEMSURF-2 — pickem-nav-link and pickem-section exist in the markup
+  ✅ A-PICKEMSURF-3 — 3-way mutual exclusion: both existing modes dismiss pickem-mode too
+  ✅ A-PICKEMSURF-4 — _resolvePickIfExists internal logic untouched; makePick/buildPickWidgetHTML updated only for cross-session-stable keying
+  ✅ A-NAVCONSOLIDATE-1 — one shared attachNavLinkOnce() helper exists and all four nav-links use it
+  ✅ A-NAVCONSOLIDATE-2 — no raw addEventListener('click' left on any of the four nav-link ids
+  ✅ A-NAVCONSOLIDATE-3 — wc-mode uses the same safe #upper-slots hide-pattern pickem-mode already verified
+  ✅ A-NAVCONSOLIDATE-4 — journalism-mode's #upper-slots hide stays scoped to its mobile-only media query (unchanged, confirmed not broken)
+  ✅ A-CFLLIVEPOLL-1 — CFL refresh step exists inside the existing initNightOwlPoll() tick, no new timer added
+  ✅ A-CFLLIVEPOLL-2 — self-gating guard present, scoped to CFL games not yet post
+  ✅ A-GAPFIX-1 — zero eData.status reads remain (all renamed to eData.state)
+  ✅ A-GAPFIX-2 — isLateCloseGame call passes real eData, not a re-passed sport string
+  ✅ A-GAPFIX-4 — [SERIES CONTEXT] Night Owl injection exists with 3-way backward-compat key lookup
+  ✅ A-ENQUEUECTX-1 — night-owl enqueue sends home/homeScore/awayScore/matchupNote
+  ✅ A-ENQUEUECTX-2 — scouts-pick enqueue sends home/away/matchupNote, correctly omits score fields
+  ✅ A-ENQUEUECTX-3 — finals-desk enqueue sends home/homeScore/awayScore/matchupNote
+  ✅ A-NIGHTSTARS-1 — _bundleFinalizedAt has the UTC-parse fix and both safety guards
+  ✅ A-SPORTLABEL-1 — _sportLabelMatches extracted and _bundleFinalizedAt genuinely calls it
+  ✅ A-PICKEMFIX-1 — Pick'em stats section reads the correctly-nested picks field and the fixed hasStats gate
+  ✅ A-PICKEMFIX-2 — Pick'em cumulative accuracy renders as a whole-percent, not the old truncating Math.round bug
+  ✅ A-PICKEMFIX-3 — Pick'em per-pick resolved probability renders on a 0-100 scale, not the raw 0-1 fraction
+  ✅ A-JQSCALE-1 — getQualityTarget uses the current 300-point scale, stale /180 genuinely gone
+  ✅ A-LEADCEIL-1 — buildScoreNarrativeContext clamps maxHomeLead/maxAwayLead to the mathematically possible ceiling
+  ✅ A-SNAPREPAIR-1 — recordScoreSnapshot self-heals a non-monotonic prior snapshot instead of rejecting the new one
+  ✅ A-PROMPTSEP-1 — Night Owl queue prompt (the exact reported-bug site) structurally separates GAME DATA from Rules
+  ✅ A-PROMPTLEAK-1 — stripPromptLeaks' "Rules:" signature is narrowed to require a trailing number, not a bare match
+  ✅ A-RANKEDSLOT-1 — updateRankedSlots only swaps a challenger in once it clears marginThreshold, not on any priority edge
+  ✅ A-CARDCLAIM-1 — claimCardRegion favors the incumbent on an exact-priority tie and releases the region once ttlMs elapses
+  ✅ A-OTWSIG-1 — field:otw_changed_significant gates on streak, tier improvement, AND cooldown together, not any one alone
+  ✅ A-ALLFINALENV-1 — both field:all_final dispatch sites use the PM-27 envelope (target: 'slate'), not the old flat shape
+  ✅ A-REALID-1 — findEspnEntry tries real external-ID equality first when game._gameId is set, before falling back to fuzzy matching
+  ✅ A-REALIDCOLLISION-1 — _resolveRealGameId requires exactly one fuzzy candidate before caching a real ID, declining on ambiguity
+  ✅ A-WCADVPROB-1 — fetchWCLiveGames resolves the real FIELD game by matching BOTH home and away, then re-verifies via findEspnEntry before mutating the cache
+  ✅ A-SAVEESPNGUARD-1 — saveEspnFinal rejects an eData that does not match the game, except the CFL same-object case
+  ✅ A-ESPNDISPLAYSWEEP-1 — updatePinWidget and renderHalftimeSwitch resolve live data via findEspnEntry, not an unguarded inline scan
+  ✅ A-ANTIFAB-1 — FIELD_PROSE_STYLE (shared by every brief type) bans inventing facts not present in the supplied context
+  ✅ A-REASONTAGS-1 — getGameReasonTags pushes user_team and _gameImportance before any live-state signal, in fixed priority order
+  ✅ A-REASONTAGSEXT-1 — getGameReasonTags' rivalry/national_tv/weather_extreme signals are placed after _gameImportance and before the live-tier block
+  ✅ A-RENDERGATE-SKIP-1 — scheduleRenderAll skips renderAll(true) when the signature is unchanged since the last structural render
+  ✅ A-RENDERGATE-REBUILD-1 — the render signature embeds the full per-game list (via _fieldGameRenderPayload) plus date/filter, so any structural change produces a different string
+  ✅ A-RENDERGATE-PICKEM-1 — a pick being made or resolved, with no other game field different, changes the render signature (the exact bug the gate was built to fix)
+  ✅ A-RENDERGATE-NATBUNDLE-1 — nationalBundle and weatherExtreme are both present in the per-game signature payload
+  ✅ A740 — fieldOperation()/FIELD_OPERATIONS/classifyFieldError() exist
+  ✅ A741 — fieldOperation real-pilot: recordSuccess has a real body, all 3 compound-editorial phases record via a shared operationId
+  ✅ A742 — HRD round 1 renders as a pool leaderboard (top-4-advance, distance tiebreak), not head-to-head matchups
+  ✅ A743 — HRD hasLiveData requires real evidence of activity (state!=="Preview" or a started/complete slot), not just matchup-array presence
+  ✅ A744 — HRD verified final result (Walker def. Schwarber, 12-11) wired into journalism context as the fallback when live tracking is unavailable
+  ✅ A-FTO-1 — FEATURED_TIER_OVERFLOW_THRESHOLD exists and is a real number between low-volume and CFB real volume
+  ✅ A-FTO-2 — isFeaturedTierGame() checks all three promotion signals (rank, MY_TEAMS, Scout's Pick)
+  ✅ A-FTO-2b — tier-game.js reads MY_TEAMS as a parameter, never as a global
+  ✅ A-FTO-3 — renderAll() split is inert below threshold AND when nothing qualifies
+  ✅ A-FTO-4 — buildOverflowStrip() reuses the existing bottom sheet (data-open), not a new detail UI
+  ✅ A-FTO-5 — buildRankBadge() reuses the existing small-chip badge pattern, distinct field names from FIFA homeRank/awayRank
+  ✅ A-CFBI-1 — injectV2SportSection() is generic (sportKey/sectionLabel params), mirrors the real WC26 injection pattern
+  ✅ A-CFBI-2 — CFB wired via the generic injector, gated on FIELD_V2_SOURCES.cfb, ready for CBB without rebuilding
+  ✅ A-CFBI-3 — mapV2ToESPN threads homeCuratedRank/awayCuratedRank from the relay FieldGame shape
+  ✅ A-WNBASC-1 — WNBA wired via the existing generic injectV2SportSection, gated on FIELD_V2_SOURCES.wnba
+  ✅ A-WNBASC-2 — the stale hardcoded wnbaGames array is untouched (this dispatch adds a new path, does not remove or alter the old one)
+  ✅ A-NHLNBA-1 — NHL wired via the generic injector with the label map's label
+  ✅ A-NHLNBA-2 — NBA wired via the generic injector with the label map's label
+  ✅ A-NHLNBA-3 — both calls sit inside fetchV2AllScores, BEFORE the render guard
+  ✅ A-NHLNBA-4 — injectV2SportSection stays off other dates' slates and puts no day filter on the polled games
+  ✅ A-NHLNBA-5 — the NBA brief lands on the section that holds the game, not the first /NBA/i match (WNBA)
+  ✅ A-CARDBADGE-1 — importance-badge condition uses isPlayoffGame(g), not raw g._gameImportance (BUG-09 fix)
+  ✅ A-CARDBADGE-2 — narrative-line fallback stays consistent with isPlayoffGame(g) too (avoids re-introducing a crowded card)
+  ✅ A-CARDBADGE-3 — stat-of-day badge wired into the primary card template, suppressed for Scout's Pick games
+  ✅ A-LASTMEETING-1 — fetchLastMeeting wired into the bottom sheet, real (teamA,teamB)->(home,away) call shape
+  ✅ A-LASTMEETING-2 — no-prior-meeting and null-score cases correctly omit the section, never render blank/undefined scores
+  ✅ A-GOLFRANK-1 — fetchSlashGolfRankings wired into the real prefetch flow, reuses its own existing 7-day cache (no duplicate fetch/cache logic)
+  ✅ A-GOLFRANK-2 — findLeaderWorldRank only annotates a top-50 OWGR leader, field-name-tolerant, never crashes on missing data
+  ✅ A-DROPSOCKET-1 — dropGameSocket wired at the real teardown point (the same per-card loop that opens sockets via ensureGameSocket, on isFinal)
+  ✅ A-DROPSOCKET-2 — wsOpened flag is cleared on teardown, preventing a stale flag from blocking a legitimate future re-open
+  ✅ A-PREDICTHOUR-1 — registerAnticipatoryPrefetch calls predictNextOpenHour() and computes a real minInterval from it
+  ✅ A-PREDICTHOUR-2 — insufficient-history case still degrades gracefully to the original flat 24h minInterval
+  ✅ A-GROUPGEN-1 — renderWCGroups accepts opts (groups, advancementText, targetId), all defaulting to WC26's own current values
+  ✅ A-GROUPGEN-2 — the groups param threads into _wcComputeAllScenarios, not just the surface iteration (avoids a hidden still-hardcoded-12 assumption underneath)
+  ✅ A-GROUPGEN-3 — buildRound (the separate 32-team knockout bracket-tree function, not group-stage rendering) is untouched -- correctly out of this dispatch's 3-parameter scope
+  ✅ A-NHLDRIFT-1 — the bare, undeclared `sport` ReferenceError in renderESPNScores is fixed (both occurrences), falling back to sec.sport/game._sport like the rest of the function
+  ✅ A-NHLDRIFT-2 — trackNHLPenaltyTransitions is wired into the real per-card ESPN update loop, NHL-only, live-only, gated on real situation data
+  ✅ A-BDLFORM-1 — fetchBDLRecentForm's header comment no longer makes the two false "Used in" claims
+  ✅ A-BDLFORM-2 — fetchBDLRecentForm is genuinely prefetched (same real player names already extracted for [SEASON STATS]) and surfaced as a real, distinct [RECENT FORM] compound-prompt tag
+  ✅ A-DISPOSAL-1 — the 7 confirmed never-adopted/superseded utilities are genuinely removed, not just left as dead code
+  ✅ GAME-THREAD-1 — _getThreadToken defined, reads/writes field_thread_token_v1 in localStorage
+  ✅ GAME-THREAD-2 — GameSocket has onThreadNote and onThreadCatchup callbacks and sendThreadNote method
+  ✅ GAME-THREAD-3 — thread-note, thread-input CSS classes defined
+  ✅ GAME-THREAD-4 — toggleThreadDrawer and _threadSend handlers defined; the Thread button is on PRIME-circadian cards and its section is built for the game detail sheet
+  ✅ GAME-THREAD-5 — the thread lives in the game detail sheet: openBottomSheet renders and wires its Thread section, and the card carries no inline thread input
+  ✅ GAME-THREAD-6 — closing the sheet blurs a control inside it and releases the thread socket; the socket is dropped through dropGameSocket
+  ✅ GAME-THREAD-7 — the sheet's initial focus skips disabled controls and the thread section, and does not move focus that is already inside the sheet
+  ✅ GAME-THREAD-8 — a touch inside the thread's scrolling note list is the list's: the sheet swipe does not engage and pull-to-refresh ignores touches in the sheet
+  ✅ GAME-PILL-1 — one predicate decides when a live NBA card's top-right pill owns score, period and clock: NBA, live, a score present; renderESPNScores asks it once
+  ✅ GAME-PILL-2 — buildSafeScoreWrap drops the score row only in the Layer-1 narrative render when the pill owns the score; the Layer-4 fallback keeps its own score-block
+  ✅ GAME-PILL-3 — the pill carries the canonical period label (OT, not Q5) and the clock in its own aria-hidden span, outside the flash key; the span reserves 5 characters
+  ✅ GAME-PILL-4 — the live drama line does not repeat the period and clock when the pill owns them (same predicate, same classifySport inputs)
+  ✅ A-DRAMA-GATEWAY-1 — getDramaGateway exists as a function definition
+  ✅ A-DRAMA-GATEWAY-2 — getDramaGateway returns mode:observation for live/pre and mode:score for post (all 8 named states present)
+  ✅ A-DRAMA-GATEWAY-3 — getDramaGateway is wired into injectDramaBadges and renderOneToWatch (both proof-of-concept sites)
+  ✅ A-DRAMA-GATEWAY-4 — getDramaGateway pre-game branch uses isMarqueeBroadcast and isScoutsPick, no dramaScoreLive in pre/live paths
+  ✅ A-DISPOSAL-2 — injectNBARegression correctly left as-is: a real, self-documented manual-injection mechanism, not dead code needing an automated wire
+  ✅ A-BRIEFSPORT-1 — archiveBrief from the EPL match card sends the game's real competition, never a hardcoded EPL literal
+  ✅ A-BRIEFSPORT-2 — night_owl archiveBrief sends topGame.league, never inferSport display output via _sport
+  ✅ A-BRIEFID-1 — archiveBrief call sites use _briefGameId, never the gNN render ordinal
+  ✅ A-TENNIS-1 — a Tennis section comes from the live feed, not only a date window
+  ✅ A-TENNIS-2 — fetchTennisLive is actually merged into the render path
+  ✅ A-TRACE-1 — renderAll records what it saw and what each section produced
+  ✅ A-TRACE-2 — the trace carries the filters and all three section counts
+  ✅ A-TRACE-3 — all three of renderAll's exits stamp the trace, and the stamp says which one
+  ✅ A-TRACE-4 — the trace carries the model's section list alongside the rendered one
+  ✅ A-TENNIS-14 — readRows names WHICH absence it found, not just that there was one
+  ✅ A-TENNIS-15 — the boundary counts reach an UNGATED global the headless probe can read
+  ✅ A-TENNIS-3 — completed sets are sliced by the set summary, never the whole array
+  ✅ A-TENNIS-5 — the set score goes in leaderNote, the only chip that branch renders
+  ✅ A-TENNIS-6 — the opponent is inside home, since away is discarded for individual sports
+  ✅ A-TENNIS-7 — tennis is limited to majors, team cups and the ATP/WTA tour
+  ✅ A-TENNIS-8 — an unrecognised tier is dropped, never defaulted in
+  ✅ A-TENNIS-9 — the filter runs before the mapping, not after
+  ✅ A-TENNIS-10 — the day card is fetched, not only what is live right now
+  ✅ A-TENNIS-11 — the live row wins a collision, so an in-progress match keeps its sets
+  ✅ A-TENNIS-12 — a not-yet-started match is pre, never in
+  ✅ A-TENNIS-4 — the ATP injector cannot overwrite a BSD-sourced scoreline
+  ✅ A-TDRAW-1 — the draw comes from the relay route that joins the edges
+  ✅ A-TDRAW-2 — the column count comes from the response, never a constant
+  ✅ A-TDRAW-3 — player names are escaped by a helper that is actually in scope
+  ✅ A-TDRAW-4 — below 1180px the tree is REPLACED, not merely hidden
+  ✅ A-TDRAW-5 — the ranking is labelled as a ranking, never as a seed
+  ✅ A-TDRAW-6 — doubles and junior draws are excluded from the pick
+  ✅ A-TDRAW-7 — the tournament is derived from the day card, never hardcoded
+  ✅ A-TDRAW-8 — every other mode dismisses tennis-mode
+  ✅ A-TDRAW-9 — the relay refusing a draw is shown as a refusal, not as emptiness
+  ✅ A-TDRAW-10 — an off-canonical round is stated on the page, not only in the response
+  ✅ A-TDRAW-11 — the Draw tab is hidden until there is a draw to show
+  ✅ A-TDRAW-19 — the scoreline is read winner-first, not p1-first
+  ✅ A-TDRAW-20 — the tiebreak prints the LOSER of the breaker, as a draw sheet does
+  ✅ A-TDRAW-21 — the narrow-viewport list carries the score too
+  ✅ A-TENNIS-13 — the hardcoded Italian Open window is gone
+  ✅ A-TDRAW-19 — the tennis rounds are top-aligned, and only the tennis ones
+  ✅ A-TDRAW-20 — the tennis grid starts its columns at the top
+  ✅ A-TDRAW-16 — a named team event or season final is rankable by default, and the name map holds preferences, not admission
+  ✅ A-TDRAW-17 — a tournament is offered only if a row on the card is a main-draw match, and no competition is excluded by name
+  ✅ A-TDRAW-18 — an empty `rounds` on a 200 is reported as what the relay served, never as "played as ties"
+  ✅ A-TDRAW-23 — every declaration the relay replay reads out of the page is top-level in the source (checked 8 of 8 names: the six the replay is written against plus the two consts they reference)
+  ✅ A-TDRAW-22/A1 — a card of only WTA Finals round-robin rows (blank round_name) offers no draw
+  ✅ A-TDRAW-22/A2 — round-robin rows never outrank a real draw: WTA Finals blanks beside a WTA 250 Round of 32 pick the 250
+  ✅ A-TDRAW-22/A3 — an ATP Finals semifinal day is offered
+  ✅ A-TDRAW-22/B — a Davis Cup quarterfinal day is offered, with no list naming the Davis Cup
+  ✅ A-TDRAW-22/B2 — Davis Cup qualification and blank-round rows are not a draw
+  ✅ A-TDRAW-22/D — BJK Cup Group I rubbers (blank round_name) stay out with no list naming them
+  ✅ A-TDRAW-22/E — a slam qualifying week (Qualification Round 1) is not a draw yet
+  ✅ A-TDRAW-22/F — a slam main-draw day (Round of 128) is offered
+  ✅ A-TDRAW-22/G — a cancelled main-draw row alone is not a draw
+  ✅ A-TDRAW-22/H — United Cup group rows beside an ATP 250 Round of 32 pick the 250
+  ✅ A-TDRAW-22/I — a United Cup quarterfinal day outranks an ATP 250 Round of 32 listed first on the card (named events rank 2 by default, 250s rank 3)
+  ✅ A-TDRAW-22/I-rev — the same two rows with the United Cup first: the same pick (order does not decide it)
+  ✅ A-TDRAW-22/I-count — a United Cup quarterfinal (1 row) outranks an ATP 250 Round of 32 with twice the rows
+  ✅ A-TDRAW-22/I-slam — a slam Round of 128 (1 row) outranks a United Cup quarterfinal day with twice the rows (a named event ranks below a slam)
+  ✅ A-TDRAW-22/I-1000 — a Masters 1000 Round of 16 (1 row) outranks a United Cup quarterfinal day with twice the rows (a named event ranks below a 1000)
+  ✅ A-TDRAW-22/J — cancelled rows do not count towards the busiest-draw tiebreak: 1 live + 3 cancelled loses to 2 finished
+  ✅ A-TDRAW-22/K — the Finals keep their rank-1 preference: a WTA Finals semifinal beats a WTA 500 with twice the rows
+  ✅ A-TDRAW-22/L1 — a live row with a blank round_name alone is not a draw (a live round-robin match proves no knockout)
+  ✅ A-TDRAW-22/L2 — a live ATP Finals row (blank round_name) beside an ATP 250 Round of 32 picks the 250
+  ✅ A-TDRAW-22/P1 — a postponed main-draw row is offered (the relay keeps it; it drops only cancelled)
+  ✅ A-TDRAW-22/P2 — a walkover main-draw row is offered (same)
+  ✅ A-TDRAW-22/S1 — a Challenger Round of 16 alone is not offered (admission is the tier set or the named list, then the row)
+  ✅ A-TDRAW-22/S2 — a Challenger Round of 16 beside an ATP 250 Round of 32 picks the 250
+  ✅ A-TDRAW-22/D1 — a doubles row (is_doubles true) at a main-draw round is not a singles draw
+  ✅ A-TDRAW-22/D2 — a tournament named for doubles (id 15, "Australian Open, Men Doubles") is skipped by name even with is_doubles false
+  ✅ A-TDRAW-22/ID — two tournaments with the same name and different ids are counted separately: 1 row of id 88 loses to 2 rows of id 99
+  ✅ A-TDRAW-22/N1 — the Draw tab is shown on a Davis Cup quarterfinal day
+  ✅ A-TDRAW-22/N2 — the Draw tab is hidden on a day of only ATP Finals round-robin rows
+  ✅ A-TDRAW-22/NM1 — fetchTennisLive: a main-draw row that only the LIVE feed carries (by-date empty) shows the Draw tab
+  ✅ A-TDRAW-22/NM2 — fetchTennisLive: a main-draw row that only the BY-DATE card carries (live feed empty) shows the Draw tab
+  ✅ A-TDRAW-22/NM3 — fetchTennisLive: ATP Finals round-robin rows in both feeds, one of them live, hide the Draw tab
+  ✅ A-TDRAW-22/R1 — an empty `rounds` on a 200 says what the relay served and never claims the event is played as ties
+  ✅ A-TDRAW-22/R2 — the Davis Cup draw, once offered, renders as a QF|SF|SF|QF tree with the nations on it
+  ✅ A-TDRAW-22 — coverage: executed 33 of 33 designed cases (pick 26/26 right, nav 2/2, nav-through-the-real-merge 3/3, render 2/2); real declarations cut from the source (fetch, _tennisDiag, resolveBundle and FIELD_DEBUG stubbed)
+  ✅ A-TDRAW-15 — every anomaly kind the relay emits has words, not a raw key
+  ✅ A-TDRAW-13 — the centre column is the round NAMED Final, not the last one present
+  ✅ A-TDRAW-14 — with no final there is no centre gutter either
+  ✅ A-TDRAW-12 — the section and its render target exist in the markup
+  ✅ A-DATENAV-4 — a past date is sourced from the relay, not from ESPN
+  ✅ A-DATENAV-3 — the zero-change fast path requires that a card was compared
+  ✅ A-DATENAV-2 — each failure note says WHICH failure it is
+  ✅ A-DATENAV-1 — a surviving spinner becomes a message, never a blank page
+  ✅ A-ODDS-1 — the dominant state renders nothing
+  ✅ A-ODDS-2 — a claim about change requires a verified sequence
+  ✅ A-ODDS-3 — the unchanged claim is scoped to the moneyline it compared
+  ✅ A-ODDS-4 — an absent price cannot arrive as 0%
+  ✅ A-ODDS-5 — the layer is in buildDebrief and can actually show
+  ✅ A-ODDS-6 — the movement line carries no push affordance
+  ✅ A-ODDS-7 — the dead field.js wiring is gone
+  ✅ FA-1 — every SOCCER_LEAGUES entry names a bundle that exists in BUNDLES
+  ✅ FA-2 — the eng.fa entry exists and its bundle FA_CUP is ESPN+ alone
+  ✅ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events
+  ✅ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so
+  ✅ FA-5 — the two copies of espnListsBroadcast (field_utils.js and the inline one) are identical
+  ✅ FA-6 — isDomesticLeagueInBreak('FA Cup', d) executed: false on four dates across the competition, true for the Bundesliga control in its break
+  ✅ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed)
+  ✅ FA-8 — every soccer router line that names the EFL family also names the FA Cup
+  ✅ FS-1 — findScore gives each of two fuzzy-colliding FA Cup games its OWN ESPN score, whichever entry is fresher (executed)
+  ✅ FS-2 — the PM-24 cross-source aggregation still returns verified from two sources for one game (executed)
+  ✅ FS-3 — with no exact ESPN entry findScore still falls back to the fuzzy match (executed)
+  ✅ FS-4 — each slot carries its own exact-pair flag; the freshest-witness anchors of A487 are untouched
+  ✅ FS-5 — the same two colliding games in BOTH slots: each card gets its own score and the page calls it verified (executed)
+  ✅ FS-6 — the api-sports slot alone: colliding games each get their own score in either write order, reversed key included, and the fuzzy fallback still finds one (executed)
+  ✅ PD-1 — V2_PAST_DATE_ONLY holds exactly facup/eflcup/efltrophy, and fetchRelayDateSections asks for them and labels from it
+  ✅ PD-2 — none of the three cups is a FIELD_V2_SOURCES key: the live poll (fetchV2AllScores walks that object) does not gain them
+  ✅ PD-3 — each cup's past-date label equals the section label of its SOCCER_LEAGUES entry, verbatim (eng.fa, eng.league_cup, eng.trophy)
+  ✅ A745 — both Night Owl margin-unit chains give `goal` for every soccer label the client builds, and the other sports' units are unchanged
+  ✅ A746 — the Night Owl prompts bar series wording for a soccer match with no series record (closing rule and no-box-stats rule conditional, rule in both prompts)
+  ✅ A747 — the Night Owl soccer prompts no longer ask for or invite figures they do not carry (vocabulary lists, no-stats rule, owlSoccerNumbersRule in both prompts, the quality coaching left out when none is carried, inline copies identical)
+  ✅ A748 — College Football and Australian Football reach their own vocabulary line, margin unit and voice (not soccer's), every soccer label reaches a soccer voice (the World Cup its own), and the helper copies are identical
+  ✅ A749 — getQualityTarget names the right sport in its coaching text for the football codes, tennis and the sports it already knew, and soccer for soccer
+  ✅ A750/N1 — fetchTeamRank, 404 {ok:false,error:'team not found in rankings'}, the relay's own words: first call returns null; over two calls 0 recorded error(s) and 1 fetch(es); stored rank null
+  ✅ A750/N2 — fetchTeamRank, a 404 whose body is not JSON (a missing route): first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); stored rank "none"
+  ✅ A750/N3 — fetchTeamRank, a 404 that is another relay route's own {ok:false} body, /context's 'Context endpoint not found': first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); stored rank "none"
+  ✅ A750/S1 — fetchTeamRank, 503 PARSEBOT_FIFA_KEY not configured: first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); stored rank "none"
+  ✅ A750/S2 — fetchTeamRank, the fetch itself throws (timeout, offline): first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); stored rank "none"
+  ✅ A750/R1 — fetchTeamRank, 200 {ok:true,rank:2}: first call returns 2; over two calls 0 recorded error(s) and 1 fetch(es); stored rank 2
+  ✅ A750/R2 — fetchTeamRank, the older 200 {ok:false} shape: first call returns null; over two calls 0 recorded error(s) and 1 fetch(es); stored rank null
+  ✅ A750 — coverage: executed 7 of 7 designed cases; real fetchTeamRank, _readCachedRank and fieldOperation cut from the source (fetch, localStorage and captureFieldError stubbed)
+  ✅ A751/N1 — fetchUserState, 404 {ok:false,error:'not initialized'}, the relay's own words: first call returns null; over two calls 0 recorded error(s) and 2 fetch(es); window._userState "unset"
+  ✅ A751/N2 — fetchUserState, a 404 whose body is not JSON (a missing route): first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); window._userState "unset"
+  ✅ A751/N3 — fetchUserState, a 404 that is another relay route's own {ok:false} body, /context's 'Context endpoint not found': first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); window._userState "unset"
+  ✅ A751/S1 — fetchUserState, 500 {ok:false,error:boom}: first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); window._userState "unset"
+  ✅ A751/S2 — fetchUserState, the fetch itself throws (timeout, offline): first call returns null; over two calls 2 recorded error(s) and 2 fetch(es); window._userState "unset"
+  ✅ A751/R1 — fetchUserState, 200 with a state: stored, affinity computed: first call returns "state"; over two calls 0 recorded error(s) and 2 fetch(es); window._userState "ok+affinity"
+  ✅ A751 — coverage: executed 6 of 6 designed cases; real fetchUserState cut from the source (fetch, captureFieldError, getFieldUserId, hydrateMissedRecaps and computeWatchAffinity stubbed)
+  ✅ A752/E1 — fetchNBAStandingsParsed, the first source answers: 2 teams parsed, the request goes to the relay's /espn-standings route, names no season, asks seasontype=2 and limit=100, the second call is served from the cache: first call returns "teams:2:Milwaukee Bucks"; over two calls 0 recorded error(s) and 1 fetch(es); the first request is to the relay's /espn-standings/basketball/nba/standings route with no season=, seasontype=2 and limit=100; cache keys Basketball (NBA),NBA Playoffs; 0 request(s) to site.api.espn.com
+  ✅ A752/E2 — fetchNBAStandingsParsed, the first source answers 200 with ESPN's bare {fullViewLink} stub (no children): falls through to the relay's 1 team, not counted as standings: first call returns "teams:1:New York Knicks"; over two calls 0 recorded error(s) and 1 fetch(es); 0 request(s) to site.api.espn.com
+  ✅ A752/E3 — fetchNBAStandingsParsed, the first source fails (the fetch throws), the relay fails, BDL is tier-gated empty: null, and one standings:nba-parsed field error per call (a failure is not cached, so the second call retries: 2 errors, first source + BDL = 2 fetches per call): first call returns null; over two calls 2 recorded error(s) and 4 fetch(es); 0 request(s) to site.api.espn.com
+  ✅ A752 — coverage: executed 3 of 3 designed cases; real fetchNBAStandingsParsed cut from the source (fetch, fetchNBAStandingsViaRelay, captureFieldError, _relayStandingsCache, _MLB_RELAY, RELAY_BASE and BDL_RELAY_BASE stubbed)
+  ✅ A753/R1 — the updatefound reload guard, first visit (no controller at updatefound; the worker claims the page while activating): never reloads: the reload count after each of the 6 steps is [0,0,0,0,0,0]
+  ✅ A753/R2 — the updatefound reload guard, update of a page the old worker controls: reloads when the new worker is activated, not before: the reload count after each of the 5 steps is [0,0,0,0,1]
+  ✅ A753/R3 — the updatefound reload guard, update of a controlled page whose new worker fails to install (redundant): no reload: the reload count after each of the 3 steps is [0,0,0]
+  ✅ A753/R4 — the updatefound reload guard, updatefound with no installing worker: nothing to watch, no error, no reload: the reload count after each of the 1 steps is [0]
+  ✅ A753/R5 — the updatefound reload guard, first visit, then a later worker replaces the one serving the page: the first never reloads, the second reloads once, at activated: the reload count after each of the 9 steps is [0,0,0,0,0,0,0,0,1]
+  ✅ A753 — coverage: executed 5 of 5 designed cases; the real updatefound block cut from the source (reg, navigator.serviceWorker.controller and window.location.reload stubbed)
+  ✅ A754/R1 — restoreSnapshot(), a fresh snapshot and nothing on screen yet: main, filters and ambient painted, the strip shown with its age: value true, painted ["main:M","filters:F","ambient:A"], strips [12], errors []
+  ✅ A754/R2 — restoreSnapshot(), fresh cards land WHILE the snapshot read is in flight: nothing painted, no strip: value false, painted [], strips [], errors []
+  ✅ A754/R3 — restoreSnapshot(), fresh cards were already on screen when the restore was called: nothing painted, no strip: value false, painted [], strips [], errors []
+  ✅ A754/R4 — restoreSnapshot(), no snapshot: nothing painted: value false, painted [], strips [], errors []
+  ✅ A754/R5 — restoreSnapshot(), a snapshot of another path: nothing painted: value false, painted [], strips [], errors []
+  ✅ A754/R6 — restoreSnapshot(), a snapshot older than 6 h: nothing painted: value false, painted [], strips [], errors []
+  ✅ A754/R7 — restoreSnapshot(), the read throws: nothing painted, the error captured once as snapshot:restore: value false, painted [], strips [], errors ["snapshot:restore"]
+  ✅ A754/K1 — the snapshot kick, the restore settles first, then the boot run completes: the freshness handoff waits for the run and runs once: freshness handoffs after each of the 2 steps [0,1], schedule runs it started 0
+  ✅ A754/K2 — the snapshot kick, the boot run completes first, then the restore settles: the handoff waits for the restore and runs once: freshness handoffs after each of the 2 steps [0,1], schedule runs it started 0
+  ✅ A754/K3 — the snapshot kick, the restore fails: the handoff still follows the boot run: freshness handoffs after each of the 2 steps [0,1], schedule runs it started 0
+  ✅ A754/K4 — the snapshot kick, the boot run fails: no "Live" is shown for a run that did not complete: freshness handoffs after each of the 2 steps [0,0], schedule runs it started 0
+  ✅ A754/B1 — one schedule run is started at module level: {"declared":1,"starts":1,"topLevelFetch":0,"declaredBeforeKick":true} (declared 1, starts 1, top-level fetchSchedule( calls 0, declared before the kick)
+  ✅ A754 — coverage: executed 7 of 7 restore cases and 4 of 4 kick cases; the real restoreSnapshot() and the real kick statement cut from the source (idbGet, the DOM, _DOM, applyMainHTML, showFreshnessStrip and captureFieldError stubbed for the restore; restoreSnapshot, _bootSchedule, markFreshnessLive, fetchSchedule and goToDate stubbed for the kick)
+  ✅ A755/M1 — fetchPrerenderedJournalism, 200 {brief:null,generatedAt:null}, the relay's own empty answer: first call returns null; over two calls 0 recorded error(s) and 2 fetch(es)
+  ✅ A755/H1 — fetchPrerenderedJournalism, 200 with a usable brief, then the 5-minute client cache: first call returns "Tonight: a full slate."; over two calls 0 recorded error(s) and 1 fetch(es)
+  ✅ A755/E1 — fetchPrerenderedJournalism, 200 {} (an answer the relay does not give): first call returns null; over two calls 2 recorded error(s) ("relay 200 but no usable data.brief") and 2 fetch(es)
+  ✅ A755/E2 — fetchPrerenderedJournalism, 200 {brief:null} with a generatedAt, which is not the relay's empty answer: first call returns null; over two calls 2 recorded error(s) ("relay 200 but no usable data.brief") and 2 fetch(es)
+  ✅ A755/E3 — fetchPrerenderedJournalism, 200 {brief:''}: first call returns null; over two calls 2 recorded error(s) ("relay 200 but no usable data.brief") and 2 fetch(es)
+  ✅ A755/E4 — fetchPrerenderedJournalism, 200 {generatedAt:null} with no brief key: first call returns null; over two calls 2 recorded error(s) ("relay 200 but no usable data.brief") and 2 fetch(es)
+  ✅ A755/E5 — fetchPrerenderedJournalism, 200 with a JSON null body: first call returns null; over two calls 2 recorded error(s) ("relay 200 but no usable data.brief") and 2 fetch(es)
+  ✅ A755/E6 — fetchPrerenderedJournalism, 503 {error:'not configured'}, the relay's answer when FIELD_JOURNALISM is unbound: first call returns null; over two calls 2 recorded error(s) ("HTTP 503") and 2 fetch(es)
+  ✅ A755/E7 — fetchPrerenderedJournalism, 200 with a body that is not JSON: first call returns null; over two calls 2 recorded error(s) ("Unexpected token <") and 2 fetch(es)
+  ✅ A755/E8 — fetchPrerenderedJournalism, the fetch itself throws (timeout, offline): first call returns null; over two calls 2 recorded error(s) ("network") and 2 fetch(es)
+  ✅ A755 — coverage: executed 10 of 10 designed cases; real fetchPrerenderedJournalism cut from the source (fetch and captureFieldError stubbed; JOURNALISM_RELAY and FIELD_DEBUG supplied)
+  ✅ A756/D1 — startOpenF1Engine, the source as shipped, the vendor ready to answer a live session: 0 request(s) to api.openf1.org, 0 interval(s), 0 timeout(s), does not throw
+  ✅ A756/D2 — startOpenF1Engine, control, the flag declaration replaced by true, a live session answered: 4 request(s) to api.openf1.org (the first for /sessions), 1 interval(s), 1 timeout(s), does not throw
+  ✅ A756/D3 — startOpenF1Engine, control, the flag declaration replaced by true, an empty session list answered (the request the page sent at every boot): 1 request(s) to api.openf1.org (the first for /sessions), 0 interval(s), 0 timeout(s), does not throw
+  ✅ A756/census — outside the OpenF1 section no code line uses OPENF1_BASE or one of the 5 request functions (OPENF1_BASE 0, pollOpenF1 0, fetchOpenF1CurrentSession 0, fetchOpenF1Positions 0, fetchOpenF1RaceControl 0, fetchOpenF1Drivers 0), and startOpenF1Engine is called from 1 site (the boot call; want 1)
+  ✅ A756 — coverage: executed 3 of 3 designed cases and the census over 37746 code lines outside the section; real OpenF1 section cut from the source (fetch and the timers stubbed)
+  ✅ A757/H1 — nhlSeasonIdForDate, the last day of the 2025-26 league year: 2026-06-30 gives 20252026
+  ✅ A757/H2 — nhlSeasonIdForDate, the first day of the 2026-27 league year: 2026-07-01 gives 20262027
+  ✅ A757/H3 — nhlSeasonIdForDate, a December day in the season: 2026-12-04 gives 20262027
+  ✅ A757/H4 — nhlSeasonIdForDate, January 1 does not turn the season over: 2027-01-01 gives 20262027
+  ✅ A757/H5 — nhlSeasonIdForDate, a day in the 2026-27 playoffs: 2027-04-15 gives 20262027
+  ✅ A757/H6 — nhlSeasonIdForDate, the last day of the 2026-27 league year: 2027-06-30 gives 20262027
+  ✅ A757/H7 — nhlSeasonIdForDate, the first day of the 2027-28 league year: 2027-07-01 gives 20272028
+  ✅ A757/H8 — nhlSeasonIdForDate, a leap day: 2028-02-29 gives 20272028
+  ✅ A757/H9 — nhlSeasonIdForDate, six values that are not a YYYY-MM-DD date: 6 of 6 throw the named error
+  ✅ A757/F1 — fetchNHLPlayoffLeaders on a December day, the vendor answering with empty arrays: TODAY_ISO 2026-12-04: season 20262027 in both request URLs (game type 3, the page's categories and limit), 2 fetches, 2 after a second call, 0 recorded errors, teams ""
+  ✅ A757/F2 — fetchNHLPlayoffLeaders on the last day of the old league year, the vendor answering with rows: TODAY_ISO 2026-06-30: season 20252026 in both request URLs (game type 3, the page's categories and limit), 2 fetches, 2 after a second call, 0 recorded errors, teams "CAR|OTT|VGK", Vegas lines ["M. Marner 29 pts","B. Howden 14 G","J. Eichel 20 A","Hart 14W"]
+  ✅ A757/F3 — fetchNHLPlayoffLeaders on the first day of the new league year, the vendor answering with empty arrays: TODAY_ISO 2026-07-01: season 20262027 in both request URLs (game type 3, the page's categories and limit), 2 fetches, 2 after a second call, 0 recorded errors, teams ""
+  ✅ A757 — coverage: executed 12 of 12 designed cases; real nhlSeasonIdForDate and fetchNHLPlayoffLeaders cut from the source, with the builder and the cache beside them (fetch, localStorage and captureFieldError stubbed; NHL_RELAY, FIELD_DEBUG and TODAY_ISO supplied)
+  ✅ A758/G1 — fetchNBARelayScores, V2 owns NBA, FIELD_DEBUG off, the route answering 200 with a game: 0 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 0 render(s), 0 score-table write(s), 0 relayNBAScores entries, 0 debug warning(s)
+  ✅ A758/G2 — fetchNBARelayScores, V2 owns NBA, FIELD_DEBUG off, the route answering 403 (the Layer 3 red): 0 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 0 render(s), 0 score-table write(s), 0 relayNBAScores entries, 0 debug warning(s)
+  ✅ A758/G3 — fetchNBARelayScores, V2 owns NBA, FIELD_DEBUG on, 200 with a game the V2 table scores differently (the debug comparison keeps its source): 1 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 1 render(s), 0 score-table write(s), 1 relayNBAScores entry, 1 debug warning(s)
+  ✅ A758/G4 — fetchNBARelayScores, V2 owns NBA, FIELD_DEBUG on, 403 (a debug session still sees the failure it asked for): 1 request(s) for todaysScoreboard_00.json, 1 recorded error(s) ("scores:fetch-nba-relay: RELAY scoreboard 403"), 0 render(s), 0 score-table write(s), 0 relayNBAScores entries, 0 debug warning(s)
+  ✅ A758/G5 — fetchNBARelayScores, V2 does not own NBA, RELAY_PRIMARY on, 200: the relay writes the score table and renders: 1 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 1 render(s), 1 score-table write(s) (source "relay"), 1 relayNBAScores entry, 0 debug warning(s)
+  ✅ A758/G6 — fetchNBARelayScores, V2 does not own NBA, RELAY_PRIMARY off, 200: asked, kept in relayNBAScores, no score table written, no render: 1 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 0 render(s), 0 score-table write(s), 1 relayNBAScores entry, 0 debug warning(s)
+  ✅ A758/G7 — fetchNBARelayScores, the relay is not healthy: no request, whatever else is set (the guard that was already there): 0 request(s) for todaysScoreboard_00.json, 0 recorded error(s), 0 render(s), 0 score-table write(s), 0 relayNBAScores entries, 0 debug warning(s)
+  ✅ A758/G8 — fetchNBARelayScores, V2 does not own NBA, FIELD_DEBUG off, 403: asked, and the failure is recorded: 1 request(s) for todaysScoreboard_00.json, 1 recorded error(s) ("scores:fetch-nba-relay: RELAY scoreboard 403"), 0 render(s), 0 score-table write(s), 0 relayNBAScores entries, 0 debug warning(s)
+  ✅ A758 — coverage: executed 8 of 8 designed cases; real fieldOperation, normalizeNBAGameRelay, fetchNBAScoreboardViaRelay and fetchNBARelayScores cut from the source (fetch and captureFieldError stubbed; RELAY_BASE, FIELD_DEBUG, FIELD_V2_SOURCES, the score tables and renderESPNScores supplied)
+  ✅ A759/K1 — streamBundleSize: a two-entry bundle counts 2: 2
+  ✅ A759/K2 — streamBundleSize: an empty bundle is 0: 0
+  ✅ A759/K3 — streamBundleSize: a game with no `streams` is 0 (every V2 card): 0
+  ✅ A759/K4 — streamBundleSize: `streams: null` is 0: 0
+  ✅ A759/K5 — streamBundleSize: `streams: undefined` is 0: 0
+  ✅ A759/K6 — streamBundleSize: a string is not a bundle: its length (4) is not read: 0
+  ✅ A759/K7 — streamBundleSize: an array-like object is not a bundle: its length (3) is not read: 0
+  ✅ A759/K8 — streamBundleSize: entries may be objects, not only SR-key strings: 3: 3
+  ✅ A759/K9 — streamBundleSize: a null game is 0: 0
+  ✅ A759/K10 — streamBundleSize: an undefined game is 0: 0
+  ✅ A759/K11 — streamBundleSize: a five-entry bundle is 5: the count is what the card was given, not the 3 chips the row shows: 5
+  ✅ A759/K12 — streamBundleSize: a one-entry bundle is 1: 1
+  ✅ A759/R1 — the card root tag carries data-streams="${streamBundleSize(g)}" exactly once, inside the tag that opens `<div class="game-card ` and closes at the style attribute
+  ✅ A759 — coverage: executed 12 of 12 designed helper cases over the real function text, and the root tag (720 chars) cut from the template and checked
+  ✅ A760/S — index.html has exactly one <style> block (the featured rules are read from it)
+  ✅ A760/W — exactly two media windows display #field-right-now (portrait to 600px, landscape 700 to 819px), read from the page's own rules
+  ✅ A760/R — the featured drama-line rule (display:none) sits ALONE in ONE @media block: no dimming rule, no other rule
+  ✅ A760/E — that block's window list is exactly the windows that display Right Now
+  ✅ A760/O — `.rn-featured` is written in no other rule (the CSS holds it exactly once, inside that block)
+  ✅ A760 — coverage: 1 <style> block(s) read, 2 Right Now window(s) read from the page, 2 window(s) in the featured block, 1 mention(s) of .rn-featured in the CSS
+  ✅ A761/B1 — Pacers v Heat of 2026-12-07 (NBCSN, Peacock, DAZN IND): the two that equal an SR name resolve, DAZN IND does not
+  ✅ A761/B2 — the other three NBA games of 2026-12-07 resolve nothing: none is drawn, none is made up
+  ✅ A761/B3 — Seahawks v Cowboys (ESPN, ABC): both resolve, in the relay's order
+  ✅ A761/B4 — a label twice is one chip
+  ✅ A761/B5 — the relay's order is kept (ABC first)
+  ✅ A761/B6 — undefined, null, a string and an object are not a bundle: []
+  ✅ A761/B7 — entries with no usable label are skipped, without a throw
+  ✅ A761/B8 — EXACT name only: other case or padding is not ESPN
+  ✅ A761/B9 — the object is the one expandStreams makes from the SR key (url, colour, auth class from SR), not a made-up one
+  ✅ A761/B10 — Paramount+ and ESPN+ resolve to SR entries of the same display name
+  ✅ A761/B11 — near names (DAZN IND against DAZN, ESPN Deportes against ESPN) do not resolve: judgement is not a lookup
+  ✅ A761/G1 — _v2SectionGame with a one-entry bundle carries it
+  ✅ A761/G2 — an empty bundle leaves no `streams` key
+  ✅ A761/G3 — no bundle given leaves no `streams` key (the past-date caller)
+  ✅ A761/G4 — a string is not a bundle: no `streams` key
+  ✅ A761/G5 — without a bundle the row has exactly the keys it had before
+  ✅ A761/M1 — mapV2ToESPN threads the relay's labels as SR-resolved objects
+  ✅ A761/M2 — a relay row with no `streams` (NHL) maps to []
+  ✅ A761/M3 — an empty relay `streams` maps to []
+  ✅ A761/I1 — a fresh section: the row given a bundle carries it, the row given none has no `streams` key
+  ✅ A761/I2 — merge: a row that already carries a bundle keeps it; the relay's does not replace it (and the injector swallowed no error: a crash also leaves the old row)
+  ✅ A761/I3 — merge: a row with no bundle is given the relay's
+  ✅ A761/I4 — merge: the relay has none, the row keeps its own
+  ✅ A761/I5 — merge: a row whose own bundle is empty is given the relay's
+  ✅ A761 — coverage: executed 24 of 24 designed cases over the real text of 6 pieces (the SR registry, expandStreams, v2StreamsToBundle, mapV2ToESPN, _v2SectionGame, injectV2SportSection; the page's other globals stubbed); the past-date caller fetchRelayDateSections and the card's chip drawing are not run here
+  ✅ A762/R1 — fetchNBALiveBoxscore('401937103') on the real final: one request to the relay's /espn-summary route for that event with a timeout, nine result keys, on-court lists empty and the stint figure null (STAGED), no period so no foul-trouble list, the three referees, no error
+  ✅ A762/R2 — the same document marked in play, period 2 (threshold 3): the four starters at 3 fouls are listed home side first, [FOUL TROUBLE] prints the first three, [LEADERS] names the away scorer first, [ON COURT] prints nothing although the document carries `active` flags (STAGED), no stint figure
+  ✅ A762/R3 — period 3 (threshold 4): no starter has 4 fouls, so the list is empty and no line prints (the reserve with 4 fouls is not a starter and is not listed)
+  ✅ A762/R4 — period 4 with one starter set to 4 fouls: he is listed with period 4 and the line prints him alone; the starters at 3 are not
+  ✅ A762/R5 — the 90 s gate: a second call 89,999 ms after the first makes no request and returns the same object; one at 90,000 ms makes the second request and returns a new object
+  ✅ A762/R6 — a 403 from the relay: null, one request, one silent error "nba:live-boxscore" with the status; a call 10 s later makes no request (the failed attempt holds the gate); a call 91 s after the first asks again and reads the box
+  ✅ A762/R7 — a 200 that is not a readable box score (an empty object, no players, players with no teams, a string): null each, no error recorded, no leaders written
+  ✅ A762/R8 — a 200 whose body is not JSON: null and one silent "nba:live-boxscore" error
+  ✅ A762/R9 — a good read, then (91 s later) a 403: the earlier reading is returned (the same object), one error recorded
+  ✅ A762/R10 — an empty, null, undefined or zero id: no request, null, no error
+  ✅ A762/F1 — fetchNBAFinalBox on the real final: one request for that event, the cache is keyed by the event id and holds the two top scorers a side with the team labels, buildNBAPlayerContext (same game object) reads it back as [NBA BOX], [LEADERS] was filled, no error
+  ✅ A762/F2 — a second call for a game already cached makes no request
+  ✅ A762/F3 — ids that name no ESPN event (an SR id, an empty one, none, a null game, "espn:abc", an "nba:" id, "espn:" alone, an object): no request, nothing cached, no error
+  ✅ A762/F4 — `_gameId` before `_id`: with both set the read is for the `_gameId` event, the cache is keyed by it, buildNBAPlayerContext finds it for that game and finds nothing for a game whose id is the other one
+  ✅ A762/F5 — `_id` alone is read ("espn:222"), and so is a bare number (333)
+  ✅ A762/F6 — a 403 leaves no cache and records one silent "nba:final-boxscore" error; a later call for the same game asks again and caches it
+  ✅ A762/F7 — a 200 that is not a readable box score caches nothing and records no error; a body that is not JSON caches nothing and records one silent "nba:final-boxscore" error
+  ✅ A762/H1 — espnEventIdOf and shapeNBAEspnBox are the same text in field_utils.js (what field_unit.js runs) and in the page (what the browser runs)
+  ✅ A762/S1 — the NBA CDN readers and the id map built from its scoreboard are gone from the page (11 names, comments included, none left)
+  ✅ A762/S2 — the scoreboard route a Layer 3 run counts is read in one place: todaysScoreboard_00.json occurs once (fetchNBAScoreboardViaRelay, called by fetchNBARelayScores, which A758 gates)
+  ✅ A762/S3 — each of the 7 places that turn a game's id into an ESPN event id applies espnEventIdOf to `_gameId` before `_id` (compound PM-30, the live trigger, fetchNBAFinalBox, RAI Tier 0, buildNBAPlayerContext, the final snapshot, Night Owl; two of them are run above)
+  ✅ A762/S4 — the three callers of the box-score readers pass an ESPN event id or the game itself: checkForNewFinals calls fetchNBAFinalBox(game), the live trigger and RAI Tier 0 call fetchNBALiveBoxscore with the id the rule returned
+  ✅ A762/S5 — the two places that carry the STAGED empties (fetchNBALiveBoxscore and RAI Tier 0) each name the CC-CMD section that holds their unblock thresholds (Rule 74)
+  ✅ A762 — coverage: executed 17 of 17 designed cases over the real text of 8 pieces (the relay URL constant, _multiWordNicks, _gameSport, teamNick, the suffix token set and lastNameOf, the NBA box-score region from the caches through buildNBAScoreLeadersContext, buildNBAPlayerContext; fetch, the clock, AbortSignal and captureFieldError stubbed); H1 compares the two helper copies; S1 to S5 are text pins over the page (S3 covers 5 id sites and S4 3 callers that are not run here); ESPN's live period and clock and the meaning of `active` are not exercised (UNVERIFIED until the live probe)
+  ✅ A763/A1 — scheduleRenderAll, WebKit's skipped transition (ready rejects AbortError 'Old view transition aborted by new view transition.'): startViewTransition called 1x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763/A2 — scheduleRenderAll, Chromium's skipped transition (ready rejects AbortError 'Transition was skipped'): startViewTransition called 1x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763/A3 — scheduleRenderAll, Firefox's skipped transition (ready rejects AbortError 'Skipped ViewTransition due to another transition starting'): startViewTransition called 1x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763/B1 — scheduleRenderAll, ready rejects a TypeError: startViewTransition called 1x, the update runs 1x, 1 unhandled rejection(s) (TypeError: boom)
+  ✅ A763/B2 — scheduleRenderAll, ready rejects a DOMException that is not an AbortError (InvalidStateError): startViewTransition called 1x, the update runs 1x, 1 unhandled rejection(s) (InvalidStateError: document is not active)
+  ✅ A763/B3 — scheduleRenderAll, ready rejects undefined: startViewTransition called 1x, the update runs 1x, 1 unhandled rejection(s) (undefined)
+  ✅ A763/C1 — scheduleRenderAll, ready fulfils (nothing skipped it): startViewTransition called 1x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763/D1 — scheduleRenderAll, reduced motion: startViewTransition is not called and the update runs directly: startViewTransition called 0x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763/D2 — scheduleRenderAll, the engine has no startViewTransition: the update runs directly: startViewTransition called 0x, the update runs 1x, 0 unhandled rejection(s)
+  ✅ A763 — coverage: executed 9 of 9 designed cases; the real scheduleRenderAll cut from the page (document.startViewTransition, setTimeout, matchMedia and the render functions stubbed; the stub transition's ready settles on a later tick); the three AbortError texts are the ones read on a runner 2026-12-08 (run 48137799579); a real engine is NOT exercised here (the runner probe is that)
+  ✅ A764/N1 — [FOUL TROUBLE] over designed foul lists: Nance Jr. (5), Adebayo (4) and Payton II (3) print the surname beside the suffix, in foul order; a plain-only list prints as before
+  ✅ A764/N2 — [NBA BOX] with Hardaway Jr. (home) and Oubre Jr. (away) as the two scorers, [LEADERS] with Nance Jr. as the only (home) leader and with Oubre Jr. as the only (away) leader: each prints `Surname Suffix`; plain controls print the surname alone
+  ✅ A764/N3 — [ON COURT] with Hardaway Jr. beside Siakam at home and Payton II beside Adebayo away (an injected cache entry: the builder is STAGED, `oncourt` ships empty): each side prints `Surname Suffix`; a plain-only entry prints as before
+  ✅ A764/N4 — lastNameOf against the old rule `split(' ').slice(-1)[0]`: on the 31 names of the real summary it is identical for 28 and differs for the three suffixed athletes (Hardaway Jr., Nance Jr., Oubre Jr.), every one of the 31 equals an independent oracle; on 16 designed edge names (hyphen, apostrophe, accents, one token, a double space, each of the seven suffix tokens Jr./Jr/Sr./Sr/II/III/IV, lower case, a lone suffix, empty) 8 agree with the old rule and the 8 suffixed ones keep the surname
+  ✅ A764/N5 — the officials expression of the compound prompt, run on the real three officials (Goble, Lane, Twardoski) and on those three plus a designed fourth with a suffix: the fourth prints `Example Jr.`, not `Jr.`
+  ✅ A764 — coverage: executed 5 of 5 designed cases over the real text of 8 pieces (A762's) and the officials statement (the NBA box-score region, buildNBAPlayerContext, lastNameOf with its token set, teamNick with its table, _gameSport; the caches hold designed entries and nothing is fetched); N4 and N5 read the 28 athletes and 3 officials of docs/adapter-fixtures-espn-nba-summary-ok.json; NOT covered: the same expression in the NHL goals, the soccer goal timeline and the team nicknames (a different sport or a team, not measured), the two qMap matchers and the clutch lookup (CC-CMD sections 4 and 5), and a live game with a suffixed player (STAGED, CC-CMD 7.5)
+  ✅ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go
+  ✅ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes
+  ✅ A765/N3 — control: URL strings and trailing comments in a script the old machine read in phase: both URLs survive; both comments go
+  ✅ A765/N4 — an HTML comment that names a <script> tag, then a real script: the comment goes whole, the real script keeps its code and loses its comment
+  ✅ A765/N5 — control: a JSON <script> holds // inside its strings and is left as it is; the JavaScript <script> after it loses its comment
+  ✅ A765/N6 — control: a CSS comment goes and the rule beside it stays
+  ✅ A765/N7 — an unterminated string in a <script> is an error that names the problem, not a text (no fallback)
+  ✅ A765/R — the real page, read once: no error, every <script> element kept, something removed, and the JavaScript that is left still parses
+  ✅ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine
+  ✅ A765 — coverage: executed 7 of 7 designed cases in one child process, and read the real page (2706495 characters in, 1882588 out)
+
+── Results: 1301 passed, 0 failed ──────────────
+
+exit=0

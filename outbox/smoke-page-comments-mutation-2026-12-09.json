@@ -1,0 +1,489 @@
+{
+  "client": "01fd44abe24f299f0fcfc9ad38d5bfd14396334a",
+  "smokeSha": "260dfeebd5cb5bef",
+  "harnessSha": "384560874fa00210",
+  "oldMachineSha": "2459a0b04765f20c",
+  "pre": "45aaed6",
+  "rows": [
+    {
+      "id": "R0",
+      "what": "control: smoke.js as committed",
+      "declared": [],
+      "observed": [],
+      "exit": 0,
+      "crash": "",
+      "failedLines": 0,
+      "stderrTail": [],
+      "passedLines": 1301,
+      "results": "── Results: 1301 passed, 0 failed ──────────────",
+      "ms": 3577,
+      "tail": []
+    },
+    {
+      "id": "R0b",
+      "what": "control under a Node that does not detect module syntax in --eval (NODE_OPTIONS=--no-experimental-detect-module): smoke.js as committed",
+      "declared": [],
+      "observed": [],
+      "exit": 0,
+      "crash": "",
+      "failedLines": 0,
+      "stderrTail": [],
+      "passedLines": 1301,
+      "results": "── Results: 1301 passed, 0 failed ──────────────",
+      "ms": 3549,
+      "tail": []
+    },
+    {
+      "id": "R1",
+      "what": "the reader removes nothing (returns the page as it came)",
+      "declared": [
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R"
+      ],
+      "observed": [
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 8,
+      "stderrTail": [
+        "❌ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go — missing: []; still there: [\"trailing-no",
+        "❌ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes — missing: []; still there: [\"folded-note-two\"]",
+        "❌ A765/N3 — control: URL strings and trailing comments in a script the old machine read in phase: both URLs survive; both comments go — missing: []; still there: [\"fox-note-three\",\"tail-note-three\"]",
+        "❌ A765/N4 — an HTML comment that names a <script> tag, then a real script: the comment goes whole, the real script keeps its code and loses its comment — missing: []; still there: [\"loads-the-app\",\"no",
+        "❌ A765/N5 — control: a JSON <script> holds // inside its strings and is left as it is; the JavaScript <script> after it loses its comment — missing: []; still there: [\"note-five\"]",
+        "❌ A765/N6 — control: a CSS comment goes and the rule beside it stays — missing: []; still there: [\"css-note-seven\"]"
+      ],
+      "passedLines": 1293,
+      "results": "── Results: 1293 passed, 8 failed ──────────────",
+      "ms": 3336,
+      "tail": [
+        "❌ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go — missing: []; still there: [\"trailing-no",
+        "❌ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes — missing: []; still there: [\"folded-note-two\"]",
+        "❌ A765/N3 — control: URL strings and trailing comments in a script the old machine read in phase: both URLs survive; both comments go — missing: []; still there: [\"fox-note-three\",\"tail-note-three\"]"
+      ]
+    },
+    {
+      "id": "R2",
+      "what": "the OLD state machine is the reader again (the 22-line copy from the client history, in old-machine.mjs beside smoke.js, imported by the child)",
+      "declared": [
+        "A765/N1",
+        "A765/N2",
+        "A765/N4",
+        "A765/N7",
+        "A765/R"
+      ],
+      "observed": [
+        "A765/N1",
+        "A765/N2",
+        "A765/N4",
+        "A765/N7",
+        "A765/R"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 5,
+      "stderrTail": [
+        "❌ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go — missing: [\"\\\"https://example.test/a\\\"\"]",
+        "❌ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes — missing: []; still there: [\"folded-note-two\"]",
+        "❌ A765/N4 — an HTML comment that names a <script> tag, then a real script: the comment goes whole, the real script keeps its code and loses its comment — missing: []; still there: [\"loads-the-app\"]",
+        "❌ A765/N7 — an unterminated string in a <script> is an error that names the problem, not a text (no fallback) — wanted an error naming CommentScanError and unterminated string, got a text",
+        "❌ A765/R — the real page, read once: no error, every <script> element kept, something removed, and the JavaScript that is left still parses — <script> elements 3 of 3; text changed: true; the JavaScri"
+      ],
+      "passedLines": 1296,
+      "results": "── Results: 1296 passed, 5 failed ──────────────",
+      "ms": 3727,
+      "tail": [
+        "❌ A765/N1 — a regular expression holding an apostrophe, then a URL string and two comments: the URL, the code after it and the regex survive; both comments go — missing: [\"\\\"https://example.test/a\\\"\"]",
+        "❌ A765/N2 — a block comment holding an apostrophe inside the ${…} of a template literal: the code on both sides survives; the comment goes — missing: []; still there: [\"folded-note-two\"]",
+        "❌ A765/N4 — an HTML comment that names a <script> tag, then a real script: the comment goes whole, the real script keeps its code and loses its comment — missing: []; still there: [\"loads-the-app\"]"
+      ]
+    },
+    {
+      "id": "R3",
+      "what": "a scan error is swallowed: the reader hands back the raw page as a text (a fallback)",
+      "declared": [
+        "A765/N7"
+      ],
+      "observed": [
+        "A765/N7"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 1,
+      "stderrTail": [
+        "❌ A765/N7 — an unterminated string in a <script> is an error that names the problem, not a text (no fallback) — wanted an error naming CommentScanError and unterminated string, got a text"
+      ],
+      "passedLines": 1300,
+      "results": "── Results: 1300 passed, 1 failed ──────────────",
+      "ms": 3265,
+      "tail": [
+        "❌ A765/N7 — an unterminated string in a <script> is an error that names the problem, not a text (no fallback) — wanted an error naming CommentScanError and unterminated string, got a text"
+      ]
+    },
+    {
+      "id": "R4",
+      "what": "the child imports a module path that does not exist",
+      "declared": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "observed": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 16,
+      "stderrTail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro",
+        "❌ FA-8 — every soccer router line that names the EFL family also names the FA Cup — 0 EFL router lines read; without 'fa cup': (none)",
+        "❌ PD-1 — V2_PAST_DATE_ONLY holds exactly facup/eflcup/efltrophy, and fetchRelayDateSections asks for them and labels from it — declarations 0, keys [], asks false, labels false",
+        "❌ PD-2 — none of the three cups is a FIELD_V2_SOURCES key: the live poll (fetchV2AllScores walks that object) does not gain them — FIELD_V2_SOURCES block 0 chars; cup keys found:"
+      ],
+      "passedLines": 1285,
+      "results": "── Results: 1285 passed, 16 failed ──────────────",
+      "ms": 3091,
+      "tail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro"
+      ]
+    },
+    {
+      "id": "R5",
+      "what": "the FA block bypasses the helper (reads the raw page as `code`)",
+      "declared": [
+        "A765/W"
+      ],
+      "observed": [
+        "A765/W"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 1,
+      "stderrTail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 1 of 2; assignments of a machine state 0 (must be"
+      ],
+      "passedLines": 1300,
+      "results": "── Results: 1300 passed, 1 failed ──────────────",
+      "ms": 2895,
+      "tail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 1 of 2; assignments of a machine state 0 (must be"
+      ]
+    },
+    {
+      "id": "R6",
+      "what": "a hand-written state machine is pasted back into smoke.js (unused)",
+      "declared": [
+        "A765/W"
+      ],
+      "observed": [
+        "A765/W"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 1,
+      "stderrTail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 2 of 2; assignments of a machine state 1 (must be"
+      ],
+      "passedLines": 1300,
+      "results": "── Results: 1300 passed, 1 failed ──────────────",
+      "ms": 3081,
+      "tail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 2 of 2; assignments of a machine state 1 (must be"
+      ]
+    },
+    {
+      "id": "R7",
+      "what": "EQUIVALENT: the child output buffer is 128 MiB instead of 256 MiB (the page reads back at 1.9 MB)",
+      "declared": [],
+      "observed": [],
+      "exit": 0,
+      "crash": "",
+      "failedLines": 0,
+      "stderrTail": [],
+      "passedLines": 1301,
+      "results": "── Results: 1301 passed, 0 failed ──────────────",
+      "ms": 3140,
+      "tail": []
+    },
+    {
+      "id": "R8",
+      "what": "the PD block bypasses the helper (reads the raw page as `code`)",
+      "declared": [
+        "A765/W"
+      ],
+      "observed": [
+        "A765/W"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 1,
+      "stderrTail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 1 of 2; assignments of a machine state 0 (must be"
+      ],
+      "passedLines": 1300,
+      "results": "── Results: 1300 passed, 1 failed ──────────────",
+      "ms": 3199,
+      "tail": [
+        "❌ A765/W — both consumers (FA and PD) read the page through pageWithoutComments, and this file holds no hand-written comment state machine — consumers 1 of 2; assignments of a machine state 0 (must be"
+      ]
+    },
+    {
+      "id": "R9",
+      "what": "EQUIVALENT on this Node: the child is not told it runs a module (this Node detects module syntax in --eval)",
+      "declared": [],
+      "observed": [],
+      "exit": 0,
+      "crash": "",
+      "failedLines": 0,
+      "stderrTail": [],
+      "passedLines": 1301,
+      "results": "── Results: 1301 passed, 0 failed ──────────────",
+      "ms": 3570,
+      "tail": []
+    },
+    {
+      "id": "R10",
+      "what": "the output buffer option is removed (the default is 1 MiB; the page reads back at 1.9 MB)",
+      "declared": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "observed": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 16,
+      "stderrTail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro",
+        "❌ FA-8 — every soccer router line that names the EFL family also names the FA Cup — 0 EFL router lines read; without 'fa cup': (none)",
+        "❌ PD-1 — V2_PAST_DATE_ONLY holds exactly facup/eflcup/efltrophy, and fetchRelayDateSections asks for them and labels from it — declarations 0, keys [], asks false, labels false",
+        "❌ PD-2 — none of the three cups is a FIELD_V2_SOURCES key: the live poll (fetchV2AllScores walks that object) does not gain them — FIELD_V2_SOURCES block 0 chars; cup keys found:"
+      ],
+      "passedLines": 1285,
+      "results": "── Results: 1285 passed, 16 failed ──────────────",
+      "ms": 3322,
+      "tail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro"
+      ]
+    },
+    {
+      "id": "R11",
+      "what": "the child is not told it runs a module, on a Node that does not detect module syntax in --eval (the case deploy-gate.yml could meet: it pins no Node)",
+      "declared": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "observed": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 16,
+      "stderrTail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro",
+        "❌ FA-8 — every soccer router line that names the EFL family also names the FA Cup — 0 EFL router lines read; without 'fa cup': (none)",
+        "❌ PD-1 — V2_PAST_DATE_ONLY holds exactly facup/eflcup/efltrophy, and fetchRelayDateSections asks for them and labels from it — declarations 0, keys [], asks false, labels false",
+        "❌ PD-2 — none of the three cups is a FIELD_V2_SOURCES key: the live poll (fetchV2AllScores walks that object) does not gain them — FIELD_V2_SOURCES block 0 chars; cup keys found:"
+      ],
+      "passedLines": 1285,
+      "results": "── Results: 1285 passed, 16 failed ──────────────",
+      "ms": 2705,
+      "tail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro"
+      ]
+    },
+    {
+      "id": "R12",
+      "what": "the child prints no results array (it answers, but not in the shape the helper reads)",
+      "declared": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "observed": [
+        "A765",
+        "A765/N1",
+        "A765/N2",
+        "A765/N3",
+        "A765/N4",
+        "A765/N5",
+        "A765/N6",
+        "A765/N7",
+        "A765/R",
+        "FA-3",
+        "FA-4",
+        "FA-7",
+        "FA-8",
+        "PD-1",
+        "PD-2",
+        "PD-3"
+      ],
+      "exit": 1,
+      "crash": "",
+      "failedLines": 16,
+      "stderrTail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro",
+        "❌ FA-8 — every soccer router line that names the EFL family also names the FA Cup — 0 EFL router lines read; without 'fa cup': (none)",
+        "❌ PD-1 — V2_PAST_DATE_ONLY holds exactly facup/eflcup/efltrophy, and fetchRelayDateSections asks for them and labels from it — declarations 0, keys [], asks false, labels false",
+        "❌ PD-2 — none of the three cups is a FIELD_V2_SOURCES key: the live poll (fetchV2AllScores walks that object) does not gain them — FIELD_V2_SOURCES block 0 chars; cup keys found:"
+      ],
+      "passedLines": 1285,
+      "results": "── Results: 1285 passed, 16 failed ──────────────",
+      "ms": 2916,
+      "tail": [
+        "❌ FA-3 — the eng.fa entry asks ESPN for more than the default 30 events — limit 100; fetchSoccerFixtures must read it (a round-one Saturday has 33 games)",
+        "❌ FA-4 — fetchSoccerFixtures and the date sweep attach the bundle only where ESPN lists it, when the entry says so — entry true, fetchSoccerFixtures false, sweep false, sweep carries the field false, ",
+        "❌ FA-7 — every SOCCER_LEAGUES label routes as soccer through classifySport, findScore (a live 2-1 comes back 2-1), sportCountLabel, detectSportClass, sportContext and getFieldVoice (executed) — {\"erro"
+      ]
+    },
+    {
+      "id": "R13",
+      "what": "the same, with the helper no longer checking the shape where the output comes back (the check that replaced the two `|| []` sites)",
+      "declared": [],
+      "observed": [],
+      "exit": 1,
+      "crash": "TypeError",
+      "failedLines": 0,
+      "stderrTail": [
+        "/tmp/smoke-page-comments-mutants/row-R13/smoke.js:8357",
+        "function pageWithoutComments(src) { const r = pageCommentsRun([src]); return r.results[0] || { error: r.error || 'the comment reader returned nothing' }; }",
+        "^",
+        "TypeError: Cannot read properties of undefined (reading '0')",
+        "at pageWithoutComments (/tmp/smoke-page-comments-mutants/row-R13/smoke.js:8357:87)",
+        "at Object.<anonymous> (/tmp/smoke-page-comments-mutants/row-R13/smoke.js:8383:16)"
+      ],
+      "passedLines": 1108,
+      "results": "(no results line)",
+      "ms": 2130,
+      "tail": []
+    }
+  ]
+}
