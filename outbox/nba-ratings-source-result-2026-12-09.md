@@ -93,3 +93,40 @@ Coverage, in the same breath as the pass (Rule 91): one request, one endpoint, o
 **Dispatch.** With `et_date=2026-12-08`: the board of that ET date (ATL-BOS final, MEM-SA in play at 04:08Z) is the slate the box scores come from, and the default date rolls to 2026-12-09 at 05:00Z with no game on it.
 
 **Not covered (Rule 91).** One request per parameter set at one moment; a cache hit from an earlier request would show a past Worker success, not a fresh one, and the printed headers say which this was. `n` is one evening's rosters (two games). The driver (network, parameter sets, log, manifest) is still run by no mutant: only `relayListCall` and `listDist` are. No lineups endpoint is read (ADR-006 narrows the allow-list to one path).
+
+## Result of run 48227996720, read 2026-12-09 at about 04:35Z (Amendment A2 applied as written)
+
+**What ran.** `nba-ratings-source-probe`, dispatched 04:22:31Z with `et_date=2026-12-08` on laboratory `79d3e0d4`. The self-test (31 of 31) and the mutation harness (50 of 50) ran first and passed; the reads ran 04:22:45Z to 04:29:46Z; the evidence is `outbox/nba-ratings-source-20261209T042245Z.{txt,json}` (commit `95fa9b4a`).
+
+**What it read.**
+
+- **R1w, the Worker's own egress**, `GET /nba-stats/leaguedashplayerstats`, Season 2026-27, `PerMode=PerGame`, each parameter set once: Base minimal HTTP 520 in 40,928 ms; Base full HTTP 520 in 40,646 ms; Advanced minimal HTTP 520 in 40,864 ms; Advanced full HTTP 520 in 40,882 ms (the Worker answered at 04:27:42Z, 04:28:23Z, 04:29:03Z and 04:29:44Z). Each body is 22 bytes, "nba-stats returned 520", with `x-relay-error: nba-stats-520` and `x-field-source: stats.nba.com`. The relay's `relayFetch` forwards the upstream status and sets no timeout of its own (`src/cache-helpers.js`, lines 77 to 83 of the relay at `c3c01d4`), so the 520 is the status the Worker's own request to stats.nba.com received after about 41 s.
+- **R1, a runner to stats.nba.com** with the relay's headers: 6 of 6 TimeoutError at 40 s (Base, Advanced and lineups, each with the full and the minimal set). With the first run's 6 of 6 that is 12 of 12 from a runner.
+- **R3, BDL `season_averages`** for `season=2025` and `season=2026`: HTTP 200, 0 rows each.
+- **R2, the clutch objects the Worker's cron writes:** both updated 2026-12-02T12:45:23Z, 159.6 h before the read.
+- **R4, the board of 2026-12-08:** two games (BOS@ATL final, SA@MEM live), 20 players judged (top 5 per team). The client's BDL rule finds 0 of 20, because BDL has no rows. The stats.nba.com list was NOT READ.
+
+**The rule as written.** The manifest's `listSource` is null. By amendment A2, rules 2, 3 and 4 are NOT MEASURED, the build item STOPs, and no other list is substituted. Premise P-A (the Worker answers the new path) is refuted: 4 of 4 attempts returned a status other than 200 and no result set. P-B to P-E (the minimal set is enough, the six-hour lifetime, the column names, the season honoured) were not reached; nothing was printed to read them against. Rule 5, the display scale, is not declared, because there is no distribution to declare it from.
+
+**Coverage (Rule 91).** One request per parameter set, each at one moment; the one path `/leaguedashplayerstats`; Season 2026-27 only; one evening's two games on the board. It does not say the path never answers, why it did not, or anything about another endpoint, season or hour.
+
+**What this does not change.** Test W (03:11Z) read a different path (`/leagueLeaders`), once, and the workflow printed the status and the first 400 bytes and no headers, so a cache hit is not excluded; its result stands as measured and says nothing about this path. The allow-list entry for `/leaguedashplayerstats` (relay `10ea449`) is live (the answer is a 520 from upstream, not the 403 the lineups path gets); the owner's OPEN 1 in ADR-006 is unanswered, and with no source answering it has nothing to gate yet.
+
+## Amendment A3 (declared 2026-12-09 at about 04:40Z, before the run it governs)
+
+A diagnostic, not a new judgment: it does not change A2's STOP. Rule 77 asks for the cause before an explanation, and the 520 has not been read against anything. One dispatch of `probe-url.yml` reads three URLs through the Worker once each (its curl waits at most 30 s, so a request the Worker holds for about 41 s reads there as "unreachable", and an answer inside 30 s reads with its status):
+
+1. `/nba-stats/leaguedashteamstats?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base`: an allow-listed team-level path of the same family (ADR-003 extension of June 10).
+2. `/nba-stats/leaguedashplayerclutch?LeagueID=00&Season=2026-27&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base`: an allow-listed player-level path of the same family.
+3. `/nba-stats/leaguedashplayerstats?LeagueID=00&Season=2025-26&SeasonType=Regular+Season&PerMode=PerGame&MeasureType=Base`: the new path, last season.
+
+**What each outcome means, written before the run.**
+
+| outcome | reading |
+|---|---|
+| 1, 2 and 3 each answer HTTP 200 | the Worker reaches this family; the 520 belongs to the 2026-27 player list; the cause is not shown; the next step is the same list at another hour |
+| 1 answers; 2 and 3 do not | the team-level path answers and the player-level paths do not, from the Worker, today |
+| none answers | the Worker is not answered by stats.nba.com for this family at this moment; Test W's 200 stands as a different path at a different moment |
+| any other mix | reported as measured, with no reading |
+
+A 200 on 1 or 2 is read as "answered", not as "fresh": the run prints no cache header, and the client may have asked the same URL before.
