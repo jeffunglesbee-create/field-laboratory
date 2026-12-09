@@ -68,6 +68,22 @@ fake-profound endings.
     touches. Nothing may undo or work around a ruling or a hold.
   - Filing is not the work. After filing, build what is unblocked; do not stop
     at the filing.
+- **NO-BDL-A.** Do not use BallDontLie (BDL) for any process, item or feature,
+  and do not propose it. Direct owner order, 2026-12-09, standing, all
+  repositories. The owner's words: "Bdl api key has been invalid for around six
+  months" and, in the same turn, "don't use BDL for any process, item or
+  feature". The key is reported dead, so there is nothing to rotate; the work is
+  to stop using the provider and remove the literal.
+  - Here: `scripts/nba-ratings-source-probe.mjs` lost its BDL arm (`f13f317f`)
+    and Gate B's reason stopped naming the provider (`8457e882`); the served-text
+    census (`outbox/served-text-census-2026-12-09.mjs`, workflow
+    `served-text-census.yml`) asks the deployed client for the provider's tokens.
+    This repository's record is `outbox/cc-session-2026-12-09-bdl-out-lab.md`.
+  - The footprint, the order of work across the repositories, the guard that
+    fails when the use returns, and the done condition are sections 13 and 14 of
+    jubilant-bassoon `docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md`.
+  - Historical records in `docs/` and `outbox/` stay as recorded. Never write the
+    key literal anywhere.
 
 ## Probe-first, and it applies to commits (not just CC-CMDs)
 
