@@ -1,0 +1,43 @@
+chart-stroke-probe 2026-12-08  (jubilant-bassoon CC-CMD-2026-12-08-chart-stroke-var-unresolved, Task 0)
+run        2026-12-09T06:08:13.291Z   lab HEAD dcd1d73d8183
+client     38b2d14a2ca23ad58262afe130ef494681da270d   (/home/runner/work/field-laboratory/field-laboratory/client)
+sources    src/utils/chart.js 9772 bytes sha256:145f98fbbdff   src/legacy/field.js 2414217 bytes sha256:adc960b5af14
+libraries  uPlot 1.6.32 (client node_modules)   esbuild 0.28.1 (client node_modules)
+tokens     --white #f2f2fa (index.html:68)   --smoke #6a6a8a (index.html:66)   --c-nba #f97316 (index.html:76)
+scan       2 fieldChart calls in src/legacy/field.js (comments blanked with the client's own lexer): line 7346, line 28942
+bundle     src/utils/chart.js and uPlot as one script, 151135 bytes
+engine     HeadlessChrome/151.0.7922.34   devicePixelRatio 2   line pixel = alpha >= 128   same colour = within 3 per channel   VOID under 20 line pixels
+
+controls (the instrument must read a colour it was given)
+  C0  a literal #f97316   want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+  C1  a literal #000000   want (0,0,0) #000000  drew (0,0,0) x 1844 (100% of the line)  PASS
+
+call sites in src/legacy/field.js (each one's own colors array, through the real module)
+  S1  field.js:7346 colors ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+       expected because: the page's own --c-nba
+  S2  field.js:28942 colors (no colors option)  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+       expected because: no colour is given: the module default (--white)
+
+enumerated pairs (each through the real fieldChart; the page group is what the page defines)
+  P1  [tok] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+  P2  [green] ["var(--c-nba,#f97316)"]  want (0,255,0) #00ff00  drew (0,255,0) x 1844 (100% of the line)  PASS
+  P3  [unset] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+  P4  [unset] ["var(--c-live)"]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P5  [tok] ["#abcdef"]  want (171,205,239) #abcdef  drew (171,205,239) x 1844 (100% of the line)  PASS
+  P6  [tok] ["rgb(1,2,3)"]  want (1,2,3) rgb(1,2,3)  drew (1,2,3) x 1844 (100% of the line)  PASS
+  P7  [tok] [""]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P8  [tok] ["@undefined"]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P9  [tok] (no colors option)  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P10 [tok] ["var(--c-nba"]  want (242,242,250) #f2f2fa  drew (242,242,250) x 1844 (100% of the line)  PASS
+  P11 [detached] ["var(--c-nba,#f97316)"]  want (249,115,22) #f97316  drew (249,115,22) x 1844 (100% of the line)  PASS
+  P12 [detached] ["var(--c-live)"]  want (242,242,242) #f2f2f2  drew (242,242,242) x 1844 (100% of the line)  PASS
+
+served     https://jubilant-bassoon.jeffunglesbee.workers.dev/  HTTP 200  2141431 bytes  SW_VERSION 2026-12-09b  expected 2026-12-09b
+           colors:[var(--c-live)] call-site pattern: 0 matches   (must be 0 for PASS)
+           colors:[var(--c-nba,#f97316)] control pattern: 1 match   (the control: at least 1, or the count above is void)
+           PASS
+
+coverage: checked 2 of 2 call sites (field.js:7346, field.js:28942); 12 of 12 enumerated pairs, 12 read as expected; 2 of 2 controls read their own colour; served page 1 of 1 fetched
+not covered: WebKit and Firefox (one engine, Chromium); the product card behind the line; a fieldChart caller outside src/legacy/field.js; fieldChart's setData update path (a mounted chart keeps the stroke it was mounted with)
+reason: every call site, every pair and the served page read as expected
+PASS
