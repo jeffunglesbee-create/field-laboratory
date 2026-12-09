@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `bbe6695` | 2026-12-09 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | docs: the laboratory's BDL-out session doc records what 406e3551 said it recorded (Part 5) |
+| `bd181e2` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b7c6f97` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48353950703 |
 | `eb3b37c` | 2026-12-09 | [served-text-census-20261209T170139Z.txt](served-text-census-20261209T170139Z.txt) | probe: the served text read for the removed provider across every tracked path, run 48355967212 |
 | `1f5c413` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: re-read 1 of 2 of the ratings-source probe, rules 1 to 4 applied as declared |
