@@ -1,0 +1,90 @@
+# R1's done condition, read on a runner: the served page names none of the eight retired identifiers
+# (field-relay-nba docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md, "LIVE PROBE RESULT 2026-12-09", item 5, task R1).
+# CI-as-proxy: the authoring sandbox cannot reach *.workers.dev, so a runner reads the page.
+#
+# The count is the CC-CMD's own pipeline, `grep -a -o -E '<the eight>' | wc -l`, run on a saved copy of the page and not on a stream, so a failed fetch cannot print 0.
+# Beside it, so that 0 cannot mean "nothing was read" (Rule 91): the HTTP status, the byte count, the `<title>FIELD` marker and the SW_VERSION the page serves; a positive
+# control, the same pipeline on the client's index.html at a commit BEFORE the retire (a copy of the source, not the old served page, which is gone), which must count more
+# than 0; and the per-name counts of both. The verdict is PASS only when every one of those holds.
+# Its designed failures, each run before this file was committed: outbox/served-page-names-test-2026-12-09.mjs and its output.
+#
+# DISPATCH ONLY, no schedule: it answers one question; a monitor is a recurring Actions cost (CLAUDE.md, "Actions budget"). READ-ONLY: it writes nothing, to the
+# repository or anywhere else. The run log is the artifact; a copy of it is committed to outbox/ by hand.
+name: served-page-names
+
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: 'The served page'
+        required: true
+        default: 'https://jubilant-bassoon.jeffunglesbee.workers.dev/'
+      control_sha:
+        description: 'Client commit whose index.html is the positive control (a commit before the retire)'
+        required: true
+        default: '7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1'
+      min_sw:
+        description: 'The oldest SW_VERSION the served page may carry (the retire commit a8ad9a8b is 2026-12-09c)'
+        required: true
+        default: '2026-12-09c'
+
+permissions:
+  contents: read
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Count the eight names on the served page, with the controls beside it
+        env:
+          URL: ${{ inputs.url }}
+          CONTROL_URL: https://raw.githubusercontent.com/jeffunglesbee-create/jubilant-bassoon/${{ inputs.control_sha }}/index.html
+          MIN_SW: ${{ inputs.min_sw }}
+        run: |
+          set -uo pipefail
+          NAMES='buildNBAOncourtContext|homeOncourt|awayOncourt|homeStintPM|awayStintPM|homeStintNet|awayStintNet|stintLabel'
+          FAIL=0
+          bad() { echo "FAIL: $*"; FAIL=1; }
+          # grep exits 1 when nothing matches, which is the count 0 and not an error, so that exit is absorbed here and nowhere else.
+          count() { { grep -a -o -E "$1" "$2" || true; } | wc -l | tr -d ' '; }
+          # curl prints 000 when it could not connect, and exits non-zero: the code is kept, the exit is not.
+          fetch() { local c; c=$(curl -sS --max-time 60 -o "$2" -w '%{http_code}' "$1" 2>/dev/null) || true; echo "${c:-000}"; }
+          : > page.html
+          : > control.html
+          CODE=$(fetch "$URL" page.html)
+          CCODE=$(fetch "$CONTROL_URL" control.html)
+          BYTES=$(wc -c < page.html | tr -d ' ')
+          CBYTES=$(wc -c < control.html | tr -d ' ')
+          TITLE=$(grep -a -c '<title>FIELD' page.html || true)
+          SERVED_SW=$(grep -a -o -E 'SW_VERSION = .[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]*' page.html | head -1 | grep -o -E '[0-9]{4}-[0-9]{2}-[0-9]{2}[a-z]*$' || true)
+          SERVED=$(count "$NAMES" page.html)
+          CONTROL=$(count "$NAMES" control.html)
+          WIDER=$({ grep -a -o -i -E 'oncourt|stint' page.html || true; } | wc -l | tr -d ' ')
+          echo "served page:  $URL"
+          echo "  HTTP $CODE, $BYTES bytes, <title>FIELD lines: $TITLE, SW_VERSION: ${SERVED_SW:-none}"
+          echo "control:      $CONTROL_URL"
+          echo "  HTTP $CCODE, $CBYTES bytes"
+          echo "the eight names, counted with: grep -a -o -E '$NAMES' FILE | wc -l"
+          for n in ${NAMES//|/ }; do
+            printf '  %-24s served %3s   control %3s\n' "$n" "$(count "$n" page.html)" "$(count "$n" control.html)"
+          done
+          echo "  TOTAL                    served $SERVED   control $CONTROL"
+          echo "wider spelling, not judged: 'oncourt' or 'stint' in any case, on the served page: $WIDER"
+          [ "$CODE" = 200 ] || bad "the served page answered HTTP $CODE"
+          [ "$TITLE" -ge 1 ] || bad "the served page has no <title>FIELD line, so it is not the app"
+          [ -n "$SERVED_SW" ] || bad "no SW_VERSION in the served page, so it cannot be told from an older deploy"
+          if [ -n "$SERVED_SW" ] && [ "$(printf '%s\n%s\n' "$MIN_SW" "$SERVED_SW" | LC_ALL=C sort | head -1)" != "$MIN_SW" ]; then
+            bad "the served SW_VERSION $SERVED_SW is older than $MIN_SW"
+          fi
+          [ "$CCODE" = 200 ] || bad "the control answered HTTP $CCODE"
+          [ "$CONTROL" -gt 0 ] || bad "the control counted $CONTROL: this count cannot see the names, so 0 on the page would mean nothing"
+          [ $((BYTES * 2)) -ge "$CBYTES" ] || bad "the served page is $BYTES bytes against a control of $CBYTES, under half: it was not read whole"
+          [ "$SERVED" -eq 0 ] || bad "the served page names $SERVED of the eight"
+          echo "coverage: 1 served page read once from one runner (HTTP $CODE, $BYTES bytes, SW_VERSION ${SERVED_SW:-none}); 1 control, the client's index.html source at the commit in the control URL ($CBYTES bytes, $CONTROL names); the eight names, case-sensitive, as the CC-CMD spells them. NOT covered: a page held by a browser's service worker, any deploy target other than this URL, any other spelling (the wider count above is printed, not judged)."
+          if [ "$FAIL" -eq 0 ]; then
+            echo "RESULT: PASS - the served page (SW_VERSION $SERVED_SW) names 0 of the eight, and the same count reads $CONTROL on the control"
+          else
+            echo "RESULT: FAIL - see the FAIL lines above"
+            exit 1
+          fi

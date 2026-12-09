@@ -1,0 +1,31 @@
+block: 3226 characters cut from .github/workflows/served-page-names.yml; sha256[0:16] b0c17f507a442147
+fixture post: sha256[0:16] 72178a6573b0e54d, 2146595 bytes, names (independent JavaScript count) 0
+fixture pre: sha256[0:16] 696d29c8d7cecefc, 2149225 bytes, names (independent JavaScript count) 35
+fixture ctrl: sha256[0:16] cf7803cd29484f65, 2778874 bytes, names (independent JavaScript count) 43
+fixture ctrl0: sha256[0:16] d452bb0680d60b44, 2775085 bytes, names (independent JavaScript count) 0
+control C1 ok  PASS
+control C2 ok  FAIL  "the served page names 35 of the eight"
+control C3 ok  FAIL  "the control counted 0"
+control C4 ok  FAIL  "answered HTTP 000"
+control C5 ok  FAIL  "answered HTTP 404"
+control C6 ok  FAIL  "under half"
+control C7 ok  FAIL  "no <title>FIELD line"
+control C8 ok  FAIL  "no SW_VERSION in the served page"
+control C9 ok  FAIL  "is older than"
+control C10 ok  FAIL  "is older than"
+control C11 ok  FAIL  "the served page names 1 of the eight"
+control C12 ok  FAIL  "answered HTTP 404"
+control C13 ok  FAIL  "the control answered HTTP 404"
+control C14 ok  PASS  "wider spelling, not judged: 'oncourt' or 'stint' in any case, on the served page: 1"
+cross-check: the block's printed totals (C1 served 0 / control 43, C2 served 35) equal the independent counts (0 / 43 / 35)
+as-declared  M1 the control-must-count check removed: declared flips [C3], observed [C3(verdict)]
+as-declared  M2 the served-must-be-zero check removed: declared flips [C2,C11], observed [C2(reason),C11(verdict)]
+as-declared  M3 the served HTTP-status check removed: declared flips [C4,C5,C12], observed [C4(reason),C5(reason),C12(verdict)]
+as-declared  M4 the title check removed: declared flips [C7], observed [C7(verdict)]
+as-declared  M5 the SW_VERSION-present check removed: declared flips [C8], observed [C8(verdict)]
+as-declared  M6 the version comparison reversed: declared flips [C9,C10], observed [C9(verdict),C10(verdict)]
+as-declared  M7 the size check removed: declared flips [C6], observed [C6(verdict)]
+as-declared  M10 the served count read from the control file: declared flips [C1,C2,C11,C14], observed [C1(verdict),C2(reason),C11(reason),C14(verdict)]
+as-declared  M11 the size check inverted: declared flips [C1,C6,C14], observed [C1(verdict),C6(verdict),C14(verdict)]
+as-declared  M12 the control HTTP-status check removed: declared flips [C13], observed [C13(verdict)]
+coverage: 14 cases, the control reproduced all 14 first; 10 of 10 mutants applied (anchors unique, text changed); 10 turned exactly their declared flip set. Mutated: the verdict conditions, the count source, the version comparison. NOT covered: the real network (a local HTTP server stands in for the Worker and for raw.githubusercontent.com), the Actions expression layer (inputs to env), the runner's own curl and grep versions, a page that arrives truncated by a connection drop after a 200.
