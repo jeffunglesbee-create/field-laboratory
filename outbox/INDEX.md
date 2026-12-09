@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e9e1ba7` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3254dff` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48315209285 |
 | `8457e88` | 2026-12-09 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: Gate B's reason no longer says production reads the provider the owner ordered out of use |
 | `f13f317` | 2026-12-09 | [nba-ratings-source-probe-bdl-out-2026-12-09.txt](nba-ratings-source-probe-bdl-out-2026-12-09.txt) | probe: the NBA ratings probe stops reading the provider the quality figure came from (owner order 2026-12-09) |
