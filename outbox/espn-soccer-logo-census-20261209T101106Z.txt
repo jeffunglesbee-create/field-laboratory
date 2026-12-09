@@ -1,0 +1,387 @@
+espn-soccer-logo-census 2026-12-09  (jubilant-bassoon SOCCER_ESPNID against ESPN's CDN, core API and team lists)
+run        2026-12-09T10:11:06.808Z   lab HEAD e7153a90d717
+client     4885aa32a7560d2a17ed55569992e84c7517b390   map src/legacy/field.js
+mode       LIVE: every status below was read in this run
+map        SOCCER_ESPNID at line 6437, 5566 characters sha256:1bb667a99a61
+builder    the page's URL template stands 1 time(s) in src/legacy/field.js (must be 1): https://a.espncdn.com/i/teamlogos/soccer/500/${sid}.png
+index.html literal 5566 characters sha256:1bb667a99a61 at line 11506: identical to the source copy
+literal    260 entries, 141 distinct ids, 259 distinct keys, 0 unread token(s)
+reads      533 reads, 0 needed a retry, 0 ended in an error
+lists
+  eng.1  required  HTTP 200  20 teams  season 2026  English Premier League
+  esp.1  required  HTTP 200  20 teams  season 2026  Spanish LALIGA
+  ger.1  required  HTTP 200  18 teams  season 2026  German Bundesliga
+  fra.1  required  HTTP 200  18 teams  season 2026  French Ligue 1
+  ita.1  required  HTTP 200  20 teams  season 2026  Italian Serie A
+  usa.1  required  HTTP 200  32 teams  season 2026  MLS
+  eng.2  extra     HTTP 200  24 teams  season 2026  English League Championship
+  eng.3  extra     HTTP 200  24 teams  season 2026  English League One
+  eng.4  extra     HTTP 200  24 teams  season 2026  English League Two
+  esp.2  extra     HTTP 200  22 teams  season 2026  Spanish LALIGA 2
+  ger.2  extra     HTTP 200  18 teams  season 2026  German 2. Bundesliga
+  fra.2  extra     HTTP 200  18 teams  season 2026  French Ligue 2
+  ita.2  extra     HTTP 200  20 teams  season 2026  Italian Serie B
+controls
+  C0 ok   a known club (barcelona, id 83) must grade MATCH  (crest 200, record 200, match EXACT)
+  C1 ok   an id ESPN does not have (99999999) must read as missing, in the CDN and in the core API  (crest 404, record 404)
+  C2 ok   a designed wrong id (real madrid under another club's id) must grade OTHER-CLUB with the right id proposed  (graded OTHER-CLUB, proposal 222)
+
+ids (141 distinct, worst first)
+  77     BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: athletic bilbao=BROKEN; athletic club=BROKEN  -> proposes 93
+  240    BROKEN         crest 404                "Piacenza" / PIA  [logo none]  keys: valencia cf=BROKEN; valencia=BROKEN  -> proposes 94
+  518    BROKEN         crest 404                "Arsenal Kyiv" / Arsenal Kyiv  [logo none]  keys: losc lille=BROKEN; lille=BROKEN  -> proposes 166
+  520    BROKEN         crest 404                "Cosmos" / COS  [logo none]  keys: montpellier hsc=BROKEN; montpellier=BROKEN  -> proposes 274
+  554    BROKEN         crest 404                "FK Obilic" / FK Obilic  [logo none]  keys: villarreal cf=BROKEN; villarreal=BROKEN  -> proposes 102
+  1075   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: deportivo alavés=BROKEN; alavés=BROKEN; alaves=BROKEN  -> proposes 96
+  3800   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: sv darmstadt 98=BROKEN; darmstadt=BROKEN  -> proposes 3812
+  3807   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: eintracht frankfurt=BROKEN; frankfurt=BROKEN  -> proposes 125
+  3808   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: hamburger sv=BROKEN; hamburger=BROKEN
+  3809   BROKEN         crest 404                "Coalville Town" / CTFC  [logo none]  keys: hertha bsc=BROKEN; hertha berlin=BROKEN  -> proposes 129
+  3811   BROKEN         crest 404                "Kickers Offenbach" / "Offenbach" / Offenbach  [logo none]  keys: union berlin=BROKEN; 1. fc union berlin=BROKEN  -> proposes 598
+  3815   BROKEN         crest 404                "Elazigspor" / Elazigspor  [logo none]  keys: vfb stuttgart=BROKEN; stuttgart=BROKEN  -> proposes 134
+  3816   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: bayer 04 leverkusen=BROKEN; bayer leverkusen=BROKEN; leverkusen=BROKEN  -> proposes 131
+  3817   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: fc schalke 04=BROKEN; schalke=BROKEN  -> proposes 133
+  3819   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: 1. fc köln=BROKEN; köln=BROKEN; koln=BROKEN
+  3820   BROKEN         crest 404                "Wuppertaler SV" / "Wuppertaler " / WUP  [logo none]  keys: vfl wolfsburg=BROKEN; wolfsburg=BROKEN  -> proposes 138
+  3821   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: tsg hoffenheim=BROKEN; hoffenheim=BROKEN  -> proposes 7911
+  3823   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: 1. fsv mainz 05=BROKEN; mainz=BROKEN  -> proposes 2950
+  3824   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: borussia mönchengladbach=BROKEN; gladbach=BROKEN  -> proposes 268
+  3825   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: real mallorca=BROKEN; mallorca=BROKEN  -> proposes 84
+  3826   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: sc freiburg=BROKEN; freiburg=BROKEN  -> proposes 126
+  3828   BROKEN         crest 404                "Braintree Town" / "Braintree" / BRN  [logo none]  keys: fc augsburg=BROKEN; augsburg=BROKEN  -> proposes 3841
+  3831   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: 1. fc heidenheim 1846=BROKEN; heidenheim=BROKEN  -> proposes 6418
+  3832   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: holstein kiel=BROKEN  -> proposes 7884
+  3833   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: levante=BROKEN  -> proposes 1538
+  3834   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: real betis=BROKEN; betis=BROKEN  -> proposes 244
+  3836   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: eibar=BROKEN  -> proposes 3752
+  3840   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: celta vigo=BROKEN; celta=BROKEN  -> proposes 85
+  3843   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: rayo vallecano=BROKEN  -> proposes 101
+  3846   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: granada=BROKEN  -> proposes 3747
+  3847   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: cadiz=BROKEN  -> proposes 3842
+  3848   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: elche cf=BROKEN; elche=BROKEN  -> proposes 3751
+  4061   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: ss lazio=BROKEN; lazio=BROKEN  -> proposes 112
+  5549   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: vancouver whitecaps fc=BROKEN; vancouver whitecaps=BROKEN  -> proposes 9727
+  5971   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: acf fiorentina=BROKEN; fiorentina=BROKEN  -> proposes 109
+  5973   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: como 1907=BROKEN; como=BROKEN  -> proposes 2572
+  5974   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: us cremonese=BROKEN; cremonese=BROKEN  -> proposes 4050
+  5975   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: cagliari calcio=BROKEN; cagliari=BROKEN  -> proposes 2925
+  5977   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: frosinone calcio=BROKEN; frosinone=BROKEN  -> proposes 4057
+  5981   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: empoli fc=BROKEN; empoli=BROKEN  -> proposes 2574
+  5987   BROKEN         crest 404                "Al Ahly Cairo" / "Ahly Cairo" / Ahly Cairo  [logo none]  keys: us lecce=BROKEN; lecce=BROKEN  -> proposes 113
+  5988   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: parma calcio 1913=BROKEN; parma=BROKEN  -> proposes 115
+  5989   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: us salernitana 1919=BROKEN; salernitana=BROKEN
+  5990   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: ssc napoli=BROKEN; napoli=BROKEN  -> proposes 114
+  5992   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: udinese calcio=BROKEN; udinese=BROKEN  -> proposes 118
+  5996   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: hellas verona=BROKEN; verona=BROKEN  -> proposes 119
+  5997   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: venezia fc=BROKEN; venezia=BROKEN  -> proposes 17530
+  5999   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: ac monza=BROKEN; monza=BROKEN  -> proposes 4007
+  7692   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: fc cincinnati=BROKEN  -> proposes 18267
+  7926   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: stade brestois 29=BROKEN; brest=BROKEN  -> proposes 6997
+  7929   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: aj auxerre=BROKEN; auxerre=BROKEN  -> proposes 172
+  7936   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: sco angers=BROKEN; angers=BROKEN  -> proposes 7868
+  7937   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: as saint-étienne=BROKEN; saint-etienne=BROKEN; st etienne=BROKEN  -> proposes 178
+  7940   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: fc lorient=BROKEN; lorient=BROKEN  -> proposes 273
+  7941   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: fc metz=BROKEN; metz=BROKEN  -> proposes 177
+  7943   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: toulouse fc=BROKEN; toulouse=BROKEN  -> proposes 179
+  7948   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: le havre ac=BROKEN; le havre=BROKEN  -> proposes 3236
+  7956   BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: clermont foot 63=BROKEN; clermont=BROKEN  -> proposes 3171
+  7961   BROKEN         crest 404                "Okzhetpes Kokshetau" / "Okzhetpes Ko" / Okzhetpes Ko  [logo none]  keys: paris fc=BROKEN  -> proposes 6851
+  10007  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: brentford=BROKEN  -> proposes 337
+  11611  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: real salt lake=BROKEN  -> proposes 4771
+  13881  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: philadelphia union=BROKEN  -> proposes 10739
+  14153  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: inter miami cf=BROKEN; inter miami=BROKEN  -> proposes 20232
+  14912  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: orlando city sc=BROKEN  -> proposes 12011
+  15296  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: new york city fc=BROKEN; new york city=BROKEN  -> proposes 17606
+  16528  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: fc dallas=BROKEN  -> proposes 185
+  16543  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: los angeles fc=BROKEN; lafc=BROKEN  -> proposes 18966
+  16590  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: houston dynamo fc=BROKEN; houston dynamo=BROKEN  -> proposes 6077
+  17012  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: nashville sc=BROKEN  -> proposes 18986
+  17016  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: atlanta united fc=BROKEN  -> proposes 18418
+  18053  BROKEN         crest 404                "Paimpol" / Paimpol  [logo none]  keys: austin fc=BROKEN  -> proposes 20906
+  19537  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: charlotte fc=BROKEN  -> proposes 21300
+  20128  BROKEN         crest 404                no record (HTTP 404)  [logo none]  keys: st. louis city sc=BROKEN  -> proposes 21812
+  5765   LOGO-MISMATCH  crest 200 png 96043B     "Stetson Hatters" / "Stetson" / STET  [logo MISMATCH]  keys: olympique lyonnais=LOGO-MISMATCH; lyon=LOGO-MISMATCH
+  9      UNCONFIRMED    crest 200 png 155584B    "Gimnasia La Plata" / "Gimnasia LP" / GLP  [logo ok]  keys: sporting kansas city=OTHER-CLUB  -> proposes 186
+  102    UNCONFIRMED    crest 200 png 100657B    "Villarreal" / VIL  [logo ok]  keys: atalanta bc=UNCONFIRMED; atalanta=OTHER-CLUB  -> proposes 105
+  105    UNCONFIRMED    crest 200 png 17663B     "Atalanta" / ATA  [logo ok]  keys: bologna fc 1909=OTHER-CLUB; bologna=OTHER-CLUB  -> proposes 107
+  107    UNCONFIRMED    crest 200 png 34384B     "Bologna" / BOL  [logo ok]  keys: uc sampdoria=UNCONFIRMED; sampdoria=OTHER-CLUB  -> proposes 2734
+  113    UNCONFIRMED    crest 200 png 30558B     "Lecce" / LEC  [logo ok]  keys: torino fc=OTHER-CLUB; torino=OTHER-CLUB  -> proposes 239
+  221    UNCONFIRMED    crest 200 png 28087B     "Club Atlético Morelia" / "Morelia" / MOR  [logo ok]  keys: dc united=UNCONFIRMED
+  226    UNCONFIRMED    crest 200 png 42538B     "Atlante" / ATL  [logo ok]  keys: chicago fire fc=OTHER-CLUB; chicago fire=OTHER-CLUB  -> proposes 182
+  228    UNCONFIRMED    crest 200 png 76465B     "León" / LEO  [logo ok]  keys: new england revolution=OTHER-CLUB  -> proposes 189
+  231    UNCONFIRMED    crest 200 png 201364B    "Puebla" / PUE  [logo ok]  keys: san jose earthquakes=OTHER-CLUB  -> proposes 191
+  244    UNCONFIRMED    crest 200 png 25867B     "Real Betis" / "Betis" / BET  [logo ok]  keys: sevilla=OTHER-CLUB; sevilla fc=OTHER-CLUB  -> proposes 243
+  250    UNCONFIRMED    crest 200 png 47821B     "St Mirren" / STM  [logo ok]  keys: rcd espanyol=OTHER-CLUB; espanyol=OTHER-CLUB  -> proposes 88
+  253    UNCONFIRMED    crest 200 png 85467B     "Inverness Caledonian Thistle" / "Inverness CT" / ICT  [logo ok]  keys: columbus crew=OTHER-CLUB  -> proposes 183
+  254    UNCONFIRMED    crest 200 png 31444B     "Falkirk" / FALK  [logo ok]  keys: colorado rapids=OTHER-CLUB  -> proposes 184
+  332    UNCONFIRMED    crest 200 png 104395B    "Oldham Athletic" / "Oldham" / OLD  [logo ok]  keys: ipswich town=OTHER-CLUB; ipswich=OTHER-CLUB  -> proposes 373
+  347    UNCONFIRMED    crest 200 png 76588B     "Cardiff City" / "Cardiff" / CAR  [logo ok]  keys: burnley=OTHER-CLUB  -> proposes 379
+  399    UNCONFIRMED    crest 200 png 57438B     "Sheffield Wednesday" / "Sheffield Wed" / SHW  [logo ok]  keys: new york red bulls=UNCONFIRMED; red bull new york=OTHER-CLUB  -> proposes 190
+  516    UNCONFIRMED    crest 200 png 79895B     "Dinamo Bucharest" / "Dinamo Bucha" / Dinamo Bucha  [logo ok]  keys: olympique de marseille=UNCONFIRMED; marseille=OTHER-CLUB  -> proposes 176
+  519    UNCONFIRMED    crest 200 png 33728B     "Rapid Vienna" / VIE  [logo ok]  keys: stade rennais fc=OTHER-CLUB; rennes=OTHER-CLUB  -> proposes 169
+  521    UNCONFIRMED    crest 200 png 32078B     "Slovan Bratislava" / "S Bratislava" / SLB  [logo ok]  keys: fc nantes=OTHER-CLUB; nantes=OTHER-CLUB  -> proposes 165
+  523    UNCONFIRMED    crest 200 png 74003B     "Zalgiris Vilnius" / FKZ  [logo ok]  keys: ogc nice=OTHER-CLUB; nice=OTHER-CLUB  -> proposes 2502
+  524    UNCONFIRMED    crest 200 png 131310B    "Maccabi Tel-Aviv" / MTA  [logo ok]  keys: as monaco=OTHER-CLUB; monaco=OTHER-CLUB  -> proposes 174
+  528    UNCONFIRMED    crest 200 png 17217B     "Shakhter Soligorsk" / "S. Soligorsk" / SHA  [logo ok]  keys: la galaxy=OTHER-CLUB; los angeles galaxy=UNCONFIRMED  -> proposes 187
+  3812   UNCONFIRMED    crest 200 png 118513B    "SV Darmstadt 98" / "Darmstadt" / SVD  [logo ok]  keys: sv werder bremen=OTHER-CLUB; werder bremen=OTHER-CLUB; bremen=OTHER-CLUB  -> proposes 137
+  3829   UNCONFIRMED    crest 200 png 121214B    "Chorley" / CHO  [logo ok]  keys: vfl bochum=OTHER-CLUB; bochum=OTHER-CLUB  -> proposes 121
+  3837   UNCONFIRMED    crest 200 png 26095B     "Bursaspor" / Bursaspor  [logo ok]  keys: ca osasuna=OTHER-CLUB; osasuna=OTHER-CLUB  -> proposes 97
+  3841   UNCONFIRMED    crest 200 png 24973B     "FC Augsburg" / "Augsburg" / FCA  [logo ok]  keys: real sociedad=OTHER-CLUB  -> proposes 89
+  3842   UNCONFIRMED    crest 200 png 87306B     "Cádiz" / CAD  [logo ok]  keys: getafe cf=OTHER-CLUB; getafe=OTHER-CLUB  -> proposes 2922
+  3845   UNCONFIRMED    crest 200 png 60040B     "Adanaspor" / ADA  [logo ok]  keys: ud almería=OTHER-CLUB; almeria=OTHER-CLUB  -> proposes 6832
+  3849   UNCONFIRMED    crest 200 png 55482B     "FC Erzgebirge Aue" / "Erzgebirge" / ERZ  [logo ok]  keys: girona fc=OTHER-CLUB; girona=OTHER-CLUB  -> proposes 9812
+  3850   UNCONFIRMED    crest 200 png 16841B     "Krylia Sovetov" / "Krylia" / KSS  [logo ok]  keys: ud las palmas=OTHER-CLUB; las palmas=OTHER-CLUB  -> proposes 98
+  7939   UNCONFIRMED    crest 200 png 104231B    "Balestier Khalsa FC" / "Balestier Khalsa" / BAL  [logo ok]  keys: rc lens=OTHER-CLUB; lens=OTHER-CLUB  -> proposes 175
+  7944   UNCONFIRMED    crest 200 png 53887B     "Orebro SK" / ORE  [logo ok]  keys: rc strasbourg alsace=UNCONFIRMED; rc strasbourg=OTHER-CLUB; strasbourg=OTHER-CLUB  -> proposes 180
+  9721   UNCONFIRMED    crest 200 png 31422B     "Rochester New York FC" / "Rochester" / RNY  [logo ok]  keys: toronto fc=OTHER-CLUB; toronto=OTHER-CLUB  -> proposes 7318
+  10102  UNCONFIRMED    crest 200 png 58681B     "Claypole" / CLA  [logo ok]  keys: portland timbers=OTHER-CLUB  -> proposes 9723
+  18284  UNCONFIRMED    crest 200 png 25768B     "Güemes" / CAG  [logo ok]  keys: minnesota united fc=OTHER-CLUB; minnesota united=OTHER-CLUB  -> proposes 17362
+  21060  UNCONFIRMED    crest 200 png 53898B     "Sunderland" / SUN  [logo ok]  keys: san diego fc=OTHER-CLUB  -> proposes 22529
+  83     CONFIRMED      crest 200 png 25584B     "Barcelona" / BAR  [logo ok]  keys: fc barcelona=MATCH; barcelona=MATCH
+  86     CONFIRMED      crest 200 png 43601B     "Real Madrid" / RMA  [logo ok]  keys: real madrid=MATCH
+  103    CONFIRMED      crest 200 png 65777B     "AC Milan" / "Milan" / MIL  [logo ok]  keys: ac milan=MATCH; milan=MATCH; ac milan=MATCH
+  104    CONFIRMED      crest 200 png 76247B     "AS Roma" / ROMA  [logo ok]  keys: as roma=MATCH; roma=MATCH
+  110    CONFIRMED      crest 200 png 43426B     "Internazionale" / "Inter Milan" / INT  [logo ok]  keys: fc internazionale milano=MATCH-WEAK; inter milan=MATCH; inter=MATCH-WEAK; internazionale=MATCH
+  111    CONFIRMED      crest 200 png 8610B      "Juventus" / JUV  [logo ok]  keys: juventus fc=MATCH; juventus=MATCH
+  124    CONFIRMED      crest 200 png 45044B     "Borussia Dortmund" / "Dortmund" / DOR  [logo ok]  keys: borussia dortmund=MATCH; dortmund=MATCH
+  132    CONFIRMED      crest 200 png 93000B     "Bayern Munich" / "Bayern" / MUN  [logo ok]  keys: fc bayern münchen=MATCH-WEAK; fc bayern=MATCH; bayern munich=MATCH; bavern munich=ALIAS-UNVERIFIED
+  160    CONFIRMED      crest 200 png 59170B     "Paris Saint-Germain" / "PSG" / PSG  [logo ok]  keys: paris saint-germain=MATCH; paris saint-germain fc=MATCH; psg=MATCH
+  331    CONFIRMED      crest 200 png 77720B     "Brighton & Hove Albion" / "Brighton" / BHA  [logo ok]  keys: brighton & hove albion=MATCH; brighton=MATCH
+  349    CONFIRMED      crest 200 png 61133B     "AFC Bournemouth" / "Bournemouth" / BOU  [logo ok]  keys: afc bournemouth=MATCH; bournemouth=MATCH
+  357    CONFIRMED      crest 200 png 237616B    "Leeds United" / "Leeds" / LEE  [logo ok]  keys: leeds united=MATCH; leeds=MATCH
+  359    CONFIRMED      crest 200 png 36280B     "Arsenal" / ARS  [logo ok]  keys: arsenal=MATCH
+  360    CONFIRMED      crest 200 png 73159B     "Manchester United" / "Man Utd" / MAN  [logo ok]  keys: manchester united=MATCH
+  361    CONFIRMED      crest 200 png 189751B    "Newcastle United" / "Newcastle" / NEW  [logo ok]  keys: newcastle united=MATCH; newcastle=MATCH
+  362    CONFIRMED      crest 200 png 78018B     "Aston Villa" / AVL  [logo ok]  keys: aston villa=MATCH
+  363    CONFIRMED      crest 200 png 59969B     "Chelsea" / CHE  [logo ok]  keys: chelsea=MATCH
+  364    CONFIRMED      crest 200 png 35827B     "Liverpool" / LIV  [logo ok]  keys: liverpool=MATCH
+  367    CONFIRMED      crest 200 png 26224B     "Tottenham Hotspur" / "Spurs" / TOT  [logo ok]  keys: tottenham hotspur=MATCH; tottenham=MATCH-WEAK; spurs=MATCH
+  368    CONFIRMED      crest 200 png 146091B    "Everton" / EVE  [logo ok]  keys: everton=MATCH
+  370    CONFIRMED      crest 200 png 16696B     "Fulham" / FUL  [logo ok]  keys: fulham=MATCH
+  371    CONFIRMED      crest 200 png 89392B     "West Ham United" / "West Ham" / WHU  [logo ok]  keys: west ham united=MATCH; west ham=MATCH
+  375    CONFIRMED      crest 200 png 54813B     "Leicester City" / "Leicester" / LEI  [logo ok]  keys: sunderland afc=OTHER-CLUB; sunderland=OTHER-CLUB; leicester city=MATCH; leicester=MATCH  -> proposes 366
+  380    CONFIRMED      crest 200 png 35485B     "Wolverhampton Wanderers" / "Wolves" / WOL  [logo ok]  keys: wolverhampton wanderers=MATCH; wolves=MATCH
+  382    CONFIRMED      crest 200 png 130387B    "Manchester City" / "Man City" / MNC  [logo ok]  keys: manchester city=MATCH
+  384    CONFIRMED      crest 200 png 80572B     "Crystal Palace" / "C Palace" / CRY  [logo ok]  keys: crystal palace=MATCH
+  393    CONFIRMED      crest 200 png 20645B     "Nottingham Forest" / "Nottm Forest" / NFO  [logo ok]  keys: nottingham forest=MATCH; nottm forest=MATCH
+  1068   CONFIRMED      crest 200 png 34532B     "Atlético Madrid" / "Atlético" / ATM  [logo ok]  keys: atlético madrid=MATCH; atletico madrid=MATCH; atletico de madrid=MATCH
+  9720   CONFIRMED      crest 200 png 102401B    "CF Montréal" / MTL  [logo ok]  keys: cf montréal=MATCH; cf montreal=MATCH; fc montreal=MATCH
+  9726   CONFIRMED      crest 200 png 55362B     "Seattle Sounders FC" / "Seattle" / SEA  [logo ok]  keys: seattle sounders fc=MATCH
+  11420  CONFIRMED      crest 200 png 62907B     "RB Leipzig" / RBL  [logo ok]  keys: rb leipzig=MATCH; rasenballsport leipzig=ALIAS-UNVERIFIED
+
+keys that are not a plain MATCH
+  MATCH-WEAK       "tottenham"                    id 367    (line 6440)  CONTAINED displayName "Tottenham Hotspur"
+  OTHER-CLUB       "burnley"                      id 347    (line 6442)  the id is "Cardiff City"; the key names "Burnley" (id 379) in eng.2  => 379 "Burnley" [EXACT displayName]
+  BROKEN           "brentford"                    id 10007  (line 6444)  the CDN answered 404  => 337 "Brentford" [EXACT displayName]
+  OTHER-CLUB       "sunderland afc"               id 375    (line 6446)  the id is "Leicester City"; the key names "Sunderland" (id 366) in eng.1  => 366 "Sunderland" [CORE displayName]
+  OTHER-CLUB       "sunderland"                   id 375    (line 6446)  the id is "Leicester City"; the key names "Sunderland" (id 366) in eng.1  => 366 "Sunderland" [EXACT displayName]
+  OTHER-CLUB       "ipswich town"                 id 332    (line 6447)  the id is "Oldham Athletic"; the key names "Ipswich Town" (id 373) in eng.1  => 373 "Ipswich Town" [EXACT displayName]
+  OTHER-CLUB       "ipswich"                      id 332    (line 6447)  the id is "Oldham Athletic"; the key names "Ipswich Town" (id 373) in eng.1  => 373 "Ipswich Town" [EXACT shortDisplayName]
+  OTHER-CLUB       "sevilla"                      id 244    (line 6450)  the id is "Real Betis"; the key names "Sevilla" (id 243) in esp.1  => 243 "Sevilla" [EXACT displayName]
+  OTHER-CLUB       "sevilla fc"                   id 244    (line 6450)  the id is "Real Betis"; the key names "Sevilla" (id 243) in esp.1  => 243 "Sevilla" [CORE displayName]
+  BROKEN           "villarreal cf"                id 554    (line 6451)  the CDN answered 404  => 102 "Villarreal" [CORE displayName]
+  BROKEN           "villarreal"                   id 554    (line 6451)  the CDN answered 404  => 102 "Villarreal" [EXACT displayName]
+  BROKEN           "athletic bilbao"              id 77     (line 6451)  the CDN answered 404
+  BROKEN           "athletic club"                id 77     (line 6451)  the CDN answered 404  => 93 "Athletic Club" [EXACT displayName]
+  OTHER-CLUB       "rcd espanyol"                 id 250    (line 6452)  the id is "St Mirren"; the key names "Espanyol" (id 88) in esp.1  => 88 "Espanyol" [CORE displayName]
+  OTHER-CLUB       "espanyol"                     id 250    (line 6452)  the id is "St Mirren"; the key names "Espanyol" (id 88) in esp.1  => 88 "Espanyol" [EXACT displayName]
+  OTHER-CLUB       "getafe cf"                    id 3842   (line 6452)  the id is "Cádiz"; the key names "Getafe" (id 2922) in esp.1  => 2922 "Getafe" [CORE displayName]
+  OTHER-CLUB       "getafe"                       id 3842   (line 6452)  the id is "Cádiz"; the key names "Getafe" (id 2922) in esp.1  => 2922 "Getafe" [EXACT displayName]
+  BROKEN           "real mallorca"                id 3825   (line 6453)  the CDN answered 404
+  BROKEN           "mallorca"                     id 3825   (line 6453)  the CDN answered 404  => 84 "Mallorca" [EXACT displayName]
+  BROKEN           "deportivo alavés"             id 1075   (line 6453)  the CDN answered 404
+  BROKEN           "alavés"                       id 1075   (line 6453)  the CDN answered 404  => 96 "Alavés" [EXACT displayName]
+  BROKEN           "alaves"                       id 1075   (line 6453)  the CDN answered 404  => 96 "Alavés" [EXACT displayName]
+  BROKEN           "celta vigo"                   id 3840   (line 6454)  the CDN answered 404  => 85 "Celta Vigo" [EXACT displayName]
+  BROKEN           "celta"                        id 3840   (line 6454)  the CDN answered 404
+  BROKEN           "real betis"                   id 3834   (line 6454)  the CDN answered 404  => 244 "Real Betis" [EXACT displayName]
+  BROKEN           "betis"                        id 3834   (line 6454)  the CDN answered 404  => 244 "Real Betis" [EXACT shortDisplayName]
+  OTHER-CLUB       "ca osasuna"                   id 3837   (line 6454)  the id is "Bursaspor"; the key names "Osasuna" (id 97) in esp.1  => 97 "Osasuna" [CORE displayName]
+  OTHER-CLUB       "osasuna"                      id 3837   (line 6454)  the id is "Bursaspor"; the key names "Osasuna" (id 97) in esp.1  => 97 "Osasuna" [EXACT displayName]
+  OTHER-CLUB       "real sociedad"                id 3841   (line 6455)  the id is "FC Augsburg"; the key names "Real Sociedad" (id 89) in esp.1  => 89 "Real Sociedad" [EXACT displayName]
+  BROKEN           "rayo vallecano"               id 3843   (line 6455)  the CDN answered 404  => 101 "Rayo Vallecano" [EXACT displayName]
+  OTHER-CLUB       "ud almería"                   id 3845   (line 6455)  the id is "Adanaspor"; the key names "Almería" (id 6832) in esp.2  => 6832 "Almería" [CORE displayName]
+  OTHER-CLUB       "almeria"                      id 3845   (line 6455)  the id is "Adanaspor"; the key names "Almería" (id 6832) in esp.2  => 6832 "Almería" [EXACT displayName]
+  OTHER-CLUB       "ud las palmas"                id 3850   (line 6456)  the id is "Krylia Sovetov"; the key names "Las Palmas" (id 98) in esp.2  => 98 "Las Palmas" [CORE displayName]
+  OTHER-CLUB       "las palmas"                   id 3850   (line 6456)  the id is "Krylia Sovetov"; the key names "Las Palmas" (id 98) in esp.2  => 98 "Las Palmas" [EXACT displayName]
+  OTHER-CLUB       "girona fc"                    id 3849   (line 6456)  the id is "FC Erzgebirge Aue"; the key names "Girona" (id 9812) in esp.2  => 9812 "Girona" [CORE displayName]
+  OTHER-CLUB       "girona"                       id 3849   (line 6456)  the id is "FC Erzgebirge Aue"; the key names "Girona" (id 9812) in esp.2  => 9812 "Girona" [EXACT displayName]
+  BROKEN           "valencia cf"                  id 240    (line 6457)  the CDN answered 404  => 94 "Valencia" [CORE displayName]
+  BROKEN           "valencia"                     id 240    (line 6457)  the CDN answered 404  => 94 "Valencia" [EXACT displayName]
+  BROKEN           "elche cf"                     id 3848   (line 6457)  the CDN answered 404  => 3751 "Elche" [CORE displayName]
+  BROKEN           "elche"                        id 3848   (line 6457)  the CDN answered 404  => 3751 "Elche" [EXACT displayName]
+  BROKEN           "levante"                      id 3833   (line 6457)  the CDN answered 404  => 1538 "Levante" [EXACT displayName]
+  BROKEN           "granada"                      id 3846   (line 6458)  the CDN answered 404  => 3747 "Granada" [EXACT displayName]
+  BROKEN           "cadiz"                        id 3847   (line 6458)  the CDN answered 404  => 3842 "Cádiz" [EXACT displayName]
+  BROKEN           "eibar"                        id 3836   (line 6458)  the CDN answered 404  => 3752 "Eibar" [EXACT displayName]
+  MATCH-WEAK       "fc bayern münchen"            id 132    (line 6460)  CONTAINED shortDisplayName "Bayern"
+  ALIAS-UNVERIFIED "bavern munich"                id 132    (line 6460)  the id is "Bayern Munich"; the key matches no ESPN name here or in the lists
+  ALIAS-UNVERIFIED "rasenballsport leipzig"       id 11420  (line 6461)  the id is "RB Leipzig"; the key matches no ESPN name here or in the lists
+  BROKEN           "bayer 04 leverkusen"          id 3816   (line 6462)  the CDN answered 404  => 131 "Bayer Leverkusen" [CORE displayName]
+  BROKEN           "bayer leverkusen"             id 3816   (line 6462)  the CDN answered 404  => 131 "Bayer Leverkusen" [EXACT displayName]
+  BROKEN           "leverkusen"                   id 3816   (line 6462)  the CDN answered 404  => 131 "Bayer Leverkusen" [EXACT shortDisplayName]
+  BROKEN           "eintracht frankfurt"          id 3807   (line 6463)  the CDN answered 404  => 125 "Eintracht Frankfurt" [EXACT displayName]
+  BROKEN           "frankfurt"                    id 3807   (line 6463)  the CDN answered 404  => 125 "Eintracht Frankfurt" [EXACT shortDisplayName]
+  BROKEN           "sc freiburg"                  id 3826   (line 6463)  the CDN answered 404  => 126 "SC Freiburg" [EXACT displayName]
+  BROKEN           "freiburg"                     id 3826   (line 6463)  the CDN answered 404  => 126 "SC Freiburg" [EXACT shortDisplayName]
+  BROKEN           "union berlin"                 id 3811   (line 6464)  the CDN answered 404  => 598 "1. FC Union Berlin" [EXACT shortDisplayName]
+  BROKEN           "1. fc union berlin"           id 3811   (line 6464)  the CDN answered 404  => 598 "1. FC Union Berlin" [EXACT displayName]
+  BROKEN           "1. fc köln"                   id 3819   (line 6464)  the CDN answered 404
+  BROKEN           "köln"                         id 3819   (line 6464)  the CDN answered 404
+  BROKEN           "koln"                         id 3819   (line 6464)  the CDN answered 404
+  BROKEN           "hamburger sv"                 id 3808   (line 6465)  the CDN answered 404
+  BROKEN           "hamburger"                    id 3808   (line 6465)  the CDN answered 404
+  OTHER-CLUB       "sv werder bremen"             id 3812   (line 6465)  the id is "SV Darmstadt 98"; the key names "Werder Bremen" (id 137) in ger.1  => 137 "Werder Bremen" [CORE displayName]
+  OTHER-CLUB       "werder bremen"                id 3812   (line 6465)  the id is "SV Darmstadt 98"; the key names "Werder Bremen" (id 137) in ger.1  => 137 "Werder Bremen" [EXACT displayName]
+  OTHER-CLUB       "bremen"                       id 3812   (line 6465)  the id is "SV Darmstadt 98"; the key names "Werder Bremen" (id 137) in ger.1  => 137 "Werder Bremen" [EXACT shortDisplayName]
+  BROKEN           "vfb stuttgart"                id 3815   (line 6466)  the CDN answered 404  => 134 "VfB Stuttgart" [EXACT displayName]
+  BROKEN           "stuttgart"                    id 3815   (line 6466)  the CDN answered 404  => 134 "VfB Stuttgart" [EXACT shortDisplayName]
+  BROKEN           "tsg hoffenheim"               id 3821   (line 6466)  the CDN answered 404  => 7911 "TSG Hoffenheim" [EXACT displayName]
+  BROKEN           "hoffenheim"                   id 3821   (line 6466)  the CDN answered 404  => 7911 "TSG Hoffenheim" [EXACT shortDisplayName]
+  BROKEN           "vfl wolfsburg"                id 3820   (line 6467)  the CDN answered 404  => 138 "VfL Wolfsburg" [EXACT displayName]
+  BROKEN           "wolfsburg"                    id 3820   (line 6467)  the CDN answered 404  => 138 "VfL Wolfsburg" [EXACT shortDisplayName]
+  BROKEN           "borussia mönchengladbach"     id 3824   (line 6467)  the CDN answered 404  => 268 "Borussia Mönchengladbach" [EXACT displayName]
+  BROKEN           "gladbach"                     id 3824   (line 6467)  the CDN answered 404  => 268 "Borussia Mönchengladbach" [EXACT shortDisplayName]
+  BROKEN           "fc schalke 04"                id 3817   (line 6468)  the CDN answered 404  => 133 "Schalke 04" [CORE displayName]
+  BROKEN           "schalke"                      id 3817   (line 6468)  the CDN answered 404  => 133 "Schalke 04" [EXACT shortDisplayName]
+  BROKEN           "hertha bsc"                   id 3809   (line 6468)  the CDN answered 404
+  BROKEN           "hertha berlin"                id 3809   (line 6468)  the CDN answered 404  => 129 "Hertha Berlin" [EXACT displayName]
+  OTHER-CLUB       "vfl bochum"                   id 3829   (line 6469)  the id is "Chorley"; the key names "VfL Bochum" (id 121) in ger.2  => 121 "VfL Bochum" [EXACT displayName]
+  OTHER-CLUB       "bochum"                       id 3829   (line 6469)  the id is "Chorley"; the key names "VfL Bochum" (id 121) in ger.2  => 121 "VfL Bochum" [EXACT shortDisplayName]
+  BROKEN           "1. fsv mainz 05"              id 3823   (line 6469)  the CDN answered 404  => 2950 "Mainz" [CORE displayName]
+  BROKEN           "mainz"                        id 3823   (line 6469)  the CDN answered 404  => 2950 "Mainz" [EXACT displayName]
+  BROKEN           "fc augsburg"                  id 3828   (line 6470)  the CDN answered 404  => 3841 "FC Augsburg" [EXACT displayName]
+  BROKEN           "augsburg"                     id 3828   (line 6470)  the CDN answered 404  => 3841 "FC Augsburg" [EXACT shortDisplayName]
+  BROKEN           "sv darmstadt 98"              id 3800   (line 6470)  the CDN answered 404  => 3812 "SV Darmstadt 98" [EXACT displayName]
+  BROKEN           "darmstadt"                    id 3800   (line 6470)  the CDN answered 404  => 3812 "SV Darmstadt 98" [EXACT shortDisplayName]
+  BROKEN           "1. fc heidenheim 1846"        id 3831   (line 6471)  the CDN answered 404  => 6418 "1. FC Heidenheim 1846" [EXACT displayName]
+  BROKEN           "heidenheim"                   id 3831   (line 6471)  the CDN answered 404  => 6418 "1. FC Heidenheim 1846" [EXACT shortDisplayName]
+  BROKEN           "holstein kiel"                id 3832   (line 6471)  the CDN answered 404  => 7884 "Holstein Kiel" [EXACT displayName]
+  LOGO-MISMATCH    "olympique lyonnais"           id 5765   (line 6474)  the record's own crest is https://a.espncdn.com/i/teamlogos/ncaa/500/56.png, not the URL the page requests
+  LOGO-MISMATCH    "lyon"                         id 5765   (line 6474)  the record's own crest is https://a.espncdn.com/i/teamlogos/ncaa/500/56.png, not the URL the page requests
+  UNCONFIRMED      "olympique de marseille"       id 516    (line 6474)  no key of this id is named by its record ("Dinamo Bucharest"); the id is "Dinamo Bucharest"; the key matches no ESPN name here or in the lists
+  OTHER-CLUB       "marseille"                    id 516    (line 6474)  the id is "Dinamo Bucharest"; the key names "Marseille" (id 176) in fra.1  => 176 "Marseille" [EXACT displayName]
+  OTHER-CLUB       "ogc nice"                     id 523    (line 6475)  the id is "Zalgiris Vilnius"; the key names "Nice" (id 2502) in fra.1  => 2502 "Nice" [CORE displayName]
+  OTHER-CLUB       "nice"                         id 523    (line 6475)  the id is "Zalgiris Vilnius"; the key names "Nice" (id 2502) in fra.1  => 2502 "Nice" [EXACT displayName]
+  OTHER-CLUB       "as monaco"                    id 524    (line 6475)  the id is "Maccabi Tel-Aviv"; the key names "AS Monaco" (id 174) in fra.1  => 174 "AS Monaco" [EXACT displayName]
+  OTHER-CLUB       "monaco"                       id 524    (line 6475)  the id is "Maccabi Tel-Aviv"; the key names "AS Monaco" (id 174) in fra.1  => 174 "AS Monaco" [EXACT shortDisplayName]
+  BROKEN           "losc lille"                   id 518    (line 6476)  the CDN answered 404
+  BROKEN           "lille"                        id 518    (line 6476)  the CDN answered 404  => 166 "Lille" [EXACT displayName]
+  OTHER-CLUB       "stade rennais fc"             id 519    (line 6476)  the id is "Rapid Vienna"; the key names "Stade Rennais" (id 169) in fra.1  => 169 "Stade Rennais" [CORE displayName]
+  OTHER-CLUB       "rennes"                       id 519    (line 6476)  the id is "Rapid Vienna"; the key names "Stade Rennais" (id 169) in fra.1  => 169 "Stade Rennais" [EXACT shortDisplayName]
+  OTHER-CLUB       "rc lens"                      id 7939   (line 6477)  the id is "Balestier Khalsa FC"; the key names "Lens" (id 175) in fra.1  => 175 "Lens" [CORE displayName]
+  OTHER-CLUB       "lens"                         id 7939   (line 6477)  the id is "Balestier Khalsa FC"; the key names "Lens" (id 175) in fra.1  => 175 "Lens" [EXACT displayName]
+  BROKEN           "stade brestois 29"            id 7926   (line 6477)  the CDN answered 404
+  BROKEN           "brest"                        id 7926   (line 6477)  the CDN answered 404  => 6997 "Brest" [EXACT displayName]
+  UNCONFIRMED      "rc strasbourg alsace"         id 7944   (line 6478)  no key of this id is named by its record ("Orebro SK"); the id is "Orebro SK"; the key matches no ESPN name here or in the lists
+  OTHER-CLUB       "rc strasbourg"                id 7944   (line 6478)  the id is "Orebro SK"; the key names "Strasbourg" (id 180) in fra.1  => 180 "Strasbourg" [CORE displayName]
+  OTHER-CLUB       "strasbourg"                   id 7944   (line 6478)  the id is "Orebro SK"; the key names "Strasbourg" (id 180) in fra.1  => 180 "Strasbourg" [EXACT displayName]
+  BROKEN           "montpellier hsc"              id 520    (line 6479)  the CDN answered 404
+  BROKEN           "montpellier"                  id 520    (line 6479)  the CDN answered 404  => 274 "Montpellier" [EXACT displayName]
+  OTHER-CLUB       "fc nantes"                    id 521    (line 6479)  the id is "Slovan Bratislava"; the key names "Nantes" (id 165) in fra.2  => 165 "Nantes" [CORE displayName]
+  OTHER-CLUB       "nantes"                       id 521    (line 6479)  the id is "Slovan Bratislava"; the key names "Nantes" (id 165) in fra.2  => 165 "Nantes" [EXACT displayName]
+  BROKEN           "toulouse fc"                  id 7943   (line 6480)  the CDN answered 404  => 179 "Toulouse" [CORE displayName]
+  BROKEN           "toulouse"                     id 7943   (line 6480)  the CDN answered 404  => 179 "Toulouse" [EXACT displayName]
+  BROKEN           "fc lorient"                   id 7940   (line 6480)  the CDN answered 404  => 273 "Lorient" [CORE displayName]
+  BROKEN           "lorient"                      id 7940   (line 6480)  the CDN answered 404  => 273 "Lorient" [EXACT displayName]
+  BROKEN           "as saint-étienne"             id 7937   (line 6481)  the CDN answered 404  => 178 "Saint-Étienne" [CORE displayName]
+  BROKEN           "saint-etienne"                id 7937   (line 6481)  the CDN answered 404  => 178 "Saint-Étienne" [EXACT displayName]
+  BROKEN           "st etienne"                   id 7937   (line 6481)  the CDN answered 404  => 178 "Saint-Étienne" [EXACT shortDisplayName]
+  BROKEN           "fc metz"                      id 7941   (line 6482)  the CDN answered 404  => 177 "Metz" [CORE displayName]
+  BROKEN           "metz"                         id 7941   (line 6482)  the CDN answered 404  => 177 "Metz" [EXACT displayName]
+  BROKEN           "sco angers"                   id 7936   (line 6482)  the CDN answered 404  => 7868 "Angers" [CORE displayName]
+  BROKEN           "angers"                       id 7936   (line 6482)  the CDN answered 404  => 7868 "Angers" [EXACT displayName]
+  BROKEN           "clermont foot 63"             id 7956   (line 6483)  the CDN answered 404  => 3171 "Clermont Foot" [CORE displayName]
+  BROKEN           "clermont"                     id 7956   (line 6483)  the CDN answered 404
+  BROKEN           "aj auxerre"                   id 7929   (line 6483)  the CDN answered 404  => 172 "AJ Auxerre" [EXACT displayName]
+  BROKEN           "auxerre"                      id 7929   (line 6483)  the CDN answered 404  => 172 "AJ Auxerre" [EXACT shortDisplayName]
+  BROKEN           "paris fc"                     id 7961   (line 6484)  the CDN answered 404  => 6851 "Paris FC" [EXACT displayName]
+  BROKEN           "le havre ac"                  id 7948   (line 6484)  the CDN answered 404  => 3236 "Le Havre AC" [EXACT displayName]
+  BROKEN           "le havre"                     id 7948   (line 6484)  the CDN answered 404  => 3236 "Le Havre AC" [CORE displayName]
+  MATCH-WEAK       "fc internazionale milano"     id 110    (line 6486)  CONTAINED displayName "Internazionale"
+  MATCH-WEAK       "inter"                        id 110    (line 6486)  CONTAINED shortDisplayName "Inter Milan"
+  BROKEN           "ssc napoli"                   id 5990   (line 6488)  the CDN answered 404  => 114 "Napoli" [CORE displayName]
+  BROKEN           "napoli"                       id 5990   (line 6488)  the CDN answered 404  => 114 "Napoli" [EXACT displayName]
+  BROKEN           "ss lazio"                     id 4061   (line 6489)  the CDN answered 404  => 112 "Lazio" [CORE displayName]
+  BROKEN           "lazio"                        id 4061   (line 6489)  the CDN answered 404  => 112 "Lazio" [EXACT displayName]
+  UNCONFIRMED      "atalanta bc"                  id 102    (line 6489)  no key of this id is named by its record ("Villarreal"); the id is "Villarreal"; the key matches no ESPN name here or in the lists
+  OTHER-CLUB       "atalanta"                     id 102    (line 6489)  the id is "Villarreal"; the key names "Atalanta" (id 105) in ita.1  => 105 "Atalanta" [EXACT displayName]
+  BROKEN           "acf fiorentina"               id 5971   (line 6490)  the CDN answered 404
+  BROKEN           "fiorentina"                   id 5971   (line 6490)  the CDN answered 404  => 109 "Fiorentina" [EXACT displayName]
+  OTHER-CLUB       "torino fc"                    id 113    (line 6490)  the id is "Lecce"; the key names "Torino" (id 239) in ita.1  => 239 "Torino" [CORE displayName]
+  OTHER-CLUB       "torino"                       id 113    (line 6490)  the id is "Lecce"; the key names "Torino" (id 239) in ita.1  => 239 "Torino" [EXACT displayName]
+  OTHER-CLUB       "bologna fc 1909"              id 105    (line 6491)  the id is "Atalanta"; the key names "Bologna" (id 107) in ita.1  => 107 "Bologna" [CORE displayName]
+  OTHER-CLUB       "bologna"                      id 105    (line 6491)  the id is "Atalanta"; the key names "Bologna" (id 107) in ita.1  => 107 "Bologna" [EXACT displayName]
+  BROKEN           "udinese calcio"               id 5992   (line 6491)  the CDN answered 404  => 118 "Udinese" [CORE displayName]
+  BROKEN           "udinese"                      id 5992   (line 6491)  the CDN answered 404  => 118 "Udinese" [EXACT displayName]
+  UNCONFIRMED      "uc sampdoria"                 id 107    (line 6492)  no key of this id is named by its record ("Bologna"); the id is "Bologna"; the key matches no ESPN name here or in the lists
+  OTHER-CLUB       "sampdoria"                    id 107    (line 6492)  the id is "Bologna"; the key names "Sampdoria" (id 2734) in ita.2  => 2734 "Sampdoria" [EXACT displayName]
+  BROKEN           "cagliari calcio"              id 5975   (line 6492)  the CDN answered 404  => 2925 "Cagliari" [CORE displayName]
+  BROKEN           "cagliari"                     id 5975   (line 6492)  the CDN answered 404  => 2925 "Cagliari" [EXACT displayName]
+  BROKEN           "empoli fc"                    id 5981   (line 6493)  the CDN answered 404  => 2574 "Empoli" [CORE displayName]
+  BROKEN           "empoli"                       id 5981   (line 6493)  the CDN answered 404  => 2574 "Empoli" [EXACT displayName]
+  BROKEN           "us lecce"                     id 5987   (line 6493)  the CDN answered 404  => 113 "Lecce" [CORE displayName]
+  BROKEN           "lecce"                        id 5987   (line 6493)  the CDN answered 404  => 113 "Lecce" [EXACT displayName]
+  BROKEN           "ac monza"                     id 5999   (line 6494)  the CDN answered 404  => 4007 "Monza" [CORE displayName]
+  BROKEN           "monza"                        id 5999   (line 6494)  the CDN answered 404  => 4007 "Monza" [EXACT displayName]
+  BROKEN           "frosinone calcio"             id 5977   (line 6494)  the CDN answered 404  => 4057 "Frosinone" [CORE displayName]
+  BROKEN           "frosinone"                    id 5977   (line 6494)  the CDN answered 404  => 4057 "Frosinone" [EXACT displayName]
+  BROKEN           "venezia fc"                   id 5997   (line 6495)  the CDN answered 404  => 17530 "Venezia" [CORE displayName]
+  BROKEN           "venezia"                      id 5997   (line 6495)  the CDN answered 404  => 17530 "Venezia" [EXACT displayName]
+  BROKEN           "como 1907"                    id 5973   (line 6495)  the CDN answered 404  => 2572 "Como" [CORE displayName]
+  BROKEN           "como"                         id 5973   (line 6495)  the CDN answered 404  => 2572 "Como" [EXACT displayName]
+  BROKEN           "us cremonese"                 id 5974   (line 6496)  the CDN answered 404  => 4050 "Cremonese" [CORE displayName]
+  BROKEN           "cremonese"                    id 5974   (line 6496)  the CDN answered 404  => 4050 "Cremonese" [EXACT displayName]
+  BROKEN           "us salernitana 1919"          id 5989   (line 6496)  the CDN answered 404
+  BROKEN           "salernitana"                  id 5989   (line 6496)  the CDN answered 404
+  BROKEN           "hellas verona"                id 5996   (line 6497)  the CDN answered 404  => 119 "Hellas Verona" [EXACT displayName]
+  BROKEN           "verona"                       id 5996   (line 6497)  the CDN answered 404  => 119 "Hellas Verona" [EXACT shortDisplayName]
+  BROKEN           "parma calcio 1913"            id 5988   (line 6497)  the CDN answered 404  => 115 "Parma" [CORE displayName]
+  BROKEN           "parma"                        id 5988   (line 6497)  the CDN answered 404  => 115 "Parma" [EXACT displayName]
+  BROKEN           "inter miami cf"               id 14153  (line 6499)  the CDN answered 404  => 20232 "Inter Miami CF" [EXACT displayName]
+  BROKEN           "inter miami"                  id 14153  (line 6499)  the CDN answered 404  => 20232 "Inter Miami CF" [CORE displayName]
+  OTHER-CLUB       "la galaxy"                    id 528    (line 6499)  the id is "Shakhter Soligorsk"; the key names "LA Galaxy" (id 187) in usa.1  => 187 "LA Galaxy" [EXACT displayName]
+  UNCONFIRMED      "los angeles galaxy"           id 528    (line 6499)  no key of this id is named by its record ("Shakhter Soligorsk"); the id is "Shakhter Soligorsk"; the key matches no ESPN name here or in the lists
+  BROKEN           "los angeles fc"               id 16543  (line 6500)  the CDN answered 404
+  BROKEN           "lafc"                         id 16543  (line 6500)  the CDN answered 404  => 18966 "LAFC" [EXACT displayName]
+  OTHER-CLUB       "sporting kansas city"         id 9      (line 6500)  the id is "Gimnasia La Plata"; the key names "Sporting Kansas City" (id 186) in usa.1  => 186 "Sporting Kansas City" [EXACT displayName]
+  BROKEN           "fc dallas"                    id 16528  (line 6501)  the CDN answered 404  => 185 "FC Dallas" [EXACT displayName]
+  BROKEN           "houston dynamo fc"            id 16590  (line 6501)  the CDN answered 404  => 6077 "Houston Dynamo FC" [EXACT displayName]
+  BROKEN           "houston dynamo"               id 16590  (line 6501)  the CDN answered 404  => 6077 "Houston Dynamo FC" [CORE displayName]
+  OTHER-CLUB       "portland timbers"             id 10102  (line 6502)  the id is "Claypole"; the key names "Portland Timbers" (id 9723) in usa.1  => 9723 "Portland Timbers" [EXACT displayName]
+  OTHER-CLUB       "san jose earthquakes"         id 231    (line 6502)  the id is "Puebla"; the key names "San Jose Earthquakes" (id 191) in usa.1  => 191 "San Jose Earthquakes" [EXACT displayName]
+  BROKEN           "real salt lake"               id 11611  (line 6503)  the CDN answered 404  => 4771 "Real Salt Lake" [EXACT displayName]
+  OTHER-CLUB       "colorado rapids"              id 254    (line 6503)  the id is "Falkirk"; the key names "Colorado Rapids" (id 184) in usa.1  => 184 "Colorado Rapids" [EXACT displayName]
+  OTHER-CLUB       "new england revolution"       id 228    (line 6503)  the id is "León"; the key names "New England Revolution" (id 189) in usa.1  => 189 "New England Revolution" [EXACT displayName]
+  UNCONFIRMED      "dc united"                    id 221    (line 6504)  no key of this id is named by its record ("Club Atlético Morelia"); the id is "Club Atlético Morelia"; the key matches no ESPN name here or in the lists
+  BROKEN           "new york city fc"             id 15296  (line 6504)  the CDN answered 404  => 17606 "New York City FC" [EXACT displayName]
+  BROKEN           "new york city"                id 15296  (line 6504)  the CDN answered 404  => 17606 "New York City FC" [CORE displayName]
+  UNCONFIRMED      "new york red bulls"           id 399    (line 6505)  no key of this id is named by its record ("Sheffield Wednesday"); the id is "Sheffield Wednesday"; the key matches no ESPN name here or in the lists
+  OTHER-CLUB       "red bull new york"            id 399    (line 6505)  the id is "Sheffield Wednesday"; the key names "Red Bull New York" (id 190) in usa.1  => 190 "Red Bull New York" [EXACT displayName]
+  OTHER-CLUB       "columbus crew"                id 253    (line 6505)  the id is "Inverness Caledonian Thistle"; the key names "Columbus Crew" (id 183) in usa.1  => 183 "Columbus Crew" [EXACT displayName]
+  OTHER-CLUB       "toronto fc"                   id 9721   (line 6506)  the id is "Rochester New York FC"; the key names "Toronto FC" (id 7318) in usa.1  => 7318 "Toronto FC" [EXACT displayName]
+  BROKEN           "orlando city sc"              id 14912  (line 6507)  the CDN answered 404  => 12011 "Orlando City SC" [EXACT displayName]
+  BROKEN           "atlanta united fc"            id 17016  (line 6507)  the CDN answered 404  => 18418 "Atlanta United FC" [EXACT displayName]
+  OTHER-CLUB       "chicago fire fc"              id 226    (line 6507)  the id is "Atlante"; the key names "Chicago Fire FC" (id 182) in usa.1  => 182 "Chicago Fire FC" [EXACT displayName]
+  OTHER-CLUB       "chicago fire"                 id 226    (line 6507)  the id is "Atlante"; the key names "Chicago Fire FC" (id 182) in usa.1  => 182 "Chicago Fire FC" [CORE displayName]
+  BROKEN           "philadelphia union"           id 13881  (line 6508)  the CDN answered 404  => 10739 "Philadelphia Union" [EXACT displayName]
+  BROKEN           "fc cincinnati"                id 7692   (line 6508)  the CDN answered 404  => 18267 "FC Cincinnati" [EXACT displayName]
+  BROKEN           "nashville sc"                 id 17012  (line 6509)  the CDN answered 404  => 18986 "Nashville SC" [EXACT displayName]
+  BROKEN           "charlotte fc"                 id 19537  (line 6509)  the CDN answered 404  => 21300 "Charlotte FC" [EXACT displayName]
+  BROKEN           "austin fc"                    id 18053  (line 6509)  the CDN answered 404  => 20906 "Austin FC" [EXACT displayName]
+  OTHER-CLUB       "minnesota united fc"          id 18284  (line 6510)  the id is "Güemes"; the key names "Minnesota United FC" (id 17362) in usa.1  => 17362 "Minnesota United FC" [EXACT displayName]
+  OTHER-CLUB       "minnesota united"             id 18284  (line 6510)  the id is "Güemes"; the key names "Minnesota United FC" (id 17362) in usa.1  => 17362 "Minnesota United FC" [CORE displayName]
+  BROKEN           "st. louis city sc"            id 20128  (line 6511)  the CDN answered 404  => 21812 "St. Louis CITY SC" [EXACT displayName]
+  OTHER-CLUB       "san diego fc"                 id 21060  (line 6511)  the id is "Sunderland"; the key names "San Diego FC" (id 22529) in usa.1  => 22529 "San Diego FC" [EXACT displayName]
+  BROKEN           "vancouver whitecaps fc"       id 5549   (line 6512)  the CDN answered 404  => 9727 "Vancouver Whitecaps" [CORE displayName]
+  BROKEN           "vancouver whitecaps"          id 5549   (line 6512)  the CDN answered 404  => 9727 "Vancouver Whitecaps" [EXACT displayName]
+  OTHER-CLUB       "toronto"                      id 9721   (line 6513)  the id is "Rochester New York FC"; the key names "Toronto FC" (id 7318) in usa.1  => 7318 "Toronto FC" [EXACT shortDisplayName]
+
+duplicate keys
+  "ac milan" lines 6487 and 6487: ids 103 and 103  (same id)
+
+coverage: checked 260 of 260 map keys on 141 distinct ids: 54 MATCH, 4 MATCH-WEAK, 2 ALIAS-UNVERIFIED (listed above for a person to read, not judged), 200 failing; 1 duplicate key(s), 0 conflicting
+lists: 6 of 6 required, 7 of 7 extra answered 200
+not covered: an alias that matches no ESPN name (listed, not judged); a club in none of the lists that were read (judged by its record alone); the pixels of any crest (a 200 is checked for the PNG signature, not decoded); ESPN after this run; the page's other soccer logo source (sportsdbTeamLogos)
+reason: 200 of 260 keys fail on 111 id(s): 347, 10007, 375, 332, 244, 554, 77, 250, 3842, 3825, 1075, 3840, ...
+FAIL
