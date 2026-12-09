@@ -1,0 +1,71 @@
+chart-stroke mutation harness (jubilant-bassoon src/utils/chart.js resolveStroke; the laboratory pixel probe and smoke A766 on each mutated copy)
+client /home/user/jubilant-bassoon @ bc816cd6 (working tree changed against HEAD: chart.js, smoke.js or field.js is modified); chart.js sha256[0:16] 145f98fbbdff398c; smoke.js 9574edf6039608fa; harness fca5a724857beff9
+probe outbox/chart-stroke-probe-2026-12-08.mjs sha256[0:16] 4b8db926654061f8; Chromium /opt/pw-browsers/chromium
+AS DECLARED  R0  control: the client as committed
+             probe declared red []
+             probe observed red []   (16 labels read; verdict PASS; exit 0; 2240 ms)
+             smoke declared red []
+             smoke observed red []   ── Results: 1329 passed, 0 failed ──────────────; exit 0; 4361 ms
+AS DECLARED  M1  resolution removed: the series stroke is `colors[i - 1] || theme.ink` again (the pre-fix line)
+             probe declared red [P1, P10, P11, P12, P2, P3, P4, S1]
+             probe observed red [P1, P10, P11, P12, P2, P3, P4, S1]   (16 labels read; verdict FAIL; exit 1; 2369 ms)   not PASS: {"S1":"FAIL","P1":"FAIL","P2":"FAIL","P3":"FAIL","P4":"FAIL","P10":"FAIL","P11":"FAIL","P12":"FAIL"}
+             smoke declared red [A766/S1]
+             smoke observed red [A766/S1]   ── Results: 1328 passed, 1 failed ──────────────; exit 1; 4318 ms
+AS DECLARED  M2  the token read is replaced by the fallback: the page is never asked, the written fallback (or theme.ink) is the answer
+             probe declared red [P2]
+             probe observed red [P2]   (16 labels read; verdict FAIL; exit 1; 2030 ms)   not PASS: {"P2":"FAIL"}
+             smoke declared red [A766/C14, A766/C16, A766/C17, A766/C2]
+             smoke observed red [A766/C14, A766/C16, A766/C17, A766/C2]   ── Results: 1325 passed, 4 failed ──────────────; exit 1; 4484 ms
+AS DECLARED  M3  the written fallback is ignored: an undefined token always gives theme.ink
+             probe declared red [P11, P3]
+             probe observed red [P11, P3]   (16 labels read; verdict FAIL; exit 1; 2356 ms)   not PASS: {"P3":"FAIL","P11":"FAIL"}
+             smoke declared red [A766/C12, A766/C14, A766/C15, A766/C18, A766/C21, A766/C3]
+             smoke observed red [A766/C12, A766/C14, A766/C15, A766/C18, A766/C21, A766/C3]   ── Results: 1323 passed, 6 failed ──────────────; exit 1; 4441 ms
+AS DECLARED  M4  a var( string it cannot parse is let through raw instead of giving theme.ink
+             probe declared red [P10]
+             probe observed red [P10]   (16 labels read; verdict FAIL; exit 1; 2205 ms)   not PASS: {"P10":"FAIL"}
+             smoke declared red [A766/C11, A766/C20, A766/P]
+             smoke observed red [A766/C11, A766/C20, A766/P]   ── Results: 1326 passed, 3 failed ──────────────; exit 1; 4325 ms
+AS DECLARED  M5  only a LEADING var( is looked for: a var( inside rgb(...) passes through raw (the probe has no such pair)
+             probe declared red []
+             probe observed red []   (16 labels read; verdict PASS; exit 0; 2133 ms)
+             smoke declared red [A766/C20, A766/P]
+             smoke observed red [A766/C20, A766/P]   ── Results: 1327 passed, 2 failed ──────────────; exit 1; 4286 ms
+AS DECLARED  M6  the empty string no longer gives theme.ink (it is returned as it is)
+             probe declared red [P7]
+             probe observed red [P7]   (16 labels read; verdict NOT JUDGED; exit 2; 4840 ms)   not PASS: {"P7":"VOID"}
+             smoke declared red [A766/C8]
+             smoke observed red [A766/C8]   ── Results: 1328 passed, 1 failed ──────────────; exit 1; 3990 ms
+AS DECLARED  M7  nothing, null and undefined no longer give theme.ink (a non-string is returned as it is)
+             probe declared red [P8, P9, S2]
+             probe observed red [P8, P9, S2]   (16 labels read; verdict NOT JUDGED; exit 2; 11230 ms)   not PASS: {"S2":"VOID","P8":"VOID","P9":"VOID"}
+             smoke declared red [A766/C10, A766/C9]
+             smoke observed red [A766/C10, A766/C9]   ── Results: 1327 passed, 2 failed ──────────────; exit 1; 4116 ms
+AS DECLARED  M8  theme.ink is hard-coded black instead of the page's --white
+             probe declared red [P10, P12, P4, P7, P8, P9, S2]
+             probe observed red [P10, P12, P4, P7, P8, P9, S2]   (16 labels read; verdict FAIL; exit 1; 1616 ms)   not PASS: {"S2":"FAIL","P4":"FAIL","P7":"FAIL","P8":"FAIL","P9":"FAIL","P10":"FAIL","P12":"FAIL"}
+             smoke declared red [A766/C10, A766/C11, A766/C13, A766/C20, A766/C4, A766/C5, A766/C8, A766/C9]
+             smoke observed red [A766/C10, A766/C11, A766/C13, A766/C20, A766/C4, A766/C5, A766/C8, A766/C9]   ── Results: 1321 passed, 8 failed ──────────────; exit 1; 4012 ms
+AS DECLARED  M9  the written fallback is used raw: a fallback that is itself a var() is not resolved (the probe has no such pair)
+             probe declared red []
+             probe observed red []   (16 labels read; verdict PASS; exit 0; 1676 ms)
+             smoke declared red [A766/C14, A766/C15, A766/C21, A766/P]
+             smoke observed red [A766/C14, A766/C15, A766/C21, A766/P]   ── Results: 1325 passed, 4 failed ──────────────; exit 1; 4388 ms
+AS DECLARED  M10 the win-probability call passes `colors: ['var(--c-live)']` again, in the source and the page alike (the fixed chart.js draws it in ink, so the probe stays green)
+             probe declared red []
+             probe observed red []   (16 labels read; verdict PASS; exit 0; 1844 ms)
+             smoke declared red [A766/W1]
+             smoke observed red [A766/W1]   ── Results: 1328 passed, 1 failed ──────────────; exit 1; 4489 ms
+AS DECLARED  M11 an off-by-one: the series reads colors[i], not colors[i - 1]
+             probe declared red [C0, C1, P1, P11, P2, P3, P5, P6, S1]
+             probe observed red [C0, C1, P1, P11, P2, P3, P5, P6, S1]   (16 labels read; verdict VOID; exit 2; 1861 ms)   not PASS: {"C0":"FAIL","C1":"FAIL","S1":"FAIL","P1":"FAIL","P2":"FAIL","P3":"FAIL","P5":"FAIL","P6":"FAIL","P11":"FAIL"}
+             smoke declared red [A766/S1]
+             smoke observed red [A766/S1]   ── Results: 1328 passed, 1 failed ──────────────; exit 1; 4355 ms
+AS DECLARED  M12 theme.ink reads the wrong token (--whitex), so it is always the module's #f2f2f2 and never the page's --white
+             probe declared red [P10, P4, P7, P8, P9, S2]
+             probe observed red [P10, P4, P7, P8, P9, S2]   (16 labels read; verdict FAIL; exit 1; 1893 ms)   not PASS: {"S2":"FAIL","P4":"FAIL","P7":"FAIL","P8":"FAIL","P9":"FAIL","P10":"FAIL"}
+             smoke declared red [A766/C10, A766/C11, A766/C20, A766/C4, A766/C8, A766/C9]
+             smoke observed red [A766/C10, A766/C11, A766/C20, A766/C4, A766/C8, A766/C9]   ── Results: 1323 passed, 6 failed ──────────────; exit 1; 4317 ms
+coverage: 13 of 13 rows run; anchors found exactly once and applied 13 of 13; baseline clean (probe PASS on 16 of 16 labels; smoke Results: 1329 passed, 0 failed); each row ran two checks: the probe read 16 labels and the smoke 1329 labels
+not covered: WebKit and Firefox (the probe is one engine); the deploy gate, which runs smoke on the committed tree and not on a mutant; any mutation outside src/utils/chart.js and the win-probability call
+RESULT  13 of 13 rows as declared

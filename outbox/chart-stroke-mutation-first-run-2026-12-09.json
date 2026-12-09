@@ -1,0 +1,601 @@
+{
+  "client": "bc816cd6e3beec3df8c29822a51d9b789d26a09d",
+  "chartSha": "145f98fbbdff398c",
+  "smokeSha": "9574edf6039608fa",
+  "harnessSha": "9aff69506ad565ba",
+  "rows": [
+    {
+      "id": "R0",
+      "what": "control: the client as committed",
+      "probe": {
+        "declared": [],
+        "observed": [],
+        "labels": 16,
+        "verdict": "PASS",
+        "exit": 0,
+        "ms": 1920,
+        "detail": {},
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [],
+        "observed": [],
+        "failedLines": 0,
+        "results": "── Results: 1329 passed, 0 failed ──────────────",
+        "exit": 0,
+        "ms": 4060,
+        "tail": []
+      }
+    },
+    {
+      "id": "M1",
+      "what": "resolution removed: the series stroke is `colors[i - 1] || theme.ink` again (the pre-fix line)",
+      "probe": {
+        "declared": [
+          "P1",
+          "P10",
+          "P11",
+          "P12",
+          "P2",
+          "P3",
+          "P4",
+          "S1"
+        ],
+        "observed": [
+          "P1",
+          "P10",
+          "P11",
+          "P12",
+          "P2",
+          "P3",
+          "P4",
+          "S1"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 1876,
+        "detail": {
+          "S1": "FAIL",
+          "P1": "FAIL",
+          "P2": "FAIL",
+          "P3": "FAIL",
+          "P4": "FAIL",
+          "P10": "FAIL",
+          "P11": "FAIL",
+          "P12": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/S1"
+        ],
+        "observed": [
+          "A766/S1"
+        ],
+        "failedLines": 1,
+        "results": "── Results: 1328 passed, 1 failed ──────────────",
+        "exit": 1,
+        "ms": 4106,
+        "tail": [
+          "❌ A766/S1 — every colour reaches uPlot through resolveStroke: chart.js reads `colors[` once, as `stroke: resolveStroke(colors[i - 1], theme),`, and has no `stroke: colors[` — reads of colors[ 1 (must "
+        ]
+      }
+    },
+    {
+      "id": "M2",
+      "what": "the token read is replaced by the fallback: the page is never asked, the written fallback (or theme.ink) is the answer",
+      "probe": {
+        "declared": [
+          "P2"
+        ],
+        "observed": [
+          "P2"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 2088,
+        "detail": {
+          "P2": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C14",
+          "A766/C16",
+          "A766/C17",
+          "A766/C2"
+        ],
+        "observed": [
+          "A766/C14",
+          "A766/C16",
+          "A766/C17",
+          "A766/C2"
+        ],
+        "failedLines": 4,
+        "results": "── Results: 1325 passed, 4 failed ──────────────",
+        "exit": 1,
+        "ms": 4329,
+        "tail": [
+          "❌ A766/C2 — the same with --c-nba defined as #00ff00 gives #00ff00: the token, not the fallback — got \"#f97316\", want \"#00ff00\"",
+          "❌ A766/C14 — a nested fallback reads the inner token: var(--a, var(--b, #123456)) with only --b defined as #abcdef gives #abcdef — got \"#123456\", want \"#abcdef\"",
+          "❌ A766/C16 — the same with only the outer --a defined as #111111 gives #111111 — got \"#123456\", want \"#111111\"",
+          "❌ A766/C17 — upper case VAR( is read: VAR(--c-nba, #f97316) with --c-nba defined as #222222 gives #222222 — got \"#f97316\", want \"#222222\""
+        ]
+      }
+    },
+    {
+      "id": "M3",
+      "what": "the written fallback is ignored: an undefined token always gives theme.ink",
+      "probe": {
+        "declared": [
+          "P11",
+          "P3"
+        ],
+        "observed": [
+          "P11",
+          "P3"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 2003,
+        "detail": {
+          "P3": "FAIL",
+          "P11": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C12",
+          "A766/C14",
+          "A766/C15",
+          "A766/C18",
+          "A766/C21",
+          "A766/C3"
+        ],
+        "observed": [
+          "A766/C12",
+          "A766/C14",
+          "A766/C15",
+          "A766/C18",
+          "A766/C21",
+          "A766/C3"
+        ],
+        "failedLines": 6,
+        "results": "── Results: 1323 passed, 6 failed ──────────────",
+        "exit": 1,
+        "ms": 4063,
+        "tail": [
+          "❌ A766/C3 — the same with --c-nba undefined gives the written fallback #f97316 — got \"#f2f2fa\", want \"#f97316\"",
+          "❌ A766/C12 — a detached document (getComputedStyle throws): var(--c-nba,#f97316) gives the written fallback #f97316 — got \"#f2f2f2\", want \"#f97316\"",
+          "❌ A766/C14 — a nested fallback reads the inner token: var(--a, var(--b, #123456)) with only --b defined as #abcdef gives #abcdef — got \"#f2f2fa\", want \"#abcdef\"",
+          "❌ A766/C15 — the same with neither defined gives the inner written fallback #123456 — got \"#f2f2fa\", want \"#123456\"",
+          "❌ A766/C18 — whitespace around the whole entry, the name and the fallback is tolerated: gives the fallback #f97316 — got \"#f2f2fa\", want \"#f97316\"",
+          "❌ A766/C21 — nesting is resolved to its end and not capped: twelve nested var() with nothing defined give the innermost written fallback #fff — got \"#f2f2fa\", want \"#fff\""
+        ]
+      }
+    },
+    {
+      "id": "M4",
+      "what": "a var( string it cannot parse is let through raw instead of giving theme.ink",
+      "probe": {
+        "declared": [
+          "P10"
+        ],
+        "observed": [
+          "P10"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 1897,
+        "detail": {
+          "P10": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C11",
+          "A766/C20",
+          "A766/P"
+        ],
+        "observed": [
+          "A766/C11",
+          "A766/C20",
+          "A766/P"
+        ],
+        "failedLines": 3,
+        "results": "── Results: 1326 passed, 3 failed ──────────────",
+        "exit": 1,
+        "ms": 4182,
+        "tail": [
+          "❌ A766/C11 — an unterminated var(--c-nba, with the token defined, gives theme.ink and never the raw string — got \"var(--c-nba\", want \"#f2f2fa\"",
+          "❌ A766/C20 — rgb(var(--r),0,0), a `var(` that does not lead, gives theme.ink (#f2f2fa) and not the raw string — got \"rgb(var(--r),0,0)\", want \"#f2f2fa\"",
+          "❌ A766/P — 22 strings holding `var(`, each resolved with the token table empty and with every token defined: no result contains `var(` and none throws — leaked: \"var(\" (table empty) -> \"var(\"; \"var(\" "
+        ]
+      }
+    },
+    {
+      "id": "M5",
+      "what": "only a LEADING var( is looked for: a var( inside rgb(...) passes through raw (the probe has no such pair)",
+      "probe": {
+        "declared": [],
+        "observed": [],
+        "labels": 16,
+        "verdict": "PASS",
+        "exit": 0,
+        "ms": 1965,
+        "detail": {},
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C20",
+          "A766/P"
+        ],
+        "observed": [
+          "A766/C20",
+          "A766/P"
+        ],
+        "failedLines": 2,
+        "results": "── Results: 1327 passed, 2 failed ──────────────",
+        "exit": 1,
+        "ms": 4141,
+        "tail": [
+          "❌ A766/C20 — rgb(var(--r),0,0), a `var(` that does not lead, gives theme.ink (#f2f2fa) and not the raw string — got \"rgb(var(--r),0,0)\", want \"#f2f2fa\"",
+          "❌ A766/P — 22 strings holding `var(`, each resolved with the token table empty and with every token defined: no result contains `var(` and none throws — leaked: \"x var(--a)\" (table empty) -> \"x var(--"
+        ]
+      }
+    },
+    {
+      "id": "M6",
+      "what": "the empty string no longer gives theme.ink (it is returned as it is)",
+      "probe": {
+        "declared": [
+          "P7"
+        ],
+        "observed": [
+          "P7"
+        ],
+        "labels": 16,
+        "verdict": "NOT JUDGED",
+        "exit": 2,
+        "ms": 4874,
+        "detail": {
+          "P7": "VOID"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C8"
+        ],
+        "observed": [
+          "A766/C8"
+        ],
+        "failedLines": 1,
+        "results": "── Results: 1328 passed, 1 failed ──────────────",
+        "exit": 1,
+        "ms": 3974,
+        "tail": [
+          "❌ A766/C8 — the empty string gives theme.ink (#f2f2fa) — got \"\", want \"#f2f2fa\""
+        ]
+      }
+    },
+    {
+      "id": "M7",
+      "what": "nothing, null and undefined no longer give theme.ink (a non-string is returned as it is)",
+      "probe": {
+        "declared": [
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "observed": [
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "labels": 16,
+        "verdict": "NOT JUDGED",
+        "exit": 2,
+        "ms": 10986,
+        "detail": {
+          "S2": "VOID",
+          "P8": "VOID",
+          "P9": "VOID"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C10",
+          "A766/C9"
+        ],
+        "observed": [
+          "A766/C10",
+          "A766/C9"
+        ],
+        "failedLines": 2,
+        "results": "── Results: 1327 passed, 2 failed ──────────────",
+        "exit": 1,
+        "ms": 3922,
+        "tail": [
+          "❌ A766/C9 — undefined gives theme.ink (#f2f2fa) — got undefined, want \"#f2f2fa\"",
+          "❌ A766/C10 — null gives theme.ink (#f2f2fa) — got null, want \"#f2f2fa\""
+        ]
+      }
+    },
+    {
+      "id": "M8",
+      "what": "theme.ink is hard-coded black instead of the page's --white",
+      "probe": {
+        "declared": [
+          "P10",
+          "P12",
+          "P4",
+          "P7",
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "observed": [
+          "P10",
+          "P12",
+          "P4",
+          "P7",
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 1472,
+        "detail": {
+          "S2": "FAIL",
+          "P4": "FAIL",
+          "P7": "FAIL",
+          "P8": "FAIL",
+          "P9": "FAIL",
+          "P10": "FAIL",
+          "P12": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C10",
+          "A766/C11",
+          "A766/C13",
+          "A766/C20",
+          "A766/C4",
+          "A766/C5",
+          "A766/C8",
+          "A766/C9"
+        ],
+        "observed": [
+          "A766/C10",
+          "A766/C11",
+          "A766/C13",
+          "A766/C20",
+          "A766/C4",
+          "A766/C5",
+          "A766/C8",
+          "A766/C9"
+        ],
+        "failedLines": 8,
+        "results": "── Results: 1321 passed, 8 failed ──────────────",
+        "exit": 1,
+        "ms": 3813,
+        "tail": [
+          "❌ A766/C4 — var(--c-live), no fallback, nothing defined for it, gives the page's --white (#f2f2fa) — got \"#000000\", want \"#f2f2fa\"",
+          "❌ A766/C5 — the same with --white undefined too gives the module's own fallback #f2f2f2 — got \"#000000\", want \"#f2f2f2\"",
+          "❌ A766/C8 — the empty string gives theme.ink (#f2f2fa) — got \"#000000\", want \"#f2f2fa\"",
+          "❌ A766/C9 — undefined gives theme.ink (#f2f2fa) — got \"#000000\", want \"#f2f2fa\"",
+          "❌ A766/C10 — null gives theme.ink (#f2f2fa) — got \"#000000\", want \"#f2f2fa\"",
+          "❌ A766/C11 — an unterminated var(--c-nba, with the token defined, gives theme.ink and never the raw string — got \"#000000\", want \"#f2f2fa\"",
+          "❌ A766/C13 — a detached document: var(--c-live) gives the module's fallback #f2f2f2 — got \"#000000\", want \"#f2f2f2\"",
+          "❌ A766/C20 — rgb(var(--r),0,0), a `var(` that does not lead, gives theme.ink (#f2f2fa) and not the raw string — got \"#000000\", want \"#f2f2fa\""
+        ]
+      }
+    },
+    {
+      "id": "M9",
+      "what": "the written fallback is used raw: a fallback that is itself a var() is not resolved (the probe has no such pair)",
+      "probe": {
+        "declared": [],
+        "observed": [],
+        "labels": 16,
+        "verdict": "PASS",
+        "exit": 0,
+        "ms": 1414,
+        "detail": {},
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C14",
+          "A766/C15",
+          "A766/C21",
+          "A766/P"
+        ],
+        "observed": [
+          "A766/C14",
+          "A766/C15",
+          "A766/C21",
+          "A766/P"
+        ],
+        "failedLines": 4,
+        "results": "── Results: 1325 passed, 4 failed ──────────────",
+        "exit": 1,
+        "ms": 4034,
+        "tail": [
+          "❌ A766/C14 — a nested fallback reads the inner token: var(--a, var(--b, #123456)) with only --b defined as #abcdef gives #abcdef — got \"var(--b, #123456)\", want \"#abcdef\"",
+          "❌ A766/C15 — the same with neither defined gives the inner written fallback #123456 — got \"var(--b, #123456)\", want \"#123456\"",
+          "❌ A766/C21 — nesting is resolved to its end and not capped: twelve nested var() with nothing defined give the innermost written fallback #fff — got \"var(--b, var(--c, var(--d, var(--e, var(--f, var(--",
+          "❌ A766/P — 22 strings holding `var(`, each resolved with the token table empty and with every token defined: no result contains `var(` and none throws — leaked: \"var(--a, rgb(var(--b), 0, 0))\" (table "
+        ]
+      }
+    },
+    {
+      "id": "M10",
+      "what": "the win-probability call passes `colors: ['var(--c-live)']` again, in the source and the page alike (the fixed chart.js draws it in ink, so the probe stays green)",
+      "probe": {
+        "declared": [],
+        "observed": [],
+        "labels": 16,
+        "verdict": "PASS",
+        "exit": 0,
+        "ms": 1726,
+        "detail": {},
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/W1"
+        ],
+        "observed": [
+          "A766/W1"
+        ],
+        "failedLines": 1,
+        "results": "── Results: 1328 passed, 1 failed ──────────────",
+        "exit": 1,
+        "ms": 4171,
+        "tail": [
+          "❌ A766/W1 — the win-probability line passes no `colors` and draws in the module's default ink (owner decision 2026-12-09); its call is found exactly once — the call still passes colors: fieldChart(_wp"
+        ]
+      }
+    },
+    {
+      "id": "M11",
+      "what": "an off-by-one: the series reads colors[i], not colors[i - 1]",
+      "probe": {
+        "declared": [
+          "C0",
+          "C1",
+          "P1",
+          "P11",
+          "P2",
+          "P3",
+          "P5",
+          "P6",
+          "S1"
+        ],
+        "observed": [
+          "C0",
+          "C1",
+          "P1",
+          "P11",
+          "P2",
+          "P3",
+          "P5",
+          "P6",
+          "S1"
+        ],
+        "labels": 16,
+        "verdict": "VOID",
+        "exit": 2,
+        "ms": 1757,
+        "detail": {
+          "C0": "FAIL",
+          "C1": "FAIL",
+          "S1": "FAIL",
+          "P1": "FAIL",
+          "P2": "FAIL",
+          "P3": "FAIL",
+          "P5": "FAIL",
+          "P6": "FAIL",
+          "P11": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/S1"
+        ],
+        "observed": [
+          "A766/S1"
+        ],
+        "failedLines": 1,
+        "results": "── Results: 1328 passed, 1 failed ──────────────",
+        "exit": 1,
+        "ms": 4166,
+        "tail": [
+          "❌ A766/S1 — every colour reaches uPlot through resolveStroke: chart.js reads `colors[` once, as `stroke: resolveStroke(colors[i - 1], theme),`, and has no `stroke: colors[` — reads of colors[ 1 (must "
+        ]
+      }
+    },
+    {
+      "id": "M12",
+      "what": "theme.ink reads the wrong token (--whitex), so it is always the module's #f2f2f2 and never the page's --white",
+      "probe": {
+        "declared": [
+          "P10",
+          "P4",
+          "P7",
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "observed": [
+          "P10",
+          "P4",
+          "P7",
+          "P8",
+          "P9",
+          "S2"
+        ],
+        "labels": 16,
+        "verdict": "FAIL",
+        "exit": 1,
+        "ms": 1531,
+        "detail": {
+          "S2": "FAIL",
+          "P4": "FAIL",
+          "P7": "FAIL",
+          "P8": "FAIL",
+          "P9": "FAIL",
+          "P10": "FAIL"
+        },
+        "stderr": []
+      },
+      "smoke": {
+        "declared": [
+          "A766/C10",
+          "A766/C11",
+          "A766/C20",
+          "A766/C4",
+          "A766/C8",
+          "A766/C9"
+        ],
+        "observed": [
+          "A766/C10",
+          "A766/C11",
+          "A766/C20",
+          "A766/C4",
+          "A766/C8",
+          "A766/C9"
+        ],
+        "failedLines": 6,
+        "results": "── Results: 1323 passed, 6 failed ──────────────",
+        "exit": 1,
+        "ms": 3983,
+        "tail": [
+          "❌ A766/C4 — var(--c-live), no fallback, nothing defined for it, gives the page's --white (#f2f2fa) — got \"#f2f2f2\", want \"#f2f2fa\"",
+          "❌ A766/C8 — the empty string gives theme.ink (#f2f2fa) — got \"#f2f2f2\", want \"#f2f2fa\"",
+          "❌ A766/C9 — undefined gives theme.ink (#f2f2fa) — got \"#f2f2f2\", want \"#f2f2fa\"",
+          "❌ A766/C10 — null gives theme.ink (#f2f2fa) — got \"#f2f2f2\", want \"#f2f2fa\"",
+          "❌ A766/C11 — an unterminated var(--c-nba, with the token defined, gives theme.ink and never the raw string — got \"#f2f2f2\", want \"#f2f2fa\"",
+          "❌ A766/C20 — rgb(var(--r),0,0), a `var(` that does not lead, gives theme.ink (#f2f2fa) and not the raw string — got \"#f2f2f2\", want \"#f2f2fa\""
+        ]
+      }
+    }
+  ]
+}
