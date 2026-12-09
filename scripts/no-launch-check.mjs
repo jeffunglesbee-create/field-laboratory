@@ -36,6 +36,7 @@
 //
 //   node scripts/no-launch-check.mjs              (from the repository root; needs Node 22.15 or later, `npm ci`, the build, and python3 with PyYAML)
 //   node scripts/no-launch-check.mjs --self-test
+//   node scripts/no-launch-check.mjs --pin-only   (the one comparison, the guard's list against EXPECTED_COMMANDS: no build, no browser, no trap; .githooks/pre-commit runs it on every commit as `npm run check:no-launch-pin`)
 import { spawn, spawnSync } from 'node:child_process'
 import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { availableParallelism, tmpdir } from 'node:os'
@@ -296,6 +297,21 @@ export function planFor(file, { cmds, trap, dir, width }) {
   return { cmds, trap, dir, width, floor: o.floor, expected: o.expected, scan: o.scan ? scanTrapLoss(join(ROOT, 'scripts')) : null }
 }
 
+/** THE DOOR'S ASK (`--pin-only`, which .githooks/pre-commit runs on every commit through `npm run check:no-launch-pin`): does the guard's list hold exactly EXPECTED_COMMANDS commands? It is the one comparison this check makes before it measures anything,
+ *  and the one a commit can break without touching a browser: the runner reached it about two minutes into a run, after the commit was already on main (lab verify run 48237202449, step 15, 2026-12-09; 76f4fd01 added a command to the list and the pin stayed at 75).
+ *  `listing` is what `python3 scripts/check-browser-gate.py --plain-commands` returned, as spawnSync gives it ({ status, stdout, stderr, error }); the verdict is a function of that
+ *  and the pin and of nothing else, so the self-test feeds it each size of list and each way the guard can fail to give one. A guard that did not run, or printed what is not a JSON array, is NOT ESTABLISHED and refuses (ok false): a count that was not read
+ *  says nothing about the pin, and a refusal that reads as a pass is the defect this mode exists to close. It measures no launch and needs neither the build, the trap nor Node 22.15: it reads one list and compares one number. */
+export function pinOnlyVerdict(listing, expected = EXPECTED_COMMANDS) {
+  const ask = '`python3 scripts/check-browser-gate.py --plain-commands`'
+  if (listing.status !== 0) return { ok: false, line: `NOT ESTABLISHED: ${ask} exited ${listing.status === null ? 'without a status' : listing.status}, so the guard's list was not read: ${String(listing.stderr || listing.error || '').trim().slice(0, 300)}` }
+  let list = null
+  try { list = JSON.parse(listing.stdout) } catch { /* not JSON: refused on the next line */ }
+  if (!Array.isArray(list)) return { ok: false, line: `NOT ESTABLISHED: ${ask} printed something that is not a JSON array (${String(listing.stdout).trim().slice(0, 120) || 'nothing'}), so the guard's list was not read` }
+  if (list.length !== expected) return { ok: false, line: `FAIL: the guard lists ${list.length} command(s) and this check pins ${expected} (EXPECTED_COMMANDS in scripts/no-launch-check.mjs): a command that joined the list is not yet measured, one that left it no longer is; change the pin with the step that changed the list (the places are named in outbox/lab-verify-no-launch-pin-2026-12-09.md, "The fix")` }
+  return { ok: true, line: `ok: the guard lists ${list.length} command(s), the pinned ${expected} (EXPECTED_COMMANDS)` }
+}
+
 async function main() {
   if (!trapSupported()) { console.log(`NOT ESTABLISHED: this Node (${process.version}) has no module.registerHooks (22.15 or later is needed), and there is no weaker trap to fall back to`); process.exit(2) }
   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'no-launch-')))
@@ -422,6 +438,40 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     const live = spawnSync('python3', ['scripts/check-browser-gate.py', '--plain-commands'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
     check('THE PIN IS THE GUARD\'S COUNT TODAY: `python3 scripts/check-browser-gate.py --plain-commands` lists exactly EXPECTED_COMMANDS commands (change the constant with the step that changes the list)',
       live.status === 0 && (() => { try { return JSON.parse(live.stdout).length === EXPECTED_COMMANDS } catch { return false } })(), `status ${live.status}; ${live.stderr.slice(0, 200)}`)
+
+    // THE DOOR'S COMPARISON (`--pin-only`, which .githooks/pre-commit runs on every commit as `npm run check:no-launch-pin`): the verdict over each size of list, over each way the guard can fail to give one, and the real entry over a list of each size
+    // and over the real guard. The sizes are built from EXPECTED_COMMANDS and never written as numbers, so a pin move edits nothing in these rows (the older rows above tie literal sizes to the constant; these do not add to that).
+    const listingOf = n => ({ status: 0, stdout: JSON.stringify(Array.from({ length: n }, (_, i) => ({ cmd: ['node', `scripts/x${i}.mjs`, '--self-test'], why: 'self-test' }))), stderr: '' })
+    const pinSame = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS)), pinFewer = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS - 1)), pinMore = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS + 1))
+    check('THE DOOR ASKS THE PIN OF THE LIST: a list of exactly EXPECTED_COMMANDS is ok and says both numbers; one fewer and one more each fail, and each says the size listed and the size pinned (3 sizes)',
+      pinSame.ok && pinSame.line.includes(`lists ${EXPECTED_COMMANDS} command(s)`) && pinSame.line.includes(`pinned ${EXPECTED_COMMANDS}`)
+        && !pinFewer.ok && pinFewer.line.includes(`lists ${EXPECTED_COMMANDS - 1} command(s)`) && pinFewer.line.includes(`pins ${EXPECTED_COMMANDS}`)
+        && !pinMore.ok && pinMore.line.includes(`lists ${EXPECTED_COMMANDS + 1} command(s)`) && pinMore.line.includes(`pins ${EXPECTED_COMMANDS}`), JSON.stringify([pinSame, pinFewer, pinMore]))
+    // Each shape below is one only a single clause of pinOnlyVerdict refuses: a list of the pinned size behind an exit 1 passes the size clause, and so do an object and a string as long as the pin, so each shape is a clause that cannot be deleted unseen.
+    const sizedList = listingOf(EXPECTED_COMMANDS).stdout
+    const refusals = [
+      ['the guard exited 1 after printing a list of the pinned size', { status: 1, stdout: sizedList, stderr: 'ModuleNotFoundError: No module named yaml' }, /^NOT ESTABLISHED: .* exited 1, so the guard's list was not read: ModuleNotFoundError/],
+      ['the guard did not start at all (no status, an error)', { status: null, stdout: '', stderr: '', error: new Error('spawnSync python3 ENOENT') }, /^NOT ESTABLISHED: .* exited without a status, so the guard's list was not read: Error: spawnSync python3 ENOENT/],
+      ['the guard printed a traceback and exited 0', { status: 0, stdout: 'Traceback (most recent call last):', stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array \(Traceback/],
+      ['the guard printed an object whose length is the pinned size', { status: 0, stdout: JSON.stringify({ length: EXPECTED_COMMANDS }), stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array/],
+      ['the guard printed a string as long as the pin', { status: 0, stdout: JSON.stringify('x'.repeat(EXPECTED_COMMANDS)), stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array/],
+      ['the guard printed nothing and exited 0', { status: 0, stdout: '', stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array \(nothing\)/],
+      ['the guard printed an empty list', { status: 0, stdout: '[]', stderr: '' }, /^FAIL: the guard lists 0 command\(s\)/],
+    ].map(([what, listing, re]) => { const v = pinOnlyVerdict(listing); return { what, v, held: !v.ok && re.test(v.line) } })
+    check('...AND A GUARD THAT DID NOT GIVE A LIST IS A REFUSAL, NEVER A PASS: an exit 1 behind a list of the right size, no start at all, a traceback, an object and a string as long as the pin, nothing, and an empty list each refuse, each with its own wording (7 shapes)',
+      refusals.every(r => r.held), refusals.filter(r => !r.held).map(r => `${r.what}: ${JSON.stringify(r.v)}`).join(' | '))
+    const pinEntry = extra => spawnSync(process.execPath, [join(ROOT, 'scripts', 'no-launch-check.mjs'), '--pin-only', ...extra], { cwd: ROOT, encoding: 'utf8' })
+    const entrySame = pinEntry(['--listing', put('pin-same.json', sizedList)]), entryFewer = pinEntry(['--listing', put('pin-fewer.json', listingOf(EXPECTED_COMMANDS - 1).stdout)]), entryMore = pinEntry(['--listing', put('pin-more.json', listingOf(EXPECTED_COMMANDS + 1).stdout)])
+    const entryGone = pinEntry(['--listing', join(work, 'pin-no-such-file.json')]), entryBare = pinEntry(['--listing'])
+    check('THE REAL ENTRY, `--pin-only --listing FILE`: a list of the pinned size exits 0 and prints one ok line; one fewer and one more exit 1 and name both sizes; a file that is not there and a `--listing` with no file exit 1 as NOT ESTABLISHED, not as a pass (5 runs)',
+      entrySame.status === 0 && new RegExp(`^no-launch pin: ok: the guard lists ${EXPECTED_COMMANDS} command\\(s\\)`).test(entrySame.stdout) && entrySame.stdout.trim().split('\n').length === 1
+        && entryFewer.status === 1 && entryFewer.stdout.includes(`lists ${EXPECTED_COMMANDS - 1} command(s)`) && entryFewer.stdout.includes(`pins ${EXPECTED_COMMANDS}`)
+        && entryMore.status === 1 && entryMore.stdout.includes(`lists ${EXPECTED_COMMANDS + 1} command(s)`) && entryMore.stdout.includes(`pins ${EXPECTED_COMMANDS}`)
+        && entryGone.status === 1 && /^no-launch pin: NOT ESTABLISHED: cannot read the listing file \(.*pin-no-such-file\.json\)/.test(entryGone.stdout) && entryBare.status === 1 && /^no-launch pin: NOT ESTABLISHED: cannot read the listing file \(undefined\)/.test(entryBare.stdout),
+      JSON.stringify([entrySame, entryFewer, entryMore, entryGone, entryBare].map(r => ({ status: r.status, out: r.stdout.slice(0, 200), err: r.stderr.slice(0, 120) }))))
+    const entryLive = pinEntry([])
+    check('THE REAL ENTRY OVER THE REAL GUARD: `node scripts/no-launch-check.mjs --pin-only`, as the hook runs it, exits 0 today and its one line says the guard lists EXPECTED_COMMANDS commands (it asks `python3 scripts/check-browser-gate.py --plain-commands` itself)',
+      entryLive.status === 0 && new RegExp(`^no-launch pin: ok: the guard lists ${EXPECTED_COMMANDS} command\\(s\\), the pinned ${EXPECTED_COMMANDS}`).test(entryLive.stdout), JSON.stringify({ status: entryLive.status, out: entryLive.stdout.slice(0, 300), err: entryLive.stderr.slice(0, 200) }))
 
     // A CHILD STARTED WITHOUT THE TRAP'S NODE_OPTIONS runs outside the trap, so scripts/ is scanned for a line that names it, BY ALLOWLIST: every such line must be on the list, per file, whatever else is on it. The
     // inputs are LITERAL, one file each, so a scan that stops refusing a spelling loses an offender and not a fixture (round 5: a line with an append AND a replace, an append then a strip, code after a leading
@@ -705,6 +755,15 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     rmSync(dir, { recursive: true, force: true })
   }
   finish(summarize())
+} else if (isMain(import.meta.url) && process.argv.includes('--pin-only')) {
+  // The door's ask (see pinOnlyVerdict). `--listing FILE` reads the list from FILE, a JSON array as the guard prints it, instead of asking the guard: how the self-test runs this very branch end to end, exit status included.
+  const at = process.argv.indexOf('--listing')
+  let listing = null, unread = null
+  if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py', '--plain-commands'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
+  else try { listing = { status: 0, stdout: readFileSync(process.argv[at + 1], 'utf8'), stderr: '' } } catch (e) { unread = `cannot read the listing file (${process.argv[at + 1]}): ${e.message}` }
+  const v = unread === null ? pinOnlyVerdict(listing) : { ok: false, line: `NOT ESTABLISHED: ${unread}` }
+  console.log(inert(`no-launch pin: ${v.line}`))
+  process.exitCode = v.ok ? 0 : 1
 } else if (isMain(import.meta.url)) {
   await main()
 }

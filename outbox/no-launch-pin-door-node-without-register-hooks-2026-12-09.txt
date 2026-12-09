@@ -1,0 +1,29 @@
+# does --pin-only need a Node with module.registerHooks (22.15 and later)? 2026-12-09T09:35:52Z, Node v22.23.5 on Linux
+# A real older Node was NOT run: installing one into a scratch directory was refused by this session's permission classifier. This is a simulation: a preload deletes module.registerHooks, so typeof is 'undefined' where the check asks.
+# The control is the full check under the same preload: it must say NOT ESTABLISHED and exit 2, which shows the preload does what it claims.
+
+## the preload (node --require FILE), verbatim
+// Preload: make this Node look like one without module.registerHooks (22.15 and later has it).
+const m = require('node:module')
+const had = typeof m.registerHooks
+delete m.registerHooks
+if (typeof m.registerHooks === 'function') { process.stderr.write('preload: could not remove registerHooks\n'); process.exit(99) }
+process.stderr.write(`preload: module.registerHooks was ${had}, is now ${typeof m.registerHooks}\n`)
+
+## control: node --require PRELOAD scripts/no-launch-check.mjs
+preload: module.registerHooks was function, is now undefined
+NOT ESTABLISHED: this Node (v22.23.5) has no module.registerHooks (22.15 or later is needed), and there is no weaker trap to fall back to
+exit=2
+
+## node --require PRELOAD scripts/no-launch-check.mjs --pin-only
+preload: module.registerHooks was function, is now undefined
+no-launch pin: ok: the guard lists 76 command(s), the pinned 76 (EXPECTED_COMMANDS)
+exit=0
+
+## node --require PRELOAD scripts/no-launch-check.mjs --pin-only --listing (a 75-command list, a mismatch: must still refuse, exit 1)
+preload: module.registerHooks was function, is now undefined
+no-launch pin: FAIL: the guard lists 75 command(s) and this check pins 76 (EXPECTED_COMMANDS in scripts/no-launch-check.mjs): a command that joined the list is not yet measured, one that left it no longer is; change the pin with the step that changed the list (the places are named in outbox/lab-veri
+exit=1
+
+coverage: 3 commands run, each once; the preload printed that registerHooks was a function and is now undefined before each.
+NOT covered: a real Node below 22.15 (its other differences from 22.23.5 are not simulated by this); the hook's other lines under such a Node.

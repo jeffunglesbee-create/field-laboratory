@@ -1,0 +1,75 @@
+scratch: /tmp/pin-door-replay-run1
+hook delta under test: outbox/no-launch-pin-door-2026-12-09.patch (153 lines added, 0 removed, files: .githooks/pre-commit, package.json, scripts/mutation-check.mjs, scripts/no-launch-check.mjs)
+trees: incident 76f4fd01, fix fd7f5fd9, main-before 0b6e9c59
+predicate self-test: 9 of 9 held
+
+=== C1  hook before  76f4fd01 as the hook saw it (parent ed15c753, its changes staged): the gap, control
+  worktree at ed15c753; 2 files staged from 76f4fd01; hook has 13 npm run lines; node_modules linked (lockfile identical, dependency fields equal)
+  the tree, read without the code under test: the guard lists 76, scripts/no-launch-check.mjs pins 75; git write-tree b7c29b550459
+  git commit: exit 0; HEAD moved; 104.6 s (four hooks at once)
+  hook output, last 6 lines:
+    PASS  docs/early-exit-budget.txt exists, or the ratchet has no number
+    PASS  early report exits do not grow
+    PASS  ...and the budget is not loose
+    
+    4/4 checks passed
+    pre-commit: ok
+  AS EXPECTED  the tree really is bad for the check: the guard lists 76 and the file pins 75
+  AS EXPECTED  the hook WITHOUT the line lets the commit through (exit 0, HEAD moved, last line "pre-commit: ok")
+  AS EXPECTED  and the hook never asked the question (no "no-launch pin:" line in its output)
+
+=== C2  hook after  the same staged tree, hook WITH the line
+  worktree at ed15c753; 2 files staged from 76f4fd01; hook has 14 npm run lines; node_modules linked (lockfile identical, dependency fields equal)
+  the tree, read without the code under test: the guard lists 76, scripts/no-launch-check.mjs pins 75; git write-tree b7c29b550459
+  the check run directly (npm run --silent check:no-launch-pin): exit 1; no-launch pin: FAIL: the guard lists 76 command(s) and this check pins 75 (EXPECTED_COMMANDS in scripts/no-launch-check.mjs): a command that joined the list is not yet measured, one that lef
+  git commit: exit 1; HEAD unchanged; 107.1 s (four hooks at once)
+  hook output, last 6 lines:
+    PASS  docs/early-exit-budget.txt exists, or the ratchet has no number
+    PASS  early report exits do not grow
+    PASS  ...and the budget is not loose
+    
+    4/4 checks passed
+    no-launch pin: FAIL: the guard lists 76 command(s) and this check pins 75 (EXPECTED_COMMANDS in scripts/no-launch-check.mjs): a command that joined the list is not yet measured, one that left it no longer is; change the pin with t...
+  AS EXPECTED  the same tree is bad for the check: the guard lists 76 and the file pins 75
+  AS EXPECTED  the check run directly refuses it (exit 1, the FAIL line, 76 listed and 75 pinned)
+  AS EXPECTED  the hook refuses the commit (non-zero exit, HEAD unchanged, last line is not "pre-commit: ok")
+  AS EXPECTED  and refuses it AT the new line: the hook's last line is the FAIL line, naming 76 listed and 75 pinned
+  AS EXPECTED  and the line before it did not stop the hook earlier (the output holds exactly one "no-launch pin:" line)
+
+=== C3  hook after  fd7f5fd9, the fix, as the hook saw it (parent 2cb03f7e, its changes staged), hook WITH the line
+  worktree at 2cb03f7e; 5 files staged from fd7f5fd9; hook has 14 npm run lines; node_modules linked (lockfile identical, dependency fields equal)
+  the tree, read without the code under test: the guard lists 76, scripts/no-launch-check.mjs pins 76; git write-tree 2ffeea77187a
+  the check run directly (npm run --silent check:no-launch-pin): exit 0; no-launch pin: ok: the guard lists 76 command(s), the pinned 76 (EXPECTED_COMMANDS)
+  git commit: exit 0; HEAD moved; 106.8 s (four hooks at once)
+  hook output, last 6 lines:
+    PASS  early report exits do not grow
+    PASS  ...and the budget is not loose
+    
+    4/4 checks passed
+    no-launch pin: ok: the guard lists 76 command(s), the pinned 76 (EXPECTED_COMMANDS)
+    pre-commit: ok
+  AS EXPECTED  the tree is good for the check: the guard lists 76 and the file pins 76
+  AS EXPECTED  the hook lets the commit through (exit 0, HEAD moved, last line "pre-commit: ok")
+  AS EXPECTED  and the hook asked: one "no-launch pin: ok" line reading 76 and 76
+
+=== C4  hook after  0b6e9c59 (main before this change), clean tree, hook WITH the line
+  worktree at 0b6e9c59; hook has 14 npm run lines; node_modules linked (lockfile identical, dependency fields equal)
+  the tree, read without the code under test: the guard lists 76, scripts/no-launch-check.mjs pins 76; git write-tree 1b8870e1d041
+  the check run directly (npm run --silent check:no-launch-pin): exit 0; no-launch pin: ok: the guard lists 76 command(s), the pinned 76 (EXPECTED_COMMANDS)
+  git commit: exit 0; HEAD moved; 107.8 s (four hooks at once)
+  hook output, last 6 lines:
+    PASS  early report exits do not grow
+    PASS  ...and the budget is not loose
+    
+    4/4 checks passed
+    no-launch pin: ok: the guard lists 76 command(s), the pinned 76 (EXPECTED_COMMANDS)
+    pre-commit: ok
+  AS EXPECTED  the tree is good for the check: the guard lists 76 and the file pins 76
+  AS EXPECTED  no false positive: the hook lets the commit through (exit 0, HEAD moved, last line "pre-commit: ok")
+  AS EXPECTED  and the hook asked: one "no-launch pin: ok" line reading 76 and 76
+
+THE PAIR: one staged tree (b7c29b550459); the hook without the line let it through (yes), the hook with the line refused it (yes): the line is what changed the answer
+the main tree's node_modules after cleanup: intact (playwright and @xmldom/xmldom present)
+COVERAGE: 4 of 4 cases ran; 4 real git commit attempts, each with that tree's own hook, the real npm, python3 and PyYAML, none stubbed; worktrees removed.
+NOT covered: a person's own git on a machine where core.hooksPath is not set (the hook is enabled per cloud session by scripts/install_pkgs.sh; a local machine opts in); a pin bump left unstaged while the workflow step is staged (the hook, like every line of it, reads the working tree and not the index); the hook against a PyYAML-less box (the line before it, check:browser-gate, stops that first).
+RESULT: all 4 cases behaved as expected.

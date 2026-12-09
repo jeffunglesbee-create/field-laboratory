@@ -116,3 +116,17 @@ Not established. Whether a fresh cloud session has PyYAML: here it was present i
 ## Not in scope
 
 Provisioning PyYAML; the wording of `check-browser-gate.py`'s missing-PyYAML message (Task 2b repeats it in `check-push-lands.py` and changes nothing else there); `scripts/mutate-push-lands.py`; any other guard.
+
+## Addendum, 2026-12-09: the no-launch pin is a third comparison of this class (BUILD-ON-A: appended here, not filed as a new CC-CMD)
+
+The Status line, the Design, the Outcome and the three "does not establish" bullets above are not edited.
+
+What was measured. `verify` step 15 (`npm run check:no-launch`) compares the browser guard's list of browser-free commands (`python3 scripts/check-browser-gate.py --plain-commands`) with `EXPECTED_COMMANDS` in `scripts/no-launch-check.mjs`, and until now it ran only in CI. `76f4fd01` added a workflow whose `--self-test` step joined the list (75 to 76) while the pin stayed at 75, and `verify` was red on main for three commits (runs 48237202449, 48248609796, 48251377111) until `fd7f5fd9` moved the pin. Written up in `outbox/lab-verify-no-launch-pin-2026-12-09.md`.
+
+What was built. The hook gained a 14th line, `npm run --silent check:no-launch-pin` (`node scripts/no-launch-check.mjs --pin-only`), on every commit, by this CC-CMD's Design 1. Alone it costs 2.558, 2.223 and 2.252 s over three runs; this CC-CMD's two lines were 3.8 to 4.1 s together.
+
+Design 1 held, with a new measurement behind it. The earlier note on the pin suggested running the line "when a workflow or the guard is staged". One edit at a time over a restored scratch tree, three kinds of file moved the guard's list: a workflow (two edits), a `package.json` alias, and the guard's own `READONLY_MODES` table. An entry script of a listed command given a browser launch did not (`outbox/no-launch-pin-list-inputs-2026-12-09.txt`). A staged-path trigger would have missed two of the three kinds.
+
+Against the third bullet of "What this does not establish". That bullet said a guard written in Node that reads workflows was not counted. The pin comparison is not exactly that: the Node script reads the list the browser guard builds from the workflows and `package.json`, and the pin is a number kept in the Node script. It has the same shape, a CI-only check whose inputs are files the hook's other guards read, and it is now at the door. The bullet's last claim still stands: that no further CI-only comparison of this class exists has not been established, and no census was made.
+
+Proof: `outbox/lab-door-no-launch-pin-2026-12-09.md`. Nine mutation rows, 9 of 9 as declared; four real commit attempts over the incident's trees, in which the same staged tree was let through by the hook without the line and refused by the hook with it.

@@ -3183,6 +3183,31 @@ const MUTATIONS = [
     replace: "exit 0\nnpm run --silent check:mutation-anchors\n",
     expect: 'node scripts/mutation-check.mjs --self-test',
   },
+  // THE NO-LAUNCH PIN'S LINE (2026-12-09), the same three ways the mutation-anchors line is broken: dropped, never reached, and run with its failure swallowed. The clause that holds them is in this file's self-test, beside the anchors line's.
+  {
+    id: 'hook-drops-the-no-launch-pin-line',
+    file: '.githooks/pre-commit',
+    claim: "the pre-commit hook asks the no-launch pin of the guard's list",
+    find: "npm run --silent check:no-launch-pin\n",
+    replace: "",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'hook-exits-before-the-no-launch-pin-line',
+    file: '.githooks/pre-commit',
+    claim: "the pre-commit hook gets to the no-launch pin line: nothing above it ends the hook",
+    find: "npm run --silent check:no-launch-pin\n",
+    replace: "exit 0\nnpm run --silent check:no-launch-pin\n",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'hook-swallows-the-no-launch-pin-failure',
+    file: '.githooks/pre-commit',
+    claim: "the pre-commit hook stops where the no-launch pin fails: the line is run with errexit on",
+    find: "npm run --silent check:no-launch-pin\n",
+    replace: "set +e\nnpm run --silent check:no-launch-pin\n",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
   {
     id: 'restore-clears-the-marker-over-a-dirty-build',
     file: 'scripts/mutation-check.mjs',
@@ -17060,6 +17085,56 @@ const MUTATIONS = [
     replace: "export const EXPECTED_COMMANDS = 75",
     expect: "node scripts/no-launch-check.mjs --self-test",
   },
+  // THE DOOR'S COMPARISON (2026-12-09): `--pin-only` is what .githooks/pre-commit runs on every commit as `npm run check:no-launch-pin`. Each clause of pinOnlyVerdict refuses a shape the others pass (a list of the pinned size behind an exit 1,
+  // an object and a string as long as the pin), so each is a row of its own, and the entry's exit status and its two reads of a list (the guard's and a file's) are rows too.
+  {
+    id: "no-launch-check-pin-only-size-ignored",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's comparison refuses a list of another size than the pinned count",
+    find: "if (list.length !== expected) return { ok: false,",
+    replace: "if (false) return { ok: false,",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
+  {
+    id: "no-launch-check-pin-only-failed-guard-reads-ok",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's comparison refuses a guard that exited non-zero, whatever it printed",
+    find: "if (listing.status !== 0) return { ok: false,",
+    replace: "if (false) return { ok: false,",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
+  {
+    id: "no-launch-check-pin-only-not-a-list-reads-ok",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's comparison refuses an output that is not a JSON array, even one that has a length equal to the pin",
+    find: "if (!Array.isArray(list)) return { ok: false,",
+    replace: "if (list === null) return { ok: false,",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
+  {
+    id: "no-launch-check-pin-only-exit-not-set",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's entry ends non-zero when its verdict is not ok",
+    find: "process.exitCode = v.ok ? 0 : 1\n} else if (isMain(import.meta.url)) {",
+    replace: "process.exitCode = 0\n} else if (isMain(import.meta.url)) {",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
+  {
+    id: "no-launch-check-pin-only-unread-listing-passes",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's entry refuses a listing file it could not read",
+    find: "{ ok: false, line: `NOT ESTABLISHED: ${unread}` }",
+    replace: "{ ok: true, line: `NOT ESTABLISHED: ${unread}` }",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
+  {
+    id: "no-launch-check-pin-only-does-not-ask-the-guard",
+    file: "scripts/no-launch-check.mjs",
+    claim: "the door's entry asks the guard for its list of commands (`--plain-commands`) and not for its verdict",
+    find: "if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py', '--plain-commands'],",
+    replace: "if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py'],",
+    expect: "node scripts/no-launch-check.mjs --self-test",
+  },
   {
     id: "no-launch-check-main-pin-not-asked",
     file: "scripts/no-launch-check.mjs",
@@ -22338,6 +22413,14 @@ if (process.argv.includes('--self-test')) {
       hookPasses.r.status === 0 && /pre-commit: ok/.test(hookPasses.r.stdout) && hookPasses.asked.filter(l => l === anchorsLine).length === 1
         && hookFails.r.status !== 0 && !/pre-commit: ok/.test(hookFails.r.stdout) && hookFails.asked.length > 0 && hookFails.asked[hookFails.asked.length - 1] === anchorsLine,
       `passing run: status ${hookPasses.r.status}, asked ${hookPasses.asked.length} scripts, ${hookPasses.asked.filter(l => l === anchorsLine).length} for the anchors; failing run: status ${hookFails.r.status}, asked ${hookFails.asked.length}, last ${hookFails.asked[hookFails.asked.length - 1] ?? '(none)'}`)
+    // THE NO-LAUNCH PIN'S LINE (2026-12-09), by the same two means: the hook text holds `npm run --silent check:no-launch-pin` as a line that is not a comment, and the real hook with the logging `npm` asks for it exactly once when
+    // every script passes and stops at it when it fails (exit non-zero, no "pre-commit: ok", nothing asked after it). Three rows of the table above break it three ways: dropped, never reached, and run with errexit off.
+    const pinLine = 'run --silent check:no-launch-pin'
+    const hookPinFails = hookIn('check:no-launch-pin')
+    check('THE PRE-COMMIT HOOK ASKS THE NO-LAUNCH PIN AND STOPS WHEN IT FAILS: `npm run --silent check:no-launch-pin` is a line of .githooks/pre-commit that is not a comment; the real hook with the logging `npm` asks for it exactly once when every script passes; when that script fails the hook exits non-zero, does not finish, and asks for nothing after it (1 line, 2 runs of the hook, `npm` stubbed)',
+      /^npm run --silent check:no-launch-pin$/m.test(hookText) && hookPasses.asked.filter(l => l === pinLine).length === 1
+        && hookPinFails.r.status !== 0 && !/pre-commit: ok/.test(hookPinFails.r.stdout) && hookPinFails.asked.length > 0 && hookPinFails.asked[hookPinFails.asked.length - 1] === pinLine,
+      `the hook holds ${hookText.split('\n').filter(l => /no-launch-pin/.test(l) && !/^#/.test(l)).join(' | ').slice(0, 200) || 'no such line'}; passing run asked ${hookPasses.asked.filter(l => l === pinLine).length} time(s) for the pin; failing run: status ${hookPinFails.r.status}, asked ${hookPinFails.asked.length}, last ${hookPinFails.asked[hookPinFails.asked.length - 1] ?? '(none)'}`)
     const gateScript = join(dirname(here), 'confidence.mjs')
     const askGate = cwd => spawnSync(process.execPath, [gateScript], { cwd, encoding: 'utf8', timeout: 120_000, env: { ...process.env, ...clean, MUTATION_SELFTEST_CHILD: '1' } })
     const gateStranded = fresh()

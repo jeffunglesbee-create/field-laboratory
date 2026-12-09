@@ -1,0 +1,28 @@
+# no-launch pin door: nine rows by hand, 2026-12-09T09:05:57.183Z. Scratch copies of HEAD 0b6e9c59 with the four changed files overlaid; the rows are read from the table in scripts/mutation-check.mjs.
+
+## controls: the expect commands over the unmutated copy
+no-launch       exit=0  72/72 checks passed  10.9 s  FAIL labels: 0
+mutation-check  exit=0  222/222 checks passed  31.7 s  FAIL labels: 0
+
+## rows
+no-launch-check-pin-only-size-ignored  AS DECLARED
+      declared red: A B C   observed red: A B C   expect exited 1   69/72 checks passed   11.4 s   scripts/no-launch-check.mjs: 100024 -> 100005 characters
+no-launch-check-pin-only-failed-guard-reads-ok  AS DECLARED
+      declared red: B   observed red: B   expect exited 1   71/72 checks passed   11.7 s   scripts/no-launch-check.mjs: 100024 -> 100009 characters
+no-launch-check-pin-only-not-a-list-reads-ok  NOT AS DECLARED
+      declared red: B   observed red: (none)   expect exited 1   undefined/undefined checks passed   3.6 s   scripts/no-launch-check.mjs: 100024 -> 100009 characters
+no-launch-check-pin-only-exit-not-set  AS DECLARED
+      declared red: C   observed red: C   expect exited 1   71/72 checks passed   10.8 s   scripts/no-launch-check.mjs: 100024 -> 100013 characters
+no-launch-check-pin-only-unread-listing-passes  AS DECLARED
+      declared red: C   observed red: C   expect exited 1   71/72 checks passed   10.7 s   scripts/no-launch-check.mjs: 100024 -> 100023 characters
+no-launch-check-pin-only-does-not-ask-the-guard  AS DECLARED
+      declared red: D   observed red: D   expect exited 1   71/72 checks passed   13.3 s   scripts/no-launch-check.mjs: 100024 -> 100004 characters
+hook-drops-the-no-launch-pin-line  AS DECLARED
+      declared red: H   observed red: H   expect exited 1   221/222 checks passed   33.4 s   .githooks/pre-commit: 8778 -> 8741 characters
+hook-exits-before-the-no-launch-pin-line  AS DECLARED
+      declared red: H X   observed red: H X   expect exited 1   220/222 checks passed   33.7 s   .githooks/pre-commit: 8778 -> 8785 characters
+hook-swallows-the-no-launch-pin-failure  AS DECLARED
+      declared red: H   observed red: H   expect exited 1   undefined/undefined checks passed   33.7 s   .githooks/pre-commit: 8778 -> 8785 characters
+
+coverage: 8 of 9 rows as declared; each row's anchor occurred once and changed the file before its expect command ran; the control of each command is above.
+NOT covered: the gate's own run of a row (it rebuilds the F# project around each, which this sandbox does not run), and the hook as git runs it (a commit, not a bash run of the file).

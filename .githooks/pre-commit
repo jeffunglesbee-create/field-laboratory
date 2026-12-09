@@ -112,5 +112,19 @@ npm run --silent check:push-lands
 # without this line the hook let the tree of 77647dc1 through, and with it the hook stops
 # there.
 npm run --silent check:exit-drains
+# Added 2026-12-09. verify's no-launch step (check:no-launch, step 15) compares the browser guard's list of
+# browser-free commands with EXPECTED_COMMANDS, and nothing at the door did: 76f4fd01 added a workflow
+# with a --self-test step, the list grew to 76 and the pin stayed at 75, and verify was red on main for
+# three commits (runs 48237202449, 48248609796, 48251377111) with the 76 steps after step 15 skipped,
+# until fd7f5fd9 moved the pin. The pin is moved by hand (4994ad3d, 74 to 75; fd7f5fd9, 75 to 76). `--pin-only` is
+# that one comparison and nothing of the measurement: it asks `python3 scripts/check-browser-gate.py
+# --plain-commands` for the list and compares its length, no build, no browser, no trap. It runs on
+# EVERY commit, as every line here does, and not when a workflow is staged: a workflow step, a package.json
+# alias and the guard's own tables each moved the list when edited, and a browser launch added to a listed
+# self-test's script did not (outbox/no-launch-pin-list-inputs-2026-12-09.txt), so a staged-path condition
+# would be a list of the guard's inputs kept beside the guard, the second list that
+# docs/CC-CMD-2026-11-15-hook-runs-the-workflow-guards.md, Design 1, declines to keep. A guard that does
+# not run, or prints no list, refuses the commit: a count that was not read is not a match.
+npm run --silent check:no-launch-pin
 
 echo "pre-commit: ok"

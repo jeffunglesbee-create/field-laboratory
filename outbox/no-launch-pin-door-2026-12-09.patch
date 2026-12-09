@@ -1,0 +1,235 @@
+diff --git a/.githooks/pre-commit b/.githooks/pre-commit
+index e94ccfad..edadba2d 100755
+--- a/.githooks/pre-commit
++++ b/.githooks/pre-commit
+@@ -112,5 +112,19 @@ npm run --silent check:push-lands
+ # without this line the hook let the tree of 77647dc1 through, and with it the hook stops
+ # there.
+ npm run --silent check:exit-drains
++# Added 2026-12-09. verify's no-launch step (check:no-launch, step 15) compares the browser guard's list of
++# browser-free commands with EXPECTED_COMMANDS, and nothing at the door did: 76f4fd01 added a workflow
++# with a --self-test step, the list grew to 76 and the pin stayed at 75, and verify was red on main for
++# three commits (runs 48237202449, 48248609796, 48251377111) with the 76 steps after step 15 skipped,
++# until fd7f5fd9 moved the pin. The pin is moved by hand (4994ad3d, 74 to 75; fd7f5fd9, 75 to 76). `--pin-only` is
++# that one comparison and nothing of the measurement: it asks `python3 scripts/check-browser-gate.py
++# --plain-commands` for the list and compares its length, no build, no browser, no trap. It runs on
++# EVERY commit, as every line here does, and not when a workflow is staged: a workflow step, a package.json
++# alias and the guard's own tables each moved the list when edited, and a browser launch added to a listed
++# self-test's script did not (outbox/no-launch-pin-list-inputs-2026-12-09.txt), so a staged-path condition
++# would be a list of the guard's inputs kept beside the guard, the second list that
++# docs/CC-CMD-2026-11-15-hook-runs-the-workflow-guards.md, Design 1, declines to keep. A guard that does
++# not run, or prints no list, refuses the commit: a count that was not read is not a match.
++npm run --silent check:no-launch-pin
+ 
+ echo "pre-commit: ok"
+diff --git a/package.json b/package.json
+index 72fb5a01..2f129aab 100644
+--- a/package.json
++++ b/package.json
+@@ -24,6 +24,7 @@
+     "check:workflows": "node scripts/workflow-check.mjs",
+     "check:browser-gate": "python3 scripts/check-browser-gate.py --self-test && python3 scripts/check-browser-gate.py",
+     "check:no-launch": "node scripts/no-launch-check.mjs --self-test && node scripts/no-launch-check.mjs",
++    "check:no-launch-pin": "node scripts/no-launch-check.mjs --pin-only",
+     "check:push-lands": "python3 scripts/check-push-lands.py --self-test && python3 scripts/check-push-lands.py",
+     "check:script-orphans": "node scripts/check-script-orphans.mjs --self-test && node scripts/check-script-orphans.mjs",
+     "check:gate-rows": "node scripts/gate-inventory.mjs",
+diff --git a/scripts/mutation-check.mjs b/scripts/mutation-check.mjs
+index e3b6ada9..21b9284a 100644
+--- a/scripts/mutation-check.mjs
++++ b/scripts/mutation-check.mjs
+@@ -3183,6 +3183,31 @@ const MUTATIONS = [
+     replace: "exit 0\nnpm run --silent check:mutation-anchors\n",
+     expect: 'node scripts/mutation-check.mjs --self-test',
+   },
++  // THE NO-LAUNCH PIN'S LINE (2026-12-09), the same three ways the mutation-anchors line is broken: dropped, never reached, and run with its failure swallowed. The clause that holds them is in this file's self-test, beside the anchors line's.
++  {
++    id: 'hook-drops-the-no-launch-pin-line',
++    file: '.githooks/pre-commit',
++    claim: "the pre-commit hook asks the no-launch pin of the guard's list",
++    find: "npm run --silent check:no-launch-pin\n",
++    replace: "",
++    expect: 'node scripts/mutation-check.mjs --self-test',
++  },
++  {
++    id: 'hook-exits-before-the-no-launch-pin-line',
++    file: '.githooks/pre-commit',
++    claim: "the pre-commit hook gets to the no-launch pin line: nothing above it ends the hook",
++    find: "npm run --silent check:no-launch-pin\n",
++    replace: "exit 0\nnpm run --silent check:no-launch-pin\n",
++    expect: 'node scripts/mutation-check.mjs --self-test',
++  },
++  {
++    id: 'hook-swallows-the-no-launch-pin-failure',
++    file: '.githooks/pre-commit',
++    claim: "the pre-commit hook stops where the no-launch pin fails: the line is run with errexit on",
++    find: "npm run --silent check:no-launch-pin\n",
++    replace: "set +e\nnpm run --silent check:no-launch-pin\n",
++    expect: 'node scripts/mutation-check.mjs --self-test',
++  },
+   {
+     id: 'restore-clears-the-marker-over-a-dirty-build',
+     file: 'scripts/mutation-check.mjs',
+@@ -17060,6 +17085,56 @@ const MUTATIONS = [
+     replace: "export const EXPECTED_COMMANDS = 75",
+     expect: "node scripts/no-launch-check.mjs --self-test",
+   },
++  // THE DOOR'S COMPARISON (2026-12-09): `--pin-only` is what .githooks/pre-commit runs on every commit as `npm run check:no-launch-pin`. Each clause of pinOnlyVerdict refuses a shape the others pass (a list of the pinned size behind an exit 1,
++  // an object and a string as long as the pin), so each is a row of its own, and the entry's exit status and its two reads of a list (the guard's and a file's) are rows too.
++  {
++    id: "no-launch-check-pin-only-size-ignored",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's comparison refuses a list of another size than the pinned count",
++    find: "if (list.length !== expected) return { ok: false,",
++    replace: "if (false) return { ok: false,",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
++  {
++    id: "no-launch-check-pin-only-failed-guard-reads-ok",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's comparison refuses a guard that exited non-zero, whatever it printed",
++    find: "if (listing.status !== 0) return { ok: false,",
++    replace: "if (false) return { ok: false,",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
++  {
++    id: "no-launch-check-pin-only-not-a-list-reads-ok",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's comparison refuses an output that is not a JSON array, even one that has a length equal to the pin",
++    find: "if (!Array.isArray(list)) return { ok: false,",
++    replace: "if (list === null) return { ok: false,",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
++  {
++    id: "no-launch-check-pin-only-exit-not-set",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's entry ends non-zero when its verdict is not ok",
++    find: "process.exitCode = v.ok ? 0 : 1\n} else if (isMain(import.meta.url)) {",
++    replace: "process.exitCode = 0\n} else if (isMain(import.meta.url)) {",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
++  {
++    id: "no-launch-check-pin-only-unread-listing-passes",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's entry refuses a listing file it could not read",
++    find: "{ ok: false, line: `NOT ESTABLISHED: ${unread}` }",
++    replace: "{ ok: true, line: `NOT ESTABLISHED: ${unread}` }",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
++  {
++    id: "no-launch-check-pin-only-does-not-ask-the-guard",
++    file: "scripts/no-launch-check.mjs",
++    claim: "the door's entry asks the guard for its list of commands (`--plain-commands`) and not for its verdict",
++    find: "if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py', '--plain-commands'],",
++    replace: "if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py'],",
++    expect: "node scripts/no-launch-check.mjs --self-test",
++  },
+   {
+     id: "no-launch-check-main-pin-not-asked",
+     file: "scripts/no-launch-check.mjs",
+@@ -22338,6 +22413,14 @@ if (process.argv.includes('--self-test')) {
+       hookPasses.r.status === 0 && /pre-commit: ok/.test(hookPasses.r.stdout) && hookPasses.asked.filter(l => l === anchorsLine).length === 1
+         && hookFails.r.status !== 0 && !/pre-commit: ok/.test(hookFails.r.stdout) && hookFails.asked.length > 0 && hookFails.asked[hookFails.asked.length - 1] === anchorsLine,
+       `passing run: status ${hookPasses.r.status}, asked ${hookPasses.asked.length} scripts, ${hookPasses.asked.filter(l => l === anchorsLine).length} for the anchors; failing run: status ${hookFails.r.status}, asked ${hookFails.asked.length}, last ${hookFails.asked[hookFails.asked.length - 1] ?? '(none)'}`)
++    // THE NO-LAUNCH PIN'S LINE (2026-12-09), by the same two means: the hook text holds `npm run --silent check:no-launch-pin` as a line that is not a comment, and the real hook with the logging `npm` asks for it exactly once when
++    // every script passes and stops at it when it fails (exit non-zero, no "pre-commit: ok", nothing asked after it). Three rows of the table above break it three ways: dropped, never reached, and run with errexit off.
++    const pinLine = 'run --silent check:no-launch-pin'
++    const hookPinFails = hookIn('check:no-launch-pin')
++    check('THE PRE-COMMIT HOOK ASKS THE NO-LAUNCH PIN AND STOPS WHEN IT FAILS: `npm run --silent check:no-launch-pin` is a line of .githooks/pre-commit that is not a comment; the real hook with the logging `npm` asks for it exactly once when every script passes; when that script fails the hook exits non-zero, does not finish, and asks for nothing after it (1 line, 2 runs of the hook, `npm` stubbed)',
++      /^npm run --silent check:no-launch-pin$/m.test(hookText) && hookPasses.asked.filter(l => l === pinLine).length === 1
++        && hookPinFails.r.status !== 0 && !/pre-commit: ok/.test(hookPinFails.r.stdout) && hookPinFails.asked.length > 0 && hookPinFails.asked[hookPinFails.asked.length - 1] === pinLine,
++      `the hook holds ${hookText.split('\n').filter(l => /no-launch-pin/.test(l) && !/^#/.test(l)).join(' | ').slice(0, 200) || 'no such line'}; passing run asked ${hookPasses.asked.filter(l => l === pinLine).length} time(s) for the pin; failing run: status ${hookPinFails.r.status}, asked ${hookPinFails.asked.length}, last ${hookPinFails.asked[hookPinFails.asked.length - 1] ?? '(none)'}`)
+     const gateScript = join(dirname(here), 'confidence.mjs')
+     const askGate = cwd => spawnSync(process.execPath, [gateScript], { cwd, encoding: 'utf8', timeout: 120_000, env: { ...process.env, ...clean, MUTATION_SELFTEST_CHILD: '1' } })
+     const gateStranded = fresh()
+diff --git a/scripts/no-launch-check.mjs b/scripts/no-launch-check.mjs
+index f3a34c93..7319970b 100644
+--- a/scripts/no-launch-check.mjs
++++ b/scripts/no-launch-check.mjs
+@@ -36,6 +36,7 @@
+ //
+ //   node scripts/no-launch-check.mjs              (from the repository root; needs Node 22.15 or later, `npm ci`, the build, and python3 with PyYAML)
+ //   node scripts/no-launch-check.mjs --self-test
++//   node scripts/no-launch-check.mjs --pin-only   (the one comparison, the guard's list against EXPECTED_COMMANDS: no build, no browser, no trap; .githooks/pre-commit runs it on every commit as `npm run check:no-launch-pin`)
+ import { spawn, spawnSync } from 'node:child_process'
+ import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
+ import { availableParallelism, tmpdir } from 'node:os'
+@@ -296,6 +297,21 @@ export function planFor(file, { cmds, trap, dir, width }) {
+   return { cmds, trap, dir, width, floor: o.floor, expected: o.expected, scan: o.scan ? scanTrapLoss(join(ROOT, 'scripts')) : null }
+ }
+ 
++/** THE DOOR'S ASK (`--pin-only`, which .githooks/pre-commit runs on every commit through `npm run check:no-launch-pin`): does the guard's list hold exactly EXPECTED_COMMANDS commands? It is the one comparison this check makes before it measures anything,
++ *  and the one a commit can break without touching a browser: the runner reached it about two minutes into a run, after the commit was already on main (lab verify run 48237202449, step 15, 2026-12-09; 76f4fd01 added a command to the list and the pin stayed at 75).
++ *  `listing` is what `python3 scripts/check-browser-gate.py --plain-commands` returned, as spawnSync gives it ({ status, stdout, stderr, error }); the verdict is a function of that
++ *  and the pin and of nothing else, so the self-test feeds it each size of list and each way the guard can fail to give one. A guard that did not run, or printed what is not a JSON array, is NOT ESTABLISHED and refuses (ok false): a count that was not read
++ *  says nothing about the pin, and a refusal that reads as a pass is the defect this mode exists to close. It measures no launch and needs neither the build, the trap nor Node 22.15: it reads one list and compares one number. */
++export function pinOnlyVerdict(listing, expected = EXPECTED_COMMANDS) {
++  const ask = '`python3 scripts/check-browser-gate.py --plain-commands`'
++  if (listing.status !== 0) return { ok: false, line: `NOT ESTABLISHED: ${ask} exited ${listing.status === null ? 'without a status' : listing.status}, so the guard's list was not read: ${String(listing.stderr || listing.error || '').trim().slice(0, 300)}` }
++  let list = null
++  try { list = JSON.parse(listing.stdout) } catch { /* not JSON: refused on the next line */ }
++  if (!Array.isArray(list)) return { ok: false, line: `NOT ESTABLISHED: ${ask} printed something that is not a JSON array (${String(listing.stdout).trim().slice(0, 120) || 'nothing'}), so the guard's list was not read` }
++  if (list.length !== expected) return { ok: false, line: `FAIL: the guard lists ${list.length} command(s) and this check pins ${expected} (EXPECTED_COMMANDS in scripts/no-launch-check.mjs): a command that joined the list is not yet measured, one that left it no longer is; change the pin with the step that changed the list (the places are named in outbox/lab-verify-no-launch-pin-2026-12-09.md, "The fix")` }
++  return { ok: true, line: `ok: the guard lists ${list.length} command(s), the pinned ${expected} (EXPECTED_COMMANDS)` }
++}
++
+ async function main() {
+   if (!trapSupported()) { console.log(`NOT ESTABLISHED: this Node (${process.version}) has no module.registerHooks (22.15 or later is needed), and there is no weaker trap to fall back to`); process.exit(2) }
+   const dir = realpathSync(mkdtempSync(join(tmpdir(), 'no-launch-')))
+@@ -423,6 +439,40 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
+     check('THE PIN IS THE GUARD\'S COUNT TODAY: `python3 scripts/check-browser-gate.py --plain-commands` lists exactly EXPECTED_COMMANDS commands (change the constant with the step that changes the list)',
+       live.status === 0 && (() => { try { return JSON.parse(live.stdout).length === EXPECTED_COMMANDS } catch { return false } })(), `status ${live.status}; ${live.stderr.slice(0, 200)}`)
+ 
++    // THE DOOR'S COMPARISON (`--pin-only`, which .githooks/pre-commit runs on every commit as `npm run check:no-launch-pin`): the verdict over each size of list, over each way the guard can fail to give one, and the real entry over a list of each size
++    // and over the real guard. The sizes are built from EXPECTED_COMMANDS and never written as numbers, so a pin move edits nothing in these rows (the older rows above tie literal sizes to the constant; these do not add to that).
++    const listingOf = n => ({ status: 0, stdout: JSON.stringify(Array.from({ length: n }, (_, i) => ({ cmd: ['node', `scripts/x${i}.mjs`, '--self-test'], why: 'self-test' }))), stderr: '' })
++    const pinSame = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS)), pinFewer = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS - 1)), pinMore = pinOnlyVerdict(listingOf(EXPECTED_COMMANDS + 1))
++    check('THE DOOR ASKS THE PIN OF THE LIST: a list of exactly EXPECTED_COMMANDS is ok and says both numbers; one fewer and one more each fail, and each says the size listed and the size pinned (3 sizes)',
++      pinSame.ok && pinSame.line.includes(`lists ${EXPECTED_COMMANDS} command(s)`) && pinSame.line.includes(`pinned ${EXPECTED_COMMANDS}`)
++        && !pinFewer.ok && pinFewer.line.includes(`lists ${EXPECTED_COMMANDS - 1} command(s)`) && pinFewer.line.includes(`pins ${EXPECTED_COMMANDS}`)
++        && !pinMore.ok && pinMore.line.includes(`lists ${EXPECTED_COMMANDS + 1} command(s)`) && pinMore.line.includes(`pins ${EXPECTED_COMMANDS}`), JSON.stringify([pinSame, pinFewer, pinMore]))
++    // Each shape below is one only a single clause of pinOnlyVerdict refuses: a list of the pinned size behind an exit 1 passes the size clause, and so do an object and a string as long as the pin, so each shape is a clause that cannot be deleted unseen.
++    const sizedList = listingOf(EXPECTED_COMMANDS).stdout
++    const refusals = [
++      ['the guard exited 1 after printing a list of the pinned size', { status: 1, stdout: sizedList, stderr: 'ModuleNotFoundError: No module named yaml' }, /^NOT ESTABLISHED: .* exited 1, so the guard's list was not read: ModuleNotFoundError/],
++      ['the guard did not start at all (no status, an error)', { status: null, stdout: '', stderr: '', error: new Error('spawnSync python3 ENOENT') }, /^NOT ESTABLISHED: .* exited without a status, so the guard's list was not read: Error: spawnSync python3 ENOENT/],
++      ['the guard printed a traceback and exited 0', { status: 0, stdout: 'Traceback (most recent call last):', stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array \(Traceback/],
++      ['the guard printed an object whose length is the pinned size', { status: 0, stdout: JSON.stringify({ length: EXPECTED_COMMANDS }), stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array/],
++      ['the guard printed a string as long as the pin', { status: 0, stdout: JSON.stringify('x'.repeat(EXPECTED_COMMANDS)), stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array/],
++      ['the guard printed nothing and exited 0', { status: 0, stdout: '', stderr: '' }, /^NOT ESTABLISHED: .* is not a JSON array \(nothing\)/],
++      ['the guard printed an empty list', { status: 0, stdout: '[]', stderr: '' }, /^FAIL: the guard lists 0 command\(s\)/],
++    ].map(([what, listing, re]) => { const v = pinOnlyVerdict(listing); return { what, v, held: !v.ok && re.test(v.line) } })
++    check('...AND A GUARD THAT DID NOT GIVE A LIST IS A REFUSAL, NEVER A PASS: an exit 1 behind a list of the right size, no start at all, a traceback, an object and a string as long as the pin, nothing, and an empty list each refuse, each with its own wording (7 shapes)',
++      refusals.every(r => r.held), refusals.filter(r => !r.held).map(r => `${r.what}: ${JSON.stringify(r.v)}`).join(' | '))
++    const pinEntry = extra => spawnSync(process.execPath, [join(ROOT, 'scripts', 'no-launch-check.mjs'), '--pin-only', ...extra], { cwd: ROOT, encoding: 'utf8' })
++    const entrySame = pinEntry(['--listing', put('pin-same.json', sizedList)]), entryFewer = pinEntry(['--listing', put('pin-fewer.json', listingOf(EXPECTED_COMMANDS - 1).stdout)]), entryMore = pinEntry(['--listing', put('pin-more.json', listingOf(EXPECTED_COMMANDS + 1).stdout)])
++    const entryGone = pinEntry(['--listing', join(work, 'pin-no-such-file.json')]), entryBare = pinEntry(['--listing'])
++    check('THE REAL ENTRY, `--pin-only --listing FILE`: a list of the pinned size exits 0 and prints one ok line; one fewer and one more exit 1 and name both sizes; a file that is not there and a `--listing` with no file exit 1 as NOT ESTABLISHED, not as a pass (5 runs)',
++      entrySame.status === 0 && new RegExp(`^no-launch pin: ok: the guard lists ${EXPECTED_COMMANDS} command\\(s\\)`).test(entrySame.stdout) && entrySame.stdout.trim().split('\n').length === 1
++        && entryFewer.status === 1 && entryFewer.stdout.includes(`lists ${EXPECTED_COMMANDS - 1} command(s)`) && entryFewer.stdout.includes(`pins ${EXPECTED_COMMANDS}`)
++        && entryMore.status === 1 && entryMore.stdout.includes(`lists ${EXPECTED_COMMANDS + 1} command(s)`) && entryMore.stdout.includes(`pins ${EXPECTED_COMMANDS}`)
++        && entryGone.status === 1 && /^no-launch pin: NOT ESTABLISHED: cannot read the listing file \(.*pin-no-such-file\.json\)/.test(entryGone.stdout) && entryBare.status === 1 && /^no-launch pin: NOT ESTABLISHED: cannot read the listing file \(undefined\)/.test(entryBare.stdout),
++      JSON.stringify([entrySame, entryFewer, entryMore, entryGone, entryBare].map(r => ({ status: r.status, out: r.stdout.slice(0, 200), err: r.stderr.slice(0, 120) }))))
++    const entryLive = pinEntry([])
++    check('THE REAL ENTRY OVER THE REAL GUARD: `node scripts/no-launch-check.mjs --pin-only`, as the hook runs it, exits 0 today and its one line says the guard lists EXPECTED_COMMANDS commands (it asks `python3 scripts/check-browser-gate.py --plain-commands` itself)',
++      entryLive.status === 0 && new RegExp(`^no-launch pin: ok: the guard lists ${EXPECTED_COMMANDS} command\\(s\\), the pinned ${EXPECTED_COMMANDS}`).test(entryLive.stdout), JSON.stringify({ status: entryLive.status, out: entryLive.stdout.slice(0, 300), err: entryLive.stderr.slice(0, 200) }))
++
+     // A CHILD STARTED WITHOUT THE TRAP'S NODE_OPTIONS runs outside the trap, so scripts/ is scanned for a line that names it, BY ALLOWLIST: every such line must be on the list, per file, whatever else is on it. The
+     // inputs are LITERAL, one file each, so a scan that stops refusing a spelling loses an offender and not a fixture (round 5: a line with an append AND a replace, an append then a strip, code after a leading
+     // block comment, the four quote and escape and slash spellings a comment cutter mishandles, and npm's own three spellings all read clean under the classifier this replaced).
+@@ -705,6 +755,15 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
+     rmSync(dir, { recursive: true, force: true })
+   }
+   finish(summarize())
++} else if (isMain(import.meta.url) && process.argv.includes('--pin-only')) {
++  // The door's ask (see pinOnlyVerdict). `--listing FILE` reads the list from FILE, a JSON array as the guard prints it, instead of asking the guard: how the self-test runs this very branch end to end, exit status included.
++  const at = process.argv.indexOf('--listing')
++  let listing = null, unread = null
++  if (at === -1) listing = spawnSync('python3', ['scripts/check-browser-gate.py', '--plain-commands'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 16 * 1024 * 1024 })
++  else try { listing = { status: 0, stdout: readFileSync(process.argv[at + 1], 'utf8'), stderr: '' } } catch (e) { unread = `cannot read the listing file (${process.argv[at + 1]}): ${e.message}` }
++  const v = unread === null ? pinOnlyVerdict(listing) : { ok: false, line: `NOT ESTABLISHED: ${unread}` }
++  console.log(inert(`no-launch pin: ${v.line}`))
++  process.exitCode = v.ok ? 0 : 1
+ } else if (isMain(import.meta.url)) {
+   await main()
+ }

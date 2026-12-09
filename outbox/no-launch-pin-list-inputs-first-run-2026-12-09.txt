@@ -1,0 +1,21 @@
+# what changes the browser guard's list: one scratch worktree at 0b6e9c59, one edit at a time, 2026-12-09T09:22:13.890Z
+baseline list: 76 commands
+
+| edit | list | added to the list | taken out of the list | browser guard exit | pin 76 vs list | as declared |
+|---|---|---|---|---|---|---|
+| E0 no edit | 76 | nothing | nothing | 0 | match | yes |
+| E1 verify.yml: a step running a self-test the list does not hold, after the install | 77 | node scripts/boundary-reachable-check.mjs --self-test | nothing | 0 | MISMATCH | yes |
+| E2 chart-stroke-probe.yml: its self-test step runs --help instead | 75 | nothing | node outbox/chart-stroke-probe-2026-12-08.mjs --self-test | 1 | MISMATCH | NOT AS DECLARED |
+| E3 scripts/axis-check.mjs (an entry script of a listed command): a browser launch added | 76 | nothing | nothing | 0 | match | NOT AS DECLARED |
+| E4 package.json: the alias check:no-launch loses its --self-test half | 75 | nothing | node scripts/no-launch-check.mjs --self-test | 0 | MISMATCH | yes |
+| E5 scripts/check-browser-gate.py: READONLY_MODES gains scripts/no-launch-check.mjs | 77 | node scripts/no-launch-check.mjs | nothing | 0 | MISMATCH | yes |
+
+E0: browser guard says: verdict: gated
+E1: browser guard says: verdict: gated
+E2: browser guard says: FAIL: 1 problem(s):
+E3: browser guard says: verdict: gated
+E4: browser guard says: verdict: gated
+E5: browser guard says: verdict: gated
+
+coverage: 6 of 6 edits measured, each from a restored tree; 2 NOT AS DECLARED.
+NOT covered: a composite action edit, a new workflow added or removed, a script that spawns another (the guard follows spawns to a depth of six), and any pair of edits in one commit.
