@@ -1,0 +1,28 @@
+served-page-names, run 48251398891: the step's own output, copied unedited from the runner's job log
+=====================================================================================================
+workflow:   .github/workflows/served-page-names.yml (lab commit fcd8a4bb9f10fe8e263e7d10e3df881701587c2a)
+trigger:    workflow_dispatch, 2026-12-09T07:22:05Z; job 148122416323 "read" success 07:22:09Z to 07:22:13Z
+inputs:     url=https://jubilant-bassoon.jeffunglesbee.workers.dev/
+            control_sha=7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1 (the client commit just before the retire, a8ad9a8b)
+            min_sw=2026-12-09c
+fetched:    gh api repos/jeffunglesbee-create/field-laboratory/actions/jobs/148122416323/logs, at 2026-12-09T07:24Z
+edits:      the ANSI colour codes and the leading timestamps are stripped; every other character is the runner's
+the lines below start at the step's first output line and end at its last
+-----------------------------------------------------------------------------------------------------
+served page:  https://jubilant-bassoon.jeffunglesbee.workers.dev/
+  HTTP 200, 2146595 bytes, <title>FIELD lines: 1, SW_VERSION: 2026-12-09c
+control:      https://raw.githubusercontent.com/jeffunglesbee-create/jubilant-bassoon/7e392f7cbe7b19fba614d0f84d44f0fdddc7b9a1/index.html
+  HTTP 200, 2778874 bytes
+the eight names, counted with: grep -a -o -E 'buildNBAOncourtContext|homeOncourt|awayOncourt|homeStintPM|awayStintPM|homeStintNet|awayStintNet|stintLabel' FILE | wc -l
+  buildNBAOncourtContext   served   0   control   4
+  homeOncourt              served   0   control   6
+  awayOncourt              served   0   control   6
+  homeStintPM              served   0   control   7
+  awayStintPM              served   0   control   7
+  homeStintNet             served   0   control   5
+  awayStintNet             served   0   control   5
+  stintLabel               served   0   control   3
+  TOTAL                    served 0   control 43
+wider spelling, not judged: 'oncourt' or 'stint' in any case, on the served page: 0
+coverage: 1 served page read once from one runner (HTTP 200, 2146595 bytes, SW_VERSION 2026-12-09c); 1 control, the client's index.html source at the commit in the control URL (2778874 bytes, 43 names); the eight names, case-sensitive, as the CC-CMD spells them. NOT covered: a page held by a browser's service worker, any deploy target other than this URL, any other spelling (the wider count above is printed, not judged).
+RESULT: PASS - the served page (SW_VERSION 2026-12-09c) names 0 of the eight, and the same count reads 43 on the control
