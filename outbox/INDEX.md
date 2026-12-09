@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `94d4119` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48251377111 |
+| `9503ce4` | 2026-12-09 | [served-page-names-run-48251398891-2026-12-09.txt](served-page-names-run-48251398891-2026-12-09.txt) | outbox: served-page-names run 48251398891, the served page names 0 of the eight, PASS |
+| `fcd8a4b` | 2026-12-09 | [served-page-names-2026-12-09.md](served-page-names-2026-12-09.md) | probe: served-page-names, a runner's read of the served page for the retire's done condition (R1), 10 of 10 mutants as declared |
+| `fcd8a4b` | 2026-12-09 | [served-page-names-test-2026-12-09.mjs](served-page-names-test-2026-12-09.mjs) | probe: served-page-names, a runner's read of the served page for the retire's done condition (R1), 10 of 10 mutants as declared |
+| `fcd8a4b` | 2026-12-09 | [served-page-names-test-2026-12-09.txt](served-page-names-test-2026-12-09.txt) | probe: served-page-names, a runner's read of the served page for the retire's done condition (R1), 10 of 10 mutants as declared |
+| `fcd8a4b` | 2026-12-09 | [served-page-names-test-first-run-2026-12-09.txt](served-page-names-test-first-run-2026-12-09.txt) | probe: served-page-names, a runner's read of the served page for the retire's done condition (R1), 10 of 10 mutants as declared |
 | `a0df5fb` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48248609796 |
 | `260dc97` | 2026-12-09 | [nba-client-path-commit-step-test-after-retire-2026-12-09.txt](nba-client-path-commit-step-test-after-retire-2026-12-09.txt) | probe: the client-path probe says the on-court line is retired, not STAGED (client retire a8ad9a8b, 2026-12-09) |
 | `260dc97` | 2026-12-09 | [nba-client-path-probe-mutation-after-retire-2026-12-09.txt](nba-client-path-probe-mutation-after-retire-2026-12-09.txt) | probe: the client-path probe says the on-court line is retired, not STAGED (client retire a8ad9a8b, 2026-12-09) |
