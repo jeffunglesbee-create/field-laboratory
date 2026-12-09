@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3254dff` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48315209285 |
+| `8457e88` | 2026-12-09 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: Gate B's reason no longer says production reads the provider the owner ordered out of use |
+| `f13f317` | 2026-12-09 | [nba-ratings-source-probe-bdl-out-2026-12-09.txt](nba-ratings-source-probe-bdl-out-2026-12-09.txt) | probe: the NBA ratings probe stops reading the provider the quality figure came from (owner order 2026-12-09) |
+| `f13f317` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | probe: the NBA ratings probe stops reading the provider the quality figure came from (owner order 2026-12-09) |
 | `7c9e3ff` | 2026-12-09 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-09 [skip ci] |
 | `7c9e3ff` | 2026-12-09 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-09 [skip ci] |
 | `7c9e3ff` | 2026-12-09 | [sport-vocabulary-2026-12-09T13-02-37-730Z.json](sport-vocabulary-2026-12-09T13-02-37-730Z.json) | drift-sentinel: ok on 2026-12-09 [skip ci] |
