@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `45c9fb7` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48253425010 |
+| `fd7f5fd` | 2026-12-09 | [lab-verify-no-launch-pin-2026-12-09.md](lab-verify-no-launch-pin-2026-12-09.md) | fix: verify's no-launch pin moves with the command the chart-stroke workflow added (75 to 76) |
+| `fd7f5fd` | 2026-12-09 | [no-launch-check-real-76-2026-12-09.txt](no-launch-check-real-76-2026-12-09.txt) | fix: verify's no-launch pin moves with the command the chart-stroke workflow added (75 to 76) |
+| `fd7f5fd` | 2026-12-09 | [no-launch-pin-mutation-2026-12-09.txt](no-launch-pin-mutation-2026-12-09.txt) | fix: verify's no-launch pin moves with the command the chart-stroke workflow added (75 to 76) |
 | `94d4119` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48251377111 |
 | `9503ce4` | 2026-12-09 | [served-page-names-run-48251398891-2026-12-09.txt](served-page-names-run-48251398891-2026-12-09.txt) | outbox: served-page-names run 48251398891, the served page names 0 of the eight, PASS |
 | `fcd8a4b` | 2026-12-09 | [served-page-names-2026-12-09.md](served-page-names-2026-12-09.md) | probe: served-page-names, a runner's read of the served page for the retire's done condition (R1), 10 of 10 mutants as declared |
