@@ -1,0 +1,26 @@
+# ratchet scratch-tree demo, WITH --tracked, 2026-12-09T11:20:13Z. Script: outbox/ratchet-scratch-tree-demo-tracked-2026-12-09.sh (default: TRACKED=1). Node v22.23.5.
+
+client f0d9c14, relay 6849311; the invocation is scripts/pre-push's, with --tracked
+
+== 1. control: clean clones
+  --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself, 0 unreadable)
+  --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 the scanner itself, 0 unreadable)
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+== 2. a mutation scratch tree in the relay's src/ (a copy of src/index.js in src/.mutant-tree-demo/; the relay's .gitignore line 13 ignores .mutant-*)
+   git status in the relay clone before: []  after creating it: []
+  --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself, 0 unreadable)
+  --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 the scanner itself, 0 unreadable)
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+== 3. the scratch tree removed, nothing else changed
+  --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself, 0 unreadable)
+  --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 the scanner itself, 0 unreadable)
+ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-collapse-baseline.json, flagged or suppressed
+exit code: 0
+
+scenarios read as declared (control 0, scratch tree 0 with an empty git status, the tree not named and the coverage line printed, removed 0): yes  (exit codes 0 0 0)
+coverage: 3 of 3 scenarios, one invocation each, on clones of the two repositories as they were when this ran; the real hook was not run here, its argument list is copied from scripts/pre-push
+exit=0

@@ -1,0 +1,13 @@
+# ratchet --tracked reproduces the baselines, site by site: fresh clones of the committed HEADs (client f0d9c14, relay 6849311), 2026-12-09T11:27:00.143Z
+baselines: client written 2026-12-04, heads {"jubilant-bassoon":"e011af80"}; relay written 2026-11-01, heads {"field-relay-nba":"4fe8519"}
+
+## fresh clones, --tracked
+groups compared (repo x flagged|suppressed x op): 17   groups differing: 0   sites in the run: 444   sites in the two baselines: 444
+
+## control: one line `const zz = JSON.parse(localStorage.getItem('zz')) || [];` appended to the tracked file smoke.js of the client clone
+groups compared (repo x flagged|suppressed x op): 17   groups differing: 1   sites in the run: 445   sites in the two baselines: 444
+  DIFF jubilant-bassoon flagged || []: run 14, baseline 13; only in the run: ./smoke.js :: const zz = JSON.parse(localStorage.getItem('zz')) || [];; only in the baseline: (none)
+control read as declared (smoke.js is tracked: true; exactly one group differs, (jubilant-bassoon, flagged, `|| []`), run one above the baseline, the one site only in the run being the appended line): yes
+
+verdict: --tracked reproduces both baselines site for site on fresh clones; the comparison can see a one-site difference when there is one
+coverage: 17 groups and 444 sites compared against 444 baseline sites, one fresh clone of each repository at its committed HEAD, one clean comparison and one control; the sites are the scanner's own --json record, so a defect in the matcher is not what this reads; a runner's clone is what the fresh clones stand in for

@@ -1,0 +1,135 @@
+# The first runs of outbox/ratchet-tracked-mutation-2026-12-09.mjs and the defect they led to, kept as evidence (Rule 90: what failed first is part of the proof). The committed proof, outbox/ratchet-tracked-proof-2026-12-09.txt, is the third run.
+#
+# RUN 1 (2026-12-09 11:03Z): ABORTED in the mutants section, exit 3, before any mutant result. A defect in the harness: scenario SC's setup required an empty `git status` in the client clone, and a mutant's edit of
+#   a tracked script is itself a status line. Fixed: the check is scoped to the tree's own path, and `git check-ignore` is asked as well. The controls (W1 to W3, SA to SH) had read as declared. The log follows as it was.
+# RUN 2 (2026-12-09 11:07Z): every row as declared, on the FIRST version of scripts/check-absence-collapse.mjs (v1, sha256 56c7348a279bb834: the tracked self-test ran on every invocation). The output follows.
+# THE FINDING AFTER RUN 2 (11:08Z): the CI step "Absence-collapse ratchet (Rule 99) - mutations, then both repos" runs `node scripts/mutate-absence-collapse-ratchet.mjs <relay>` before the ratchet, and scripts/pre-push does not.
+#   Run by hand in a throwaway clone over v1, it printed `NOT CAUGHT  M3a the walker reads no files` and exit 1 (the last section below). Cause: M3a empties the extension set, v1's always-on tracked self-test failed on that and
+#   exited 1 with TRACKED SELF-TEST FAILED, and the harness wants RATCHET NOT EVALUATED, the property M3a exists to pin. A push of v1 would have gone red in CI after it landed; no row of run 2 could see it, because
+#   none of them ran that command. v2 runs the tracked self-test only with `--tracked` or `--self-test`; rows SI, SJ and mutant DM1 were added so the defect and its absence are rows of the proof. v1 is not kept as a
+#   file: it was rebuilt for the last section by reversing v2's three edits, and its sha256 matches run 2's header (56c7348a279bb834).
+
+===================== RUN 1 (log as it was) =====================
+# ratchet --tracked proof, 2026-12-09T11:03:01.972Z. Node v22.23.5. Client clone at 84288c36 (client HEAD 31b718cc plus the working-tree files under test), relay clone at 68493110.
+# files under test (sha256 of the working-tree copies committed in the clone): scripts/check-absence-collapse.mjs 56c7348a279bb834, scripts/pre-push 671c4436d98104a1
+# the invocation the scenarios run, read out of scripts/pre-push: node scripts/check-absence-collapse.mjs . ../field-relay-nba --tracked --require=src/legacy/field.js --require=field-relay-nba/src/index.js --baseline=docs/absence-collapse-baseline.json --baseline=../field-relay-nba/docs/absence-collapse-baseline.json
+
+## walk controls: the same trees under the walk (no --tracked) must be REFUSED, or an exit 0 below proves nothing
+W1 AS-DECLARED  T1  ignored tree in the relay: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: field-relay-nba flagged [|| []] 264 > baseline 199. New site(s): | RATCHET FAILED: field-relay-nba flagged [|| ''] 87 > baseline 56. New site(s):
+W2 AS-DECLARED  T1c ignored tree in the client: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [catch-collapse] 105 > baseline 70. New site(s): | RATCHET FAILED: jubilant-bassoon flagged [?? []] 4 > baseline 3. New site(s):
+W3 AS-DECLARED  T8  untracked, not ignored violation in the client: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [|| []] 14 > baseline 13. New site(s):
+
+## control: the script as committed in the clone
+SA AS-DECLARED  clean clones: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SB AS-DECLARED  T1  ignored tree in the relay: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SC AS-DECLARED  T1c ignored tree in the client: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SD AS-DECLARED  T2  tracked violation beside the ignored tree: exit=1  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 713 tracked files of 6711 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SE AS-DECLARED  T3  force-added file inside an ignored-pattern directory: exit=1  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 713 tracked files of 6711 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SF AS-DECLARED  T7  the relay root is not a git work tree: exit=1  tracked self-test: 27/27 cases | RATCHET NOT EVALUATED: git -C /tmp/rt-erWCPK/field-relay-nba ls-files -z failed for root ../field-relay-nba (fatal: not a git repository (or
+SG AS-DECLARED  T8  untracked, not ignored violation in the client: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SH AS-DECLARED  T9  walk and tracked agree on clean clones: exit=0  tracked self-test: 27/27 cases | tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself
+
+## mutants of the script (an edit of the clone's copy; declared red set versus observed)
+ABORT: SC: the tree shows in git status, so it is not ignored
+exit=3
+
+===================== RUN 2 (output as it was; the script v1) =====================
+# ratchet --tracked proof, 2026-12-09T11:07:09.350Z. Node v22.23.5. Client clone at 5b6debcc (client HEAD 31b718cc plus the working-tree files under test), relay clone at 68493110.
+# files under test (sha256 of the working-tree copies committed in the clone): scripts/check-absence-collapse.mjs 56c7348a279bb834, scripts/pre-push 671c4436d98104a1
+# the invocation the scenarios run, read out of scripts/pre-push: node scripts/check-absence-collapse.mjs . ../field-relay-nba --tracked --require=src/legacy/field.js --require=field-relay-nba/src/index.js --baseline=docs/absence-collapse-baseline.json --baseline=../field-relay-nba/docs/absence-collapse-baseline.json
+
+## walk controls: the same trees under the walk (no --tracked) must be REFUSED, or an exit 0 below proves nothing
+W1 AS-DECLARED  T1  ignored tree in the relay: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: field-relay-nba flagged [|| []] 264 > baseline 199. New site(s): | RATCHET FAILED: field-relay-nba flagged [|| ''] 87 > baseline 56. New site(s):
+W2 AS-DECLARED  T1c ignored tree in the client: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [catch-collapse] 105 > baseline 70. New site(s): | RATCHET FAILED: jubilant-bassoon flagged [?? []] 4 > baseline 3. New site(s):
+W3 AS-DECLARED  T8  untracked, not ignored violation in the client: exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [|| []] 14 > baseline 13. New site(s):
+
+## control: the script as committed in the clone
+SA AS-DECLARED  clean clones: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SB AS-DECLARED  T1  ignored tree in the relay: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SC AS-DECLARED  T1c ignored tree in the client: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SD AS-DECLARED  T2  tracked violation beside the ignored tree: exit=1  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 713 tracked files of 6711 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SE AS-DECLARED  T3  force-added file inside an ignored-pattern directory: exit=1  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 713 tracked files of 6711 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SF AS-DECLARED  T7  the relay root is not a git work tree: exit=1  tracked self-test: 27/27 cases | RATCHET NOT EVALUATED: git -C /tmp/rt-cyKhe8/field-relay-nba ls-files -z failed for root ../field-relay-nba (fatal: not a git repository (or
+SG AS-DECLARED  T8  untracked, not ignored violation in the client: exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+SH AS-DECLARED  T9  walk and tracked agree on clean clones: exit=0  tracked self-test: 27/27 cases | tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself
+
+## mutants of the script (an edit of the clone's copy; declared red set versus observed)
+T4   AS-DECLARED  the option is accepted and ignored, so the walk is used
+      declared red: [SA, SB, SC, SD, SF, SG]   observed red: [SA, SB, SC, SD, SF, SG]
+T5   AS-DECLARED  ls-files replaced by ls-files --others
+      declared red: [SA, SB, SC, SD, SE, SG, SH]   observed red: [SA, SB, SC, SD, SE, SG, SH]
+T6   AS-DECLARED  the second root is given the first root's file list
+      declared red: [SA, SB, SC, SD, SE, SF, SG, SH]   observed red: [SA, SB, SC, SD, SE, SF, SG, SH]
+T11  AS-DECLARED  tracked plus untracked-not-ignored (ls-files --cached --others --exclude-standard)
+      declared red: [SG]   observed red: [SG]
+T12  AS-DECLARED  the coverage line is not printed
+      declared red: [SA]   observed red: [SA]
+T13  AS-DECLARED  a root git cannot list falls back to the directory walk
+      declared red: [SF]   observed red: [SF]
+E1   AS-DECLARED  EQUIVALENT: maxBuffer 256 MiB to 128 MiB  [equivalent mutant: survives by design]
+      declared red: []   observed red: []
+
+## mutants caught by the script's own self-test (exit 1, TRACKED SELF-TEST FAILED, the named case)
+F1   AS-DECLARED  scanReason ignores the skipped-directory rule: exit=1  TRACKED SELF-TEST FAILED: scanReason("node_modules/x/index.js") is dir | TRACKED SELF-TEST FAILED: scanReason("src/node_modules/y.js") is dir
+F2   AS-DECLARED  scanReason ignores the extension rule: exit=1  TRACKED SELF-TEST FAILED: scanReason("src/d.ts") is ext | TRACKED SELF-TEST FAILED: scanReason("docs/e.md") is ext
+F3   AS-DECLARED  scanReason ignores the scanner's own name: exit=1  TRACKED SELF-TEST FAILED: scanReason("check-absence-collapse.mjs") is self | TRACKED SELF-TEST FAILED: scanReason("scripts/check-absence-collapse.mjs") is self
+F4   AS-DECLARED  parseLsFiles splits on a newline, not a NUL: exit=1  TRACKED SELF-TEST FAILED: parseLsFiles splits on NUL and keeps a space and a non-ASCII name
+F5   AS-DECLARED  the partition drops the scanner-itself count: exit=1  TRACKED SELF-TEST FAILED: every listed file is read or has exactly one reason
+F6   AS-DECLARED  walk() reads the scanner's own name: exit=1  TRACKED SELF-TEST FAILED: walk() over a real tree reads exactly the files scanReason() lets through
+
+## the three invocations (the CC-CMD's task 5(b)), read out of the working-tree files
+I1  AS-DECLARED  one token list in scripts/pre-push, deploy-gate.yml and smoke-and-verify.yml, holding --tracked: node scripts/check-absence-collapse.mjs . ../field-relay-nba --tracked --require=src/legacy/field.js --require=field-relay-nba/src/index.js --baseline=docs/absence-collapse-baseline.json --baseline=../field-relay-nba/docs/absence-collapse-baseline.json   (differing: [])
+IM1  AS-DECLARED  `--tracked` dropped from scripts/pre-push: I1 red=true  declared red: [I1]  differing: [deploy, smoke]
+IM2  AS-DECLARED  `--tracked` dropped from deploy-gate.yml: I1 red=true  declared red: [I1]  differing: [deploy]
+IM3  AS-DECLARED  `--tracked` dropped from smoke-and-verify.yml: I1 red=true  declared red: [I1]  differing: [smoke]
+IM4  AS-DECLARED  smoke-and-verify.yml's relay --require altered: I1 red=true  declared red: [I1]  differing: [smoke]
+
+## the hook as committed, four real pushes
+HK1 AS-DECLARED  exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+HK2 AS-DECLARED  exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+HK3 AS-DECLARED  exit=0  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+HK4 AS-DECLARED  exit=1  tracked self-test: 27/27 cases | --tracked: read 313 tracked files of 5810 under . (not read: 5496 with another extension, 0 inside a skipped directory, 1 the scanner itself | --tracked: read 712 tracked files of 6710 under ../field-relay-nba (not read: 5998 with another extension, 0 inside a skipped directory, 0 t
+
+## the hook with --tracked dropped (H12)
+HK1 red    exit=0  tracked self-test: 27/27 cases | ratchet OK: no op in jubilant-bassoon, field-relay-nba rose above docs/absence-collapse-baseline.json + ../field-relay-nba/docs/absence-coll
+HK2 red    exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: field-relay-nba flagged [|| []] 264 > baseline 199. New site(s): | RATCHET FAILED: field-relay-nba flagged [|| ''] 87 > baseline 56. New site(s):
+HK3 red    exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [catch-collapse] 105 > baseline 70. New site(s): | RATCHET FAILED: jubilant-bassoon flagged [?? []] 4 > baseline 3. New site(s):
+HK4 red    exit=1  tracked self-test: 27/27 cases | RATCHET FAILED: jubilant-bassoon flagged [|| []] 14 > baseline 13. New site(s): | RATCHET FAILED: field-relay-nba flagged [|| []] 264 > baseline 199. New site(s):
+H12 AS-DECLARED  `--tracked` dropped from the hook's invocation: declared red [HK1, HK2, HK3, HK4]   observed red [HK1, HK2, HK3, HK4]
+
+## the bare repository after the control pushes (refs/heads/ctl-*)
+  refs/heads/ctl-hk1 5b6debc
+  refs/heads/ctl-hk2 5b6debc
+  refs/heads/ctl-hk3 5b6debc
+
+coverage: 8 of 8 scenarios as declared on the script as committed (SA to SH); 3 of 3 walk controls refused as declared
+coverage: 6 of 6 script mutants turned exactly their declared scenarios red (0 anchors not applied: every anchor was checked once before anything was cloned); 1 of 1 equivalent survivor as declared
+coverage: 6 of 6 self-test mutants caught by their named case
+coverage: invocation row I1 as declared; 4 of 4 invocation mutants turned I1 red
+coverage: 4 of 4 hook scenarios as declared with real pushes (HK1 to HK4); hook mutant H12 turned exactly its declared set red
+NOT covered: the workflows run on a runner (their invocation TEXT is compared above, and the first push of the change carries their real run); Windows; a root that is a sub-directory of a repository; a submodule or a sparse checkout; a path with a newline; git older than the one here;
+  the hook run by a tool other than git; a pushed commit that differs from the working tree the hook reads (the hook prints a NOTE for that); the CI mutation harness scripts/mutate-absence-collapse-ratchet.mjs, which drives the default walk and is unchanged.
+
+===================== THE CI STEP'S FIRST COMMAND OVER v1 =====================
+# the CI step's first command, node scripts/mutate-absence-collapse-ratchet.mjs ../field-relay-nba, run in a throwaway clone (client 31b718cc, relay 6849311) over script v1 (sha256 56c7348a279bb834), 2026-12-09 11:16Z
+baseline run: ratchet OK on the unmutated tree
+caught      M1 a new unsuppressed collapse  (exit 1; RATCHET FAILED: jubilant-bassoon flagged [|| []])
+caught      M1r a new unsuppressed collapse in the relay  (exit 1; RATCHET FAILED: field-relay-nba flagged [|| []])
+caught      M2 a new suppression  (exit 1; RATCHET FAILED: jubilant-bassoon suppressed [|| []])
+caught      M2b suppress an existing finding (./src/legacy/field.js:20316)  (exit 1; RATCHET FAILED: jubilant-bassoon suppressed [|| []])
+NOT CAUGHT  M3a the walker reads no files (classifier still passes its fixtures)
+classifier self-test: 16/16 fixtures, 3 kinds
+ratchet self-test: 12/12 cases
+TRACKED SELF-TEST FAILED: scanReason("src/a.js") is null
+TRACKED SELF-TEST FAILED: scanReason("src/b.mjs") is null
+TRACKED SELF-TEST FAILED: scanReason("src/c.cjs") is null
+TRACKED SELF-TEST FAILED: scanReason("a b/c d.js") is null
+TRACKED SELF-TEST FAILED: scanReason("é/ü.js") is null
+TRACKED SELF-TEST FAILED: scanReason(".js") is null
+TRACKED SELF-TEST FAILED: scanReason("deep/er/est/f.js") is null
+
+caught      M3b the classifier flags nothing  (exit 1; CLASSIFIER SELF-TEST FAILED)
+caught      M3c the relay checkout is empty  (exit 1; RATCHET NOT EVALUATED)
+
+1 mutation(s) not applied or not caught
+exit=1

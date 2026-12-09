@@ -1,0 +1,18 @@
+# ratchet --tracked, Task 5(c): the walk's file set against git's, on fresh clones of the committed HEADs (client f0d9c14, relay 6849311), 2026-12-09T11:23:07.592Z
+
+## fresh clones
+.                  walk (find -L): 313   tracked in scope: 313 of 5810 listed   only in the walk: (none)   only tracked: (none)
+../field-relay-nba walk (find -L): 712   tracked in scope: 712 of 6710 listed   only in the walk: (none)   only tracked: (none)
+the scanner's own counts: default (the walk) scanned 1025 files; --tracked read 313 of 5810 and 712 of 6710
+ties to the sets above: yes   (default 1025 vs 313 + 712; --tracked vs the tracked sets)
+
+control set-up: src/zz_untracked_measure.js untracked in the client (git status: ["?? src/zz_untracked_measure.js"]), src/.mutant-tree-demo/index.js ignored in the relay (check-ignore says ignored; git status: [])
+## control: one untracked file in the client, one gitignored file in the relay
+.                  walk (find -L): 314   tracked in scope: 313 of 5810 listed   only in the walk: src/zz_untracked_measure.js   only tracked: (none)
+../field-relay-nba walk (find -L): 713   tracked in scope: 712 of 6710 listed   only in the walk: src/.mutant-tree-demo/index.js   only tracked: (none)
+the scanner's own counts: default (the walk) scanned 1027 files; --tracked read 313 of 5810 and 712 of 6710
+ties to the sets above: yes   (default 1027 vs 314 + 713; --tracked vs the tracked sets)
+control read as declared (the walk gains exactly those two files, the tracked sets and the --tracked counts do not move, the default count rises by 2): yes
+
+verdict: the walk reads exactly what git tracks, on fresh clones; the comparison can see a difference when there is one
+coverage: 2 roots, 1 clean measurement and 1 control each, one fresh clone of each repository at its committed HEAD; the walk set is find's, not the scanner's; a clone made by a runner is what this stands in for, a working tree that has been used (untracked or ignored files) is what the control stands in for
