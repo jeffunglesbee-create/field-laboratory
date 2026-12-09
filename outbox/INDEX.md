@@ -12,6 +12,20 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7c9e3ff` | 2026-12-09 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-09 [skip ci] |
+| `7c9e3ff` | 2026-12-09 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-09 [skip ci] |
+| `7c9e3ff` | 2026-12-09 | [sport-vocabulary-2026-12-09T13-02-37-730Z.json](sport-vocabulary-2026-12-09T13-02-37-730Z.json) | drift-sentinel: ok on 2026-12-09 [skip ci] |
+| `af51376` | 2026-12-09 | [ratchet-scratch-tree-demo-tracked-2026-12-09.sh](ratchet-scratch-tree-demo-tracked-2026-12-09.sh) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-scratch-tree-demo-tracked-2026-12-09.txt](ratchet-scratch-tree-demo-tracked-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-scratch-tree-demo-tracked-selftest-2026-12-09.txt](ratchet-scratch-tree-demo-tracked-selftest-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-baseline-compare-2026-12-09.mjs](ratchet-tracked-baseline-compare-2026-12-09.mjs) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-baseline-compare-2026-12-09.txt](ratchet-tracked-baseline-compare-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-measure-2026-12-09.mjs](ratchet-tracked-measure-2026-12-09.mjs) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-measure-2026-12-09.txt](ratchet-tracked-measure-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-mutation-2026-12-09.mjs](ratchet-tracked-mutation-2026-12-09.mjs) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-mutation-first-runs-2026-12-09.txt](ratchet-tracked-mutation-first-runs-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `af51376` | 2026-12-09 | [ratchet-tracked-proof-2026-12-09.txt](ratchet-tracked-proof-2026-12-09.txt) | proof: the Rule 99 ratchet reads the files git tracks, broken on purpose and compared with the walk (client 43c03d89) |
+| `99c1a18` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7f595f4` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48281819420 |
 | `3920c82` | 2026-12-09 | [espn-soccer-logo-census-2026-12-09.md](espn-soccer-logo-census-2026-12-09.md) | docs: the logo census's served read and F03 outcome, and Candidate E follow-up 2 of 6 |
 | `8b253cf` | 2026-12-09 | [espn-soccer-logo-census-20261209T103140Z.txt](espn-soccer-logo-census-20261209T103140Z.txt) | probe: the client's soccer logo ids read against ESPN's records, run 48281838771 |
