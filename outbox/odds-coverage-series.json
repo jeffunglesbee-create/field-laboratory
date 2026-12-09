@@ -1,72 +1,5 @@
 [
   {
-    "date": "2026-10-10",
-    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-10",
-    "at": "2026-10-10T17:13:51.833Z",
-    "sports": {
-      "MLS": {
-        "rows": 29,
-        "withOdds": 26,
-        "withDraw": 26
-      },
-      "NBA": {
-        "rows": 7,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "NHL": {
-        "rows": 14,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "MLB": {
-        "rows": 1,
-        "withOdds": 1,
-        "withDraw": 0
-      },
-      "EPL": {
-        "rows": 6,
-        "withOdds": 6,
-        "withDraw": 6
-      },
-      "La Liga": {
-        "rows": 4,
-        "withOdds": 3,
-        "withDraw": 3
-      },
-      "Serie A": {
-        "rows": 3,
-        "withOdds": 3,
-        "withDraw": 3
-      },
-      "Bundesliga": {
-        "rows": 6,
-        "withOdds": 1,
-        "withDraw": 1
-      },
-      "Ligue 1": {
-        "rows": 5,
-        "withOdds": 2,
-        "withDraw": 2
-      },
-      "CFB": {
-        "rows": 46,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "CFL": {
-        "rows": 1,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "golf": {
-        "rows": 1,
-        "withOdds": 0,
-        "withDraw": 0
-      }
-    }
-  },
-  {
     "date": "2026-10-11",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-11",
     "at": "2026-10-11T18:22:52.890Z",
@@ -2651,6 +2584,33 @@
         "rows": 8,
         "withOdds": 8,
         "withDraw": 8
+      },
+      "UEFA Champions League": {
+        "rows": 9,
+        "withOdds": 0,
+        "withDraw": 0
+      }
+    }
+  },
+  {
+    "date": "2026-12-09",
+    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-09",
+    "at": "2026-12-09T13:02:05.375Z",
+    "sports": {
+      "NHL": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 0
+      },
+      "EFL Trophy": {
+        "rows": 1,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "EFL Championship": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
       },
       "UEFA Champions League": {
         "rows": 9,
