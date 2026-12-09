@@ -17,6 +17,8 @@
 //   only the line's truthiness), and a helper that mangles a suffixed name does not.
 //   AMENDED BEFORE THE FIRST HARNESS RUN (the first run of the SMOKE on the fixed page showed it, not a harness run): rows H4 and P1 carry the A762 labels above. The first smoke run on the fixed page had four A762
 //   labels red (R2, R4, F1, F4) because A762's sandbox did not yet hold lastNameOf; A762's piece list gained the token set and the helper, and A764 now reuses A762's sandbox text.
+//   AMENDED 2026-12-09, before the re-run: A762 gained R11, R12 and R13 (the single-flight wrapper on fetchNBALiveBoxscore; client commit to follow, harness rows W1 to W7 in the client's outbox/nba-espn-box-mutation-2026-12-08.mjs).
+//      They are labels of the same block and of the same sandbox, so row P1 (a rename that stops the cut) lists them with the rest of A762_ALL. No other row here is declared to move them: none of the three prints a name.
 //
 // THE ANCHORS ARE ASSERTED: a mutation whose anchor is not found exactly once in the page, that changes nothing, or whose result no longer parses, ABORTS the run (exit 3). "NOT CAUGHT" with no mutation applied would
 // be worse than no test (Rule 90, corollary). The control row Z0 (the page as committed) must be green or nothing below means anything.
@@ -66,7 +68,7 @@ const N = (...xs) => xs.map((x) => `A764/${x}`);
 const ALL5 = N('N1', 'N2', 'N3', 'N4', 'N5');
 const MLB = ['MLBKEY-002'];
 const A762 = (...xs) => xs.map((x) => `A762/${x}`);
-const A762_ALL = [...A762('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'), 'A762'];
+const A762_ALL = [...A762('R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10', 'R11', 'R12', 'R13', 'F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7'), 'A762'];
 
 // ── the rows: the red set of each is declared here, before any run ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 const ROWS = [
