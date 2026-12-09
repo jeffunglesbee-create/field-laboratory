@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b7c6f97` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48353950703 |
+| `eb3b37c` | 2026-12-09 | [served-text-census-20261209T170139Z.txt](served-text-census-20261209T170139Z.txt) | probe: the served text read for the removed provider across every tracked path, run 48355967212 |
+| `1f5c413` | 2026-12-09 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: re-read 1 of 2 of the ratings-source probe, rules 1 to 4 applied as declared |
+| `7b8c6d2` | 2026-12-09 | [nba-ratings-source-20261209T153608Z.json](nba-ratings-source-20261209T153608Z.json) | probe: the NBA ratings sources and the join coverage, run 48338343754 |
+| `7b8c6d2` | 2026-12-09 | [nba-ratings-source-20261209T153608Z.txt](nba-ratings-source-20261209T153608Z.txt) | probe: the NBA ratings sources and the join coverage, run 48338343754 |
+| `ffd59e0` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `0b4c456` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48333041214 |
 | `0f3efc7` | 2026-12-09 | [served-text-census-20261209T151304Z.txt](served-text-census-20261209T151304Z.txt) | probe: the served text read for the removed provider across every tracked path, run 48333072741 |
 | `7203742` | 2026-12-09 | [served-text-census-2026-12-09.mjs](served-text-census-2026-12-09.mjs) | probe: the served-text census, every tracked path asked of the site, with its mutation harness |
