@@ -1,0 +1,64 @@
+served-text census mutation harness
+census      /home/user/field-laboratory/outbox/served-text-census-2026-12-09.mjs
+fixtures    3 throwaway git repositories under /tmp/census-harness-V3xNNZ; the scanner in each is a copy of /home/user/jubilant-bassoon/scripts/check-exposed-secrets.mjs
+declared    18 scenarios, 16 mutants (below), before any run
+
+SCENARIOS (declared)
+  S0   a clean site                                                                             -> PASS exit 0
+  S1   the provider host, mixed case, in /sw.js                                                 -> FAIL exit 1
+  S2   the route in /field_utils.js                                                             -> FAIL exit 1
+  S3   the constant in the root document                                                        -> FAIL exit 1
+  S4   an identifier form alone (no host, no route, no underscore) in /CONTRACTS.md             -> FAIL exit 1
+  S5   the synthetic key in /sw.js                                                              -> FAIL exit 1
+  S6   a site still on the previous deploy                                                      -> NOT JUDGED exit 2
+  S7   the stale second copy of the page still answers 200                                      -> FAIL exit 1
+  S8   a path the .assetsignore reading expects is not served                                   -> PASS exit 0
+  S9   an ignored path answers 200, clean                                                       -> PASS exit 0
+  S10  an ignored path answers 200 and carries a token                                          -> FAIL exit 1
+  S11  the control page carries no tokens (an instrument that cannot see)                       -> VOID exit 2
+  S12  one path resets its connection                                                           -> NOT JUDGED exit 2
+  S13  a 404 page that mentions the provider (an error body is not the site's text)             -> PASS exit 0
+  S14  an untracked file the root document names carries a token                                -> FAIL exit 1
+  S15  the registry names no entry for this provider (bad input)                                -> (bad input) exit 2
+  S16  a stale deploy that ALSO carries a token (not judged beats counted)                      -> NOT JUDGED exit 2
+  S17  the whole site is down                                                                   -> NOT JUDGED exit 2
+MUTANTS (declared)
+  M1   the counter loses its case-insensitivity                                                 -> must deviate: S1
+  M2   a hit needs two tokens, not one                                                          -> must deviate: S1
+  M3   an error page's body is counted as site text                                             -> must deviate: S13
+  M4   a stale deploy only matters when nothing was found (counted before judged)               -> must deviate: S16
+  M5   the counter control is not enforced                                                      -> must deviate: S11
+  M6   a path that could not be read is ignored                                                 -> must deviate: S12
+  M7   the deploy identity is not enforced                                                      -> must deviate: S6, S16
+  M8   an absent path answering 200 is not a failure                                            -> must deviate: S7
+  M9   the secret scan's reading is dropped                                                     -> must deviate: S5
+  M10  the identifier class can no longer match                                                 -> must deviate: S4
+  M11  FAIL exits 0                                                                             -> must deviate: S1
+  M12  the key control is inverted                                                              -> must deviate: S0
+  M13  the root document's references are not followed                                          -> must deviate: S14
+  M14  only the .assetsignore reading is requested, not every tracked path                      -> must deviate: S10
+  M15  the total counts only the first class                                                    -> must deviate: S2, S3, S4
+  M16  the secret scan is given no bodies                                                       -> must deviate: S0
+
+PHASE 1  the unmutated copy, every scenario
+  S0   as declared   (PASS, exit 0)
+  S1   NOT AS DECLARED  log lacks "carries a token (sw.js)"   (FAIL, exit 1)
+  S2   NOT AS DECLARED  log lacks "carries a token (field_utils.js)"   (FAIL, exit 1)
+  S3   as declared   (FAIL, exit 1)
+  S4   NOT AS DECLARED  log lacks "carries a token (CONTRACTS.md)"   (FAIL, exit 1)
+  S5   as declared   (FAIL, exit 1)
+  S6   as declared   (NOT JUDGED, exit 2)
+  S7   as declared   (FAIL, exit 1)
+  S8   as declared   (PASS, exit 0)
+  S9   as declared   (PASS, exit 0)
+  S10  NOT AS DECLARED  log lacks "carries a token (smoke.js)"   (FAIL, exit 1)
+  S11  as declared   (VOID, exit 2)
+  S12  as declared   (NOT JUDGED, exit 2)
+  S13  as declared   (PASS, exit 0)
+  S14  NOT AS DECLARED  log lacks "carries a token (build-out.js)"   (FAIL, exit 1)
+  S15  as declared   (, exit 2)
+  S16  as declared   (NOT JUDGED, exit 2)
+  S17  as declared   (NOT JUDGED, exit 2)
+  positive control: THE UNMUTATED COPY FAILS   13 of 18 scenarios as declared
+
+FAIL

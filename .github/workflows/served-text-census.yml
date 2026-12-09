@@ -1,0 +1,99 @@
+# Does the DEPLOYED jubilant-bassoon site still carry the provider the owner ordered out of use?
+# outbox/served-text-census-2026-12-09.mjs requests EVERY tracked path of a jubilant-bassoon checkout from the site (plus the root document and what it references), counts the four token classes in whatever
+# answers 200, runs the client's own scripts/check-exposed-secrets.mjs over those bodies, and reads the paths that must be gone. Its controls read the page as it stood before the removal (--control-ref): the
+# counter and the key scan must each see the provider there, or the run says VOID. With expect_sw set to the SW_VERSION the deploy was meant to ship, a site still on another version is NOT JUDGED instead of counted.
+#
+# Done condition 3 of jubilant-bassoon docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md section 13 (the owner's order of 2026-12-09). LAB-FIRST-A: the proof lives here, not in the client. The sandbox cannot
+# read *.workers.dev (the agent proxy answers 403), so a runner is the only place this can be asked.
+#
+# What the run changes: nothing outside this repository, and it sends GET requests only (about 5,800 of them, a few seconds of runner time, to the owner's own Worker). The evidence is
+# outbox/served-text-census-<UTC>.txt, committed by the last-but-one step; the log ends with the bare verdict.
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 2 minutes of runner time.
+name: served-text-census
+
+on:
+  workflow_dispatch:
+    inputs:
+      client_ref:
+        description: 'The jubilant-bassoon commit, branch or tag whose tracked paths are requested, and whose scripts/check-exposed-secrets.mjs and docs/exposed-secrets.sha256 are used. Default main.'
+        required: false
+        default: 'main'
+      control_ref:
+        description: 'The jubilant-bassoon commit whose index.html still carried the provider (the control). Default 30162ad6, the parent of the 2026-12-09 removal.'
+        required: false
+        default: '30162ad6'
+      expect_sw:
+        description: 'The SW_VERSION the SERVED site must carry for its counts to be judged, for example 2026-12-09f. Empty judges whatever is served.'
+        required: false
+        default: ''
+      absent:
+        description: 'Space-separated site paths that must NOT answer 200. Default /indexreview.html, the stale second copy of the page that was served until 2026-12-09.'
+        required: false
+        default: '/indexreview.html'
+
+permissions:
+  contents: write
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      # Full history: the control reads index.html at an older commit.
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          ref: ${{ inputs.client_ref }}
+          path: client
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The census's own logic on designed inputs (no network)
+        run: node outbox/served-text-census-2026-12-09.mjs --self-test
+
+      - name: Read the site
+        id: census
+        continue-on-error: true
+        timeout-minutes: 12
+        env:
+          CONTROL_REF: ${{ inputs.control_ref }}
+          EXPECT_SW: ${{ inputs.expect_sw }}
+          ABSENT: ${{ inputs.absent }}
+        run: |
+          flags=()
+          if [ -n "$EXPECT_SW" ]; then flags+=(--expect-sw "$EXPECT_SW"); fi
+          node outbox/served-text-census-2026-12-09.mjs --client client --control-ref "$CONTROL_REF" --absent "$ABSENT" "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130).
+          # So the shell expands the glob, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/served-text-census-20*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the census wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the served text read for the removed provider across every tracked path, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the census did not pass
+        if: steps.census.outcome != 'success'
+        run: |
+          echo "served-text-census: the census's outcome was ${{ steps.census.outcome }} (exit 1: a served file carries a token, a path that must be gone answers 200, or the key scan reads the key; exit 2: VOID, NOT JUDGED or bad input). The log it committed says which."
+          exit 1
