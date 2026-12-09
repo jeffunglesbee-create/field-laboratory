@@ -78,6 +78,9 @@ const M = [
   { id: 'M54', what: 'the failing checks of a result are the checks that passed', from: 'r.checks.filter((c) => !c.ok).map((c) => c.id)))].sort()', to: 'r.checks.filter((c) => c.ok).map((c) => c.id)))].sort()', red: ['C35', 'C36', 'C40', 'C41', 'C44', 'C46'] },
   { id: 'M55', what: 'the log does not say how long a judged block is', from: 'L.push(`    block: ${r.bodyLines} line(s), ${r.printed.length} of them lines this probe reads ([LEADERS], [FOUL TROUBLE], [OFFICIALS], [ON COURT])`); ', to: '', red: ['C48'] },
   { id: 'M56', what: 'the record of a judged block gives its length as 0', from: 'bodyLines: blk.body.length,', to: 'bodyLines: 0,', red: ['C49'] },
+  // the league counts a compound prompt records (declared before the first run; P14 is the only case that reads leagueCounts, so each mutant of it must turn P14 red and nothing else)
+  { id: 'M57', what: 'the count of a league is 1 however many blocks it has', from: 'leagues[b.league] = (leagues[b.league] || 0) + 1', to: 'leagues[b.league] = 1', red: ['P14'] },
+  { id: 'M58', what: 'the number of games is the number of leagues', from: 'return { games: blocks.length, leagues }', to: 'return { games: Object.keys(leagues).length, leagues }', red: ['P14'] },
 ]
 
 const idsIn = (out) => [...out.matchAll(/^FAIL {2}(\S+) /gm)].map((m) => m[1]).sort()

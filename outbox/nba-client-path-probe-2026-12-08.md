@@ -249,3 +249,41 @@ Every workflow run on `e9423585`, listed by head sha: `guards` 48179811984 `succ
 
 The lesson is in the process, not the script: a new `scripts/mutate-*` file is judged by a CI gate that the file's own harness never calls, so `node scripts/mutate-copy-check.mjs --only <name>` is run before the push, and all
 workflows on a pushed sha are read, not only the ones expected to concern the change.
+
+## Run 48197453139 (dispatched 00:35:56Z, read 00:47Z): the live probe PASSED, the run ended red, and the rehearsal that went NOT JUDGED had no NBA block in any prompt
+
+### The live read: done condition 3 of field-relay-nba `docs/CC-CMD-2026-10-25-nba-boxscore-path-cdn-403.md`
+
+`outbox/nba-client-path-20261209T004607Z.txt` and `.json`, committed by the workflow as 18cb029a. Verdict `PASS — 1 judged game block(s) passed`. Page `https://jubilant-bassoon.jeffunglesbee.workers.dev?wpt`, service worker 2026-12-08g, window 420 s, a reload every 30 s (14 loads).
+Atlanta Hawks and Boston Celtics (ESPN event 401937079) were in play: the board at the POST read `in`, period 1, clock 0.0, ATL 23, BOS 32, and the summary the page read said state `in`, period 1, clock 0.0 (the two agree; the last board sample, at 424.8 s, read period 2, 9:52, ATL 27, BOS 36).
+The page read `/espn-summary/sports/basketball/nba/summary?event=401937079` once (status 200, seq 8, 4175 ms after the first load) and 24 ms later POSTed the compound prompt (seq 9). The prompt's NBA block for that game carried, as the probe copied them from the POST body:
+
+    printed: [LEADERS] Tatum 7pts/4reb/2ast (BOS) · Kispert 5pts/2reb/0ast (ATL)
+    printed: [OFFICIALS] Taylor/Ervin/Kogut
+
+The read listed 14 Boston athletes (9 with stats) and 12 Atlanta athletes (8 with stats); the log prints each side's five top scorers with points, rebounds, assists and personal fouls, so the per-player lines are in the committed file. 13 of 13 checks ok: leaders-sides, leaders-order, leader-BOS, leader-BOS-reb, leader-BOS-ast, leader-ATL, leader-ATL-reb, leader-ATL-ast, foul-line, officials-count, official-1, official-2, official-3.
+Memphis and San Antonio (event 401937080) was `pre` and is counted as skipped, not judged. Coverage (Rule 91), verbatim from the log: 14 page load(s); 1 compound prompt(s) of 177 POST(s) to the proxy; 1 live NBA game block(s) judged (1 pass, 0 fail) and 1 block(s) skipped as not in play; 1 of 1 live NBA game(s) on the board named in a prompt; 1 /espn-summary read(s) captured (1 answered 200); 84 board sample(s); window._lastCompoundPrompt equal to the POST on 1 of 1; [ON COURT] not judged (STAGED, U0 to U3).
+What this does not show: one compound prompt was built in 14 loads (why the other 13 built none is not known and was not investigated), so one game was judged once, at one moment; no `[FOUL TROUBLE]` line was printed, and `foul-line` passed because the read had no starter at the threshold (the judge passes a missing line when none is owed), so the foul-trouble printing was not exercised on a game with a line owed; `[ON COURT]` is still STAGED.
+
+### The run ended `failure` because the clean rehearsal was NOT JUDGED
+
+The step "Fail when the probe or its rehearsal was not green" failed: `outbox/nba-client-path-rehearsal-clean-20261209T003745Z.txt` reads `REHEARSAL NOT JUDGED — a live NBA game was on the board and no compound prompt carried a block for one` (2 loads, 3 compound prompts, 2 reads of 200, 0 of 2 live NBA games named in a prompt). The tampered rehearsal beside it (`...tampered-20261209T003902Z`) was judged and met its expectation: FAIL on leader-IND and leader-MIA only. The live step and the commit step run before the guard step, so the live evidence above was committed.
+Measured from the committed JSON of each run (every compound POST and every read, in order; `compound` means the prompt carries a `[LEAGUE: ` tag; the reads' times are those of the responses):
+
+| file | reads | compound POSTs: t (ms), characters, NBA blocks |
+|---|---|---|
+| run 48197453139 clean 003745Z | 401937079 at 4020, 401937080 at 4021 | 4071, 22413, 0 · 4293, 22413, 0 · 7407, 22387, 0 |
+| run 48197453139 tampered 003902Z | 401937079 at 3734, 401937080 at 3735 | 3787, 23290, 2 |
+| run 48197453139 live 004607Z | 401937079 at 4175 | 4199, 22994, 2 |
+| run 48192287299 clean 000411Z | 401937079 at 3474, 401937080 at 3476 | 3770, 23228, 2 · 6802, 23465, 2 |
+| run 48192287299 tampered 000528Z | 401937079 at 3884, 401937080 at 3885 | 3934, 22351, 0 · 4314, 22351, 0 |
+
+So in two runs a rehearsal within two minutes of a judged one had no NBA block at all, once the clean one and once the tampered one, and in both of them the two reads had been answered 49 to 51 ms before the first compound POST.
+
+What this rules out. The race between the two callers of `fetchNBALiveBoxscore` (the compound brief and RAI Tier 0), shown on the page's own function text by client smoke A762 R11 (red on the unfixed text, `secondIsBox: false`), can take lines out of a block (a caller that got null prints no `[LEADERS]` line). It cannot take the block out: the box score adds lines to a game's block and does not decide whether the game has one. These prompts have no NBA block. So that race does not explain these NOT JUDGED rehearsals, and the two must not be linked in any record. This session carried the race as a working hypothesis for the NOT JUDGED rehearsal until this read; it is withdrawn here, before it was written into any other record. The race stays a defect on its own terms (client commit to follow); it was not seen to occur in any probe run.
+What the code says and what it does not. `buildCompoundPrompt` (client `src/legacy/field.js:27094`) sorts the games of all sections by `leagueImportanceRank(leagueImportanceTier(g))` and keeps `.slice(0, 12)`; the sort is stable, so within a tier the order is the order the sections arrived in. The compound path reads the NBA box score only for games in `sections` with `findESPNScore(g)?.state === 'in'`, at most two, before it builds the prompt (`field.js:27548` to `27559`). Prompts without NBA blocks are 22.4 K characters and prompts with two are 23.0 K to 23.5 K; that is not enough to tell the two explanations apart. NOT KNOWN: whether the NBA games were cut by the twelve-game limit or were not in the sections when the prompt was built, and why the third prompt of the clean rehearsal (7407 ms, 3.4 s after both reads had been answered) had none either.
+
+### Change in this commit, and what it is for
+
+`leagueCounts(prompt)` in `scripts/nba-client-path-probe.mjs` puts `games` (the number of game blocks) and `leagues` (blocks per league tag) into the JSON of every POST. Nothing judges it. P14 pins it (self-test 63 of 63); M57 and M58 turn P14 red and nothing else (`scripts/mutate-nba-client-path-probe.mjs`, 58 of 58 caught, declared before the run); `node scripts/mutate-copy-check.mjs --only nba-client-path-probe` 9 of 9.
+STAGED (Rule 74): a rehearsal whose board is deterministic. What is staged: nothing is written for it yet. Blocked by: not knowing which of the two explanations holds, and a fix built on an untested one is the mistake this note records. Unblocked when: the JSON of a rehearsal that ended NOT JUDGED carries `games` and `leagues` for its compound prompts; the next armed dispatches (01:20Z, 02:36Z) and one dispatched after this push produce them. Verify, on the committed JSON of any rehearsal: `node -e 'const j=JSON.parse(require("fs").readFileSync(process.argv[1],"utf8"));for(const e of j.events)if(e.compound)console.log(e.seq,e.promptChars,e.games,JSON.stringify(e.leagues))' <file>`. Reading: `games` 12 and no NBA key means the twelve-game limit cut the NBA games, and the rehearsal's board must be made to rank them inside the twelve or to hold fewer other games; `games` below 12 and no NBA key means the sections did not hold them when the prompt was built, and the probe must wait for them.

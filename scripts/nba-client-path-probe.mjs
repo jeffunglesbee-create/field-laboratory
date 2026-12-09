@@ -106,6 +106,16 @@ export function gameBlocks(prompt) {
   }
   return blocks
 }
+// How many game blocks a compound prompt carries and under which league tags. The page prints at most 12 (buildCompoundPrompt keeps the twelve highest-ranked games, ties in the order the
+// sections arrived), and a rehearsal that ended NOT JUDGED had no NBA block in any of its three compound prompts although both games were in play on the board and both reads were made
+// (run 48197453139, 22.4 K characters a prompt against 23.3 K for the rehearsal beside it that was judged). This is the field that says whether such a prompt was full of other games or had
+// none. It is recorded in the JSON and never judged.
+export function leagueCounts(prompt) {
+  const blocks = gameBlocks(prompt)
+  const leagues = {}
+  for (const b of blocks) leagues[b.league] = (leagues[b.league] || 0) + 1
+  return { games: blocks.length, leagues }
+}
 export function parseLeaders(line) {
   const m = /^\s*\[LEADERS\] (.+)$/.exec(line)
   if (!m) return null
@@ -482,6 +492,9 @@ function selfTest() {
     ['P13', 'a block ends where the slate ends: a line of the section after it is not the block\'s', () => {
       const b = gameBlocks('- A @ B\n  [LEAGUE: NBA]\n  x\n\nSOCCER FIXTURES (write a 40-60 word match brief for each):\n[LEADERS] stray')
       return b.length === 1 && b[0].leaders.length === 0 }],
+    ['P14', 'leagueCounts counts the game blocks of a prompt by league tag, and a header with no league line under it is not a block', () => {
+      const c = leagueCounts('Tonight\'s slate\n- A @ B\n  [LEAGUE: NBA]\n  x\n\n- C @ D\n  [LEAGUE: NHL]\n\n- E @ F\n  [LEAGUE: NBA]\n- G @ H\n  Start: tonight')
+      return c.games === 3 && JSON.stringify(c.leagues) === JSON.stringify({ NBA: 2, NHL: 1 }) && leagueCounts('nothing here').games === 0 && JSON.stringify(leagueCounts('').leagues) === '{}' }],
   ]
   for (const [id, what, f] of pz) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
   const total = CASES.length + pz.length
@@ -595,7 +608,7 @@ if (isMain(import.meta.url)) {
   fs.mkdirSync(OUT, { recursive: true })
   fs.writeFileSync(`${OUT}/${NAME}.txt`, log)
   const slim = events.map((e) => e.kind === 'read' ? { kind: e.kind, seq: e.seq, t: e.t, eid: e.eid, status: e.status, bodyError: e.bodyError || null, read: e.json ? readOf(e.json) : null }
-    : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt, body: b.body.slice(0, 16) })), board: e.board } : e)
+    : e.kind === 'post' ? { kind: e.kind, seq: e.seq, t: e.t, exposed: e.exposed, promptChars: e.prompt.length, compound: /\[LEAGUE: /.test(e.prompt), ...leagueCounts(e.prompt), nbaBlocks: gameBlocks(e.prompt).filter((b) => b.league === 'NBA').map((b) => ({ header: b.header.trim(), leaders: b.leaders, foul: b.foul, officials: b.officials, oncourt: b.oncourt, body: b.body.slice(0, 16) })), board: e.board } : e)
   fs.writeFileSync(`${OUT}/${NAME}.json`, JSON.stringify({ stamp, url: FIELD_URL, sw, windowSec: WINDOW, reloadEverySec: RELOAD, rehearse: REHEARSE, tamper: TAMPER, expect, fixtureSha256: FIXTURE_SHA, world: REHEARSE ? world : null, verdict: res.verdict, reason: res.reason, counts: res.counts, coverage: res.coverage, judged: res.judged.map((r) => ({ ...r, read: undefined })), console_errors: errors.slice(0, 20), console_errors_total: errors.length, events: slim }, null, 2))
   process.stdout.write(log)
   // a rehearsal is a control: it passes only when its expectation is met (a clean run PASS; a tampered run FAIL on the printed leaders' points and nothing else, see rehearsalMet); a live run exits 1 only on FAIL
