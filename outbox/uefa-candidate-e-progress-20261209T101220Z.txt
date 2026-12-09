@@ -1,0 +1,31 @@
+uefa.champions: 67 days read
+uefa.europa: 67 days read
+uefa.europa.conf: 67 days read
+{
+ "schema": "uefa-candidate-e-progress-v1",
+ "outcomeBlind": true,
+ "today": "2026-12-09",
+ "through": "2027-02-01",
+ "forwardFrom": "2026-11-27",
+ "stage": "cheap",
+ "complete": false,
+ "reads": 201,
+ "forwardCompleted": {
+  "UEFA Champions League": 9,
+  "UEFA Europa League": 0,
+  "UEFA Europa Conference League": 0
+ },
+ "forwardListed": {
+  "UEFA Champions League": 54,
+  "UEFA Europa League": 54,
+  "UEFA Europa Conference League": 36
+ },
+ "expectedForward": {
+  "UEFA Champions League": 54,
+  "UEFA Europa League": 54,
+  "UEFA Europa Conference League": 36
+ },
+ "remainingListed": 135,
+ "lastRemainingDate": "2027-01-28",
+ "firstRemainingDate": "2026-12-09"
+}
