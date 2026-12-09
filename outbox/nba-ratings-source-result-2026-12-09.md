@@ -71,3 +71,25 @@ Coverage, in the same breath as the pass (Rule 91): one request, one endpoint, o
 - It does not show that `leaguedashplayerstats` answers through the Worker. The relay refused that path until `10ea449`; the first read of it is the next measurement.
 - It does not show the answer was fetched upstream at that moment rather than served from the relay's cache. The instrument printed the status code and size and kept no response headers. The season and category were chosen because the client never asks for them, which makes a cache hit unlikely, and that is a premise, not a measurement. A hit would also have been a recent success by the Worker, but it would not be a fresh test of reach.
 - It says nothing about rules 2 to 4: no list has been read, so the season check, the strict-join coverage and the wrong-player check are still unmeasured.
+
+## Amendment A2 (declared 2026-12-09 04:17Z, before the run it governs)
+
+**What changes.** The probe's driver gains section R1w. It reads `leaguedashplayerstats` through the relay's `/nba-stats/leaguedashplayerstats` route (field-relay-nba `10ea449`, Deploy RELAY Worker run 48221776651, `success` at 04:12:22Z), Base and Advanced, `PerMode=PerGame`. Each measure tries the minimal parameter set first (`LeagueID`, `Season`, `SeasonType`, `PerMode`, `MeasureType`) and the full set (the script's `PLAYER_BASE`) second, each at most once, and stops at the first answer that is HTTP 200 with a result set holding at least one row. Two new functions carry the logic, with designed cases and mutants: `relayListCall` (cases C28 to C30) and `listDist` (C31); mutants M41 to M50 were declared before their first run. The first mutation run after the change printed 48 of 50: M02 and M07 turned the new cases C31 and C28 red as well, because those cases read through the mutated functions (C31 passes `GP: '12'` through `toNum`; C28 reads `rows[0].PLAYER_NAME` through `parseResultSet`). Their declared sets were amended to the observed ones and the amendment is marked on each line; it is the only one. Self-test 31/31, mutation 50 of 50.
+
+**Which list the rules read.** Rules 2, 3 and 4 are read on the list read through the relay (the manifest's `listSource` is `"relay"`): rule 2 from `sections.relay.baseDist` (`playersGp10` of 300 or more and `gpMax` of 82 or less), rules 3 and 4 from `joins.nba`. The runner's own direct read (R1) stays in the log and no longer feeds R4. **If the relay list is not read** (`listSource` null), rules 2 to 4 are NOT MEASURED, the build item STOPs, the report says so, and no other list is substituted (no BDL tier, no PBPStats, no hoopR dataset).
+
+**What is printed and not judged.** Every response header of every attempt, by name and value (the cache status is among them); the body's top-level keys, `resource` and echoed `Season`; the result-set name and header list; the distributions of PLUS_MINUS (Base) and NET_RATING (Advanced) among players with 10 or more games, which rule 5 reads and the CC-CMD declares from.
+
+**Premises, each with the reading that refutes it (Rule 100).**
+
+| premise | refuted by |
+|---|---|
+| P-A the Worker answers the new path | any status other than 200, or a body with no result set |
+| P-B the minimal set is enough | a minimal-set attempt that is not 200 (the full set is then the one pinned) |
+| P-C the answer is cached for six hours | response headers that show no such lifetime (printed, not judged) |
+| P-D the result set carries PLAYER_NAME, GP, MIN, PLUS_MINUS (Base) and NET_RATING (Advanced) | a name missing from the printed header list |
+| P-E the Season parameter was honoured | an echoed `Season` other than `2026-27`, or a `gpMax` above 82 |
+
+**Dispatch.** With `et_date=2026-12-08`: the board of that ET date (ATL-BOS final, MEM-SA in play at 04:08Z) is the slate the box scores come from, and the default date rolls to 2026-12-09 at 05:00Z with no game on it.
+
+**Not covered (Rule 91).** One request per parameter set at one moment; a cache hit from an earlier request would show a past Worker success, not a fresh one, and the printed headers say which this was. `n` is one evening's rosters (two games). The driver (network, parameter sets, log, manifest) is still run by no mutant: only `relayListCall` and `listDist` are. No lineups endpoint is read (ADR-006 narrows the allow-list to one path).

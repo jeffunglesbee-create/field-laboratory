@@ -148,15 +148,41 @@ export const DRIFT = [
 ]
 export const driftCheck = (text) => DRIFT.map((d) => ({ id: d.id, what: d.what, found: (String(text).match(d.re) || []).length })).filter((d) => d.found !== 1)
 
-// ── pure: the log ────────────────────────────────────────────────────────────────────────────────────────────────────────────
+// ── the Worker read (Amendment A2, 2026-12-09): the same list through the relay's /nba-stats route, the path the client will use. Rules 2 to 4 are read on THIS list. ─────────────────
+// `getFn(url, opts)` is the driver's `get`, and a designed stub in --self-test. Each parameter set is tried once, the smaller first; the first answer that is HTTP 200 and parses as a result set with at least one
+// row wins. Every attempt is kept, with the response's headers as the transport printed them, so a cache hit and a fresh fetch can be told apart in the log.
+export async function relayListCall(getFn, relay, endpoint, sets) {
+  const attempts = []
+  for (const [label, p] of sets) {
+    const qs = new URLSearchParams(p).toString()
+    const r = await getFn(`${relay}/nba-stats/${endpoint}?${qs}`, { timeoutMs: 45000 })
+    const rs = r.ok && r.json ? parseResultSet(r.json) : null
+    attempts.push({ label, qs, status: r.status == null ? null : r.status, ms: r.ms, bytes: r.bytes, error: r.error || null, head: r.head || null, hdrs: r.hdrs || [] })
+    if (rs && rs.headers.length && rs.rows.length) return { ok: true, label, qs, attempts, doc: r.json, rs }
+  }
+  return { ok: false, label: null, qs: null, attempts, doc: null, rs: null }
+}
+// The numbers rule 2 reads from a list (players, the largest games-played, players with at least ten games), and the distribution of one value among those players: rule 5 reads two of these,
+// PLUS_MINUS (Base) and NET_RATING (Advanced).
+export function listDist(rows, valueField) {
+  const gp10 = rows.filter((r) => { const n = toNum(r.GP); return n !== null && n >= 10 })
+  return { players: rows.length, gpMax: dist(rows.map((r) => r.GP)).max, playersGp10: gp10.length, valueGp10: dist(gp10.map((r) => r[valueField])), minGp10: dist(gp10.map((r) => r.MIN)) }
+}
+
+// ── pure: the log────────────────────────────────────────────────────────────────────────────────────────────────────────────
 export function coverageLine(c) {
   return `coverage: ${c.gamesRead} of ${c.gamesOnBoard} NBA games on the board read a box score; ${c.playersJudged} players judged (top ${c.topN} per team, ${c.teamsJudged} teams); lists: BDL ${c.bdlRows} rows, stats.nba.com base ${c.nbaRows == null ? 'NOT READ' : c.nbaRows + ' rows'}; ` +
     `stats.nba.com from this runner: ${c.nbaReach}; client drift sentinel: ${c.drift}; this is ONE evening's rosters, not the season's`
 }
 
 // ── designed cases ─────────────────────────────────────────────────────────────────────────────────────────────────────────────
-function selfTest() {
+async function selfTest() {
   const sIdx = (k) => strictIndex(k)
+  // designed responses for relayListCall (A2): `stub` answers its requests in order and records the URLs it was asked for; one past its list is a 599
+  const SETS = [['minimal', { Season: '2026-27', PerMode: 'PerGame' }], ['full', { Season: '2026-27', PerMode: 'PerGame', Rank: 'N' }]]
+  const answer = (rows) => ({ ok: true, status: 200, ms: 5, bytes: 100, json: { resultSets: [{ name: 'LeagueDashPlayerStats', headers: ['PLAYER_NAME', 'GP'], rowSet: rows.map((r) => [r.PLAYER_NAME, r.GP]) }] }, head: null, hdrs: ['cache-control: max-age=21600'] })
+  const failure = (status) => ({ ok: false, status, ms: 5, bytes: 3, json: null, head: 'no', hdrs: [] })
+  const stub = (...responses) => { const urls = []; let i = 0; return { urls, get: async (url) => { urls.push(url); return responses[i++] || failure(599) } } }
   const ath = (name, o = {}) => ({ athlete: { displayName: name }, stats: [o.min == null ? '0' : String(o.min)], starter: !!o.starter, didNotPlay: !!o.dnp, ...(o.active === false ? { active: false } : {}) })
   const CASES = [
     ['C01', 'the full name is found by its exact lowercased key', () => { const m = clientMatch(['jayson tatum', 'jaylen brown'], 'Jayson Tatum'); return m.via === 'exact' && m.key === 'jayson tatum' && m.candidates === 1 }],
@@ -202,9 +228,29 @@ function selfTest() {
     ['C27', 'coverageLine prints every denominator: games read of games on the board, players, teams, both list sizes, the reach of stats.nba.com, the drift state', () => {
       const l = coverageLine({ gamesRead: 2, gamesOnBoard: 3, playersJudged: 20, topN: 5, teamsJudged: 4, bdlRows: 100, nbaRows: 540, nbaReach: 'base 200 in 900 ms', drift: 'CLEAN (7 of 7 expressions found once)' })
       return ['2 of 3 NBA games', '20 players judged (top 5 per team, 4 teams)', 'BDL 100 rows', 'stats.nba.com base 540 rows', 'base 200 in 900 ms', 'CLEAN (7 of 7', 'ONE evening'].every((s) => l.includes(s)) && coverageLine({ gamesRead: 0, gamesOnBoard: 0, playersJudged: 0, topN: 5, teamsJudged: 0, bdlRows: 0, nbaRows: null, nbaReach: 'timeout', drift: 'NOT CHECKED' }).includes('NOT READ') }],
+    ['C28', 'relayListCall: the first parameter set answering ends the reading after ONE request, the request is the relay route with that set\'s own query string, and the response headers pass through', async () => {
+      const s = stub(answer([{ PLAYER_NAME: 'A', GP: 20 }]))
+      const r = await relayListCall(s.get, 'https://r.example', 'leaguedashplayerstats', SETS)
+      return r.ok === true && r.label === 'minimal' && s.urls.length === 1 && s.urls[0] === 'https://r.example/nba-stats/leaguedashplayerstats?Season=2026-27&PerMode=PerGame' && r.qs === 'Season=2026-27&PerMode=PerGame' && r.attempts.length === 1 && r.attempts[0].hdrs[0] === 'cache-control: max-age=21600' && r.rs.rows[0].PLAYER_NAME === 'A' }],
+    ['C29', 'relayListCall: a failure, an answer with no rows and an answer with no result set each fall through to the next set; the second set answering is read as the answer, and both attempts are kept', async () => {
+      const a = stub(failure(400), answer([{ PLAYER_NAME: 'B', GP: 12 }]))
+      const ra = await relayListCall(a.get, 'https://r.example', 'leaguedashplayerstats', SETS)
+      const b = stub(answer([]), answer([{ PLAYER_NAME: 'B', GP: 12 }]))
+      const rb = await relayListCall(b.get, 'https://r.example', 'leaguedashplayerstats', SETS)
+      const c = stub({ ok: true, status: 200, ms: 1, bytes: 9, json: { foo: 1 }, head: null, hdrs: [] }, answer([{ PLAYER_NAME: 'B', GP: 12 }]))
+      const rc = await relayListCall(c.get, 'https://r.example', 'leaguedashplayerstats', SETS)
+      return [ra, rb, rc].every((r) => r.ok && r.label === 'full' && r.attempts.length === 2) && ra.attempts[0].status === 400 && rb.attempts[0].status === 200 && rc.attempts[0].status === 200 && a.urls.length === 2 }],
+    ['C30', 'relayListCall: no set answering is ok false with no list, every attempt kept with its status or error, and a timeout is kept as its error', async () => {
+      const s = stub(failure(403), { ok: false, status: null, ms: 45000, bytes: 0, json: null, error: 'TimeoutError', hdrs: [] })
+      const r = await relayListCall(s.get, 'https://r.example', 'leaguedashplayerstats', SETS)
+      return r.ok === false && r.rs === null && r.doc === null && r.label === null && r.attempts.length === 2 && r.attempts[0].status === 403 && r.attempts[1].status === null && r.attempts[1].error === 'TimeoutError' }],
+    ['C31', 'listDist: players, the largest GP over every player, players with GP of 10 or more (10 counts, a numeric string counts, null does not), and the value and MIN distributions among those players only', () => {
+      const rows = [{ GP: 82, PLUS_MINUS: 2, NET_RATING: 8, MIN: 30 }, { GP: 10, PLUS_MINUS: -2, NET_RATING: -4, MIN: 20 }, { GP: 9, PLUS_MINUS: 50, NET_RATING: 99, MIN: 5 }, { GP: '12', PLUS_MINUS: 0, NET_RATING: 0, MIN: 10 }, { GP: null, PLUS_MINUS: 70, NET_RATING: 70, MIN: 70 }]
+      const d = listDist(rows, 'PLUS_MINUS'), n = listDist(rows, 'NET_RATING')
+      return d.players === 5 && d.gpMax === 82 && d.playersGp10 === 3 && d.valueGp10.n === 3 && d.valueGp10.min === -2 && d.valueGp10.max === 2 && d.valueGp10.median === 0 && d.minGp10.max === 30 && n.valueGp10.min === -4 && n.valueGp10.max === 8 }],
   ]
   let bad = 0
-  for (const [id, what, f] of CASES) { let ok = false; try { ok = f() === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
+  for (const [id, what, f] of CASES) { let ok = false; try { ok = (await f()) === true } catch (_) { ok = false } if (!ok) bad++; console.log(`${ok ? 'ok  ' : 'FAIL'}  ${id} ${what}`) }
   console.log(`self-test: ${CASES.length - bad}/${CASES.length}`)
   process.exitCode = bad ? 1 : 0
 }
@@ -224,7 +270,7 @@ async function get(url, { headers = {}, timeoutMs = 30000 } = {}) {
     const text = await r.text()
     let json = null
     try { json = JSON.parse(text) } catch (_) { /* not JSON: the first bytes are kept */ }
-    return { ok: r.ok, status: r.status, ms: Date.now() - t0, bytes: text.length, json, head: json ? null : text.slice(0, 160).replace(/\s+/g, ' '), xSource: r.headers.get('x-source'), text }
+    return { ok: r.ok, status: r.status, ms: Date.now() - t0, bytes: text.length, json, head: json ? null : text.slice(0, 160).replace(/\s+/g, ' '), xSource: r.headers.get('x-source'), hdrs: [...r.headers].map(([k, v]) => `${k}: ${String(v).slice(0, 140)}`), text }
   } catch (e) {
     return { ok: false, status: null, ms: Date.now() - t0, bytes: 0, json: null, head: null, error: String((e && e.cause && e.cause.code) || (e && e.name) || (e && e.message)).slice(0, 80), text: '' }
   }
@@ -314,7 +360,37 @@ async function main() {
     M.sections.stats.lineupGates = { lineups: rs.lineups.rows.length, minutes: dist(rs.lineups.rows.map((r) => r.MIN)), minutesGates: gateCounts(rs.lineups.rows, 'MIN', [20, 50, 100, 200]) }
     log(`    5-man lineups: ${rs.lineups.rows.length}; MIN ${JSON.stringify(M.sections.stats.lineupGates.minutes)}; with MIN at least a gate: ${JSON.stringify(M.sections.stats.lineupGates.minutesGates)}`)
   }
-  const nbaReach = `base ${calls.base.ok ? 'HTTP 200' : calls.base.attempts.map((a) => (a.status == null ? a.error : 'HTTP ' + a.status)).join('/')}, advanced ${calls.adv.ok ? 'HTTP 200' : 'NOT ANSWERED'}, lineups ${calls.lineups.ok ? 'HTTP 200' : 'NOT ANSWERED'}`
+  // R1w (Amendment A2, 2026-12-09): the same list through the Worker, the path the client will use. Rules 2 to 4 read THIS list, and nothing else stands in for it.
+  log('')
+  log(`R1w the player list through the relay's /nba-stats/leaguedashplayerstats (the Worker's own egress), season ${season}; the minimal parameter set first, then the full one, each at most once`)
+  const relayCalls = {}
+  relayCalls.base = await relayListCall(get, RELAY, 'leaguedashplayerstats', [['minimal parameter set', MINIMAL(season, 'Base', 'PerGame')], ['full parameter set', { ...PLAYER_BASE, Season: season, MeasureType: 'Base', PerMode: 'PerGame' }]])
+  relayCalls.adv = await relayListCall(get, RELAY, 'leaguedashplayerstats', [['minimal parameter set', MINIMAL(season, 'Advanced', 'PerGame')], ['full parameter set', { ...PLAYER_BASE, Season: season, MeasureType: 'Advanced', PerMode: 'PerGame' }]])
+  M.sections.relay = {}
+  for (const k of ['base', 'adv']) {
+    const c = relayCalls[k], doc = c.doc
+    M.sections.relay[k] = { ok: c.ok, label: c.label, qs: c.qs, attempts: c.attempts, bodyKeys: doc ? Object.keys(doc) : null, resource: doc ? doc.resource || null : null, seasonEcho: doc && doc.parameters ? doc.parameters.Season || null : null, setName: c.rs ? c.rs.name : null, rows: c.rs ? c.rs.rows.length : null, headers: c.rs ? c.rs.headers : null }
+    log(`    ${k}: ${c.ok ? `answered by the ${c.label}` : 'NOT ANSWERED'}`)
+    for (const a of c.attempts) {
+      log(`      ${a.label}: GET /nba-stats/leaguedashplayerstats?${a.qs} -> ${a.status == null ? a.error : 'HTTP ' + a.status} in ${a.ms} ms, ${a.bytes} bytes${a.head ? ` ("${a.head}")` : ''}`)
+      log(`        response headers, every one by name: ${a.hdrs.length ? a.hdrs.join(' | ') : '(none read)'}`)
+    }
+    if (c.ok) {
+      log(`      body: top-level keys ${JSON.stringify(M.sections.relay[k].bodyKeys)}, resource ${JSON.stringify(M.sections.relay[k].resource)}, Season echoed ${JSON.stringify(M.sections.relay[k].seasonEcho)}, result set "${c.rs.name}" with ${c.rs.rows.length} rows`)
+      log(`      headers: ${c.rs.headers.join(',')}`)
+    }
+  }
+  if (relayCalls.base.rs) {
+    const d = (M.sections.relay.baseDist = listDist(relayCalls.base.rs.rows, 'PLUS_MINUS'))
+    log(`    base list: ${d.players} players, largest GP ${d.gpMax}, players with GP of 10 or more ${d.playersGp10}; PLUS_MINUS per game among them ${JSON.stringify(d.valueGp10)}; MIN per game ${JSON.stringify(d.minGp10)}`)
+  }
+  if (relayCalls.adv.rs) {
+    const d = (M.sections.relay.advDist = listDist(relayCalls.adv.rs.rows, 'NET_RATING'))
+    log(`    advanced list: ${d.players} players, largest GP ${d.gpMax}, players with GP of 10 or more ${d.playersGp10}; NET_RATING per 100 possessions among them ${JSON.stringify(d.valueGp10)}`)
+  }
+  M.listSource = relayCalls.base.rs ? 'relay' : null
+  const relayReach = (c) => (c.ok ? `HTTP 200 (${c.label})` : c.attempts.map((a) => (a.status == null ? a.error : 'HTTP ' + a.status)).join('/'))
+  const nbaReach = `base ${calls.base.ok ? 'HTTP 200' : calls.base.attempts.map((a) => (a.status == null ? a.error : 'HTTP ' + a.status)).join('/')}, advanced ${calls.adv.ok ? 'HTTP 200' : 'NOT ANSWERED'}, lineups ${calls.lineups.ok ? 'HTTP 200' : 'NOT ANSWERED'}; through the relay route: base ${relayReach(relayCalls.base)}, advanced ${relayReach(relayCalls.adv)}`
 
   // R4: the client's rules still where this file copied them from?
   log('')
@@ -333,7 +409,7 @@ async function main() {
   const board = await get(`${RELAY}/v2/games?sport=nba&date=${etDate}`, { timeoutMs: 20000 })
   const games = board.json && Array.isArray(board.json.games) ? board.json.games : []
   log(`    board ${etDate}: HTTP ${board.status}, ${games.length} NBA game(s): ${games.map((g) => `${g.away && g.away.abbr}@${g.home && g.home.abbr} ${g.state}`).join(', ')}`)
-  const lists = { bdl: qKeysOf(bdl[2025]._rows || []), nba: rs.base ? qKeysOfName(rs.base.rows, 'PLAYER_NAME') : null }
+  const lists = { bdl: qKeysOf(bdl[2025]._rows || []), nba: relayCalls.base.rs ? qKeysOfName(relayCalls.base.rs.rows, 'PLAYER_NAME') : null }
   const idx = { bdl: strictIndex(lists.bdl), nba: lists.nba ? strictIndex(lists.nba) : null }
   const judged = drift.startsWith('CLEAN')
   const perTeam = []
@@ -360,11 +436,11 @@ async function main() {
     const all = perTeam.flatMap((r) => r[key])
     const T = tally(all)
     M.joins[key] = T
-    log(`    ${key === 'bdl' ? 'BDL season=2025, ' + lists.bdl.length + ' keys' : 'stats.nba.com PLAYER_NAME, ' + lists.nba.length + ' keys'}: of ${T.n} players the client's rule finds ${T.matched} (exact ${T.exact}, by last token ${T.matched - T.exact}, of which ambiguous ${T.ambiguousLast}); same player as the strict join: ${T.sure}; a DIFFERENT player: ${T.lastDiffers}; unconfirmed: ${T.lastUnconfirmed}; missed though the strict join finds them: ${T.missed}; not in the list: ${T.absent}`)
+    log(`    ${key === 'bdl' ? 'BDL season=2025, ' + lists.bdl.length + ' keys' : 'stats.nba.com PLAYER_NAME via the relay, ' + lists.nba.length + ' keys'}: of ${T.n} players the client's rule finds ${T.matched} (exact ${T.exact}, by last token ${T.matched - T.exact}, of which ambiguous ${T.ambiguousLast}); same player as the strict join: ${T.sure}; a DIFFERENT player: ${T.lastDiffers}; unconfirmed: ${T.lastUnconfirmed}; missed though the strict join finds them: ${T.missed}; not in the list: ${T.absent}`)
     for (const r of perTeam) { const ts = tally(r[key]); log(`      ${r.game} ${r.team} (${r.state}): ${ts.matched}/${ts.n} matched, ${ts.sure} sure, ${ts.lastDiffers} different, ${ts.missed} missed, ${ts.absent} absent${r[key].filter((x) => x.cls !== 'exact').length ? '  [' + r[key].filter((x) => x.cls !== 'exact').map((x) => `${x.name}: ${x.cls}${x.candidates > 1 ? ' of ' + x.candidates : ''}`).join('; ') + ']' : ''}`) }
   }
 
-  const cov = { gamesRead, gamesOnBoard: games.length, playersJudged, topN: 5, teamsJudged: perTeam.length, bdlRows: bdl[2025].rows == null ? 0 : bdl[2025].rows, nbaRows: rs.base ? rs.base.rows.length : null, nbaReach, drift }
+  const cov = { gamesRead, gamesOnBoard: games.length, playersJudged, topN: 5, teamsJudged: perTeam.length, bdlRows: bdl[2025].rows == null ? 0 : bdl[2025].rows, nbaRows: relayCalls.base.rs ? relayCalls.base.rs.rows.length : null, nbaReach, drift }
   M.coverage = cov
   log('')
   log(coverageLine(cov))
@@ -373,7 +449,7 @@ async function main() {
   fs.writeFileSync(`${OUT}/nba-ratings-source-${stamp}.txt`, L.join('\n') + '\n')
   fs.writeFileSync(`${OUT}/nba-ratings-source-${stamp}.json`, JSON.stringify(M, null, 1) + '\n')
   // exit 2: nothing could be read at all (an instrument that read nothing says nothing); a source that did not answer is a MEASUREMENT and exits 0
-  process.exitCode = bdl[2025].rows == null && !rs.base && gamesRead === 0 ? 2 : 0
+  process.exitCode = bdl[2025].rows == null && !rs.base && !relayCalls.base.rs && gamesRead === 0 ? 2 : 0
 }
 
 if (isMain(import.meta.url)) {

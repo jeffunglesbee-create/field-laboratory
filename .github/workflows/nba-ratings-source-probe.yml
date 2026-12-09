@@ -3,12 +3,13 @@
 #
 # It reads, once each: the relay's /bdl season averages (the client's own request, season 2025, and season 2026 beside it), the relay's /nba-clutch R2 objects (their `updated` says whether the
 # Worker's own egress to stats.nba.com works now), stats.nba.com leaguedashplayerstats (Base and Advanced) and leaguedashlineups from this runner with the relay's headers, tonight's NBA board and
-# the box score of each game on it. It commits counts, distributions and per-ESPN-player join outcomes, never a per-player NBA statistic (the script's header says why). Nothing in production changes.
+# the box score of each game on it. Since Amendment A2 (2026-12-09) it also reads leaguedashplayerstats (Base and Advanced) THROUGH the relay's /nba-stats route, the Worker's own egress and the list that
+# rules 2 to 4 are read on. It commits counts, distributions and per-ESPN-player join outcomes, never a per-player NBA statistic (the script's header says why). Nothing in production changes.
 #
 # Rule 90: the pure functions are exercised by --self-test and broken on purpose by scripts/mutate-nba-ratings-source-probe.mjs before the probe reads anything; a red either stops the run.
 # The driver (the network reads, the parameter sets, the log and the manifest) is not covered by a mutant, and the log's last line says so (Rule 91).
 #
-# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 2 to 8 minutes of runner time depending on how many of stats.nba.com's answers time out.
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 3 to 12 minutes of runner time depending on how many of stats.nba.com's answers time out (the read steps are bounded at 20 minutes).
 name: nba-ratings-source-probe
 
 on:
@@ -29,7 +30,7 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
 
@@ -45,7 +46,7 @@ jobs:
       - name: Read the sources
         id: probe
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 20
         env:
           ET_DATE: ${{ inputs.et_date }}
           CLIENT_REF: ${{ inputs.client_ref }}

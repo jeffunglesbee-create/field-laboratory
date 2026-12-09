@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Rule 90 for scripts/nba-ratings-source-probe.mjs: each mutant of a COPY must turn exactly its declared self-test cases red.
-// The red sets below were declared from each mutation's mechanism BEFORE the first run (2026-12-09); the probe's case list (C01 to C27) is the other half. The harness ABORTS unless the control
+// The red sets below were declared from each mutation's mechanism BEFORE the first run (2026-12-09); the probe's case list (C01 to C31) is the other half. The harness ABORTS unless the control
 // self-test is green, each anchor occurs once and changes the text, and the declared sets name only cases that exist.
 // scripts/mutate-copy-check.mjs runs this script as it runs every scripts/mutate-*: $TMPDIR behind a symlink, a guard that refuses any write under scripts/, and two more runs in which every copy's --self-test
 // exits 1, or exits 0 printing nothing. So the temporary directory is the real path, the control requires the tally line the self-test prints at its end (not only exit 0) and stops with UNMUTATED in a line of its own
@@ -19,12 +19,12 @@ const SRC = fs.readFileSync(FILE, 'utf8')
 
 const M = [
   { id: 'M01', what: 'the median of an even count is the lower middle value', from: 'const median = v.length % 2 ? v[mid] : (v[mid - 1] + v[mid]) / 2', to: 'const median = v.length % 2 ? v[mid] : v[mid - 1]', red: ['C22'] },
-  { id: 'M02', what: 'a numeric string is never a number', from: "typeof x === 'string' && x.trim() !== '' && Number.isFinite(Number(x)) ? Number(x) : null", to: 'false ? Number(x) : null', red: ['C22', 'C23'] },
+  { id: 'M02', what: 'a numeric string is never a number', from: "typeof x === 'string' && x.trim() !== '' && Number.isFinite(Number(x)) ? Number(x) : null", to: 'false ? Number(x) : null', red: ['C22', 'C23', 'C31'] }, // C31 added 2026-12-09 (A2): the first A2 run showed it red, and its row GP '12' is a numeric string read through toNum
   { id: 'M03', what: 'the mean divides by one more than the count', from: 'mean: r2(v.reduce((s, x) => s + x, 0) / v.length)', to: 'mean: r2(v.reduce((s, x) => s + x, 0) / (v.length + 1))', red: ['C22'] },
   { id: 'M04', what: 'a row exactly at a gate is not counted', from: 'return n !== null && n >= g', to: 'return n !== null && n > g', red: ['C23'] },
   { id: 'M05', what: 'the age is divided by the wrong number of milliseconds per hour', from: 'Math.round(((nowMs - t) / 3.6e6) * 10) / 10', to: 'Math.round(((nowMs - t) / 3.6e5) * 10) / 10', red: ['C25'] },
   { id: 'M06', what: 'the singular resultSet shape is refused', from: ': doc && doc.resultSet ? [doc.resultSet] : null', to: ': null', red: ['C24'] },
-  { id: 'M07', what: 'a row takes each header\'s value from the next column', from: '[h, r[i]]', to: '[h, r[i + 1]]', red: ['C24'] },
+  { id: 'M07', what: 'a row takes each header\'s value from the next column', from: '[h, r[i]]', to: '[h, r[i + 1]]', red: ['C24', 'C28'] }, // C28 added 2026-12-09 (A2): the first A2 run showed it red, and it reads rows[0].PLAYER_NAME through parseResultSet
   { id: 'M08', what: 'a player whose plus_minus is 0 is dropped from the qMap keys', from: 'if (key && p.plus_minus != null) q[key] = 1', to: 'if (key && p.plus_minus) q[key] = 1', red: ['C08'] },
   { id: 'M09', what: 'the qMap key is not lowercased', from: ".last_name) || ''}`.trim().toLowerCase()", to: ".last_name) || ''}`.trim()", red: ['C08'] },
   { id: 'M10', what: 'a name field is not trimmed before it becomes a key', from: "String(r[field] == null ? '' : r[field]).trim().toLowerCase()", to: "String(r[field] == null ? '' : r[field]).toLowerCase()", red: ['C09'] },
@@ -59,6 +59,17 @@ const M = [
   // the two cases that expect "found nobody" (C04, C07) turn red only on a mutant that finds somebody (declared before the 40-mutant run)
   { id: 'M39', what: 'the client\'s lookup folds accents in the name it is given, so an accented name finds an unaccented key', from: 'const name = String(rawName).toLowerCase()', to: "const name = String(rawName).normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase()", red: ['C04'] },
   { id: 'M40', what: 'the last-token test drops the space before the last token, so an empty last token ends every key', from: "keys.filter((k) => k.endsWith(' ' + lastName))", to: 'keys.filter((k) => k.endsWith(lastName))', red: ['C07'] },
+  // Amendment A2 (the Worker read): M41 to M50, red sets declared from each mutation's mechanism BEFORE their first run (2026-12-09), cases C28 to C31
+  { id: 'M41', what: 'the Worker read asks the relay for the endpoint without the /nba-stats prefix', from: '`${relay}/nba-stats/${endpoint}?${qs}`', to: '`${relay}/${endpoint}?${qs}`', red: ['C28'] },
+  { id: 'M42', what: 'an answer with a result set but no rows is read as the list', from: 'if (rs && rs.headers.length && rs.rows.length) return', to: 'if (rs && rs.headers.length) return', red: ['C29'] },
+  { id: 'M43', what: 'only the first parameter set is ever tried', from: 'for (const [label, p] of sets) {', to: 'for (const [label, p] of sets.slice(0, 1)) {', red: ['C29', 'C30'] },
+  { id: 'M44', what: 'the response headers are dropped from each attempt', from: 'hdrs: r.hdrs || [] })', to: 'hdrs: [] })', red: ['C28'] },
+  { id: 'M45', what: 'the query string of an attempt is empty', from: 'const qs = new URLSearchParams(p).toString()', to: "const qs = ''", red: ['C28'] },
+  { id: 'M46', what: 'a player with exactly ten games is not counted among those with ten or more', from: 'return n !== null && n >= 10 })', to: 'return n !== null && n > 10 })', red: ['C31'] },
+  { id: 'M47', what: 'the largest games-played is the smallest', from: 'gpMax: dist(rows.map((r) => r.GP)).max, playersGp10: gp10.length, valueGp10', to: 'gpMax: dist(rows.map((r) => r.GP)).min, playersGp10: gp10.length, valueGp10', red: ['C31'] },
+  { id: 'M48', what: 'the value distribution always reads PLUS_MINUS, whatever field it is asked for', from: 'valueGp10: dist(gp10.map((r) => r[valueField]))', to: 'valueGp10: dist(gp10.map((r) => r.PLUS_MINUS))', red: ['C31'] },
+  { id: 'M49', what: 'the player count is the count of players with ten games', from: '{ players: rows.length, gpMax', to: '{ players: gp10.length, gpMax', red: ['C31'] },
+  { id: 'M50', what: 'the MIN distribution covers every player, not those with ten games', from: 'valueGp10: dist(gp10.map((r) => r[valueField])), minGp10: dist(gp10.map((r) => r.MIN))', to: 'valueGp10: dist(gp10.map((r) => r[valueField])), minGp10: dist(rows.map((r) => r.MIN))', red: ['C31'] },
 ]
 
 const idsIn = (out) => [...out.matchAll(/^FAIL {2}(\S+) /gm)].map((m) => m[1]).sort()
