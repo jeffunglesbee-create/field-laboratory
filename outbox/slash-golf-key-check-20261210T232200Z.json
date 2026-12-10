@@ -1,0 +1,41 @@
+{
+ "probe": "slash-golf-key-check",
+ "ranAt": "2026-12-10T23:22:00.306Z",
+ "request": "GET https://live-golf-data.p.rapidapi.com/schedule?orgId=1&year=2026",
+ "keySource": "jubilant-bassoon ed8203c4:src/legacy/field.js (the removal's parent), const SLASH_GOLF_KEY",
+ "keyLength": 50,
+ "noKey": {
+  "status": 401,
+  "bodyKind": "json-object",
+  "bodyBytes": 108,
+  "message": "Invalid API key. Go to https://docs.rapidapi.com/docs/keys-and-key-rotation for more info.",
+  "headers": {
+   "content-type": "application/json",
+   "date": "Thu, 10 Dec 2026 23:22:01 GMT",
+   "x-rapidapi-version": "0.1.2"
+  }
+ },
+ "oldKey": {
+  "status": 200,
+  "bodyKind": "json-object",
+  "bodyBytes": 16089,
+  "message": null,
+  "headers": {
+   "content-type": "application/json",
+   "date": "Thu, 10 Dec 2026 23:22:03 GMT",
+   "x-rapidapi-version": "0.1.2",
+   "x-ratelimit-rapid-free-plans-hard-limit-limit": "500000",
+   "x-ratelimit-rapid-free-plans-hard-limit-remaining": "499999",
+   "x-ratelimit-rapid-free-plans-hard-limit-reset": "2674190",
+   "x-ratelimit-requests-limit": "250",
+   "x-ratelimit-requests-remaining": "249",
+   "x-ratelimit-requests-reset": "2674190",
+   "x-ratelimit-scorecards-limit": "20",
+   "x-ratelimit-scorecards-remaining": "20",
+   "x-ratelimit-scorecards-reset": "82190"
+  }
+ },
+ "oldKeyIsTheSameAnswerAsNoKey": false,
+ "verdict": "ACCEPTED: the vendor serves the old key (HTTP 200)",
+ "coverage": "two requests (one without the key, one with it), one runner, one reading each, one endpoint (/schedule), one key; the vendor was asked nothing else"
+}
