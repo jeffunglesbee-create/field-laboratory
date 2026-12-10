@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `cda65de` | 2026-12-10 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48442044712 |
+| `0887edf` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | docs: correct two statements in the NO-BDL-A session doc (an unmeasured Worker-version claim, a wrong time) |
 | `81b8b65` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
 | `81b8b65` | 2026-12-10 | [no-bdl-guard-harness-2026-12-10b.txt](no-bdl-guard-harness-2026-12-10b.txt) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
 | `81b8b65` | 2026-12-10 | [no-bdl-guard-runs-2026-12-10b.txt](no-bdl-guard-runs-2026-12-10b.txt) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
