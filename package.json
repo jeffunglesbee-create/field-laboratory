@@ -35,6 +35,7 @@
     "check:gate-mode": "node scripts/gate-mode.mjs --self-test",
     "check:delete-branches": "node scripts/delete-branches.mjs --self-test",
     "check:secrets": "node scripts/exposed-secret-check.mjs --self-test && node scripts/exposed-secret-check.mjs",
+    "check:no-bdl": "node scripts/check-no-bdl.mjs --self-test && node scripts/check-no-bdl.mjs",
     "check:import-purity": "node scripts/import-purity-check.mjs --self-test && node scripts/import-purity-check.mjs",
     "check:harness": "node scripts/checks.mjs --self-test",
     "check:session": "node scripts/session-ready-check.mjs --self-test && node scripts/session-ready-check.mjs",

@@ -1,0 +1,217 @@
+NO-BDL-A guard, check runs, 2026-12-10
+command: node scripts/check-no-bdl.mjs   (current directory set to the tree named; the shell's exit status is the line after each run)
+scripts/check-no-bdl.mjs  sha256 27a66ed4f221d74ba9dbc286c38493547153d32acf248ae0ce66246ffbac2568  26123 bytes  (the same file in every run below, and the file the client and the relay copy)
+run 1 is the laboratory with this commit's files in the index (bbe6695e plus the guard, its harness, its wiring and these records), so its counts are the ones the pre-commit hook prints.
+runs 2 and 3 are clean clones of the client and the relay as they were before their copies are added. Runs 4 to 6 are the positive controls: the last commit before each repository removed the provider,
+checked out into a scratch worktree (its location is not recorded). Each must FAIL, and each does. run 7 is the copy check's seven clauses over the harness.
+
+=== 1. laboratory, index at commit time
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+coverage: checked 2713 of 2713 tracked files: scanned 1168, not scanned by name 1542 (CLAUDE.md 1, docs/ 134, outbox/ 1405, the guard and its harness 2), binary and not read 3, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: PASS: 0 hits
+exit=0
+
+=== 2. client main 6110f234 (clean clone)
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+coverage: checked 5841 of 5841 tracked files: scanned 471, not scanned by name 5370 (CLAUDE.md 1, HANDOFF.md 1, docs/ 652, outbox/ 4716), binary and not read 0, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: PASS: 0 hits
+exit=0
+
+=== 3. relay main 446f707c (clean clone)
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+coverage: checked 6730 of 6730 tracked files: scanned 1013, not scanned by name 5717 (CLAUDE.md 1, HANDOFF.md 1, docs/ 496, outbox/ 5219), binary and not read 0, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: PASS: 0 hits
+exit=0
+
+=== 4. positive control, client 30162ad6 (scratch worktree)
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+FAIL  .github/workflows/standings-source-probe.yml:2  [word]  BA CDN <run>, BDL
+FAIL  .github/workflows/standings-source-probe.yml:86  [route]  nglesbee.workers.dev/bdl/nba/v1/standings?se
+FAIL  CODE_MAP.json:30  [const]   "name": "BDL_MILESTONE_THRESHOLDS",
+FAIL  CODE_MAP.json:36  [const]   "name": "BDL_MILESTONE_STATS",
+FAIL  CODE_MAP.json:1751  [word]  FIELD sport names → BDL API paths",
+FAIL  CODE_MAP.json:1757  [word]   "name": "Generic BDL fetch with auth hea
+FAIL  CODE_MAP.json:1769  [word]   "name": "BDL <run> persis
+FAIL  CODE_MAP.json:2111  [word]   "name": "BDL Recent Form — NBA m
+FAIL  CODE_MAP.json:3215  [word]   "name": "BDL Milestone Detection
+FAIL  CODE_MAP.json:4355  [word]  NCE (Phase 5 — from BDL cache)",
+FAIL  CODE_MAP.json:6803  [ident]   "name": "bdlFetch",
+FAIL  CODE_MAP.json:6807  [word]  "section": "Generic BDL fetch with auth hea
+FAIL  CODE_MAP.json:6810  [ident]   "name": "bdlSave",
+FAIL  CODE_MAP.json:6814  [word]   "section": "BDL <run> persis
+FAIL  CODE_MAP.json:6817  [ident]   "name": "bdlLoad",
+FAIL  CODE_MAP.json:6821  [word]   "section": "BDL <run> persis
+FAIL  CODE_MAP.json:6824  [ident]   "name": "bdlF<run>",
+FAIL  CODE_MAP.json:6828  [word]   "section": "BDL <run> persis
+FAIL  CODE_MAP.json:6831  [ident]   "name": "bdlI<run>",
+FAIL  CODE_MAP.json:6852  [ident]   "name": "bdlP<run>",
+FAIL  CODE_MAP.json:6859  [ident]   "name": "bdlI<run>",
+FAIL  CODE_MAP.json:6887  [ident]   "name": "injectBdl<run>",
+FAIL  CODE_MAP.json:7622  [ident]   "name": "fetchBDL<run>",
+FAIL  CODE_MAP.json:7629  [ident]   "name": "fetchBDL<run>",
+FAIL  CODE_MAP.json:7633  [word]   "section": "BDL Recent Form — NBA m
+FAIL  CODE_MAP.json:7640  [word]   "section": "BDL Recent Form — NBA m
+FAIL  CODE_MAP.json:7647  [word]   "section": "BDL Recent Form — NBA m
+FAIL  CODE_MAP.json:9698  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9701  [ident]   "name": "fetchBDL<run>",
+FAIL  CODE_MAP.json:9705  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9708  [ident]   "name": "fetchBDL<run>",
+FAIL  CODE_MAP.json:9712  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9719  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9726  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9733  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9740  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:9747  [word]   "section": "BDL Milestone Detection
+FAIL  CODE_MAP.json:12878  [ident]   "name": "_bdlStatCache",
+FAIL  CODE_MAP.json:12884  [ident]   "name": "_bdl<run>",
+FAIL  CODE_MAP.json:13130  [ident]   "name": "_bdl<run>",
+      ... and 588 more
+coverage: checked 5817 of 5817 tracked files: scanned 472, not scanned by name 5345 (CLAUDE.md 1, HANDOFF.md 1, docs/ 652, outbox/ 4691), binary and not read 0, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: FAIL: 628 hits in 12 files (word 180, route 18, const 78, ident 333, host 19)
+exit=1
+
+=== 5. positive control, relay e4f9c48 (scratch worktree)
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+FAIL  .github/workflows/deploy.yml:275  [route]  eatured subset) and /bdl's cache (caches.def
+FAIL  .github/workflows/guards.yml:334  [route]  eatured subset) and /bdl's cache (caches.def
+FAIL  CONTRACTS.md:1403  [route]  Why it is not `/bdl`'s shape (what was 
+FAIL  CONTRACTS.md:1404  [route]  - THE CACHE IS KV. `/bdl` caches through `re
+FAIL  CONTRACTS.md:1414  [route]   - NO LITERAL KEY. `/bdl` falls back to a ke
+FAIL  scripts/cbb-live-verify.mjs:204  [host]  <run>': 'api.balldontlie.io' } }, ['source-s
+FAIL  scripts/check-cbbd-proxy.mjs:7  [route]   * - "mirror /bdl": /bdl caches with 
+FAIL  scripts/check-cbbd-proxy.mjs:8  [route]  FBD, so a mirror of /bdl's cache could make 
+FAIL  scripts/mutate-cbbd-proxy.mjs:246  [route]  s wired to the open /bdl-style <run>',
+FAIL  scripts/mutate-cbbd-proxy.mjs:249  [host]  a.com\"", "s: \"api.balldontlie.io\""],
+FAIL  src/cache-helpers.js:58  [route]  T. /fd, /nhl, /atp, /bdl, /<run> and /
+FAIL  src/cbbd.js:14  [route]  // /bdl". It mirrors /bdl's
+FAIL  src/cbbd.js:19  [route]  NOT caches.default. /bdl goes through relayF
+FAIL  src/cbbd.js:22  [route]  02 measured it, for /bdl or /cbbd, and /cbbd
+FAIL  src/cbbd.js:23  [route]   the premise holds, /bdl's "cache" is a
+FAIL  src/cbbd.js:24  [word]  ody noticed because BDL allows a million ro
+FAIL  src/cbbd.js:67  [route]  TERAL KEY FALLBACK. /bdl falls back to a key
+FAIL  src/index.js:1048  [host]  // ── BallDontLie (BDL) — NBA/WNBA/NF
+FAIL  src/index.js:1049  [const]  I key stored as env.BDL_API_KEY)
+FAIL  src/index.js:1051  [host]  BASE = 'https://api.balldontlie.io';
+FAIL  src/index.js:1052  [const]  const BDL_ALLOWED_PREFIXES = [
+FAIL  src/index.js:1059  [ident]  function bdlAllowed(path) {
+FAIL  src/index.js:1060  [const]   return BDL_ALLOWED_PREFIXES.some(p => path.star
+FAIL  src/index.js:1062  [ident]  function bdlCacheTtl(path) {
+FAIL  src/index.js:11031  [word]  ggle + kali + atp + bdl + <run> + esp
+FAIL  src/index.js:18292  [host]   // /bdl/* → BallDontLie (player stats, seas
+FAIL  src/index.js:18293  [const]  zation header — env.BDL_API_KEY secret takes priori
+FAIL  src/index.js:18298  [word]  cefully. Upgrade to BDL GOAT plan ($9.99/mo
+FAIL  src/index.js:18299  [route]  athname.<run>('/bdl')) {
+FAIL  src/index.js:18300  [route]  pathname.replace(/^\/bdl/, '') || '/';
+FAIL  src/index.js:18301  [ident]   if (!bdlAllowed(cleanPath))
+FAIL  src/index.js:18302  [word]  eturn new Response('BDL path not allowed', 
+FAIL  src/index.js:18303  [const]  const bdlKey = env?.BDL_API_KEY || '<run>
+FAIL  src/index.js:18304  [const]  onst targetUrl = `${BDL_BASE}${cleanPath}${url.s
+FAIL  src/index.js:18305  [ident]   const bdlResp = await relayFet
+FAIL  src/index.js:18308  [ident]   if (bdlResp.status === 401) 
+FAIL  src/index.js:18314  [word]   note: 'BDL <run> tier r
+FAIL  src/index.js:18325  [ident]   return bdlResp;
+FAIL  src/index.js:18329  [route]   // not /bdl's shape, is in src/
+FAIL  src/route-provenance.js:56  [host]  k: "proxy", s: "api.balldontlie.io", p: 1 },
+coverage: checked 6712 of 6712 tracked files: scanned 1013, not scanned by name 5699 (CLAUDE.md 1, HANDOFF.md 1, docs/ 496, outbox/ 5201), binary and not read 0, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: FAIL: 40 hits in 10 files (route 17, host 6, word 5, const 6, ident 6)
+exit=1
+
+=== 6. positive control, laboratory dac10b20 (scratch worktree)
+NO-BDL-A: no process, item or feature uses BallDontLie (owner order 2026-12-09)
+  not scanned: docs/ (historical records stay as recorded (the owner order says so))
+  not scanned: outbox/ (historical records stay as recorded (the owner order says so))
+  not scanned: CLAUDE.md (it defines NO-BDL-A and has to name the provider to forbid it)
+  not scanned: HANDOFF.md (the running record of sessions, kept as recorded)
+  not scanned: the guard and its harness (they spell the tokens they look for)
+FAIL  .github/workflows/nba-ratings-source-probe.yml:4  [route]  e each: the relay's /bdl season averages (th
+FAIL  data/production-wiring.json:39  [route]  nglesbee.workers.dev/bdl'; const NHL_RELAY =
+FAIL  scripts/mutation-check.mjs:133  [word]  a (<run> reads BDL; not in /context/da
+FAIL  scripts/nba-ratings-source-probe.mjs:4  [host]  up Edge" takes from BallDontLie (a season plus/minu
+FAIL  scripts/nba-ratings-source-probe.mjs:9  [ident]  =<run> (field.js fetchBDL<run>); sea
+FAIL  scripts/nba-ratings-source-probe.mjs:24  [word]  "first last" of the BDL record and keeps on
+FAIL  scripts/nba-ratings-source-probe.mjs:66  [word]   D1, D2: the qMap a BDL <run> ans
+FAIL  scripts/nba-ratings-source-probe.mjs:141  [word]  "first last" of the BDL player', re: /const
+FAIL  scripts/nba-ratings-source-probe.mjs:174  [ident]  ms); lists: BDL ${c.bdlRows} rows, stats.nba
+FAIL  scripts/nba-ratings-source-probe.mjs:229  [ident]   5, <run>: 4, bdlRows: 100, nbaRows: 5
+FAIL  scripts/nba-ratings-source-probe.mjs:230  [ident]   5, <run>: 0, bdlRows: 0, nbaRows: nul
+FAIL  scripts/nba-ratings-source-probe.mjs:307  [word]  // R3: the client's BDL request, and the ot
+FAIL  scripts/nba-ratings-source-probe.mjs:308  [word]   const bdl = {}
+FAIL  scripts/nba-ratings-source-probe.mjs:310  [route]   await get(`${RELAY}/bdl/nba/v1/season_avera
+FAIL  scripts/nba-ratings-source-probe.mjs:313  [word]   bdl[s] = { status: r.st
+FAIL  scripts/nba-ratings-source-probe.mjs:316  [word]   M.sections.bdl = Object.<run>
+FAIL  scripts/nba-ratings-source-probe.mjs:318  [route]  nt asks for it (GET /bdl/nba/v1/season_avera
+FAIL  scripts/nba-ratings-source-probe.mjs:319  [word]   <run>]) { const b = bdl[s]; log(` season
+FAIL  scripts/nba-ratings-source-probe.mjs:320  [word]  ): ${JSON.stringify(bdl[<run>].<run>)
+FAIL  scripts/nba-ratings-source-probe.mjs:412  [word]   const lists = { bdl: qKeysOf(bdl[<run>].
+FAIL  scripts/nba-ratings-source-probe.mjs:413  [word]   const idx = { bdl: <run>(lists.
+FAIL  scripts/nba-ratings-source-probe.mjs:427  [word]  for (const key of ['bdl', 'nba']) row[key] 
+FAIL  scripts/nba-ratings-source-probe.mjs:432  [word]  players: r.players, bdl: r.bdl, nba: r.nba 
+FAIL  scripts/nba-ratings-source-probe.mjs:434  [word]  for (const key of ['bdl', 'nba']) {
+FAIL  scripts/nba-ratings-source-probe.mjs:435  [word]  log(` ${key === 'bdl' ? 'BDL' : 'stats.n
+FAIL  scripts/nba-ratings-source-probe.mjs:439  [word]  log(` ${key === 'bdl' ? 'BDL season=<run>
+FAIL  scripts/nba-ratings-source-probe.mjs:443  [ident]  ed: perTeam.length, bdlRows: bdl[<run>].rows 
+FAIL  scripts/nba-ratings-source-probe.mjs:452  [word]   process.exitCode = bdl[<run>].rows == null 
+FAIL  src/Scout.fs:24  [word]  te B <run> (BDL within 5%) ->
+FAIL  src/Scout.fs:240  [word]  a (<run> reads BDL; not in /context/da
+coverage: checked 2697 of 2697 tracked files: scanned 1167, not scanned by name 1527 (CLAUDE.md 1, docs/ 134, outbox/ 1392), binary and not read 3, unreadable 0
+not covered: files that are not tracked (untracked and ignored); the content of binary files; for const, ident and word, base64 runs of 40 or more characters; the text a build generates; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)
+verdict: FAIL: 30 hits in 5 files (route 4, word 20, host 1, ident 5)
+exit=1
+
+=== 7. node scripts/mutate-copy-check.mjs --only no-bdl   (the harness under the copy check's seven clauses)
+
+checked 1 of 20 mutate scripts (26 files named scripts/mutate-*, 6 exempt); 66 of 66 mutations caught inside them
+  exempt: mutate-copy-check.mjs: this file: it runs the others, it is not one of them
+  exempt: mutate-drama-backfill.py: needs .relay-src/scripts/drama-backfill.mjs, a checkout of another repo that its verify.yml job makes ("FAIL: no script at ..." when absent); works in a tempfile.TemporaryDirectory by its source
+  exempt: mutate-patent-watch.py: needs .client-src/.github/scripts/patent_watch.py, a checkout of another repo that its verify.yml job makes ("FAIL: no watcher at ..." when absent); works in a tempfile.TemporaryDirectory by its source
+  exempt: mutate-ppubs-probe.py: works in a tempfile.TemporaryDirectory by its source, but it had not finished in 200 s natively nor in 300 s under the python guard, so it is not run here; ppubs-query-probe.yml runs it
+  exempt: mutate-uefa-fit.mjs: works in an os.tmpdir() directory by its source (mkdtemp, removed on exit), but its control and 33 mutants are 34 runs of a check that took 43 s on a runner (run 46071082308) against this check's 180 s timeout, and it takes --only but no --self-test; uefa-fit-mutate.yml runs it
+  exempt: mutate-uefa-replicate.mjs: works in an os.tmpdir() directory by its source (mkdtemp, removed on exit), but its control and 109 mutants are 110 runs of scripts/check-uefa-replicate.mjs (each creating temp git repos) that exceed this check's 180 s timeout (measured run 46226628845: SIGKILL / exit null), and check-uefa-replicate.mjs takes no --self-test; uefa-replicate-run.yml runs it
+COVERAGE: the node guard wraps writeFileSync, appendFileSync, copyFileSync, renameSync, unlinkSync, rmSync, truncateSync (string or Buffer path) on scripts/ itself and under it.
+It does NOT see: the callback forms of those seven (fs.writeFile, fs.appendFile, fs.copyFile, fs.rename, fs.unlink, fs.rm, fs.truncate); fs.promises; write streams (fs.createWriteStream); openSync with a write flag, and the writeSync on its descriptor; mkdirSync, mkdtempSync and rmdirSync of a directory under scripts/; symlinkSync and linkSync into scripts/; chmodSync and utimesSync; a URL path; a path that reaches scripts/ through a symlinked directory; a shell-out. --self-test attempts 20 forms under those statements, each on a fresh fixture, and requires every one to succeed.
+cpSync is in neither list: on Node v22.22.0 (measured 2026-11-05) a file copy into scripts/ is refused only because cpSync calls the wrapped copyFileSync, and a directory copy is not seen; which of the two a Node does is not promised.
+The python guard sees an open for writing, os.rename, os.remove, os.truncate and shutil.rmtree, on scripts/ itself and under it.
+It does NOT see: os.symlink and os.link into scripts/; os.mkdir and os.rmdir of a directory under scripts/; os.chmod and os.utime; an open or a remove relative to a directory descriptor (dir_fd); a path that reaches scripts/ through a symlinked directory; a shell-out. --self-test attempts 10 forms under those statements, each on a fresh fixture, and requires every one to succeed.
+
+PASS  there are scripts to check
+PASS  EVERY scripts/mutate-* FILE IS CHECKED OR EXEMPT WITH A REASON, AND EVERY WORKFLOW RUN LINE NAMES ONE (20 checked + 6 exempt = 26 files; 22 distinct run lines in .github/workflows)
+PASS  no-bdl: runs to the end and every mutation is caught, with $TMPDIR behind a symlink
+PASS  no-bdl: prints the positive control
+PASS  no-bdl: a copy that cannot run stops it (the control is enforced, not only printed)
+PASS  no-bdl: a copy whose self-test never ran stops it too (exit 0 and no output is not a pass)
+PASS  no-bdl: writes nothing under scripts/ that its guard can see (the coverage is printed at the end)
+PASS  no-bdl: wrote somewhere else, so the clause above is not vacuous
+PASS  no-bdl: removes its temporary copy when it ends, whether it passes or stops (nothing is left in $TMPDIR)
+
+9/9 checks passed
+exit=0 elapsed=40s

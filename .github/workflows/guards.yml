@@ -93,6 +93,11 @@ jobs:
       - name: No tracked file carries a known-exposed credential
         run: npm run check:secrets
 
+      # NO-BDL-A. The same step verify.yml runs on source pushes. A markdown file outside docs/ and
+      # CLAUDE.md is read by it, so a README edit that names the provider is a push this workflow sees.
+      - name: No tracked file uses the provider the owner banned (NO-BDL-A)
+        run: npm run check:no-bdl
+
       - name: No workflow installs a credential from a literal
         run: node scripts/check-no-literal-secret-writes.mjs --self-test && node scripts/check-no-literal-secret-writes.mjs
 

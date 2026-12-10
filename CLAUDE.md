@@ -82,6 +82,13 @@ fake-profound endings.
   - The footprint, the order of work across the repositories, the guard that
     fails when the use returns, and the done condition are sections 13 and 14 of
     jubilant-bassoon `docs/CC-CMD-2026-12-09-lineup-edge-quality-signal.md`.
+  - The guard is `scripts/check-no-bdl.mjs` (`npm run check:no-bdl`), adopted
+    2026-12-10 on the owner's order "Delete it, commit the guard". It runs at the
+    door (`.githooks/pre-commit`), in `verify.yml` and in `guards.yml`, and
+    `scripts/mutate-no-bdl.mjs` proves it. It is built here; the client and the
+    relay carry byte-identical copies and run them on themselves. It reads
+    tracked files only and skips `docs/`, `outbox/`, `CLAUDE.md` and `HANDOFF.md`
+    by name, which its own output says.
   - Historical records in `docs/` and `outbox/` stay as recorded. Never write the
     key literal anywhere.
 

@@ -1319,6 +1319,16 @@ jobs:
         if: "!cancelled() && steps.build.outcome == 'success'"
         run: npm run check:secrets
 
+      # NO-BDL-A (owner order 2026-12-09, standing, all repositories; CLAUDE.md names the provider): no
+      # process, item or feature uses it. The use was removed the same day and this is what keeps it
+      # removed. It reads every tracked file except the historical records (docs/, outbox/, CLAUDE.md,
+      # HANDOFF.md) and says so in its own output. It runs here for source pushes, in guards.yml for docs
+      # and markdown pushes, and at the door in .githooks/pre-commit. scripts/mutate-no-bdl.mjs proves it
+      # (66 of 66) and check:mutate-copy runs that with the other harnesses. Read-only: no build, no network.
+      - name: No tracked file uses the provider the owner banned (NO-BDL-A)
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: npm run check:no-bdl
+
       # Importing a module must not run it. Three scripts here did their real
       # work and called process.exit at import time, which silently swallowed a
       # probe on 2026-08-17: the import ran the checker, exited 0, and every line

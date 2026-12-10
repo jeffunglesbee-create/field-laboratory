@@ -126,5 +126,12 @@ npm run --silent check:exit-drains
 # docs/CC-CMD-2026-11-15-hook-runs-the-workflow-guards.md, Design 1, declines to keep. A guard that does
 # not run, or prints no list, refuses the commit: a count that was not read is not a match.
 npm run --silent check:no-launch-pin
+# Added 2026-12-10. NO-BDL-A (owner order 2026-12-09, standing, all repositories; CLAUDE.md names the
+# provider): no process, item or feature uses it. The use was removed the same day; this refuses the
+# commit that brings a token of it back, where verify (source pushes) and guards (docs and markdown
+# pushes) would report it after the commit exists. It reads the tracked files and runs nothing else: no build, no browser, no
+# network, about a second. Every commit, as every line here, with no staged-path condition to get wrong.
+# The historical records (docs/, outbox/, CLAUDE.md) are not read, and its own output says so.
+npm run --silent check:no-bdl
 
 echo "pre-commit: ok"
