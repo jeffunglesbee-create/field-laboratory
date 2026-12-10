@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `81b8b65` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
+| `81b8b65` | 2026-12-10 | [no-bdl-guard-harness-2026-12-10b.txt](no-bdl-guard-harness-2026-12-10b.txt) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
+| `81b8b65` | 2026-12-10 | [no-bdl-guard-runs-2026-12-10b.txt](no-bdl-guard-runs-2026-12-10b.txt) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |
+| `3bcfc6a` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | ci: a guard refuses any tracked file that uses the provider the owner banned (NO-BDL-A) |
+| `3bcfc6a` | 2026-12-10 | [no-bdl-guard-harness-2026-12-10.txt](no-bdl-guard-harness-2026-12-10.txt) | ci: a guard refuses any tracked file that uses the provider the owner banned (NO-BDL-A) |
+| `3bcfc6a` | 2026-12-10 | [no-bdl-guard-runs-2026-12-10.txt](no-bdl-guard-runs-2026-12-10.txt) | ci: a guard refuses any tracked file that uses the provider the owner banned (NO-BDL-A) |
+| `3bcfc6a` | 2026-12-10 | [no-launch-check-real-77-2026-12-10.txt](no-launch-check-real-77-2026-12-10.txt) | ci: a guard refuses any tracked file that uses the provider the owner banned (NO-BDL-A) |
+| `e49a9ac` | 2026-12-09 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-09T21:42 [skip ci] |
 | `bbe6695` | 2026-12-09 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | docs: the laboratory's BDL-out session doc records what 406e3551 said it recorded (Part 5) |
 | `bd181e2` | 2026-12-09 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b7c6f97` | 2026-12-09 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48353950703 |
