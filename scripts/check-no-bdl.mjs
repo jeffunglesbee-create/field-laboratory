@@ -225,7 +225,7 @@ const CASES = [
   ['N14', 'a snippet never carries a key beside the token, whole or cut by the window', () => {
     const a = scanText(`const BDL_API_KEY = '${FAKE_UUID}'; const k = 'x'`)[0]?.snippet || ''
     const b = scanText(`const k = '${FAKE_UUID}'; // BDL`)[0]?.snippet || ''
-    const c = scanText(`const a = process.env.BDL_API_KEY || '${FAKE_UUID.replace(/-/g, '')}'`)[0]?.snippet || ''
+    const c = scanText(`const a = cfg.BDL_API_KEY || '${FAKE_UUID.replace(/-/g, '')}'`)[0]?.snippet || ''
     const d = scanText("x = 'a1b2c3d4'; // BDL")[0]?.snippet || ''
     const e = scanText("x = 'qwertyuiopasdfghjkl'; // BDL")[0]?.snippet || ''
     return [a, b, c, d, e].every((s) => s.includes('BDL') && s.includes('<run>') && !/00000000|1111|2222|3333|4444|a1b2c3d4|qwertyuiop/.test(s))
