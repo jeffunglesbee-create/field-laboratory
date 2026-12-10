@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `ebeb2d3` | 2026-12-10 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-09 [skip ci] |
+| `ebeb2d3` | 2026-12-10 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-09 [skip ci] |
+| `8bf0c62` | 2026-12-10 | [nba-ratings-source-result-2026-12-09.md](nba-ratings-source-result-2026-12-09.md) | docs: Re-read 2 of 2 of the Worker's leaguedashplayerstats read (run 48446601158) |
+| `70124f1` | 2026-12-10 | [nba-ratings-source-20261210T011357Z.json](nba-ratings-source-20261210T011357Z.json) | probe: the NBA ratings sources and the join coverage, run 48446601158 |
+| `70124f1` | 2026-12-10 | [nba-ratings-source-20261210T011357Z.txt](nba-ratings-source-20261210T011357Z.txt) | probe: the NBA ratings sources and the join coverage, run 48446601158 |
+| `b548394` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | docs: record the CI read of the NO-BDL-A guard commits in the laboratory's session doc |
+| `84dab76` | 2026-12-10 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `cda65de` | 2026-12-10 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48442044712 |
 | `0887edf` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | docs: correct two statements in the NO-BDL-A session doc (an unmeasured Worker-version claim, a wrong time) |
 | `81b8b65` | 2026-12-10 | [cc-session-2026-12-09-bdl-out-lab.md](cc-session-2026-12-09-bdl-out-lab.md) | fix: the NO-BDL-A guard's self-test fixture no longer reads as a new absence collapse in a repository that holds the Rule 99 ratchet |

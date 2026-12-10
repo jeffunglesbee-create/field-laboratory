@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `cda65de`
+`live-check` (post-deploy, against the deployed page): **FAILURE** on `cda65de` at "Render the deployed page and assert on it" — 1 of 18 steps did not run behind it — [run 48444473162](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48444473162)
 
 ## Is it published?
 
@@ -23,6 +23,6 @@ which is history by nature. Edits here will be overwritten._
 
 ## Drift sentinel
 
-`ok` on 2026-12-09 — 17 games, 0 malformed (268 runs logged)
+`ok` on 2026-12-09 — 18 games, 0 malformed (269 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
