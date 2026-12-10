@@ -1,0 +1,67 @@
+# ONE-SHOT, 2026-12-10. Delete this file after its result is read and recorded (the script and its mutation proof stay in outbox/ as the record).
+# What it measures: what the Slash Golf vendor answers to the old, revoked key. Owner approval: "yes" on 2026-12-10, to the question of running exactly this once.
+# Spec: jubilant-bassoon outbox/cc-session-2026-12-10-slash-golf-out-client.md, Part 3. The sandbox proxy refuses the vendor host, so a runner makes the two requests.
+#
+# The key is never written down here. The runner reads it at run time from the PUBLIC client history (commit ed8203c4..., the parent of the removal), registers it as a secret mask
+# before first use, and sends it only as a request header. The script records status, a short message and a classification; it aborts if the key reaches the artifact.
+# The evidence commit adds one file under outbox/ and carries no skip directive (it must not suppress the other workflows).
+name: slash-golf-key-check
+
+on:
+  push:
+    paths:
+      - 'outbox/.trigger-slash-golf-key-check'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The check on designed inputs, then broken on purpose
+        run: |
+          node outbox/slash-golf-key-check-2026-12-10.mjs --self-test
+          node outbox/slash-golf-key-check-mutation-2026-12-10.mjs
+
+      - name: Ask the vendor, twice (no key, then the old key)
+        id: check
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          # anonymous fetch of a public repository by full SHA: the checkout's token header is cleared so the lab's token is not sent to another repository
+          git -c http.https://github.com/.extraheader= fetch --depth=1 --no-tags https://github.com/jeffunglesbee-create/jubilant-bassoon.git ed8203c40c2f48cebfbdc75de82d55ad35a29f6e
+          git show FETCH_HEAD:src/legacy/field.js | node outbox/slash-golf-key-check-2026-12-10.mjs --out outbox 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # the shell expands the glob, so an unmatched pathspec cannot abort the add (measured 2026-12-08, run 48092135130); an empty stage fails the step
+          shopt -s nullglob
+          files=(outbox/slash-golf-key-check-2*Z.json)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the check wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: Slash Golf vendor answer to the old key, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the check did not get an HTTP answer to both requests
+        if: steps.check.outcome != 'success'
+        run: |
+          echo "check outcome: ${{ steps.check.outcome }} (exit 1: a request got no HTTP answer; 3: the key line was not found exactly once; 4: the key reached the artifact, nothing written)"
+          exit 1

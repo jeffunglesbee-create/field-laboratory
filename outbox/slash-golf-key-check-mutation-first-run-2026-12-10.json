@@ -1,0 +1,144 @@
+{
+  "spec": "slash-golf-key-check",
+  "rows": [
+    {
+      "id": "Z0",
+      "what": "control: the script as committed",
+      "expected": [],
+      "got": [],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M1",
+      "what": "extractKey accepts several definitions",
+      "expected": [
+        "C3"
+      ],
+      "got": [
+        "C3"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M2",
+      "what": "summarize no longer redacts the key",
+      "expected": [
+        "C19",
+        "C5",
+        "C6"
+      ],
+      "got": [
+        "C19",
+        "C5",
+        "C6"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M3",
+      "what": "assertNoKey never throws",
+      "expected": [
+        "C17",
+        "C20"
+      ],
+      "got": [
+        "C17",
+        "C20"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M4",
+      "what": "the 429 line is removed from classify",
+      "expected": [
+        "C9"
+      ],
+      "got": [
+        "C9"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M5",
+      "what": "the \"not subscribed\" test is replaced by false",
+      "expected": [
+        "C10"
+      ],
+      "got": [
+        "C10"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M6",
+      "what": "the status-0 line is removed from classify",
+      "expected": [
+        "C13"
+      ],
+      "got": [
+        "C13"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M7",
+      "what": "sameAs ignores the message",
+      "expected": [
+        "C16"
+      ],
+      "got": [
+        "C16"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M8",
+      "what": "the header allow-list is opened to every header",
+      "expected": [
+        "C7"
+      ],
+      "got": [
+        "C7"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M9",
+      "what": "buildArtifact's own guard call is removed",
+      "expected": [
+        "C20"
+      ],
+      "got": [
+        "C20"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "M10",
+      "what": "the key pattern needs 200 characters, not 20",
+      "expected": [
+        "C1"
+      ],
+      "got": [
+        "C1"
+      ],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E1",
+      "what": "EQUIVALENT: a comment line extended",
+      "expected": [],
+      "got": [],
+      "verdict": "AS-DECLARED"
+    },
+    {
+      "id": "E2",
+      "what": "EQUIVALENT: Buffer.byteLength(String(t))",
+      "expected": [],
+      "got": [],
+      "verdict": "AS-DECLARED"
+    }
+  ],
+  "anchorsOk": 12,
+  "anchorsNeeded": 12
+}
