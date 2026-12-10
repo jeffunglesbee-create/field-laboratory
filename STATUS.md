@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `cda65de` at "Render the deployed page and assert on it" — 1 of 18 steps did not run behind it — [run 48444473162](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/48444473162)
+`live-check` (post-deploy, against the deployed page): **running** on `ebbb27c`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `cda65de` — newest deployable `81b8b65` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `ebbb27c` — newest deployable `81b8b65` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
