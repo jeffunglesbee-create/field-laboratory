@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `9033128` | 2026-12-10 | [slash-golf-key-check-20261210T232200Z.json](slash-golf-key-check-20261210T232200Z.json) | probe: Slash Golf vendor answer to the old key, run 48671484561 |
+| `8b2e410` | 2026-12-10 | [.trigger-slash-golf-key-check](.trigger-slash-golf-key-check) | probe: one-shot check of the vendor's answer to the old Slash Golf key |
+| `8b2e410` | 2026-12-10 | [slash-golf-key-check-2026-12-10.mjs](slash-golf-key-check-2026-12-10.mjs) | probe: one-shot check of the vendor's answer to the old Slash Golf key |
+| `8b2e410` | 2026-12-10 | [slash-golf-key-check-mutation-2026-12-10.mjs](slash-golf-key-check-mutation-2026-12-10.mjs) | probe: one-shot check of the vendor's answer to the old Slash Golf key |
+| `8b2e410` | 2026-12-10 | [slash-golf-key-check-mutation-first-run-2026-12-10.json](slash-golf-key-check-mutation-first-run-2026-12-10.json) | probe: one-shot check of the vendor's answer to the old Slash Golf key |
+| `7611c55` | 2026-12-10 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d61beb4` | 2026-12-10 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-10 [skip ci] |
 | `d61beb4` | 2026-12-10 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-10 [skip ci] |
 | `b556015` | 2026-12-10 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
