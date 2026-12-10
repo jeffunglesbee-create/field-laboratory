@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7d5b471` | 2026-12-10 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48672582162 |
+| `1b4d4a3` | 2026-12-10 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-10T23:31 [skip ci] |
 | `064f530` | 2026-12-10 | [.trigger-slash-golf-key-check](.trigger-slash-golf-key-check) | docs: the vendor still serves the old Slash Golf key (HTTP 200); one-shot workflow deleted |
 | `064f530` | 2026-12-10 | [cc-session-2026-12-10-slash-golf-key-check-lab.md](cc-session-2026-12-10-slash-golf-key-check-lab.md) | docs: the vendor still serves the old Slash Golf key (HTTP 200); one-shot workflow deleted |
 | `9033128` | 2026-12-10 | [slash-golf-key-check-20261210T232200Z.json](slash-golf-key-check-20261210T232200Z.json) | probe: Slash Golf vendor answer to the old key, run 48671484561 |
