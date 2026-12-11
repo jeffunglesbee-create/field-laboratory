@@ -20,6 +20,13 @@ statuses, the two recompute posts) and requires:
   * a batch in which every game is deferred ends the loop (the relay keeps listing a NULL row, 20 at a time);
   * what already worked is kept: a game is scored, an unsupported sport and an empty reading store 0, and a
     write the relay refused is not stored as a score;
+  * (CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard, field-relay-nba) a soccer reading is held to the game's
+    own final: the key events must rebuild the stored home and away score, or nothing is written, the game stays
+    NULL, the log says [disagree] with both finals, and the run ends non-zero. Both sides are compared, not the
+    total. Serie A, EFL Championship, FA Cup, EFL Cup and EFL Trophy are soccer by exact name (they were stored 0
+    by a substring match: 628 finals, 2026-12-11) and are read under the default slug (the relay refuses
+    eng.league_cup); a converted penalty (ESPN's type text "Penalty - Scored") is a goal, a saved, missed or
+    woodwork-hit one is not;
   * scripts/reset-drama-refused-read.mjs, the one-shot that sets the 10-31 row back to NULL through the relay's
     authenticated /d1/execute, touches nothing unless the row is exactly the stored refusal, ESPN answers for the
     event now and the update changes exactly one row, and checks it by reading the row back.
@@ -79,10 +86,12 @@ STAND_IN_COLO = "IAD"
 STAND_IN_RAY = f"8f0a1b2c3d4e5f60-{STAND_IN_COLO}"
 
 
-def game(n, sport="Bundesliga", event=None, date="2026-10-31"):
+def game(n, sport="Bundesliga", event=None, date="2026-10-31", score=(1, 1)):
+    # The stored final defaults to 1-1: the final the stand-in's SOCCER_OK answer rebuilds. A soccer reading is held
+    # to the game's own final (the tally guard), so a stored 2-2 against that answer would be deferred, not scored.
     ev = str(event if event is not None else 4000000 + n)
     return {"id": f"{sport}_{date}_e{ev}", "sport": sport, "date": date, "home": f"Home{n}", "away": f"Away{n}",
-            "home_score": 2, "away_score": 2, "espn_event_id": ev}
+            "home_score": score[0], "away_score": score[1], "espn_event_id": ev}
 
 
 class Relay:
@@ -95,6 +104,7 @@ class Relay:
         self.fail_write = set(fail_write)
         self.writes = []      # (id, peak, arc, "stored" | "skipped" | "refused")
         self.espn_hits = {}   # event id -> requests
+        self.slugs = {}       # event id -> the league slug it was asked under
         self.recomputes = []  # (path, date)
         self.unknown = []
         self.listings = 0
@@ -133,6 +143,7 @@ class Relay:
             if method == "GET" and m:
                 ev = (query.get("event") or [""])[0]
                 self.espn_hits[ev] = self.espn_hits.get(ev, 0) + 1
+                self.slugs[ev] = m.group(2)
                 if self.espn_hits[ev] > 3 and not self.runaway:
                     self.runaway = f"event {ev} fetched {self.espn_hits[ev]} times"
                 how = self.espn.get(ev, OK)
@@ -142,6 +153,8 @@ class Relay:
                     return 200, "<html>maintenance</html>", "text/html"
                 if isinstance(how, int):
                     return how, f"espn-summary returned {how}", "text/plain"
+                if isinstance(how, dict):
+                    return 200, how, "application/json"
                 if how == EMPTY:
                     return 200, {"plays": []}, "application/json"
                 if how == NOKEYEVENTS:
@@ -357,6 +370,129 @@ def refused_write(t, script):
     code, log = run_script(script, r)
     t.ok("an absent event whose 0 was refused: tried once, deferred, nothing stored", r.espn_hits.get("4502") == 1 and not r.stored(b["id"]) and "the 0 was not stored" in log and code == 1,
          f"hits {r.espn_hits} exit {code}: {log[-300:]}")
+
+
+def soccer_summary(*evts):
+    """A soccer summary the way ESPN serves it, measured 2026-12-11 on 875 games: type.text carries the kind and
+    type.abbreviation is EMPTY. evts: (type text, side "home"|"away", minute). Team ids match SOCCER_OK's header."""
+    return {"header": SOCCER_OK["header"], "keyEvents": [
+        {"type": {"text": text, "abbreviation": ""}, "team": {"id": "10" if side == "home" else "20"},
+         "period": {"number": 1 if minute <= 45 else 2}, "clock": {"displayValue": f"{minute}'"}}
+        for text, side, minute in evts]}
+
+
+EMPTY_SERIES = [52] * 14 + [57, 57, 62, 62, 70]  # the arc of a 0-0 game, the one a missing goal list used to produce
+FIVE = ("Serie A", "EFL Championship", "FA Cup", "EFL Cup", "EFL Trophy")
+
+
+def reading(r, gid):
+    """The one stored (peak, arc as a list), or None."""
+    s = r.stored(gid)
+    if len(s) != 1:
+        return None
+    arc = s[0][2]
+    return s[0][1], (json.loads(arc) if isinstance(arc, str) else arc)
+
+
+@scenario
+def five_competitions(t, script):
+    games = [game(i + 1, sp, event=4600 + i) for i, sp in enumerate(FIVE)]
+    r = Relay(games)
+    code, log = run_script(script, r)
+    for g in games:
+        ev = g["espn_event_id"]
+        t.ok(f"{g['sport']}: scored once, as a measurement", scored(r, g["id"]), str(r.writes))
+        t.ok(f"{g['sport']}: read once, under the default slug", r.espn_hits.get(ev) == 1 and r.slugs.get(ev) == "fifa.world", f"{r.espn_hits} {r.slugs}")
+    t.ok("five competitions: exit 0, nothing deferred", code == 0 and "0 deferred" in log, f"exit {code}: {log[-300:]}")
+    t.ok("five competitions: no route the stand-in (and so the relay) does not serve was asked for", not r.unknown, str(r.unknown))
+    # exact names, not a new substring: a name that merely contains one of them stays unsupported (0 without asking ESPN)
+    others = [game(i + 10, sp, event=4650 + i) for i, sp in enumerate(("Serie B", "Women's FA Cup", "EFL Cup Women", "NHL"))]
+    r = Relay(others)
+    code, log = run_script(script, r)
+    for g in others:
+        t.ok(f"{g['sport']}: not one of the five: stored 0 without asking ESPN", [w[1:] for w in r.stored(g["id"])] == [(0, None, "stored")] and g["espn_event_id"] not in r.espn_hits, f"{r.writes} {r.espn_hits}")
+
+
+@scenario
+def penalty_goals_count(t, script):
+    # A converted penalty is a goal: the same game with its goals typed "Goal" and typed "Penalty - Scored" reads the
+    # same. Read under Bundesliga, which is soccer today, so this isolates the goal filter from the classifier (a
+    # Serie A game before the classifier fix is stored 0 both ways, and "the same" would pass on two zeros).
+    cases = (
+        ("one penalty goal", (1, 0), [("home", 30)]),
+        ("two penalty goals, one each", (1, 1), [("home", 20), ("away", 70)]),
+        ("a penalty goal in stoppage time", (0, 1), [("away", 90)]),
+    )
+    for label, score, goals in cases:
+        a, b = game(1, "Bundesliga", event=4701, score=score), game(2, "Bundesliga", event=4702, score=score)
+        r = Relay([a, b], espn={
+            "4701": soccer_summary(*[("Penalty - Scored", side, m) for side, m in goals]),
+            "4702": soccer_summary(*[("Goal", side, m) for side, m in goals]),
+        })
+        code, log = run_script(script, r)
+        ra, rb = reading(r, a["id"]), reading(r, b["id"])
+        t.ok(f"{label}: scored for real, and the same as the game typed Goal", ra is not None and ra[0] > 0 and ra == rb, f"{ra} {rb} {log[-300:]}")
+        t.ok(f"{label}: not the 0-0 arc", ra is not None and ra[1] != EMPTY_SERIES, str(ra))
+        t.ok(f"{label}: exit 0, nothing deferred", code == 0 and "0 deferred" in log and "[disagree]" not in log, f"exit {code}: {log[-300:]}")
+    # only a converted penalty is a goal
+    g, c = game(3, "Bundesliga", event=4703, score=(1, 0)), game(4, "Bundesliga", event=4704, score=(1, 0))
+    r = Relay([g, c], espn={
+        "4703": soccer_summary(("Goal", "home", 30), ("Penalty - Saved", "away", 60), ("Penalty - Missed", "home", 75), ("Penalty - Hit Woodwork", "away", 80)),
+        "4704": soccer_summary(("Goal", "home", 30)),
+    })
+    code, log = run_script(script, r)
+    t.ok("a saved, a missed and a woodwork-hit penalty are not goals", reading(r, g["id"]) is not None and reading(r, g["id"])[0] > 0 and reading(r, g["id"]) == reading(r, c["id"]), f"{reading(r, g['id'])} {reading(r, c['id'])} {log[-300:]}")
+    t.ok("those games: exit 0, nothing deferred", code == 0 and "[disagree]" not in log, f"exit {code}: {log[-300:]}")
+
+
+@scenario
+def tally_guard(t, script):
+    for sport in ("Serie A", "Bundesliga"):
+        tag = f"{sport}, key events rebuild 0-0 and the stored final is 1-0"
+        bad, good = game(1, sport, event=4801, score=(1, 0)), game(2, sport, event=4802)
+        r = Relay([bad, good], espn={"4801": NOKEYEVENTS})
+        code, log = run_script(script, r)
+        t.ok(f"{tag}: nothing written, the row stays NULL", not any(w[0] == bad["id"] for w in r.writes) and r.rows[bad["id"]]["drama_peak"] is None, str(r.writes))
+        t.ok(f"{tag}: the log says [disagree] and names both finals and the event", "[disagree]" in log and "rebuild 0-0" in log and "stored final is 1-0" in log and "4801" in log, log[-500:])
+        t.ok(f"{tag}: deferred once, fetched once, the rest of the batch scored, the run ends non-zero",
+             log.count("[deferred]") == 1 and r.espn_hits.get("4801") == 1 and scored(r, good["id"]) and code == 1, f"exit {code} {r.espn_hits} {log[-300:]}")
+    # a true 0-0 is still a 0-0: the empty series is the right reading of it
+    z = game(1, "Serie A", event=4811, score=(0, 0))
+    r = Relay([z], espn={"4811": NOKEYEVENTS})
+    code, log = run_script(script, r)
+    t.ok("a stored 0-0 against no key events is scored, with the 0-0 arc", reading(r, z["id"]) == (70, EMPTY_SERIES) and code == 0 and "[disagree]" not in log, f"{reading(r, z['id'])} exit {code}: {log[-300:]}")
+    # both sides, not the total: two home goals against a stored 0-2
+    s = game(1, "EFL Cup", event=4821, score=(0, 2))
+    r = Relay([s], espn={"4821": soccer_summary(("Goal", "home", 20), ("Goal", "home", 60))})
+    code, log = run_script(script, r)
+    t.ok("same total, other split (2-0 rebuilt, 0-2 stored): nothing written", not r.writes and "[disagree]" in log and "rebuild 2-0" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    # ... and the home side agreeing is not enough: one home goal rebuilt against a stored 1-1
+    h = game(1, "EFL Trophy", event=4822, score=(1, 1))
+    r = Relay([h], espn={"4822": soccer_summary(("Goal", "home", 30))})
+    code, log = run_script(script, r)
+    t.ok("home side equal, away side not (1-0 rebuilt, 1-1 stored): nothing written", not r.writes and "[disagree]" in log and "rebuild 1-0" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    # a stored final that cannot be read is not a final to compare with
+    u = game(1, "Serie A", event=4831)
+    u["away_score"] = None
+    r = Relay([u])
+    code, log = run_script(script, r)
+    t.ok("a stored final with no away score: nothing written, deferred", not r.writes and "[deferred]" in log and "not readable" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    # the row stays NULL and is retried: once the final agrees, the next run scores it
+    n = game(1, "Serie A", event=4841, score=(2, 2))
+    r = Relay([n])
+    run_script(script, r)
+    t.ok("run 1 (rebuilt 1-1, stored 2-2): the row is still NULL", r.rows[n["id"]]["drama_peak"] is None and not r.writes, str(r.writes))
+    r.rows[n["id"]]["home_score"], r.rows[n["id"]]["away_score"] = 1, 1
+    code, log = run_script(script, r)
+    t.ok("run 2 (stored 1-1): scored for real, exit 0", scored(r, n["id"]) and code == 0, f"exit {code}: {log[-300:]}")
+    # a batch in which every game disagrees ends the loop, like one in which every read failed
+    games = [game(i, "Serie A", event=4900 + i, score=(3, 3)) for i in range(1, 26)]
+    r = Relay(games)
+    code, log = run_script(script, r)
+    t.ok("25 games that disagree: nothing written", not r.writes, str(r.writes[:3]))
+    t.ok("25 games that disagree: the loop ends in a few listings, 20 fetched once each, the other 5 not at all",
+         r.listings <= 3 and sum(r.espn_hits.values()) == 20 and all(v == 1 for v in r.espn_hits.values()), f"{r.listings} listings {r.espn_hits}")
+    t.ok("25 games that disagree: ends non-zero and says why", code == 1 and "all deferred" in log, f"exit {code}: {log[-300:]}")
 
 
 def refusal_row():

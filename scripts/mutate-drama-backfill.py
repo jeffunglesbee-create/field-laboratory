@@ -70,6 +70,41 @@ MUTATIONS = [
      ["refused_read", "absent_event"], "the line cannot say whether the relay reached ESPN and ESPN refused"),
     ("D20 the data centre is dropped from the line", "ray === null ? 'unknown' : ray.split('-').pop()", "'unknown'",
      ["refused_read", "absent_event"], "the line cannot say which Cloudflare data centre served the refusal"),
+    # CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard (field-relay-nba): the goal filter, the five names, the tally guard
+    ("D21 the goal filter drops a converted penalty again", " || abbr === 'g' || txt === 'penalty - scored';", " || abbr === 'g';",
+     ["penalty_goals_count"], "every game with a converted penalty reads short: a 0-0 series for a one-goal game, or a deferral that never clears"),
+    ("D22 every penalty-typed event counts as a goal", "txt === 'penalty - scored';", "txt.includes('penalty');",
+     ["penalty_goals_count"], "a saved, missed or woodwork-hit penalty is scored as a goal"),
+    ("D23 the guard compares the total, not both sides", "if (last.homeScore !== sh || last.awayScore !== sa) {", "if (last.homeScore + last.awayScore !== sh + sa) {",
+     ["tally_guard"], "goals credited to the wrong team are scored as the game"),
+    ("D24 the guard compares only the home side", "if (last.homeScore !== sh || last.awayScore !== sa) {", "if (last.homeScore !== sh) {",
+     ["tally_guard"], "a wrong away tally is scored as the game"),
+    ("D25 the guard compares only the away side", "if (last.homeScore !== sh || last.awayScore !== sa) {", "if (last.awayScore !== sa) {",
+     ["tally_guard"], "a wrong home tally is scored as the game"),
+    ("D26 the guard is not called", "          assertTallyMatches(states, game);\n", "",
+     ["tally_guard"], "a reading that does not rebuild the game's own final is stored as its score"),
+    ("D27 a disagreement is stored as the absent 0", "if (err instanceof EspnStatusError && ESPN_EVENT_ABSENT.has(err.status)) {", "if ((err instanceof EspnStatusError && ESPN_EVENT_ABSENT.has(err.status)) || err instanceof TallyMismatchError) {",
+     ["tally_guard"], "a disagreement becomes a permanent 0 behind the IS NULL guard"),
+    ("D28 an unreadable stored final is not told apart", "if (!Number.isInteger(sh) || !Number.isInteger(sa)) {", "if (false) {",
+     ["tally_guard"], "a game with no away score is reported as a tally disagreement of the wrong kind"),
+    ("D29 the disagreement line is the generic error line", "'disagree' : 'error'", "'error' : 'error'",
+     ["tally_guard"], "the log cannot be searched for the games the guard held back"),
+    ("D30 Serie A is no longer soccer", "s === 'serie a' || ", "",
+     ["five_competitions"], "140 Serie A finals are stored 0 again"),
+    ("D31 EFL Championship is no longer soccer", "s === 'efl championship' || ", "",
+     ["five_competitions"], "240 EFL Championship finals are stored 0 again"),
+    ("D32 FA Cup is no longer soccer", "s === 'fa cup' || ", "",
+     ["five_competitions"], "60 FA Cup finals are stored 0 again"),
+    ("D33 EFL Cup is no longer soccer", "s === 'efl cup' || ", "",
+     ["five_competitions"], "81 EFL Cup finals are stored 0 again"),
+    ("D34 EFL Trophy is no longer soccer", "s === 'efl trophy' ||\n", "\n",
+     ["five_competitions"], "107 EFL Trophy finals are stored 0 again"),
+    ("D35 FA Cup is matched as a substring", "s === 'fa cup'", "s.includes('fa cup')",
+     ["five_competitions"], "the women's FA Cup and any name holding it is scored as the men's"),
+    ("D36 EFL Cup is matched as a substring", "s === 'efl cup'", "s.includes('efl cup')",
+     ["five_competitions"], "a name holding \"efl cup\" is scored as the EFL Cup"),
+    ("D37 EFL Cup is read under its own slug, which the relay refuses", "  if (s === 'epl') return 'eng.1';\n", "  if (s === 'epl') return 'eng.1';\n  if (s === 'efl cup') return 'eng.league_cup';\n",
+     ["five_competitions"], "81 EFL Cup finals answer 403 espn-summary-path-not-whitelisted and are deferred for good"),
 ]
 
 # (name, anchor, replacement, what going unnoticed would mean)
@@ -171,7 +206,9 @@ def main():
         caught += 1 if red else 0
     print(f"\n{caught} of {len(jobs)} mutations caught ({len(MUTATIONS)} of the backfill, {len(RESET_MUTATIONS)} of the reset).")
     print("COVERAGE: which failures are stored and which are retried, the loop's end, the error count, each reader's status,")
-    print("and the two writes. It does NOT cover the AFL reader (it fetches ESPN directly), the FIFA-ranking lookup,")
+    print("the two writes, the soccer goal filter (a converted penalty counts, a saved or missed one does not), the five exact")
+    print("competition names and their slug, and the tally guard (both sides, the unreadable final, the log line, the loop's end).")
+    print("It does NOT cover the AFL reader (it fetches ESPN directly), the FIFA-ranking lookup,")
     print("or the recompute posts' headers.")
     return 0 if caught == len(jobs) else 1
 
