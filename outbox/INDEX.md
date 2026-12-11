@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `39c4f40` | 2026-12-11 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48856062035 |
+| `020c14b` | 2026-12-11 | [cc-session-2026-12-11-drama-backfill-retry-window-lab.md](cc-session-2026-12-11-drama-backfill-retry-window-lab.md) | verify: drama backfill check holds the soccer retry window (D3), 17 new mutants |
 | `4c0217d` | 2026-12-11 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-11 [skip ci] |
 | `4c0217d` | 2026-12-11 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-11 [skip ci] |
 | `4c0217d` | 2026-12-11 | [sport-vocabulary-2026-12-11T16-41-58-306Z.json](sport-vocabulary-2026-12-11T16-41-58-306Z.json) | drift-sentinel: ok on 2026-12-11 [skip ci] |
