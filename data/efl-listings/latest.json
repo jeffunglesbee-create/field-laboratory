@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-11T02:07:05.455Z",
+ "capturedAt": "2026-12-11T03:41:55.523Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -1447,6 +1447,16 @@
      "title": "Best of Morning Footy",
      "episode": "Best of Morning Footy",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T16:00:00.000Z",
+     "stop": "2026-12-11T18:00:00.000Z",
+     "title": "Attacking Third",
+     "episode": "Attacking Third",
+     "desc": "A studio show dedicated exclusively to comprehensive coverage of the top domestic and international women's soccer compe",
      "competition": null,
      "home": null,
      "away": null
