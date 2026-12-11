@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3981113` | 2026-12-11 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48800405343 |
+| `7a24210` | 2026-12-11 | [cc-session-2026-12-11-drama-backfill-tally-guard-lab.md](cc-session-2026-12-11-drama-backfill-tally-guard-lab.md) | ci: drama-backfill check holds the soccer tally guard, penalty goals and five competitions |
 | `211904b` | 2026-12-11 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-11 [skip ci] |
 | `211904b` | 2026-12-11 | [sport-vocabulary-2026-12-11T05-41-00-018Z.json](sport-vocabulary-2026-12-11T05-41-00-018Z.json) | drift-sentinel: ok on 2026-12-11 [skip ci] |
 | `3d77a07` | 2026-12-11 | [cc-session-2026-12-11-upgrade-proposals-tested.md](cc-session-2026-12-11-upgrade-proposals-tested.md) | docs: test the four proposed Part B upgrades; Serie A and four competitions are NotScored by a classifier string match |
