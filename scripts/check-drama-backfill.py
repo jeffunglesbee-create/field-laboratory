@@ -27,6 +27,12 @@ statuses, the two recompute posts) and requires:
     by a substring match: 628 finals, 2026-12-11) and are read under the default slug (the relay refuses
     eng.league_cup); a converted penalty (ESPN's type text "Penalty - Scored") is a goal, a saved, missed or
     woodwork-hit one is not;
+  * (same CC-CMD, D3, owner ruling 2026-12-11: "bounded retry, 7 days") a soccer game that is still NULL and was played
+    more than 7 days before the run is not read again: nothing is written (no 0 either: that mark is write-once and
+    would forfeit the game), it stays NULL, the log says [stale], it does not fail the run and it does not trigger a
+    recompute; a game exactly 7 days old is still read. Other sports are not bound, and a soccer row with no ESPN event
+    id still stores its 0. A batch of only stale rows ends the loop (rows behind the relay's 20-row window are not
+    reached: the known limit, with its trigger in the CC-CMD);
   * scripts/reset-drama-refused-read.mjs, the one-shot that sets the 10-31 row back to NULL through the relay's
     authenticated /d1/execute, touches nothing unless the row is exactly the stored refusal, ESPN answers for the
     event now and the update changes exactly one row, and checks it by reading the row back.
@@ -221,8 +227,11 @@ def handler_for(relay):
     return H
 
 
-def run_script(script, relay, timeout=120, secret="stand-in"):
-    """One run of the script against `relay`. -> (exit code, stdout + stderr)."""
+DEFAULT_TODAY = "2026-11-01"  # one day after the default fixture date, so a default soccer row is inside the retry window
+
+
+def run_script(script, relay, timeout=120, secret="stand-in", today=DEFAULT_TODAY):
+    """One run of the script against `relay`, on the day `today` (its DRAMA_BACKFILL_TODAY). -> (exit code, stdout + stderr)."""
     srv = ThreadingHTTPServer(("127.0.0.1", 0), handler_for(relay))
     threading.Thread(target=srv.serve_forever, daemon=True).start()
     root = pathlib.Path(script).resolve().parent.parent
@@ -230,6 +239,8 @@ def run_script(script, relay, timeout=120, secret="stand-in"):
            "RELAY_BASE": f"http://127.0.0.1:{srv.server_address[1]}"}
     if secret is not None:
         env["RELAY_SHARED_SECRET"] = secret
+    if today is not None:
+        env["DRAMA_BACKFILL_TODAY"] = today
     try:
         p = subprocess.Popen(["node", str(pathlib.Path(script).resolve())], cwd=root, env=env,
                              stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
@@ -493,6 +504,69 @@ def tally_guard(t, script):
     t.ok("25 games that disagree: the loop ends in a few listings, 20 fetched once each, the other 5 not at all",
          r.listings <= 3 and sum(r.espn_hits.values()) == 20 and all(v == 1 for v in r.espn_hits.values()), f"{r.listings} listings {r.espn_hits}")
     t.ok("25 games that disagree: ends non-zero and says why", code == 1 and "all deferred" in log, f"exit {code}: {log[-300:]}")
+
+
+@scenario
+def soccer_retry_window(t, script):
+    today = "2027-03-01"   # far from any day this check is run on, so a script that reads the real clock is wrong
+    d7, d8, d30 = "2027-02-22", "2027-02-21", "2027-01-30"
+    # a soccer game older than 7 days is not read, not written (no 0), does not fail the run, and is named
+    old, edge, fresh = game(1, "Serie A", event=5101, date=d8), game(2, "Bundesliga", event=5102, date=d7), game(3, "EFL Cup", event=5103, date=today)
+    r = Relay([fresh, edge, old])
+    code, log = run_script(script, r, today=today)
+    t.ok("8 days old: not read, nothing written, the row stays NULL",
+         "5101" not in r.espn_hits and not any(w[0] == old["id"] for w in r.writes) and r.rows[old["id"]]["drama_peak"] is None, f"{r.espn_hits} {r.writes[:3]}")
+    t.ok("8 days old: the [stale] line names the game, its event and the 7 days",
+         any("[stale]" in ln and old["home"] in ln and "5101" in ln and "older than 7 days" in ln for ln in log.splitlines()), log[-500:])
+    t.ok("7 days old: still read and scored", r.espn_hits.get("5102") == 1 and scored(r, edge["id"]), f"{r.espn_hits} {r.writes}")
+    t.ok("today: read and scored", scored(r, fresh["id"]), str(r.writes))
+    t.ok("a stale row is not a failure: exit 0, counted as deferred and said to be older than 7 days in the Done line",
+         code == 0 and "1 deferred (1 older than 7 days, not read)" in log and "[error]" not in log and "[deferred]" not in log, f"exit {code}: {log[-300:]}")
+    t.ok("a stale row's date triggers no recompute", ("/analytics/night-stars/recompute", d8) not in r.recomputes and ("/analytics/jinx/recompute", d8) not in r.recomputes, str(r.recomputes))
+    # all five competitions added on 2026-12-11 and a 30-day-old game are bound the same way
+    olds = [game(i + 1, sp, event=5200 + i, date=d30) for i, sp in enumerate(FIVE)]
+    r = Relay(olds)
+    code, log = run_script(script, r, today=today)
+    t.ok("30 days old, the five competitions: none read, none written", not r.espn_hits and not r.writes, f"{r.espn_hits} {r.writes}")
+    t.ok("30 days old, the five competitions: five [stale] lines, exit 0", log.count("[stale]") == 5 and code == 0, f"exit {code}: {log[-300:]}")
+    # inside the window a disagreement is still deferred and retried: the bound does not turn the guard off
+    d = game(1, "Serie A", event=5301, date=d7, score=(2, 2))
+    r = Relay([d])
+    code, log = run_script(script, r, today=today)
+    t.ok("7 days old and the tally disagrees: read once, [disagree], nothing written, exit 1",
+         r.espn_hits.get("5301") == 1 and "[disagree]" in log and not r.writes and code == 1, f"exit {code} {r.espn_hits}: {log[-300:]}")
+    # nothing was written for the stale row, so the same row is scored on a day when it is inside the window
+    s = game(1, "Serie A", event=5401, date=d8)
+    r = Relay([s])
+    run_script(script, r, today=today)
+    t.ok("stale on 03-01: the row is still NULL, no write of any kind", r.rows[s["id"]]["drama_peak"] is None and not r.writes, str(r.writes))
+    code, log = run_script(script, r, today="2027-02-28")
+    t.ok("the same row on 02-28 (7 days old): scored for real", scored(r, s["id"]) and code == 0, f"exit {code}: {log[-300:]}")
+    # other sports are not bound, and a soccer row with no event id still stores its 0
+    mlb, nhl = game(1, "MLB", event=5501, date=d30), game(2, "NHL", event=5502, date=d30)
+    noev = game(3, "Serie A", event=5503, date=d30)
+    noev["espn_event_id"] = None
+    r = Relay([mlb, nhl, noev])
+    code, log = run_script(script, r, today=today)
+    t.ok("a 30-day-old MLB game is scored", scored(r, mlb["id"]), f"{r.espn_hits} {r.writes}")
+    t.ok("a 30-day-old game of an unsupported sport stores its 0 as before", [w[1:] for w in r.stored(nhl["id"])] == [(0, None, "stored")], str(r.writes))
+    t.ok("a 30-day-old soccer row with no event id stores its 0 as before", [w[1:] for w in r.stored(noev["id"])] == [(0, None, "stored")], str(r.writes))
+    t.ok("those three: exit 0, nothing stale", code == 0 and "[stale]" not in log, f"exit {code}: {log[-300:]}")
+    # a batch of only stale rows ends the loop: the rows behind the relay's 20-row window are not reached this run
+    stale = [game(i, "Serie A", event=5600 + i, date=d30) for i in range(1, 26)]
+    behind = game(99, "MLB", event=5699, date="2026-12-01")
+    r = Relay(stale + [behind])
+    code, log = run_script(script, r, today=today)
+    t.ok("25 stale rows: nothing read, nothing written", not r.espn_hits and not r.writes, f"{len(r.espn_hits)} events read, {len(r.writes)} writes: {r.writes[:2]}")
+    t.ok("25 stale rows: the loop ends in a few listings, exits 0, and the Batch line says 20 of the 20 are older than 7 days",
+         r.listings <= 3 and code == 0 and any(ln.startswith("Batch") and "all deferred" in ln and "20 older than 7 days: not read, not retried" in ln for ln in log.splitlines()),
+         f"{r.listings} listings exit {code}: {log[-300:]}")
+    t.ok("25 stale rows: the row behind the 20-row window is not reached (the known limit)", r.rows[behind["id"]]["drama_peak"] is None, f"{len(r.writes)} writes")
+    # the clock the run uses is the one it is given, and a clock that is not a date stops the run before it lists anything
+    r = Relay([game(1, "Serie A", event=5701, date=d8)])
+    code, log = run_script(script, r, today="not-a-date")
+    t.ok("a clock that is not a date: the run stops before listing, nothing read or written, exit non-zero",
+         code != 0 and r.listings == 0 and not r.espn_hits and not r.writes and "DRAMA_BACKFILL_TODAY" in log, f"exit {code} {r.listings}: {log[-300:]}")
 
 
 def refusal_row():
