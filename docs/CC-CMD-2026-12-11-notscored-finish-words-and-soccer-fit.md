@@ -120,6 +120,22 @@ One command on whether the existing scorer could read such a game: the relay rou
 
 **What this does to Part B.** For these five competitions the fix is to score them with the real scorer, not to estimate them ("no fallbacks, only fixes"). If the owner takes that route, Part B has no soccer population left to fit, and the finish words (Part C) cover the rest. That is a change to a producer whose writes are final (`drama_peak` is write-once), in field-relay-nba, so it is its own CC-CMD there (Rule 87.4, Rule 70), with a keyEvents probe first, and it needs the owner's go: it extends what the relay computes. It is not written yet. Until the owner rules, Part B stays as specified above and nothing in it is built.
 
+## Addendum 2026-12-11 (after the relay probe): the relay CC-CMD exists and its keyEvents probe has been read (BUILD-ON-A: added here, not filed again)
+
+This supersedes the sentence above, "It is not written yet." The owner chose "File the CC-CMD and run the probe", and kept "B + C" as filed. Read from field-relay-nba on `main`: `docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md` (the five names; the goal filter; a tally guard), `docs/CC-CMD-2026-12-11-empty-series-scores-in-scored-soccer.md` (the 34 scored rows whose arc is a 0-0 series), session doc `outbox/cc-session-2026-12-11-soccer-keyevents-coverage.md`. Probe run 48715527315, `outbox/soccer-keyevents-coverage-20261211T044458Z.json` in that repository, read 2026-12-11.
+
+What it says about the 628 (all five competitions, the whole population, 628 of 628 read, 0 failed):
+
+- ESPN's summary for each of them carries the goals: its `scoringPlay` count equals the stored total in 875 of 875 rows read across all arms. Under the backfill's own default slug (`fifa.world`) **531 of the 628 rebuild the stored final exactly** from the key events, with the backfill's own functions.
+- The other 97 do not, and every one is short by exactly its `Penalty - Scored` count: the backfill's goal filter does not count that type. A game whose every goal was a converted penalty rebuilds as a 0-0 (7 of the 628).
+- So these finals are not unscoreable. They are unscored by a name match (`classifySport`) and, once scored, would be mis-scored by the goal filter unless it is fixed too. Both are the relay CC-CMD's Task 2, which waits on the owner (D1 to D4 there). Nothing in D1 was written or reset; the 628 stay NotScored by the owner's choice.
+
+What this does to Part B, stated and not decided:
+
+- A relay fix writes only rows that are still NULL. The 628 are stored 0, not NULL, and the owner kept them. So Part B's soccer population remains the **closed set of those 628 finals from before the fix**, and later soccer finals of these competitions will arrive scored. Part B as specified (a 10th-to-90th percentile interval by final margin, fitted on scored soccer) is not changed by this.
+- The fitted sample (scored soccer, n 492 / 772 / 805 by margin 0, 1, 2+) was produced by the same filter. 15 of a 74-row sample of scored soccer rows reconstruct short by `Penalty - Scored` (a sample rate, no interval; whether their stored arcs were computed from the short tally is not yet established: relay CC-CMD 2, Task 1b). If it is established, the fit's percentiles carry that defect, and Task 2 of this CC-CMD (the fit) should wait for it. Not decided here: the owner's call.
+- That ESPN can rebuild these finals is a fact about the data, not an instruction: a value computed on read from key events is a different thing from an estimate, and the `'326` question (Rule 45) applies to it as to any number. Not assessed.
+
 ## Not in scope
 
 The relay serving `went_to_ot` for football, Serie A, EFL and the cups (the word "overtime" is therefore unavailable for them; a relay CC-CMD is the owner's call, and the finish words above do not need it); any relay change; MLB, WNBA, golf and CFL (not in the ruling); the 20 `PGA Tour` rows that carry scores (not examined); a pre-game or live value of any kind; the card face and the arc poster (held); any legal assessment of the `'326` question (Rule 45).
