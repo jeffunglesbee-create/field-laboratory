@@ -1,17 +1,10 @@
 {
- "capturedAt": "2026-12-09T23:45:15.960Z",
+ "capturedAt": "2026-12-11T02:07:05.455Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 52,
+   "declaredTotal": 51,
    "events": [
-    {
-     "title": "Leicester City vs. Sheffield Wednesday",
-     "home": "Leicester City",
-     "away": "Sheffield Wednesday",
-     "streamStart": "2026-12-10T19:20:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Bolton Wanderers vs. Wrexham",
      "home": "Bolton Wanderers",
@@ -41,6 +34,20 @@
      "upcoming": true
     },
     {
+     "title": "Charlton Athletic vs. Swansea City",
+     "home": "Charlton Athletic",
+     "away": "Swansea City",
+     "streamStart": "2026-12-12T14:15:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wolves vs. Millwall",
+     "home": "Wolves",
+     "away": "Millwall",
+     "streamStart": "2026-12-12T14:15:00.000Z",
+     "upcoming": true
+    },
+    {
      "title": "West Ham United vs. Bristol City",
      "home": "West Ham United",
      "away": "Bristol City",
@@ -58,20 +65,6 @@
      "title": "Cardiff City vs. Southampton",
      "home": "Cardiff City",
      "away": "Southampton",
-     "streamStart": "2026-12-12T14:15:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Charlton Athletic vs. Swansea City",
-     "home": "Charlton Athletic",
-     "away": "Swansea City",
-     "streamStart": "2026-12-12T14:15:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wolves vs. Millwall",
-     "home": "Wolves",
-     "away": "Millwall",
      "streamStart": "2026-12-12T14:15:00.000Z",
      "upcoming": true
     },
@@ -130,34 +123,19 @@
      "away": "Preston North End",
      "streamStart": "2026-12-19T11:50:00.000Z",
      "upcoming": true
+    },
+    {
+     "title": "Norwich City vs. Wolves",
+     "home": "Norwich City",
+     "away": "Wolves",
+     "streamStart": "2026-12-19T14:00:00.000Z",
+     "upcoming": true
     }
    ]
   },
   "wst": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 9,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Lincoln City",
-     "away": "Stoke City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 9,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "Southampton",
-     "away": "Burnley",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 11,
@@ -196,6 +174,17 @@
      "day": 12,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Cardiff City",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Sheffield United",
      "away": "Burnley",
      "services": [
@@ -218,32 +207,23 @@
      "day": 12,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Millwall",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 12,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Cardiff City",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 12,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "Charlton Athletic",
      "away": "Swansea City",
      "services": [
       "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Millwall",
+     "services": [
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -295,8 +275,8 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Burnley",
-     "away": "Stoke City",
+     "home": "Norwich City",
+     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -306,8 +286,8 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Middlesbrough",
-     "away": "Portsmouth",
+     "home": "Wrexham AFC",
+     "away": "Queens Park Rangers",
      "services": [
       "Paramount+"
      ]
@@ -328,8 +308,8 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Norwich City",
-     "away": "Wolverhampton Wanderers",
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
      "services": [
       "Paramount+"
      ]
@@ -339,8 +319,8 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wrexham AFC",
-     "away": "Queens Park Rangers",
+     "home": "Burnley",
+     "away": "Stoke City",
      "services": [
       "Paramount+"
      ]
@@ -372,17 +352,6 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Charlton Athletic",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "West Ham United",
      "away": "Norwich City",
      "services": [
@@ -394,8 +363,19 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Swansea City",
+     "home": "Stoke City",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
      "services": [
       "Paramount+"
      ]
@@ -416,8 +396,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Stoke City",
-     "away": "Wrexham AFC",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
      "services": [
       "Paramount+"
      ]
@@ -449,8 +429,8 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -471,8 +451,8 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
      "services": [
       "Paramount+"
      ]
@@ -531,41 +511,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
-      "TRENDING NEWS",
-      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
-      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
-      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
-      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
-      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
-      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
-      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
-      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
-      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
-      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
-      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
-      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
-      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
-      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
-      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
-      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -658,37 +604,7 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS",
-      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
-      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
-      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
-      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
-      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
-      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
-      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
-      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
-      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "Kylian Mbappe needed two goals at the Emirates to pass the mark Lionel Messi set at 77 Champions League goals before turning 28, and he found them in the first half.",
-      "The Al-Nassr forward is approaching a Manchester United benchmark that once seemed firmly tied to his years at Old Trafford, despite spending considerably less time in Saudi Arabia.",
-      "With the Riyadh side looking to maintain its strong run of results, Ange Postecoglou has been handed a selection headache that could affect his plans for the upcoming clash against Al-Shabab.",
-      "Virgil van Dijk was left out of the matchday squad for the Champions League clash with Porto, with reports pointing to load management rather than an injury.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -774,37 +690,7 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS",
-      "Lionel Messi’s Inter Miami learn Leagues Cup 2027 opponents, set for three first-time matchups",
-      "Kylian Mbappe breaks Lionel Messi’s Champions League scoring record with brace vs Arsenal",
-      "Cristiano Ronaldo set to match 20-year Manchester United legacy record in less than four seasons at Al-Nassr in Saudi Pro League",
-      "Cristiano Ronaldo hit by bad news before next Saudi Pro League fixture vs Al-Shabab with Al-Nassr forced into defensive change",
-      "Kylian Mbappe falls behind as Erling Haaland rewrites UEFA Champions League history with surprising record against La Liga teams since 2021",
-      "Why is Virgil van Dijk not playing for Liverpool vs Porto in 2026-27 UEFA Champions League?",
-      "Good news for Lionel Messi as Rodrigo De Paul reportedly won’t leave Inter Miami next season",
-      "Why is Vinicus Junior not starting for Real Madrid against Arsenal in 2026-27 UEFA Champions League?",
-      "Dortmund vs Inter Milan: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "Liverpool vs Porto: Confirmed lineups for the 2026-27 UEFA Champions League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "Inter Miami will play all three Phase One matches at Nu Stadium in a span of just over a week, with the Leagues Cup 2027 final set for Sept. 5.",
-      "Kylian Mbappe needed two goals at the Emirates to pass the mark Lionel Messi set at 77 Champions League goals before turning 28, and he found them in the first half.",
-      "The Al-Nassr forward is approaching a Manchester United benchmark that once seemed firmly tied to his years at Old Trafford, despite spending considerably less time in Saudi Arabia.",
-      "With the Riyadh side looking to maintain its strong run of results, Ange Postecoglou has been handed a selection headache that could affect his plans for the upcoming clash against Al-Shabab.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -813,34 +699,6 @@
    "ok": true,
    "days": 8,
    "events": [
-    {
-     "date": "Wednesday, December 9, 2026",
-     "home": "Lincoln City",
-     "away": "Stoke City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Wednesday, December 9, 2026",
-     "home": "Derby County",
-     "away": "Bristol City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Wednesday, December 9, 2026",
-     "home": "Preston North End",
-     "away": "Portsmouth",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Wednesday, December 9, 2026",
-     "home": "Southampton",
-     "away": "Burnley",
-     "time": null,
-     "tv": null
-    },
     {
      "date": "Friday, December 11, 2026",
      "home": "Bolton Wanderers",
@@ -924,111 +782,19 @@
      "away": "Norwich City",
      "time": "9:00 am",
      "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, December 18, 2026",
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United",
+     "time": "3:00 pm",
+     "tv": "Paramount+"
     }
    ]
   },
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-09T22:00:00Z",
-     "stop": "2026-12-10T00:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T00:00:00Z",
-     "stop": "2026-12-10T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T01:00:00Z",
-     "stop": "2026-12-10T02:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T02:00:00Z",
-     "stop": "2026-12-10T04:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T04:00:00Z",
-     "stop": "2026-12-10T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T05:00:00Z",
-     "stop": "2026-12-10T06:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T06:00:00Z",
-     "stop": "2026-12-10T08:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T08:00:00Z",
-     "stop": "2026-12-10T09:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T09:00:00Z",
-     "stop": "2026-12-10T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T10:00:00Z",
-     "stop": "2026-12-10T11:00:00Z",
-     "title": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T11:00:00Z",
-     "stop": "2026-12-10T13:00:00Z",
-     "title": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-10T13:00:00Z",
      "stop": "2026-12-10T15:00:00Z",
@@ -1169,6 +935,15 @@
      "stop": "2026-12-11T13:00:00Z",
      "title": "UEFA Champions League - Matchday 6 Goals",
      "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T13:00:00Z",
+     "stop": "2026-12-11T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
      "competition": null,
      "home": null,
      "away": null
@@ -1372,6 +1147,15 @@
      "away": "London City Lionesses"
     },
     {
+     "start": "2026-12-12T12:45:00Z",
+     "stop": "2026-12-12T14:45:00Z",
+     "title": "Barclays WSL: Chelsea vs London City Lionesses",
+     "desc": "From Stamford Bridge in London.",
+     "competition": "Barclays WSL",
+     "home": "Chelsea",
+     "away": "London City Lionesses"
+    },
+    {
      "start": "2026-12-12T14:45:00Z",
      "stop": "2026-12-12T15:00:00Z",
      "title": "CBS Sports Golazo Matchday",
@@ -1424,6 +1208,123 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-12T23:30:00Z",
+     "stop": "2026-12-13T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T01:00:00Z",
+     "stop": "2026-12-13T02:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T02:00:00Z",
+     "stop": "2026-12-13T03:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T03:00:00Z",
+     "stop": "2026-12-13T04:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T04:30:00Z",
+     "stop": "2026-12-13T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T06:00:00Z",
+     "stop": "2026-12-13T07:00:00Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T07:00:00Z",
+     "stop": "2026-12-13T08:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T08:30:00Z",
+     "stop": "2026-12-13T09:30:00Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T09:30:00Z",
+     "stop": "2026-12-13T11:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T11:00:00Z",
+     "stop": "2026-12-13T11:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T11:30:00Z",
+     "stop": "2026-12-13T13:30:00Z",
+     "title": "Serie A: SS Lazio vs AS Roma",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "SS Lazio",
+     "away": "AS Roma"
+    },
+    {
+     "start": "2026-12-13T13:30:00Z",
+     "stop": "2026-12-13T13:45:00Z",
+     "title": "UCL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T13:45:00Z",
+     "stop": "2026-12-13T14:00:00Z",
+     "title": "UCL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1431,18 +1332,18 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-09T22:00:00.000Z",
-     "stop": "2026-12-10T00:00:00.000Z",
-     "title": "The Champions Club",
-     "episode": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-11T02:00:00.000Z",
+     "stop": "2026-12-11T04:00:00.000Z",
+     "title": "Liga MX Soccer",
+     "episode": "Cruz Azul vs. Guadalajara",
+     "desc": "Final, 1st Leg.",
+     "competition": "Liga MX Soccer",
+     "home": "Cruz Azul",
+     "away": "Guadalajara"
     },
     {
-     "start": "2026-12-10T00:00:00.000Z",
-     "stop": "2026-12-10T01:00:00.000Z",
+     "start": "2026-12-11T04:00:00.000Z",
+     "stop": "2026-12-11T05:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1451,28 +1352,8 @@
      "away": null
     },
     {
-     "start": "2026-12-10T01:00:00.000Z",
-     "stop": "2026-12-10T02:00:00.000Z",
-     "title": "UEFA Champions League Post Match Show",
-     "episode": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T02:00:00.000Z",
-     "stop": "2026-12-10T04:00:00.000Z",
-     "title": "The Champions Club",
-     "episode": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T04:00:00.000Z",
-     "stop": "2026-12-10T05:00:00.000Z",
+     "start": "2026-12-11T05:00:00.000Z",
+     "stop": "2026-12-11T06:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1481,38 +1362,18 @@
      "away": null
     },
     {
-     "start": "2026-12-10T05:00:00.000Z",
-     "stop": "2026-12-10T06:00:00.000Z",
-     "title": "UEFA Champions League Post Match Show",
-     "episode": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
+     "start": "2026-12-11T06:00:00.000Z",
+     "stop": "2026-12-11T07:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-10T06:00:00.000Z",
-     "stop": "2026-12-10T08:00:00.000Z",
-     "title": "The Champions Club",
-     "episode": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T08:00:00.000Z",
-     "stop": "2026-12-10T09:00:00.000Z",
-     "title": "UEFA Champions League Post Match Show",
-     "episode": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-10T09:00:00.000Z",
-     "stop": "2026-12-10T10:00:00.000Z",
+     "start": "2026-12-11T07:00:00.000Z",
+     "stop": "2026-12-11T08:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1521,21 +1382,71 @@
      "away": null
     },
     {
-     "start": "2026-12-10T10:00:00.000Z",
-     "stop": "2026-12-10T11:00:00.000Z",
-     "title": "UEFA Champions League Post Match Show",
-     "episode": "UEFA Champions League Post Match Show",
-     "desc": "Highlights and analysis of the day's matchups.",
+     "start": "2026-12-11T08:00:00.000Z",
+     "stop": "2026-12-11T09:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-10T11:00:00.000Z",
-     "stop": "2026-12-10T13:00:00.000Z",
-     "title": "The Champions Club",
-     "episode": "The Champions Club",
-     "desc": "Live studio program with extensive UEFA Champions League match highlights and analysis.",
+     "start": "2026-12-11T09:00:00.000Z",
+     "stop": "2026-12-11T10:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T10:00:00.000Z",
+     "stop": "2026-12-11T11:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T11:00:00.000Z",
+     "stop": "2026-12-11T12:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T12:00:00.000Z",
+     "stop": "2026-12-11T13:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T13:00:00.000Z",
+     "stop": "2026-12-11T15:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-11T15:00:00.000Z",
+     "stop": "2026-12-11T16:00:00.000Z",
+     "title": "Best of Morning Footy",
+     "episode": "Best of Morning Footy",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
