@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `211904b` | 2026-12-11 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-11 [skip ci] |
+| `211904b` | 2026-12-11 | [sport-vocabulary-2026-12-11T05-41-00-018Z.json](sport-vocabulary-2026-12-11T05-41-00-018Z.json) | drift-sentinel: ok on 2026-12-11 [skip ci] |
+| `3d77a07` | 2026-12-11 | [cc-session-2026-12-11-upgrade-proposals-tested.md](cc-session-2026-12-11-upgrade-proposals-tested.md) | docs: test the four proposed Part B upgrades; Serie A and four competitions are NotScored by a classifier string match |
+| `ebfdd92` | 2026-12-11 | [cc-session-2026-12-11-notscored-estimate-calibration.md](cc-session-2026-12-11-notscored-estimate-calibration.md) | docs: CC-CMD for NotScored finish words and a measured soccer fit (owner ruling B + C) |
+| `21d14e5` | 2026-12-10 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7d5b471` | 2026-12-10 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48672582162 |
 | `1b4d4a3` | 2026-12-10 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-10T23:31 [skip ci] |
 | `064f530` | 2026-12-10 | [.trigger-slash-golf-key-check](.trigger-slash-golf-key-check) | docs: the vendor still serves the old Slash Golf key (HTTP 200); one-shot workflow deleted |
