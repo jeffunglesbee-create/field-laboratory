@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4f26615` | 2026-12-12 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49000956824 |
+| `39d3a3d` | 2026-12-12 | [client-soccer-reader-comparison-20261212T170122Z.json](client-soccer-reader-comparison-20261212T170122Z.json) | probe: client soccer reader vs stored finals [skip ci] |
+| `39d3a3d` | 2026-12-12 | [client-soccer-reader-comparison-20261212T170122Z.log](client-soccer-reader-comparison-20261212T170122Z.log) | probe: client soccer reader vs stored finals [skip ci] |
 | `11ec16f` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-reader-comparison-lab.md](cc-session-2026-12-12-client-soccer-reader-comparison-lab.md) | feat: the soccer reader comparison reports each game's key-event wallclock span |
 | `b49296c` | 2026-12-12 | [client-soccer-reader-comparison-20261212T165345Z.json](client-soccer-reader-comparison-20261212T165345Z.json) | probe: client soccer reader vs stored finals [skip ci] |
 | `b49296c` | 2026-12-12 | [client-soccer-reader-comparison-20261212T165345Z.log](client-soccer-reader-comparison-20261212T165345Z.log) | probe: client soccer reader vs stored finals [skip ci] |
