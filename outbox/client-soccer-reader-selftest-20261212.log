@@ -1,0 +1,178 @@
+# client-soccer-reader fixtures and self-test, read 2026-12-12 (ET)
+# command: CLIENT_SRC=<jubilant-bassoon>/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
+# client: jubilant-bassoon 52a50568bc4fac1c179544654f741df1f4d233b7 (the change); field.js byte-identical at the checkout used: yes
+# lab: 631d830e7952faf212d074b66d91c4deeda3f441
+# the W2 to W11 lines are the refusals: a rebuilt final that differs from the stored one is read and nothing is posted
+
+PASS  two goals, one each, stored 1-1: agree, and the card is not a goal
+PASS  asymmetric 2-1 stored 2-1: agree (home and away are not swapped)
+PASS  no key events: the reader returns no states, so the client writes nothing
+PASS  a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+PASS  no home team id among the competitors: the reader returns no states
+PASS  interpolation adds states between distant events and does not change the final
+PASS  the client counts every scoring play whatever its type, and a flagged-false event is not a goal (a converted penalty ESPN flags is counted)
+PASS  two scoring plays against a stored 1-0: long, refused
+PASS  two home goals against a stored 1-1: same total, other split, refused
+PASS  one goal against a stored 3-0: short, refused (the home side differs, the away side agrees)
+PASS  an HTTP 404 answer: the client reads nothing and writes nothing, whatever the body says
+PASS  an event id is URL-encoded and the slug is the default fifa.world: the client asked for exactly the URL the caller read
+PASS  a converted penalty ESPN does NOT flag as a scoring play is missed by the client: stored 1-0, it rebuilds 0-0, the guard refuses, and the probe counts it
+PASS  one home goal against a stored 1-1: short, refused (the home side agrees, the away side differs)
+PASS  a 0-0 game with cards only, stored 0-0: the rebuilt final agrees, so it is written (a refusal is not "no goals")
+PASS  W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once
+PASS  W2 a short rebuilt final (stored 3-0, one goal) is read and refused: no POST, the scorer never ran
+PASS  W3 a long rebuilt final (stored 1-0, two goals) is refused
+PASS  W4 the same total on the other split (stored 1-1, home scores twice) is refused
+PASS  W5 a scoring play with no wallclock (stored 1-0, rebuilt 0-0) is refused
+PASS  W6 only the away side differs (stored 1-1, rebuilt 1-0): refused
+PASS  W7 only the home side differs (stored 2-1, rebuilt 1-1): refused
+PASS  W8 a stored home score of null is not a final to compare with: refused, not coerced to 0
+PASS  W9 a stored score that is a string ("1") is refused, not coerced
+PASS  W10 a stored score that is not an integer (1.5) is refused
+PASS  W11 a stored away score of undefined (the field absent) is refused
+PASS  W12 a 0-0 game with cards only, stored 0-0, is written: a refusal is not "no goals"
+PASS  W13 an HTTP 404 answer posts nothing
+PASS  W14 a game dated 8 days before the clock is outside the window: not read, nothing posted
+PASS  W15 a game dated exactly 7 days before the clock is inside the window: read and written
+PASS  W16 a game dated 6 days before the clock is inside the window: read and written
+PASS  W17 the window is measured from the UTC day, not the hour: a game 7 days back at 23:59 UTC is still inside
+PASS  W18 an MLB row 30 days old is still written: the window does not touch MLB, and the soccer reader is not asked
+PASS  W19 a non-MLB row that is not soccer and is 20 days old is not read either (the client has no classifier; the window covers its whole non-MLB branch)
+PASS  urlMatches: one request equal to the read URL passes
+PASS  urlMatches: a different URL, two requests and none are refused
+PASS  the summary base is parsed from the client's own constant
+PASS  two declarations of the base are refused
+PASS  the real client declares its base once, as an https URL
+PASS  sliceBetween refuses a repeated anchor
+PASS  sliceBetween refuses a missing anchor
+PASS  sliceBetween refuses anchors out of order
+PASS  sliceBetween returns the text between two unique anchors
+PASS  loadRelayClassifier returns the sliced function, which answers soccer and other
+PASS  loadRelayClassifier refuses a relay text with a repeated anchor
+PASS  readOutcome: 200 is read; 404 and 410 are "the client reads nothing"; 429, 500, 502 and a network error (0) are unknown
+PASS  summarize: rows, read, readFailed
+PASS  summarize: byClass and bySport
+PASS  summarize: a no_states row is not a write, a refused row is not a write, and only a write that differs counts as a disagreement
+PASS  summarize: penalty games and unflagged penalties are counted from the rows that were read
+PASS  summarize: a client with no tally guard (a differing final that is still written) shows as wouldWriteDisagree
+
+client-soccer-reader: 51/51 passed (client source /home/user/jubilant-bassoon/src/legacy/field.js, 2363237 bytes)
+
+--- breaks (each must turn at least one fixture red) ---
+CAUGHT     B1 the final is read from the first state
+           (a game that ends 2-1 reads 0-0)
+           <- FAIL two goals, one each, stored 1-1: agree, and the card is not a goal
+CAUGHT     B2 home and away swapped in the comparison
+           (an asymmetric game disagrees with itself)
+           <- FAIL asymmetric 2-1 stored 2-1: agree (home and away are not swapped)
+CAUGHT     B4 short and long swapped
+           (a short tally is named long)
+           <- FAIL two scoring plays against a stored 1-0: long, refused
+CAUGHT     B5 the empty-series class is gone
+           (a 0-0 reading of a scored game is named short)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     B6 the slicer does not require a unique start anchor
+           (a repeated anchor slices whichever came first)
+           <- FAIL sliceBetween refuses a repeated anchor
+CAUGHT     B7 a URL mismatch is never reported
+           (the comparison reads one body and the client would read another)
+           <- FAIL urlMatches: a different URL, two requests and none are refused
+CAUGHT     B8 the base is remembered, not parsed
+           (a client that moves its base is still read at the old one)
+           <- FAIL the summary base is parsed from the client's own constant
+CAUGHT     B9 the disagreement count includes agreeing rows
+           (every write is a disagreement)
+           <- FAIL summarize: a no_states row is not a write, a refused row is not a write, and only a write that differs counts as a disagreement
+CAUGHT     B13 the first and last wallclock are taken from the wrong end
+           (the span of a game is reported backwards)
+           <- FAIL two goals, one each, stored 1-1: agree, and the card is not a goal
+CAUGHT     B10 the by-sport counts are dropped
+           (the per-sport table is empty)
+           <- FAIL summarize: byClass and bySport
+CAUGHT     B11 a 410 is no longer a settled read
+           (a gone summary is counted as a failed read)
+           <- FAIL readOutcome: 200 is read; 404 and 410 are "the client reads nothing"; 429, 500, 502 and a network error (0) are unknown
+CAUGHT     B12 the sliced classifier is replaced by one that answers soccer for everything
+           (every sport is in the population)
+           <- FAIL loadRelayClassifier returns the sliced function, which answers soccer and other
+CAUGHT     B14 a refused row is never reported as refused
+           (the guard cannot be seen refusing anything)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     B15 whether the client writes is read from the unguarded states
+           (a refused row is counted as a write)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     B16 the second read passes no stored final
+           (the guard is never exercised by the measurement)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     B17 the writer reads the real clock, not the fixed one
+           (the window is measured from the day the check runs)
+           <- FAIL W14 a game dated 8 days before the clock is outside the window: not read, nothing posted
+CAUGHT     B18 a POST is not recorded
+           (a written row shows no POST)
+           <- FAIL W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once
+CAUGHT     B19 a GET is recorded twice
+           (a read is counted as two)
+           <- FAIL W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once
+CAUGHT     B20 the unflagged-penalty count is dropped
+           (a penalty ESPN does not flag is invisible)
+           <- FAIL a converted penalty ESPN does NOT flag as a scoring play is missed by the client: stored 1-0, it rebuilds 0-0, the guard refuses, and the probe counts it
+CAUGHT     B21 the refused count of the summary is dropped
+           (the summary never reports a refusal)
+           <- FAIL summarize: a no_states row is not a write, a refused row is not a write, and only a write that differs counts as a disagreement
+CAUGHT     B22 the unflagged-penalty total of the summary is dropped
+           (the summary never reports an unflagged penalty)
+           <- FAIL summarize: penalty games and unflagged penalties are counted from the rows that were read
+CAUGHT     C1 the client no longer drops an event with no wallclock
+           (a goal without a wallclock is counted)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     C2 the client attributes a home goal to the away side
+           (home and away are swapped)
+           <- FAIL asymmetric 2-1 stored 2-1: agree (home and away are not swapped)
+CAUGHT     C3 the client reads another league slug
+           (the client asks for a different URL)
+           <- FAIL an event id is URL-encoded and the slug is the default fifa.world: the client asked for exactly the URL the caller read
+CAUGHT     C5 the client no longer refuses a non-OK answer
+           (a 404 body is read as if it were a summary)
+           <- FAIL an HTTP 404 answer: the client reads nothing and writes nothing, whatever the body says
+CAUGHT     C4 the client no longer needs a home team id
+           (every goal of a game with no home id goes to the away side)
+           <- FAIL no home team id among the competitors: the reader returns no states
+CAUGHT     C6 the tally comparison is gone
+           (a rebuilt final that differs from the stored one is written)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     C7 the away side is no longer compared
+           (a game whose away tally differs is written)
+           <- FAIL one home goal against a stored 1-1: short, refused (the home side agrees, the away side differs)
+CAUGHT     C8 the home side is no longer compared
+           (a game whose home tally differs is written)
+           <- FAIL a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write
+CAUGHT     C9 the stored final is compared by sum, not by side
+           (a game with the same total on the other split is written)
+           <- FAIL two home goals against a stored 1-1: same total, other split, refused
+CAUGHT     C10 the call no longer hands the reader the stored final
+           (the guard is never given a final to compare with)
+           <- FAIL W2 a short rebuilt final (stored 3-0, one goal) is read and refused: no POST, the scorer never ran
+CAUGHT     C11 the window is 8 days
+           (a game 8 days back is still read)
+           <- FAIL W14 a game dated 8 days before the clock is outside the window: not read, nothing posted
+CAUGHT     C12 the window edge is excluded
+           (a game exactly 7 days back is no longer read)
+           <- FAIL W15 a game dated exactly 7 days before the clock is inside the window: read and written
+CAUGHT     C13 the window comparison is inverted
+           (recent games are skipped and old ones are read)
+           <- FAIL W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once
+CAUGHT     C14 the window applies to MLB too
+           (an MLB row more than 7 days old is no longer written)
+           <- FAIL W18 an MLB row 30 days old is still written: the window does not touch MLB, and the soccer reader is not asked
+CAUGHT     C15 the window is gone
+           (a game of any age is read)
+           <- FAIL W14 a game dated 8 days before the clock is outside the window: not read, nothing posted
+CAUGHT     C16 the cutoff counts forward from now
+           (every game is outside the window)
+           <- FAIL W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once
+CAUGHT     C17 the cutoff is a timestamp, not a day
+           (a game dated on the cutoff day compares below the cutoff)
+           <- FAIL W15 a game dated exactly 7 days before the clock is inside the window: read and written
+
+38 of 38 breaks caught (38 applied)
+exit=0

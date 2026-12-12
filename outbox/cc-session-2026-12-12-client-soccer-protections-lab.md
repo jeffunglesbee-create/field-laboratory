@@ -44,3 +44,28 @@ This document is the laboratory's record. The relay's record of the decision is 
 - The served page itself and the full 2,325-row population: both need a runner (the sandbox cannot read `*.workers.dev`). Dispatch and results are in the section below once read.
 - Peak and POST acceptance for the 17,397-state La Liga game (event 401882849): the runner's protections include no cap on the key-event span, and the owner did not choose one. Option (b) does not change that game's outcome if its final agrees.
 - Whether `/archive/drama` accepts every arc the client posts: the relay is unchanged and this measures the client's decision to write, not the relay's acceptance.
+
+## Runner results (read 2026-12-12 after the client deployed)
+
+Client deploy: jubilant-bassoon `52a50568b`, deploy-gate run 49012831195 `success`; its own Confirm step printed `live site confirmed serving 2026-12-12b (attempt 1)`.
+
+Comparison run **49013881361** (`success`, laboratory `043da558`, the client's `main` at `d72cc911`, relay classifier from `4b0eddf30`); evidence committed by the workflow as `631d830e`:
+`outbox/client-soccer-reader-comparison-20261212T190615Z.log` and `.json`.
+
+| what | read |
+|---|---|
+| step "The served page carries the tally guard and the 7-day window" | `served page: 2100798 bytes, 1 of 1 pages read; SW_VERSION 2026-12-12b`, `checked 5 of 5 guard tokens; 5 found exactly once`, PASS |
+| coverage | `checked 2325 of 2325 scored soccer finals; read 2325, read failed 0` (population 2,325 in 16 sports; D1 returned 2,325, the census counted 2,325) |
+| class (the reader on its own) | `{"agree":2325}` |
+| the client as `_backfillOneDramaGame` calls it | `refused 0 of 2325 read games, would write 2325; of those writes, 0 differ from the stored final` |
+| converted penalties | `449 games carry one; 0 of those events have no scoringPlay flag` |
+| verdict | `PASS: checked 2325 of 2325; the client would write a differing final for 0 of 2325 read games (refused 0).` |
+
+What this does and does not show:
+
+- **The 449 penalty games are direct evidence for the claim made before the build** that the client needs no penalty filter: in 2,325 stored finals, every event whose type text is exactly `Penalty - Scored` carries ESPN's `scoringPlay: true`, so the client counts it. It counts events by that one type string; the runner's filter also matches `goal` in the text and abbreviation `g`, which this does not exercise.
+- **`refused 0` is not evidence the guard works.** No stored final differs from what the reader rebuilds (the 2026-12-12 comparison already read 0 of 2,325 differing), so there was nothing for the guard to refuse. That the guard refuses is shown by the fixtures: `outbox/client-soccer-reader-selftest-20261212.log` (client `52a50568b`, run in the sandbox against that file and committed with its provenance in the header): 51 of 51 fixtures, of which W2 to W11 are the refusals, and `38 of 38 breaks caught (38 applied)`; against the client text BEFORE the change 18 of those 51 fail (recorded above, run in the sandbox, not committed as a log).
+- **The served page carries the guard.** Before this, only the SW_VERSION of the deploy had been read; the five tokens are now read from the served bytes.
+- **D1 `field-archive`, read 2026-12-12 after the deploy**, `SELECT sport, COUNT(*), MIN(date), MAX(date) FROM regular_season_games WHERE drama_arc LIKE '{%' GROUP BY sport` returned **no row, in any sport** (7,648 rows scanned). It also returned no row on 2026-12-11, so it does not distinguish before from after: it says no soccer row holds a client-written arc, which is the done condition's wording, not that the change caused it.
+
+Not measured (Rule 91): one run on one runner at one time; what happens to the 559 NULL rows (read 2026-12-12) once visitors' browsers run the discovery loop (the client writes only when a visitor's browser runs the discovery loop, 20 rows per page boot, so nothing here shows a write happening); whether the window and guard change what the discovery loop does on the real queue, which would need a browser run on the served page with the relay's queue (D-1 and D-2 of the 2026-12-04 addendum, still open, are the reason that queue is mostly rows this path cannot read).
