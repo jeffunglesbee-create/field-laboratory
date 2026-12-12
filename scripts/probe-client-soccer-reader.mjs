@@ -181,6 +181,15 @@ async function main() {
   for (const r of disagree.slice(0, 40)) {
     console.log(`  ${r.sport} ${r.date} ${r.home} v ${r.away} event ${r.event}: stored ${r.stored.home}-${r.stored.away}, client ${r.final.home}-${r.final.away}, ${r.agreement}, keyEvents ${r.keyEvents}, scoringPlay ${r.scoringPlay}${r.scoringPlayWithoutWallclock ? ` (${r.scoringPlayWithoutWallclock} with no wallclock)` : ''}, states ${r.states}`);
   }
+  // How many states the client builds, and from what span of key-event wallclocks (it interpolates every 5 minutes).
+  const statesHist = { '<=30': 0, '31-60': 0, '61-100': 0, '101-1000': 0, '>1000': 0 };
+  for (const r of results.filter((x) => x.ok && x.wouldWrite)) {
+    statesHist[r.states <= 30 ? '<=30' : r.states <= 60 ? '31-60' : r.states <= 100 ? '61-100' : r.states <= 1000 ? '101-1000' : '>1000']++;
+  }
+  console.log(`\nstates the client builds per game: ${fmt(statesHist)}`);
+  const many = results.filter((r) => r.ok && r.states > 100).sort((a, b) => b.states - a.states);
+  console.log(`${many.length} games build more than 100 states; their key-event wallclocks, first to last:`);
+  for (const r of many.slice(0, 20)) console.log(`  ${r.sport} ${r.date} event ${r.event}: ${r.states} states, keyEvents ${r.keyEvents}, wallclocks ${r.wallclockFirst} to ${r.wallclockLast}`);
   const failed = results.filter((r) => !r.ok);
   console.log(`\n${failed.length} reads failed, first 20:`);
   for (const r of failed.slice(0, 20)) console.log(`  ${r.sport} event ${r.event}: ${r.error}${r.relayError ? ` X-RELAY-Error ${r.relayError}` : ''}${r.cfRay ? ` colo ${r.cfRay}` : ''}`);
@@ -204,7 +213,7 @@ async function main() {
     rowsFromD1: rows.length, summary: s,
     rows: results.map((r) => (r.ok ? {
       id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final,
-      states: r.states ?? 0, keyEvents: r.keyEvents ?? 0, scoringPlay: r.scoringPlay, scoringPlayWithoutWallclock: r.scoringPlayWithoutWallclock,
+      states: r.states ?? 0, keyEvents: r.keyEvents ?? 0, wallclockFirst: r.wallclockFirst ?? null, wallclockLast: r.wallclockLast ?? null, scoringPlay: r.scoringPlay, scoringPlayWithoutWallclock: r.scoringPlayWithoutWallclock,
       ...(r.httpStatus && r.httpStatus !== 200 ? { httpStatus: r.httpStatus } : {}),
     } : r)),
   }, null, 1));

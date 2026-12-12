@@ -41,7 +41,7 @@ const CASES = [
   {
     name: 'two goals, one each, stored 1-1: agree, and the card is not a goal',
     event: '1001', summary: summary([goal('H', 10), card('A', 30), goal('A', 50)]), stored: { home: 1, away: 1 },
-    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: true, scoringPlay: 2, scoringPlayWithoutWallclock: 0 },
+    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: true, scoringPlay: 2, scoringPlayWithoutWallclock: 0, wallclockFirst: at(10), wallclockLast: at(50) },
   },
   {
     name: 'asymmetric 2-1 stored 2-1: agree (home and away are not swapped)',
@@ -194,6 +194,7 @@ const LIB_BREAKS = [
   ['B7 a URL mismatch is never reported', 'return Array.isArray(requested) && requested.length === 1 && requested[0] === read;', 'return true;', 'the comparison reads one body and the client would read another'],
   ['B8 the base is remembered, not parsed', 'return found[0][1];', "return 'https://field-relay-nba.jeffunglesbee.workers.dev/espn-summary';", 'a client that moves its base is still read at the old one'],
   ['B9 the disagreement count includes agreeing rows', "const disagree = read.filter((r) => r.wouldWrite && r.agreement !== 'agree');", 'const disagree = read.filter((r) => r.wouldWrite);', 'every write is a disagreement'],
+  ['B13 the first and last wallclock are taken from the wrong end', ".sort((a, b) => Date.parse(a) - Date.parse(b));", ".sort((a, b) => Date.parse(b) - Date.parse(a));", 'the span of a game is reported backwards'],
   ['B10 the by-sport counts are dropped', 'const s = (bySport[r.sport] ||= {});', 'const s = {};', 'the per-sport table is empty'],
   ['B11 a 410 is no longer a settled read', "if (status === 404 || status === 410) return 'client_reads_nothing';", "if (status === 404) return 'client_reads_nothing';", 'a gone summary is counted as a failed read'],
   ['B12 the sliced classifier is replaced by one that answers soccer for everything', "'\\nreturn classifySport;'", "'\\nreturn () => \\'soccer\\';'", 'every sport is in the population'],

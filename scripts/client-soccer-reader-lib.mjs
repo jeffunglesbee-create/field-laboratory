@@ -128,6 +128,10 @@ export async function measureClient(clientSrc, summary, stored, eventId, status 
   const states = await reader(eventId);
   const ke = Array.isArray(summary.keyEvents) ? summary.keyEvents : [];
   const scoring = ke.filter((e) => e && e.scoringPlay === true);
+  // The client keeps only events with a wallclock and interpolates a state every 5 minutes between them, so the span of
+  // these is what sets how many states it builds (a game of 2 hours is about 25; a span of weeks is thousands).
+  const wallclocks = ke.filter((e) => e && e.wallclock).map((e) => e.wallclock).filter((w) => Number.isFinite(Date.parse(w)))
+    .sort((a, b) => Date.parse(a) - Date.parse(b));
   return {
     ...classify(states, stored),
     stored: { home: stored.home, away: stored.away },
@@ -135,6 +139,8 @@ export async function measureClient(clientSrc, summary, stored, eventId, status 
     keyEvents: ke.length,
     scoringPlay: scoring.length,
     scoringPlayWithoutWallclock: scoring.filter((e) => !e.wallclock).length,
+    wallclockFirst: wallclocks.length ? wallclocks[0] : null,
+    wallclockLast: wallclocks.length ? wallclocks[wallclocks.length - 1] : null,
     requested,
   };
 }

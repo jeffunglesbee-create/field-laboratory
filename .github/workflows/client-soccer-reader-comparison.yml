@@ -48,9 +48,9 @@ jobs:
         with:
           node-version: '22'
 
-      # Rule 90: the comparison is not read until it has been made to fail on purpose (17 breaks of the library and
+      # Rule 90: the comparison is not read until it has been made to fail on purpose (18 breaks of the library and
       # of the client's text), and it runs against THIS checkout of the client.
-      - name: The check can be made to fail (17 breaks)
+      - name: The check can be made to fail (18 breaks)
         run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
 
       - name: Compare the client's reader with the stored finals

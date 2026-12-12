@@ -68,3 +68,16 @@ competitions the archive stores as NotScored (drama_peak 0) are not in it and th
   that makes the reader reach another free variable fails the fixtures (a ReferenceError inside the try, which returns []), and the self-test's 27 fixtures
   include games that must produce states.
 - **How long a soccer final waits NULL before the relay's runner scores it** (so how often the client is the writer in practice) is unmeasured here.
+
+## Addendum, same session: the first full run, and what it made this entry add
+
+The first full run (run 49000221675, evidence `outbox/client-soccer-reader-comparison-20261212T165345Z.{json,log}`, client `e8c989d4`, relay `9cc0ea65`)
+read `checked 2325 of 2325` with no failed read and no INCOMPLETE line, and every row agreed: 0 of 2325 differ. The same artifact shows two games whose
+state count is out of proportion with a match (La Liga event 401882849 builds 17,397 states from 36 key events; Champions-region event 757986 builds 273;
+the median is 31). The client interpolates a state every 5 minutes between the key events it keeps, so a very large count points at the span of the
+wallclocks, but that cause is NOT established: nothing in the artifact holds the wallclocks. This addendum adds them, so the second run answers it:
+
+- `measureClient` also returns `wallclockFirst` and `wallclockLast` (the earliest and latest valid wallclock among the key events); the fixture for the first
+  case now expects them (`at(10)` and `at(50)`), and break B13 (the sort reversed) is caught. The self-test is now 27 fixtures and **18 of 18 breaks caught**
+  (13 of the library, 5 of the client's text).
+- The probe prints the states-per-game histogram and, for every game over 100 states, its first and last wallclock; the JSON rows carry both fields.
