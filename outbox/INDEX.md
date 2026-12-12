@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `525a0e0` | 2026-12-12 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49013870883 |
+| `038f1ab` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-protections-lab.md](cc-session-2026-12-12-client-soccer-protections-lab.md) | outbox: Task 5 option (b) read on a runner: the served page carries the guard, 2,325 of 2,325 would write the stored final |
+| `038f1ab` | 2026-12-12 | [client-soccer-reader-selftest-20261212.log](client-soccer-reader-selftest-20261212.log) | outbox: Task 5 option (b) read on a runner: the served page carries the guard, 2,325 of 2,325 would write the stored final |
+| `631d830` | 2026-12-12 | [client-soccer-reader-comparison-20261212T190615Z.json](client-soccer-reader-comparison-20261212T190615Z.json) | probe: client soccer reader vs stored finals [skip ci] |
+| `631d830` | 2026-12-12 | [client-soccer-reader-comparison-20261212T190615Z.log](client-soccer-reader-comparison-20261212T190615Z.log) | probe: client soccer reader vs stored finals [skip ci] |
+| `043da55` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-protections-lab.md](cc-session-2026-12-12-client-soccer-protections-lab.md) | lab: the proof for the client's soccer protections (Task 5 option (b)): guarded writes, 7-day window, served-page check |
+| `9416d36` | 2026-12-12 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4f26615` | 2026-12-12 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49000956824 |
 | `39d3a3d` | 2026-12-12 | [client-soccer-reader-comparison-20261212T170122Z.json](client-soccer-reader-comparison-20261212T170122Z.json) | probe: client soccer reader vs stored finals [skip ci] |
 | `39d3a3d` | 2026-12-12 | [client-soccer-reader-comparison-20261212T170122Z.log](client-soccer-reader-comparison-20261212T170122Z.log) | probe: client soccer reader vs stored finals [skip ci] |
