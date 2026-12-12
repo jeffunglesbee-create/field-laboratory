@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `11ec16f` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-reader-comparison-lab.md](cc-session-2026-12-12-client-soccer-reader-comparison-lab.md) | feat: the soccer reader comparison reports each game's key-event wallclock span |
+| `b49296c` | 2026-12-12 | [client-soccer-reader-comparison-20261212T165345Z.json](client-soccer-reader-comparison-20261212T165345Z.json) | probe: client soccer reader vs stored finals [skip ci] |
+| `b49296c` | 2026-12-12 | [client-soccer-reader-comparison-20261212T165345Z.log](client-soccer-reader-comparison-20261212T165345Z.log) | probe: client soccer reader vs stored finals [skip ci] |
+| `e3ae6cf` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-reader-comparison-lab.md](cc-session-2026-12-12-client-soccer-reader-comparison-lab.md) | feat: measure the client's soccer reader against the stored finals (read-only comparison) |
 | `4b2fb58` | 2026-12-12 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-12 [skip ci] |
 | `4b2fb58` | 2026-12-12 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-12 [skip ci] |
 | `4b2fb58` | 2026-12-12 | [sport-vocabulary-2026-12-12T15-44-47-960Z.json](sport-vocabulary-2026-12-12T15-44-47-960Z.json) | drift-sentinel: ok on 2026-12-12 [skip ci] |
