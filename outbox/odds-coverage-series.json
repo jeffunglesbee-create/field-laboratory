@@ -2560,9 +2560,69 @@
   {
     "date": "2026-12-12",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-12",
-    "at": "2026-12-12T05:39:45.815Z",
+    "at": "2026-12-12T15:44:31.911Z",
     "sports": {
+      "NBA": {
+        "rows": 8,
+        "withOdds": 8,
+        "withDraw": 0
+      },
+      "NHL": {
+        "rows": 13,
+        "withOdds": 13,
+        "withDraw": 0
+      },
+      "EPL": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
+      },
       "MLS": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
+      },
+      "La Liga": {
+        "rows": 4,
+        "withOdds": 4,
+        "withDraw": 4
+      },
+      "Serie A": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
+      },
+      "Bundesliga": {
+        "rows": 5,
+        "withOdds": 5,
+        "withDraw": 5
+      },
+      "Ligue 1": {
+        "rows": 5,
+        "withOdds": 5,
+        "withDraw": 5
+      },
+      "EFL Championship": {
+        "rows": 10,
+        "withOdds": 10,
+        "withDraw": 10
+      },
+      "EFL League One": {
+        "rows": 11,
+        "withOdds": 11,
+        "withDraw": 11
+      },
+      "EFL League Two": {
+        "rows": 12,
+        "withOdds": 12,
+        "withDraw": 12
+      },
+      "CFB": {
+        "rows": 1,
+        "withOdds": 0,
+        "withDraw": 0
+      },
+      "golf": {
         "rows": 1,
         "withOdds": 0,
         "withDraw": 0
