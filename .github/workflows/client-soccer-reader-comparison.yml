@@ -1,0 +1,81 @@
+# For each scored soccer game in the archive: the final that jubilant-bassoon's reader builds, against the final the
+# archive stores. Read-only: every D1 call is a SELECT and every summary a GET, and the only write is the evidence
+# file committed to outbox/.
+#
+# WHY: field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md TASK 5. The client's
+# `_backfillOneDramaGame` is a second writer of drama_peak for every row /archive/drama-missing lists, with no check
+# that the tally it builds is the game's own final (the relay's runner has that check). The fix is HELD on this
+# workflow's count and on the owner's choice between the two options the CC-CMD names.
+#
+# The client's reader is sliced out of jubilant-bassoon's own src/legacy/field.js (checked out at .client-src, default
+# branch) and the relay's classifier out of field-relay-nba's scripts/drama-backfill.mjs (.relay-src): both repos are
+# public. RELAY_SHARED_SECRET is the lab's own secret (drift-sentinel.yml uses it); the relay's /d1/execute answers
+# SELECTs behind it.
+#
+# DISPATCH ONLY, no schedule: it answers a question; it is not a monitor (CLAUDE.md, "Actions budget"). One run
+# reads about 2,300 summaries at 4 at a time with 150 ms between calls (the relay's own probe read 248 in 22 s).
+name: client-soccer-reader-comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Smoke run: read only the first N rows (leave empty for the measurement)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          path: .client-src
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/field-relay-nba
+          path: .relay-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Rule 90: the comparison is not read until it has been made to fail on purpose (17 breaks of the library and
+      # of the client's text), and it runs against THIS checkout of the client.
+      - name: The check can be made to fail (17 breaks)
+        run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
+
+      - name: Compare the client's reader with the stored finals
+        env:
+          RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
+          PROBE_LIMIT: ${{ inputs.limit }}
+        run: |
+          export CLIENT_SHA="$(git -C .client-src rev-parse HEAD)"
+          export RELAY_SHA="$(git -C .relay-src rev-parse HEAD)"
+          export PROBE_STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
+          node scripts/probe-client-soccer-reader.mjs 2>&1 | tee "outbox/client-soccer-reader-comparison-${PROBE_STAMP}${PROBE_LIMIT:+-smoke}.log" | tee -a "$GITHUB_STEP_SUMMARY"
+          exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          git add outbox/client-soccer-reader-comparison-* 2>/dev/null || true
+          git diff --staged --quiet && exit 0
+          git commit -m "probe: client soccer reader vs stored finals [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }

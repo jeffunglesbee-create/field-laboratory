@@ -1,0 +1,218 @@
+#!/usr/bin/env node
+// field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md TASK 5, the read-only comparison
+// (unblocked 2026-12-12; built here first, LAB-FIRST-A). Runs on a GitHub runner
+// (.github/workflows/client-soccer-reader-comparison.yml): the sandbox cannot reach the relay.
+//
+// Question: for each scored soccer game in the archive, the final that jubilant-bassoon's reader
+// (`fetchSoccerHistoricalStates`, the second writer behind `_backfillOneDramaGame`) builds, against the final the
+// archive stores. Its arm B is `scripts/probe-soccer-keyevents-coverage.mjs` in field-relay-nba, which asks the same of
+// the RELAY's reader; this asks it of the CLIENT's, run from the client's own text (scripts/client-soccer-reader-lib.mjs).
+//
+// WHAT A COUNT HERE MEANS. The client's POST of a score is write-once (`WHERE drama_peak IS NULL`), so a stored row is
+// never overwritten. A row counted as a disagreement is what the client WOULD write on a NULL row of that game. The
+// count is therefore the size of the risk, not a count of writes that happened. This probe writes nothing: the only
+// D1 calls are SELECTs and the summaries are GETs.
+//
+// POPULATION (Rule 91: the coverage is printed, not implied). Every sport in the archive with a scored final
+// (drama_peak > 0, espn_event_id, home_score and away_score present) whose name the relay's own `classifySport` (sliced
+// from scripts/drama-backfill.mjs on relay main) calls 'soccer'. The sports in and out are printed with their counts.
+// Competitions the archive stores as NotScored (drama_peak 0) are not in the population and are printed as excluded.
+//
+// "No fallbacks, only fixes": a read that fails is recorded with its status and the relay's X-RELAY-Error header. It is
+// not retried and it is not counted as a disagreement. HTTP 404 and 410 are the one settled case: the client's
+// `!r.ok` returns [] and writes nothing, so they are counted as "the client reads nothing", not as failures. A run in
+// which more than 5% of reads failed, or in which D1 returned fewer rows than the census counted, exits 2 and prints
+// INCOMPLETE.
+//
+// Env: RELAY_SHARED_SECRET (required), RELAY_BASE, CLIENT_SRC, RELAY_SRC, CLIENT_SHA, RELAY_SHA, PROBE_LIMIT, PROBE_STAMP.
+
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import {
+  clientSummaryUrl, measureClient, summarize, urlMatches, readOutcome, loadRelayClassifier,
+} from './client-soccer-reader-lib.mjs';
+
+const RELAY = process.env.RELAY_BASE || 'https://field-relay-nba.jeffunglesbee.workers.dev';
+const SECRET = process.env.RELAY_SHARED_SECRET;
+const CLIENT_SRC = process.env.CLIENT_SRC || '.client-src/src/legacy/field.js';
+const RELAY_SRC = process.env.RELAY_SRC || '.relay-src/scripts/drama-backfill.mjs';
+const CLIENT_SHA = process.env.CLIENT_SHA || 'unknown';
+const RELAY_SHA = process.env.RELAY_SHA || 'unknown';
+const LIMIT = process.env.PROBE_LIMIT ? Number(process.env.PROBE_LIMIT) : 0;
+const CONCURRENCY = 4;
+const STAMP = process.env.PROBE_STAMP || new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+
+async function d1(sql, params = []) {
+  if (!SECRET) throw new Error('RELAY_SHARED_SECRET is not set');
+  const res = await fetch(`${RELAY}/d1/execute`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'X-FIELD-Relay': SECRET },
+    body: JSON.stringify({ sql, params }),
+  });
+  const text = await res.text();
+  let body;
+  try { body = JSON.parse(text); } catch { throw new Error(`d1 HTTP ${res.status}, body is not JSON: ${text.slice(0, 200)}`); }
+  if (!res.ok || body.success === false) throw new Error(`d1 HTTP ${res.status} ${JSON.stringify(body).slice(0, 300)}`);
+  if (!Array.isArray(body.results)) throw new Error(`d1: no results array: ${JSON.stringify(body).slice(0, 300)}`);
+  return body.results;
+}
+
+async function readSummary(url) {
+  let res;
+  try {
+    res = await fetch(url);
+  } catch (e) {
+    return { status: 0, error: `network: ${e.message}` };
+  }
+  const cf = res.headers.get('cf-ray');
+  const meta = { status: res.status, relayError: res.headers.get('x-relay-error'), cfRay: cf ? cf.split('-').pop() : null };
+  if (readOutcome(res.status) !== 'read') return { ...meta, error: `HTTP ${res.status}` };
+  try {
+    return { ...meta, body: await res.json() };
+  } catch (e) {
+    return { ...meta, status: 0, error: `body is not JSON: ${e.message}` };
+  }
+}
+
+async function pool(items, worker) {
+  const out = new Array(items.length);
+  let next = 0;
+  await Promise.all(Array.from({ length: CONCURRENCY }, async () => {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await worker(items[i]);
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  }));
+  return out;
+}
+
+const marks = (n) => Array(n).fill('?').join(',');
+const fmt = (o) => JSON.stringify(o);
+
+async function main() {
+  for (const [what, path] of [['the client source', CLIENT_SRC], ['the relay backfill source', RELAY_SRC]]) {
+    if (!existsSync(path)) throw new Error(`${what} is not at ${path}. There is no fallback: a probe that cannot read it has not measured it.`);
+  }
+  const clientSrc = readFileSync(CLIENT_SRC, 'utf8');
+  const classifySport = loadRelayClassifier(readFileSync(RELAY_SRC, 'utf8'));
+
+  // The classifier is the relay's own text; three names pin that it is the function this probe thinks it is.
+  const canary = { 'Serie A': classifySport('Serie A'), MLB: classifySport('MLB'), NBA: classifySport('NBA'), 'FIFA World Cup': classifySport('FIFA World Cup') };
+  if (canary['Serie A'] !== 'soccer' || canary.MLB !== 'mlb' || canary.NBA !== 'other' || canary['FIFA World Cup'] !== 'soccer') {
+    throw new Error(`the relay's classifySport does not answer as expected: ${fmt(canary)}`);
+  }
+
+  console.log(`=== client soccer reader vs stored finals ${STAMP} ===`);
+  console.log(`relay ${RELAY}${LIMIT ? `  PROBE_LIMIT=${LIMIT} (a smoke run, not the measurement)` : ''}`);
+  console.log(`client ${CLIENT_SHA} (${CLIENT_SRC}, ${clientSrc.length} bytes); relay classifier from relay ${RELAY_SHA} (${RELAY_SRC})`);
+  console.log(`classifier canary: ${fmt(canary)}`);
+  console.log(`URL the client builds for event 1: ${clientSummaryUrl(clientSrc, 1)}`);
+
+  // 1. The census: every sport in the archive, and which the relay calls soccer.
+  const census = await d1(
+    `SELECT sport, COUNT(*) AS total,
+            SUM(CASE WHEN drama_peak > 0 THEN 1 ELSE 0 END) AS scored,
+            SUM(CASE WHEN drama_peak > 0 AND espn_event_id IS NOT NULL AND home_score IS NOT NULL AND away_score IS NOT NULL THEN 1 ELSE 0 END) AS eligible
+       FROM regular_season_games GROUP BY sport ORDER BY sport`,
+  );
+  const soccerSports = census.filter((r) => classifySport(r.sport) === 'soccer');
+  const included = soccerSports.filter((r) => Number(r.eligible) > 0);
+  const excluded = soccerSports.filter((r) => Number(r.eligible) === 0);
+  const M = included.reduce((n, r) => n + Number(r.eligible), 0);
+  console.log(`\nsports in the archive: ${census.length}; the relay calls ${soccerSports.length} of them soccer; ${included.length} have scored finals (the population), ${excluded.length} do not`);
+  console.log('included (sport: eligible of total rows):');
+  for (const r of included) console.log(`  ${r.sport}: ${r.eligible} of ${r.total}`);
+  console.log('excluded soccer (no scored final, so a stored 0 or no id; rows in the archive):');
+  for (const r of excluded) console.log(`  ${r.sport}: ${r.total} rows, ${r.scored} scored`);
+  console.log(`population: ${M} scored soccer finals in ${included.length} sports`);
+
+  // 2. The rows.
+  const rows = await d1(
+    `SELECT id, sport, date, home, away, home_score, away_score, espn_event_id, drama_peak FROM regular_season_games
+      WHERE drama_peak > 0 AND espn_event_id IS NOT NULL AND home_score IS NOT NULL AND away_score IS NOT NULL
+        AND sport IN (${marks(included.length)}) ORDER BY date, id`,
+    included.map((r) => r.sport),
+  );
+  console.log(`rows read from D1: ${rows.length} (the census counted ${M})`);
+  const take = LIMIT ? rows.slice(0, LIMIT) : rows;
+
+  // 3. One read per row, at the URL the client itself builds, run through the client's own reader.
+  const results = await pool(take, async (row) => {
+    const base = { id: row.id, sport: row.sport, date: row.date, home: row.home, away: row.away, event: row.espn_event_id };
+    const stored = { home: Number(row.home_score), away: Number(row.away_score) };
+    const url = clientSummaryUrl(clientSrc, row.espn_event_id);
+    const got = await readSummary(url);
+    const outcome = readOutcome(got.status);
+    if (outcome === 'client_reads_nothing') {
+      return { ...base, ok: true, agreement: 'no_states', final: null, wouldWrite: false, stored, httpStatus: got.status, scoringPlay: 0, scoringPlayWithoutWallclock: 0 };
+    }
+    if (outcome !== 'read') {
+      return { ...base, ok: false, error: got.error, status: got.status, relayError: got.relayError ?? null, cfRay: got.cfRay ?? null };
+    }
+    try {
+      const m = await measureClient(clientSrc, got.body, stored, row.espn_event_id);
+      if (!urlMatches(m.requested, url)) return { ...base, ok: false, error: `the client asked ${fmt(m.requested)}, this probe read ${url}`, status: got.status };
+      const { requested, ...rest } = m;
+      return { ...base, ok: true, httpStatus: got.status, ...rest };
+    } catch (e) {
+      return { ...base, ok: false, error: `measure threw: ${e.message}`, status: got.status };
+    }
+  });
+
+  // 4. The result.
+  const s = summarize(results);
+  console.log('\n=== RESULT ===');
+  console.log(`checked ${s.rows} of ${M} scored soccer finals${LIMIT ? ` (PROBE_LIMIT ${LIMIT})` : ''}; read ${s.read}, read failed ${s.readFailed}`);
+  console.log(`class (what the client's reader builds, against the stored final): ${fmt(s.byClass)}`);
+  console.log(`the client would write a score for ${s.wouldWrite} of ${s.read} read games; of those, ${s.wouldWriteDisagree} differ from the stored final`);
+  console.log(`  of the ${s.wouldWriteDisagree} that differ, ${s.disagreeWithDroppedScoringPlay} carry a scoring play with no wallclock (the client's \`.filter(e => e.wallclock)\` drops it)`);
+  console.log(`  HTTP 404 or 410 (the client reads nothing): ${results.filter((r) => r.ok && (r.httpStatus === 404 || r.httpStatus === 410)).length}`);
+  console.log('by sport:');
+  for (const [sport, by] of Object.entries(s.bySport)) {
+    const read = Object.values(by).reduce((a, b) => a + b, 0);
+    console.log(`  ${sport}: read ${read}, ${fmt(by)}`);
+  }
+  const disagree = results.filter((r) => r.ok && r.wouldWrite && r.agreement !== 'agree');
+  if (disagree.length) {
+    const dates = disagree.map((r) => r.date).sort();
+    console.log(`disagreeing rows span ${dates[0]} to ${dates[dates.length - 1]}`);
+  }
+  console.log(`\n${disagree.length} rows the client would write a different final for, first 40:`);
+  for (const r of disagree.slice(0, 40)) {
+    console.log(`  ${r.sport} ${r.date} ${r.home} v ${r.away} event ${r.event}: stored ${r.stored.home}-${r.stored.away}, client ${r.final.home}-${r.final.away}, ${r.agreement}, keyEvents ${r.keyEvents}, scoringPlay ${r.scoringPlay}${r.scoringPlayWithoutWallclock ? ` (${r.scoringPlayWithoutWallclock} with no wallclock)` : ''}, states ${r.states}`);
+  }
+  const failed = results.filter((r) => !r.ok);
+  console.log(`\n${failed.length} reads failed, first 20:`);
+  for (const r of failed.slice(0, 20)) console.log(`  ${r.sport} event ${r.event}: ${r.error}${r.relayError ? ` X-RELAY-Error ${r.relayError}` : ''}${r.cfRay ? ` colo ${r.cfRay}` : ''}`);
+
+  let incomplete = false;
+  if (!LIMIT && rows.length !== M) {
+    incomplete = true;
+    console.log(`\nINCOMPLETE: D1 returned ${rows.length} rows, the census counted ${M}`);
+  }
+  if (s.rows > 0 && s.readFailed / s.rows > 0.05) {
+    incomplete = true;
+    console.log(`\nINCOMPLETE: ${s.readFailed} of ${s.rows} reads failed (more than 5%)`);
+  }
+
+  mkdirSync('outbox', { recursive: true });
+  const file = `outbox/client-soccer-reader-comparison-${STAMP}${LIMIT ? '-smoke' : ''}.json`;
+  writeFileSync(file, JSON.stringify({
+    stamp: STAMP, relay: RELAY, limit: LIMIT || null, clientSha: CLIENT_SHA, relaySha: RELAY_SHA, clientBytes: clientSrc.length,
+    classifierCanary: canary, population: { total: M, included: included.map((r) => ({ sport: r.sport, eligible: Number(r.eligible), total: Number(r.total) })),
+      excluded: excluded.map((r) => ({ sport: r.sport, total: Number(r.total), scored: Number(r.scored) })) },
+    rowsFromD1: rows.length, summary: s,
+    rows: results.map((r) => (r.ok ? {
+      id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final,
+      states: r.states ?? 0, keyEvents: r.keyEvents ?? 0, scoringPlay: r.scoringPlay, scoringPlayWithoutWallclock: r.scoringPlayWithoutWallclock,
+      ...(r.httpStatus && r.httpStatus !== 200 ? { httpStatus: r.httpStatus } : {}),
+    } : r)),
+  }, null, 1));
+  console.log(`\nwrote ${file}`);
+  if (incomplete) {
+    console.log('INCOMPLETE: the measurement above is not a measurement of every scored soccer final.');
+    process.exit(2);
+  }
+}
+
+main().catch((e) => { console.error(`FATAL: ${e.stack || e.message}`); process.exit(1); });

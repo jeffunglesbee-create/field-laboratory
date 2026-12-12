@@ -222,6 +222,31 @@ jobs:
         if: always()
         run: python3 scripts/check-drama-backfill.py
 
+  # Its OWN job, for the reason drama-backfill has one. WHAT IT GUARDS: scripts/client-soccer-reader-lib.mjs measures what
+  # jubilant-bassoon's `fetchSoccerHistoricalStates` builds, by slicing that function out of the client's own
+  # src/legacy/field.js (jubilant-bassoon default branch, checked out unpinned at .client-src), so the comparison
+  # follows the client and a moved anchor fails instead of measuring something else. scripts/check-client-soccer-reader.mjs
+  # holds the library to hand-made summaries and then breaks the library (12) and the client's text (5), requiring every
+  # break to turn a fixture red (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md TASK 5).
+  # The comparison itself runs only on request, in client-soccer-reader-comparison.yml. Needs node, nothing else.
+  client-soccer-reader:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          path: .client-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The client's soccer reader is measured, and the check can be made to fail (17 breaks)
+        run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
+
   verify:
     runs-on: ubuntu-latest
     steps:
