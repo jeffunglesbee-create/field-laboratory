@@ -102,7 +102,7 @@ export function loadClientReader(clientSrc, summary, status = 200) {
  * `no_states` is the client's own: its reader returns [] and `_backfillOneDramaGame` writes nothing.
  */
 export function classify(states, stored) {
-  if (!Array.isArray(states) || states.length === 0) return { agreement: 'no_states', final: null, wouldWrite: false };
+  if (!Array.isArray(states) || states.length === 0) return { agreement: 'no_states', final: null };
   const last = states[states.length - 1];
   const final = { home: last.homeScore, away: last.awayScore };
   const recTotal = final.home + final.away;
@@ -113,7 +113,7 @@ export function classify(states, stored) {
   else if (recTotal === storedTotal) agreement = 'same_total_other_split';
   else if (recTotal < storedTotal) agreement = 'short';
   else agreement = 'long';
-  return { agreement, final, wouldWrite: true };
+  return { agreement, final };
 }
 
 /**
@@ -124,9 +124,19 @@ export function classify(states, stored) {
  * @param {string|number} eventId  the espn_event_id the client would pass
  */
 export async function measureClient(clientSrc, summary, stored, eventId, status = 200) {
-  const { reader, requested } = loadClientReader(clientSrc, summary, status);
-  const states = await reader(eventId);
+  // Two reads of the same summary. The first is the reader with no stored final: the CLASS is what it builds on its own.
+  // The second is the call `_backfillOneDramaGame` makes, with the row's stored final: whether the client WRITES is whether
+  // that read builds anything (the client writes nothing for an empty series). A client with no tally guard ignores the
+  // third argument, so the two reads are equal and `refused` is false for every row.
+  const first = loadClientReader(clientSrc, summary, status);
+  const states = await first.reader(eventId);
+  const second = loadClientReader(clientSrc, summary, status);
+  const guardedStates = await second.reader(eventId, undefined, { home: stored.home, away: stored.away });
+  const requested = first.requested;
   const ke = Array.isArray(summary.keyEvents) ? summary.keyEvents : [];
+  // A converted penalty. The relay's runner filters key events by type text and had to be taught this one (d800ad6c2); the
+  // client counts ESPN's own scoringPlay flag, so what matters here is whether that flag is set on it.
+  const penalties = ke.filter((e) => e && String(e.type?.text || '').toLowerCase() === 'penalty - scored');
   const scoring = ke.filter((e) => e && e.scoringPlay === true);
   // The client keeps only events with a wallclock and interpolates a state every 5 minutes between them, so the span of
   // these is what sets how many states it builds (a game of 2 hours is about 25; a span of weeks is thousands).
@@ -134,7 +144,11 @@ export async function measureClient(clientSrc, summary, stored, eventId, status 
     .sort((a, b) => Date.parse(a) - Date.parse(b));
   return {
     ...classify(states, stored),
+    wouldWrite: guardedStates.length > 0,
+    refused: states.length > 0 && guardedStates.length === 0,
     stored: { home: stored.home, away: stored.away },
+    penaltyScored: penalties.length,
+    penaltyScoredUnflagged: penalties.filter((e) => e.scoringPlay !== true).length,
     states: states.length,
     keyEvents: ke.length,
     scoringPlay: scoring.length,
@@ -142,6 +156,7 @@ export async function measureClient(clientSrc, summary, stored, eventId, status 
     wallclockFirst: wallclocks.length ? wallclocks[0] : null,
     wallclockLast: wallclocks.length ? wallclocks[wallclocks.length - 1] : null,
     requested,
+    requestedGuarded: second.requested,
   };
 }
 
@@ -155,6 +170,10 @@ export function summarize(results) {
     const s = (bySport[r.sport] ||= {});
     s[r.agreement] = (s[r.agreement] || 0) + 1;
   }
+  // The reader on its own: every game it builds states for whose final differs from the stored one.
+  const unguarded = read.filter((r) => r.agreement !== 'no_states' && r.agreement !== 'agree');
+  // The client as it is (the call _backfillOneDramaGame makes): a write whose final differs from the stored one. A client
+  // with the tally guard has none, by construction; a count above 0 means the guard is absent or broken.
   const disagree = read.filter((r) => r.wouldWrite && r.agreement !== 'agree');
   return {
     rows: results.length,
@@ -164,6 +183,63 @@ export function summarize(results) {
     bySport,
     wouldWrite: read.filter((r) => r.wouldWrite).length,
     wouldWriteDisagree: disagree.length,
-    disagreeWithDroppedScoringPlay: disagree.filter((r) => r.scoringPlayWithoutWallclock > 0).length,
+    refused: read.filter((r) => r.refused).length,
+    unguardedDisagree: unguarded.length,
+    disagreeWithDroppedScoringPlay: unguarded.filter((r) => r.scoringPlayWithoutWallclock > 0).length,
+    penaltyGames: read.filter((r) => r.penaltyScored > 0).length,
+    penaltyScoredUnflagged: read.reduce((n, r) => n + (r.penaltyScoredUnflagged || 0), 0),
   };
+}
+
+const WRITER_FROM = 'async function runDramaBackfillDiscovery';
+const WRITER_TO = '// ── Broadcast Narrative Index (BNI)';
+
+/**
+ * The client's WRITE path, evaluated: `_backfillOneDramaGame` with the reader it calls, sliced out of the same text, so
+ * what is measured is whether the client POSTs `/archive/drama` for a given row, not what a reader returns.
+ * Stand-ins, and only these: `fetch` (answers the summary; a GET is recorded in `requested`, a POST in `posts`), `Date` (a clock fixed at
+ * `nowIso`), `fetchMLBHistoricalStates` (two fixed states, recorded), `fetchTeamRank` (null), `computeDramaRetroactive`
+ * (a fixed arc, so what is measured is whether it is CALLED, not what it scores), `captureFieldError` (recorded).
+ */
+export function loadClientWriter(clientSrc, summary, status = 200, nowIso = '2026-12-12T12:00:00Z') {
+  const code = sliceBetween(clientSrc, READER_FROM, READER_TO) + '\n' + sliceBetween(clientSrc, WRITER_FROM, WRITER_TO)
+    + '\nreturn _backfillOneDramaGame;';
+  const fixed = Date.parse(nowIso);
+  // Only `Date.now()` is fixed: it is the one clock the client's window reads. A client that read `new Date()` with no
+  // argument would get the real clock, and the window fixtures (dated far ahead) would turn red rather than pass by chance.
+  class FixedDate extends Date {
+    static now() { return fixed; }
+  }
+  const requested = [];
+  const posts = [];
+  const errors = [];
+  const calls = { mlb: 0, scorer: 0 };
+  const standInFetch = async (url, init) => {
+    if (init && init.method === 'POST') {
+      posts.push({ url, body: JSON.parse(init.body) });
+      return { ok: true, status: 200, json: async () => ({ ok: true }) };
+    }
+    requested.push(url);
+    return { ok: status >= 200 && status < 300, status, json: async () => summary };
+  };
+  const write = new Function(
+    'ESPN_SUMMARY_RELAY', 'V2_RELAY_BASE', 'fetch', 'Date', 'fetchMLBHistoricalStates', 'fetchTeamRank', 'computeDramaRetroactive', 'captureFieldError', code,
+  )(
+    clientSummaryBase(clientSrc), 'https://relay.invalid', standInFetch, FixedDate,
+    async () => { calls.mlb++; return [{ homeScore: 0, awayScore: 0, period: 1, clock: '1', t: 1 }, { homeScore: 1, awayScore: 0, period: 9, clock: '9', t: 2 }]; },
+    async () => null,
+    (states, sport) => { calls.scorer++; return states.length ? { peak: 55, sport, states: states.length } : null; },
+    (fn, err) => { errors.push({ fn, message: err && err.message }); },
+  );
+  return { write, requested, posts, errors, calls };
+}
+
+/**
+ * Runs the client's write path for ONE archive row and ONE summary: did it POST, to where, and what did it read.
+ * @param {object} game  a row as /archive/drama-missing lists it: id, sport, date, home, away, home_score, away_score, espn_event_id
+ */
+export async function measureWrite(clientSrc, summary, game, { status = 200, nowIso } = {}) {
+  const w = loadClientWriter(clientSrc, summary, status, nowIso);
+  await w.write(game);
+  return { posted: w.posts.length, post: w.posts[0] || null, requested: w.requested, mlbCalls: w.calls.mlb, scorerCalls: w.calls.scorer, errors: w.errors };
 }

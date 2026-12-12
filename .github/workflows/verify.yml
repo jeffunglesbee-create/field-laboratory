@@ -244,8 +244,12 @@ jobs:
         with:
           node-version: '22'
 
-      - name: The client's soccer reader is measured, and the check can be made to fail (18 breaks)
+      - name: The client's soccer reader is measured, and the check can be made to fail (every break caught)
         run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
+
+      # The served-page check (its fixture is the bundle's own spelling of the guard; it reads no network here, the live read is in client-soccer-reader-comparison.yml).
+      - name: The served-page guard check can be made to fail (every break caught)
+        run: node scripts/check-served-soccer-guard.mjs --self-test
 
   verify:
     runs-on: ubuntu-latest

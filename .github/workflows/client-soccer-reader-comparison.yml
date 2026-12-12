@@ -48,10 +48,16 @@ jobs:
         with:
           node-version: '22'
 
-      # Rule 90: the comparison is not read until it has been made to fail on purpose (18 breaks of the library and
+      # Rule 90: the comparison is not read until it has been made to fail on purpose (every break of the library and
       # of the client's text), and it runs against THIS checkout of the client.
-      - name: The check can be made to fail (18 breaks)
+      - name: The check can be made to fail (every break caught)
         run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
+
+      # The comparison measures the client's SOURCE. A visitor runs the SERVED page, which is that source after the deploy's esbuild bundle and comment strip.
+      # This reads the served page for the five pieces of text that make the guard and the window, and judges it only when it serves the SW_VERSION this checkout's
+      # sw.js carries (a deploy that has not landed is NOT JUDGED, exit 2, not a pass). The deploy gate's own Confirm step asserts the SW_VERSION alone.
+      - name: The served page carries the tally guard and the 7-day window
+        run: node scripts/check-served-soccer-guard.mjs --client .client-src 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
 
       - name: Compare the client's reader with the stored finals
         env:

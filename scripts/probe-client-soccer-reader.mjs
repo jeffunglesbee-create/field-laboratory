@@ -9,8 +9,13 @@
 // the RELAY's reader; this asks it of the CLIENT's, run from the client's own text (scripts/client-soccer-reader-lib.mjs).
 //
 // WHAT A COUNT HERE MEANS. The client's POST of a score is write-once (`WHERE drama_peak IS NULL`), so a stored row is
-// never overwritten. A row counted as a disagreement is what the client WOULD write on a NULL row of that game. The
-// count is therefore the size of the risk, not a count of writes that happened. This probe writes nothing: the only
+// never overwritten. Each row is read TWICE through the client's own reader: once with no stored final (what the reader
+// builds on its own: the `class`), and once with the stored final, as `_backfillOneDramaGame` calls it (what the client
+// would WRITE). A client with the tally guard (owner 2026-12-12, "runner's protections") refuses a rebuilt final that
+// differs from the stored one, so `wouldWriteDisagree` must be 0 and `refused` is the count it turned away; a client
+// without the guard has `refused` 0 and `wouldWriteDisagree` equal to every row whose class is not `agree`. This probe
+// exits 3 when `wouldWriteDisagree` is above 0. The 7-day window is NOT measured here: the rows are old games, so it is
+// proven by the fixtures of scripts/check-client-soccer-reader.mjs (W14 to W19). This probe writes nothing: the only
 // D1 calls are SELECTs and the summaries are GETs.
 //
 // POPULATION (Rule 91: the coverage is printed, not implied). Every sport in the archive with a scored final
@@ -144,7 +149,7 @@ async function main() {
     const got = await readSummary(url);
     const outcome = readOutcome(got.status);
     if (outcome === 'client_reads_nothing') {
-      return { ...base, ok: true, agreement: 'no_states', final: null, wouldWrite: false, stored, httpStatus: got.status, scoringPlay: 0, scoringPlayWithoutWallclock: 0 };
+      return { ...base, ok: true, agreement: 'no_states', final: null, wouldWrite: false, refused: false, stored, httpStatus: got.status, scoringPlay: 0, scoringPlayWithoutWallclock: 0, penaltyScored: 0, penaltyScoredUnflagged: 0 };
     }
     if (outcome !== 'read') {
       return { ...base, ok: false, error: got.error, status: got.status, relayError: got.relayError ?? null, cfRay: got.cfRay ?? null };
@@ -163,9 +168,10 @@ async function main() {
   const s = summarize(results);
   console.log('\n=== RESULT ===');
   console.log(`checked ${s.rows} of ${M} scored soccer finals${LIMIT ? ` (PROBE_LIMIT ${LIMIT})` : ''}; read ${s.read}, read failed ${s.readFailed}`);
-  console.log(`class (what the client's reader builds, against the stored final): ${fmt(s.byClass)}`);
-  console.log(`the client would write a score for ${s.wouldWrite} of ${s.read} read games; of those, ${s.wouldWriteDisagree} differ from the stored final`);
-  console.log(`  of the ${s.wouldWriteDisagree} that differ, ${s.disagreeWithDroppedScoringPlay} carry a scoring play with no wallclock (the client's \`.filter(e => e.wallclock)\` drops it)`);
+  console.log(`class (what the client's reader builds on its own, against the stored final): ${fmt(s.byClass)}`);
+  console.log(`  of the ${s.unguardedDisagree} whose rebuilt final differs, ${s.disagreeWithDroppedScoringPlay} carry a scoring play with no wallclock (the client's \`.filter(e => e.wallclock)\` drops it)`);
+  console.log(`the client, as _backfillOneDramaGame calls it (stored final handed to the reader): refused ${s.refused} of ${s.read} read games, would write ${s.wouldWrite}; of those writes, ${s.wouldWriteDisagree} differ from the stored final`);
+  console.log(`converted penalties (type "Penalty - Scored"): ${s.penaltyGames} games carry one; ${s.penaltyScoredUnflagged} of those events have no scoringPlay flag and are missed by the client`);
   console.log(`  HTTP 404 or 410 (the client reads nothing): ${results.filter((r) => r.ok && (r.httpStatus === 404 || r.httpStatus === 410)).length}`);
   console.log('by sport:');
   for (const [sport, by] of Object.entries(s.bySport)) {
@@ -173,11 +179,16 @@ async function main() {
     console.log(`  ${sport}: read ${read}, ${fmt(by)}`);
   }
   const disagree = results.filter((r) => r.ok && r.wouldWrite && r.agreement !== 'agree');
+  const turnedAway = results.filter((r) => r.ok && r.refused);
   if (disagree.length) {
     const dates = disagree.map((r) => r.date).sort();
     console.log(`disagreeing rows span ${dates[0]} to ${dates[dates.length - 1]}`);
   }
-  console.log(`\n${disagree.length} rows the client would write a different final for, first 40:`);
+  console.log(`\n${turnedAway.length} rows the tally guard turned away, first 40:`);
+  for (const r of turnedAway.slice(0, 40)) {
+    console.log(`  ${r.sport} ${r.date} ${r.home} v ${r.away} event ${r.event}: stored ${r.stored.home}-${r.stored.away}, rebuilt ${r.final.home}-${r.final.away}, ${r.agreement}, keyEvents ${r.keyEvents}, scoringPlay ${r.scoringPlay}${r.scoringPlayWithoutWallclock ? ` (${r.scoringPlayWithoutWallclock} with no wallclock)` : ''}${r.penaltyScoredUnflagged ? `, ${r.penaltyScoredUnflagged} unflagged penalty` : ''}, states ${r.states}`);
+  }
+  console.log(`\n${disagree.length} rows the client would still WRITE a different final for (must be 0), first 40:`);
   for (const r of disagree.slice(0, 40)) {
     console.log(`  ${r.sport} ${r.date} ${r.home} v ${r.away} event ${r.event}: stored ${r.stored.home}-${r.stored.away}, client ${r.final.home}-${r.final.away}, ${r.agreement}, keyEvents ${r.keyEvents}, scoringPlay ${r.scoringPlay}${r.scoringPlayWithoutWallclock ? ` (${r.scoringPlayWithoutWallclock} with no wallclock)` : ''}, states ${r.states}`);
   }
@@ -212,7 +223,8 @@ async function main() {
       excluded: excluded.map((r) => ({ sport: r.sport, total: Number(r.total), scored: Number(r.scored) })) },
     rowsFromD1: rows.length, summary: s,
     rows: results.map((r) => (r.ok ? {
-      id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final,
+      id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final, wouldWrite: r.wouldWrite, refused: r.refused,
+      penaltyScored: r.penaltyScored, penaltyScoredUnflagged: r.penaltyScoredUnflagged,
       states: r.states ?? 0, keyEvents: r.keyEvents ?? 0, wallclockFirst: r.wallclockFirst ?? null, wallclockLast: r.wallclockLast ?? null, scoringPlay: r.scoringPlay, scoringPlayWithoutWallclock: r.scoringPlayWithoutWallclock,
       ...(r.httpStatus && r.httpStatus !== 200 ? { httpStatus: r.httpStatus } : {}),
     } : r)),
@@ -222,6 +234,11 @@ async function main() {
     console.log('INCOMPLETE: the measurement above is not a measurement of every scored soccer final.');
     process.exit(2);
   }
+  if (s.wouldWriteDisagree > 0) {
+    console.log(`FAIL: the client would still write a final that differs from the stored one for ${s.wouldWriteDisagree} of ${s.read} read games; the tally guard is absent or broken.`);
+    process.exit(3);
+  }
+  console.log(`PASS: checked ${s.rows} of ${M}; the client would write a differing final for 0 of ${s.read} read games (refused ${s.refused}).`);
 }
 
 main().catch((e) => { console.error(`FATAL: ${e.stack || e.message}`); process.exit(1); });

@@ -41,22 +41,22 @@ const CASES = [
   {
     name: 'two goals, one each, stored 1-1: agree, and the card is not a goal',
     event: '1001', summary: summary([goal('H', 10), card('A', 30), goal('A', 50)]), stored: { home: 1, away: 1 },
-    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: true, scoringPlay: 2, scoringPlayWithoutWallclock: 0, wallclockFirst: at(10), wallclockLast: at(50) },
+    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: true, refused: false, scoringPlay: 2, scoringPlayWithoutWallclock: 0, wallclockFirst: at(10), wallclockLast: at(50) },
   },
   {
     name: 'asymmetric 2-1 stored 2-1: agree (home and away are not swapped)',
     event: '1002', summary: summary([goal('H', 5), goal('A', 40), goal('H', 77)]), stored: { home: 2, away: 1 },
-    expect: { agreement: 'agree', final: { home: 2, away: 1 } },
+    expect: { agreement: 'agree', final: { home: 2, away: 1 }, wouldWrite: true, refused: false },
   },
   {
     name: 'no key events: the reader returns no states, so the client writes nothing',
     event: '1003', summary: summary([]), stored: { home: 0, away: 0 },
-    expect: { agreement: 'no_states', final: null, wouldWrite: false, states: 0 },
+    expect: { agreement: 'no_states', final: null, wouldWrite: false, refused: false, states: 0 },
   },
   {
-    name: 'a scoring play with no wallclock is dropped by the client: stored 1-0, client 0-0',
+    name: 'a scoring play with no wallclock is dropped by the reader: stored 1-0, it rebuilds 0-0, and the tally guard refuses the write',
     event: '1004', summary: summary([card('A', 10), goal('H', 40, { wallclock: undefined })]), stored: { home: 1, away: 0 },
-    expect: { agreement: 'empty_series_false_zero', final: { home: 0, away: 0 }, wouldWrite: true, scoringPlay: 1, scoringPlayWithoutWallclock: 1 },
+    expect: { agreement: 'empty_series_false_zero', final: { home: 0, away: 0 }, wouldWrite: false, refused: true, scoringPlay: 1, scoringPlayWithoutWallclock: 1 },
   },
   {
     name: 'no home team id among the competitors: the reader returns no states',
@@ -66,46 +66,134 @@ const CASES = [
   {
     name: 'interpolation adds states between distant events and does not change the final',
     event: '1006', summary: summary([goal('H', 5), card('A', 45)]), stored: { home: 1, away: 0 },
-    expect: { agreement: 'agree', final: { home: 1, away: 0 }, statesAbove: 2 },
+    expect: { agreement: 'agree', final: { home: 1, away: 0 }, wouldWrite: true, statesAbove: 2 },
   },
   {
-    name: 'the client counts every scoring play whatever its type, and a flagged-false event is not a goal',
+    name: 'the client counts every scoring play whatever its type, and a flagged-false event is not a goal (a converted penalty ESPN flags is counted)',
     event: '1007',
     summary: summary([goal('H', 10, { type: { text: 'Penalty - Scored' } }), { ...goal('A', 60, { type: { text: 'Penalty - Saved' } }), scoringPlay: false }]),
     stored: { home: 1, away: 0 },
-    expect: { agreement: 'agree', final: { home: 1, away: 0 }, scoringPlay: 1 },
+    expect: { agreement: 'agree', final: { home: 1, away: 0 }, wouldWrite: true, scoringPlay: 1, penaltyScored: 1, penaltyScoredUnflagged: 0 },
   },
   {
-    name: 'two scoring plays against a stored 1-0: long',
+    name: 'two scoring plays against a stored 1-0: long, refused',
     event: '1008', summary: summary([goal('H', 10), goal('H', 50)]), stored: { home: 1, away: 0 },
-    expect: { agreement: 'long', final: { home: 2, away: 0 } },
+    expect: { agreement: 'long', final: { home: 2, away: 0 }, wouldWrite: false, refused: true },
   },
   {
-    name: 'two home goals against a stored 1-1: same total, other split',
+    name: 'two home goals against a stored 1-1: same total, other split, refused',
     event: '1009', summary: summary([goal('H', 10), goal('H', 50)]), stored: { home: 1, away: 1 },
-    expect: { agreement: 'same_total_other_split', final: { home: 2, away: 0 } },
+    expect: { agreement: 'same_total_other_split', final: { home: 2, away: 0 }, wouldWrite: false, refused: true },
   },
   {
-    name: 'one goal against a stored 3-0: short',
+    name: 'one goal against a stored 3-0: short, refused (the home side differs, the away side agrees)',
     event: '1010', summary: summary([goal('H', 10), card('A', 50)]), stored: { home: 3, away: 0 },
-    expect: { agreement: 'short', final: { home: 1, away: 0 } },
+    expect: { agreement: 'short', final: { home: 1, away: 0 }, wouldWrite: false, refused: true },
   },
   {
     name: 'an HTTP 404 answer: the client reads nothing and writes nothing, whatever the body says',
     event: '1011', summary: summary([goal('H', 10)]), stored: { home: 1, away: 0 }, status: 404,
-    expect: { agreement: 'no_states', final: null, wouldWrite: false, states: 0 },
+    expect: { agreement: 'no_states', final: null, wouldWrite: false, refused: false, states: 0 },
   },
   {
     name: 'an event id is URL-encoded and the slug is the default fifa.world: the client asked for exactly the URL the caller read',
     event: '12 3', summary: summary([goal('H', 10)]), stored: { home: 1, away: 0 },
     expect: { agreement: 'agree', urlRead: true },
   },
+  {
+    name: 'a converted penalty ESPN does NOT flag as a scoring play is missed by the client: stored 1-0, it rebuilds 0-0, the guard refuses, and the probe counts it',
+    event: '1013',
+    summary: summary([{ ...goal('H', 10, { type: { text: 'Penalty - Scored' } }), scoringPlay: false }, card('A', 60)]),
+    stored: { home: 1, away: 0 },
+    expect: { agreement: 'empty_series_false_zero', final: { home: 0, away: 0 }, wouldWrite: false, refused: true, penaltyScored: 1, penaltyScoredUnflagged: 1 },
+  },
+  {
+    name: 'one home goal against a stored 1-1: short, refused (the home side agrees, the away side differs)',
+    event: '1014', summary: summary([goal('H', 10), card('A', 50)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'short', final: { home: 1, away: 0 }, wouldWrite: false, refused: true },
+  },
+  {
+    name: 'a 0-0 game with cards only, stored 0-0: the rebuilt final agrees, so it is written (a refusal is not "no goals")',
+    event: '1015', summary: summary([card('H', 10), card('A', 50)]), stored: { home: 0, away: 0 },
+    expect: { agreement: 'agree', final: { home: 0, away: 0 }, wouldWrite: true, refused: false },
+  },
 ];
+
+// ---- the client's WRITE path (_backfillOneDramaGame), evaluated with the reader it calls ----
+
+// The clock the writer sees is fixed far in the future, so the window cannot be satisfied by the real clock of the day this runs on.
+const NOW = '2099-01-10T12:00:00Z';
+const daysBefore = (n) => new Date(Date.parse(NOW.slice(0, 10) + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10);
+const row = (over = {}) => ({ id: 'g1', sport: 'EPL', date: daysBefore(2), home: 'Home FC', away: 'Away FC', home_score: 1, away_score: 1, espn_event_id: '2001', ...over });
+
+/** Each case: a row as /archive/drama-missing lists it, the summary ESPN would answer, and what the client may do with them. */
+const WRITE_CASES = [
+  { name: 'W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once',
+    game: row(), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1, mlbCalls: 0, sourceId: 'g1', peak: 55, arcSport: 'soccer' } },
+  { name: 'W2 a short rebuilt final (stored 3-0, one goal) is read and refused: no POST, the scorer never ran',
+    game: row({ home_score: 3, away_score: 0 }), summary: summary([goal('H', 10), card('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W3 a long rebuilt final (stored 1-0, two goals) is refused',
+    game: row({ home_score: 1, away_score: 0 }), summary: summary([goal('H', 10), goal('H', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W4 the same total on the other split (stored 1-1, home scores twice) is refused',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 10), goal('H', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W5 a scoring play with no wallclock (stored 1-0, rebuilt 0-0) is refused',
+    game: row({ home_score: 1, away_score: 0 }), summary: summary([card('A', 10), goal('H', 40, { wallclock: undefined })]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W6 only the away side differs (stored 1-1, rebuilt 1-0): refused',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 10), card('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W7 only the home side differs (stored 2-1, rebuilt 1-1): refused',
+    game: row({ home_score: 2, away_score: 1 }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W8 a stored home score of null is not a final to compare with: refused, not coerced to 0',
+    game: row({ home_score: null, away_score: 0 }), summary: summary([card('A', 10), card('H', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W9 a stored score that is a string ("1") is refused, not coerced',
+    game: row({ home_score: '1', away_score: 1 }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W10 a stored score that is not an integer (1.5) is refused',
+    game: row({ home_score: 1.5, away_score: 1 }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W11 a stored away score of undefined (the field absent) is refused',
+    game: (() => { const r = row({ home_score: 1 }); delete r.away_score; return r; })(), summary: summary([goal('H', 10), card('A', 50)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W12 a 0-0 game with cards only, stored 0-0, is written: a refusal is not "no goals"',
+    game: row({ home_score: 0, away_score: 0 }), summary: summary([card('H', 10), card('A', 50)]),
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1, sourceId: 'g1' } },
+  { name: 'W13 an HTTP 404 answer posts nothing',
+    game: row(), summary: summary([goal('H', 10), goal('A', 50)]), status: 404,
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W14 a game dated 8 days before the clock is outside the window: not read, nothing posted',
+    game: row({ date: daysBefore(8) }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0 } },
+  { name: 'W15 a game dated exactly 7 days before the clock is inside the window: read and written',
+    game: row({ date: daysBefore(7) }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1 } },
+  { name: 'W16 a game dated 6 days before the clock is inside the window: read and written',
+    game: row({ date: daysBefore(6) }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1 } },
+  { name: 'W17 the window is measured from the UTC day, not the hour: a game 7 days back at 23:59 UTC is still inside',
+    game: row({ date: daysBefore(7) }), summary: summary([goal('H', 10), goal('A', 50)]), nowIso: '2099-01-10T23:59:59Z',
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1 } },
+  { name: 'W18 an MLB row 30 days old is still written: the window does not touch MLB, and the soccer reader is not asked',
+    game: row({ sport: 'MLB', date: daysBefore(30), espn_event_id: '3001' }), summary: summary([]),
+    expect: { posted: 1, requestedCount: 0, mlbCalls: 1, scorerCalls: 1, arcSport: 'mlb' } },
+  { name: 'W19 a non-MLB row that is not soccer and is 20 days old is not read either (the client has no classifier; the window covers its whole non-MLB branch)',
+    game: row({ sport: 'WNBA', date: daysBefore(20), espn_event_id: '4001' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0 } },
+];
+
 
 const results = [];
 const check = (name, ok, detail = '') => {
   results.push({ name, ok: !!ok, detail });
 };
+
+const safeParse = (t) => { try { return JSON.parse(t); } catch { return null; } };
 
 function subset(actual, expected) {
   for (const [k, v] of Object.entries(expected)) {
@@ -134,6 +222,30 @@ async function runFixtures(lib, clientSrc) {
       else if (!read.endsWith('/sports/soccer/fifa.world/summary?event=12%203')) why = `unexpected URL ${read}`;
     }
     check(c.name, !why, why);
+  }
+
+  // The client's write path, row by row: did it POST /archive/drama, what did it read, and did it call the scorer.
+  for (const c of WRITE_CASES) {
+    let got;
+    try {
+      got = await lib.measureWrite(clientSrc, c.summary, c.game, { status: c.status, nowIso: c.nowIso || NOW });
+    } catch (e) {
+      check(c.name, false, `threw: ${e.message}`);
+      continue;
+    }
+    const e = c.expect;
+    const arc = got.post ? safeParse(got.post.body.drama_arc) : null;
+    const reasons = [];
+    if (got.posted !== e.posted) reasons.push(`posted ${got.posted}, want ${e.posted}`);
+    if (e.requestedCount !== undefined && got.requested.length !== e.requestedCount) reasons.push(`read ${got.requested.length} URL(s), want ${e.requestedCount}`);
+    if (e.scorerCalls !== undefined && got.scorerCalls !== e.scorerCalls) reasons.push(`scorer called ${got.scorerCalls} time(s), want ${e.scorerCalls}`);
+    if (e.mlbCalls !== undefined && got.mlbCalls !== e.mlbCalls) reasons.push(`MLB reader called ${got.mlbCalls} time(s), want ${e.mlbCalls}`);
+    if (e.sourceId !== undefined && got.post?.body.source_id !== e.sourceId) reasons.push(`source_id ${JSON.stringify(got.post?.body.source_id)}, want ${JSON.stringify(e.sourceId)}`);
+    if (e.peak !== undefined && got.post?.body.drama_peak !== e.peak) reasons.push(`drama_peak ${JSON.stringify(got.post?.body.drama_peak)}, want ${e.peak}`);
+    if (e.arcSport !== undefined && arc?.sport !== e.arcSport) reasons.push(`arc sport ${JSON.stringify(arc?.sport)}, want ${JSON.stringify(e.arcSport)}`);
+    if (got.errors.length) reasons.push(`the client reported ${got.errors.length} error(s): ${JSON.stringify(got.errors[0])}`);
+    if (got.post && !/\/archive\/drama$/.test(got.post.url)) reasons.push(`POST went to ${got.post.url}`);
+    check(c.name, reasons.length === 0, reasons.join('; '));
   }
 
   // urlMatches must refuse a different URL, two requests, and none.
@@ -168,16 +280,21 @@ async function runFixtures(lib, clientSrc) {
 
   // summarize counts by class and by sport, and names the rows the client would write that differ.
   const sample = [
-    { ok: true, sport: 'MLS', agreement: 'agree', wouldWrite: true, scoringPlayWithoutWallclock: 0 },
-    { ok: true, sport: 'MLS', agreement: 'short', wouldWrite: true, scoringPlayWithoutWallclock: 1 },
-    { ok: true, sport: 'EPL', agreement: 'no_states', wouldWrite: false, scoringPlayWithoutWallclock: 0 },
+    { ok: true, sport: 'MLS', agreement: 'agree', wouldWrite: true, refused: false, scoringPlayWithoutWallclock: 0, penaltyScored: 1, penaltyScoredUnflagged: 0 },
+    { ok: true, sport: 'MLS', agreement: 'short', wouldWrite: false, refused: true, scoringPlayWithoutWallclock: 1, penaltyScored: 1, penaltyScoredUnflagged: 1 },
+    { ok: true, sport: 'EPL', agreement: 'no_states', wouldWrite: false, refused: false, scoringPlayWithoutWallclock: 0, penaltyScored: 0, penaltyScoredUnflagged: 0 },
     { ok: false, sport: 'EPL' },
   ];
   const s = lib.summarize(sample);
   check('summarize: rows, read, readFailed', s.rows === 4 && s.read === 3 && s.readFailed === 1, JSON.stringify(s));
   check('summarize: byClass and bySport', s.byClass.agree === 1 && s.byClass.short === 1 && s.byClass.no_states === 1 && s.bySport.MLS?.short === 1 && s.bySport.EPL?.no_states === 1, JSON.stringify(s));
-  check('summarize: a no_states row is not a write, and only a write that differs counts as a disagreement',
-    s.wouldWrite === 2 && s.wouldWriteDisagree === 1 && s.disagreeWithDroppedScoringPlay === 1, JSON.stringify(s));
+  check('summarize: a no_states row is not a write, a refused row is not a write, and only a write that differs counts as a disagreement',
+    s.wouldWrite === 1 && s.wouldWriteDisagree === 0 && s.refused === 1 && s.unguardedDisagree === 1 && s.disagreeWithDroppedScoringPlay === 1, JSON.stringify(s));
+  check('summarize: penalty games and unflagged penalties are counted from the rows that were read',
+    s.penaltyGames === 2 && s.penaltyScoredUnflagged === 1, JSON.stringify(s));
+  const unguardedSample = lib.summarize([{ ok: true, sport: 'MLS', agreement: 'short', wouldWrite: true, refused: false, scoringPlayWithoutWallclock: 0, penaltyScored: 0, penaltyScoredUnflagged: 0 }]);
+  check('summarize: a client with no tally guard (a differing final that is still written) shows as wouldWriteDisagree',
+    unguardedSample.wouldWriteDisagree === 1 && unguardedSample.refused === 0, JSON.stringify(unguardedSample));
   return results.map((r) => ({ ...r }));
 }
 
@@ -187,7 +304,6 @@ async function runFixtures(lib, clientSrc) {
 const LIB_BREAKS = [
   ['B1 the final is read from the first state', 'const last = states[states.length - 1];', 'const last = states[0];', 'a game that ends 2-1 reads 0-0'],
   ['B2 home and away swapped in the comparison', 'if (final.home === stored.home && final.away === stored.away) agreement', 'if (final.home === stored.away && final.away === stored.home) agreement', 'an asymmetric game disagrees with itself'],
-  ['B3 a game with no states is still a write', 'return { agreement: \'no_states\', final: null, wouldWrite: false };', 'return { agreement: \'no_states\', final: null, wouldWrite: true };', 'the client is said to write a score it never sends'],
   ['B4 short and long swapped', "else if (recTotal < storedTotal) agreement = 'short';", "else if (recTotal > storedTotal) agreement = 'short';", 'a short tally is named long'],
   ['B5 the empty-series class is gone', "else if (recTotal === 0 && storedTotal > 0) agreement = 'empty_series_false_zero';\n", '', 'a 0-0 reading of a scored game is named short'],
   ['B6 the slicer does not require a unique start anchor', 'if (a !== 1) throw new Error(`anchor must occur exactly once, found ${a}: ${JSON.stringify(from)}`);', '', 'a repeated anchor slices whichever came first'],
@@ -198,6 +314,15 @@ const LIB_BREAKS = [
   ['B10 the by-sport counts are dropped', 'const s = (bySport[r.sport] ||= {});', 'const s = {};', 'the per-sport table is empty'],
   ['B11 a 410 is no longer a settled read', "if (status === 404 || status === 410) return 'client_reads_nothing';", "if (status === 404) return 'client_reads_nothing';", 'a gone summary is counted as a failed read'],
   ['B12 the sliced classifier is replaced by one that answers soccer for everything', "'\\nreturn classifySport;'", "'\\nreturn () => \\'soccer\\';'", 'every sport is in the population'],
+  ['B14 a refused row is never reported as refused', 'refused: states.length > 0 && guardedStates.length === 0,', 'refused: false,', 'the guard cannot be seen refusing anything'],
+  ['B15 whether the client writes is read from the unguarded states', 'wouldWrite: guardedStates.length > 0,', 'wouldWrite: states.length > 0,', 'a refused row is counted as a write'],
+  ['B16 the second read passes no stored final', 'second.reader(eventId, undefined, { home: stored.home, away: stored.away })', 'second.reader(eventId)', 'the guard is never exercised by the measurement'],
+  ['B17 the writer reads the real clock, not the fixed one', 'static now() { return fixed; }', 'static now() { return Date.now(); }', 'the window is measured from the day the check runs'],
+  ['B18 a POST is not recorded', 'posts.push({ url, body: JSON.parse(init.body) });', 'void init;', 'a written row shows no POST'],
+  ['B19 a GET is recorded twice', "    if (init && init.method === 'POST') {\n      posts.push", "    requested.push(url);\n    if (init && init.method === 'POST') {\n      posts.push", 'a read is counted as two'],
+  ['B20 the unflagged-penalty count is dropped', 'penaltyScoredUnflagged: penalties.filter((e) => e.scoringPlay !== true).length,', 'penaltyScoredUnflagged: 0,', 'a penalty ESPN does not flag is invisible'],
+  ['B21 the refused count of the summary is dropped', 'refused: read.filter((r) => r.refused).length,', 'refused: 0,', 'the summary never reports a refusal'],
+  ['B22 the unflagged-penalty total of the summary is dropped', 'penaltyScoredUnflagged: read.reduce((n, r) => n + (r.penaltyScoredUnflagged || 0), 0),', 'penaltyScoredUnflagged: 0,', 'the summary never reports an unflagged penalty'],
 ];
 
 /** A break of the CLIENT'S text, applied to the real field.js text: proves the library measures the client's reader. */
@@ -207,6 +332,18 @@ const CLIENT_BREAKS = [
   ['C3 the client reads another league slug', "const slug = league || 'fifa.world';", "const slug = league || 'eng.1';", 'the client asks for a different URL'],
   ['C5 the client no longer refuses a non-OK answer', 'AbortSignal.timeout(15000) });\n    if (!r.ok) return [];\n    const data = await r.json();\n    const competitors', 'AbortSignal.timeout(15000) });\n    const data = await r.json();\n    const competitors', 'a 404 body is read as if it were a summary'],
   ['C4 the client no longer needs a home team id', 'if (!homeTeamId) return [];', '', 'every goal of a game with no home id goes to the away side'],
+  ['C6 the tally comparison is gone', 'if (!last || last.homeScore !== storedFinal.home || last.awayScore !== storedFinal.away) return [];', 'if (!last) return [];', 'a rebuilt final that differs from the stored one is written'],
+  ['C7 the away side is no longer compared', 'last.homeScore !== storedFinal.home || last.awayScore !== storedFinal.away', 'last.homeScore !== storedFinal.home', 'a game whose away tally differs is written'],
+  ['C8 the home side is no longer compared', 'last.homeScore !== storedFinal.home || last.awayScore !== storedFinal.away', 'last.awayScore !== storedFinal.away', 'a game whose home tally differs is written'],
+  ['C9 the stored final is compared by sum, not by side', 'last.homeScore !== storedFinal.home || last.awayScore !== storedFinal.away', 'last.homeScore + last.awayScore !== storedFinal.home + storedFinal.away', 'a game with the same total on the other split is written'],
+  ['C10 the call no longer hands the reader the stored final', 'undefined, { home: g.home_score, away: g.away_score })', 'undefined)', 'the guard is never given a final to compare with'],
+  ['C11 the window is 8 days', 'const SOCCER_BACKFILL_DAYS = 7;', 'const SOCCER_BACKFILL_DAYS = 8;', 'a game 8 days back is still read'],
+  ['C12 the window edge is excluded', 'g.date < soccerBackfillCutoff()', 'g.date <= soccerBackfillCutoff()', 'a game exactly 7 days back is no longer read'],
+  ['C13 the window comparison is inverted', 'g.date < soccerBackfillCutoff()', 'g.date > soccerBackfillCutoff()', 'recent games are skipped and old ones are read'],
+  ['C14 the window applies to MLB too', 'if (!isMLB && g.date < soccerBackfillCutoff()) return;', 'if (g.date < soccerBackfillCutoff()) return;', 'an MLB row more than 7 days old is no longer written'],
+  ['C15 the window is gone', "  if (!isMLB && g.date < soccerBackfillCutoff()) return; // outside the 7-day window: not read, nothing written\n", '', 'a game of any age is read'],
+  ['C16 the cutoff counts forward from now', 'Date.now() - SOCCER_BACKFILL_DAYS * 86400000', 'Date.now() + SOCCER_BACKFILL_DAYS * 86400000', 'every game is outside the window'],
+  ['C17 the cutoff is a timestamp, not a day', 'SOCCER_BACKFILL_DAYS * 86400000).toISOString().slice(0, 10);', 'SOCCER_BACKFILL_DAYS * 86400000).toISOString();', 'a game dated on the cutoff day compares below the cutoff'],
 ];
 
 function applyBreak(text, [name, anchor, replacement]) {
