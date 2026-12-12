@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `5754ad6` | 2026-12-12 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-12 [skip ci] |
+| `5754ad6` | 2026-12-12 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-12 [skip ci] |
+| `5754ad6` | 2026-12-12 | [sport-vocabulary-2026-12-12T05-40-02-739Z.json](sport-vocabulary-2026-12-12T05-40-02-739Z.json) | drift-sentinel: ok on 2026-12-12 [skip ci] |
+| `204f33b` | 2026-12-11 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-11T23:55 [skip ci] |
 | `a72e251` | 2026-12-11 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `39c4f40` | 2026-12-11 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 48856062035 |
 | `020c14b` | 2026-12-11 | [cc-session-2026-12-11-drama-backfill-retry-window-lab.md](cc-session-2026-12-11-drama-backfill-retry-window-lab.md) | verify: drama backfill check holds the soccer retry window (D3), 17 new mutants |
