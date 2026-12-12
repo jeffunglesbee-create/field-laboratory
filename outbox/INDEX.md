@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `601c863` | 2026-12-12 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `525a0e0` | 2026-12-12 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49013870883 |
 | `038f1ab` | 2026-12-12 | [cc-session-2026-12-12-client-soccer-protections-lab.md](cc-session-2026-12-12-client-soccer-protections-lab.md) | outbox: Task 5 option (b) read on a runner: the served page carries the guard, 2,325 of 2,325 would write the stored final |
 | `038f1ab` | 2026-12-12 | [client-soccer-reader-selftest-20261212.log](client-soccer-reader-selftest-20261212.log) | outbox: Task 5 option (b) read on a runner: the served page carries the guard, 2,325 of 2,325 would write the stored final |
