@@ -1,0 +1,60 @@
+=== client soccer reader vs stored finals 20261212T165345Z ===
+relay https://field-relay-nba.jeffunglesbee.workers.dev
+client e8c989d4a0d999b4696cdb294932c3101db26ffc (.client-src/src/legacy/field.js, 2361410 bytes); relay classifier from relay 9cc0ea654de9c309c9536f1f9ef90f436c22bf76 (.relay-src/scripts/drama-backfill.mjs)
+classifier canary: {"Serie A":"soccer","MLB":"mlb","NBA":"other","FIFA World Cup":"soccer"}
+URL the client builds for event 1: https://field-relay-nba.jeffunglesbee.workers.dev/espn-summary/sports/soccer/fifa.world/summary?event=1
+
+sports in the archive: 32; the relay calls 19 of them soccer; 16 have scored finals (the population), 3 do not
+included (sport: eligible of total rows):
+  Bundesliga: 109 of 114
+  EFL Championship: 1 of 251
+  EFL League One: 205 of 216
+  EFL League Two: 213 of 225
+  EPL: 166 of 170
+  FIFA World Cup: 103 of 103
+  La Liga: 159 of 169
+  Ligue 1: 120 of 125
+  MLS: 328 of 754
+  Serie A: 1 of 144
+  UEFA Champions League: 297 of 297
+  UEFA Champions League Qualifying: 11 of 11
+  UEFA Europa Conference League: 243 of 243
+  UEFA Europa Conference League Qualifying: 48 of 48
+  UEFA Europa League: 297 of 297
+  UEFA Europa League Qualifying: 24 of 24
+excluded soccer (no scored final, so a stored 0 or no id; rows in the archive):
+  EFL Cup: 81 rows, 0 scored
+  EFL Trophy: 109 rows, 0 scored
+  FA Cup: 60 rows, 0 scored
+population: 2325 scored soccer finals in 16 sports
+rows read from D1: 2325 (the census counted 2325)
+
+=== RESULT ===
+checked 2325 of 2325 scored soccer finals; read 2325, read failed 0
+class (what the client's reader builds, against the stored final): {"agree":2325}
+the client would write a score for 2325 of 2325 read games; of those, 0 differ from the stored final
+  of the 0 that differ, 0 carry a scoring play with no wallclock (the client's `.filter(e => e.wallclock)` drops it)
+  HTTP 404 or 410 (the client reads nothing): 0
+by sport:
+  UEFA Champions League: read 297, {"agree":297}
+  UEFA Europa League: read 297, {"agree":297}
+  UEFA Europa Conference League: read 243, {"agree":243}
+  EPL: read 166, {"agree":166}
+  Ligue 1: read 120, {"agree":120}
+  MLS: read 328, {"agree":328}
+  La Liga: read 159, {"agree":159}
+  FIFA World Cup: read 103, {"agree":103}
+  EFL League One: read 205, {"agree":205}
+  EFL League Two: read 213, {"agree":213}
+  UEFA Champions League Qualifying: read 11, {"agree":11}
+  UEFA Europa Conference League Qualifying: read 48, {"agree":48}
+  UEFA Europa League Qualifying: read 24, {"agree":24}
+  Bundesliga: read 109, {"agree":109}
+  EFL Championship: read 1, {"agree":1}
+  Serie A: read 1, {"agree":1}
+
+0 rows the client would write a different final for, first 40:
+
+0 reads failed, first 20:
+
+wrote outbox/client-soccer-reader-comparison-20261212T165345Z.json
