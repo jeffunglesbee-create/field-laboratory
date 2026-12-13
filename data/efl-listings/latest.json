@@ -1,66 +1,10 @@
 {
- "capturedAt": "2026-12-12T01:58:24.580Z",
+ "capturedAt": "2026-12-13T00:41:44.825Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 49,
+   "declaredTotal": 41,
    "events": [
-    {
-     "title": "Preston North End vs. Middlesbrough",
-     "home": "Preston North End",
-     "away": "Middlesbrough",
-     "streamStart": "2026-12-12T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Stoke City vs. West Bromwich Albion",
-     "home": "Stoke City",
-     "away": "West Bromwich Albion",
-     "streamStart": "2026-12-12T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Chesterfield vs. Grimsby Town",
-     "home": "Chesterfield",
-     "away": "Grimsby Town",
-     "streamStart": "2026-12-12T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wolves vs. Millwall",
-     "home": "Wolves",
-     "away": "Millwall",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Charlton Athletic vs. Swansea City",
-     "home": "Charlton Athletic",
-     "away": "Swansea City",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "West Ham United vs. Bristol City",
-     "home": "West Ham United",
-     "away": "Bristol City",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Sheffield United vs. Burnley",
-     "home": "Sheffield United",
-     "away": "Burnley",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Cardiff City vs. Southampton",
-     "home": "Cardiff City",
-     "away": "Southampton",
-     "streamStart": "2026-12-12T14:20:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Lincoln City vs. Norwich City",
      "home": "Lincoln City",
@@ -97,6 +41,13 @@
      "upcoming": true
     },
     {
+     "title": "Birmingham City vs. West Ham United",
+     "home": "Birmingham City",
+     "away": "West Ham United",
+     "streamStart": "2026-12-19T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
      "title": "Swansea City vs. Preston North End",
      "home": "Swansea City",
      "away": "Preston North End",
@@ -104,10 +55,10 @@
      "upcoming": true
     },
     {
-     "title": "Birmingham City vs. West Ham United",
-     "home": "Birmingham City",
-     "away": "West Ham United",
-     "streamStart": "2026-12-19T11:50:00.000Z",
+     "title": "Wrexham vs. Queens Park Rangers",
+     "home": "Wrexham",
+     "away": "Queens Park Rangers",
+     "streamStart": "2026-12-19T14:00:00.000Z",
      "upcoming": true
     },
     {
@@ -130,23 +81,61 @@
      "away": "Wolves",
      "streamStart": "2026-12-19T14:00:00.000Z",
      "upcoming": true
+    },
+    {
+     "title": "Reading vs. Leicester City",
+     "home": "Reading",
+     "away": "Leicester City",
+     "streamStart": "2026-12-19T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Middlesbrough vs. Portsmouth",
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
+     "streamStart": "2026-12-19T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Grimsby Town vs. Barnet",
+     "home": "Grimsby Town",
+     "away": "Barnet",
+     "streamStart": "2026-12-19T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bolton Wanderers vs. Burnley",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
+     "streamStart": "2026-12-26T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Sheffield United vs. Middlesbrough",
+     "home": "Sheffield United",
+     "away": "Middlesbrough",
+     "streamStart": "2026-12-26T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Peterborough United vs. Wycombe Wanderers",
+     "home": "Peterborough United",
+     "away": "Wycombe Wanderers",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "The Golazo Show",
+     "home": null,
+     "away": null,
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
     }
    ]
   },
   "wst": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 11,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "Bolton Wanderers",
-     "away": "Wrexham AFC",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 12,
@@ -185,6 +174,19 @@
      "day": 12,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Millwall",
+     "services": [
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 12,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Sheffield United",
      "away": "Burnley",
      "services": [
@@ -211,19 +213,6 @@
      "away": "Swansea City",
      "services": [
       "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 12,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Millwall",
-     "services": [
-      "CBS Sports Golazo Network",
-      "Paramount+",
-      "Amazon Prime Video"
      ]
     },
     {
@@ -267,7 +256,11 @@
      "home": "Swansea City",
      "away": "Preston North End",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -278,7 +271,11 @@
      "home": "Norwich City",
      "away": "Wolverhampton Wanderers",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -288,6 +285,17 @@
      "timeEt": "10:00 AM",
      "home": "Wrexham AFC",
      "away": "Queens Park Rangers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Burnley",
+     "away": "Stoke City",
      "services": [
       "Paramount+"
      ]
@@ -316,11 +324,11 @@
     },
     {
      "month": "December",
-     "day": 19,
+     "day": 26,
      "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Burnley",
-     "away": "Stoke City",
+     "timeEt": "07:30 AM",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
      "services": [
       "Paramount+"
      ]
@@ -340,9 +348,20 @@
      "month": "December",
      "day": 26,
      "year": 2026,
-     "timeEt": "07:30 AM",
-     "home": "Bolton Wanderers",
-     "away": "Burnley",
+     "timeEt": "10:00 AM",
+     "home": "Stoke City",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
      "services": [
       "Paramount+"
      ]
@@ -354,17 +373,6 @@
      "timeEt": "10:00 AM",
      "home": "West Ham United",
      "away": "Norwich City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Stoke City",
-     "away": "Wrexham AFC",
      "services": [
       "Paramount+"
      ]
@@ -393,44 +401,11 @@
     },
     {
      "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Swansea City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
      "day": 29,
      "year": 2026,
      "timeEt": "01:00 PM",
      "home": "Wrexham AFC",
      "away": "Blackburn Rovers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -451,8 +426,30 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
      "home": "Swansea City",
      "away": "Queens Park Rangers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Burnley",
+     "away": "Lincoln City",
      "services": [
       "Paramount+"
      ]
@@ -512,12 +509,40 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Report: Cristiano Ronaldo hit by Kingsley Coman blow ahead of Al Nassr’s Saudi Super Cup semifinal",
-      "Cristiano Ronaldo gets a boost as Postecoglou provides positive update on Inigo Martinez",
-      "Hugo Lloris retires from soccer: How many World Cup winners are left in MLS alongside Lionel Messi?",
-      "Ivan Toney widens gap over Cristiano Ronaldo in Saudi Pro League Golden Boot race as Ollie Watkins catches up",
-      "New video shows Lamine Yamal’s reaction to Argentina’s World Cup comeback, wanting a final against Lionel Messi",
-      "Cristiano Ronaldo’s Al Nassr receives clarity on Joao Felix’s future amid Barcelona rumors"
+      "Cristiano Ronaldo leads Al Nassr past Al Shabab to set reported winning record in Saudi Pro League",
+      "Rosario Central vs River Plate: Confirmed lineups for the 2026 Argentine Primera Division Clausura Final match",
+      "Cristiano Ronaldo moves into sole second place in SPL Golden Boot race after leading Al Nassr past Al Shabab",
+      "Cristiano Ronaldo’s tense handshake with Al-Bulaihi goes viral as old rivalry resurfaces in Al Nassr clash vs Al Shabab",
+      "Cristiano Ronaldo’s Al Nassr receive green light on Iñigo Martinez’s return for SPL clash vs Al Fayha",
+      "Video: Cristiano Ronaldo scores 989th career goal for Al Nassr vs Al Shabab in Saudi Pro League action",
+      "Malaga vs Barcelona: Confirmed lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Chelsea: Confirmed lineups for the 2026-27 Premier League match",
+      "Palmeiras vs Sundowns: Confirmed lineups for the 2026 FIFA Intercontinental Cup match",
+      "Is Cristiano Ronaldo playing today? Confirmed lineups for Al Nassr vs Al Shabab at 2026-27 Saudi Pro League",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
+      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
+      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
+      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
+      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
+      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
+      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
+      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -600,12 +625,36 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Report: Cristiano Ronaldo hit by Kingsley Coman blow ahead of Al Nassr’s Saudi Super Cup semifinal",
-      "Cristiano Ronaldo gets a boost as Postecoglou provides positive update on Inigo Martinez",
-      "Hugo Lloris retires from soccer: How many World Cup winners are left in MLS alongside Lionel Messi?",
-      "Ivan Toney widens gap over Cristiano Ronaldo in Saudi Pro League Golden Boot race as Ollie Watkins catches up",
-      "New video shows Lamine Yamal’s reaction to Argentina’s World Cup comeback, wanting a final against Lionel Messi",
-      "Cristiano Ronaldo’s Al Nassr receives clarity on Joao Felix’s future amid Barcelona rumors"
+      "Cristiano Ronaldo leads Al Nassr past Al Shabab to set reported winning record in Saudi Pro League",
+      "Rosario Central vs River Plate: Confirmed lineups for the 2026 Argentine Primera Division Clausura Final match",
+      "Cristiano Ronaldo moves into sole second place in SPL Golden Boot race after leading Al Nassr past Al Shabab",
+      "Cristiano Ronaldo’s tense handshake with Al-Bulaihi goes viral as old rivalry resurfaces in Al Nassr clash vs Al Shabab",
+      "Cristiano Ronaldo’s Al Nassr receive green light on Iñigo Martinez’s return for SPL clash vs Al Fayha",
+      "Video: Cristiano Ronaldo scores 989th career goal for Al Nassr vs Al Shabab in Saudi Pro League action",
+      "Malaga vs Barcelona: Confirmed lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Chelsea: Confirmed lineups for the 2026-27 Premier League match",
+      "Palmeiras vs Sundowns: Confirmed lineups for the 2026 FIFA Intercontinental Cup match",
+      "Is Cristiano Ronaldo playing today? Confirmed lineups for Al Nassr vs Al Shabab at 2026-27 Saudi Pro League",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "Al Nassr beat Al Shabab 2-1 to extend their home winning run to nine league matches, which is reportedly a new club record.",
+      "Cristiano Ronaldo's goal and assist against Al Shabab lifted him to 11 league goals, sole second place in the Saudi Pro League scoring chart.",
+      "Cristiano Ronaldo asked Ali Al-Bulaihi to look him in the eyes during the pre-match handshake, adding another chapter to a rivalry that began when the defender played for Al Hilal.",
+      "Al Nassr's medical staff have reportedly cleared Iñigo Martinez for a gradual return, which could include minutes against Al Fayha on Dec. 16 after his knee injury.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -692,12 +741,37 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Report: Cristiano Ronaldo hit by Kingsley Coman blow ahead of Al Nassr’s Saudi Super Cup semifinal",
-      "Cristiano Ronaldo gets a boost as Postecoglou provides positive update on Inigo Martinez",
-      "Hugo Lloris retires from soccer: How many World Cup winners are left in MLS alongside Lionel Messi?",
-      "Ivan Toney widens gap over Cristiano Ronaldo in Saudi Pro League Golden Boot race as Ollie Watkins catches up",
-      "New video shows Lamine Yamal’s reaction to Argentina’s World Cup comeback, wanting a final against Lionel Messi",
-      "Cristiano Ronaldo’s Al Nassr receives clarity on Joao Felix’s future amid Barcelona rumors"
+      "Cristiano Ronaldo leads Al Nassr past Al Shabab to set reported winning record in Saudi Pro League",
+      "Rosario Central vs River Plate: Confirmed lineups for the 2026 Argentine Primera Division Clausura Final match",
+      "Cristiano Ronaldo moves into sole second place in SPL Golden Boot race after leading Al Nassr past Al Shabab",
+      "Cristiano Ronaldo’s tense handshake with Al-Bulaihi goes viral as old rivalry resurfaces in Al Nassr clash vs Al Shabab",
+      "Cristiano Ronaldo’s Al Nassr receive green light on Iñigo Martinez’s return for SPL clash vs Al Fayha",
+      "Video: Cristiano Ronaldo scores 989th career goal for Al Nassr vs Al Shabab in Saudi Pro League action",
+      "Malaga vs Barcelona: Confirmed lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Chelsea: Confirmed lineups for the 2026-27 Premier League match",
+      "Palmeiras vs Sundowns: Confirmed lineups for the 2026 FIFA Intercontinental Cup match",
+      "Is Cristiano Ronaldo playing today? Confirmed lineups for Al Nassr vs Al Shabab at 2026-27 Saudi Pro League",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "Al Nassr's medical staff have reportedly cleared Iñigo Martinez for a gradual return, which could include minutes against Al Fayha on Dec. 16 after his knee injury.",
+      "Cristiano Ronaldo scored his 989th career goal in the 58th minute to level Al Nassr's match against Al Shabab at 1-1, leaving him 11 goals from 1,000.",
+      "Take a look at the confirmed lineups for Palmeiras vs Sundowns in the 2026 FIFA Intercontinental Cup.",
+      "Rosario Central vs River Plate: Projected lineups for the 2026 Argentine Primera Division Clausura Final match",
+      "Take a look at the projected lineups for Rosario Central vs River Plate in the 2026 Argentine Primera Division Clausura Final.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -706,76 +780,6 @@
    "ok": true,
    "days": 8,
    "events": [
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Queens Park",
-     "away": "Watford",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Stoke City",
-     "away": "West Bromwich Albion",
-     "time": "7:30 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Preston North End",
-     "away": "Middlesbrough",
-     "time": "7:30 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Cardiff City",
-     "away": "Southampton",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Blackburn Rovers",
-     "away": "Derby County",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Portsmouth",
-     "away": "Birmingham City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Charlton Athletic",
-     "away": "Swansea City",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Sheffield United",
-     "away": "Burnley",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "West Ham United",
-     "away": "Bristol City",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Saturday, December 12, 2026",
-     "home": "Wolverhampton",
-     "away": "Millwall",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
     {
      "date": "Sunday, December 13, 2026",
      "home": "Lincoln City",
@@ -1409,18 +1413,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-12T00:00:00.000Z",
-     "stop": "2026-12-12T02:30:00.000Z",
-     "title": "MASL Soccer",
-     "episode": "Lehigh Valley Spirits at Utica City FC",
-     "desc": "From Adirondack Bank Center in Utica, N.Y.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T02:30:00.000Z",
-     "stop": "2026-12-12T03:30:00.000Z",
+     "start": "2026-12-12T23:30:00.000Z",
+     "stop": "2026-12-13T01:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1429,8 +1423,88 @@
      "away": null
     },
     {
-     "start": "2026-12-12T03:30:00.000Z",
-     "stop": "2026-12-12T04:00:00.000Z",
+     "start": "2026-12-13T01:00:00.000Z",
+     "stop": "2026-12-13T02:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "UEFA Champions League - Barcelona vs. Man. City",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "UEFA Champions League - Barcelona",
+     "away": "Man. City"
+    },
+    {
+     "start": "2026-12-13T02:00:00.000Z",
+     "stop": "2026-12-13T03:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "UEFA Champions League: Arsenal",
+     "away": "Real Madrid"
+    },
+    {
+     "start": "2026-12-13T03:00:00.000Z",
+     "stop": "2026-12-13T04:30:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T04:30:00.000Z",
+     "stop": "2026-12-13T06:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T06:00:00.000Z",
+     "stop": "2026-12-13T07:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T07:00:00.000Z",
+     "stop": "2026-12-13T08:30:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T08:30:00.000Z",
+     "stop": "2026-12-13T09:30:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T09:30:00.000Z",
+     "stop": "2026-12-13T11:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T11:00:00.000Z",
+     "stop": "2026-12-13T11:30:00.000Z",
      "title": "Inside Serie A",
      "episode": "Inside Serie A",
      "desc": "Preview of this weekend's Italian league soccer matches.",
@@ -1439,114 +1513,24 @@
      "away": null
     },
     {
-     "start": "2026-12-12T04:00:00.000Z",
-     "stop": "2026-12-12T05:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-13T11:30:00.000Z",
+     "stop": "2026-12-13T13:30:00.000Z",
+     "title": "Italian Serie A Soccer",
+     "episode": "Lazio vs. AS Roma",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Italian Serie A Soccer",
+     "home": "Lazio",
+     "away": "AS Roma"
     },
     {
-     "start": "2026-12-12T05:00:00.000Z",
-     "stop": "2026-12-12T06:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T06:00:00.000Z",
-     "stop": "2026-12-12T07:00:00.000Z",
-     "title": "Attacking Third",
-     "episode": "Attacking Third",
-     "desc": "A studio show dedicated exclusively to comprehensive coverage of the top domestic and international women's soccer compe",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T07:00:00.000Z",
-     "stop": "2026-12-12T08:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T08:00:00.000Z",
-     "stop": "2026-12-12T09:00:00.000Z",
-     "title": "Attacking Third",
-     "episode": "Attacking Third",
-     "desc": "A studio show dedicated exclusively to comprehensive coverage of the top domestic and international women's soccer compe",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T09:00:00.000Z",
-     "stop": "2026-12-12T10:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T10:00:00.000Z",
-     "stop": "2026-12-12T11:00:00.000Z",
-     "title": "Attacking Third",
-     "episode": "Attacking Third",
-     "desc": "A studio show dedicated exclusively to comprehensive coverage of the top domestic and international women's soccer compe",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T11:00:00.000Z",
-     "stop": "2026-12-12T11:15:00.000Z",
-     "title": "Serie A Extended Highlights",
-     "episode": "Milan vs. Parma",
+     "start": "2026-12-13T13:30:00.000Z",
+     "stop": "2026-12-13T13:45:00.000Z",
+     "title": "UCL Extended Highlights",
+     "episode": "Barcelona vs. Man. City",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": "Serie A Extended Highlights",
-     "home": "Milan",
-     "away": "Parma"
-    },
-    {
-     "start": "2026-12-12T11:15:00.000Z",
-     "stop": "2026-12-12T11:45:00.000Z",
-     "title": "Inside Serie A",
-     "episode": "Inside Serie A",
-     "desc": "Preview of this weekend's Italian league soccer matches.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T11:45:00.000Z",
-     "stop": "2026-12-12T12:45:00.000Z",
-     "title": "Attacking Third",
-     "episode": "Attacking Third",
-     "desc": "A studio show dedicated exclusively to comprehensive coverage of the top domestic and international women's soccer compe",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-12T12:45:00.000Z",
-     "stop": "2026-12-12T14:45:00.000Z",
-     "title": "FA Women's Super League",
-     "episode": "Chelsea vs. London City Lionesses",
-     "desc": "From Stamford Bridge in London.",
-     "competition": "FA Women's Super League",
-     "home": "Chelsea",
-     "away": "London City Lionesses"
+     "competition": "UCL Extended Highlights",
+     "home": "Barcelona",
+     "away": "Man. City"
     }
    ]
   }
