@@ -2560,7 +2560,7 @@
   {
     "date": "2026-12-12",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-12",
-    "at": "2026-12-12T15:44:31.911Z",
+    "at": "2026-12-13T04:12:13.567Z",
     "sports": {
       "NBA": {
         "rows": 8,
@@ -2568,7 +2568,7 @@
         "withDraw": 0
       },
       "NHL": {
-        "rows": 13,
+        "rows": 17,
         "withOdds": 13,
         "withDraw": 0
       },
@@ -2623,7 +2623,7 @@
         "withDraw": 0
       },
       "golf": {
-        "rows": 1,
+        "rows": 2,
         "withOdds": 0,
         "withDraw": 0
       }
