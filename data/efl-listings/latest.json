@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-13T00:41:44.825Z",
+ "capturedAt": "2026-12-13T02:09:26.267Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -125,9 +125,9 @@
      "upcoming": true
     },
     {
-     "title": "The Golazo Show",
-     "home": null,
-     "away": null,
+     "title": "Wolves vs. Swansea City",
+     "home": "Wolves",
+     "away": "Swansea City",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     }
@@ -642,10 +642,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
-      "Al Nassr beat Al Shabab 2-1 to extend their home winning run to nine league matches, which is reportedly a new club record.",
       "Cristiano Ronaldo's goal and assist against Al Shabab lifted him to 11 league goals, sole second place in the Saudi Pro League scoring chart.",
       "Cristiano Ronaldo asked Ali Al-Bulaihi to look him in the eyes during the pre-match handshake, adding another chapter to a rivalry that began when the defender played for Al Hilal.",
       "Al Nassr's medical staff have reportedly cleared Iñigo Martinez for a gradual return, which could include minutes against Al Fayha on Dec. 16 after his knee injury.",
+      "Cristiano Ronaldo scored his 989th career goal in the 58th minute to level Al Nassr's match against Al Shabab at 1-1, leaving him 11 goals from 1,000.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -758,11 +758,10 @@
       "Includes: Premier League",
       "Includes: every MLS game and Leagues Cup",
       "EDITORS’ PICKS",
+      "Al Nassr beat Al Shabab 2-1 to extend their home winning run to nine league matches, which is reportedly a new club record.",
+      "Cristiano Ronaldo's goal and assist against Al Shabab lifted him to 11 league goals, sole second place in the Saudi Pro League scoring chart.",
+      "Cristiano Ronaldo asked Ali Al-Bulaihi to look him in the eyes during the pre-match handshake, adding another chapter to a rivalry that began when the defender played for Al Hilal.",
       "Al Nassr's medical staff have reportedly cleared Iñigo Martinez for a gradual return, which could include minutes against Al Fayha on Dec. 16 after his knee injury.",
-      "Cristiano Ronaldo scored his 989th career goal in the 58th minute to level Al Nassr's match against Al Shabab at 1-1, leaving him 11 goals from 1,000.",
-      "Take a look at the confirmed lineups for Palmeiras vs Sundowns in the 2026 FIFA Intercontinental Cup.",
-      "Rosario Central vs River Plate: Projected lineups for the 2026 Argentine Primera Division Clausura Final match",
-      "Take a look at the projected lineups for Rosario Central vs River Plate in the 2026 Argentine Primera Division Clausura Final.",
       "About World Soccer Talk",
       "Meet the Team",
       "Privacy",
@@ -1413,26 +1412,6 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-12T23:30:00.000Z",
-     "stop": "2026-12-13T01:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-13T01:00:00.000Z",
-     "stop": "2026-12-13T02:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "UEFA Champions League - Barcelona vs. Man. City",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "UEFA Champions League - Barcelona",
-     "away": "Man. City"
-    },
-    {
      "start": "2026-12-13T02:00:00.000Z",
      "stop": "2026-12-13T03:00:00.000Z",
      "title": "90 in 60",
@@ -1531,6 +1510,36 @@
      "competition": "UCL Extended Highlights",
      "home": "Barcelona",
      "away": "Man. City"
+    },
+    {
+     "start": "2026-12-13T13:45:00.000Z",
+     "stop": "2026-12-13T14:00:00.000Z",
+     "title": "UCL Extended Highlights",
+     "episode": "Arsenal vs. Real Madrid",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "UCL Extended Highlights",
+     "home": "Arsenal",
+     "away": "Real Madrid"
+    },
+    {
+     "start": "2026-12-13T14:00:00.000Z",
+     "stop": "2026-12-13T15:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-13T15:00:00.000Z",
+     "stop": "2026-12-13T17:00:00.000Z",
+     "title": "Scottish League Cup Soccer",
+     "episode": "Hibernian vs. Rangers",
+     "desc": "Final.",
+     "competition": "Scottish League Cup Soccer",
+     "home": "Hibernian",
+     "away": "Rangers"
     }
    ]
   }
