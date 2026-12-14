@@ -80,3 +80,31 @@ gh run list -R jeffunglesbee-create/field-laboratory -w v2-final-word-probe.yml 
   carries the per-board rows, `served`, the three layers and the coverage). Done is
   `verdict: PASS` with `coverage: relay words, 8 of 8 boards judged`. Any other verdict is
   investigated, not explained (Rule 77).
+
+## Correction, 2026-12-14, the same day: the label rule is per board
+
+The first dispatch (run 49354162289, 18:02:47Z, evidence `outbox/v2-final-word-20261214T180247Z.txt`
+and `.json`, committed by the run) read the live relay after its deploy and returned FAIL. Row by row:
+
+- Layer R: 7 of 8 boards PASS (nfl 13, cfb 5, cbb 36, wnba 5, afl 1, mlb 1 and nba 6 finished
+  games, each `final` with label `F`). nhl FAIL: 4 of 4 finished games say `final` with label `""`.
+- Layer P: 35 of 35 finished games held as `post`, across the 7 sports the page polls.
+- Layer O: 1 night_owl POST for College Football (`night_owl_2026-12-14_espn:401874421`).
+- The same bodies with `post` put back: every board, the page and the owl FAIL, as designed.
+
+The FAIL was the instrument's. It judged every board against label `F`, and the sections above
+and the commit message of `9022cc4e` say "label `F`" for every board without that premise having
+been read from the source. `adaptNhle` (field-relay-nba `src/index.js`) labels a regulation final
+`''`, an overtime final `F/OT` and a shootout final `F/SO`, and the change did not touch it. The
+relay's word on nhl was right in the same run (`final` x4).
+
+The fix: `TARGETS[].label` is `F` for the seven boards this change produces a label for (the five
+changed adapters, and nba through the basketball adapter) and `null` for nhl, which is judged on the
+word alone. A target that declares neither is NOT JUDGED. A final with the wrong label is tallied
+with its label (`final labelled "Q4"`). The coverage line prints `label "F" judged on N of M boards
+(the word alone: nhl)`. P7 is on the premises list in the script's header, with this run as its refutation.
+Self-test 41 of 41. The mutation harness: 100 of 100 mutants, each turning exactly the red set declared
+from its mechanism before the re-run, 41 of 41 cases the declared red case of at least one mutant.
+
+The statement of what a run judges, corrected: every finished game says `final`, and on every board but
+nhl it also says `F`. The second dispatch, on the fixed probe, is the measurement.

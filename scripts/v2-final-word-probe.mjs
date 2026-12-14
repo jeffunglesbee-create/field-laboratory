@@ -5,7 +5,7 @@
 // misreading; this is the run after the fix, on bytes the relay itself served.
 //
 // THREE LAYERS, ONE RUN, on answer bodies the workflow fetched from the live relay with curl (so nothing is typed in):
-//   R  the relay's word: every finished game on a board says state "final" with periodLabel "F"
+//   R  the relay's word: every finished game on a board says state "final", and says periodLabel "F" on every board but nhl (P7)
 //   P  the page: the real client, bundled from jubilant-bassoon, is served those bodies and holds every finished game of the sports it polls as "post" in espnScores
 //   O  the Night Owl chain: with only the College Football board served, the page makes a night_owl POST for a College Football game
 // then the same three layers on a COPY of the same bytes with every "final" put back to "post" (the word the relay said until 2026-12-14). The copy must FAIL in every layer
@@ -19,8 +19,11 @@
 //   P4  the page polls nba, nhl, mlb, wnba, afl, nfl and cfb through V2 and does not poll cbb   refuted by: a V2 request for cbb in the page run (the page row for it would exist)
 //   P5  the page reads a relay "final" as "post" and a relay "post" with a score and a period as "in"   refuted by: the clean page run not reading "post", or the tampered run not FAILING
 //   P6  Night Owl ranks every final the page holds and archives ONE game, so the O run serves College Football alone   refuted by: no College Football night_owl POST in the clean O run
+//   P7  a finished game is labelled "F" on every board this change touched (the five adapters, and nba through the basketball adapter); nhl is judged on the word alone, because adaptNhle labels a
+//       regulation final "", an overtime final "F/OT" and a shootout final "F/SO" and was not changed   refuted by: a moved board whose finals carry another label (FAIL, the label named) and, on
+//       2026-12-14, by the first dispatch (run 49354162289), which judged nhl against "F" and read label "" on 4 of 4 finals (outbox/v2-final-word-20261214T180247Z.txt)
 // What a PASS does not say (Rule 91, printed again in the coverage line): the MLB statsapi and WNBA KV secondaries have no live route (field-relay-nba scripts/check-v2-games-final-word.mjs
-// covers them on synthetic fixtures); cbb is not a page sport; every board is a past date, so no game in play is judged; the page is the bundle of the checked-out client, not the deployed bytes.
+// covers them on synthetic fixtures); cbb is not a page sport; every board is a past date, so no game in play is judged; the page is the bundle of the checked-out client, not the deployed bytes; nhl is judged on the word and not on the label (P7).
 //
 //   node scripts/v2-final-word-probe.mjs --self-test                          no browser, no network: the judges on designed bodies
 //   node scripts/v2-final-word-probe.mjs --list-targets                       the boards to fetch, one "sport date" per line (the workflow's curl loop reads it)
@@ -41,15 +44,17 @@ export const OWL_SPORT = 'College Football'
 export const FINISHED_AFTER_MS = 8 * 3600 * 1000
 export const PAGE_SPORTS = ['nba', 'nhl', 'mlb', 'wnba', 'afl', 'nfl', 'cfb']
 // role 'moved': the board's adapter said "post" until 2026-12-14; role 'control': it already said "final". Every date is past, so its games are finished and stay so.
+// label: "F" where this change produces the label (the five adapters, and nba through the basketball adapter, whose `sportKey === 'nba'` case the change removed); null for nhl, whose adapter
+// (adaptNhle) was not changed and labels a finished game "", "F/OT" or "F/SO": that board is judged on the word alone (P7).
 export const TARGETS = [
-  { sport: 'nfl', date: '2026-12-13', role: 'moved' },
-  { sport: 'cfb', date: '2026-12-12', role: 'moved' },
-  { sport: 'cbb', date: '2026-12-13', role: 'moved' },
-  { sport: 'wnba', date: '2026-09-20', role: 'moved' },
-  { sport: 'afl', date: '2026-09-26', role: 'moved' },
-  { sport: 'mlb', date: '2026-10-23', role: 'moved' },
-  { sport: 'nba', date: '2026-12-13', role: 'control' },
-  { sport: 'nhl', date: '2026-12-13', role: 'control' },
+  { sport: 'nfl', date: '2026-12-13', role: 'moved', label: LABEL },
+  { sport: 'cfb', date: '2026-12-12', role: 'moved', label: LABEL },
+  { sport: 'cbb', date: '2026-12-13', role: 'moved', label: LABEL },
+  { sport: 'wnba', date: '2026-09-20', role: 'moved', label: LABEL },
+  { sport: 'afl', date: '2026-09-26', role: 'moved', label: LABEL },
+  { sport: 'mlb', date: '2026-10-23', role: 'moved', label: LABEL },
+  { sport: 'nba', date: '2026-12-13', role: 'control', label: LABEL },
+  { sport: 'nhl', date: '2026-12-13', role: 'control', label: null },
 ]
 
 // ── the pure judges ──────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -73,18 +78,21 @@ const tally = (rows) => {
 
 // Layer R. notBeforeMs: the answer's own ts must not be earlier (a cached answer from before the deploy is not an answer after it).
 export function judgeBoard(target, body, nowMs, notBeforeMs = null) {
-  const head = { sport: target.sport, date: target.date, role: target.role }
+  const head = { sport: target.sport, date: target.date, role: target.role, label: target.label === undefined ? null : target.label }
   const ts = body && Number.isFinite(body.ts) ? body.ts : null
   const none = (reason, n = 0) => ({ ...head, verdict: 'NOT JUDGED', reason, games: n, finished: 0, rows: [], ts })
+  if (target.label !== null && typeof target.label !== 'string') return none('the target declares no label rule (label "F", or null for a board judged on the word alone)')
   if (!body || typeof body !== 'object' || !Array.isArray(body.games)) return none('the answer has no games array')
   if (body.sport !== target.sport || body.date !== target.date) return none(`the answer is for ${body.sport} ${body.date}, not ${target.sport} ${target.date}`, body.games.length)
   if (notBeforeMs != null && !(ts != null && ts >= notBeforeMs)) return none(`the answer's ts ${ts == null ? 'is missing' : new Date(ts).toISOString()} is before the floor ${new Date(notBeforeMs).toISOString()}`, body.games.length)
   const fin = finishedOf(body, nowMs)
   if (!fin.length) return none(`none of the ${body.games.length} game(s) on the board is finished by its start, score and period`, body.games.length)
-  const rows = fin.map((g) => ({ id: g.id, state: g.state, label: g.periodLabel, ok: g.state === WORD && g.periodLabel === LABEL }))
+  const rows = fin.map((g) => ({ id: g.id, state: g.state, label: g.periodLabel, ok: g.state === WORD && (target.label === null || g.periodLabel === target.label) }))
   const bad = rows.filter((r) => !r.ok)
   const verdict = bad.length ? 'FAIL' : 'PASS'
-  const reason = bad.length ? `${bad.length} of ${fin.length} finished game(s) are not state "${WORD}" with label "${LABEL}": ${tally(bad)}` : `${fin.length} finished game(s), all state "${WORD}" with label "${LABEL}"`
+  const rule = target.label === null ? `state "${WORD}" (its label is not judged)` : `state "${WORD}" with label "${target.label}"`
+  const wrong = (r) => ({ state: r.state === WORD ? `${WORD} labelled ${JSON.stringify(r.label)}` : r.state })
+  const reason = bad.length ? `${bad.length} of ${fin.length} finished game(s) are not ${rule}: ${tally(bad.map(wrong))}` : `${fin.length} finished game(s), all ${rule}`
   return { ...head, verdict, reason, games: body.games.length, finished: fin.length, rows, ts }
 }
 
@@ -148,8 +156,10 @@ export function coverageLine(m) {
   const judged = boards.filter((b) => b.verdict !== 'NOT JUDGED')
   const fin = judged.reduce((a, b) => a + b.finished, 0)
   const isFinal = judged.reduce((a, b) => a + b.rows.filter((r) => r.state === WORD).length, 0)
+  const labelled = judged.filter((b) => b.label != null).length
+  const wordOnly = judged.filter((b) => b.label == null).map((b) => b.sport).join(', ') || 'none'
   const pageRows = m.clean.Prows
-  return `coverage: relay words, ${judged.length} of ${boards.length} boards judged (${judged.map((b) => `${b.sport} ${b.date}`).join(', ') || 'none'}), ${fin} finished game(s) read, ${isFinal} say "${WORD}"; `
+  return `coverage: relay words, ${judged.length} of ${boards.length} boards judged (${judged.map((b) => `${b.sport} ${b.date}`).join(', ') || 'none'}), ${fin} finished game(s) read, ${isFinal} say "${WORD}", label "${LABEL}" judged on ${labelled} of ${judged.length} boards (the word alone: ${wordOnly}); `
     + `page, ${pageRows} finished game(s) of ${m.pageSports.length} polled sport(s) served (${m.pageSports.join(', ')}), ${m.clean.Ppost} held as "${PAGE_WORD}"; night owl, ${m.clean.owlPosts} POST(s) for ${OWL_SPORT} with that board alone; `
     + `the same bodies with "${OLD_WORD}" put back, ${m.tampered.boardsFail} of ${m.tampered.boards} boards, ${m.tampered.Pbad} of ${m.tampered.Prows} page games and ${m.tampered.owlPosts} night owl POST(s); `
     + `NOT reached: cbb is not a page sport (relay words only), the MLB statsapi and WNBA KV secondaries have no live route (field-relay-nba scripts/check-v2-games-final-word.mjs holds them on synthetic fixtures), `
@@ -270,7 +280,9 @@ export async function runPage(client, served, windowSec) {
 const NOW = Date.parse('2026-12-14T18:00:00Z')
 const game = (id, home, away, o = {}) => ({ id: `espn:${id}`, sport: 'nfl', state: 'final', start: '2026-12-13T18:00Z', home: { name: home, score: 24 }, away: { name: away, score: 17 }, periodNum: 4, periodLabel: 'F', clock: '0:00', ...o })
 const board = (sport, date, gs, o = {}) => ({ sport, date, games: gs, count: gs.length, source: 'espn-wc', ts: NOW - 60000, ...o })
-const T_NFL = { sport: 'nfl', date: '2026-12-13', role: 'moved' }
+const T_NFL = { sport: 'nfl', date: '2026-12-13', role: 'moved', label: 'F' }
+const T_NHL = { sport: 'nhl', date: '2026-12-13', role: 'control', label: null }
+const nhlGames = () => [game(1, 'Alpha', 'Beta', { sport: 'nhl', periodNum: 3, periodLabel: '' }), game(2, 'Gamma', 'Delta', { sport: 'nhl', periodNum: 4, periodLabel: 'F/OT' }), game(3, 'Eps', 'Zeta', { sport: 'nhl', periodNum: 5, periodLabel: 'F/SO' })]
 const G3 = () => [game(1, 'Alpha', 'Beta'), game(2, 'Gamma', 'Delta'), game(3, 'Eps', 'Zeta')]
 const clean = () => board('nfl', '2026-12-13', G3())
 const obsOf = (entries, extra = {}) => ({ v2Answered: 3, entries, posts: [], ...extra })
@@ -280,27 +292,28 @@ const failRun = () => ({ R: [judgeBoard(T_NFL, tamper(clean()), NOW)], P: judgeP
 // designed runs for the log and its counts: every count is a different number, so a count read from the wrong field changes the line
 const bRow = (id, state) => ({ id, state, label: 'F', ok: state === 'final' })
 const pRow = (sport, key, state) => ({ sport, key, state, ok: state === 'post' })
-const bd = (sport, date, role, verdict, reason, games, finished, ts, rows) => ({ sport, date, role, verdict, reason, games, finished, ts, rows })
+const bd = (sport, date, role, verdict, reason, games, finished, ts, rows, label = 'F') => ({ sport, date, role, verdict, reason, games, finished, ts, rows, label })
 const logFix = () => {
   const P = { verdict: 'FAIL', reason: 'P-reason', rows: [pRow('nfl', 'A|B', 'post'), pRow('nfl', 'C|D', 'post'), pRow('nfl', 'E|F', 'in'), pRow('nfl', 'G|H', 'post'), pRow('cfb', 'I|J', 'post'), pRow('cfb', 'K|L', 'post'), pRow('cfb', 'M|N', null), pRow('nba', 'O|Q', 'post')] }
   const cleanRun = {
     R: [
       bd('nfl', '2026-12-13', 'moved', 'FAIL', 'R-nfl', 7, 4, NOW - 60000, [bRow('espn:1', 'final'), bRow('espn:2', 'final'), bRow('espn:3', 'final'), bRow('espn:4', 'post')]),
       bd('cfb', '2026-12-12', 'moved', 'NOT JUDGED', 'R-cfb', 0, 0, null, []),
-      bd('nba', '2026-12-13', 'control', 'PASS', 'R-nba', 1, 1, NOW - 30000, [bRow('espn:9', 'final')]),
+      bd('wnba', '2026-09-20', 'moved', 'PASS', 'R-wnba', 3, 2, NOW - 45000, [bRow('espn:21', 'final'), bRow('espn:22', 'final')]),
+      bd('nhl', '2026-12-13', 'control', 'PASS', 'R-nhl', 1, 1, NOW - 30000, [bRow('nhl:9', 'final')], null),
     ],
     P, O: { verdict: 'PASS', reason: 'O-reason', owlPosts: 2, ids: ['night_owl_x', 'night_owl_y'] }, Prows: P.rows.map((r) => ({ sport: r.sport, key: r.key })),
     obsP: { v2Sports: PAGE_SPORTS, served: ['nfl', 'cfb', 'nba'] }, obsO: { v2Sports: PAGE_SPORTS, served: ['cfb'] },
   }
   const tamperedRun = {
-    R: [bd('nfl', '2026-12-13', 'moved', 'FAIL', 'T-nfl', 7, 4, null, []), bd('cfb', '2026-12-12', 'moved', 'NOT JUDGED', 'T-cfb', 0, 0, null, []), bd('nba', '2026-12-13', 'control', 'FAIL', 'T-nba', 1, 1, null, [])],
+    R: [bd('nfl', '2026-12-13', 'moved', 'FAIL', 'T-nfl', 7, 4, null, []), bd('cfb', '2026-12-12', 'moved', 'NOT JUDGED', 'T-cfb', 0, 0, null, []), bd('wnba', '2026-09-20', 'moved', 'FAIL', 'T-wnba', 3, 2, null, []), bd('nhl', '2026-12-13', 'control', 'FAIL', 'T-nhl', 1, 1, null, [], null)],
     P: { verdict: 'FAIL', reason: 'TP-reason', rows: P.rows.map((r, i) => ({ ...r, ok: i === 0 })) }, O: { verdict: 'FAIL', reason: 'TO-reason', owlPosts: 0, ids: [] },
   }
   const res = { cleanRun, tamperedRun, verdict: { verdict: 'FAIL', reason: 'V-reason' } }
   const m = { stamp: '20261214T180000Z', relay: 'https://relay.test', client: 'abc1234', windowSec: 45, files: { 'nfl-2026-12-13': { bytes: 1234, sha256: 'ab12cd' } }, pageSports: PAGE_SPORTS, floor: null, ...metaOf(cleanRun, tamperedRun) }
   return { res, m }
 }
-const COUNTS = 'coverage: relay words, 2 of 3 boards judged (nfl 2026-12-13, nba 2026-12-13), 5 finished game(s) read, 4 say "final"; page, 8 finished game(s) of 7 polled sport(s) served (nba, nhl, mlb, wnba, afl, nfl, cfb), 6 held as "post"; night owl, 2 POST(s) for College Football with that board alone; the same bodies with "post" put back, 2 of 3 boards, 7 of 8 page games and 0 night owl POST(s); '
+const COUNTS = 'coverage: relay words, 3 of 4 boards judged (nfl 2026-12-13, wnba 2026-09-20, nhl 2026-12-13), 7 finished game(s) read, 6 say "final", label "F" judged on 2 of 3 boards (the word alone: nhl); page, 8 finished game(s) of 7 polled sport(s) served (nba, nhl, mlb, wnba, afl, nfl, cfb), 6 held as "post"; night owl, 2 POST(s) for College Football with that board alone; the same bodies with "post" put back, 3 of 4 boards, 7 of 8 page games and 0 night owl POST(s); '
 const LOG_PARTS = [
   ['title', /V2 final word: the relay's word for a finished game and the page's reading of it, 20261214T180000Z/],
   ['client', /client: abc1234 {3}window: 45s per page run/],
@@ -322,11 +335,11 @@ const LOG_PARTS = [
   ['verdict', /^verdict: FAIL — V-reason$/m],
 ]
 const CASES = [
-  { id: 'S01', what: 'a board of finished games that all say final with F passes, and names how many it read', run: () => { const r = judgeBoard(T_NFL, clean(), NOW); return r.verdict === 'PASS' && r.finished === 3 && r.games === 3 && /3 finished/.test(r.reason) }, want: true },
+  { id: 'S01', what: 'a board of finished games that all say final with F passes, and names how many it read', run: () => { const r = judgeBoard(T_NFL, clean(), NOW); return r.verdict === 'PASS' && r.finished === 3 && r.games === 3 && /3 finished/.test(r.reason) && r.label === 'F' }, want: true },
   { id: 'S02', what: 'the same board with one game saying post fails and says which word', run: () => { const b = clean(); b.games[1].state = 'post'; const r = judgeBoard(T_NFL, b, NOW); return r.verdict === 'FAIL' && /1 of 3/.test(r.reason) && /postx1/.test(r.reason) && r.rows.filter((x) => !x.ok).length === 1 }, want: true },
   { id: 'S03', what: 'a finished game served live fails as well: the rule that finds it does not read the word under test', run: () => { const b = clean(); b.games[0].state = 'live'; return judgeBoard(T_NFL, b, NOW).verdict === 'FAIL' }, want: true },
   { id: 'S04', what: 'a finished game served pre fails', run: () => { const b = clean(); b.games[0].state = 'pre'; return judgeBoard(T_NFL, b, NOW).verdict === 'FAIL' }, want: true },
-  { id: 'S05', what: 'a final whose label is not F fails', run: () => { const b = clean(); b.games[2].periodLabel = 'Q4'; const r = judgeBoard(T_NFL, b, NOW); return r.verdict === 'FAIL' && r.rows[2].ok === false }, want: true },
+  { id: 'S05', what: 'a final whose label is not F fails', run: () => { const b = clean(); b.games[2].periodLabel = 'Q4'; const r = judgeBoard(T_NFL, b, NOW); return r.verdict === 'FAIL' && r.rows[2].ok === false && /final labelled "Q4"x1/.test(r.reason) }, want: true },
   { id: 'S06', what: 'a board with no finished game is NOT JUDGED, never a pass', run: () => judgeBoard(T_NFL, board('nfl', '2026-12-13', [game(1, 'A', 'B', { state: 'pre', home: { name: 'A', score: 0 }, away: { name: 'B', score: 0 }, periodNum: 0 })]), NOW).verdict, want: 'NOT JUDGED' },
   { id: 'S07', what: 'an empty board is NOT JUDGED', run: () => judgeBoard(T_NFL, board('nfl', '2026-12-13', []), NOW).verdict, want: 'NOT JUDGED' },
   { id: 'S08', what: 'a body with no games array, or no body, is NOT JUDGED', run: () => [judgeBoard(T_NFL, { sport: 'nfl', date: '2026-12-13' }, NOW).verdict, judgeBoard(T_NFL, null, NOW).verdict, judgeBoard(T_NFL, 'x', NOW).verdict].join(), want: 'NOT JUDGED,NOT JUDGED,NOT JUDGED' },
@@ -337,7 +350,7 @@ const CASES = [
   { id: 'S13', what: 'an answer with no ts is NOT JUDGED when a floor is given and judged when none is', run: () => { const b = clean(); delete b.ts; return [judgeBoard(T_NFL, b, NOW, NOW - 1).verdict, judgeBoard(T_NFL, b, NOW).verdict].join() }, want: 'NOT JUDGED,PASS' },
   { id: 'S14', what: 'tamper puts post back on every final, leaves every other state, and does not edit the input', run: () => { const b = clean(); b.games[1].state = 'live'; const keep = JSON.stringify(b); const t = tamper(b); return JSON.stringify(b) === keep && t.games.map((g) => g.state).join() === 'post,live,post' }, want: true },
   { id: 'S15', what: 'shiftStarts sets every start to the given instant, touches nothing else, and does not edit the input', run: () => { const b = clean(); const keep = JSON.stringify(b); const s = shiftStarts(b, '2026-12-14T18:00:00.000Z'); const back = JSON.parse(JSON.stringify(s)); for (const g of back.games) g.start = '2026-12-13T18:00Z'; return JSON.stringify(b) === keep && s.games.every((g) => g.start === '2026-12-14T18:00:00.000Z') && JSON.stringify(back) === keep }, want: true },
-  { id: 'S16', what: 'a tampered board fails on every board it is given', run: () => ['nfl', 'cfb'].map((s) => judgeBoard({ sport: s, date: 'D', role: 'moved' }, tamper(board(s, 'D', G3())), NOW).verdict).join(), want: 'FAIL,FAIL' },
+  { id: 'S16', what: 'a tampered board fails on every board it is given', run: () => ['nfl', 'cfb'].map((s) => judgeBoard({ sport: s, date: 'D', role: 'moved', label: 'F' }, tamper(board(s, 'D', G3())), NOW).verdict).join(), want: 'FAIL,FAIL' },
   { id: 'S17', what: 'finishedOf lists the finished games that have both names', run: () => { const b = clean(); b.games[0].home = {}; return finishedOf(b, NOW).map((g) => pairKey(g)).join() }, want: 'Gamma|Delta,Eps|Zeta' },
   { id: 'S18', what: 'the page passes when every served finished game is held as post', run: () => judgePage(obsOf([{ key: 'Alpha|Beta', state: 'post' }, { key: 'Gamma|Delta', state: 'post' }, { key: 'Other|Pair', state: 'in' }]), EXP).verdict, want: 'PASS' },
   { id: 'S19', what: 'the page fails when one is held as in, and when one is absent, and says which', run: () => { const a = judgePage(obsOf([{ key: 'Alpha|Beta', state: 'post' }, { key: 'Gamma|Delta', state: 'in' }]), EXP); const b = judgePage(obsOf([{ key: 'Alpha|Beta', state: 'post' }]), EXP); return a.verdict === 'FAIL' && /inx1/.test(a.reason) && b.verdict === 'FAIL' && /absentx1/.test(b.reason) }, want: true },
@@ -364,6 +377,17 @@ const CASES = [
   { id: 'S36', what: 'a layer is NOT JUDGED if any board in it was not, FAIL if any failed and none was not judged, PASS only when all passed, NOT JUDGED when it has none', run: () => { const L = (vs) => layersOf({ R: vs.map((v) => ({ verdict: v })), P: { verdict: 'PASS' }, O: { verdict: 'PASS' } }).R; return [L(['PASS', 'NOT JUDGED']), L(['PASS', 'FAIL']), L(['FAIL', 'NOT JUDGED']), L(['PASS', 'PASS']), L([])].join() }, want: 'NOT JUDGED,FAIL,NOT JUDGED,PASS,NOT JUDGED' },
   { id: 'S37', what: 'the page polls these seven sports and not cbb', run: () => PAGE_SPORTS.join() === 'nba,nhl,mlb,wnba,afl,nfl,cfb' && !PAGE_SPORTS.includes('cbb'), want: true },
   { id: 'S38', what: 'the owl counts and names only the College Football night_owl POSTs, in the order they were made', run: () => { const r = judgeOwl({ v2Answered: 2, posts: [{ brief_type: 'night_owl', sport: OWL_SPORT, id: 'a' }, { brief_type: 'night_owl', sport: 'NFL', id: 'b' }, { brief_type: 'slate', sport: OWL_SPORT, id: 'c' }, { brief_type: 'night_owl', sport: OWL_SPORT, id: 'd' }] }); return r.owlPosts === 2 && r.ids.join() === 'a,d' }, want: true },
+  { id: 'S39', what: 'the nhl board is judged on the word alone: its labels "", "F/OT" and "F/SO" pass, a post fails and is named, and the same board judged against "F" fails by label, which is what the first dispatch did', run: () => {
+    const b = board('nhl', '2026-12-13', nhlGames())
+    const ok = judgeBoard(T_NHL, b, NOW)
+    const p = board('nhl', '2026-12-13', nhlGames()); p.games[1].state = 'post'
+    const bad = judgeBoard(T_NHL, p, NOW)
+    const asF = judgeBoard({ ...T_NHL, label: 'F' }, b, NOW)
+    return ok.verdict === 'PASS' && ok.rows.every((r) => r.ok) && /its label is not judged/.test(ok.reason) && ok.label === null
+      && bad.verdict === 'FAIL' && /postx1/.test(bad.reason)
+      && asF.verdict === 'FAIL' && asF.rows.filter((r) => !r.ok).length === 3 && /final labelled ""x1/.test(asF.reason) }, want: true },
+  { id: 'S40', what: 'a target that declares no label rule is NOT JUDGED, never judged on the word alone by default', run: () => [judgeBoard({ sport: 'nfl', date: '2026-12-13', role: 'moved' }, clean(), NOW).verdict, judgeBoard({ ...T_NFL, label: 7 }, clean(), NOW).verdict].join(), want: 'NOT JUDGED,NOT JUDGED' },
+  { id: 'S41', what: 'nhl is the only board judged on the word alone, and the other seven carry the label F', run: () => TARGETS.length === 8 && TARGETS.filter((t) => t.label === null).map((t) => t.sport).join() === 'nhl' && TARGETS.filter((t) => t.label === 'F').length === 7, want: true },
 ]
 function selfTest() {
   let bad = 0

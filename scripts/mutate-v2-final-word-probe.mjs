@@ -1,6 +1,9 @@
 #!/usr/bin/env node
 // Rule 90 for scripts/v2-final-word-probe.mjs's judges, counts and log: each mutant of a COPY must turn exactly its declared self-test cases red.
-// The red sets below were declared from each mutation's mechanism BEFORE the first run of this harness; the probe's case list (S01 to S38) is the other half. No declared set was changed to fit a result.
+// The red sets below were declared from each mutation's mechanism BEFORE the first run of this harness; the probe's case list (S01 to S41) is the other half. No declared set was changed to fit a result.
+// 2026-12-14: the first live dispatch (run 49354162289) read nhl finals labelled "" and FAILed a board the relay change never touched, because the probe judged every board against "F" (premise P7). The label became a
+// per-board rule (TARGETS[].label), the cases S39 to S41 were added, M13 to M17 were re-anchored on the new line and gained S39 (and S05 for M17) in their sets, and M88 to M100 were added; every set
+// was declared from the mutation's mechanism before the re-run, and M84 and M85 were only re-anchored on the targets' new text.
 // M87 was added after the first run (86 of 86) showed S18, the PASS side of the page judge, as the one case no mutant turned red; its red set was declared from its mechanism before it was run.
 // ABORTS unless the control self-test is green, each anchor occurs once and changes the text, and the declared sets name only cases that exist.
 // scripts/mutate-copy-check.mjs runs this script as it runs every scripts/mutate-*: $TMPDIR behind a symlink, a guard that refuses any write under scripts/, and two more runs in which every copy's --self-test
@@ -42,11 +45,11 @@ const M = [
   { id: 'M10', what: 'an answer with no ts passes the floor', from: '!(ts != null && ts >= notBeforeMs)', to: '!(ts == null || ts >= notBeforeMs)', red: ['S13'] },
   { id: 'M11', what: 'a board with no finished game is judged, and passes', from: 'if (!fin.length) return none(', to: 'if (false) return none(', red: ['S06', 'S07', 'S11'] },
   { id: 'M12', what: 'a body with no games array is read as far as its length', from: " || !Array.isArray(body.games)) return none('the answer has no games array')", to: ") return none('the answer has no games array')", red: ['S08'] },
-  { id: 'M13', what: 'a finished game must say post, not final (the word read the wrong way round)', from: 'ok: g.state === WORD && g.periodLabel === LABEL', to: 'ok: g.state === OLD_WORD && g.periodLabel === LABEL', red: ['S01', 'S02', 'S10', 'S12', 'S13', 'S16', 'S23'] },
-  { id: 'M14', what: 'the label of a finished game is never compared', from: 'ok: g.state === WORD && g.periodLabel === LABEL', to: 'ok: g.state === WORD', red: ['S05'] },
-  { id: 'M15', what: 'a finished game that says post is accepted as well as final', from: 'ok: g.state === WORD && g.periodLabel === LABEL', to: 'ok: (g.state === WORD || g.state === OLD_WORD) && g.periodLabel === LABEL', red: ['S02', 'S16', 'S23'] },
-  { id: 'M16', what: 'a board with a bad game is a pass', from: "const verdict = bad.length ? 'FAIL' : 'PASS'", to: "const verdict = 'PASS'", red: ['S02', 'S03', 'S04', 'S05', 'S16', 'S23'] },
-  { id: 'M17', what: 'the reason does not name the words that failed', from: 'with label "${LABEL}": ${tally(bad)}', to: 'with label "${LABEL}"', red: ['S02'] },
+  { id: 'M13', what: 'a finished game must say post, not final (the word read the wrong way round)', from: 'ok: g.state === WORD && (target.label === null || g.periodLabel === target.label)', to: 'ok: g.state === OLD_WORD && (target.label === null || g.periodLabel === target.label)', red: ['S01', 'S02', 'S10', 'S12', 'S13', 'S16', 'S23', 'S39'] },
+  { id: 'M14', what: 'the label of a finished game is never compared', from: 'ok: g.state === WORD && (target.label === null || g.periodLabel === target.label)', to: 'ok: g.state === WORD', red: ['S05', 'S39'] },
+  { id: 'M15', what: 'a finished game that says post is accepted as well as final', from: 'ok: g.state === WORD && (target.label === null || g.periodLabel === target.label)', to: 'ok: (g.state === WORD || g.state === OLD_WORD) && (target.label === null || g.periodLabel === target.label)', red: ['S02', 'S16', 'S23', 'S39'] },
+  { id: 'M16', what: 'a board with a bad game is a pass', from: "const verdict = bad.length ? 'FAIL' : 'PASS'", to: "const verdict = 'PASS'", red: ['S02', 'S03', 'S04', 'S05', 'S16', 'S23', 'S39'] },
+  { id: 'M17', what: 'the reason does not name the words that failed', from: ': ${tally(bad.map(wrong))}', to: '', red: ['S02', 'S05', 'S39'] },
   { id: 'M18', what: 'the count of finished games is the count of games', from: 'games: body.games.length, finished: fin.length, rows, ts }', to: 'games: body.games.length, finished: body.games.length, rows, ts }', red: ['S10'] },
   { id: 'M19', what: 'the count of games is the count of finished games', from: 'games: body.games.length, finished: fin.length, rows, ts }', to: 'games: fin.length, finished: fin.length, rows, ts }', red: ['S10'] },
   // tamper, shiftStarts
@@ -122,9 +125,23 @@ const M = [
   { id: 'M82', what: 'a board line does not give its reason', from: 'finished ${String(b.finished).padStart(3)}  ${b.reason}', to: 'finished ${String(b.finished).padStart(3)}', red: ['S34'] },
   { id: 'M83', what: 'a game the page does not hold is printed as none, not absent', from: "tally(rs.map((r) => ({ state: r.state == null ? 'absent' : r.state })))", to: "tally(rs.map((r) => ({ state: r.state == null ? 'none' : r.state })))", red: ['S34'] },
   // the targets and the sports the page polls
-  { id: 'M84', what: 'the nfl board is a control, not a moved board', from: "{ sport: 'nfl', date: '2026-12-13', role: 'moved' },", to: "{ sport: 'nfl', date: '2026-12-13', role: 'control' },", red: ['S31'] },
-  { id: 'M85', what: 'the nba board is for a date that has not been played', from: "{ sport: 'nba', date: '2026-12-13', role: 'control' },", to: "{ sport: 'nba', date: '2026-12-15', role: 'control' },", red: ['S32'] },
+  { id: 'M84', what: 'the nfl board is a control, not a moved board', from: "{ sport: 'nfl', date: '2026-12-13', role: 'moved', label: LABEL },", to: "{ sport: 'nfl', date: '2026-12-13', role: 'control', label: LABEL },", red: ['S31'] },
+  { id: 'M85', what: 'the nba board is for a date that has not been played', from: "{ sport: 'nba', date: '2026-12-13', role: 'control', label: LABEL },", to: "{ sport: 'nba', date: '2026-12-15', role: 'control', label: LABEL },", red: ['S32'] },
   { id: 'M86', what: 'cbb is listed as a sport the page polls', from: "export const PAGE_SPORTS = ['nba', 'nhl', 'mlb', 'wnba', 'afl', 'nfl', 'cfb']", to: "export const PAGE_SPORTS = ['nba', 'nhl', 'mlb', 'wnba', 'afl', 'nfl', 'cfb', 'cbb']", red: ['S33', 'S37'] },
+  // the label rule, per board (P7)
+  { id: 'M88', what: 'a board declared label-free is judged against its label, which is null', from: '(target.label === null || g.periodLabel === target.label)', to: '(g.periodLabel === target.label)', red: ['S39'] },
+  { id: 'M89', what: 'a target that declares no label rule is judged anyway', from: "if (target.label !== null && typeof target.label !== 'string') return none(", to: 'if (false) return none(', red: ['S40'] },
+  { id: 'M90', what: 'a label-free target is refused as having no label rule', from: "target.label !== null && typeof target.label !== 'string'", to: "typeof target.label !== 'string'", red: ['S39'] },
+  { id: 'M91', what: 'the nhl board is judged against the label F', from: "{ sport: 'nhl', date: '2026-12-13', role: 'control', label: null },", to: "{ sport: 'nhl', date: '2026-12-13', role: 'control', label: LABEL },", red: ['S41'] },
+  { id: 'M92', what: 'the cfb board is judged on the word alone', from: "{ sport: 'cfb', date: '2026-12-12', role: 'moved', label: LABEL },", to: "{ sport: 'cfb', date: '2026-12-12', role: 'moved', label: null },", red: ['S41'] },
+  { id: 'M93', what: 'the coverage line says the label was judged on every judged board', from: 'const labelled = judged.filter((b) => b.label != null).length', to: 'const labelled = judged.length', red: ['S33'] },
+  { id: 'M94', what: 'a final with the wrong label is tallied as a final, without its label', from: 'state: r.state === WORD ? `${WORD} labelled ${JSON.stringify(r.label)}` : r.state', to: 'state: r.state', red: ['S05', 'S39'] },
+  { id: 'M95', what: 'the coverage line names the boards judged on the label as the ones judged on the word alone', from: 'const wordOnly = judged.filter((b) => b.label == null)', to: 'const wordOnly = judged.filter((b) => b.label != null)', red: ['S33'] },
+  { id: 'M96', what: 'a board result carries no label', from: ', label: target.label === undefined ? null : target.label }', to: ' }', red: ['S01', 'S39'] },
+  { id: 'M97', what: 'the reason of a label-free board does not say its label was not judged', from: ' (its label is not judged)', to: '', red: ['S39'] },
+  { id: 'M98', what: 'the label every labelled board is judged against is G', from: "export const LABEL = 'F'", to: "export const LABEL = 'G'", red: ['S33', 'S41'] },
+  { id: 'M99', what: 'a board result says it was judged on the word alone, whatever its rule', from: 'label: target.label === undefined ? null : target.label', to: 'label: null', red: ['S01'] },
+  { id: 'M100', what: 'the coverage line counts the boards judged on the word alone as the ones judged on the label', from: 'const labelled = judged.filter((b) => b.label != null).length', to: 'const labelled = judged.filter((b) => b.label == null).length', red: ['S33'] },
 ]
 
 const idsIn = (out) => [...out.matchAll(/^FAIL {2}(\S+) /gm)].map((m) => m[1]).sort()
