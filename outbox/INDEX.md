@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7dea368` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49364621426 |
 | `91c24cd` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49362446054 |
 | `373da82` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | fix: the page and the probe stop reading `post`, the relay's old word for a finished game |
 | `373da82` | 2026-12-14 | [v2-final-word-probe-2026-12-14.md](v2-final-word-probe-2026-12-14.md) | fix: the page and the probe stop reading `post`, the relay's old word for a finished game |
