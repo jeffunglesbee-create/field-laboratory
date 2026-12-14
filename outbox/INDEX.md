@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4755da9` | 2026-12-14 | [v2-final-word-20261214T180247Z.json](v2-final-word-20261214T180247Z.json) | probe: the relay's word for a finished game and the page's reading of it, run 49354162289 |
+| `4755da9` | 2026-12-14 | [v2-final-word-20261214T180247Z.txt](v2-final-word-20261214T180247Z.txt) | probe: the relay's word for a finished game and the page's reading of it, run 49354162289 |
+| `7ffaafe` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49352391236 |
+| `9022cc4` | 2026-12-14 | [v2-final-word-probe-2026-12-14.md](v2-final-word-probe-2026-12-14.md) | feat: the relay's word for a finished game and the page's reading of it, on a runner |
+| `becde3f` | 2026-12-14 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `e12467f` | 2026-12-14 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-14 [skip ci] |
 | `e12467f` | 2026-12-14 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-14 [skip ci] |
 | `e12467f` | 2026-12-14 | [sport-vocabulary-2026-12-14T15-57-00-063Z.json](sport-vocabulary-2026-12-14T15-57-00-063Z.json) | drift-sentinel: ok on 2026-12-14 [skip ci] |
