@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `751400d` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49287929581 |
+| `942be25` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | feat: Night Owl College Football read on a runner (read-only door, proof on a real SQL engine) |
+| `942be25` | 2026-12-14 | [night-owl-cfb-read-file-mutants-2026-12-14.mjs](night-owl-cfb-read-file-mutants-2026-12-14.mjs) | feat: Night Owl College Football read on a runner (read-only door, proof on a real SQL engine) |
+| `942be25` | 2026-12-14 | [night-owl-cfb-read-file-mutants-2026-12-14.txt](night-owl-cfb-read-file-mutants-2026-12-14.txt) | feat: Night Owl College Football read on a runner (read-only door, proof on a real SQL engine) |
 | `26c240a` | 2026-12-14 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-13 [skip ci] |
 | `26c240a` | 2026-12-14 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-13 [skip ci] |
 | `26c240a` | 2026-12-14 | [sport-vocabulary-2026-12-14T03-37-42-273Z.json](sport-vocabulary-2026-12-14T03-37-42-273Z.json) | drift-sentinel: ok on 2026-12-13 [skip ci] |

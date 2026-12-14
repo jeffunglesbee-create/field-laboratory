@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `043da55` — but that is not `main` HEAD
+**green** on `942be25` — but that is not `main` HEAD
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `7bd5205` at "A finished game shows the brief written after it finished" — 1 of 18 steps did not run behind it — [run 49195294524](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49195294524)
+`live-check` (post-deploy, against the deployed page): **running** on `751400d`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `601c863` — newest deployable `043da55` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `751400d` — newest deployable `942be25` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
