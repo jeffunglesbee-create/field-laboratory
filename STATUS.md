@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `3390681` at "No script a workflow depends on became unreachable" — 24 of 122 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 49359084210](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49359084210)
+**FAILURE** on `373da82` at "No script a workflow depends on became unreachable" — 24 of 122 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 49362446054](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49362446054)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `93e9143` — failing step unknown: the run's steps could not be read — [run 49360878440](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49360878440)
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `91c24cd` — failing step unknown: the run's steps could not be read — [run 49364141567](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49364141567)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `7ffaafe` — behind newest deployable `3390681` (deploy not landed) |
+| Cloudflare Workers | live | `7ffaafe` — behind newest deployable `373da82` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

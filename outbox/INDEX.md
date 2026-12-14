@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `91c24cd` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49362446054 |
+| `373da82` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | fix: the page and the probe stop reading `post`, the relay's old word for a finished game |
+| `373da82` | 2026-12-14 | [v2-final-word-probe-2026-12-14.md](v2-final-word-probe-2026-12-14.md) | fix: the page and the probe stop reading `post`, the relay's old word for a finished game |
 | `93e9143` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49359084210 |
 | `3390681` | 2026-12-14 | [cc-session-2026-12-14-gio-v1.md](cc-session-2026-12-14-gio-v1.md) | feat: add canonical field.gio.v1 assembler (gio-lib.mjs) |
 | `8dbcdc3` | 2026-12-14 | [live-capture-cfb-2026-12-12-1820Z.json](live-capture-cfb-2026-12-12-1820Z.json) | probe: the live /v2/games shape of cfb on 2026-12-12 [skip ci] |
