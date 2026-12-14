@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3390681` | 2026-12-14 | [cc-session-2026-12-14-gio-v1.md](cc-session-2026-12-14-gio-v1.md) | feat: add canonical field.gio.v1 assembler (gio-lib.mjs) |
+| `8dbcdc3` | 2026-12-14 | [live-capture-cfb-2026-12-12-1820Z.json](live-capture-cfb-2026-12-12-1820Z.json) | probe: the live /v2/games shape of cfb on 2026-12-12 [skip ci] |
+| `908a09d` | 2026-12-14 | [v2-final-word-20261214T181811Z.json](v2-final-word-20261214T181811Z.json) | probe: the relay's word for a finished game and the page's reading of it, run 49357545227 |
+| `908a09d` | 2026-12-14 | [v2-final-word-20261214T181811Z.txt](v2-final-word-20261214T181811Z.txt) | probe: the relay's word for a finished game and the page's reading of it, run 49357545227 |
+| `55350c7` | 2026-12-14 | [v2-final-word-probe-2026-12-14.md](v2-final-word-probe-2026-12-14.md) | fix: the final-word probe judges the label per board, and nhl on the word alone |
+| `b14e321` | 2026-12-14 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4755da9` | 2026-12-14 | [v2-final-word-20261214T180247Z.json](v2-final-word-20261214T180247Z.json) | probe: the relay's word for a finished game and the page's reading of it, run 49354162289 |
 | `4755da9` | 2026-12-14 | [v2-final-word-20261214T180247Z.txt](v2-final-word-20261214T180247Z.txt) | probe: the relay's word for a finished game and the page's reading of it, run 49354162289 |
 | `7ffaafe` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49352391236 |
