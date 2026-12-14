@@ -1,0 +1,63 @@
+V2 final word: the relay's word for a finished game and the page's reading of it, 20261214T180247Z
+====================================================================================================
+relay: https://field-relay-nba.jeffunglesbee.workers.dev   client: 4015c28d   window: 45s per page run   the bodies are the answers /v2/games gave this run, kept as bytes (sha256 below)
+
+Layer R, the relay's word (finished = start 8 h past, a side has scored, a period played; the word under test is not part of that rule)
+  PASS       nfl   2026-12-13 moved    games  13 finished  13  13 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:34.336Z  6054 bytes sha256 2b348e36da80dac534b1043dbb0581b78d67378a43654b1638ed939ae35078ef
+             ids espn:401873119 espn:401873110 espn:401873117 espn:401873111 espn:401873112 espn:401873114 espn:401873113 espn:401873115 espn:401873116 espn:401873118 espn:401873120 espn:401873121 espn:401873122
+  PASS       cfb   2026-12-12 moved    games   5 finished   5  5 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:34.813Z  7159 bytes sha256 3db768081deffdf6cc5f3d35a5f255cfaa81c1baec2621280dbf16f3759a3db7
+             ids espn:401874421 espn:401934112 espn:401862844 espn:401934114 espn:401934113
+  PASS       cbb   2026-12-13 moved    games  36 finished  36  36 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:35.579Z  39163 bytes sha256 dbf16713457763ccd855938acbe15dcfc7b61c4c9792d7d8002e3d2fdd7c949a
+             ids espn:401921705 espn:401921136 espn:401920432 espn:401921890 espn:401922214 espn:401921246 espn:401920386 espn:401918983 espn:401928837 espn:401926832 espn:401924847 espn:401921171 espn:401912218 espn:401906787 espn:401929448 espn:401925824 espn:401925053 espn:401921769 espn:401917972 espn:401928846 espn:401928805 espn:401926149 espn:401920873 espn:401920801 espn:401920712 espn:401920698 espn:401917572 espn:401921421 espn:401929360 espn:401927376 espn:401921270 espn:401920352 espn:401919789 espn:401920729 espn:401909779 espn:401917571
+  PASS       wnba  2026-09-20 moved    games   5 finished   5  5 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:35.965Z  3083 bytes sha256 374005793758d36671cbbbde842b0c395d01a42173297d34c0a2f6f7a4316b04
+             ids espn:401857201 espn:401857202 espn:401857203 espn:401857204 espn:401857205
+  PASS       afl   2026-09-26 moved    games   1 finished   1  1 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:37.085Z  567 bytes sha256 e26ac21cb2bf868516c0403e4d8c38854d94645f7f62e27992b5b85e3f08a177
+             ids espn:1133711
+  PASS       mlb   2026-10-23 moved    games   1 finished   1  1 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:37.445Z  606 bytes sha256 a7ca54936368aa9ebbe09fc266047cf252ed1c76fefd0f51799e334930bad921
+             ids espn:401908042
+  PASS       nba   2026-12-13 control  games   6 finished   6  6 finished game(s), all state "final" with label "F"
+             ts 2026-12-14T17:59:37.761Z  3027 bytes sha256 ab92f6af4032fe59e6405289c321359c03c4756964e3b01251f22cbb4ee71bfa
+             ids espn:401910098 espn:401910099 espn:401910100 espn:401910101 espn:401910102 espn:401910103
+  FAIL       nhl   2026-12-13 control  games   4 finished   4  4 of 4 finished game(s) are not state "final" with label "F": finalx4
+             ts 2026-12-14T17:59:37.903Z  1336 bytes sha256 de06b1bb932cc147d0b06e5e4a799770e91f278e1734eba529aa3659c9630dc3
+             ids nhl:2026020527 nhl:2026020528 nhl:2026020529 nhl:2026020530
+             NOT OK nhl:2026020527 state "final" label ""
+             NOT OK nhl:2026020528 state "final" label ""
+             NOT OK nhl:2026020529 state "final" label ""
+             NOT OK nhl:2026020530 state "final" label ""
+
+Layer P, the page (every sport the page polls, served at once; 35 finished game(s))
+  PASS       35 finished game(s) of 7 sport(s), all held as "post"
+             boards with games served to the page: nba nhl mlb wnba afl nfl cfb   the page asked /v2/games for: bundesliga nba nhl mlb wnba mls afl epl ucl europa conference uclqual europaqual conferencequal eflchamp eflone efltwo laliga seriea ligue1 wc26 nfl cfb
+             nba   6 game(s): postx6
+             nhl   4 game(s): postx4
+             mlb   1 game(s): postx1
+             wnba  5 game(s): postx5
+             afl   1 game(s): postx1
+             nfl   13 game(s): postx13
+             cfb   5 game(s): postx5
+
+Layer O, the Night Owl chain (the College Football board served alone)
+  PASS       1 night_owl POST(s) for College Football  ids night_owl_2026-12-14_espn:401874421
+             boards with games served to the page: cfb   the page asked /v2/games for: bundesliga nba nhl mlb wnba mls afl epl ucl europa conference uclqual europaqual conferencequal eflchamp eflone efltwo laliga seriea ligue1 wc26 nfl cfb
+
+The same bodies with "final" put back to "post" (the word until 2026-12-14): every layer and every board must FAIL
+  FAIL       nfl   2026-12-13  13 of 13 finished game(s) are not state "final" with label "F": postx13
+  FAIL       cfb   2026-12-12  5 of 5 finished game(s) are not state "final" with label "F": postx5
+  FAIL       cbb   2026-12-13  36 of 36 finished game(s) are not state "final" with label "F": postx36
+  FAIL       wnba  2026-09-20  5 of 5 finished game(s) are not state "final" with label "F": postx5
+  FAIL       afl   2026-09-26  1 of 1 finished game(s) are not state "final" with label "F": postx1
+  FAIL       mlb   2026-10-23  1 of 1 finished game(s) are not state "final" with label "F": postx1
+  FAIL       nba   2026-12-13  6 of 6 finished game(s) are not state "final" with label "F": postx6
+  FAIL       nhl   2026-12-13  4 of 4 finished game(s) are not state "final" with label "F": postx4
+  FAIL       page  35 of 35 finished game(s) are not held as "post": inx35
+  FAIL       owl   no night_owl POST for College Football (1 POST(s) to /archive/brief in all)
+
+verdict: FAIL — the clean run did not pass every layer (R FAIL, P PASS, O PASS)
+coverage: relay words, 8 of 8 boards judged (nfl 2026-12-13, cfb 2026-12-12, cbb 2026-12-13, wnba 2026-09-20, afl 2026-09-26, mlb 2026-10-23, nba 2026-12-13, nhl 2026-12-13), 71 finished game(s) read, 71 say "final"; page, 35 finished game(s) of 7 polled sport(s) served (nba, nhl, mlb, wnba, afl, nfl, cfb), 35 held as "post"; night owl, 1 POST(s) for College Football with that board alone; the same bodies with "post" put back, 8 of 8 boards, 35 of 35 page games and 0 night owl POST(s); NOT reached: cbb is not a page sport (relay words only), the MLB statsapi and WNBA KV secondaries have no live route (field-relay-nba scripts/check-v2-games-final-word.mjs holds them on synthetic fixtures), every board is a past date so no game in play was judged, the page is the bundle of the checked-out client (4015c28d) and not the deployed bytes, answers earlier than 2026-12-14T17:56:29.000Z were refused
