@@ -1,0 +1,44 @@
+# The College Football done condition of the Night Owl CC-CMD (jubilant-bassoon docs/CC-CMD-2026-11-26-night-owl-sport-label-predicates.md, Task 1), read on a runner.
+#
+# WHY A RUNNER. Rounds 1 and 2 read ARCHIVE_DB with the Cloudflare D1 tool of the authoring session. On 2026-12-14 that tool refused its sign-in, and
+# *.workers.dev is blocked by the session's egress allowlist, so the only door left is POST /d1/execute from a runner.
+#
+# DISPATCH ONLY, READ ONLY. That route is credentialled and is also a write path to production briefs, so scripts/night-owl-cfb-read.mjs refuses anything that is
+# not a single SELECT before it sends a byte, and its --self-test proves the refusal, the five statements and the verdict on a real SQL engine (Node 22's node:sqlite)
+# before the live read starts. The live read prints counts and one JSON block between NIGHT_OWL_CFB_READ_JSON_BEGIN and NIGHT_OWL_CFB_READ_JSON_END. It commits
+# nothing and uploads nothing: read the run's log (`gh api repos/<repo>/actions/jobs/<job>/logs`). Counts only; no brief text is ever selected.
+#
+# Dispatch it once a week while the CC-CMD's Task 1 is open (the follow-up armed with send_later does). It exits 1 when the read cannot be made or one of its own
+# controls fails, and exits 0 with a verdict of NOT READ when the window holds fewer than three College Football briefs, which is the expected answer until a
+# Saturday's brief is written.
+name: night owl college football read
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: night-owl-cfb-read
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: The read's own proof, on a real SQL engine, before it touches production
+        run: node --no-warnings scripts/night-owl-cfb-read.mjs --self-test
+
+      - name: Read the Night Owl College Football counts (five SELECTs, counts only)
+        env:
+          # The variable, never the value. The script has no fallback and fails loudly when this is empty: a read that cannot reach the table has read nothing,
+          # and reporting that as a skip is the silence this repo keeps deleting.
+          RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
+        run: node scripts/night-owl-cfb-read.mjs

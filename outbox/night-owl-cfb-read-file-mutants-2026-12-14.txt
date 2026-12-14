@@ -1,0 +1,17 @@
+# node outbox/night-owl-cfb-read-file-mutants-2026-12-14.mjs   (run 2026-12-14 against scripts/night-owl-cfb-read.mjs; harness refusals shown in the session note)
+positive control: the unmutated copy passes
+caught       the door lets a second statement through  [3 check(s) red: door: nine writes and malformed statements are refused and not one request …]
+caught       the door lets a non-SELECT through  [3 check(s) red: door: nine writes and malformed statements are refused and not one request …]
+caught       the door lets everything through  [3 check(s) red: door: nine writes and malformed statements are refused and not one request …]
+caught       the floor moves from 3 to 2  [2 check(s) red: verdict: each branch and each boundary reads as the CC-CMD says …]
+caught       the verdict floor is off by one  [2 check(s) red: verdict: each branch and each boundary reads as the CC-CMD says …]
+caught       the verdict ignores clean sheet  [1 check(s) red: verdict: each branch and each boundary reads as the CC-CMD says]
+caught       no secret is sent  [5 check(s) red: door: a SELECT is sent as POST /d1/execute with the secret in X-FIELD-Rela …]
+caught       the secret is no longer redacted  [1 check(s) red: door: a 500 fails as HTTP 500 and the secret is not echoed]
+caught       the label-stored control cannot fail  [1 check(s) red: controls: the label gone trips label-stored,control-n,control-fires]
+caught       the positive control wants 0 old briefs  [3 check(s) red: controls: the label gone trips label-stored,control-n,control-fires …]
+caught       the window-vs-labels control compares with <=  [1 check(s) red: controls: the window count and the label list disagreeing trips window-agr]
+caught       a failed control no longer blocks the verdict  [1 check(s) red: judge: a failed control makes the read NOT ESTABLISHED whatever A says]
+caught       brief_text becomes an allowed result key  [1 check(s) red: the key guard flags a statement that selects text, and the allowed set doe]
+13 of 13 file mutants caught; 0 not caught or not applied
+exit=0
