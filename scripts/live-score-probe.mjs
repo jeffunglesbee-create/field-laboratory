@@ -175,12 +175,12 @@ export const liveNoteOf = (label, g) => {
 /** One card against the game the page was last told about. Returns { kind, ok, reason }. The card's `sport` is its label, which decides the score order, the note and the word for a finished game. */
 export const judgeCard = (card, last) => {
   const label = card.sport
-  // `post` is the relay's closing word for every ESPN sport but NBA; the page reads it as `final`, and so is it recorded.
-  const kind = last.state === 'post' ? 'final' : last.state
+  // The relay says `final` for a finished game on every board (since 2026-12-14, field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md); a state the page does not read, `post` included, is recorded as it is served.
+  const kind = last.state
   const bad = reason => ({ kind, ok: false, reason })
   const inProgress = card.status === WORDS.inProgress
   const scoreless = last.home === null || last.away === null
-  const over = last.state === 'final' || last.state === 'post'
+  const over = last.state === 'final'
   // A game the archive has finalised is Final and carries no live note, whatever the feed says (the archive wins): judged before anything the feed says.
   if (/^Final/.test(card.status)) return card.live === '' ? { kind: 'final', ok: true, reason: '' } : bad(`the card is Final and carries the note "${card.live}"`)
   // A live or final game the feed serves with no score: the page reads it as `LiveUnavailable` and says so, on every sport.
@@ -433,16 +433,15 @@ if (SELF_TEST) {
   check('MLB: the relay\'s T5 / B7 read Top 5 / Bot 7, the inning alone even when a clock is present, and the clock when there is no inning',
     j(mlbCard(), mlb()).ok === true && j(mlbCard({ live: 'Bot 7' }), mlb({ periodLabel: 'B7' })).ok === true && j(mlbCard(), mlb({ clock: '2:00' })).ok === true
       && j(mlbCard({ live: '2:00' }), mlb({ periodLabel: '', clock: '2:00' })).ok === true && j(mlbCard({ live: 'T5' }), mlb()).ok === false && j(mlbCard({ live: 'Mid 5' }), mlb({ periodLabel: 'Mid 5' })).ok === true)
-  check('a finished game of another sport is In progress with Game over and the final score, not Full time; `post` is read as final',
+  check('a finished game of another sport is In progress with Game over and the final score, not Full time',
     j(nbaCard({ live: 'Game over', score: '99–97' }), nba({ state: 'final', home: 97, away: 99 })).ok === true
-      && j(nbaCard({ live: 'Game over', score: '99–97' }), nba({ state: 'post', home: 97, away: 99 })).ok === true
       && j(nbaCard({ live: 'Full time', score: '99–97' }), nba({ state: 'final', home: 97, away: 99 })).ok === false
       && j(card({ live: 'Game over', score: '2–1' }), fin).ok === false && j(nbaCard({ live: 'Game over', score: '97–99' }), nba({ state: 'final', home: 97, away: 99 })).ok === false)
-  check('a game the archive has finalised is Final on any sport', j(nbaCard({ status: 'Final', live: '' }), nba({ state: 'post' })).ok === true)
+  check('a game the archive has finalised is Final on any sport', j(nbaCard({ status: 'Final', live: '' }), nba({ state: 'final' })).ok === true)
   check('a half-time flag reads Half time on any sport; the period and clock beside it is a failure',
     j(nbaCard({ live: 'Half time' }), nba({ halftime: true })).ok === true && j(nbaCard(), nba({ halftime: true })).ok === false)
   check('a live or final game with no score is unavailable on any sport: the card must say so, and the stale score is a failure',
-    ['live', 'final', 'post'].every(st => j(nbaCard({ live: WORDS.unavailable, score: '—' }), nba({ state: st, home: null })).ok === true && j(nbaCard(), nba({ state: st, away: null })).ok === false))
+    ['live', 'final'].every(st => j(nbaCard({ live: WORDS.unavailable, score: '—' }), nba({ state: st, home: null })).ok === true && j(nbaCard(), nba({ state: st, away: null })).ok === false))
   check('liveNoteOf is the page\'s note: soccer the clock, others period and clock, MLB the inning',
     liveNoteOf('EPL', { clock: "34'", periodLabel: '1H' }) === "34'" && liveNoteOf('NBA', { clock: '6:17', periodLabel: 'Q2' }) === 'Q2 6:17' && liveNoteOf('NBA', { clock: '', periodLabel: '' }) === ''
       && liveNoteOf('MLB', { clock: '', periodLabel: 'B7' }) === 'Bot 7' && liveNoteOf('MLB', { clock: '1:00', periodLabel: '' }) === '1:00')
@@ -470,16 +469,20 @@ if (SELF_TEST) {
     judge({ ...noGameYet, runner: runnerOf('nhl', nhl({ homeName: 'Barnsley', awayName: 'Oldham' })) }).rows[0].kind === 'feed-unavailable'
       && judge({ ...noGameYet, runner: runnerOf('epl', nhl({ homeName: 'Barnsley', awayName: 'Oldham' })) }).rows[0].kind === 'live-unread')
   // Review 2026-11-22 (probe parity): the page folds a Final archive row and a `pre` game back to the archive, and the probe judges them as strictly; an unread state word is the page's `live score unavailable`;
-  // `post` is recorded as `final`; a game seen live and then `pre` is named; and an id-less live game no card claims is counted and, beside a card saying unavailable, a FAIL.
+  // a game seen live and then `pre` is named; and an id-less live game no card claims is counted and, beside a card saying unavailable, a FAIL.
   check('a Final card carries no live note: Final with a leftover note is a failure, Final with none is ok whatever state the feed is in (the archive wins)',
-    j(nbaCard({ status: 'Final', live: 'Q4 0:00', score: '99–97' }), nba({ state: 'post', home: 97, away: 99 })).ok === false
-      && ['live', 'final', 'post', 'pre'].every(st => j(nbaCard({ status: 'Final', live: '', score: '99–97' }), nba({ state: st })).ok === true))
+    j(nbaCard({ status: 'Final', live: 'Q4 0:00', score: '99–97' }), nba({ state: 'final', home: 97, away: 99 })).ok === false
+      && ['live', 'final', 'suspended', 'pre'].every(st => j(nbaCard({ status: 'Final', live: '', score: '99–97' }), nba({ state: st })).ok === true))
   check('a pre game with a leftover note on a Scheduled card is a failure, and with none is ok', j(card({ status: SCHED, live: "34'" }), pre).ok === false && j(card({ status: SCHED, live: '' }), pre).ok === true)
   check('a state word the page does not read is right when the card says live score unavailable, wrong otherwise',
     j(card({ status: PASSED, live: WORDS.unavailable, score: '—' }), game({ state: 'suspended' })).ok === true && j(card(), game({ state: 'suspended' })).ok === false)
-  check('`post` is recorded as final: an NFL card still Scheduled after a `post` game is a failure that scheduledAfterKickoff sees',
+  check('`post`, the relay\'s word for a finished game until 2026-12-14, is a state the page does not read: judged as that, recorded as served and never as final, and a card that says Game over for it is a failure',
+    (r => r.ok === false && r.kind === 'post')(j(nbaCard({ live: 'Game over', score: '99–97' }), nba({ state: 'post', home: 97, away: 99 })))
+      && (r => r.ok === true && r.kind === 'feed-unavailable')(j(nbaCard({ live: WORDS.unavailable, score: '—' }), nba({ state: 'post', home: 97, away: 99 })))
+      && j(nbaCard({ live: 'Game over', score: '99–97' }), nba({ state: 'final', home: 97, away: 99 })).kind === 'final')
+  check('an NFL card still Scheduled after a `final` game is a failure that scheduledAfterKickoff sees',
     (r => r.verdict === 'FAIL' && r.scheduledAfterKickoff === true && r.rows[0].kind === 'final')(
-      judge({ cards: [nbaCard({ sport: 'NFL', status: PASSED, live: '', score: '—' })], rows: new Map([[ROW_A, { espnId: '401910024', startMs: T0, home: 'H', away: 'A' }]]), outcomes: [poll([nba({ state: 'post', home: 17, away: 20 })], 'nfl')], runner: runnerOk(), requests: 1, nowMs: NOW, decodeStatus: okStatus })))
+      judge({ cards: [nbaCard({ sport: 'NFL', status: PASSED, live: '', score: '—' })], rows: new Map([[ROW_A, { espnId: '401910024', startMs: T0, home: 'H', away: 'A' }]]), outcomes: [poll([nba({ state: 'final', home: 17, away: 20 })], 'nfl')], runner: runnerOk(), requests: 1, nowMs: NOW, decodeStatus: okStatus })))
   const regress = (...states) => judge({ cards: [card({ status: PASSED, live: '', score: '—' })], rows, outcomes: states.map(st => poll([game({ state: st, home: 1, away: 0 })])), runner: runnerOk(), requests: states.length, nowMs: NOW, decodeStatus: okStatus })
   check('a game read live and then pre is named as a regression and fails; pre alone, and live alone, are not that',
     (r => r.verdict === 'FAIL' && r.rows[0].kind === 'regressed' && /live and then pre/.test(r.reasons[0]))(regress('live', 'pre')) && regress('pre', 'pre').rows[0].kind === 'pre'

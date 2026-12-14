@@ -15578,6 +15578,23 @@ const MUTATIONS = [
     replace: "export const forecastFree = card => card.forecast === null",
     expect: "node scripts/live-score-probe.mjs --self-test",
   },
+  // 2026-12-14, the relay says `final` for every finished game (field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, option (a)): the probe's two branches that read `post` as a finished game are gone, and these put each back.
+  {
+    id: "live-probe-post-recorded-as-final",
+    file: "scripts/live-score-probe.mjs",
+    claim: "a state the page does not read is recorded as the relay served it, `post` included, and never as final",
+    find: "  const kind = last.state\n",
+    replace: "  const kind = last.state === 'post' ? 'final' : last.state\n",
+    expect: "node scripts/live-score-probe.mjs --self-test",
+  },
+  {
+    id: "live-probe-post-is-over",
+    file: "scripts/live-score-probe.mjs",
+    claim: "a `post` game is judged as a state the page does not read, not as a finished game",
+    find: "  const over = last.state === 'final'\n",
+    replace: "  const over = last.state === 'final' || last.state === 'post'\n",
+    expect: "node scripts/live-score-probe.mjs --self-test",
+  },
   {
     id: "live-probe-final-needs-no-full-time-note",
     file: "scripts/live-score-probe.mjs",
@@ -19626,11 +19643,11 @@ const MUTATIONS = [
     expect: "node build/VerifyMain.js",
   },
   {
-    id: "other-post-is-not-over",
+    id: "other-post-is-read-again",
     file: "src/LiveFeed.fs",
-    claim: "`post`, the relay's final word for every ESPN sport but NBA, ends a game",
-    find: "        | \"final\"\n        | \"post\" ->\n",
-    replace: "        | \"final\" ->\n",
+    claim: "`post`, the word the relay stopped serving on 2026-12-14, is a state the page does not read: a relay that says it again is named on the card, not read as a finished game",
+    find: "        | \"final\" ->\n            match f.HomeScore, f.AwayScore with\n",
+    replace: "        | \"final\"\n        | \"post\" ->\n            match f.HomeScore, f.AwayScore with\n",
     expect: "node build/VerifyMain.js",
   },
   {

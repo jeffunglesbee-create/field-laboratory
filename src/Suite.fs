@@ -5809,7 +5809,7 @@ let private twinRows () =
 // Live scores, the other sports. docs/CC-CMD-2026-11-11-live-scores-other-sports.md (owner, 2026-11-22: "NBA and NHL are needed ... other sports are needed as well").
 //
 // The first three bodies are REAL games of the live captures of 2026-11-11 (`outbox/live-capture-nba-2026-11-11-0200Z.json`, `outbox/live-capture-nhl-2026-11-11-0201Z.json`), one game of each
-// as served; the CFB final is a game of 2026-11-21 as served by the relay on 2026-11-22 (read through `probe_relay_route`, `outbox/relay-cfb-post-body-2026-11-22.md`). Neither NBA nor NHL has a final in a committed capture. An NFL game in play and an NHL game in play are real bodies of 2026-11-22 18:34Z
+// as served; the CFB final is a game of 2026-12-12 as served by the relay on 2026-12-14, after it said `final` for every finished game (`outbox/live-capture-cfb-2026-12-12-1820Z.json`, run 49358975415; the body it replaces, a game of 2026-11-21 read on 2026-11-22, said `post`, `outbox/relay-cfb-post-body-2026-11-22.md`, a word the relay no longer serves). Neither NBA nor NHL has a final in a committed capture. An NFL game in play and an NHL game in play are real bodies of 2026-11-22 18:34Z
 // (`outbox/live-capture-nfl-2026-11-22-1834Z.json`, `outbox/live-capture-nhl-2026-11-22-1834Z.json`). MLB, WNBA and AFL have no live body at all
 // yet: those cases are built from the relay's adapters (`adaptESPNMLB`, `adaptESPNBasketball`) and are marked where they are.
 // ---------------------------------------------------------------------------
@@ -5822,7 +5822,7 @@ let private otherSports () =
     let nhlTwo =
         """{"games":[{"id":"nhl:2026020293","nhleGameId":2026020293,"sport":"nhl","league":"NHL","state":"live","start":"2026-11-12T00:00:00Z","home":{"name":"Buffalo Sabres","abbr":"BUF","score":2},"away":{"name":"Tampa Bay Lightning","abbr":"TBL","score":4},"periodNum":2,"periodLabel":"P2","clock":"02:42","venue":"KeyBank Center","winProbState":"modelled","winProbLabel":"FIELD model probability","winProb":{"homeWin":0.117,"draw":0,"awayWin":0.883,"source":"field-hockey-wp","label":"FIELD model probability","state":"modelled"},"openingWP":{"homeWin":0.5371,"draw":0,"awayWin":0.463,"source":"field-hockey-wp","label":"FIELD pre-game prior","state":"prior","elapsed":0,"storedAt":1794441944625},"wpDelta":{"homeWin":0,"awayWin":0,"draw":0},"recentWPHistory":[{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0},{"elapsed":0,"homeWin":0.117,"draw":0}]},{"id":"nhl:2026020294","nhleGameId":2026020294,"sport":"nhl","league":"NHL","state":"live","start":"2026-11-12T00:30:00Z","home":{"name":"Calgary Flames","abbr":"CGY","score":0},"away":{"name":"New York Rangers","abbr":"NYR","score":1},"periodNum":2,"periodLabel":"P2","clock":"10:11","venue":"Scotiabank Saddledome","winProbState":"modelled","winProbLabel":"FIELD model probability","winProbCaveats":["goalieInNetId absent; goalie quality is not a model input, so nothing was substituted for it"],"winProb":{"homeWin":0.288,"draw":0,"awayWin":0.712,"source":"field-hockey-wp","label":"FIELD model probability","state":"modelled"},"openingWP":{"homeWin":0.5371,"draw":0,"awayWin":0.463,"source":"field-hockey-wp","label":"FIELD pre-game prior","state":"prior","elapsed":0,"storedAt":1794444542483},"wpDelta":{"homeWin":0,"awayWin":0,"draw":0},"recentWPHistory":[{"elapsed":0,"homeWin":0.292,"draw":0},{"elapsed":0,"homeWin":0.292,"draw":0},{"elapsed":0,"homeWin":0.288,"draw":0},{"elapsed":0,"homeWin":0.288,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.287,"draw":0},{"elapsed":0,"homeWin":0.289,"draw":0},{"elapsed":0,"homeWin":0.289,"draw":0},{"elapsed":0,"homeWin":0.289,"draw":0},{"elapsed":0,"homeWin":0.289,"draw":0},{"elapsed":0,"homeWin":0.288,"draw":0},{"elapsed":0,"homeWin":0.288,"draw":0}]}]}"""
     let cfbFinal =
-        """{"games":[{"id":"espn:401856753","espnEventId":"401856753","sport":"cfb","league":"NCAAF","state":"post","start":"2026-11-22T00:30Z","home":{"name":"South Carolina Gamecocks","abbr":"SC","score":6,"curatedRank":21},"away":{"name":"Georgia Bulldogs","abbr":"UGA","score":34,"curatedRank":1},"periodNum":4,"periodLabel":"F","clock":"0:00","venue":"Williams-Brice Stadium","round":12,"broadcasts":["ABC"],"streams":[{"label":"ABC","market":"National","type":"TV"}],"situation":null}]}"""
+        """{"games":[{"id":"espn:401874421","espnEventId":"401874421","sport":"cfb","league":"NCAAF","state":"final","start":"2026-12-12T17:00Z","home":{"name":"South Carolina State Bulldogs","abbr":"SCST","score":34,"curatedRank":99,"teamId":"2569","cfbd":null},"away":{"name":"Prairie View A&M Panthers","abbr":"PV","score":51,"curatedRank":99,"teamId":"2504","cfbd":null},"periodNum":4,"periodLabel":"F","clock":"0:00","venue":"Mercedes-Benz Stadium","round":1,"broadcasts":["ABC"],"streams":[{"label":"ABC","market":"National","type":"TV"},{"label":"ERADM","market":"National","type":"Radio"}],"situation":null}]}"""
     // Real bodies of games in play on 2026-11-22 18:34Z, one game of each as served (`outbox/live-capture-nfl-2026-11-22-1834Z.json`, `outbox/live-capture-nhl-2026-11-22-1834Z.json`): NFL Bills 6, Dolphins 0, Q1 3:45; NHL Rangers 1, Hurricanes 1, P1 02:57, no espnEventId.
     let nflLive =
         """{"games":[{"id":"espn:401873070","espnEventId":"401873070","sport":"nfl","league":"NFL","state":"live","start":"2026-11-22T18:00Z","home":{"name":"Buffalo Bills","abbr":"BUF","score":6,"curatedRank":99},"away":{"name":"Miami Dolphins","abbr":"MIA","score":0,"curatedRank":99},"periodNum":1,"periodLabel":"Q1","clock":"3:45","venue":"Highmark Stadium","round":11,"broadcasts":["CBS"],"streams":[{"label":"CBS","market":"National","type":"TV"}],"situation":{"down":3,"distance":1,"yardLine":30,"possession":"2","isRedZone":false}}]}"""
@@ -5953,15 +5953,23 @@ let private otherSports () =
           (card "NBA" "Indiana" "Washington" (Some "401909966"))
           (card "NBA" "Pacers" "Wizards" (Some "1"))
 
-      Verify.check "a real CFB game that is over says `post`, which is read as the end of the game, with its score: 6 to 34, Game over"
-          (fun g -> readFeed cfbFinal g = LiveScore.GameOver(6, 34))
-          (card "CFB" "South Carolina" "Georgia" (Some "401856753"))
-          (card "CFB" "South Carolina" "Georgia" (Some "1"))
+      Verify.check "a real CFB game that is over says `final`, the relay's one word for a finished game since 2026-12-14, which is read as the end of the game, with its score: South Carolina State 34, Prairie View A&M 51, Game over"
+          (fun g -> readFeed cfbFinal g = LiveScore.GameOver(34, 51))
+          (card "CFB" "SC State" "Prairie View" (Some "401874421"))
+          (card "CFB" "SC State" "Prairie View" (Some "1"))
 
-      Verify.check "`final` and `post` both end a game, and soccer keeps its own words: Full time for a soccer card, Game over for any other"
+      Verify.check "`final` ends a game, and soccer keeps its own words: Full time for a soccer card, Game over for any other"
           (fun (body, g, expected) -> readFeed body g = expected)
           (built "final" "F" "0:00" 3 1, card "NBA" "H" "A" (Some "900"), LiveScore.GameOver(3, 1))
           (built "final" "F" "0:00" 3 1, card "EPL" "H" "A" (Some "900"), LiveScore.GameOver(3, 1))
+
+      Verify.check "`post`, the word the relay said for a finished game until 2026-12-14, is a state the page does not read: a relay that says it again is named, not guessed as a finished game"
+          (fun body ->
+              match readFeed body (card "CFB" "H" "A" (Some "900")) with
+              | LiveScore.LiveUnavailable why -> why = "the feed says post, a state this page does not read"
+              | _ -> false)
+          (built "post" "F" "0:00" 34 6)
+          (built "final" "F" "0:00" 34 6)
 
       Verify.check "a soccer card keeps Full time"
           (fun (body, g, expected) -> readFeed body g = expected)

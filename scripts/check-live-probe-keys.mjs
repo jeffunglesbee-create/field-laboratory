@@ -127,7 +127,7 @@ const BATTERY = {
   'a numeric clock': { games: [game({ clock: 34 })] },
   'keys the decoder does not read': { games: [game({ foo: 1, home: { score: 1, name: 'A' } })] },
   'one bad game of two': { games: [game(), game({ espnEventId: 9, state: undefined })] },
-  // The other sports (owner, 2026-11-22). NHL: no ESPN id, joined by the two club names; the final state word of NBA's siblings is `post`; a game the page can join to nothing is refused.
+  // The other sports (owner, 2026-11-22). NHL: no ESPN id, joined by the two club names; a game the page can join to nothing is refused. `post` was the finished-game word of NBA's siblings until 2026-12-14 (the relay says `final` now); the decoder keeps any state word and the page does not read this one, so the case below holds the two decoders to the same body.
   'an NHL game: no espnEventId, both club names, a period label': { games: [game({ espnEventId: undefined, home: { name: 'Buffalo Sabres', score: 2 }, away: { name: 'Tampa Bay Lightning', score: 4 }, clock: '02:42', periodLabel: 'P2' })] },
   'a null espnEventId with both club names': { games: [game({ espnEventId: null, home: { name: 'Buffalo Sabres', score: 2 }, away: { name: 'Tampa Bay Lightning', score: 4 } })] },
   'no espnEventId and no club names': { games: [game({ espnEventId: undefined })] },

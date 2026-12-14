@@ -108,3 +108,24 @@ from its mechanism before the re-run, 41 of 41 cases the declared red case of at
 
 The statement of what a run judges, corrected: every finished game says `final`, and on every board but
 nhl it also says `F`. The second dispatch, on the fixed probe, is the measurement.
+
+## Result, 2026-12-14, the second dispatch: PASS (the STAGED item above is met)
+
+Run 49357545227, dispatched 18:13:47Z on lab `55350c79` with `after` `2026-12-14T17:56:29Z` (the Worker's deploy time, from Deploy RELAY Worker run 49344709200) and `window` 45; the
+client bundle was built at `4015c28d`. Evidence, committed by `908a09d9`: `outbox/v2-final-word-20261214T181811Z.txt` (the bodies' sha256, the rows and the coverage line) and
+`outbox/v2-final-word-20261214T181811Z.json` (summaries only, no body bytes). `verdict: PASS`.
+
+- Layer R, the relay's word: nfl (2026-12-13) 13 of 13, cfb (2026-12-12) 5 of 5, cbb (2026-12-13) 36 of 36, wnba (2026-09-20) 5 of 5, afl (2026-09-26) 1 of 1, mlb (2026-10-23) 1 of 1 and
+  nba (2026-12-13) 6 of 6, each `final` with the label `F`; nhl (2026-12-13) 4 of 4 `final`, its label not judged. The bodies' own `ts` is 18:14:53Z to 18:14:56Z, after the deploy.
+- Layer P, the page: 35 of 35 finished games of the 7 polled sports held as `post` in `espnScores` (nba 6, nhl 4, mlb 1, wnba 5, afl 1, nfl 13, cfb 5).
+- Layer O, the owl: one `night_owl` POST for College Football, `night_owl_2026-12-14_espn:401874421`.
+- The same bodies with `final` put back to `post`: all 8 boards FAIL, the page FAILs (35 held as `in`) and the owl FAILs, as designed.
+
+The coverage line, as the run printed it: `relay words, 8 of 8 boards judged (nfl 2026-12-13, cfb 2026-12-12, cbb 2026-12-13, wnba 2026-09-20, afl 2026-09-26, mlb 2026-10-23, nba 2026-12-13,
+nhl 2026-12-13), 71 finished game(s) read, 71 say "final", label "F" judged on 7 of 8 boards (the word alone: nhl); page, 35 finished game(s) of 7 polled sport(s) served (nba, nhl, mlb, wnba,
+afl, nfl, cfb), 35 held as "post"; night owl, 1 POST(s) for College Football`. Not reached, from the same line: cbb is not a page sport; the MLB statsapi and WNBA KV secondaries have no live
+route (held on synthetic fixtures by field-relay-nba `scripts/check-v2-games-final-word.mjs`); every board is a past date, so no game in play was judged; the page is the bundle of the
+checked-out client and not the deployed bytes; answers earlier than 2026-12-14T17:56:29.000Z were refused.
+
+What this PASS is worth: it reads the relay after its deploy on all 8 boards and the client's real code on the served bytes. It is not a deployed-page read, and it is not a read of a game in
+play. The first game-day read of a finished football card on the deployed page is the next `live-score-probe.yml` run on a football day.

@@ -107,3 +107,65 @@ depends on the direction chosen, and a script with no consumer would be dead cod
   or compare the deployed page's `mapV2ToESPN` text with `b0e8f1e9`.
 - **NFL, WNBA, AFL, MLB and college basketball on the page.** Only the NFL relay read was made and only CFB fixtures were run. Verify after a fix: the same script with each sport's fixture and its real final word.
 - **What a user sees on the card of a finished game held as `in`.** The cards' DOM was not read.
+
+## Part 3: the owner's "A, please": the relay says `final`, the live read passed, and the page's dead `post` branch is gone (2026-12-14)
+
+The owner answered the approval question with "A, please": option (a) of field-relay-nba `docs/CC-CMD-2026-10-24-v2-final-word.md`, the relay says `final` for every finished game on every V2 board.
+Part 2's cause (the client holds `post` as live, so a finished football game never reaches the Night Owl archive call) is fixed at its source, with no client change.
+The relay side is field-relay-nba `2874aa6`, deployed 17:56:29Z (Deploy RELAY Worker run 49344709200: both jobs success; Repo guards run 49344709163: success).
+This repository's share is the instrument, the live read, a real fixture and the removal of the branch that read `post`. The relay's record is field-relay-nba `outbox/cc-session-2026-12-14-v2-final-word.md`.
+
+| commit here | what |
+|---|---|
+| `9022cc4e` | `scripts/v2-final-word-probe.mjs`, its mutation harness and `v2-final-word-probe.yml`: the relay's word on 8 boards, the page's reading of it, the owl chain, and the same bodies with `final` put back to `post` as the negative control |
+| `4755da9d` | the first dispatch's evidence, run 49354162289: FAIL, on the instrument (nhl labels a regulation final `''`; the probe had judged every board against `F`) |
+| `55350c79` | the fix: the label is judged per board, nhl on the word alone |
+| `908a09d9` | the second dispatch's evidence, run 49357545227: PASS (`outbox/v2-final-word-20261214T181811Z.txt`) |
+| `8dbcdc38` | the runner's capture of `/v2/games` for cfb on 2026-12-12 (`outbox/live-capture-cfb-2026-12-12-1820Z.json`, run 49358975415): 5 games, all `final`, label `F`, clock `0:00`; "checked 2 of 5 games joined to an archive row; 0 live"; the gap line reads 0 of 5 final games unscored |
+| this commit | the dead `post` branch of the page and the probe, with the records |
+
+### The removal, with the premises tried first (Rule 100)
+
+Declared before any edit, in this session's scratch notes (not committed), then read:
+
+- **P1, no relay path serves `post` for a V2 game now.** Refuting reads: the 8-board live read (71 of 71 finished games `final`); a relay grep for `'post'` (no V2 adapter emits it; the three sites left are
+  readers of ESPN's own raw `post`, `parseEspnScheduleGames` for `/nfl/scenarios`, `buildGameLine`, and the two Durable Objects that accept both words); the WNBA KV slate, written by a runner that imports
+  the adapter from `main` and held 1800 s, so none written before the deploy outlives 17:42Z. HOLDS.
+- **P2, the lab's only reader of the V2 state word in `src/` is `LiveFeed.readingFor`.** Refuting read: a `git grep` over `src`, `scripts` and `.github`. HOLDS (the hits were `LiveFeed.fs`, `Suite.fs`, the probe, the key check and one mutation entry).
+- **P3, with the arm gone, `post` reaches the last arm.** Refuting read: the new Suite row (good input `post`, bad input `final`). HOLDS.
+- **P4, with the two probe branches gone, `post` is judged as an unread state.** Refuting read: the new probe row. HOLDS.
+- **P5, my text edits strand no mutation anchor.** Refuting read: `node scripts/mutation-check.mjs --anchors`. HOLDS (2437 of 2440 anchors checked, 0 stale).
+
+What changed (57 insertions, 30 deletions, 5 files): `src/LiveFeed.fs` (the arm, and the comments that named it), `src/Suite.fs` (the CFB fixture is now the real 2026-12-12 body; one row renamed to say `final` ends a game and
+soccer keeps its words; one new row for `post`), `scripts/live-score-probe.mjs` (`judgeCard` and its self-test rows), `scripts/check-live-probe-keys.mjs` (one comment; the `a post state word` case stays, it holds the two decoders to the same body)
+and `scripts/mutation-check.mjs` (the retired `other-post-is-not-over` becomes `other-post-is-read-again`, and `live-probe-post-recorded-as-final` and `live-probe-post-is-over` are new). The ruling this applies is in
+`docs/CC-CMD-2026-11-11-live-scores-other-sports.md` (the end-of-a-game row: "if the owner picks `final` everywhere, the `post` branch is dead and goes, Rule 63"); its update of 2026-12-14 is appended there.
+
+### Counts and the three mutants, declared first
+
+Baseline at `478b7f7e` (a build run for the baseline, not the `build/` on disk, which dated from 12-07): Suite 606 of 606, probe self-test 91 of 91. Declared after the edit: 607 and 92. Read: **607 of 607** and **92 of 92**.
+The Suite's own `FAIL broken` and `NO TEETH toothless` lines are the 1-of-3 demonstration block that opens its output; they are identical in the baseline and after.
+
+| mutant | what it puts back | declared red set | read |
+|---|---|---|---|
+| M1 `other-post-is-read-again` | the `post` arm beside `final` in `readingFor` | exactly the new Suite row about `post` | Suite 606 of 607, the one row is the new `post` row |
+| M2 `live-probe-post-recorded-as-final` | `post` recorded as `final` in `judgeCard` | exactly the new probe row | probe 91 of 92, the one row is the new `post` row |
+| M3 `live-probe-post-is-over` | `post` counted as over in `judgeCard` | exactly the new probe row | probe 91 of 92, the one row is the new `post` row |
+
+Each was applied by a script that asserts its anchor is present once and that the text changed, then restored from a copy and compared byte for byte. The harness's own run of the three entries
+(`node scripts/mutation-check.mjs --ids other-post-is-read-again,live-probe-post-recorded-as-final,live-probe-post-is-over`) reads 4 of 4: the unmutated tree passes and each entry is caught.
+`--self-test` of the harness reads 222 of 222.
+
+### Other checks run before the commit
+
+`check:live-probe-keys` 124 of 124. `check:live-score-poll` 20 of 20. `check:live-score-render` 12 of 12. `check:live-score-probe-e2e` 16 of 16 on the rendered page. The e2e check failed twice first, and neither failure was the change:
+the sandbox's Playwright asks for a browser build that is not installed (`PW_CHROMIUM=/opt/pw-browsers/chromium` is the override the script reads), and the check needs `node scripts/serve.mjs` on port 8080, which CI starts
+in an earlier step. It passed with both in place, on a `build/` and `public/` rebuilt from the edited source.
+
+### Not verified, and what would verify it (Rule 74)
+
+- **That the deployed lab page reads a football `final` as `Game over`.** Blocked by: no football game is final today on the deployed page's slate that a probe can join. Unblocked when: the first game day after this commit
+  deploys. Verify: dispatch `live-score-probe.yml` for that ET date once a football card is final; the manifest's row for that card must read `final` with the card saying `Game over`
+  (the probe's judge now fails a `Game over` card on any other word). Until then the Suite row on a real body and the e2e check on the rendered page hold it.
+- **That nothing else reads `post` from the relay.** Read here for this repository and, in the relay's session doc, for the relay. field-tonight's two decoder copies read both words and were not touched; after (a) their `post` branch is dead,
+  and removing it is the owner's call (that repository ranks first and the order is not to add to it unasked).

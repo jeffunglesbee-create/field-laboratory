@@ -22,9 +22,9 @@ open LiveScore
 //
 // THE OTHER SPORTS (owner, 2026-11-22: "NBA and NHL are needed ... other sports are needed as well"; docs/CC-CMD-2026-11-11-live-scores-other-sports.md). NBA, WNBA, MLB, NFL, CFB and AFL come from
 // ESPN through the same relay route and carry `espnEventId`, so they join as soccer does when the archive row carries ESPN's id (read on real rows for NBA, WNBA, NFL, MLB and CFB; NOT yet for AFL, whose two
-// committed rows carry 5-digit ids: STAGED in the CC-CMD). Their FINAL state word is `post`, not `final` (relay `adaptESPNBasketball` for WNBA and AFL, `adaptESPNFootball`, `adaptESPNMLB`; read through the relay
-// on 2026-11-22, `outbox/relay-cfb-post-body-2026-11-22.md`: a CFB game of 2026-11-21 reads `"state":"post","periodLabel":"F","clock":"0:00"`); NBA, NHL and soccer say `final`. The relay has two words for a finished
-// game and has not chosen one (field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, owner's call): reading both is that CC-CMD's option (b), and the `post` branch is dead if the owner picks `final` everywhere.
+// committed rows carry 5-digit ids: STAGED in the CC-CMD). A finished game says `final` on every board, the relay's one word since 2026-12-14 (field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, option (a), the owner's
+// choice; read on the deployed relay by `outbox/v2-final-word-20261214T181811Z.txt`: 71 finished games on 8 boards, all `final`). Until then WNBA, AFL, MLB, NFL, CFB and college basketball said `post`, and this file read both words
+// (that CC-CMD's option (b)); the `post` arm went with the word (Rule 63). A relay that said `post` again is read as any other state this page does not read: named, `live score unavailable` on the card, never guessed as a finished game.
 // NHL comes from api-web.nhle.com and carries `nhleGameId` and NO `espnEventId` (`id: "nhl:2026020293"` for the Sabres v Lightning game of 2026-11-11, `outbox/live-capture-nhl-2026-11-11-0101Z.json`),
 // while the archive row carries ESPN's id (`401892690`): the two cannot be joined by id. The NHL card is joined by the two club names on the
 // feed's ET day instead (one NHL game per club per day), which is a stand-in for a relay field that does not exist: the relay owns the contract, and the fix is filed there
@@ -117,7 +117,7 @@ let private liveClockText (sport: Sport) (f: FeedGame) : string option =
 /// - `pre` is no reading: the feed has not seen the match start, and the card keeps whatever the archive says (a delayed
 ///   kickoff reads `Start time passed, no score served`, which is true). Its `score: 0` (or null) is never read.
 /// - `live` with both scores is the live score, or half time when the feed's `situation.isHalftime` is true (soccer: the state word stays `live` at the break, captured 2026-11-11,
-///   clock `45'+3'`); `final` or `post` with both scores is full time (the archive has not finalised it
+///   clock `45'+3'`); `final` with both scores is full time (the archive has not finalised it
 ///   yet, or the card would be Final and the reading would not show).
 /// - a feed with no game for the card has nothing to say, a state word this file does not read, and a live or final game with no score: each is `LiveUnavailable` with the reason, carried on the card as
 ///   `data-why` (the words on the card are `live score unavailable`).
@@ -130,8 +130,7 @@ let readingFor (feed: FeedGame list) (game: Game) : LiveReading =
             | Some h, Some a when f.IsHalftime -> HalfTime(h, a)
             | Some h, Some a -> LiveNow(h, a, liveClockText game.Sport f)
             | _ -> LiveUnavailable "the feed says live and carries no score"
-        | "final"
-        | "post" ->
+        | "final" ->
             match f.HomeScore, f.AwayScore with
             | Some h, Some a -> if (sportMeta game.Sport).IsSoccer then FullTime(h, a) else GameOver(h, a)
             | _ -> LiveUnavailable "the feed says final and carries no score"

@@ -116,3 +116,33 @@ Live games: NBA, in play from 00:00Z and 01:00Z starts: `periodNum` 4 (one game,
 ## Not in scope
 
 Anything for soccer (the other CC-CMD); a relay change; push or notification of a score (ADR-002 Rule A).
+
+## Update 2026-12-14: the relay says `final` for every finished game, and the page's `post` branch is gone
+
+The owner chose option (a) of field-relay-nba `docs/CC-CMD-2026-10-24-v2-final-word.md` ("A, please", 2026-12-14). Relay `2874aa6` changed the five adapters that said `post`
+(`adaptESPNBasketball` for WNBA, AFL and CBB, `adaptESPNFootball` for NFL and CFB, `adaptESPNMLB`, `adaptMlbStatsApi`, `adaptWnbaCDN`); the Worker has served it since 17:56:29Z.
+The end-of-a-game row of the table above, which says the relay said `post` for WNBA, AFL, MLB, NFL and CFB, records 2026-11-22 and stays as it was written. Its own ruling
+applies: "if the owner picks `final` everywhere, the `post` branch is dead and goes, Rule 63". No hold in this file or in the failover CC-CMD of 2026-11-22 stands against it.
+
+**Read on the live relay.** `outbox/v2-final-word-20261214T181811Z.txt` (probe run 49357545227, verdict PASS): 8 of 8 boards judged, 71 of 71 finished games say `final`, the label is `F`
+on 7 of 8 boards (nhl labels a regulation final `''`, an overtime final `F/OT` and a shootout final `F/SO`; its label is not judged), and the page's real bundle held 35 of 35 finished
+games of the 7 sports it polls as `post` in `espnScores`, with one `night_owl` POST for College Football. The same bodies with `final` put back to `post` fail on every board, in the page
+(35 held as `in`) and in the owl chain. The first dispatch (run 49354162289) was red on the instrument's own premise about nhl's label, not on the relay;
+`outbox/v2-final-word-probe-2026-12-14.md` has both.
+
+**What changed here.**
+
+| site | before | after |
+|---|---|---|
+| `src/LiveFeed.fs`, `readingFor` | one arm read `final` and `post` alike as the end of the game | the arm reads `final` only; a feed that says `post` again reaches the last arm, `live score unavailable` with the reason `the feed says post, a state this page does not read` |
+| `src/Suite.fs`, the CFB fixture | the first game of the relay's 2026-11-21 CFB board as read on 2026-11-22 (Georgia 34, South Carolina 6), which said `post` (`outbox/relay-cfb-post-body-2026-11-22.md`, kept as the record) | the body the relay served for 2026-12-12, South Carolina State 34, Prairie View A&M 51, state `final`, from `outbox/live-capture-cfb-2026-12-12-1820Z.json` (runner capture, run 49358975415) |
+| `src/Suite.fs`, rows | one row for `final` and `post` together | the row says `final` ends a game and soccer keeps its words; one new row holds that `post` is an unread state |
+| `scripts/live-score-probe.mjs`, `judgeCard` | `post` was recorded as `final` and counted as over | `post` is judged as an unread state, recorded as served, and a card that says `Game over` for it is a failure |
+| `scripts/mutation-check.mjs` | entry `other-post-is-not-over` | `other-post-is-read-again`, `live-probe-post-recorded-as-final`, `live-probe-post-is-over` |
+
+**Counts, declared before the edit and read after.** Suite 606 to 607 checks, probe self-test 91 to 92, and each of the three mutants turns exactly the one new row red (Suite 606 of 607 under
+the first, probe 91 of 92 under the other two). The harness run of the three entries reads 4 of 4 caught.
+
+**Not reached.** The deployed page: the change reaches it when the lab deploys, and the first live read of a finished football card is the next game day's
+`live-score-probe.yml` run. Until a game of that day is final, "the page says `Game over` on a football card served `final`" is held by the Suite row on a real body and by the e2e check
+on the rendered page, not by a deployed read.
