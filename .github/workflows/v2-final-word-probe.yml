@@ -1,0 +1,128 @@
+# Does every finished game on every V2 board say "final", and does the real page hold it as finished, and does Night Owl archive it?
+# scripts/v2-final-word-probe.mjs, on bodies this workflow fetches from the deployed relay with curl (nothing is typed in), against the real client bundled from jubilant-bassoon's main:
+#   R  the relay's word: every finished game on each of 8 past-date boards says state "final" with periodLabel "F"
+#   P  the page: served those bodies, it holds every finished game of the 7 sports it polls as "post" in espnScores
+#   O  Night Owl: served the College Football board alone, it makes a night_owl POST for a College Football game
+# then the same three layers on a COPY of the same bytes with every "final" put back to "post" (the word until 2026-12-14). The copy must FAIL in every layer and on every board.
+#
+# Proof for the owner's choice (a) of 2026-12-14 ("A, please"): field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, "Done condition", item 2 ("mapV2ToESPN run on each
+# adapter's real final returns 'post', with a check that goes red when the misreading is restored") and the page-level artifact its 2026-12-14 addendum added.
+# outbox/cfb-final-word-page-test-2026-12-14.txt is the run of the misreading; this is the run after the relay deploy that said "final". LAB-FIRST-A: the proof lives here, not in the client.
+#
+# What the run changes: nothing outside this repository. No request leaves the runner for the relay except the curl reads of /v2/games (8 GETs); the page runs against a local static server with every
+# relay and ESPN request answered by the probe, and a POST to /archive/brief is recorded and answered locally, never sent. The evidence is outbox/v2-final-word-<UTC>.txt (the log, ending in its
+# coverage line) and .json (the manifest).
+#
+# `after` is the freshness floor: an answer whose own ts is earlier is NOT JUDGED (a body cached before the deploy is not an answer after it). Pass the time the relay's deploy finished.
+#
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget"): about 8 minutes of runner time.
+name: v2-final-word-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      after:
+        description: 'ISO time of the relay deploy that said "final" (the freshness floor). An answer whose ts is earlier is NOT JUDGED. Leave empty for no floor, which proves nothing about the deploy.'
+        required: false
+        default: ''
+      window:
+        description: 'Seconds each page load is watched, 10 to 300.'
+        required: false
+        default: '45'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/jubilant-bassoon
+          path: .client-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+
+      - name: The judges on designed bodies, then broken on purpose
+        run: |
+          node scripts/v2-final-word-probe.mjs --self-test
+          node scripts/mutate-v2-final-word-probe.mjs
+
+      # The page under test is the client's source at its default branch, built the way its deploy gate builds it (npm ci, then scripts/build-bundle.mjs: an esbuild ESM bundle injected into index.html).
+      - name: Build the client bundle
+        working-directory: .client-src
+        run: |
+          npm ci --ignore-scripts
+          node scripts/build-bundle.mjs
+
+      # The bodies are the relay's own answers, kept as bytes: each one's size and sha256 is printed here and again in the probe's log. A board that cannot be fetched is not retried into silence: its file is absent and the probe says NOT JUDGED for it.
+      - name: Read the 8 boards from the relay
+        run: |
+          mkdir -p "$RUNNER_TEMP/bodies"
+          node scripts/v2-final-word-probe.mjs --list-targets > "$RUNNER_TEMP/targets.txt"
+          while read -r sport date; do
+            f="$RUNNER_TEMP/bodies/${sport}-${date}.json"
+            if curl -fsS --retry 3 --max-time 60 -H 'accept: application/json' -o "$f" "https://field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=${sport}&date=${date}"; then
+              msg="${sport} ${date} $(wc -c < "$f") bytes sha256 $(sha256sum "$f" | cut -d' ' -f1)"
+            else
+              rm -f "$f"
+              msg="FETCH FAILED ${sport} ${date}: no body kept"
+            fi
+            echo "$msg"
+            echo "$msg" >> "$GITHUB_STEP_SUMMARY"
+          done < "$RUNNER_TEMP/targets.txt"
+
+      # browser-gate: exempt 1 -- a failed install ends the job red (no continue-on-error on it or its job) before the probe runs; the one step it skips that needs no browser is the verdict step, which only reports the outcome of the probe step, and a step that never ran has no outcome to report.
+      # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
+      - name: Install Chromium
+        timeout-minutes: 3
+        run: npx playwright install chromium
+
+      - name: Judge the relay's word, the page's reading and the Night Owl POST, then the same bodies with post put back
+        id: probe
+        continue-on-error: true
+        timeout-minutes: 15
+        env:
+          AFTER: ${{ inputs.after }}
+          WINDOW: ${{ inputs.window }}
+        run: |
+          flags=()
+          if [ -n "$AFTER" ]; then flags+=(--after "$AFTER"); fi
+          export CLIENT_SHA="$(git -C .client-src rev-parse --short=8 HEAD)"
+          node scripts/v2-final-word-probe.mjs --bodies "$RUNNER_TEMP/bodies" --client .client-src --window "$WINDOW" "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130: the finals evidence of a sibling probe was lost this way).
+          # So the shell expands the globs, only files that exist are added, and an empty stage fails the step.
+          shopt -s nullglob
+          files=(outbox/v2-final-word-*.txt outbox/v2-final-word-*.json)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged (the probe wrote none, or one identical to a tracked file)"; exit 1; }
+          git commit -m "probe: the relay's word for a finished game and the page's reading of it, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe was not green
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "probe outcome: ${{ steps.probe.outcome }} (exit 1: a layer or a board failed, or the tampered copy did not fail everywhere; 2: not judged, or bad input)"
+          exit 1
