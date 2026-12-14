@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e12467f` | 2026-12-14 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-14 [skip ci] |
+| `e12467f` | 2026-12-14 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-14 [skip ci] |
+| `e12467f` | 2026-12-14 | [sport-vocabulary-2026-12-14T15-57-00-063Z.json](sport-vocabulary-2026-12-14T15-57-00-063Z.json) | drift-sentinel: ok on 2026-12-14 [skip ci] |
+| `1fdc6a1` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | outbox: the CFB final word on the real page (owner: "Cfb games were played, archiving failed") |
+| `1fdc6a1` | 2026-12-14 | [cfb-final-word-page-test-2026-12-14.cjs](cfb-final-word-page-test-2026-12-14.cjs) | outbox: the CFB final word on the real page (owner: "Cfb games were played, archiving failed") |
+| `1fdc6a1` | 2026-12-14 | [cfb-final-word-page-test-2026-12-14.txt](cfb-final-word-page-test-2026-12-14.txt) | outbox: the CFB final word on the real page (owner: "Cfb games were played, archiving failed") |
+| `9bfad25` | 2026-12-14 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `751400d` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49287929581 |
 | `942be25` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | feat: Night Owl College Football read on a runner (read-only door, proof on a real SQL engine) |
 | `942be25` | 2026-12-14 | [night-owl-cfb-read-file-mutants-2026-12-14.mjs](night-owl-cfb-read-file-mutants-2026-12-14.mjs) | feat: Night Owl College Football read on a runner (read-only door, proof on a real SQL engine) |
