@@ -1,0 +1,260 @@
+CFB final word: page-level test of the Night Owl chain, 2026-12-14
+====================================================================
+
+Context
+  The owner wrote "Cfb games were played, archiving failed" after round 3 read zero CFB night_owl briefs created after 2026-11-26 22:46:00.
+  This record holds the runs that locate where the chain from a relay final to a Night Owl archive row breaks. Its subject is
+  field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, which holds the owner-gated decision. Nothing here changes code.
+
+Coverage (Rule 91)
+  4 page runs.  1 fixture game: the fields of the 2026-12-12 Celebration Bowl as the relay served them, with `start` moved to today.
+  1 client build: jubilant-bassoon b0e8f1e9, src/legacy/field.js bundled by scripts/build-bundle.mjs into a scratch copy
+  (index.html sha256 cd4510f820d647834d923274585f61252c4d16765a613a73ac37beddb944bd52). The deployed bundle's bytes were not compared with it.
+  The relay and ESPN were answered by the script (context.route); every other host was aborted; POSTs to /archive/brief were answered by the script.
+  The page also tried a WebSocket to the relay (wss://field-relay-nba.jeffunglesbee.workers.dev/ws/game/college%20football/401874421); Playwright's
+  route does not see WebSockets, and the sandbox's proxy refused the tunnel (the "Establishing a tunnel via proxy server failed" console error in runs 3 and 4).
+  1 read of the live relay for a second sport: GET /v2/games?sport=nfl&date=2026-12-13, 200, 6041 bytes, count 13, read 2026-12-14T15:02:17Z (the response's own ts).
+  D1 reads: counts and ids only, ARCHIVE_DB field-archive (cc49101c-0569-4d41-8e7a-be139cde4f26), 2026-12-14 about 15:10Z, statements below. No brief_text selected.
+
+Premises, each with the command that could refute it (Rule 100)
+  P1  The live relay serves a finished football game as state "post".
+      Refuter: the states of the 13 games in the NFL read. Result: post x13, final x0. HELD.
+      Also, earlier on 2026-12-14: GET /v2/games?sport=cfb&date=2026-12-12 listed the Celebration Bowl first: state "post", periodLabel "F", clock "0:00", id "espn:401874421".
+      Control: GET /v2/games?sport=nhl&date=2026-12-13 returned 4 games, all state "final". HELD (the two words are in use side by side).
+  P2  The client holds a relay "post" game as live ("in") and a relay "final" game as "post".
+      Refuter: runs 1 and 2 below, one word apart. Result: espnScores state "post" with "final"; "in" with "post", for all 45 s of each run. HELD.
+  P3  A game held as "in" never reaches saveEspnFinal or archiveBrief.
+      Refuter: the same two runs, counting POSTs to /archive/brief with brief_type night_owl. Result: 1 with "final", 0 with "post". HELD.
+  P4  The instrument can see a night_owl POST when one is made.
+      Refuter: run 1 and run 4 must each show one. Result: each shows one (id night_owl_2026-12-14_espn:401874421). HELD.
+  P5  The 20 historical CFB night_owl rows (2026-09-12 n=7, 2026-11-14 n=13) came from the one-shot ESPN poll landing after the V2 poll's first answer.
+      Refuter: run 4 asks whether any path writes a row while the relay serves "post". Result: one does. NOT SHOWN for those two dates:
+      the order of the two answers on those days was not measured. Recorded as "consistent with", not as the cause of those rows.
+
+How the page was built and run (so the runs can be repeated)
+  S=<scratch dir>; mkdir -p $S/scripts; cd <jubilant-bassoon checkout at b0e8f1e9>
+  cp index.html field_utils.js sw.js package.json $S/; cp -r src $S/src; cp scripts/build-bundle.mjs $S/scripts/; ln -s <checkout>/node_modules $S/node_modules
+  (cd $S && node scripts/build-bundle.mjs)          # prints "build-bundle: esbuild ESM (1841 KB) injected into index.html"; the checkout itself is not touched
+  node cfb-final-word-page-test-2026-12-14.cjs <post|final> 45 [--espn-bootstrap] [--espn-delay=4000]     # ROOT inside the script is the scratch dir; edit it
+  Script sha256: 9cd9be95ba2f97d5ab875c407b09534758676ae9e3a0eeb03a64e1fe8b71ec91 (this file's sibling, byte for byte the file that produced the runs)
+  Page URL: <local server>/?wpt (the wpt flag skips the first-visit dialog), Chromium, serviceWorkers blocked, 1440x900. Snapshots every 1 s for 45 s.
+  What the script stubs: /v2/games?sport=cfb -> {games:[fixture]}; every other /v2/games sport -> {games:[]}; POST /archive/brief -> {"ok":true} (recorded);
+  POST /journalism/generate -> a fixed 114-character text (so no model is called); other relay routes -> {}; ESPN -> {events:[]} except, with
+  --espn-bootstrap, the college-football scoreboard -> one STATUS_FINAL event for the same game (an event shape the script built, not copied from ESPN).
+
+Runs (raw output of the script; 45 s window; the relay stub serves the state named on the first line of each)
+
+----- run1-final ------------------------------------------------------------
+relay stub serves state     : final | espn bootstrap variant: false | espn delay ms: 0 | fixture start 2026-12-14T10:00Z | window 45s
+v2 cfb answers / espn cfb   : 1 / 0
+espnScores keys / cfb entry : 1 / [{"k":"South Carolina State Bulldogs|Prairie View A&M Panthers","state":"post","home":34,"away":51,"gid":"espn:401874421","sport":"cfb"}]
+allData sections            : []
+field_tonight_finals keys   : ["field_tonight_finals_2026-12-14:1"]
+night-owl el display / text : block / "Night OwlPrairie View A&M Panthers51–34def South Carolina State BulldogsCollege FootballPa"
+journalism/generate POSTs   : 2 [{"briefType":"night-owl","sport":"College Football","league":"College Football","home":"South Carolina State Bulldogs","away":"Prairie View A&M Panthers"},{"briefType":"j3-brief","sport":null,"league":null,"home":null,"away":null}]
+archive POSTs recorded      : 2
+   POST /archive/brief {"id":"night_owl_2026-12-14_espn:401874421","brief_type":"night_owl","date":"2026-12-14","sport":"College Football","game_id":"espn:401874421","brief_text":"[114 chars]","context_hash":null,"word_count":22}
+   POST /archive/brief {"id":"slate_2026-12-14_all","brief_type":"slate","date":"2026-12-14","sport":null,"game_id":null,"brief_text":"[114 chars]","context_hash":null,"word_count":22}
+cfb state over time         : 1s:post 2s:post 3s:post 4s:post 5s:post 6s:post 7s:post 8s:post 9s:post 10s:post 11s:post 12s:post 13s:post 14s:post 15s:post 17s:post 18s:post 19s:post 20s:post 21s:post 22s:post 23s:post 24s:post 25s:post 26s:post 27s:post 28s:post 29s:post 30s:post 31s:post 32s:post 33s:post 34s:post 35s:post 36s:post 37s:post 38s:post 39s:post 40s:post 41s:post 42s:post 43s:post 44s:post 45s:post 46s:post
+local 404s                  : []
+console errors (first 6)    : ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","EventSource's response has a MIME type (\"application/json\") that is not \"text/event-stream\". Aborting the connection."]
+requests seen (top 12)      :
+     15 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=mls
+      7 GET field-relay-nba.jeffunglesbee.workers.dev/archive/query
+      6 GET field-relay-nba.jeffunglesbee.workers.dev/live/ambient
+      4 GET field-relay-nba.jeffunglesbee.workers.dev/nba-stats/leagueLeaders
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/archive/upsets
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/squiggle
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=bundesliga
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/fpl/bootstrap-static
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/rss-proxy
+
+----- run2-post ------------------------------------------------------------
+relay stub serves state     : post | espn bootstrap variant: false | espn delay ms: 0 | fixture start 2026-12-14T10:00Z | window 45s
+v2 cfb answers / espn cfb   : 2 / 0
+espnScores keys / cfb entry : 1 / [{"k":"South Carolina State Bulldogs|Prairie View A&M Panthers","state":"in","home":34,"away":51,"gid":"espn:401874421","sport":"cfb"}]
+allData sections            : []
+field_tonight_finals keys   : []
+night-owl el display / text : none / ""
+journalism/generate POSTs   : 1 [{"briefType":"j3-brief","sport":null,"league":null,"home":null,"away":null}]
+archive POSTs recorded      : 1
+   POST /archive/brief {"id":"slate_2026-12-14_all","brief_type":"slate","date":"2026-12-14","sport":null,"game_id":null,"brief_text":"[114 chars]","context_hash":null,"word_count":22}
+cfb state over time         : 1s:in 2s:in 3s:in 4s:in 5s:in 6s:in 7s:in 8s:in 9s:in 11s:in 12s:in 13s:in 14s:in 15s:in 16s:in 17s:in 18s:in 19s:in 20s:in 21s:in 22s:in 23s:in 24s:in 25s:in 26s:in 27s:in 28s:in 29s:in 30s:in 31s:in 32s:in 33s:in 34s:in 35s:in 36s:in 37s:in 38s:in 39s:in 40s:in 41s:in 42s:in 43s:in 44s:in 45s:in 46s:in
+local 404s                  : []
+console errors (first 6)    : ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","EventSource's response has a MIME type (\"application/json\") that is not \"text/event-stream\". Aborting the connection.","WebSocket connection to 'wss://field-relay-nba.jeffunglesbee.workers.dev/ws/game/college%20football/401874421' failed: Establishing a tunnel via proxy server failed."]
+requests seen (top 12)      :
+     16 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=mls
+      7 GET field-relay-nba.jeffunglesbee.workers.dev/archive/query
+      6 GET field-relay-nba.jeffunglesbee.workers.dev/live/ambient
+      4 GET field-relay-nba.jeffunglesbee.workers.dev/nba-stats/leagueLeaders
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=bundesliga
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/archive/upsets
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/squiggle
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nba
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nhl
+
+----- run3-post-espn ------------------------------------------------------------
+relay stub serves state     : post | espn bootstrap variant: true | espn delay ms: 0 | fixture start 2026-12-14T10:00Z | window 45s
+v2 cfb answers / espn cfb   : 2 / 1
+espnScores keys / cfb entry : 1 / [{"k":"South Carolina State Bulldogs|Prairie View A&M Panthers","state":"in","home":34,"away":51,"gid":"espn:401874421","sport":"cfb"}]
+allData sections            : []
+field_tonight_finals keys   : []
+night-owl el display / text : none / ""
+journalism/generate POSTs   : 1 [{"briefType":"j3-brief","sport":null,"league":null,"home":null,"away":null}]
+archive POSTs recorded      : 1
+   POST /archive/brief {"id":"slate_2026-12-14_all","brief_type":"slate","date":"2026-12-14","sport":null,"game_id":null,"brief_text":"[114 chars]","context_hash":null,"word_count":22}
+cfb state over time         : 1s:in 2s:in 3s:in 4s:in 5s:in 6s:in 7s:in 8s:in 9s:in 10s:in 11s:in 12s:in 13s:in 14s:in 15s:in 16s:in 17s:in 18s:in 19s:in 20s:in 21s:in 22s:in 23s:in 24s:in 25s:in 26s:in 27s:in 28s:in 29s:in 30s:in 31s:in 32s:in 33s:in 34s:in 35s:in 36s:in 37s:in 38s:in 39s:in 40s:in 41s:in 42s:in 44s:in 45s:in 46s:in
+local 404s                  : []
+console errors (first 6)    : ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","EventSource's response has a MIME type (\"application/json\") that is not \"text/event-stream\". Aborting the connection.","WebSocket connection to 'wss://field-relay-nba.jeffunglesbee.workers.dev/ws/game/college%20football/401874421' failed: Establishing a tunnel via proxy server failed."]
+requests seen (top 12)      :
+     16 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=mls
+      7 GET field-relay-nba.jeffunglesbee.workers.dev/archive/query
+      6 GET field-relay-nba.jeffunglesbee.workers.dev/live/ambient
+      4 GET field-relay-nba.jeffunglesbee.workers.dev/nba-stats/leagueLeaders
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=bundesliga
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/archive/upsets
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/squiggle
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nba
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nhl
+
+----- run4-post-espn-delayed ------------------------------------------------------------
+relay stub serves state     : post | espn bootstrap variant: true | espn delay ms: 4000 | fixture start 2026-12-14T10:00Z | window 45s
+v2 cfb answers / espn cfb   : 2 / 1
+espnScores keys / cfb entry : 1 / [{"k":"South Carolina State Bulldogs|Prairie View A&M Panthers","state":"in","home":34,"away":51,"gid":"espn:401874421","sport":"cfb"}]
+allData sections            : []
+field_tonight_finals keys   : ["field_tonight_finals_2026-12-14:1"]
+night-owl el display / text : block / "Night OwlPrairie View A&M Panthers51–34def South Carolina State BulldogsCollege FootballPa"
+journalism/generate POSTs   : 2 [{"briefType":"j3-brief","sport":null,"league":null,"home":null,"away":null},{"briefType":"night-owl","sport":"College Football","league":"College Football","home":"South Carolina State Bulldogs","away":"Prairie View A&M Panthers"}]
+archive POSTs recorded      : 2
+   POST /archive/brief {"id":"slate_2026-12-14_all","brief_type":"slate","date":"2026-12-14","sport":null,"game_id":null,"brief_text":"[114 chars]","context_hash":null,"word_count":22}
+   POST /archive/brief {"id":"night_owl_2026-12-14_espn:401874421","brief_type":"night_owl","date":"2026-12-14","sport":"College Football","game_id":"espn:401874421","brief_text":"[114 chars]","context_hash":null,"word_count":22}
+cfb state over time         : 1s:in 2s:in 3s:in 4s:in 5s:post 6s:post 7s:post 8s:post 9s:post 10s:post 11s:post 12s:post 13s:post 14s:post 15s:post 16s:post 18s:post 19s:post 20s:post 21s:post 22s:post 23s:post 24s:post 25s:post 26s:post 27s:post 28s:post 29s:post 30s:post 31s:in 32s:in 33s:in 34s:in 35s:in 36s:in 37s:in 38s:in 39s:in 40s:in 41s:in 42s:in 43s:in 44s:in 45s:in 46s:in
+local 404s                  : []
+console errors (first 6)    : ["Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","Failed to load resource: net::ERR_FAILED","EventSource's response has a MIME type (\"application/json\") that is not \"text/event-stream\". Aborting the connection.","WebSocket connection to 'wss://field-relay-nba.jeffunglesbee.workers.dev/ws/game/college%20football/401874421' failed: Establishing a tunnel via proxy server failed."]
+requests seen (top 12)      :
+     16 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=mls
+      7 GET field-relay-nba.jeffunglesbee.workers.dev/archive/query
+      6 GET field-relay-nba.jeffunglesbee.workers.dev/live/ambient
+      4 GET field-relay-nba.jeffunglesbee.workers.dev/nba-stats/leagueLeaders
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=bundesliga
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/archive/upsets
+      3 GET field-relay-nba.jeffunglesbee.workers.dev/squiggle
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.league_cup/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.trophy/scoreboard
+      2 GET site.api.espn.com/apis/site/v2/sports/soccer/eng.fa/scoreboard
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nba
+      2 GET field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=nhl
+
+
+What the four runs say, in the order of the premises
+  run 1  relay "final"                         -> espnScores "post" 45 of 45 s; field_tonight_finals 1; #night-owl shown; night_owl POST 1
+  run 2  relay "post" (what it serves today)   -> espnScores "in"   45 of 45 s; field_tonight_finals 0; #night-owl hidden; night_owl POST 0
+  run 3  relay "post", ESPN final at once      -> espnScores "in"   45 of 45 s (no "post" at a 1 s cadence); night_owl POST 0
+  run 4  relay "post", ESPN final after 4 s    -> espnScores "in" 20 s, "post" 25 s (5 s to 29 s), "in" again from 30 s (the next V2 poll); field_tonight_finals 1; night_owl POST 1
+  Runs 1 and 2 differ by one word in the stub and nothing else. The only other POST in any run is the unrelated slate brief (id slate_2026-12-14_all).
+
+NFL read (2026-12-14T15:02:17Z, GET /v2/games?sport=nfl&date=2026-12-13, 200, 6041 bytes, top level {sport, date, games, count 13, source "espn-wc", ts})
+  13 games, all of Sunday's slate (Bengals-Chiefs, Browns-Falcons, Lions-Titans, Dolphins-Bears, Jets-Broncos, Eagles-Colts, Commanders-Texans, Panthers-Saints,
+  Ravens-Buccaneers, Raiders-Chargers, 49ers-Rams, Seahawks-Giants, Packers-Bills): state "post" x13, periodLabel "F" x13. No page run used an NFL fixture.
+
+D1 reads (ARCHIVE_DB, 2026-12-14 about 15:10Z; every statement is a SELECT; none returns brief_text)
+
+  A  SELECT date, brief_type, COUNT(*) AS n FROM briefs WHERE sport = 'CFB' AND date >= '2026-11-07' GROUP BY date, brief_type ORDER BY date, brief_type
+     rows for the Saturdays and the bowl dates (the other 40 rows of the result are midweek game_live, pre_game, game_recap and future pre_game rows; none is night_owl):
+       date        game_live  game_recap  pre_game  night_owl  other
+       2026-11-07  51         35          32        -
+       2026-11-14  56         36          30        13
+       2026-11-21  58         42          33        -
+       2026-11-27  13         10          10        -
+       2026-11-28  53         40          35        -
+       2026-12-04  5          1           1         -
+       2026-12-05  5          3           7         -
+       2026-12-12  1          1           1         -
+       2026-12-13  49         1           -         -          game_brief 1
+
+  B  SELECT sport, COUNT(*) AS rows_n, COUNT(DISTINCT date) AS days, MIN(date) AS first_day, MAX(date) AS last_day FROM briefs WHERE brief_type = 'night_owl' AND sport IN ('CFB','NFL') GROUP BY sport ORDER BY sport
+       CFB  rows_n 20  days 2  first_day 2026-09-12  last_day 2026-11-14
+       NFL  rows_n 2   days 1  first_day 2026-09-28  last_day 2026-09-28
+
+  C  SELECT g.date, COUNT(*) AS games, SUM(CASE WHEN g.espn_event_id IS NULL OR g.espn_event_id = '' THEN 1 ELSE 0 END) AS no_event_id, SUM(CASE WHEN ABS(g.home_score - g.away_score) > 20 THEN 1 ELSE 0 END) AS margin_over_20, SUM(CASE WHEN EXISTS (SELECT 1 FROM briefs b WHERE b.brief_type = 'night_owl' AND b.sport = 'CFB' AND b.game_id = 'espn:' || g.espn_event_id) THEN 1 ELSE 0 END) AS with_night_owl FROM regular_season_games g WHERE g.sport = 'CFB' AND g.date >= '2026-09-01' AND g.date <= '2026-12-13' GROUP BY g.date HAVING COUNT(*) >= 5 OR g.date >= '2026-11-27' ORDER BY g.date
+       date        games  no_event_id  margin_over_20  with_night_owl
+       2026-09-03  11     0            7               0
+       2026-09-04  8      0            6               0
+       2026-09-05  68     0            49              0
+       2026-09-11  5      0            3               0
+       2026-09-12  80     0            43              7
+       2026-09-19  71     0            32              0
+       2026-09-25  5      0            1               0
+       2026-09-26  65     0            31              0
+       2026-10-03  54     0            24              0
+       2026-10-09  5      0            1               0
+       2026-10-10  46     0            14              0
+       2026-10-17  52     0            14              0
+       2026-10-23  5      0            0               0
+       2026-10-24  44     0            11              0
+       2026-10-31  47     0            15              0
+       2026-11-06  5      0            2               0
+       2026-11-07  51     0            14              0
+       2026-11-14  55     0            20              13
+       2026-11-20  6      0            3               0
+       2026-11-21  58     0            17              0
+       2026-11-27  13     0            5               0
+       2026-11-28  53     0            18              0
+       2026-12-04  5      0            1               0
+       2026-12-05  5      0            0               0
+       2026-12-12  2      0            0               0
+     25 rows. The 2026-12-12 count of 2 holds the Celebration Bowl as re-keyed from 2026-12-13 by the held-row re-key that landed in field-relay-nba dd92ee0 the same day.
+
+  D  SELECT id, date, espn_event_id, home, away, home_score, away_score, created_at, finalized_at FROM regular_season_games WHERE sport = 'CFB' AND date >= '2026-12-12' ORDER BY date, id
+       CFB_2026-12-12_e401862844  2026-12-12  Army 27, Navy 24                    created 2026-12-12 10:01:39  finalized 2026-12-12 23:30:29
+       CFB_2026-12-12_e401874421  2026-12-12  SC State 34, Prairie View 51        created 2026-12-13 10:00:24  finalized 2026-12-13 10:00:24
+
+  E  SELECT sport, COUNT(*) AS night_owl_rows, COUNT(DISTINCT date) AS days, MIN(date) AS first_day, MAX(date) AS last_day FROM briefs WHERE brief_type = 'night_owl' AND date >= '2026-11-01' GROUP BY sport ORDER BY night_owl_rows DESC
+       sport                           rows  days  first_day   last_day
+       NHL                             187   40    2026-11-01  2026-12-14
+       EFL Championship                146   20    2026-11-01  2026-12-13
+       EPL                             120   27    2026-11-01  2026-12-14
+       EFL League One                  114   18    2026-11-01  2026-12-13
+       UEFA Europa League              106   6     2026-11-05  2026-12-11
+       La Liga                         94    22    2026-11-01  2026-12-14
+       NBA                             86    24    2026-11-01  2026-12-14
+       Bundesliga                      67    13    2026-11-01  2026-12-13
+       Serie A                         65    18    2026-11-01  2026-12-14
+       UEFA Europa Conference League   54    6     2026-11-05  2026-12-11
+       MLS                             42    12    2026-11-01  2026-12-13
+       Ligue 1                         42    12    2026-11-01  2026-12-13
+       EFL League Two                  39    13    2026-11-01  2026-12-13
+       UEFA Champions League           18    6     2026-11-04  2026-12-09
+       CFB                             13    1     2026-11-14  2026-11-14
+       EFL Trophy                      10    1     2026-12-08  2026-12-08
+       CFL                             2     2     2026-11-07  2026-11-08
+       Billie Jean King Cup · hard     2     2     2026-11-21  2026-11-22
+     18 rows. NFL and any college-basketball label are absent from the result.
+
+What the reads say
+  - The 12-12 games row that existed before today's re-key was Army-Navy (event 401862844), not the Celebration Bowl. The Celebration Bowl (event 401874421) sat under 2026-12-13
+    until the re-key.
+  - The night_owl rows for CFB exist on 2 of the 13 Saturdays with 44 or more games (09-12 and 11-14) and on no other date; for NFL on 1 date (09-28).
+  - A margin over 20 skips the archive call in renderNightOwlRecap. It cannot explain 2026-12-05 or 2026-12-12 (margin_over_20 0 on both) or the other 41 within-20 games of 2026-11-21.
+  - Since 2026-11-01 (E), the 14 sports and leagues the relay serves as `final` that played in the period each have night_owl rows on 6 to 40 days (NHL 40, NBA 24, EPL 27, the other soccer
+    leagues 6 to 22). NFL, which the relay serves as `post` and which played every week, has none; CFB has 1 day; no college-basketball label appears (the relay's adaptESPNBasketball gives
+    `post` to every basketball key but nba, by reading src/index.js). This is a natural experiment, confounded by which sports a browser session was open for at the final whistle; it
+    corroborates the page runs and does not replace them.
+  - The relay's own briefs exist (A) for the four dates round 3 had not checked: the relay's archive wrote CFB rows on 11-21, 11-28, 12-05 and 12-12. Only the client-written night_owl type is absent.
+
+What this record does not show
+  - That the deployed page behaves like the local bundle (bytes not compared; the deployed page is built from main by deploy-gate.yml).
+  - How the 20 historical CFB rows arose (P5).
+  - The real order of the ESPN and relay answers in a browser; the 4 s delay in run 4 is the script's choice.
+  - An NFL, WNBA, AFL or MLB page run. mapV2ToESPN takes fg.state for every sport, but only CFB fixtures were run, and only NFL was read from the relay.
+  - What a user sees on the card of a finished game held as "in"; the DOM of the cards was not read.
+  - Which direction fixes it. That is the owner's call (field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md); nothing here builds either.

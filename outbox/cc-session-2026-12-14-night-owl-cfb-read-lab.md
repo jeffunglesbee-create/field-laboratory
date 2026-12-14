@@ -69,3 +69,41 @@ second run caught 13 of 13. All four were found by the file-level mutants and by
   line must read five statements read, no `NOT ESTABLISHED`, and the JSON between the markers carries the counts.
 - **That the lab's `RELAY_SHARED_SECRET` is current.** The first live dispatch is the test: a 401 prints `HTTP 401` and the run fails with a named check.
 - **That `/d1/execute` accepts a bound lower bound in this form on production.** The same dispatch: a 500 prints `HTTP 500` with the secret redacted.
+
+## Part 2: the owner's reply "Cfb games were played, archiving failed", and the cause (2026-12-14, after the round-3 report)
+
+The reply is information, not an order. It was tested before it was recorded: the games table, the relay's own briefs and the client's Night Owl chain were each read.
+Nothing in any repository's code changed. The evidence is `outbox/cfb-final-word-page-test-2026-12-14.txt` (premises, the four page runs, the NFL read, the D1 statements
+with their results) and the script that produced the runs, `outbox/cfb-final-word-page-test-2026-12-14.cjs` (sha256 `9cd9be95ba2f97d5ab875c407b09534758676ae9e3a0eeb03a64e1fe8b71ec91`).
+
+| step in the chain | what was read | result |
+|---|---|---|
+| CFB games were played and archived by the relay | `regular_season_games` and the relay's own `briefs` types, 11-21, 11-28, 12-05, 12-12 (record, reads A, C, D) | 58, 53, 5 and 2 games; `game_live` 58, 53, 5, 1 (the 12-12 row that existed before today's re-key is Army-Navy; the Celebration Bowl sat under 12-13 until the held-row re-key at relay `dd92ee0`) |
+| the relay says a finished football game is `post` | `GET /v2/games?sport=nfl&date=2026-12-13`, and the Celebration Bowl on the CFB route earlier the same day | `post` on 13 of 13 NFL games; the NHL control served `final` on 4 of 4 |
+| the client holds `post` as live | the real page, bundled from `b0e8f1e9`, relay stubbed to serve the Celebration Bowl's fields, one word apart (runs 1 and 2) | `final`: `espnScores` `post`, panel shown, 1 `night_owl` POST. `post`: `espnScores` `in` for 45 s, panel hidden, 0 `night_owl` POST |
+| one path still writes a row under `post` | run 4: the ESPN bootstrap answer arriving 4 s after V2's | `post` for about 25 s, then `in` again at the next V2 poll; 1 `night_owl` POST |
+| the margin gate explains it | `margin_over_20` by date (read C) | no: 12-05 and 12-12 hold no game with a margin over 20, and 11-21 holds 41 games within 20, all without a row |
+
+**Where the owner's words hold.** CFB games were played, and the `night_owl` row for them was not written: 2 of the 13 Saturdays with 44 or more games have rows (09-12 and
+11-14), NFL has 2 rows on 1 date (09-28), and no write was attempted for the rest, because the page holds a game the relay serves as `post` as live (`in`) and
+`checkForNewFinals` acts only on `post`. **Where they do not hold:** the relay's archive of the games and of its own brief types worked on the four dates round 3 left unchecked, and the
+write endpoint accepted 20 CFB `night_owl` rows when the client sent them. The round-3 report's open question is closed with that split.
+
+**Owner-gated, so not built.** The cause is the defect filed in field-relay-nba `docs/CC-CMD-2026-10-24-v2-final-word.md` (Status PARTIAL, "the direction is the owner's call"): option
+(a) the relay says `final` everywhere, or (b) the client reads both words. Both were re-read against today's HEAD for the CC-CMD's append; (a) moves five adapters and the readers keyed on the word,
+(b) is two client lines. This session recommended (a) (Rule 60, "no fallbacks, only fixes"); the owner has not chosen. No page test is committed under `scripts/`: what it must assert after the fix
+depends on the direction chosen, and a script with no consumer would be dead code (Rule 63). The evidence file carries the build recipe so the fixing session can run it again.
+
+## Premises tried against a refutation (Rule 100), Part 2
+
+- "The relay's archive failed on the named dates": refuted by read A and C (rows for every date). Held for the client-written type only.
+- "The client never sees a CFB final as final": tried by runs 1 and 2, one word apart, with the instrument shown to see a POST (runs 1 and 4). Held.
+- "The historical rows came from the one-shot ESPN poll": run 4 shows the path exists; the order of the two answers on 09-12 and 11-14 was not measured. Recorded as consistent with, not as the cause.
+- "The 12-12 row is the Celebration Bowl": refuted by read D (it was Army-Navy; the Celebration Bowl was under 12-13 until the re-key).
+
+## Not verified, and what would verify it (Part 2)
+
+- **That the deployed page behaves like the local bundle.** Verify: run the same script against the deployed page with the same stubs on a runner (the sandbox cannot reach the deployed host);
+  or compare the deployed page's `mapV2ToESPN` text with `b0e8f1e9`.
+- **NFL, WNBA, AFL, MLB and college basketball on the page.** Only the NFL relay read was made and only CFB fixtures were run. Verify after a fix: the same script with each sport's fixture and its real final word.
+- **What a user sees on the card of a finished game held as `in`.** The cards' DOM was not read.
