@@ -1,0 +1,217 @@
+{
+  "stamp": "20261214T181811Z",
+  "verdict": "PASS",
+  "reason": "the clean run passed in every layer and the copy with \"post\" put back failed in every layer and on every board",
+  "layers": {
+    "clean": {
+      "R": "PASS",
+      "P": "PASS",
+      "O": "PASS"
+    },
+    "tampered": {
+      "R": "FAIL",
+      "P": "FAIL",
+      "O": "FAIL"
+    }
+  },
+  "boards": [
+    {
+      "sport": "nfl",
+      "date": "2026-12-13",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 13,
+      "finished": 13,
+      "ts": 1797272093904
+    },
+    {
+      "sport": "cfb",
+      "date": "2026-12-12",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 5,
+      "finished": 5,
+      "ts": 1797272094456
+    },
+    {
+      "sport": "cbb",
+      "date": "2026-12-13",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 36,
+      "finished": 36,
+      "ts": 1797272094840
+    },
+    {
+      "sport": "wnba",
+      "date": "2026-09-20",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 5,
+      "finished": 5,
+      "ts": 1797272095223
+    },
+    {
+      "sport": "afl",
+      "date": "2026-09-26",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 1,
+      "finished": 1,
+      "ts": 1797272095740
+    },
+    {
+      "sport": "mlb",
+      "date": "2026-10-23",
+      "role": "moved",
+      "verdict": "PASS",
+      "games": 1,
+      "finished": 1,
+      "ts": 1797272096026
+    },
+    {
+      "sport": "nba",
+      "date": "2026-12-13",
+      "role": "control",
+      "verdict": "PASS",
+      "games": 6,
+      "finished": 6,
+      "ts": 1797272096306
+    },
+    {
+      "sport": "nhl",
+      "date": "2026-12-13",
+      "role": "control",
+      "verdict": "PASS",
+      "games": 4,
+      "finished": 4,
+      "ts": 1797272096688
+    }
+  ],
+  "page": {
+    "sports": [
+      "nba",
+      "nhl",
+      "mlb",
+      "wnba",
+      "afl",
+      "nfl",
+      "cfb"
+    ],
+    "games": 35,
+    "held": 35,
+    "served": [
+      "nba",
+      "nhl",
+      "mlb",
+      "wnba",
+      "afl",
+      "nfl",
+      "cfb"
+    ],
+    "v2Sports": [
+      "bundesliga",
+      "nba",
+      "nhl",
+      "mlb",
+      "wnba",
+      "mls",
+      "afl",
+      "epl",
+      "ucl",
+      "europa",
+      "conference",
+      "uclqual",
+      "europaqual",
+      "conferencequal",
+      "eflchamp",
+      "eflone",
+      "efltwo",
+      "laliga",
+      "seriea",
+      "ligue1",
+      "wc26",
+      "nfl",
+      "cfb"
+    ],
+    "errors": 28
+  },
+  "owl": {
+    "posts": 1,
+    "ids": [
+      "night_owl_2026-12-14_espn:401874421"
+    ],
+    "served": [
+      "cfb"
+    ],
+    "v2Sports": [
+      "bundesliga",
+      "nba",
+      "nhl",
+      "mlb",
+      "wnba",
+      "mls",
+      "afl",
+      "epl",
+      "ucl",
+      "europa",
+      "conference",
+      "uclqual",
+      "europaqual",
+      "conferencequal",
+      "eflchamp",
+      "eflone",
+      "efltwo",
+      "laliga",
+      "seriea",
+      "ligue1",
+      "wc26",
+      "nfl",
+      "cfb"
+    ]
+  },
+  "tampered": {
+    "boardsFail": 8,
+    "boards": 8,
+    "Pbad": 35,
+    "Prows": 35,
+    "owlPosts": 0
+  },
+  "files": {
+    "nfl-2026-12-13": {
+      "bytes": 6054,
+      "sha256": "ab9072fdc491696afe5483a82b3c95f8bc2722ceb6af9bc7763c24f592212578"
+    },
+    "cfb-2026-12-12": {
+      "bytes": 7159,
+      "sha256": "69a2965948285affd47e46effe5aa27a0db03ac4ae17f98252644359cdedbaef"
+    },
+    "cbb-2026-12-13": {
+      "bytes": 39163,
+      "sha256": "9668429eeb5c5c9ad74c9d1e4eb38b36f74ad0b1bd79e3238d81cad1956cac91"
+    },
+    "wnba-2026-09-20": {
+      "bytes": 3083,
+      "sha256": "a8305874a5b3bb7d0029e7eb551406ec7d774d9fac8e5c3a976e663e502e2ab9"
+    },
+    "afl-2026-09-26": {
+      "bytes": 567,
+      "sha256": "3db7f30ff1f362642cafa40290ad90b9ce572cc15d26e85b3a53550b4226f2c2"
+    },
+    "mlb-2026-10-23": {
+      "bytes": 606,
+      "sha256": "a669808f49289191f2037e9e0e28edae06d4269f4b9d90fb5090441dfbd6eea1"
+    },
+    "nba-2026-12-13": {
+      "bytes": 3027,
+      "sha256": "096bc7f83c6eb734953c62b2d3cf7bae49d1985f5b50122c97e64e144ad85e55"
+    },
+    "nhl-2026-12-13": {
+      "bytes": 1336,
+      "sha256": "62aaa58f8025e4e095af66a02fefe0e0b18fbd6cca9db9cff1dbda6fc5a64525"
+    }
+  },
+  "client": "4015c28d",
+  "floor": "2026-12-14T17:56:29.000Z",
+  "windowSec": 45
+}
