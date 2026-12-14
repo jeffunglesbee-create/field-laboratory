@@ -1,0 +1,773 @@
+{
+  "capturedAt": "2026-12-14T18:20:49.300Z",
+  "sport": "cfb",
+  "date": "2026-12-12",
+  "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+  "error": null,
+  "v2": {
+    "url": "https://field-relay-nba.jeffunglesbee.workers.dev/v2/games?sport=cfb&date=2026-12-12",
+    "status": 200,
+    "contentType": "application/json",
+    "cacheControl": "public, max-age=15",
+    "age": null,
+    "date": "Mon, 14 Dec 2026 18:20:50 GMT",
+    "bytes": 7159,
+    "body": {
+      "sport": "cfb",
+      "date": "2026-12-12",
+      "games": [
+        {
+          "id": "espn:401874421",
+          "espnEventId": "401874421",
+          "sport": "cfb",
+          "league": "NCAAF",
+          "state": "final",
+          "start": "2026-12-12T17:00Z",
+          "home": {
+            "name": "South Carolina State Bulldogs",
+            "abbr": "SCST",
+            "score": 34,
+            "curatedRank": 99,
+            "teamId": "2569",
+            "cfbd": null
+          },
+          "away": {
+            "name": "Prairie View A&M Panthers",
+            "abbr": "PV",
+            "score": 51,
+            "curatedRank": 99,
+            "teamId": "2504",
+            "cfbd": null
+          },
+          "periodNum": 4,
+          "periodLabel": "F",
+          "clock": "0:00",
+          "venue": "Mercedes-Benz Stadium",
+          "round": 1,
+          "broadcasts": [
+            "ABC"
+          ],
+          "streams": [
+            {
+              "label": "ABC",
+              "market": "National",
+              "type": "TV"
+            },
+            {
+              "label": "ERADM",
+              "market": "National",
+              "type": "Radio"
+            }
+          ],
+          "situation": null
+        },
+        {
+          "id": "espn:401934112",
+          "espnEventId": "401934112",
+          "sport": "cfb",
+          "league": "NCAAF",
+          "state": "final",
+          "start": "2026-12-12T17:00Z",
+          "home": {
+            "name": "South Dakota State Jackrabbits",
+            "abbr": "SDST",
+            "score": 33,
+            "curatedRank": 99,
+            "teamId": "2571",
+            "cfbd": null
+          },
+          "away": {
+            "name": "Youngstown State Penguins",
+            "abbr": "YSU",
+            "score": 23,
+            "curatedRank": 99,
+            "teamId": "2754",
+            "cfbd": null
+          },
+          "periodNum": 4,
+          "periodLabel": "F",
+          "clock": "0:00",
+          "venue": "Dana J. Dykhouse Stadium",
+          "round": 15,
+          "broadcasts": [
+            "ESPN"
+          ],
+          "streams": [
+            {
+              "label": "ESPN",
+              "market": "National",
+              "type": "TV"
+            }
+          ],
+          "situation": null
+        },
+        {
+          "id": "espn:401862844",
+          "espnEventId": "401862844",
+          "sport": "cfb",
+          "league": "NCAAF",
+          "state": "final",
+          "start": "2026-12-12T20:00Z",
+          "home": {
+            "name": "Army Black Knights",
+            "abbr": "ARMY",
+            "score": 27,
+            "curatedRank": 99,
+            "teamId": "349",
+            "cfbd": {
+              "elo": 1500,
+              "spRating": -1.8,
+              "spRank": 77,
+              "fpi": -3.054,
+              "conference": "American Athletic",
+              "ratings": {
+                "elo": {
+                  "conference": "American Athletic",
+                  "elo": 1500
+                },
+                "srs": {
+                  "conference": "American Athletic",
+                  "division": null,
+                  "ranking": 77,
+                  "rating": -1.2
+                },
+                "sp": {
+                  "conference": "American Athletic",
+                  "rating": -1.8,
+                  "ranking": 77,
+                  "secondOrderWins": null,
+                  "sos": null,
+                  "offense": {
+                    "ranking": 55,
+                    "rating": 28.3,
+                    "success": null,
+                    "explosiveness": null,
+                    "rushing": null,
+                    "passing": null,
+                    "standardDowns": null,
+                    "passingDowns": null,
+                    "runRate": null,
+                    "pace": null
+                  },
+                  "defense": {
+                    "ranking": 104,
+                    "rating": 30.4,
+                    "success": null,
+                    "explosiveness": null,
+                    "rushing": null,
+                    "passing": null,
+                    "standardDowns": null,
+                    "passingDowns": null,
+                    "havoc": {
+                      "total": null,
+                      "frontSeven": null,
+                      "db": null
+                    }
+                  },
+                  "specialTeams": {
+                    "rating": 0.4
+                  }
+                },
+                "fpi": {
+                  "conference": "American Athletic",
+                  "fpi": -3.054,
+                  "resumeRanks": {
+                    "strengthOfRecord": 92,
+                    "fpi": 79,
+                    "averageWinProbability": 59,
+                    "strengthOfSchedule": 113,
+                    "remainingStrengthOfSchedule": 61,
+                    "gameControl": 89
+                  },
+                  "efficiencies": {
+                    "overall": 51.129,
+                    "offense": 61.367,
+                    "defense": 30.776,
+                    "specialTeams": 70.392
+                  }
+                },
+                "core": {
+                  "throughSeasonType": "regular",
+                  "throughWeek": 14,
+                  "conference": "American Athletic",
+                  "overall": -7.24,
+                  "offense": 8.12,
+                  "defense": 15.36,
+                  "offensePlays": 602,
+                  "defensePlays": 572,
+                  "modelVersion": "core-v1"
+                },
+                "wepa": {
+                  "conference": "AAC",
+                  "epa": {
+                    "total": 0.18452835368166437,
+                    "passing": 0.12322178827457086,
+                    "rushing": 0.19646841361481854
+                  },
+                  "epaAllowed": {
+                    "total": 0.19186503767538676,
+                    "passing": 0.25892028659001187,
+                    "rushing": 0.1034592375029824
+                  },
+                  "successRate": {
+                    "total": 0.45181213131990366,
+                    "standardDowns": 0.5086140712520544,
+                    "passingDowns": 0.29670785408842915
+                  },
+                  "successRateAllowed": {
+                    "total": 0.4702245577976937,
+                    "standardDowns": 0.4867046978694524,
+                    "passingDowns": 0.36212100629238975
+                  },
+                  "rushing": {
+                    "lineYards": 3.1638683803085863,
+                    "secondLevelYards": 1.038854514606311,
+                    "openFieldYards": 1.3944801301125143,
+                    "highlightYards": 2.105028537248416
+                  },
+                  "rushingAllowed": {
+                    "lineYards": 3.156656461453465,
+                    "secondLevelYards": 1.0613636666882718,
+                    "openFieldYards": 1.2525920728615794,
+                    "highlightYards": 1.970063567808226
+                  },
+                  "explosiveness": 0.9955918112898968,
+                  "explosivenessAllowed": 0.9615280018126218
+                }
+              }
+            }
+          },
+          "away": {
+            "name": "Navy Midshipmen",
+            "abbr": "NAVY",
+            "score": 24,
+            "curatedRank": 99,
+            "teamId": "2426",
+            "cfbd": {
+              "elo": 1476,
+              "spRating": -2.4,
+              "spRank": 80,
+              "fpi": -4.322,
+              "conference": "American Athletic",
+              "ratings": {
+                "elo": {
+                  "conference": "American Athletic",
+                  "elo": 1476
+                },
+                "srs": {
+                  "conference": "American Athletic",
+                  "division": null,
+                  "ranking": 92,
+                  "rating": -5.4
+                },
+                "sp": {
+                  "conference": "American Athletic",
+                  "rating": -2.4,
+                  "ranking": 80,
+                  "secondOrderWins": null,
+                  "sos": null,
+                  "offense": {
+                    "ranking": 35,
+                    "rating": 31.1,
+                    "success": null,
+                    "explosiveness": null,
+                    "rushing": null,
+                    "passing": null,
+                    "standardDowns": null,
+                    "passingDowns": null,
+                    "runRate": null,
+                    "pace": null
+                  },
+                  "defense": {
+                    "ranking": 115,
+                    "rating": 33.2,
+                    "success": null,
+                    "explosiveness": null,
+                    "rushing": null,
+                    "passing": null,
+                    "standardDowns": null,
+                    "passingDowns": null,
+                    "havoc": {
+                      "total": null,
+                      "frontSeven": null,
+                      "db": null
+                    }
+                  },
+                  "specialTeams": {
+                    "rating": -0.3
+                  }
+                },
+                "fpi": {
+                  "conference": "American Athletic",
+                  "fpi": -4.322,
+                  "resumeRanks": {
+                    "strengthOfRecord": 97,
+                    "fpi": 85,
+                    "averageWinProbability": 97,
+                    "strengthOfSchedule": 75,
+                    "remainingStrengthOfSchedule": 70,
+                    "gameControl": 99
+                  },
+                  "efficiencies": {
+                    "overall": 41.476,
+                    "offense": 54.082,
+                    "defense": 30.026,
+                    "specialTeams": 50.827
+                  }
+                },
+                "core": {
+                  "throughSeasonType": "regular",
+                  "throughWeek": 14,
+                  "conference": "American Athletic",
+                  "overall": 1.93,
+                  "offense": 6.66,
+                  "defense": 4.73,
+                  "offensePlays": 635,
+                  "defensePlays": 607,
+                  "modelVersion": "core-v1"
+                },
+                "wepa": {
+                  "conference": "AAC",
+                  "epa": {
+                    "total": 0.1556635163528685,
+                    "passing": 0.2386166444171487,
+                    "rushing": 0.12214859118542369
+                  },
+                  "epaAllowed": {
+                    "total": 0.16214081329281285,
+                    "passing": 0.2695656338841279,
+                    "rushing": 0.06846753998693478
+                  },
+                  "successRate": {
+                    "total": 0.45299270125103236,
+                    "standardDowns": 0.5267030449613913,
+                    "passingDowns": 0.28118043251415387
+                  },
+                  "successRateAllowed": {
+                    "total": 0.4214032964884169,
+                    "standardDowns": 0.4707007464824815,
+                    "passingDowns": 0.30572618466655405
+                  },
+                  "rushing": {
+                    "lineYards": 3.2510791428963883,
+                    "secondLevelYards": 1.0957144563531456,
+                    "openFieldYards": 1.2989712225136296,
+                    "highlightYards": 2.0423841666132154
+                  },
+                  "rushingAllowed": {
+                    "lineYards": 2.8352179795888386,
+                    "secondLevelYards": 0.9306973762347145,
+                    "openFieldYards": 1.2030799773015175,
+                    "highlightYards": 1.8531954453725477
+                  },
+                  "explosiveness": 0.9633918217452064,
+                  "explosivenessAllowed": 0.9681381041750164
+                }
+              }
+            }
+          },
+          "periodNum": 4,
+          "periodLabel": "F",
+          "clock": "0:00",
+          "venue": "MetLife Stadium",
+          "round": 15,
+          "broadcasts": [
+            "CBS"
+          ],
+          "streams": [
+            {
+              "label": "CBS",
+              "market": "National",
+              "type": "TV"
+            }
+          ],
+          "situation": null
+        },
+        {
+          "id": "espn:401934114",
+          "espnEventId": "401934114",
+          "sport": "cfb",
+          "league": "NCAAF",
+          "state": "final",
+          "start": "2026-12-12T20:00Z",
+          "home": {
+            "name": "Stephen F. Austin Lumberjacks",
+            "abbr": "SFA",
+            "score": 49,
+            "curatedRank": 99,
+            "teamId": "2617",
+            "cfbd": null
+          },
+          "away": {
+            "name": "Austin Peay Governors",
+            "abbr": "APSU",
+            "score": 25,
+            "curatedRank": 99,
+            "teamId": "2046",
+            "cfbd": null
+          },
+          "periodNum": 4,
+          "periodLabel": "F",
+          "clock": "0:00",
+          "venue": "Homer Bryce Stadium",
+          "round": 15,
+          "broadcasts": [
+            "ESPN+"
+          ],
+          "streams": [
+            {
+              "label": "ESPN+",
+              "market": "National",
+              "type": "Streaming"
+            }
+          ],
+          "situation": null
+        },
+        {
+          "id": "espn:401934113",
+          "espnEventId": "401934113",
+          "sport": "cfb",
+          "league": "NCAAF",
+          "state": "final",
+          "start": "2026-12-13T00:45Z",
+          "home": {
+            "name": "Tarleton State Texans",
+            "abbr": "TAR",
+            "score": 31,
+            "curatedRank": 99,
+            "teamId": "2627",
+            "cfbd": null
+          },
+          "away": {
+            "name": "South Dakota Coyotes",
+            "abbr": "SDAK",
+            "score": 38,
+            "curatedRank": 99,
+            "teamId": "233",
+            "cfbd": null
+          },
+          "periodNum": 5,
+          "periodLabel": "F",
+          "clock": "0:00",
+          "venue": "Tarleton Memorial Stadium",
+          "round": 15,
+          "broadcasts": [
+            "ESPN"
+          ],
+          "streams": [
+            {
+              "label": "ESPN",
+              "market": "National",
+              "type": "TV"
+            }
+          ],
+          "situation": null
+        }
+      ],
+      "count": 5,
+      "source": "espn-wc",
+      "cfbd": {
+        "ok": true,
+        "season": 2026,
+        "at": "2026-12-14T12:29:50.705Z",
+        "source": "api.collegefootballdata.com",
+        "credit": "Data provided by CollegeFootballData.com.",
+        "sides": 10,
+        "joined": 2
+      },
+      "ts": 1797272450208
+    },
+    "parseError": null
+  },
+  "archive": {
+    "url": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-12",
+    "status": 200,
+    "contentType": "application/json",
+    "cacheControl": "public,max-age=300",
+    "age": null,
+    "date": "Mon, 14 Dec 2026 18:20:49 GMT",
+    "bytes": 452532,
+    "parseError": null,
+    "rowCount": 86
+  },
+  "games": [
+    {
+      "id": "espn:401874421",
+      "espnId": "401874421",
+      "state": "final",
+      "homeScore": 34,
+      "awayScore": 51,
+      "scoresAreIntegers": true,
+      "clock": "0:00",
+      "clockIsString": true,
+      "periodNum": 4,
+      "start": "2026-12-12T17:00Z",
+      "hasSituation": false,
+      "keys": [
+        "away",
+        "broadcasts",
+        "clock",
+        "espnEventId",
+        "home",
+        "id",
+        "league",
+        "periodLabel",
+        "periodNum",
+        "round",
+        "situation",
+        "sport",
+        "start",
+        "state",
+        "streams",
+        "venue"
+      ]
+    },
+    {
+      "id": "espn:401934112",
+      "espnId": "401934112",
+      "state": "final",
+      "homeScore": 33,
+      "awayScore": 23,
+      "scoresAreIntegers": true,
+      "clock": "0:00",
+      "clockIsString": true,
+      "periodNum": 4,
+      "start": "2026-12-12T17:00Z",
+      "hasSituation": false,
+      "keys": [
+        "away",
+        "broadcasts",
+        "clock",
+        "espnEventId",
+        "home",
+        "id",
+        "league",
+        "periodLabel",
+        "periodNum",
+        "round",
+        "situation",
+        "sport",
+        "start",
+        "state",
+        "streams",
+        "venue"
+      ]
+    },
+    {
+      "id": "espn:401862844",
+      "espnId": "401862844",
+      "state": "final",
+      "homeScore": 27,
+      "awayScore": 24,
+      "scoresAreIntegers": true,
+      "clock": "0:00",
+      "clockIsString": true,
+      "periodNum": 4,
+      "start": "2026-12-12T20:00Z",
+      "hasSituation": false,
+      "keys": [
+        "away",
+        "broadcasts",
+        "clock",
+        "espnEventId",
+        "home",
+        "id",
+        "league",
+        "periodLabel",
+        "periodNum",
+        "round",
+        "situation",
+        "sport",
+        "start",
+        "state",
+        "streams",
+        "venue"
+      ]
+    },
+    {
+      "id": "espn:401934114",
+      "espnId": "401934114",
+      "state": "final",
+      "homeScore": 49,
+      "awayScore": 25,
+      "scoresAreIntegers": true,
+      "clock": "0:00",
+      "clockIsString": true,
+      "periodNum": 4,
+      "start": "2026-12-12T20:00Z",
+      "hasSituation": false,
+      "keys": [
+        "away",
+        "broadcasts",
+        "clock",
+        "espnEventId",
+        "home",
+        "id",
+        "league",
+        "periodLabel",
+        "periodNum",
+        "round",
+        "situation",
+        "sport",
+        "start",
+        "state",
+        "streams",
+        "venue"
+      ]
+    },
+    {
+      "id": "espn:401934113",
+      "espnId": "401934113",
+      "state": "final",
+      "homeScore": 31,
+      "awayScore": 38,
+      "scoresAreIntegers": true,
+      "clock": "0:00",
+      "clockIsString": true,
+      "periodNum": 5,
+      "start": "2026-12-13T00:45Z",
+      "hasSituation": false,
+      "keys": [
+        "away",
+        "broadcasts",
+        "clock",
+        "espnEventId",
+        "home",
+        "id",
+        "league",
+        "periodLabel",
+        "periodNum",
+        "round",
+        "situation",
+        "sport",
+        "start",
+        "state",
+        "streams",
+        "venue"
+      ]
+    }
+  ],
+  "joins": [
+    {
+      "espnId": "401874421",
+      "matched": true,
+      "archive": {
+        "id": "CFB_2026-12-12_e401874421",
+        "home_score": 34,
+        "away_score": 51,
+        "finalized_at": "2026-12-13 10:00:24",
+        "start_time": "2026-12-12T17:00Z"
+      },
+      "raw": {
+        "id": "CFB_2026-12-12_e401874421",
+        "sport": "CFB",
+        "league": "CFB",
+        "date": "2026-12-12",
+        "home": "SC State",
+        "away": "Prairie View",
+        "home_score": 34,
+        "away_score": 51,
+        "venue": "Mercedes-Benz Stadium",
+        "streams": null,
+        "note": "Cricket Celebration Bowl",
+        "tags": null,
+        "crew": null,
+        "local_note": null,
+        "created_at": "2026-12-13 10:00:24",
+        "opening_odds": null,
+        "closing_odds": null,
+        "drama_peak": 0,
+        "drama_arc": "null",
+        "espn_event_id": "401874421",
+        "went_to_ot": null,
+        "finalized_at": "2026-12-13 10:00:24",
+        "start_time": "2026-12-12T17:00Z",
+        "importance": null,
+        "inplay_odds": null,
+        "bsd_event_id": null,
+        "home_team_id": "2569",
+        "away_team_id": "2504",
+        "phase": "post-season"
+      }
+    },
+    {
+      "espnId": "401934112",
+      "matched": false,
+      "archive": null,
+      "raw": null
+    },
+    {
+      "espnId": "401862844",
+      "matched": true,
+      "archive": {
+        "id": "CFB_2026-12-12_e401862844",
+        "home_score": 27,
+        "away_score": 24,
+        "finalized_at": "2026-12-12 23:30:29",
+        "start_time": "2026-12-12T20:00Z"
+      },
+      "raw": {
+        "id": "CFB_2026-12-12_e401862844",
+        "sport": "CFB",
+        "league": "CFB",
+        "date": "2026-12-12",
+        "home": "Army",
+        "away": "Navy",
+        "home_score": 27,
+        "away_score": 24,
+        "venue": "MetLife Stadium",
+        "streams": "CBS",
+        "note": null,
+        "tags": null,
+        "crew": null,
+        "local_note": null,
+        "created_at": "2026-12-12 10:01:39",
+        "opening_odds": null,
+        "closing_odds": null,
+        "drama_peak": 0,
+        "drama_arc": "null",
+        "espn_event_id": "401862844",
+        "went_to_ot": null,
+        "finalized_at": "2026-12-12 23:30:29",
+        "start_time": "2026-12-12T20:00Z",
+        "importance": null,
+        "inplay_odds": null,
+        "bsd_event_id": null,
+        "home_team_id": "349",
+        "away_team_id": "2426",
+        "phase": "regular-season"
+      }
+    },
+    {
+      "espnId": "401934114",
+      "matched": false,
+      "archive": null,
+      "raw": null
+    },
+    {
+      "espnId": "401934113",
+      "matched": false,
+      "archive": null,
+      "raw": null
+    }
+  ],
+  "summary": {
+    "gamesInFeed": 5,
+    "byState": {
+      "final": 5
+    },
+    "live": 0,
+    "liveWithIntegerScores": 0,
+    "liveWithClockString": 0,
+    "liveWithArchiveScoreNull": 0,
+    "liveFeedShape": 0,
+    "liveFullShape": 0,
+    "preWithScoreZero": 0,
+    "archiveMatched": 2,
+    "finalWithArchiveUnscored": 0
+  },
+  "coverage": "checked 2 of 5 games joined to an archive row; 0 live",
+  "gap": "final in the feed with an unscored archive row: 0 of 5 final game(s)",
+  "feedShapeSeen": false,
+  "proved": false
+}
