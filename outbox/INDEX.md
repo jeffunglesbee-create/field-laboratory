@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `02a2ffa` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49601153838 |
 | `d961d56` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | fix: the lab GIO assembler follows the relay's three extractor rules |
 | `10e45bf` | 2026-12-15 | [espn-summary-gio-fields-20261215T171054Z.json](espn-summary-gio-fields-20261215T171054Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598964894 |
 | `10e45bf` | 2026-12-15 | [espn-summary-gio-fields-20261215T171054Z.txt](espn-summary-gio-fields-20261215T171054Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598964894 |
