@@ -31,28 +31,43 @@ export const HEADERS = {
   Accept: 'application/json',
   'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36',
 }
-// The events are the ones outbox/gio-breadth-sweep-20261215T163722Z.json answered (nba, epl, mls, laliga) and the ESPN-keyed D1 row of the NHL game the sweep could not reach
+// The soccer events are the ones outbox/gio-breadth-sweep-20261215T163722Z.json answered: one per competition that had a game in its window (15 of the 19 entries of
+// V2_LEAGUES whose ESPN path is soccer/<espnLeague>: the 18 with sport 'soccer' plus wc26; uclqual, europaqual, conferencequal and wc26 had none). `path` is each
+// entry's espnLeague, read from field-relay-nba src/index.js:1486-1594 at a90f941. The NHL event is the ESPN-keyed D1 row of the game the sweep could not reach
 // (NHL_2026-12-14_e401892926, Senators 3 Sabres 4; the slate's own id for it is nhl:2026020531).
+export const SOCCER_ENTRIES = 19
+export const SOCCER = [
+  ['epl', 'eng.1', '401879205'], ['mls', 'usa.1', '401938766'], ['ucl', 'uefa.champions', '401915283'], ['europa', 'uefa.europa', '401915511'],
+  ['conference', 'uefa.europa.conf', '401915737'], ['eflchamp', 'eng.2', '401880096'], ['eflone', 'eng.3', '401880705'], ['efltwo', 'eng.4', '401881225'],
+  ['eflcup', 'eng.league_cup', '401932185'], ['efltrophy', 'eng.trophy', '401936579'], ['facup', 'eng.fa', '401933801'], ['laliga', 'esp.1', '401882772'],
+  ['seriea', 'ita.1', '401875032'], ['bundesliga', 'ger.1', '401884706'], ['ligue1', 'fra.1', '401876372'],
+]
 export const TARGETS = [
-  { label: 'NBA final (positive control)', path: 'basketball/nba', event: '401910104', role: 'positive' },
-  { label: 'EPL final', path: 'soccer/eng.1', event: '401879205' },
-  { label: 'MLS final', path: 'soccer/usa.1', event: '401938766' },
-  { label: 'La Liga final', path: 'soccer/esp.1', event: '401882772' },
-  { label: 'NHL final', path: 'hockey/nhl', event: '401892926' },
-  { label: 'no such event (negative control)', path: 'soccer/eng.1', event: '999999999999', role: 'negative' },
+  { label: 'NBA final (positive control)', path: 'basketball/nba', event: '401910104', role: 'positive', sport: 'nba' },
+  ...SOCCER.map(([key, league, event]) => ({ label: `${key}`, path: `soccer/${league}`, event, sport: key, soccer: true })),
+  { label: 'NHL final', path: 'hockey/nhl', event: '401892926', sport: 'nhl' },
+  { label: 'no such event (negative control)', path: 'soccer/eng.1', event: '999999999999', role: 'negative', sport: 'epl' },
 ]
 
 const count = v => (Array.isArray(v) ? v.length : null)
 
 // What is in the summary where the extractors look, and what the route would serve from it.
-export function describe(summary) {
+export function describe(summary, sport = 'x') {
   const s = summary && typeof summary === 'object' && !Array.isArray(summary) ? summary : {}
   const g = assembleGio({
-    slateGame: { id: 'espn:0', espnEventId: '0', sport: 'x', league: 'X', state: 'final', away: { name: 'away' }, home: { name: 'home' } },
+    slateGame: { id: 'espn:0', espnEventId: '0', sport, league: 'X', state: 'final', away: { name: 'away' }, home: { name: 'home' } },
     summaryResp: s,
   })
+  const pc0 = Array.isArray(s.pickcenter) && s.pickcenter[0] && typeof s.pickcenter[0] === 'object' ? s.pickcenter[0] : null
+  const ml = o => (o && typeof o === 'object' && o.moneyLine != null ? o.moneyLine : null)
   return {
     topKeys: Object.keys(s),
+    // The shape of the price block the route reads: which keys exist, and whether a draw price exists under either name computeImpliedWinProb reads (`drawOdds.moneyLine`, `drawMoneyLine`).
+    shape: {
+      pickcenter0Keys: pc0 ? Object.keys(pc0) : null,
+      awayMl: ml(pc0?.awayTeamOdds), homeMl: ml(pc0?.homeTeamOdds), drawOddsMl: ml(pc0?.drawOdds), drawMoneyLine: pc0?.drawMoneyLine ?? null,
+      drawOddsKeys: pc0?.drawOdds && typeof pc0.drawOdds === 'object' ? Object.keys(pc0.drawOdds) : null,
+    },
     raw: {
       venue: Boolean(s.gameInfo?.venue),
       venueCity: Boolean(s.gameInfo?.venue?.address?.city),
@@ -93,13 +108,13 @@ export function controlsOk(results) {
   return rows
 }
 
-async function read(url, headers) {
+async function read(url, headers, sport) {
   try {
     const res = await fetch(url, { headers, signal: AbortSignal.timeout(30000) })
     const text = await res.text()
     let described = null
     let parseError = null
-    if (res.status === 200) { try { described = describe(JSON.parse(text)) } catch (e) { parseError = String(e.message).slice(0, 80) } }
+    if (res.status === 200) { try { described = describe(JSON.parse(text), sport) } catch (e) { parseError = String(e.message).slice(0, 80) } }
     return { status: res.status, bytes: text.length, described, parseError, bodyStart: res.status === 200 ? undefined : text.slice(0, 100) }
   } catch (e) { return { status: 0, bytes: 0, described: null, parseError: `network: ${e.message}` } }
 }
@@ -114,7 +129,7 @@ async function live(args) {
     const via = `${RELAY}/espn-summary/sports/${t.path}/summary?event=${t.event}`
     const reads = []
     for (const [variant, url, headers] of [['bare', direct, {}], ['headers', direct, HEADERS], ['relay', via, {}]]) {
-      reads.push({ variant, ...(await read(url, headers)) })
+      reads.push({ variant, ...(await read(url, headers, t.sport)) })
       await new Promise(r => setTimeout(r, 400))
     }
     results.push({ ...t, reads })
@@ -122,7 +137,8 @@ async function live(args) {
   const controls = controlsOk(results)
   const lines = []
   lines.push(`ESPN summary probe for the GIO extractors, from a runner at ${new Date().toISOString()}`)
-  lines.push(`Coverage: ${results.filter(t => !t.role).length} events (3 of the 14 soccer competitions the relay serves, 1 NHL event) x 3 reads, plus 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.`)
+  const nSoccer = results.filter(t => t.soccer).length
+  lines.push(`Coverage: ${nSoccer} of ${SOCCER_ENTRIES} soccer-pathed entries of V2_LEAGUES (18 with sport soccer, plus wc26; the 4 without a game in the sweep window are uclqual, europaqual, conferencequal, wc26), 1 NHL event, each read 3 ways, plus 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.`)
   lines.push(`Controls: ${controls.map(c => `${c.role} ${c.ok ? 'OK' : 'BROKEN'} (${c.why})`).join('; ')}`)
   lines.push('')
   for (const t of results) {
@@ -132,7 +148,10 @@ async function live(args) {
       const d = r.described
       lines.push(`  ${r.variant.padEnd(8)} HTTP ${r.status}, ${r.bytes} bytes; GIO inputs present: ${present(d).join(', ') || 'none'}; odds[] ${d.raw.odds ?? '-'}; venue.grass ${d.raw.grass}`)
       lines.push(`           would serve: venue ${d.gio.venue.name ?? '-'} / ${d.gio.venue.city ?? '-'} / indoor ${d.gio.venue.indoor}; market ${d.gio.market ? `${d.gio.market.provider} o/u ${d.gio.market.overUnder} ml ${d.gio.market.hasMoneyline}` : 'null'}; leaders ${d.gio.leaders}; injuries ${JSON.stringify(d.gio.injuriesCount)}; series ${d.gio.seasonSeriesSummary ? 'yes' : 'no'}`)
-      if (r.variant === 'bare') lines.push(`           top-level keys: ${d.topKeys.join(', ')}`)
+      if (r.variant === 'bare') {
+        lines.push(`           price block keys: ${d.shape.pickcenter0Keys ? d.shape.pickcenter0Keys.join(',') : 'none'}; ml away/home/draw(drawOdds)/draw(drawMoneyLine): ${d.shape.awayMl}/${d.shape.homeMl}/${d.shape.drawOddsMl}/${d.shape.drawMoneyLine}; drawOdds keys ${d.shape.drawOddsKeys ? d.shape.drawOddsKeys.join(',') : 'none'}; implied (lab list, sport ${t.sport}) ${d.gio.market ? JSON.stringify(d.gio.market.impliedWinProb) : 'null'}`)
+        lines.push(`           top-level keys: ${d.topKeys.join(', ')}`)
+      }
     }
   }
   const text = lines.join('\n')
@@ -166,6 +185,22 @@ function selfTest() {
       return d.raw.odds === 1 && d.raw.pickcenter === null && d.gio.market === null && present(d).join() === 'venue' && d.gio.venue.name === 'Ground' && d.raw.grass === null
     }],
     ['P4 null, a string and an array do not throw and show nothing', () => [null, 'x', [], 7].every(v => present(describe(v)).length === 0)],
+    ['P8 the price block shape is reported: a draw price under drawOdds, under drawMoneyLine, and none', () => {
+      const withDraw = describe({ pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 }, drawOdds: { moneyLine: 240 } }] }, 'epl').shape
+      const flat = describe({ pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 }, drawMoneyLine: 240 }] }, 'epl').shape
+      const none = describe({ pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 } }] }, 'epl').shape
+      return withDraw.drawOddsMl === 240 && withDraw.drawOddsKeys.join() === 'moneyLine' && withDraw.drawMoneyLine === null && flat.drawMoneyLine === 240 && flat.drawOddsMl === null
+        && none.drawOddsMl === null && none.drawMoneyLine === null && none.drawOddsKeys === null && none.pickcenter0Keys.join() === 'awayTeamOdds,homeTeamOdds'
+    }],
+    ['P9 the sport slug reaches the assembler: the same three-way prices give a draw share only for a sport the assembler lists as soccer', () => {
+      const body = { pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 }, drawOdds: { moneyLine: 240 } }] }
+      const soccer = describe(body, 'epl').gio.market.impliedWinProb
+      const other = describe(body, 'x').gio.market.impliedWinProb
+      return soccer.draw != null && other.draw === null
+    }],
+    ['P10 the target list has 15 soccer events, one per competition, every one under soccer/, and no event id appears twice', () =>
+      TARGETS.filter(t => t.soccer).length === 15 && new Set(TARGETS.filter(t => t.soccer).map(t => t.sport)).size === 15 && TARGETS.filter(t => t.soccer).every(t => t.path.startsWith('soccer/'))
+      && new Set(TARGETS.map(t => t.event)).size === TARGETS.length],
     ['P5 a positive control that shows nothing is BROKEN', () => controlsOk([{ role: 'positive', reads: [{ status: 200, described: describe({}) }] }])[0].ok === false],
     ['P6 a positive control that shows the fields is OK, and one 200 among three reads is enough', () => controlsOk([{ role: 'positive', reads: [{ status: 403 }, { status: 200, described: describe(full) }, { status: 500 }] }])[0].ok === true],
     ['P7 a negative control that shows fields is BROKEN; one that is a 404 is OK', () => controlsOk([{ role: 'negative', reads: [{ status: 200, described: describe(full) }] }])[0].ok === false

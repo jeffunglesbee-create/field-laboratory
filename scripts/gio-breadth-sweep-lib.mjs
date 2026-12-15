@@ -2,7 +2,7 @@
 // the sport x state cells it was able to ask about ("checked N of M"). The command line, the self-test and the mutation harness are in gio-breadth-sweep.mjs.
 //
 // Why it exists (2026-12-15): GET /v2/gio has been read live for two games (NBA 401910098, NFL 401873119) and the relay serves 31 sports (V2_LEAGUES). By reading
-// field-relay-nba src/gio-v1.js the summary leg is gated on `espnSport && espnLeague`, and only six of the 31 entries carry `espnSport`. That is a reading of source,
+// field-relay-nba src/gio-v1.js the summary leg is gated on `espnSport && espnLeague`, and only seven of the 31 entries carry `espnSport` (nba, mlb, wnba, afl, nfl, cfb, cbb; the first version of this comment said six and omitted afl, corrected 2026-12-15). That is a reading of source,
 // not a measurement; this asks the Worker. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, "Follow-up 2026-12-15: breadth".
 //
 // PASS means checkGio's shape rules held (scripts/check-gio-live.mjs), not that every field is populated: the richness of each answer is recorded beside the verdict.

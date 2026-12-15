@@ -21,7 +21,7 @@ Start: `d3d8b45f` (lab main). This commit: the sweep, its workflow and the two d
 
 ## NOT verified here
 - The deployed relay. The sandbox cannot read `*.workers.dev`; the run is `gio-breadth-sweep.yml` on a runner.
-- That the six-of-31 reading of `V2_LEAGUES` matches what the Worker serves. The sweep is the command that tries to refute it.
+- That the seven-of-31 reading of `V2_LEAGUES` (written as six-of-31 in the first version of this doc; `afl` was omitted, found 2026-12-15 by grep over `src/index.js:1486-1594`) matches what the Worker serves. The sweep is the command that tries to refute it.
 - The full lab gate (`confidence.mjs`, 16 shards, about 52 minutes on a runner). This commit adds two scripts and one dispatch-only workflow and changes no existing behaviour; the gate's last full result on record is 530/530 at `687315d7`.
 
 ## Done condition and the next step
@@ -61,3 +61,21 @@ Coverage as printed by the run: 4 events (3 of the 14 soccer competitions the re
 - What `assembleGio` would serve from those bodies: soccer (all 3) venue name and city, market (DraftKings, o/u 2.5, moneyline), 6 leaders, season series; NHL venue, market (o/u 6.5), 6 leaders, injuries {away 3, home 2}, series. The summary's `pickcenter` is present in all four.
 - Two extractor results that are not what ESPN said: soccer summaries have no `injuries` key, and the route would serve `injuriesCount {away 0, home 0}`; soccer venues have no `grass` key, and the route would serve `indoor: false`. Both are "ESPN said nothing" served as a value. Observed by running the extractors on the real bodies (the .txt rows show `injuries` absent from the present list beside `injuries {"away":0,"home":0}`, and `venue.grass null` beside `indoor false`). The relay's `gio-v1.js` has the same expressions (`:111` for indoor); the injuries expression was not re-read in the relay in this part.
 - NOT answered by this run: whether the Worker's own bare, cached fetch of a soccer or hockey summary succeeds (the runner's bare fetch did; the Worker's egress was measured only with the relay's headers, through `/espn-summary`); 11 of the 14 soccer competitions; and whether an NHL slate game can ask for the summary at all, since the slate's NHL games carry no `espnEventId` (the hockey event here came from the D1 row `NHL_2026-12-14_e401892926`).
+
+### Part 3: what the relay change has to bring along (found before building it; user asked "are there any similar elements to espn-summary and handleV2Games that need to be brought in alongside them?")
+Corrections to my own earlier statements, each by one command:
+- `espnSport` is carried by SEVEN `V2_LEAGUES` entries, not six: nba, mlb, wnba, **afl**, nfl, cfb, cbb (`grep` over `src/index.js:1486-1594`). The gate is already open for `afl` (`australian-football/afl/summary`); the sweep had no afl game, so that path is unmeasured. The sweep lib comment, the sweep workflow comment, the CC-CMD and this doc said six; all four corrected in this commit.
+- The probe's coverage line said "3 of the 14 soccer competitions". The relay has 19 soccer-pathed entries (18 with `sport: 'soccer'` plus `wc26`, whose `sport` is `football` and whose path comes from the `|| 'soccer'` default at `index.js:4926`). The committed evidence `espn-summary-gio-fields-20261215T165607Z.txt` carries the wrong denominator and stays as recorded; the extended probe prints 15 of 19.
+- The first probe's soccer win probabilities (`draw: null`, away + home = 1) were computed with a placeholder sport slug, so they are NOT what the route would serve for a soccer game (the route passes the slug, e.g. `epl`, which `computeImpliedWinProb` tests against an 11-key list, then reads `drawOdds.moneyLine ?? drawMoneyLine`). Whether ESPN's soccer `pickcenter` has a draw price under either name was not recorded. The extended probe records the price-block keys and all three prices per event.
+- The 0/0 injuries value is not new with the gate: `extractInjuriesCount` returns `{away:0, home:0}` whenever the summary is absent, which is what every NHL and soccer game is served today (20 of 20 unavailable cells in the sweep). The gate adds `indoor: false` for a venue without `grass`; the 0/0 is already there.
+
+Siblings found (all in field-relay-nba at `a90f941` unless noted):
+| element | where | relation to the change |
+|---|---|---|
+| `cfg.espnSport \|\| 'soccer'` | `index.js:4926` (inline, `handleV2Games` ESPN branch) | the only place the soccer path default lives; GIO's gate needs the same rule. `atp` and `wta` have `espnLeague` and no `espnSport` too (tennis returns earlier, `espnSource`), so "`espnLeague` present" alone is wrong for GIO |
+| `_ESPN_SPORT_SLUG` | `context-assembler.js:578` | a second sport-to-path table, maps `soccer` only to `fifa.world`: every league game gets no leaders block in the journalism context. A different consumer; recorded, not changed |
+| `espnPath` ternary | `wp-resolver.js:435` | third table (nba, wnba, mlb only) |
+| `isSoccer` list | `gio-v1.js:24` (11 keys); lab `gio-lib.mjs:30` (9 keys) | decides whether a draw share is computed; 8 of the 19 soccer-pathed keys are missing from the relay list (uclqual, europaqual, conferencequal, eflchamp, eflone, efltwo, efltrophy, wc26) |
+| `drawOdds` / `drawMoneyLine` | read only in `gio-v1.js:25` | no other code reads the draw price, so its key name has never been checked against ESPN by this repo; the extended probe does |
+| client consumer | `jubilant-bassoon/prototype.html:1770-1773` | reads `v.indoor === true`, `ctx.injuriesCount \|\| {}`, `Number(inj.away) \|\| 0`: `indoor: null` and `injuriesCount` null or `{away:null,home:null}` all render as before |
+| contract | relay and client `CONTRACTS.md` ~2350-2385 | example shows `indoor: true` and `injuriesCount {0,0}`; no null rule written for either |

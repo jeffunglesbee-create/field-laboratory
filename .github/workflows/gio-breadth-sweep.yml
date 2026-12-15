@@ -1,6 +1,6 @@
 # What does the DEPLOYED relay's GET /v2/gio serve for each of the 31 sports it knows, and for a game in each state (pre, live, final)?
 # GET /v2/gio has been read live for two games (NBA 401910098, NFL 401873119). By reading field-relay-nba src/gio-v1.js the summary leg runs only where V2_LEAGUES
-# carries `espnSport`, which six of the 31 entries do; this asks the Worker instead of reading the source. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md,
+# carries `espnSport`, which seven of the 31 entries do (nba, mlb, wnba, afl, nfl, cfb, cbb); this asks the Worker instead of reading the source. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md,
 # "Follow-up 2026-12-15: breadth". The sandbox cannot read *.workers.dev (the agent proxy answers 403), so a runner is the only place this can be asked
 # (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
 #
