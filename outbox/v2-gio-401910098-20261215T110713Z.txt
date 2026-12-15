@@ -1,0 +1,19 @@
+GET /v2/gio?sport=nba&date=2026-12-13&event=401910098 at 20261215T110713Z: HTTP 200, 1996 bytes
+content-type: application/json
+cache-control: public, max-age=300
+x-field-kind: upstream
+x-field-manifest: 2026-12-15T02:45:15.106Z
+x-field-route: /v2/gio
+x-field-served-at: 2026-12-15T11:07:14.628Z
+x-field-source: aflapi.afl.com.au + api-web.nhle.com + d1:ARCHIVE_DB + d1:WC2026_DB + do:BRACKET_DO + do:GAME_DO + espn-primary-forced-failure.invalid + kv:FIELD_JOURNALISM + kv:JOURNALISM_QUEUE + r2:FIELD_DATA + site.api.espn.com + sports.bzzoiro.com
+top keys:     schema, id, archiveId, espnEventId, sport, league, state, start, venue, broadcast, competitors, market, leaders, context, provenance
+schema:       field.gio.v1   id: espn:401910098   archiveId: NBA_2026-12-13_e401910098   state: final
+sources:      {"slate":"ok","context":"ok","summary":"ok"}
+context keys: brief, briefType, injuriesCount, seasonSeriesSummary
+brief:        510 chars, head "Boston closed it out at the line—Tatum and Hauser combining for four free throws"
+briefType:    "game_brief"
+check-gio-live PASS: outbox/v2-gio-401910098-20261215T110713Z.json is field.gio.v1 for event 401910098; sources {"slate":"ok","context":"ok","summary":"ok"}
+GET /context/game/NBA_2026-12-13_e401910098: HTTP 200
+/v2/gio brief:               510 chars, type "game_brief"
+/context/game gameBriefs[0]: 510 chars, type "game_brief"
+TWO ROUTES AGREE ON THE BRIEF: true
