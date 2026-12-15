@@ -1,0 +1,83 @@
+# Does scripts/gio-lib.mjs --live assemble a well-formed field.gio.v1 from the DEPLOYED relay?
+# The assembler's live mode reads /v2/games, /context/game/{id} and /espn-summary on field-relay-nba. The sandbox cannot read *.workers.dev
+# (the agent proxy answers 403), so a runner is the only place this can be asked (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# Evidence: outbox/gio-live-<date>-<event>-<UTC>.json (the object, stdout of the live mode) and outbox/gio-live-<date>-<event>-<UTC>.txt (both self-tests,
+# the live mode's stderr and the checker's verdict), committed to the branch the run was dispatched on (main).
+# The run sends 3 GET requests to the owner's own relay. DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget").
+name: gio-live-probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'The slate date (YYYY-MM-DD) the NBA game is looked up on.'
+        required: false
+        default: '2026-12-13'
+      event:
+        description: 'The ESPN event id of the game to assemble.'
+        required: false
+        default: '401910098'
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Assemble one game from the deployed relay and check it
+        id: live
+        continue-on-error: true
+        env:
+          GIO_DATE: ${{ inputs.date }}
+          GIO_EVENT: ${{ inputs.event }}
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          base="outbox/gio-live-${GIO_DATE}-${GIO_EVENT}-${stamp}"
+          {
+            node scripts/gio-lib.mjs --self-test
+            node scripts/check-gio-live.mjs --self-test
+            echo "--- live: date=${GIO_DATE} event=${GIO_EVENT} at ${stamp}"
+          } > "${base}.txt" 2>&1
+          rc=0
+          node scripts/gio-lib.mjs --live --date "${GIO_DATE}" --event "${GIO_EVENT}" > "${base}.json" 2>> "${base}.txt" || rc=$?
+          echo "live exit: ${rc}" >> "${base}.txt"
+          if [ "${rc}" -eq 0 ]; then
+            node scripts/check-gio-live.mjs "${base}.json" --event "${GIO_EVENT}" >> "${base}.txt" 2>&1 || rc=$?
+          fi
+          cat "${base}.txt"
+          cat "${base}.txt" >> "$GITHUB_STEP_SUMMARY"
+          exit "${rc}"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/gio-live-20*T*Z.json outbox/gio-live-20*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: field.gio.v1 assembled from the deployed relay, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the live run or its check did not pass
+        if: steps.live.outcome != 'success'
+        run: |
+          echo "gio-live-probe: the live step's outcome was ${{ steps.live.outcome }}. The committed .txt says whether the relay could not be read, the object was malformed, or the checker rejected it."
+          exit 1

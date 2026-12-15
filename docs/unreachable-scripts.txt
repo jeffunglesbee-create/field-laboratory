@@ -61,13 +61,3 @@ mutate-bsd-next-goal-grade-core.mjs
 espn-reference-grade-core.mjs
 check-espn-reference-grade-core.mjs
 mutate-espn-reference-grade-core.mjs
-
-# Not run by any workflow yet (declared 2026-12-14). The `field.gio.v1` assembler, committed in
-# 3390681d (docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, outbox/cc-session-2026-12-14-gio-v1.md).
-# No workflow, npm script, hook or script in this repository names it, which is what this check
-# sees; guards on main has been red on it since that commit (run 49359084228). Measured 2026-12-14
-# on this container: `node scripts/gio-lib.mjs --self-test` prints `gio-lib self-test PASS (2 scenarios)`
-# and exits 0. Its `--live` mode reads the deployed relay, which this container cannot reach, so
-# wiring it means a runner job. Delete this line in the commit that wires it, or if the assembler
-# is retired.
-gio-lib.mjs
