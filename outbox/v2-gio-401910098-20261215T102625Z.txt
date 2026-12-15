@@ -1,0 +1,14 @@
+GET /v2/gio?sport=nba&date=2026-12-13&event=401910098 at 20261215T102625Z: HTTP 200, 1868 bytes
+content-type: application/json
+cache-control: public, max-age=300
+x-field-kind: upstream
+x-field-manifest: 2026-12-15T02:45:15.106Z
+x-field-route: /v2/gio
+x-field-served-at: 2026-12-15T10:26:26.490Z
+x-field-source: aflapi.afl.com.au + api-web.nhle.com + d1:ARCHIVE_DB + d1:WC2026_DB + do:BRACKET_DO + do:GAME_DO + espn-primary-forced-failure.invalid + kv:FIELD_JOURNALISM + kv:JOURNALISM_QUEUE + r2:FIELD_DATA + site.api.espn.com + sports.bzzoiro.com
+top keys:     schema, id, archiveId, espnEventId, sport, league, state, start, venue, broadcast, competitors, market, leaders, context, provenance
+schema:       field.gio.v1   id: espn:401910098   archiveId: NBA_2026-12-13_e401910098   state: final
+sources:      {"slate":"ok","context":"ok","summary":"ok"}
+context keys: brief, injuriesCount, seasonSeriesSummary
+brief:        409 chars, head "Jayson Tatum's 36 points and 11 assists tonight powered Boston past Brooklyn 115"
+briefType:    undefined
