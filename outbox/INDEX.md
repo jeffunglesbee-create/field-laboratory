@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0a5ca7c` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49506366047 |
+| `ecfde9e` | 2026-12-15 | [cc-session-2026-12-15-history-row-hermetic.md](cc-session-2026-12-15-history-row-hermetic.md) | ci: lower the shard cap and the gate's wait together to 90 minutes, from 150, on two agreeing sixteen-shard runs (530/530) |
+| `ecfde9e` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: lower the shard cap and the gate's wait together to 90 minutes, from 150, on two agreeing sixteen-shard runs (530/530) |
+| `0b7b190` | 2026-12-15 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 687315d [skip ci] |
 | `ab1319a` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7ffec97` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49496580496 |
 | `687315d` | 2026-12-15 | [cc-session-2026-12-15-history-row-hermetic.md](cc-session-2026-12-15-history-row-hermetic.md) | ci: the mutation that defends the history boundary no longer reads the live history, so one bad commit costs its own row and not the mutation row |
