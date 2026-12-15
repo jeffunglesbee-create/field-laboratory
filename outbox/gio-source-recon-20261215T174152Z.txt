@@ -1,0 +1,64 @@
+gio-source-recon 2026-12-15T17:41:52.095Z  (today 2026-12-15)
+
+B. NHL identity. Dates asked 9; slate games 33; ESPN scoreboard games 65.
+   2026-12-07  slate HTTP 200 games 0  |  ESPN HTTP 200 games 4
+   2026-12-08  slate HTTP 200 games 0  |  ESPN HTTP 200 games 10
+   2026-12-09  slate HTTP 200 games 0  |  ESPN HTTP 200 games 3
+   2026-12-10  slate HTTP 200 games 0  |  ESPN HTTP 200 games 11
+   2026-12-11  slate HTTP 200 games 0  |  ESPN HTTP 200 games 4
+   2026-12-12  slate HTTP 200 games 13  |  ESPN HTTP 200 games 13
+   2026-12-13  slate HTTP 200 games 4  |  ESPN HTTP 200 games 4
+   2026-12-14  slate HTTP 200 games 5  |  ESPN HTTP 200 games 5
+   2026-12-15  slate HTTP 200 games 11  |  ESPN HTTP 200 games 11
+   slate game keys: id,nhleGameId,sport,league,state,start,home,away,periodNum,periodLabel,clock,venue
+   slate team keys: name,abbr,score
+   slate games carrying an espnEventId: 0 of 33
+   join over all dates by abbr: asked 33, unique 25, ambiguous 0, none 8, no-key 0
+   join over all dates by fullName: asked 33, unique 33, ambiguous 0, none 0, no-key 0
+   join over all dates by nickname: asked 33, unique 33, ambiguous 0, none 0, no-key 0
+   join WITHIN each date by abbr: asked 33, unique 25, ambiguous 0, none 8
+   join WITHIN each date by fullName: asked 33, unique 33, ambiguous 0, none 0
+   join WITHIN each date by nickname: asked 33, unique 33, ambiguous 0, none 0
+   abbreviations only on the NHL side: LAK NJD SJS TBL
+   abbreviations only on the ESPN side: LA NJ SJ TB  (shared 28)
+   negative control (home/away swapped, full name): {"asked":5,"unique":0}
+
+A. NHL gamecenter, through the relay (the Worker's egress) and direct (a runner's)
+   final1: game 2026020535 (final, 2026-12-15T03:00:00Z)
+     viaRelay landing      HTTP 200 11933B 159ms paths 94 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.penalties tvBroadcasts | absent: summary.shotsByPeriod summary.teamGameStats summary.seasonSeries matchup
+     viaRelay boxscore     HTTP 200 13183B 290ms paths 186 (depth-cut) present: gameState venue.default homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies gameOutcome | absent: summary
+     viaRelay play-by-play HTTP 200 111281B 296ms paths 138 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     viaRelay right-rail   HTTP 200 5313B 415ms paths 98 (depth-cut) present: seasonSeries seasonSeriesWins linescore shotsByPeriod teamGameStats gameInfo.referees gameVideo gameReports | absent: gameInfo.scratches
+     direct   landing      HTTP 200 11933B 207ms paths 94 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.penalties tvBroadcasts | absent: summary.shotsByPeriod summary.teamGameStats summary.seasonSeries matchup
+     direct   boxscore     HTTP 200 13183B 61ms paths 186 (depth-cut) present: gameState venue.default homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies gameOutcome | absent: summary
+     direct   play-by-play HTTP 200 111281B 111ms paths 138 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     direct   right-rail   HTTP 200 5313B 91ms paths 98 (depth-cut) present: seasonSeries seasonSeriesWins linescore shotsByPeriod teamGameStats gameInfo.referees gameVideo gameReports | absent: gameInfo.scratches
+   final2: game 2026020534 (final, 2026-12-15T02:00:00Z)
+     viaRelay landing      HTTP 200 11606B 433ms paths 94 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.penalties tvBroadcasts | absent: summary.shotsByPeriod summary.teamGameStats summary.seasonSeries matchup
+     viaRelay boxscore     HTTP 200 13180B 294ms paths 187 (depth-cut) present: gameState venue.default homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies gameOutcome | absent: summary
+     viaRelay play-by-play HTTP 200 116104B 317ms paths 133 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     viaRelay right-rail   HTTP 200 5358B 254ms paths 99 (depth-cut) present: seasonSeries seasonSeriesWins linescore shotsByPeriod teamGameStats gameInfo.referees gameVideo gameReports | absent: gameInfo.scratches
+     direct   landing      HTTP 200 11606B 55ms paths 94 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.penalties tvBroadcasts | absent: summary.shotsByPeriod summary.teamGameStats summary.seasonSeries matchup
+     direct   boxscore     HTTP 200 13180B 54ms paths 187 (depth-cut) present: gameState venue.default homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies gameOutcome | absent: summary
+     direct   play-by-play HTTP 200 116104B 58ms paths 133 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     direct   right-rail   HTTP 200 5358B 71ms paths 99 (depth-cut) present: seasonSeries seasonSeriesWins linescore shotsByPeriod teamGameStats gameInfo.referees gameVideo gameReports | absent: gameInfo.scratches
+   open: game 2026020536 (pre, 2026-12-16T00:00:00Z)
+     viaRelay landing      HTTP 200 21889B 537ms paths 133 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC tvBroadcasts matchup | absent: clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.shotsByPeriod summary.teamGameStats summary.seasonSeries summary.penalties
+     viaRelay boxscore     HTTP 200 1260B 334ms paths 47 present: gameState venue.default | absent: homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies summary gameOutcome
+     viaRelay play-by-play HTTP 200 1474B 287ms paths 60 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     viaRelay right-rail   HTTP 200 4131B 401ms paths 86 present: seasonSeries seasonSeriesWins gameInfo.referees | absent: linescore shotsByPeriod teamGameStats gameInfo.scratches gameVideo gameReports
+     direct   landing      HTTP 200 21889B 63ms paths 133 (depth-cut) present: venue.default venueLocation.default gameState gameScheduleState startTimeUTC tvBroadcasts matchup | absent: clock.timeRemaining periodDescriptor.number homeTeam.score awayTeam.score homeTeam.sog summary.threeStars summary.scoring summary.shotsByPeriod summary.teamGameStats summary.seasonSeries summary.penalties
+     direct   boxscore     HTTP 200 1260B 53ms paths 47 present: gameState venue.default | absent: homeTeam.score playerByGameStats.homeTeam.forwards playerByGameStats.homeTeam.goalies summary gameOutcome
+     direct   play-by-play HTTP 200 1474B 60ms paths 60 present: gameState venue.default plays rosterSpots homeTeam.score clock.timeRemaining | absent: -
+     direct   right-rail   HTTP 200 4131B 56ms paths 86 present: seasonSeries seasonSeriesWins gameInfo.referees | absent: linescore shotsByPeriod teamGameStats gameInfo.scratches gameVideo gameReports
+   negative control (nonexistent id): relay HTTP 404, direct HTTP 404
+
+C. BSD events by date (relay): [{"day":"2026-12-13","status":200,"count":179,"pages":4,"read":179},{"day":"2026-12-14","status":200,"count":36,"pages":1,"read":36},{"day":"2026-12-15","status":200,"count":17,"pages":1,"read":17}]; events 232; venue NAME on any event row: false
+   event row fields (count of 232): _day:232 attendance:232 away_coach:232 away_coach_id:232 away_score:232 away_score_ht:232 away_team:232 away_team_id:232 current_minute:232 event_date:232 extra_time_score:232 group_name:232 has_xg:232 head_to_head:232 highlights:232 home_coach:232 home_coach_id:232 home_score:232 home_score_ht:232 home_team:232 home_team_id:232 id:232 is_local_derby:232 is_neutral_ground:232 league_id:232 live_websocket:232 penalty_shootout:232 period:232 period_started_at:232 pitch_condition:232 previous_leg_event_id:232 realtime_odds:232 referee_id:232 replaced_by:232 round_label:232 round_name:232 round_number:232 season_id:232 stage:232 stage_name:232 status:232 travel_distance_km:232 venue_id:232 weather:232 websocket_plus:232
+
+D. Strict soccer join (the relay's own src/bsd-game-join.js) over the slate: slate games asked 29 over 19 soccer slugs x 3 dates; BSD events read 232
+   outcomes: {"joined":22,"not-soccer":4,"unmatched":3}; slate league label accepted by the join: 25 of 29; slate games with an espnEventId: 29
+   slate league labels seen: Bundesliga | EFL Championship | EFL Cup | EFL League One | EFL League Two | EPL | La Liga | Ligue 1 | Serie A
+   labels the join accepts: MLS | EPL | La Liga | Serie A | Bundesliga | Ligue 1 | UEFA Champions League | UEFA Europa League | UEFA Europa Conference League | UEFA Champions League Qualifying | UEFA Europa League Qualifying | UEFA Europa Conference League Qualifying | EFL Championship | EFL Cup
+
+controls held
