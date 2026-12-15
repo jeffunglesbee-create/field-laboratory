@@ -55,3 +55,16 @@ Writing the brief entries meant reading what `/context/game` serves, and the rel
 `context.brief` is a 510-character string equal to `archive.gameBriefs[0].brief_text` of the committed capture (the `game_brief`, "Boston closed it out at the line—Tatum and Hauser…").
 Before: `context.brief: null` in `outbox/gio-live-2026-12-13-401910098-20261215T004501Z.json`, same game, same sources. Asserted by `node -e` against both files, not read by eye.
 The assertion is "a non-empty string that is one of the capture's five stored briefs": a brief written after the capture (a later `night_owl`) would make a future run's `context.brief` differ from the capture's index 0.
+
+## `check-gio-live.mjs`: the other half, closed (the item listed above as "not done here")
+
+13 entries (`gio-check-*`, `expect: node scripts/check-gio-live.mjs --self-test`) written BEFORE the checker's self-test was changed. Against its five-case self-test:
+**8 of 13 SURVIVED** (`outbox/gio-check-mutation-before-2026-12-15.json`): the summary-state check, the `provenance.sources` presence check, the away name, the legitimate `not_archived` context state,
+the `not_archived` summary state, the no-event-asked rule, the non-object guard and the missing-competitors guard were all undefended; the five that were caught are the five cases it had.
+
+The self-test now has ten broken objects (each rejected by name), four legitimate variants that must be ACCEPTED (a checker that rejects what the relay legitimately serves fails the probe for a reason the
+relay did not give), and four non-objects. After: **13 of 13 CAUGHT**, baseline failing 0 (`outbox/gio-check-mutation-after-2026-12-15.json`); each applied by hand to a copy and run,
+each fails on the case it belongs to (two of the thirteen fail by a TypeError on that case rather than by a named message: the mutant removed the guard the case exercises).
+
+The checker still does not read `context.brief` (it "does NOT judge the content", by its own header): a `null` brief beside a context source of `ok` is not something it can call wrong, because a
+game may have no stored brief. The live evidence file is where that is read, and the done-condition assertion above reads it.

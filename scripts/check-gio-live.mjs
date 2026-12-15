@@ -11,7 +11,7 @@
 // It does NOT judge the content (scores, odds, leaders): the committed object is the evidence and a reader judges it.
 //
 // Usage:  node scripts/check-gio-live.mjs <file.json> --event <espn event id>
-//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each of five broken ones must fail, by name)
+//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each of ten broken ones must fail, by name; four legitimate variants pass; four non-objects fail)
 import { readFileSync } from 'node:fs'
 import { isMain } from './checks.mjs'
 
@@ -50,10 +50,31 @@ function selfTest() {
     ['slate not ok', g => { g.provenance.sources.slate = 'unavailable' }, 'sources.slate'],
     ['context state outside the enumeration', g => { g.provenance.sources.context = 'maybe' }, 'sources.context'],
     ['another event', g => { g.espnEventId = '1' }, 'espnEventId'],
-    ['a competitor without a name', g => { g.competitors.home.name = null }, 'competitors.home.name'],
+    ['a home competitor without a name', g => { g.competitors.home.name = null }, 'competitors.home.name'],
+    ['an away competitor without a name', g => { g.competitors.away.name = null }, 'competitors.away.name'],
+    ['no competitors at all (named, not a crash)', g => { delete g.competitors }, 'competitors.away.name'],
+    ['no provenance.sources', g => { delete g.provenance.sources }, 'provenance.sources is missing'],
+    ['a summary state outside the enumeration', g => { g.provenance.sources.summary = 'maybe' }, 'sources.summary'],
+    ['not_archived is a context state and not a summary state', g => { g.provenance.sources.summary = 'not_archived' }, 'sources.summary'],
+  ]
+  // What must be ACCEPTED matters as much: a checker that rejects a legitimate object fails the probe for a reason the relay did not give.
+  const accepted = [
+    ['a context that is not archived', g => { g.provenance.sources.context = 'not_archived' }, '401910098'],
+    ['a context that is unavailable', g => { g.provenance.sources.context = 'unavailable' }, '401910098'],
+    ['a summary that is unavailable', g => { g.provenance.sources.summary = 'unavailable' }, '401910098'],
+    ['any event, when none was asked for', g => { g.espnEventId = '7' }, undefined],
   ]
   const clean = checkGio(good(), '401910098')
   if (clean.length) { console.error(`check-gio-live self-test FAIL: the good object was rejected: ${clean.join('; ')}`); process.exit(1) }
+  for (const [name, mutate, asked] of accepted) {
+    const g = good(); mutate(g)
+    const r = checkGio(g, asked)
+    if (r.length) { console.error(`check-gio-live self-test FAIL: "${name}" was rejected (${r.join('; ')})`); process.exit(1) }
+  }
+  for (const v of [null, undefined, 'text', 7]) {
+    const r = checkGio(v, '401910098')
+    if (r.length !== 1 || r[0] !== 'not an object') { console.error(`check-gio-live self-test FAIL: ${JSON.stringify(v)} was not rejected as "not an object" (got: ${r.join('; ') || 'nothing'})`); process.exit(1) }
+  }
   for (const [name, mutate, needle] of cases) {
     const g = good(); mutate(g)
     const r = checkGio(g, '401910098')
@@ -62,7 +83,7 @@ function selfTest() {
       process.exit(1)
     }
   }
-  console.log(`check-gio-live self-test PASS (1 good object accepted, ${cases.length} of ${cases.length} broken objects rejected by name)`)
+  console.log(`check-gio-live self-test PASS (1 good object accepted, ${cases.length} of ${cases.length} broken objects rejected by name, ${accepted.length} legitimate variants accepted, 4 non-objects rejected)`)
 }
 
 // Importing this file (for checkGio) must not run the command line: scripts/import-purity-check.mjs imports every exporting module, and failed this file's first version (exit 2 on import).
