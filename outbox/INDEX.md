@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `5e95865` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49608095719 |
+| `9fa865c` | 2026-12-15 | [gio-source-recon-20261215T175402Z.json](gio-source-recon-20261215T175402Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49608094621 |
+| `9fa865c` | 2026-12-15 | [gio-source-recon-20261215T175402Z.txt](gio-source-recon-20261215T175402Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49608094621 |
 | `37abadd` | 2026-12-15 | [cc-session-2026-12-15-gio-source-recon-probe.md](cc-session-2026-12-15-gio-source-recon-probe.md) | probe: GIO source recon also reads what GET /v2/gio serves for NHL games today (the baseline) |
 | `2ea27da` | 2026-12-15 | [gio-source-recon-20261215T174704Z.json](gio-source-recon-20261215T174704Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49606644663 |
 | `2ea27da` | 2026-12-15 | [gio-source-recon-20261215T174704Z.txt](gio-source-recon-20261215T174704Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49606644663 |
