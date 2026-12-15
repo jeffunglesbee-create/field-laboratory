@@ -753,4 +753,74 @@
 #
 # The governed violation count is 0 again.
 
-177412baf3a8aa2c08f76c4ed5ff7152abcde499  40
+# ─────────────────────────────────────────────────────────────────────────────
+# MOVED ON 2026-12-15, FROM 177412b / 40 TO d96b46c912ee2d5b4c065f875e4b100cb521c5fd / 41
+#
+# The tenth move, thirteen days after the ninth. The commit it absorbs is NOT from
+# the session that moves the boundary: it was pushed by the owner's identity on
+# 2026-12-14 at 23:11 -0500 (2026-12-15 04:11Z), and this session did not write it.
+# It is the same shape as the ninth move's: an owner commit to scripts/ with no
+# outbox entry, made outside the hooks.
+#
+# The owner's instruction was "Yes", to the question "make the tenth boundary move
+# (177412ba/40 -> d96b46c9/41)", asked after the owner's "What novel thinking saves
+# the history and pushes past 95 score?". The alternatives are the ninth move's
+# (rewrite the commit; leave main red) and the choice made is the same one. To undo
+# it, put `177412baf3a8aa2c08f76c4ed5ff7152abcde499  40` back on the last line of
+# this file. The check then fails on 1c4d34b by name again.
+#
+# WHAT MOVED, AND WHAT IT ABSORBED — exactly one commit:
+#
+#   1c4d34b  Add read-only Big Balls Sports Data source census
+#
+# It added scripts/big-balls-source-census.mjs (120 insertions, nothing else) with
+# no outbox entry. verify and guards have failed on it by name since it landed, in
+# the one step "Source and outbox changed together, every commit", and the lab's
+# full gate (verify-full run 49475943730) scored 94/100 on it: that row, and the
+# mutation row, whose shard 14 ran this row as the baseline of the one mutation that
+# corrupts this file and found it already failing.
+#
+# WHY NOT REWRITE HISTORY INSTEAD
+#
+# For the 2026-08-23, 2026-11-07 and 2026-12-02 reason: main is shared and actively
+# written (this commit's own session has pushed a dozen on top of it), and a
+# force-push to make a check pass is a worse habit than a named boundary move.
+#
+# WHY d96b46c9 IS THE BOUNDARY
+#
+# The first commit after the violation, and itself clean: it adds the census's
+# workflow, .github/workflows/big-balls-source-census.yml, and nothing under src/
+# or scripts/. The live audit before the move lists 1c4d34b as the only violation
+# after 177412b, so d96b46c9 is not one. As on the earlier moves, the nearest clean
+# commit is the one that un-governs the fewest.
+#
+# WHAT THIS DOES NOT LOSE: THE COUNT IS STILL AN EQUALITY
+#
+# Moving the boundary does not stop the commits before it being audited. The check
+# fails if the number of violations before the boundary is anything but the
+# declared one (history-check.mjs: "the pre-rule violation count moved"). A new
+# violation behind the boundary, or one that stopped being one, changes the count
+# and fails. What the count does not do is name the 41, which this file never did.
+#
+# HOW 41 WAS DERIVED
+#
+# 40 + 1, on a FULL clone (git rev-parse --is-shallow-repository: false; 4513
+# non-merge commits). `node scripts/history-check.mjs` reported "predating the
+# rule: 40 (declared 40)" against boundary 177412b and named exactly one governed
+# violation, 1c4d34b. Moving past it moves it from governed to predating. CI remains
+# the authority if the two ever disagree.
+#
+# WHY THE GUARD DID NOT FIRE BEFORE THE PUSH
+#
+# NOT established. This session did not make the commit and did not read the clone
+# that did. (Both this commit and 043673a, the ninth move's, are owner commits to
+# scripts/; whether they were made through a tool that skips the pre-commit door is
+# not known here.)
+#
+# WHAT THIS DOES NOT DO
+#
+# It grants no future amnesty. Everything from d96b46c9 onward is governed.
+#
+# The governed violation count is 0 again.
+
+d96b46c912ee2d5b4c065f875e4b100cb521c5fd  41
