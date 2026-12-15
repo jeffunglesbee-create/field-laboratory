@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `af427dc` | 2026-12-15 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-15 [skip ci] |
+| `af427dc` | 2026-12-15 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-15 [skip ci] |
+| `af427dc` | 2026-12-15 | [sport-vocabulary-2026-12-15T20-31-56-673Z.json](sport-vocabulary-2026-12-15T20-31-56-673Z.json) | drift-sentinel: ok on 2026-12-15 [skip ci] |
+| `f0dee81` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | outbox: the sweep after the relay's summary gate deployed, summary ok in 27 of 29 answered cells |
+| `16e045e` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `623ff89` | 2026-12-15 | [gio-breadth-sweep-20261215T180702Z.json](gio-breadth-sweep-20261215T180702Z.json) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49610828162 |
+| `623ff89` | 2026-12-15 | [gio-breadth-sweep-20261215T180702Z.txt](gio-breadth-sweep-20261215T180702Z.txt) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49610828162 |
 | `5e95865` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49608095719 |
 | `9fa865c` | 2026-12-15 | [gio-source-recon-20261215T175402Z.json](gio-source-recon-20261215T175402Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49608094621 |
 | `9fa865c` | 2026-12-15 | [gio-source-recon-20261215T175402Z.txt](gio-source-recon-20261215T175402Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49608094621 |
