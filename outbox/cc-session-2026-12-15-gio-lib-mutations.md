@@ -48,3 +48,10 @@ Writing the brief entries meant reading what `/context/game` serves, and the rel
   `assembleGio` directly. It is covered there (`gio-slate-provenance-always-ok`). The fetch-path equivalent is an equivalent mutant and has no entry.
 - The brief TYPE question (see the shape doc): open, the owner's.
 - `check-gio-live.mjs` has no mutation entries of its own (its self-test rejects 5 broken objects by name). Not done here.
+
+## Done condition: MET on the deployed relay (run 49511378358, head `181ec143`)
+
+`outbox/gio-live-2026-12-13-401910098-20261215T094714Z.json` / `.txt`: `live exit: 0`, `check-gio-live PASS`, sources `{"slate":"ok","context":"ok","summary":"ok"}`, and
+`context.brief` is a 510-character string equal to `archive.gameBriefs[0].brief_text` of the committed capture (the `game_brief`, "Boston closed it out at the line—Tatum and Hauser…").
+Before: `context.brief: null` in `outbox/gio-live-2026-12-13-401910098-20261215T004501Z.json`, same game, same sources. Asserted by `node -e` against both files, not read by eye.
+The assertion is "a non-empty string that is one of the capture's five stored briefs": a brief written after the capture (a later `night_owl`) would make a future run's `context.brief` differ from the capture's index 0.
