@@ -1409,6 +1409,15 @@ jobs:
         if: "!cancelled() && steps.build.outcome == 'success'"
         run: npm run check:egress-path
 
+      # field.gio.v1 (docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md): the assembler's own self-test (16 scenarios, one of them the deployed relay's own
+      # /context/game body, data/context-game-NBA_2026-12-13_e401910098.json) and the live checker's. Each assertion was made to fail on purpose first
+      # (mutation-check.mjs, the gio-* entries): before this step nothing ran either, and 30 of the first 33 mutations survived.
+      - name: The field.gio.v1 assembler and its live checker
+        # Runs even if a SIBLING report failed — see the block above
+        # `Every gate row has teeth`.
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: npm run check:gio
+
 
       # The two checks above are pinned to committed captures so their
       # assertions are deterministic. This one exercises the path the DEPLOYED
