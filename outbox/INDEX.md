@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `10e45bf` | 2026-12-15 | [espn-summary-gio-fields-20261215T171054Z.json](espn-summary-gio-fields-20261215T171054Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598964894 |
+| `10e45bf` | 2026-12-15 | [espn-summary-gio-fields-20261215T171054Z.txt](espn-summary-gio-fields-20261215T171054Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598964894 |
+| `2ae73ef` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | feat: probe records the venue keys and four turf football venues |
+| `5168b87` | 2026-12-15 | [espn-summary-gio-fields-20261215T170705Z.json](espn-summary-gio-fields-20261215T170705Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598130791 |
+| `5168b87` | 2026-12-15 | [espn-summary-gio-fields-20261215T170705Z.txt](espn-summary-gio-fields-20261215T170705Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598130791 |
 | `86072b2` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | feat: probe all 15 soccer competitions and the price-block shape; correct six to seven |
 | `c086838` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | docs: ESPN summary probe result for the GIO extractors (run 49595705844) |
 | `39b79b8` | 2026-12-15 | [espn-summary-gio-fields-20261215T165607Z.json](espn-summary-gio-fields-20261215T165607Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49595705844 |
