@@ -119,6 +119,31 @@ export function abbrDiff(a, b) {
   return { onlyNhle: [...sa].filter(x => !sb.has(x)).sort(), onlyEspn: [...sb].filter(x => !sa.has(x)).sort(), shared: [...sa].filter(x => sb.has(x)).length }
 }
 
+/** Minute-granular instant: "2026-12-16T00:00Z" and "2026-12-16T00:00:00Z" are the same minute. null when it does not parse. */
+export function minuteOf(v) {
+  const t = Date.parse(v ?? '')
+  return Number.isNaN(t) ? null : Math.floor(t / 60000)
+}
+
+/** The archive twins of one NHL slate game, by the two ways the archive holds an NHL game (read from D1 2026-12-15): a row the GameDO wrote, whose espn_event_id column
+ *  holds the NHL game id itself and whose names are full; and a row the 10:00 cron wrote from ESPN's scoreboard, whose espn_event_id is ESPN's own 9-digit id and whose
+ *  names are nicknames. The nickname twin is matched on the ARCHIVE DATE (the slate's date) and on the full name ENDING with the row's nickname, for both teams. */
+export function archiveTwins(game, rows) {
+  const nhl = rows.filter(r => /^nhl$/i.test(String(r.sport ?? '')) && r.date === game.date)
+  const byId = nhl.filter(r => String(r.espn_event_id ?? '') === String(game.nhleGameId))
+  const byName = nhl.filter(r => String(r.espn_event_id ?? '') !== String(game.nhleGameId) && fold(r.home) && fold(r.away)
+    && fold(game.homeName).endsWith(fold(r.home)) && fold(game.awayName).endsWith(fold(r.away)))
+  const startAgrees = byName.length === 1 && byName[0].start_time ? minuteOf(byName[0].start_time) === minuteOf(game.start) : null
+  return {
+    nhleKeyed: byId.length === 1 ? byId[0].id : byId.length === 0 ? null : 'ambiguous',
+    nhleKeyedRows: byId.length,
+    espnKeyed: byName.length === 1 ? byName[0].id : byName.length === 0 ? null : 'ambiguous',
+    espnKeyedRows: byName.length,
+    espnEventId: byName.length === 1 ? String(byName[0].espn_event_id) : null,
+    startAgrees,
+  }
+}
+
 // ---- reads -------------------------------------------------------------------------------------------------------------------------------------------------------
 
 export async function get(url, headers = {}, ms = 20000) {
@@ -206,6 +231,18 @@ export function pickGames(nhle) {
   return { final1: finals[0] ?? null, final2: finals[1] ?? null, open: notFinal[0] ?? null }
 }
 
+async function readArchive(dates) {
+  const rows = []; const perDate = []
+  for (const d of dates) {
+    const r = await get(`${RELAY}/archive/date/${d}`)
+    const g = Array.isArray(r.body?.games) ? r.body.games : []
+    rows.push(...g)
+    perDate.push({ date: d, status: r.status, rows: g.length, nhl: g.filter(x => /^nhl$/i.test(String(x.sport ?? ''))).length })
+    await pause(300)
+  }
+  return { rows, perDate }
+}
+
 async function readBsd(today) {
   const days = [addDays(today, -2), addDays(today, -1), today]
   const perDay = []; const events = []
@@ -285,6 +322,22 @@ export function selfTest() {
   row('S14 event field report counts presence and finds no venue name', ef.fieldCounts.venue_id === 2 && ef.fieldCounts.weather === 1 && ef.hasVenueName === false)
   const sr = slateToRow({ id: 'nhl:1', nhleGameId: 1, state: 'final', home: { name: 'Bruins', abbr: 'BOS' }, away: { name: 'Senators', abbr: 'OTT' } })
   row('S15 slateToRow reads the slate shape and reports a missing espnEventId as null', sr.espnEventId === null && sr.homeAbbr === 'BOS')
+  const g1 = { id: 'nhl:2026020531', nhleGameId: 2026020531, date: '2026-12-14', homeName: 'Ottawa Senators', awayName: 'Buffalo Sabres', start: '2026-12-14T19:00:00Z' }
+  const rows = [
+    { id: 'NHL_2026-12-14_e401892926', sport: 'NHL', date: '2026-12-14', home: 'Senators', away: 'Sabres', espn_event_id: '401892926', start_time: '2026-12-14T19:00Z' },
+    { id: 'nhl_2026-12-14_e2026020531', sport: 'nhl', date: '2026-12-14', home: 'Ottawa Senators', away: 'Buffalo Sabres', espn_event_id: '2026020531', start_time: null },
+    { id: 'NHL_2026-12-14_e401892927', sport: 'NHL', date: '2026-12-14', home: 'Flyers', away: 'Panthers', espn_event_id: '401892927', start_time: '2026-12-15T00:00Z' },
+  ]
+  const t = archiveTwins(g1, rows)
+  row('S16 both archive twins of one NHL game are found, each by its own rule', t.nhleKeyed === 'nhl_2026-12-14_e2026020531' && t.espnKeyed === 'NHL_2026-12-14_e401892926' && t.espnEventId === '401892926', JSON.stringify(t))
+  row('S17 start_time is compared to the minute across the two spellings', t.startAgrees === true, JSON.stringify(t))
+  row('S18 a row on another date is not a twin', archiveTwins({ ...g1, date: '2026-12-13' }, rows).espnKeyedRows === 0)
+  row('S19 two rows that fit the same nickname pair are ambiguous, not the first', archiveTwins(g1, [...rows, { ...rows[0], id: 'dup' }]).espnKeyed === 'ambiguous')
+  row('S20 the NHL-keyed twin is not also read as the nickname twin', archiveTwins(g1, [rows[1]]).espnKeyedRows === 0 && archiveTwins(g1, [rows[1]]).nhleKeyed === rows[1].id)
+  row('S21 a swapped home/away pair has no nickname twin', archiveTwins({ ...g1, homeName: 'Buffalo Sabres', awayName: 'Ottawa Senators' }, rows).espnKeyedRows === 0)
+  row('S22 a non-NHL row never twins an NHL game', archiveTwins(g1, [{ ...rows[0], sport: 'MLB' }]).espnKeyedRows === 0)
+  row('S23 the same home team against a different visitor is no twin', archiveTwins({ ...g1, awayName: 'Toronto Maple Leafs' }, rows).espnKeyedRows === 0)
+  row('S24 minuteOf is minute-granular: same minute equal, next minute different, junk null', minuteOf('2026-12-14T19:00:30Z') === minuteOf('2026-12-14T19:00Z') && minuteOf('2026-12-14T19:01Z') !== minuteOf('2026-12-14T19:00Z') && minuteOf('x') === null)
   return results
 }
 
@@ -315,6 +368,35 @@ export async function live({ relaySrc, outBase }) {
   const swapCtl = swapA.length ? crosswalk(swapA, slates.espn.filter(e => swapA.some(g => g.date === e.date)), 'fullName') : null
   out.negativeControlSwapped = swapCtl ? { asked: swapCtl.asked, unique: swapCtl.unique } : null
   if (swapCtl && swapCtl.unique > 0) failures.push(`B negative control: ${swapCtl.unique} of ${swapCtl.asked} swapped (home/away reversed) games still joined`)
+
+  // E: the archive. /archive/date/<d> is the relay's read-only route; the NHL games it holds are the join's other side.
+  const archive = await readArchive(slates.dates)
+  const nhlGames = slates.nhle.filter(g => g.nhleGameId)
+  const twins = nhlGames.map(g => ({ id: g.id, date: g.date, state: g.state, ...archiveTwins(g, archive.rows) }))
+  // Independent check of the nickname twin: ESPN's own scoreboard, joined by full name inside the date, names an ESPN event id; the archive join must name the same one.
+  const agree = { both: 0, same: 0, different: 0, archiveOnly: 0, scoreboardOnly: 0, neither: 0 }
+  for (const t of twins) {
+    const g = nhlGames.find(x => x.id === t.id)
+    const sb = crosswalk([g], slates.espn.filter(e => e.date === g.date), 'fullName').rows[0]
+    const sbId = sb.how === 'unique' ? sb.twin : null
+    if (t.espnEventId && sbId) { agree.both++; if (t.espnEventId === sbId) agree.same++; else agree.different++ }
+    else if (t.espnEventId) agree.archiveOnly++
+    else if (sbId) agree.scoreboardOnly++
+    else agree.neither++
+  }
+  const n = f => twins.filter(f).length
+  out.archive = {
+    perDate: archive.perDate, slateNhlGames: nhlGames.length,
+    nhleKeyedTwin: { found: n(t => t.nhleKeyed && t.nhleKeyed !== 'ambiguous'), ambiguous: n(t => t.nhleKeyed === 'ambiguous'), none: n(t => !t.nhleKeyed), finalAndMissing: n(t => !t.nhleKeyed && t.state === 'final') },
+    espnKeyedTwin: { found: n(t => t.espnKeyed && t.espnKeyed !== 'ambiguous'), ambiguous: n(t => t.espnKeyed === 'ambiguous'), none: n(t => !t.espnKeyed) },
+    startAgrees: { yes: n(t => t.startAgrees === true), no: n(t => t.startAgrees === false), unjudged: n(t => t.startAgrees === null) },
+    againstScoreboard: agree,
+    bothTwins: n(t => t.nhleKeyed && t.nhleKeyed !== 'ambiguous' && t.espnKeyed && t.espnKeyed !== 'ambiguous'),
+    unresolved: twins.filter(t => !t.espnKeyed || t.espnKeyed === 'ambiguous').slice(0, 10),
+    sample: twins.slice(0, 6),
+  }
+  if (!archive.rows.length) failures.push('E: the relay archive route answered no rows for any of the dates, so the archive join was not exercised')
+  if (agree.different > 0) failures.push(`E: the archive nickname join named a different ESPN event than ESPN's scoreboard for ${agree.different} game(s)`)
 
   // A
   const picks = pickGames(slates.nhle)
@@ -347,6 +429,23 @@ export async function live({ relaySrc, outBase }) {
     sample: sj.rows.slice(0, 12), unmatched: sj.rows.filter(r => r.how !== 'joined').slice(0, 12),
     coverage: `slate games asked ${sj.rows.length} over ${SOCCER_SLUGS.length} soccer slugs x 3 dates; BSD events read ${bsd.events.length}`,
   }
+  // The archive's stored bsd_event_id (written once the row exists) against the strict join run on the slate row now.
+  const soccerDays = [addDays(today, -2), addDays(today, -1), today]
+  const soccerArchive = (await readArchive(soccerDays)).rows
+  const sa = { asked: sj.rows.length, archived: 0, archivedWithBsd: 0, agree: 0, disagree: 0, storedOnly: 0, joinOnly: 0, neither: 0 }
+  for (const r of sj.rows) {
+    const row = soccerArchive.find(x => r.espnEventId && String(x.espn_event_id) === String(r.espnEventId) && x.date === r.date)
+    const stored = row?.bsd_event_id ?? null
+    const joined = r.bsd_event_id
+    if (row) sa.archived++
+    if (stored) sa.archivedWithBsd++
+    if (stored && joined) { if (String(stored) === String(joined)) sa.agree++; else sa.disagree++ }
+    else if (stored) sa.storedOnly++
+    else if (joined) sa.joinOnly++
+    else sa.neither++
+  }
+  out.soccerJoin.archiveAgreement = sa
+  if (sa.disagree > 0) failures.push(`D: the stored archive bsd_event_id and the strict join on the slate disagree for ${sa.disagree} game(s)`)
   if (!sj.rows.length) failures.push('D: no soccer slate game was found in 3 dates, so the join was not exercised')
   else if (!sj.rows.some(r => r.how === 'joined')) failures.push('D positive control: the strict join joined none of the slate games')
   out.failures = failures
@@ -369,6 +468,12 @@ export function report(o) {
   p(`   abbreviations only on the ESPN side: ${o.abbrDiff.onlyEspn.join(' ')}  (shared ${o.abbrDiff.shared})`)
   p(`   negative control (home/away swapped, full name): ${JSON.stringify(o.negativeControlSwapped)}`)
   p('')
+  p(`E. NHL archive (relay /archive/date): ${o.archive.perDate.map(d => `${d.date} HTTP ${d.status} rows ${d.rows} nhl ${d.nhl}`).join(' | ')}`)
+  p(`   slate NHL games asked ${o.archive.slateNhlGames}; NHL-id-keyed twin (espn_event_id = nhleGameId): ${JSON.stringify(o.archive.nhleKeyedTwin)}`)
+  p(`   ESPN-keyed twin (same date, full name ends with the row's nickname, both teams): ${JSON.stringify(o.archive.espnKeyedTwin)}; start_time agrees to the minute: ${JSON.stringify(o.archive.startAgrees)}`)
+  p(`   games with BOTH twins: ${o.archive.bothTwins}; the archive nickname join against ESPN's scoreboard (independent): ${JSON.stringify(o.archive.againstScoreboard)}`)
+  p(`   unresolved ESPN-keyed twin: ${JSON.stringify(o.archive.unresolved)}`)
+  p('')
   p('A. NHL gamecenter, through the relay (the Worker\'s egress) and direct (a runner\'s)')
   for (const [k, g] of Object.entries(o.gamecenter)) {
     if (!g) { p(`   ${k}: no such game in the window`); continue }
@@ -390,6 +495,7 @@ export function report(o) {
   p(`D. Strict soccer join (the relay's own src/bsd-game-join.js) over the slate: ${o.soccerJoin.coverage}`)
   p(`   outcomes: ${JSON.stringify(o.soccerJoin.tally)}; slate league label accepted by the join: ${o.soccerJoin.labelAccepted} of ${o.soccerJoin.asked}; slate games with an espnEventId: ${o.soccerJoin.withEspnId}`)
   p(`   slate league labels seen: ${o.soccerJoin.leagueLabelsSeen.join(' | ')}`)
+  p(`   archive row for the slate game and its stored bsd_event_id against the strict join: ${JSON.stringify(o.soccerJoin.archiveAgreement)}`)
   p(`   labels the join accepts: ${o.soccerJoin.acceptedLabels.join(' | ')}`)
   p('')
   p(o.failures.length ? `FAIL: ${o.failures.join(' ; ')}` : 'controls held')

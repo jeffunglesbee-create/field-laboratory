@@ -2,8 +2,8 @@
 # Resilience and Sport-Independent Game Identity" handoff of 2026-12-15 (field-relay-nba outbox/cc-session-2026-12-15-gio-source-resilience-findings.md). The sandbox cannot
 # reach api-web.nhle.com, ESPN or *.workers.dev, so a runner asks (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
 #
-# The self-test (15 rows, each broken on purpose in scripts/probe-gio-source-recon.mjs's own mutation pass) runs first. The run's controls fail the step when broken: a nonexistent
-# NHL game must not answer 200, a final's landing must carry a home team, a home/away-swapped join must join nothing, and the relay's strict soccer join must join at least one
+# The self-test (24 rows, each broken on purpose in this session's own mutation pass) runs first. The run's controls fail the step when broken: a nonexistent
+# NHL game must not answer 200, a final's landing must carry a home team, a home/away-swapped join must join nothing, the archive's nickname twin must name the same ESPN event as ESPN's own scoreboard, and the relay's strict soccer join must join at least one
 # slate game. Coverage is printed in the result itself (Rule 91). Cost: about 25 NHL reads x2 hosts, 9 slate+scoreboard pairs, up to 12 BSD list pages (the relay's edge cache), 54
 # soccer slate reads. DISPATCH ONLY, no schedule.
 name: gio-source-recon-probe
