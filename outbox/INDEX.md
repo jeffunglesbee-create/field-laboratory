@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6470c70` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49431886058 |
+| `668113a` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T004501Z.json](gio-live-2026-12-13-401910098-20261215T004501Z.json) | probe: field.gio.v1 assembled from the deployed relay, run 49431891677 |
+| `668113a` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T004501Z.txt](gio-live-2026-12-13-401910098-20261215T004501Z.txt) | probe: field.gio.v1 assembled from the deployed relay, run 49431891677 |
+| `0d2ca0f` | 2026-12-15 | [cc-session-2026-12-14-gio-live-runner.md](cc-session-2026-12-14-gio-live-runner.md) | ci: run the field.gio.v1 live mode on a runner, and wire gio-lib.mjs so guards reads green again |
+| `5a57a57` | 2026-12-14 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7dea368` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49364621426 |
 | `91c24cd` | 2026-12-14 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49362446054 |
 | `373da82` | 2026-12-14 | [cc-session-2026-12-14-night-owl-cfb-read-lab.md](cc-session-2026-12-14-night-owl-cfb-read-lab.md) | fix: the page and the probe stop reading `post`, the relay's old word for a finished game |
