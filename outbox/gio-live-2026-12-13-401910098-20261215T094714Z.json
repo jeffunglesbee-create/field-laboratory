@@ -1,0 +1,118 @@
+{
+  "schema": "field.gio.v1",
+  "id": "espn:401910098",
+  "archiveId": "NBA_2026-12-13_e401910098",
+  "espnEventId": "401910098",
+  "sport": "nba",
+  "league": "NBA",
+  "state": "final",
+  "start": "2026-12-13T20:00Z",
+  "venue": {
+    "name": "Barclays Center",
+    "city": "Brooklyn",
+    "state": "NY",
+    "indoor": true
+  },
+  "broadcast": {
+    "streams": [
+      {
+        "label": "DAZN (YES)",
+        "market": "Home",
+        "type": "Streaming"
+      }
+    ],
+    "hasOta": false
+  },
+  "competitors": {
+    "away": {
+      "name": "Boston Celtics",
+      "abbr": "BOS",
+      "score": 115,
+      "linescores": [
+        23,
+        24,
+        44,
+        24
+      ]
+    },
+    "home": {
+      "name": "Brooklyn Nets",
+      "abbr": "BKN",
+      "score": 105,
+      "linescores": [
+        29,
+        26,
+        22,
+        28
+      ]
+    }
+  },
+  "market": {
+    "provider": "DraftKings",
+    "details": "BOS -7.5",
+    "overUnder": 213.5,
+    "moneyline": {
+      "away": -316,
+      "home": 255
+    },
+    "impliedWinProb": {
+      "away": 0.729,
+      "home": 0.271,
+      "draw": null
+    }
+  },
+  "leaders": [
+    {
+      "category": "points",
+      "player": "Julius Randle",
+      "teamAbbr": "BKN",
+      "displayValue": "26"
+    },
+    {
+      "category": "assists",
+      "player": "Julius Randle",
+      "teamAbbr": "BKN",
+      "displayValue": "4"
+    },
+    {
+      "category": "rebounds",
+      "player": "Day'Ron Sharpe",
+      "teamAbbr": "BKN",
+      "displayValue": "9"
+    },
+    {
+      "category": "points",
+      "player": "Jayson Tatum",
+      "teamAbbr": "BOS",
+      "displayValue": "36"
+    },
+    {
+      "category": "assists",
+      "player": "Jayson Tatum",
+      "teamAbbr": "BOS",
+      "displayValue": "11"
+    },
+    {
+      "category": "rebounds",
+      "player": "Mitchell Robinson",
+      "teamAbbr": "BOS",
+      "displayValue": "7"
+    }
+  ],
+  "context": {
+    "brief": "Boston closed it out at the line—Tatum and Hauser combining for four free throws in the final stretch, White's floater at 42.5 providing the breathing room a 10-point margin required. The Celtics' clutch offense (106.7 rating) stayed calm; their defense (126.7) did not, which is why this stayed closer than it should have. Mikel Brown Jr.'s corner three at 37.1 kept Brooklyn honest, but Boston's depth and poise in the fourth—the kind of control that turns a road win into a statement—is why the margin held.",
+    "injuriesCount": {
+      "away": 3,
+      "home": 3
+    },
+    "seasonSeriesSummary": "BOS leads series 2-0"
+  },
+  "provenance": {
+    "assembledAt": "2026-12-15T09:47:15.890Z",
+    "sources": {
+      "slate": "ok",
+      "context": "ok",
+      "summary": "ok"
+    }
+  }
+}

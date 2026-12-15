@@ -1,0 +1,5 @@
+gio-lib self-test PASS (16 scenarios)
+check-gio-live self-test PASS (1 good object accepted, 5 of 5 broken objects rejected by name)
+--- live: date=2026-12-13 event=401910098 at 20261215T094714Z
+live exit: 0
+check-gio-live PASS: outbox/gio-live-2026-12-13-401910098-20261215T094714Z.json is field.gio.v1 for event 401910098; sources {"slate":"ok","context":"ok","summary":"ok"}
