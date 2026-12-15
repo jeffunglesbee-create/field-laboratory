@@ -1,0 +1,63 @@
+# Would ESPN's summary fill the fields GET /v2/gio leaves empty for the sports that skip it? The gio-breadth-sweep of 2026-12-15 (run 49591579200) measured the
+# route's gate: the summary leg answered in 9 of 9 cells of the six sports whose V2_LEAGUES entry carries `espnSport`, and not in 20 of 20 cells of NHL and 14
+# soccer competitions. That measures the gate, not ESPN. This reads ESPN's summary for the same kinds of event, three ways (bare, with the relay's browser headers,
+# and through the relay's /espn-summary), and runs each body through gio-lib's assembleGio (copy-identical extractors to the relay's) to show which GIO fields
+# would fill. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, "Follow-up 2026-12-15: breadth", Next 1. The sandbox cannot read *.workers.dev and the ESPN host
+# is not guaranteed there either, so a runner asks (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# The self-test (7 rows) runs first; the run's own controls (an NBA event that must show the fields, an event that does not exist that must show none) fail the
+# step when broken. Coverage is printed in the result itself (Rule 91). Cost: 6 events x 3 reads = 18 GETs, 400 ms apart. DISPATCH ONLY, no schedule.
+name: espn-summary-gio-fields-probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The probe can fail (self-test)
+        run: node scripts/probe-espn-summary-gio-fields.mjs --self-test
+
+      - name: Ask ESPN and the relay's /espn-summary
+        id: probe
+        continue-on-error: true
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          node scripts/probe-espn-summary-gio-fields.mjs --live --out "outbox/espn-summary-gio-fields-${stamp}"
+          cat "outbox/espn-summary-gio-fields-${stamp}.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/espn-summary-gio-fields-*T*Z.json outbox/espn-summary-gio-fields-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: ESPN summary fields for the GIO extractors, from a runner, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe's step failed
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "espn-summary-gio-fields-probe: the probe step's outcome was ${{ steps.probe.outcome }}. The committed .txt, if any, says why."
+          exit 1

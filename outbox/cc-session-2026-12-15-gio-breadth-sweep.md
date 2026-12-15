@@ -37,3 +37,20 @@ See section 4 of the CC-CMD. The next step is the dispatch of `gio-breadth-sweep
 
 ## Next
 The probe in section 4 "Next" (1), then the relay change, then an evening sweep. No relay or client file was changed in this session.
+
+## Part 2: the ESPN summary probe (built; run recorded below once it ran)
+User order: "Yes, run the ESPN summary probe" (after the sweep's result). BUILD-ON-A: added to the open CC-CMD (`docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md` section 4, "Next" 1), no new CC-CMD.
+
+Probes before writing (cross-boundary facts, each by one command):
+| fact | command | answer |
+|---|---|---|
+| the relay's ESPN base and header set | `sed -n 1010,1025p field-relay-nba/src/index.js` at `a90f941` | `ESPN_API_BASE = 'https://site.api.espn.com/apis/site/v2'`; `ESPN_SUMMARY_HEADERS` = Origin, Referer, Accept, a Chrome user agent; copied to the probe |
+| the extractors the route runs on a summary | `grep -n "grass\|indoor"` over `gio-lib.mjs` and `gio-v1.js` | `indoor: venueInfo ? venueInfo.grass === false : null` in both (lab :122, relay :111) |
+
+**A finding from the probe's own self-test, before any live run:** the extractor serves `indoor: false` for a venue object that has NO `grass` key (`indoor` is `venueInfo.grass === false`, and `undefined === false` is `false`, so `indoor` is `false`, "outdoor", when the key is absent; observed by running `assembleGio` on a venue with no `grass`). The lab's own scenario text (`gio-lib.mjs:325`) says "the venue is outdoor only when the summary says grass". Code and its own test text disagree for a summary whose venue has no `grass`. Whether that matters depends on whether ESPN's soccer and hockey summaries carry `grass`; the live output prints `venue.grass` beside the served `indoor` for every event. Not changed here (TOUCH-ONLY; it is a relay and lab-assembler change that belongs with the single-validity-definition item).
+
+Built: `scripts/probe-espn-summary-gio-fields.mjs` (`--self-test` 7 rows; `--live`), `.github/workflows/espn-summary-gio-fields-probe.yml` (dispatch only; actionlint clean). Reads six events three ways each (bare, with the relay's headers, through the relay's `/espn-summary`): NBA 401910104 (positive control), EPL 401879205, MLS 401938766, La Liga 401882772, NHL 401892926, and a nonexistent event (negative control). The MLS and La Liga events are two extra soccer competitions beyond the two the user named (same kind of read, six more GETs); the run prints `3 of the 14 soccer competitions` as its coverage (Rule 91).
+
+Verified here: self-test 7 of 7. Rule 90, four anchored mutants (anchor count asserted 1 before applying): M1 (misspell `pickcenter`) red on P1, P6; M2 (positive control always OK) caught; M3 (invert negative control) caught; M4 (presence = non-null) red on P2, P4. A full mutation harness with declared row sets was judged disproportionate for a one-shot read-only probe; the live controls (positive and negative in the same run) are the stand-in, and the step exits 1 when either is broken. `check:workflows` 82/82, `check:script-orphans` 3/3, `check:import-purity` 3/3, `check:no-bdl` 0 hits.
+
+NOT verified here: anything about ESPN or the Worker (the sandbox cannot reach them; the run is the workflow). Not measured even by the run: the Worker's own bare fetch for soccer and hockey (only NBA, NFL, CFB, CBB were measured by the sweep).
