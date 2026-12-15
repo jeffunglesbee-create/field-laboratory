@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `51fa740` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `39c83f3` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49444542131 |
 | `0e3877f` | 2026-12-15 | [cc-session-2026-12-15-shard-cap.md](cc-session-2026-12-15-shard-cap.md) | ci: raise the mutation shard cap to 150 minutes and the gate's wait to match, after shard 8 hit 90 |
 | `a7a13a5` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
