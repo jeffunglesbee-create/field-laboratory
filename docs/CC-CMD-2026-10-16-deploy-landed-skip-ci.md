@@ -94,3 +94,12 @@ skippable commit and stopping.
 - Do not redeploy to clear the current red. That treats one instance and leaves
   the next census run to reproduce it.
 - Do not widen to a path allow-list. See above.
+
+## Follow-up 2026-12-15 (added to this CC-CMD, BUILD-ON-A; NOT BUILT, for the owner's decision; session doc `outbox/cc-session-2026-12-15-live-check-deploy-landed.md`)
+
+**Finding.** `live-check` run 49511570859 (09:48Z) failed `deploy-landed-check.mjs --strict`: published `46a2fae`, newest landable `181ec14`, whose `verify` run (49511377685) was in progress at 09:48:10 and was cancelled at 09:51:23 by the next push; `181ec14` landed inside the 10:04 deploy of `72d9a8f7`. The check does not look at the newest landable commit's `verify`. Two of the five "deploy landed" reds in 12 days have this shape (12-09 01:55 by timestamps; 12-15 09:48 probed); the other three (12-05, run over eight hours) are a true positive: `verify` for `fd1e135` failed, so nothing deployed it.
+
+**Proposal (not built).** In `--strict`, when published is behind the newest landable commit AND that commit's `verify` run is `queued` or `in_progress`, report `PENDING: verify <run id> for <sha> is running` and exit 0; when its `verify` is completed with failure or cancelled, or there is none, keep exiting 1. Bound the pending state by age so a hung `verify` cannot hold it quiet forever (the `verify` timeout, or one hour; the owner picks the bound).
+**Done condition.** A fixture-driven self-test row for each of: published == landable (LANDED), behind with verify in progress (PENDING), behind with verify failed (NOT LANDED), behind with no verify run (NOT LANDED), behind with verify older than the bound (NOT LANDED); a mutation for each verdict arm that turns its row red; and the 12-05 shape (`fd1e135`, verify failed) still exits 1. The workflow step needs `GH_TOKEN`, which the script does not read today.
+**Cost.** One more input to a gate (the GitHub run list), and one more way for the check to be wrong if the run list is unavailable (that case must be NOT LANDED, not PENDING).
+
