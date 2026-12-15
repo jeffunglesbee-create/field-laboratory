@@ -40,6 +40,11 @@ The first version of `mutation-bisect.yml` (`e145f27c`, landed as `4bc67403`) wa
 
 **Not yet run.** Chunk 3's 13th to 16th mutations, and the whole table under the corrected harness: `verify-full` is the next step, at the cost of the full 8-shard run.
 
+## Second change, same order: sixteen shards
+Done condition of the owner's order: a full gate that does not take 2.5 hours. With the hang fixed, eight shards would still be the slowest healthy shard (90 to 93 minutes on two runs) plus the gate's own steps. `verify-full.yml` now cuts the table into sixteen: the matrix, the job name, `of:`, the artifact name and `GATE_MUTATION_SHARDS` on both gate steps, six places, all 16 (printed by a script that reads each one, run before the commit; the four table anchors that quoted `'8'` follow). The cap (150) and the wait (300 polls) are unchanged on purpose (`docs/GATE-TIMING.md`: no 16-shard shard has been timed).
+- New check: `shardCountsAgree` in `scripts/sharded-row-check.mjs` (self-test 20 of 20; 11 stand-in workflows, 3 that agree and 8 that do not, and the real file), with four table entries that each leave one place at the old count: `shard-matrix-one-short`, `shard-of-left-at-the-old-count`, `shard-artifact-name-left-at-the-old-count`, `shard-job-name-left-at-the-old-count`. Each alone: CAUGHT. Before this, nothing read the six together: a miss would have shown only at the end of a run.
+- Not touched: `mutation-equivalence.yml` runs its own eight and its own wait; it is a different workflow with its own count.
+
 ## STAGED (Rule 74): the run itself
 Staged: `mutation-bisect.yml`. Blocked by: a workflow cannot be dispatched before it is on `main`, and this container cannot run it (the matrix, the composite action and the runner build are the runner's). Unblocked when: dispatched on `main` after this lands. Verify:
 ```bash

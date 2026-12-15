@@ -81,6 +81,38 @@ export const waitOutlastsShards = (text, attempts, intervalS) => {
   return { ok: false, why: `the gate gives up on the shards after ${wait} minutes (${attempts} polls of ${intervalS} s) but a shard job may run for ${cap.minutes}: a shard still inside its cap would be reported as one that never uploaded` }
 }
 
+/**
+ * Do the places that hold the shard count of `verify-full.yml` say the same number? `{ ok, n, why }`.
+ *
+ * The count is written in six places and nothing read them together: the matrix of the shard job (`index: [1, ..., N]`), the job's name (`of N`, read by mutation-await.mjs to tell a shard that finished
+ * without uploading from one that is still running), the action's `of:` (the slice each job cuts), the artifact name (`mutation-shard-i-of-N`, which the gate's wait looks for), and `GATE_MUTATION_SHARDS` on the two
+ * gate steps (the number of artifacts the merge demands). One left behind when the count changes (2026-12-15: eight to sixteen) makes a gate that waits for artifacts no job uploads, or merges a table with holes, and
+ * says so only at the end of a run of two hours. Not a YAML parser, as above: the shard job is the one whose four-space `name:` starts "mutation shard", and a comment is not at the start of a line.
+ */
+export const shardCountsAgree = text => {
+  const jobs = text.split(/\n(?= {2}[A-Za-z_][\w-]*:[ \t]*(?:#.*)?\n)/)
+  const holders = jobs.filter(j => /^ {4}name:[ \t]*mutation shard\b/m.test(j))
+  if (holders.length !== 1) return { ok: false, n: NaN, why: `${holders.length} jobs are named "mutation shard ..." (wanted one)` }
+  const job = holders[0]
+  const matrix = /^ {8}index:[ \t]*\[([^\]]*)\]/m.exec(job)
+  if (!matrix) return { ok: false, n: NaN, why: 'the shard job has no `index: [...]` matrix' }
+  const idx = matrix[1].split(',').map(x => x.trim())
+  const n = idx.length
+  if (!idx.every((x, k) => x === String(k + 1))) return { ok: false, n, why: `the matrix is not 1 to ${n} with no gap: [${idx.join(', ')}]` }
+  const found = {
+    'the job name': [...job.matchAll(/^ {4}name:[ \t]*mutation shard \$\{\{ matrix\.index \}\} of (\S+)[ \t]*$/gm)].map(m => m[1]),
+    'the action\'s `of:`': [...job.matchAll(/^[ \t]+of:[ \t]*(\S+)[ \t]*$/gm)].map(m => m[1]),
+    'the artifact name': [...job.matchAll(/^[ \t]+artifact:[ \t]*mutation-shard-\$\{\{ matrix\.index \}\}-of-(\S+)[ \t]*$/gm)].map(m => m[1]),
+    'GATE_MUTATION_SHARDS': [...text.matchAll(/^[ \t]+GATE_MUTATION_SHARDS:[ \t]*['"]?([^'"\s#]*)['"]?/gm)].map(m => m[1]),
+  }
+  for (const [what, values] of Object.entries(found)) {
+    if (values.length === 0) return { ok: false, n, why: `${what} is not there to read` }
+    const off = values.find(v => v !== String(n))
+    if (off !== undefined) return { ok: false, n, why: `${what} says ${JSON.stringify(off)} and the matrix lists ${n} shards` }
+  }
+  return { ok: true, n, why: '' }
+}
+
 if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
   const { check, summarize } = createChecks()
   const work = mkdtempSync(join(tmpdir(), 'sharded-row-'))
@@ -151,6 +183,27 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
       offSets.length === 0, offSets.map(([what, text]) => `${what}: ${JSON.stringify(gateShardsSet(text))}`).join(' / '))
     const real = gateShardsSet(readFileSync(WORKFLOW, 'utf8'))
     check(`MUTATION: ${WORKFLOW} sets GATE_MUTATION_SHARDS on the step that runs the gate (checked: 1 workflow file)`, real.ok, real.why)
+
+    // The count is the same in every place that holds it. Stand-in workflows for each place going wrong, then the real file.
+    const WF = (n, o = {}) => `jobs:\n  shard:\n    name: mutation shard \${{ matrix.index }} of ${o.name ?? n}\n    runs-on: ubuntu-latest\n    strategy:\n      matrix:\n        index: [${(o.idx ?? Array.from({ length: n }, (_, k) => k + 1)).join(', ')}]\n    steps:\n      - uses: ./.github/actions/mutation-shard\n        with:\n          of: ${o.of ?? n}\n          artifact: mutation-shard-\${{ matrix.index }}-of-${o.art ?? n}\n${o.extra ?? ''}  full:\n    steps:\n      - name: gate\n        env:\n          GATE_MUTATION_SHARDS: '${o.env ?? n}'\n${o.env2 ?? ''}        run: npm run gate\n`
+    const COUNTS = [
+      ['eight in every place', WF(8), true],
+      ['sixteen in every place', WF(16), true],
+      ['a comment with another number is not a place', WF(16, { extra: "# GATE_MUTATION_SHARDS: '99' and of: 3\n" }), true],
+      ['a matrix one short of the count the rest say', WF(16, { idx: Array.from({ length: 15 }, (_, k) => k + 1) }), false],
+      ['a matrix with a gap (1, 2, 4)', WF(3, { idx: [1, 2, 4] }), false],
+      ['the job name left at the old count', WF(16, { name: 8 }), false],
+      ['the action\'s `of:` left at the old count', WF(16, { of: 8 }), false],
+      ['the artifact name left at the old count', WF(16, { art: 8 }), false],
+      ['the gate step left at the old count', WF(16, { env: 8 }), false],
+      ['a second gate step left at the old count', WF(16, { env2: '', env: 16 }).replace("        run: npm run gate\n", "        run: npm run gate\n      - name: browserless\n        env:\n          GATE_MUTATION_SHARDS: '8'\n        run: npm run gate:browserless\n"), false],
+      ['no shard job at all', 'jobs:\n  full:\n    runs-on: ubuntu-latest\n', false],
+    ]
+    const offCounts = COUNTS.filter(([, text, want]) => shardCountsAgree(text).ok !== want)
+    check(`MUTATION: the shard count is the same in the matrix, the job name, \`of:\`, the artifact name and both gate steps, for ${COUNTS.length} stand-in workflows (${COUNTS.filter(x => x[2]).length} agree, ${COUNTS.filter(x => !x[2]).length} do not: each place left behind, a gap in the matrix, a gate step left behind, no shard job)`,
+      offCounts.length === 0, offCounts.map(([what, text]) => `${what}: ${JSON.stringify(shardCountsAgree(text))}`).join(' / '))
+    const counts = shardCountsAgree(readFileSync(WORKFLOW, 'utf8'))
+    check(`MUTATION: ${WORKFLOW} holds one shard count in every place (${counts.n} shards; checked: 1 workflow file)`, counts.ok, counts.why)
 
     // The wait against the shard jobs' cap. Stand-in workflows for each way the reading can go wrong, then the real file with the options the command really uses.
     const JOBS = (cap, extra = '') => `jobs:\n  full:\n    runs-on: ubuntu-latest\n    timeout-minutes: 240\n\n  shard:\n    name: mutation shard \${{ matrix.index }} of 8\n    runs-on: ubuntu-latest\n${extra}${cap}    strategy:\n      fail-fast: false\n`
