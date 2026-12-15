@@ -46,6 +46,11 @@ export const TARGETS = [
   { label: 'NBA final (positive control)', path: 'basketball/nba', event: '401910104', role: 'positive', sport: 'nba' },
   ...SOCCER.map(([key, league, event]) => ({ label: `${key}`, path: `soccer/${league}`, event, sport: key, soccer: true })),
   { label: 'NHL final', path: 'hockey/nhl', event: '401892926', sport: 'nhl' },
+  // Venues whose surface is turf and whose roof differs (the deployed route served indoor true for all four, outbox/gio-breadth-sweep-20261215T163722Z.json):
+  { label: 'NFL pre, SoFi Stadium', path: 'football/nfl', event: '401873124', sport: 'nfl' },
+  { label: 'NFL final, EverBank Stadium', path: 'football/nfl', event: '401873123', sport: 'nfl' },
+  { label: 'CFB pre, Cramton Bowl', path: 'football/college-football', event: '401874403', sport: 'cfb' },
+  { label: 'CFB final, Mercedes-Benz Stadium', path: 'football/college-football', event: '401874421', sport: 'cfb' },
   { label: 'no such event (negative control)', path: 'soccer/eng.1', event: '999999999999', role: 'negative', sport: 'epl' },
 ]
 
@@ -72,6 +77,9 @@ export function describe(summary, sport = 'x') {
       venue: Boolean(s.gameInfo?.venue),
       venueCity: Boolean(s.gameInfo?.venue?.address?.city),
       grass: s.gameInfo?.venue?.grass ?? null,
+      // Does the summary say indoor itself? `grass` is the SURFACE (false = artificial turf), which the extractor reads as indoor (`grass === false`).
+      venueKeys: s.gameInfo?.venue && typeof s.gameInfo.venue === 'object' ? Object.keys(s.gameInfo.venue) : null,
+      venueIndoor: s.gameInfo?.venue?.indoor ?? null,
       pickcenter: count(s.pickcenter),
       odds: count(s.odds),
       leaders: count(s.leaders),
@@ -138,7 +146,7 @@ async function live(args) {
   const lines = []
   lines.push(`ESPN summary probe for the GIO extractors, from a runner at ${new Date().toISOString()}`)
   const nSoccer = results.filter(t => t.soccer).length
-  lines.push(`Coverage: ${nSoccer} of ${SOCCER_ENTRIES} soccer-pathed entries of V2_LEAGUES (18 with sport soccer, plus wc26; the 4 without a game in the sweep window are uclqual, europaqual, conferencequal, wc26), 1 NHL event, each read 3 ways, plus 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.`)
+  lines.push(`Coverage: ${nSoccer} of ${SOCCER_ENTRIES} soccer-pathed entries of V2_LEAGUES (18 with sport soccer, plus wc26; the 4 without a game in the sweep window are uclqual, europaqual, conferencequal, wc26), 1 NHL event, 4 football events (2 NFL, 2 CFB: turf venues whose roofs differ), each read 3 ways, plus 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.`)
   lines.push(`Controls: ${controls.map(c => `${c.role} ${c.ok ? 'OK' : 'BROKEN'} (${c.why})`).join('; ')}`)
   lines.push('')
   for (const t of results) {
@@ -146,9 +154,10 @@ async function live(args) {
     for (const r of t.reads) {
       if (!r.described) { lines.push(`  ${r.variant.padEnd(8)} HTTP ${r.status}${r.parseError ? ` (${r.parseError})` : ''}${r.bodyStart ? ` body: ${JSON.stringify(r.bodyStart)}` : ''}`); continue }
       const d = r.described
-      lines.push(`  ${r.variant.padEnd(8)} HTTP ${r.status}, ${r.bytes} bytes; GIO inputs present: ${present(d).join(', ') || 'none'}; odds[] ${d.raw.odds ?? '-'}; venue.grass ${d.raw.grass}`)
+      lines.push(`  ${r.variant.padEnd(8)} HTTP ${r.status}, ${r.bytes} bytes; GIO inputs present: ${present(d).join(', ') || 'none'}; odds[] ${d.raw.odds ?? '-'}; venue.grass ${d.raw.grass}; venue.indoor ${d.raw.venueIndoor}`)
       lines.push(`           would serve: venue ${d.gio.venue.name ?? '-'} / ${d.gio.venue.city ?? '-'} / indoor ${d.gio.venue.indoor}; market ${d.gio.market ? `${d.gio.market.provider} o/u ${d.gio.market.overUnder} ml ${d.gio.market.hasMoneyline}` : 'null'}; leaders ${d.gio.leaders}; injuries ${JSON.stringify(d.gio.injuriesCount)}; series ${d.gio.seasonSeriesSummary ? 'yes' : 'no'}`)
       if (r.variant === 'bare') {
+        lines.push(`           venue keys: ${d.raw.venueKeys ? d.raw.venueKeys.join(',') : 'none'}`)
         lines.push(`           price block keys: ${d.shape.pickcenter0Keys ? d.shape.pickcenter0Keys.join(',') : 'none'}; ml away/home/draw(drawOdds)/draw(drawMoneyLine): ${d.shape.awayMl}/${d.shape.homeMl}/${d.shape.drawOddsMl}/${d.shape.drawMoneyLine}; drawOdds keys ${d.shape.drawOddsKeys ? d.shape.drawOddsKeys.join(',') : 'none'}; implied (lab list, sport ${t.sport}) ${d.gio.market ? JSON.stringify(d.gio.market.impliedWinProb) : 'null'}`)
         lines.push(`           top-level keys: ${d.topKeys.join(', ')}`)
       }
@@ -201,6 +210,11 @@ function selfTest() {
     ['P10 the target list has 15 soccer events, one per competition, every one under soccer/, and no event id appears twice', () =>
       TARGETS.filter(t => t.soccer).length === 15 && new Set(TARGETS.filter(t => t.soccer).map(t => t.sport)).size === 15 && TARGETS.filter(t => t.soccer).every(t => t.path.startsWith('soccer/'))
       && new Set(TARGETS.map(t => t.event)).size === TARGETS.length],
+    ['P11 the venue keys and an own `indoor` are reported apart from `grass`', () => {
+      const a = describe({ gameInfo: { venue: { fullName: 'V', grass: false, indoor: false } } }).raw
+      const b = describe({ gameInfo: { venue: { fullName: 'V', grass: false } } }).raw
+      return a.venueIndoor === false && a.venueKeys.join() === 'fullName,grass,indoor' && b.venueIndoor === null && b.grass === false && describe({}).raw.venueKeys === null
+    }],
     ['P5 a positive control that shows nothing is BROKEN', () => controlsOk([{ role: 'positive', reads: [{ status: 200, described: describe({}) }] }])[0].ok === false],
     ['P6 a positive control that shows the fields is OK, and one 200 among three reads is enough', () => controlsOk([{ role: 'positive', reads: [{ status: 403 }, { status: 200, described: describe(full) }, { status: 500 }] }])[0].ok === true],
     ['P7 a negative control that shows fields is BROKEN; one that is a 404 is OK', () => controlsOk([{ role: 'negative', reads: [{ status: 200, described: describe(full) }] }])[0].ok === false
