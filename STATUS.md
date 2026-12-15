@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**running** on `d96b46c`
+**FAILURE** on `d96b46c` at "Source and outbox changed together, every commit" — 1 of 122 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 49461099275](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49461099275)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `d96b46c` — failing step unknown: the run's steps could not be read — [run 49461116624](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49461116624)
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `8470f1d` — failing step unknown: the run's steps could not be read — [run 49463092672](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49463092672)
 
 ## Is it published?
 
