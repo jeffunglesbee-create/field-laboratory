@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e940453` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49469229626 |
 | `94e63c8` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: mutation-bisect.yml was not valid YAML (a colon in a plain scalar), so GitHub refused to dispatch it |
 | `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
 | `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-cap.md](cc-session-2026-12-15-shard-cap.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
