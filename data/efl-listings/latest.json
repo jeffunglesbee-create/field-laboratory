@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-14T00:16:03.782Z",
+ "capturedAt": "2026-12-15T05:48:08.833Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -118,16 +118,16 @@
      "upcoming": true
     },
     {
-     "title": "Charlton Athletic vs. Southampton",
-     "home": "Charlton Athletic",
-     "away": "Southampton",
+     "title": "The Golazo Show",
+     "home": null,
+     "away": null,
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
     {
-     "title": "Stoke City vs. Wrexham",
-     "home": "Stoke City",
-     "away": "Wrexham",
+     "title": "Wolves vs. Swansea City",
+     "home": "Wolves",
+     "away": "Swansea City",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     }
@@ -136,17 +136,6 @@
   "wst": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 13,
-     "year": 2026,
-     "timeEt": "09:00 AM",
-     "home": "Lincoln City",
-     "away": "Norwich City",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 18,
@@ -181,7 +170,22 @@
      "home": "Birmingham City",
      "away": "West Ham United",
      "services": [
-      "Paramount+"
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Southampton",
+     "away": "Blackburn Rovers",
+     "services": [
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -197,6 +201,17 @@
       "Fubo",
       "DirecTV Stream",
       "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 19,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Middlesbrough",
+     "away": "Portsmouth",
+     "services": [
+      "Paramount+"
      ]
     },
     {
@@ -223,22 +238,11 @@
     },
     {
      "month": "December",
-     "day": 19,
+     "day": 26,
      "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Southampton",
-     "away": "Blackburn Rovers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 19,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Middlesbrough",
-     "away": "Portsmouth",
+     "timeEt": "07:30 AM",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
      "services": [
       "Paramount+"
      ]
@@ -250,17 +254,6 @@
      "timeEt": "07:30 AM",
      "home": "Sheffield United",
      "away": "Middlesbrough",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "07:30 AM",
-     "home": "Bolton Wanderers",
-     "away": "Burnley",
      "services": [
       "Paramount+"
      ]
@@ -281,8 +274,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Stoke City",
-     "away": "Wrexham AFC",
+     "home": "West Ham United",
+     "away": "Norwich City",
      "services": [
       "Paramount+"
      ]
@@ -292,8 +285,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "West Ham United",
-     "away": "Norwich City",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
      "services": [
       "Paramount+"
      ]
@@ -314,8 +307,8 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Swansea City",
+     "home": "Stoke City",
+     "away": "Wrexham AFC",
      "services": [
       "Paramount+"
      ]
@@ -327,17 +320,6 @@
      "timeEt": "01:00 PM",
      "home": "Wrexham AFC",
      "away": "Blackburn Rovers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -360,6 +342,17 @@
      "timeEt": "02:45 PM",
      "home": "Burnley",
      "away": "Lincoln City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -429,41 +422,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
-      "TRENDING NEWS",
-      "Cristiano Ronaldo’s Al-Nassr secures Saudi Pro League fixture change ahead of Al-Fayha clash with one final hurdle remaining",
-      "Cristiano Ronaldo’s son could share pitch with his father at Al-Nassr, but family friend suggests one thing comes first",
-      "Cristiano Ronaldo’s eight-year Real Madrid record ends as Bernardo Silva makes La Liga history",
-      "Cristiano Ronaldo has new reason to celebrate after ending Al-Nassr drought that lasted since February 2026",
-      "Is Christian Pulisic playing today? Confirmed lineups for Napoli vs AC Milan in 2026-27 Serie A match",
-      "Real Madrid vs Osasuna: Confirmed lineups for the 2026-27 LaLiga match",
-      "Cristiano Ronaldo’s sister reveals who decided it was time to leave Portugal and how Al-Nassr star really felt about international retirement",
-      "Cristiano Ronaldo backed to go beyond 1,000-goal milestone as sister reveals how he is really feeling",
-      "How to watch Chivas vs Cruz Azul match in the USA: Live stream and TV for 2026 Liga MX Apertura",
-      "Crystal Palace vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
-      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
-      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
-      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
-      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
-      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
-      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
-      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -479,7 +438,9 @@
      "home": "Doncaster Rovers",
      "away": "Oxford United",
      "services": [
-      "Paramount+"
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -545,37 +506,7 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS",
-      "Cristiano Ronaldo’s Al-Nassr secures Saudi Pro League fixture change ahead of Al-Fayha clash with one final hurdle remaining",
-      "Cristiano Ronaldo’s son could share pitch with his father at Al-Nassr, but family friend suggests one thing comes first",
-      "Cristiano Ronaldo’s eight-year Real Madrid record ends as Bernardo Silva makes La Liga history",
-      "Cristiano Ronaldo has new reason to celebrate after ending Al-Nassr drought that lasted since February 2026",
-      "Is Christian Pulisic playing today? Confirmed lineups for Napoli vs AC Milan in 2026-27 Serie A match",
-      "Real Madrid vs Osasuna: Confirmed lineups for the 2026-27 LaLiga match",
-      "Cristiano Ronaldo’s sister reveals who decided it was time to leave Portugal and how Al-Nassr star really felt about international retirement",
-      "Cristiano Ronaldo backed to go beyond 1,000-goal milestone as sister reveals how he is really feeling",
-      "How to watch Chivas vs Cruz Azul match in the USA: Live stream and TV for 2026 Liga MX Apertura",
-      "Crystal Palace vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "Both clubs have reportedly reached an agreement over a change to the original schedule, potentially affecting supporters planning to attend or watch the match.",
-      "The teenager has already taken steps towards the senior squad at Al-Nassr, while reports of a potential professional contract have added to speculation about a possible father-and-son partnership.",
-      "The Manchester City arrival has added his name to the club's record books after producing a memorable moment during a commanding victory over Osasuna.",
-      "The Portuguese superstar delivered another decisive performance in Riyadh, playing a key role in a comeback that kept his team firmly involved in the title race while adding another milestone to his remarkable career.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -650,37 +581,7 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS",
-      "Cristiano Ronaldo’s Al-Nassr secures Saudi Pro League fixture change ahead of Al-Fayha clash with one final hurdle remaining",
-      "Cristiano Ronaldo’s son could share pitch with his father at Al-Nassr, but family friend suggests one thing comes first",
-      "Cristiano Ronaldo’s eight-year Real Madrid record ends as Bernardo Silva makes La Liga history",
-      "Cristiano Ronaldo has new reason to celebrate after ending Al-Nassr drought that lasted since February 2026",
-      "Is Christian Pulisic playing today? Confirmed lineups for Napoli vs AC Milan in 2026-27 Serie A match",
-      "Real Madrid vs Osasuna: Confirmed lineups for the 2026-27 LaLiga match",
-      "Cristiano Ronaldo’s sister reveals who decided it was time to leave Portugal and how Al-Nassr star really felt about international retirement",
-      "Cristiano Ronaldo backed to go beyond 1,000-goal milestone as sister reveals how he is really feeling",
-      "How to watch Chivas vs Cruz Azul match in the USA: Live stream and TV for 2026 Liga MX Apertura",
-      "Crystal Palace vs Manchester United: Confirmed lineups for the 2026-27 Premier League match",
-      "STREAMING OFFERS",
-      "Includes: 80+ Sports Channels Available",
-      "Includes: La Liga",
-      "Includes: Champions League & Serie A",
-      "Includes: Premier League",
-      "Includes: every MLS game and Leagues Cup",
-      "EDITORS’ PICKS",
-      "Both clubs have reportedly reached an agreement over a change to the original schedule, potentially affecting supporters planning to attend or watch the match.",
-      "The teenager has already taken steps towards the senior squad at Al-Nassr, while reports of a potential professional contract have added to speculation about a possible father-and-son partnership.",
-      "The Manchester City arrival has added his name to the club's record books after producing a memorable moment during a commanding victory over Osasuna.",
-      "The Portuguese superstar delivered another decisive performance in Riyadh, playing a key role in a comeback that kept his team firmly involved in the title race while adding another milestone to his remarkable career.",
-      "About World Soccer Talk",
-      "Meet the Team",
-      "Privacy",
-      "Terms & Conditions",
-      "Editorial Policy",
-      "Ad Choices",
-      "Contact Us",
-      "World Soccer Talk © 2025. Made in Florida.",
-      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -1315,48 +1216,48 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-14T00:00:00.000Z",
-     "stop": "2026-12-14T01:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "start": "2026-12-15T05:30:00.000Z",
+     "stop": "2026-12-15T06:00:00.000Z",
+     "title": "MASL Monday",
+     "episode": "MASL Monday",
+     "desc": "A weekly look at all the indoor soccer action in the Major Arena Soccer League, with a little irreverence along the way.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-14T01:00:00.000Z",
-     "stop": "2026-12-14T03:30:00.000Z",
-     "title": "MASL Soccer",
-     "episode": "San Diego Sockers at Empire Strykers",
-     "desc": "From Toyota Arena in Ontario, Calif.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-14T03:30:00.000Z",
-     "stop": "2026-12-14T03:45:00.000Z",
+     "start": "2026-12-15T06:00:00.000Z",
+     "stop": "2026-12-15T07:00:00.000Z",
      "title": "90 in 60",
-     "episode": "UEFA Champions League - Barcelona vs. Man. City",
-     "desc": "Best of the football match in 60 minutes.",
+     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
+     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
      "competition": "90 in 60",
-     "home": "UEFA Champions League - Barcelona",
-     "away": "Man. City"
+     "home": "EFL Carabao Cup -- Liverpool",
+     "away": "Chelsea"
     },
     {
-     "start": "2026-12-14T03:45:00.000Z",
-     "stop": "2026-12-14T04:00:00.000Z",
+     "start": "2026-12-15T07:00:00.000Z",
+     "stop": "2026-12-15T08:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-15T08:00:00.000Z",
+     "stop": "2026-12-15T09:00:00.000Z",
      "title": "90 in 60",
-     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
-     "desc": "Best of the football match in 60 minutes.",
+     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
+     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
      "competition": "90 in 60",
-     "home": "UEFA Champions League: Arsenal",
-     "away": "Real Madrid"
+     "home": "EFL Carabao Cup -- Liverpool",
+     "away": "Chelsea"
     },
     {
-     "start": "2026-12-14T04:00:00.000Z",
-     "stop": "2026-12-14T05:00:00.000Z",
+     "start": "2026-12-15T09:00:00.000Z",
+     "stop": "2026-12-15T10:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1365,8 +1266,18 @@
      "away": null
     },
     {
-     "start": "2026-12-14T05:00:00.000Z",
-     "stop": "2026-12-14T06:00:00.000Z",
+     "start": "2026-12-15T10:00:00.000Z",
+     "stop": "2026-12-15T11:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
+     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
+     "competition": "90 in 60",
+     "home": "EFL Carabao Cup -- Liverpool",
+     "away": "Chelsea"
+    },
+    {
+     "start": "2026-12-15T11:00:00.000Z",
+     "stop": "2026-12-15T12:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1375,18 +1286,8 @@
      "away": null
     },
     {
-     "start": "2026-12-14T06:00:00.000Z",
-     "stop": "2026-12-14T07:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-14T07:00:00.000Z",
-     "stop": "2026-12-14T08:00:00.000Z",
+     "start": "2026-12-15T12:00:00.000Z",
+     "stop": "2026-12-15T13:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1395,58 +1296,28 @@
      "away": null
     },
     {
-     "start": "2026-12-14T08:00:00.000Z",
-     "stop": "2026-12-14T09:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "start": "2026-12-15T13:00:00.000Z",
+     "stop": "2026-12-15T15:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-14T09:00:00.000Z",
-     "stop": "2026-12-14T10:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-15T15:00:00.000Z",
+     "stop": "2026-12-15T17:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-14T10:00:00.000Z",
-     "stop": "2026-12-14T11:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-14T11:00:00.000Z",
-     "stop": "2026-12-14T12:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-14T12:00:00.000Z",
-     "stop": "2026-12-14T13:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-14T13:00:00.000Z",
-     "stop": "2026-12-14T15:00:00.000Z",
+     "start": "2026-12-15T17:00:00.000Z",
+     "stop": "2026-12-15T19:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
