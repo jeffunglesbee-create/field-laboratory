@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d8696b4` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
+| `d8696b4` | 2026-12-15 | [gio-brief-mutation-after-2026-12-15.json](gio-brief-mutation-after-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
+| `d8696b4` | 2026-12-15 | [gio-check-brieftype-mutation-after-2026-12-15.json](gio-check-brieftype-mutation-after-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
+| `d8696b4` | 2026-12-15 | [gio-check-brieftype-mutation-before-2026-12-15.json](gio-check-brieftype-mutation-before-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
+| `b44b99a` | 2026-12-15 | [v2-gio-401910098-20261215T102625Z.json](v2-gio-401910098-20261215T102625Z.json) | probe: GET /v2/gio body and what it served from the deployed relay, run 49518478301 |
+| `b44b99a` | 2026-12-15 | [v2-gio-401910098-20261215T102625Z.txt](v2-gio-401910098-20261215T102625Z.txt) | probe: GET /v2/gio body and what it served from the deployed relay, run 49518478301 |
+| `642a36f` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | probe: workflow that captures the deployed GET /v2/gio for one game |
+| `40c8695` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `72d9a8f` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49512116293 |
 | `265f35c` | 2026-12-15 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-15 [skip ci] |
 | `265f35c` | 2026-12-15 | [sport-vocabulary-2026-12-15T09-56-09-221Z.json](sport-vocabulary-2026-12-15T09-56-09-221Z.json) | drift-sentinel: ok on 2026-12-15 [skip ci] |
