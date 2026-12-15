@@ -5756,7 +5756,7 @@ const MUTATIONS = [
     id: "shard-wait-default-shorter-than-the-cap",
     file: "scripts/mutation-await.mjs",
     claim: "the gate's wait for the shards outlasts the longest a shard job may run",
-    find: "export const DEFAULT_ATTEMPTS = 200",
+    find: "export const DEFAULT_ATTEMPTS = 300",
     replace: "export const DEFAULT_ATTEMPTS = 80",
     expect: "node scripts/sharded-row-check.mjs --self-test",
   },
