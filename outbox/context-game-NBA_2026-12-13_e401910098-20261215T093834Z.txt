@@ -1,0 +1,10 @@
+GET /context/game/NBA_2026-12-13_e401910098 at 20261215T093834Z: HTTP 200, 11285 bytes
+body keys:    ok, id, resolved, id_form, game, archive, series, enrichment, bracketDelta
+resolved:     true   id_form: resolved
+archive keys: gameBriefs, slateBrief, priorBrief
+  archive.gameBriefs: array of 5; first item keys: id, brief_type, brief_text, quality_score, source, model, word_count, created_at
+  archive.slateBrief: null
+  archive.priorBrief: null
+has archive.briefs:     false
+has archive.gameBriefs: true
+game.note:    null
