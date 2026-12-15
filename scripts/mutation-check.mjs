@@ -20623,7 +20623,7 @@ const MUTATIONS = [
     id: 'expectation-timeout-reads-as-caught',
     file: 'scripts/mutation-check.mjs',
     claim: "an expectation that was ended at its limit is not a caught mutation: the run stops and names it, instead of printing a verdict",
-    find: "if (!passed && Date.now() - t0 >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(",
+    find: "if (!passed && lap() >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(",
     replace: "if (false) fatal(",
     expect: 'node scripts/mutation-check.mjs --self-test',
   },
@@ -23880,11 +23880,11 @@ const fatal = msg => {
  */
 const expectation = async m => {
   const limitS = expectLimitS()
-  const t0 = Date.now()
+  const lap = stopwatch()
   const passed = run(limited(expectOf(m), limitS))
   // Ended by the limit: `timeout` exits 124 (its TERM was enough) or 137 (the KILL after 5 s was needed) and the command ran for the whole limit. Told apart from a kill from outside by the time it ran, and
   // checked BEFORE the signal rule, which would read 137 as "ended by status 137" and say nothing of why.
-  if (!passed && Date.now() - t0 >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(`[${m.id}] its expectation timed out after ${limitS} s: a command that never ends has given no answer, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
+  if (!passed && lap() >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(`[${m.id}] its expectation timed out after ${limitS} s: a command that never ends has given no answer, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
   if (lastSignal) fatal(`[${m.id}] its expectation was ended by ${lastSignal}: a command that is killed has not failed, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
   // A browser that was there for the baseline and is not here is not a catch: the check never ran. Stopping is the only honest answer (the baseline lists what needs none).
   if (lastMissingBrowser) fatal(`[${m.id}] its expectation needed a browser and found none, but its baseline ran without one: a check that could not start has not failed, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)

@@ -1,5 +1,7 @@
 # CC-Session 2026-12-15: residual A4, an expectation that never ends
 
+> **Defect in this change, found 2026-12-15 by the bisect run 49469228686 (chunks 4, 5, 6 failed their baseline on it).** `81a3a82d` read the clock twice in `scripts/mutation-check.mjs` (`const t0 = Date.now()` and `Date.now() - t0`). That file is scanned by `scripts/row-confidence.mjs`, which requires every clock read in it to be a capital-named capture, and says so in `scripts/mutation-lib.mjs` above `stopwatch` ("Here and not in mutation-check.mjs"). `node scripts/row-confidence.mjs --self-test` read 30/30 before and 29/30 after ("the harness reads the clock 4x and captures it 2x"), `guards` on `81a3a82d` was red, and every mutation whose expectation runs that self-test failed the unmutated baseline on a runner. I ran 7 other checks on that commit and did not run this one (Rule 71, read before write: the comment was in the file I imported `stopwatch` from). Fixed by taking the elapsed time from `stopwatch()`, as the other timings in the harness do; the table entry `expectation-timeout-reads-as-caught` follows (its `find` holds the line). `row-confidence --self-test` 30/30, `--self-test` of the harness 225/225, that entry CAUGHT.
+
 Owner order, this session: "fix a4". Continues `docs/CC-CMD-2026-11-06-gate-residuals-remaining.md` row A4 (BUILD-ON-A: no new CC-CMD) and `outbox/cc-session-2026-12-15-shard-cap.md`.
 
 ## What the last run refuted (Rule 100, stated plainly)
