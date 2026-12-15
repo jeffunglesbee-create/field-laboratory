@@ -49,3 +49,10 @@ Which ROW it came from is NOT established: the served text is stored under both 
 
 `field-relay-nba` deploy run 49519220661 (head `135c502`) is the gate. Done when `gh api -X POST .../v2-gio-capture.yml/dispatches -f ref=main` produces an `outbox/v2-gio-401910098-*.txt` whose last lines read
 `check-gio-live PASS` and `TWO ROUTES AGREE ON THE BRIEF: true`, with `context.briefType` `game_brief` and the 510-character brief. NOT yet run: the deploy had not finished when this section was written.
+
+**MET, 2026-12-15 11:07Z.** Deploy 49519220661 finished `success` (197 of 197 steps). Run 49525786640 wrote `outbox/v2-gio-401910098-20261215T110713Z.{json,txt,context.json}`: HTTP 200, 1996 bytes, `context.brief` 510 characters, `context.briefType` `"game_brief"`, sources all `ok`,
+`check-gio-live PASS`, `/context/game` `gameBriefs[0]` 510 characters of the same type, `TWO ROUTES AGREE ON THE BRIEF: true`. (Before: 409 characters, no `briefType`, `v2-gio-401910098-20261215T102625Z.txt`.)
+
+**The consumer, built and read live the same day.** `jubilant-bassoon` `prototype.html` `renderPortalGio` now renders the served object (the client's own assembly, with the same `archive.briefs` and `note` defects this laboratory's assembler had, is gone). Its `prototype-gio-check` run 49528694106 (`live` job) opened the page against the deployed route for event 401910098:
+the block showed `Brief · game brief`, the 510-character brief, `Barclays Center (Brooklyn, NY) · Indoor`, `Series: BOS leads series 2-0`, `Listed Injuries: 6` and `GIO v1 · slate: ok · context: ok · summary: ok` (8 of 8 rows; `outbox/prototype-gio-live-401910098-20261215T112424Z.txt` there; record `outbox/cc-session-2026-12-15-prototype-gio-from-relay.md` there).
+Still open, and the owner's call: the block on the live SITE (`prototype.html` ships only by a `deploy-gate.yml` dispatch there).
