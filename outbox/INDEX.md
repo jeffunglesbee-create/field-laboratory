@@ -12,6 +12,17 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4f699da` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T094714Z.json](gio-live-2026-12-13-401910098-20261215T094714Z.json) | probe: field.gio.v1 assembled from the deployed relay, run 49511378358 |
+| `4f699da` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T094714Z.txt](gio-live-2026-12-13-401910098-20261215T094714Z.txt) | probe: field.gio.v1 assembled from the deployed relay, run 49511378358 |
+| `181ec14` | 2026-12-15 | [cc-session-2026-12-15-gio-context-shape.md](cc-session-2026-12-15-gio-context-shape.md) | fix: gio-lib read archive.briefs, a key /context/game does not serve; 35 mutation entries and a 16-scenario self-test |
+| `181ec14` | 2026-12-15 | [cc-session-2026-12-15-gio-lib-mutations.md](cc-session-2026-12-15-gio-lib-mutations.md) | fix: gio-lib read archive.briefs, a key /context/game does not serve; 35 mutation entries and a 16-scenario self-test |
+| `181ec14` | 2026-12-15 | [gio-mutation-after-2026-12-15.json](gio-mutation-after-2026-12-15.json) | fix: gio-lib read archive.briefs, a key /context/game does not serve; 35 mutation entries and a 16-scenario self-test |
+| `181ec14` | 2026-12-15 | [gio-mutation-before-2026-12-15.json](gio-mutation-before-2026-12-15.json) | fix: gio-lib read archive.briefs, a key /context/game does not serve; 35 mutation entries and a 16-scenario self-test |
+| `46a2fae` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49509541882 |
+| `f0bd2c0` | 2026-12-15 | [context-game-NBA_2026-12-13_e401910098-20261215T093834Z.json](context-game-NBA_2026-12-13_e401910098-20261215T093834Z.json) | probe: GET /context/game body and shape from the deployed relay, run 49509817319 |
+| `f0bd2c0` | 2026-12-15 | [context-game-NBA_2026-12-13_e401910098-20261215T093834Z.txt](context-game-NBA_2026-12-13_e401910098-20261215T093834Z.txt) | probe: GET /context/game body and shape from the deployed relay, run 49509817319 |
+| `a1334be` | 2026-12-15 | [cc-session-2026-12-15-gio-context-shape.md](cc-session-2026-12-15-gio-context-shape.md) | probe: workflow that captures the deployed /context/game body and its archive keys |
+| `e745090` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `0a5ca7c` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49506366047 |
 | `ecfde9e` | 2026-12-15 | [cc-session-2026-12-15-history-row-hermetic.md](cc-session-2026-12-15-history-row-hermetic.md) | ci: lower the shard cap and the gate's wait together to 90 minutes, from 150, on two agreeing sixteen-shard runs (530/530) |
 | `ecfde9e` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: lower the shard cap and the gate's wait together to 90 minutes, from 150, on two agreeing sixteen-shard runs (530/530) |
