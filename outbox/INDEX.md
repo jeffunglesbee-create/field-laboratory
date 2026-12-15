@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
+| `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-cap.md](cc-session-2026-12-15-shard-cap.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
+| `81a3a82` | 2026-12-15 | [cc-session-2026-12-15-a4-expectation-limit.md](cc-session-2026-12-15-a4-expectation-limit.md) | ci: end an expectation that never ends at its limit and name the mutation (residual A4), and print a start line per mutation |
 | `8470f1d` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49461099275 |
 | `f5955b4` | 2026-12-15 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-15T02:40 [skip ci] |
 | `51fa740` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
