@@ -1,0 +1,4205 @@
+{
+ "schema": "field.gio-breadth-sweep.v1",
+ "measuredAt": "2026-12-15T18:08:52.045Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "etDate": "2026-12-15",
+ "summary": {
+  "total": 93,
+  "asked": 29,
+  "pass": 29,
+  "fail": 0,
+  "none": 64,
+  "noSlate": 0,
+  "ctx": {
+   "ok": 22,
+   "not_archived": 7,
+   "unavailable": 0
+  },
+  "sum": {
+   "ok": 27,
+   "unavailable": 2
+  },
+  "line": "checked 29 of 93 cells (31 sports x 3 states): 29 PASS, 0 FAIL, 64 had no game in the window, 0 not measurable (the sport's slate did not answer)"
+ },
+ "rows": [
+  {
+   "slug": "nba",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401910115",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401910115",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_live",
+      "briefChars": 464,
+      "injuries": 7,
+      "archiveId": "NBA_2026-12-15_e401910115"
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "401910104",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401910104",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "night_owl",
+      "briefChars": 897,
+      "injuries": 5,
+      "archiveId": "NBA_2026-12-14_e401910104"
+     }
+    }
+   }
+  },
+  {
+   "slug": "nhl",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "nhl:2026020536",
+     "eventFrom": "id",
+     "gameId": "nhl:2026020536",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "unavailable"
+      },
+      "venueName": true,
+      "venueCity": false,
+      "indoor": null,
+      "market": false,
+      "leaders": 0,
+      "streams": 0,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "nhl:2026020531",
+     "eventFrom": "id",
+     "gameId": "nhl:2026020531",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "unavailable"
+      },
+      "venueName": true,
+      "venueCity": false,
+      "indoor": null,
+      "market": false,
+      "leaders": 0,
+      "streams": 0,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    }
+   }
+  },
+  {
+   "slug": "mlb",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "wnba",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "epl",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "401879205",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401879205",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 2,
+      "briefType": "game_recap",
+      "briefChars": 413,
+      "injuries": null,
+      "archiveId": "EPL_2026-12-14_e401879205"
+     }
+    }
+   }
+  },
+  {
+   "slug": "mls",
+   "slateCalls": 6,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-12",
+     "event": "401938766",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401938766",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "night_owl",
+      "briefChars": 672,
+      "injuries": null,
+      "archiveId": "MLS_2026-12-12_e401938766"
+     }
+    }
+   }
+  },
+  {
+   "slug": "ucl",
+   "slateCalls": 9,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-09",
+     "event": "401915283",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401915283",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_recap",
+      "briefChars": 306,
+      "injuries": null,
+      "archiveId": "UEFA Champions League_2026-12-09_e401915283"
+     }
+    }
+   }
+  },
+  {
+   "slug": "europa",
+   "slateCalls": 8,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-10",
+     "event": "401915511",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401915511",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "night_owl",
+      "briefChars": 688,
+      "injuries": null,
+      "archiveId": "UEFA Europa League_2026-12-10_e401915511"
+     }
+    }
+   }
+  },
+  {
+   "slug": "conference",
+   "slateCalls": 8,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-17",
+     "event": "401915731",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401915731",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-10",
+     "event": "401915737",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401915737",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "night_owl",
+      "briefChars": 651,
+      "injuries": null,
+      "archiveId": "UEFA Europa Conference League_2026-12-10_e401915737"
+     }
+    }
+   }
+  },
+  {
+   "slug": "uclqual",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "europaqual",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "conferencequal",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "eflchamp",
+   "slateCalls": 5,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-13",
+     "event": "401880096",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401880096",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_recap",
+      "briefChars": 363,
+      "injuries": null,
+      "archiveId": "EFL Championship_2026-12-13_e401880096"
+     }
+    }
+   }
+  },
+  {
+   "slug": "eflone",
+   "slateCalls": 6,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401880825",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401880825",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "game_live",
+      "briefChars": 237,
+      "injuries": null,
+      "archiveId": "EFL League One_2026-12-15_e401880825"
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-12",
+     "event": "401880705",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401880705",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "night_owl",
+      "briefChars": 542,
+      "injuries": null,
+      "archiveId": "EFL League One_2026-12-12_e401880705"
+     }
+    }
+   }
+  },
+  {
+   "slug": "efltwo",
+   "slateCalls": 6,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401881345",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401881345",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "game_live",
+      "briefChars": 369,
+      "injuries": null,
+      "archiveId": "EFL League Two_2026-12-15_e401881345"
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-12",
+     "event": "401881225",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401881225",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "night_owl",
+      "briefChars": 663,
+      "injuries": null,
+      "archiveId": "EFL League Two_2026-12-12_e401881225"
+     }
+    }
+   }
+  },
+  {
+   "slug": "eflcup",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401932185",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401932185",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_live",
+      "briefChars": 324,
+      "injuries": null,
+      "archiveId": "EFL Cup_2026-12-15_e401932185"
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "efltrophy",
+   "slateCalls": 9,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-09",
+     "event": "401936579",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401936579",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 0,
+      "briefType": "game_recap",
+      "briefChars": 305,
+      "injuries": null,
+      "archiveId": "EFL Trophy_2026-12-09_e401936579"
+     }
+    }
+   }
+  },
+  {
+   "slug": "facup",
+   "slateCalls": 11,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-07",
+     "event": "401933801",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401933801",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_recap",
+      "briefChars": 292,
+      "injuries": null,
+      "archiveId": "FA Cup_2026-12-07_e401933801"
+     }
+    }
+   }
+  },
+  {
+   "slug": "laliga",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "401882772",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401882772",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 2,
+      "briefType": "game_recap",
+      "briefChars": 426,
+      "injuries": null,
+      "archiveId": "La Liga_2026-12-14_e401882772"
+     }
+    }
+   }
+  },
+  {
+   "slug": "seriea",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "401875032",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401875032",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "night_owl",
+      "briefChars": 548,
+      "injuries": null,
+      "archiveId": "Serie A_2026-12-14_e401875032"
+     }
+    }
+   }
+  },
+  {
+   "slug": "bundesliga",
+   "slateCalls": 5,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-13",
+     "event": "401884706",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401884706",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_recap",
+      "briefChars": 234,
+      "injuries": null,
+      "archiveId": "Bundesliga_2026-12-13_e401884706"
+     }
+    }
+   }
+  },
+  {
+   "slug": "ligue1",
+   "slateCalls": 5,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-13",
+     "event": "401876372",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401876372",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": null,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "game_recap",
+      "briefChars": 505,
+      "injuries": null,
+      "archiveId": "Ligue 1_2026-12-13_e401876372"
+     }
+    }
+   }
+  },
+  {
+   "slug": "wc26",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "pga",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "afl",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "aflw",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "atp",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "wta",
+   "slateCalls": 13,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "NONE"
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "NONE"
+    }
+   }
+  },
+  {
+   "slug": "nfl",
+   "slateCalls": 4,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-17",
+     "event": "401873124",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401873124",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": 10,
+      "archiveId": null
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-14",
+     "event": "401873123",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401873123",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": false,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "night_owl",
+      "briefChars": 841,
+      "injuries": 10,
+      "archiveId": "NFL_2026-12-14_e401873123"
+     }
+    }
+   }
+  },
+  {
+   "slug": "cfb",
+   "slateCalls": 6,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401874403",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401874403",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": true,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": "pre_game",
+      "briefChars": 570,
+      "injuries": null,
+      "archiveId": "CFB_2026-12-15_e401874403"
+     }
+    },
+    "live": {
+     "verdict": "NONE"
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-12",
+     "event": "401874421",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401874421",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "ok",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": true,
+      "leaders": 6,
+      "streams": 2,
+      "briefType": "game_brief",
+      "briefChars": 561,
+      "injuries": null,
+      "archiveId": "CFB_2026-12-12_e401874421"
+     }
+    }
+   }
+  },
+  {
+   "slug": "cbb",
+   "slateCalls": 1,
+   "slateErrors": [],
+   "slateDown": false,
+   "otherStates": [],
+   "cells": {
+    "pre": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401926121",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401926121",
+     "slateState": "pre",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": false,
+      "leaders": 3,
+      "streams": 1,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    },
+    "live": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401929361",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401929361",
+     "slateState": "live",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": false,
+      "leaders": 6,
+      "streams": 1,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    },
+    "final": {
+     "verdict": "PASS",
+     "date": "2026-12-15",
+     "event": "401919854",
+     "eventFrom": "espnEventId",
+     "gameId": "espn:401919854",
+     "slateState": "final",
+     "httpStatus": 200,
+     "fails": [],
+     "richness": {
+      "sources": {
+       "slate": "ok",
+       "context": "not_archived",
+       "summary": "ok"
+      },
+      "venueName": true,
+      "venueCity": true,
+      "indoor": true,
+      "market": false,
+      "leaders": 6,
+      "streams": 2,
+      "briefType": null,
+      "briefChars": 0,
+      "injuries": null,
+      "archiveId": null
+     }
+    }
+   }
+  }
+ ],
+ "bodies": {
+  "nba|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401910115",
+   "archiveId": "NBA_2026-12-15_e401910115",
+   "espnEventId": "401910115",
+   "sport": "nba",
+   "league": "NBA",
+   "state": "pre",
+   "start": "2026-12-16T01:00Z",
+   "venue": {
+    "name": "Rocket Arena",
+    "city": "Cleveland",
+    "state": "OH",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "NBC",
+      "market": "National",
+      "type": "TV"
+     }
+    ],
+    "hasOta": true
+   },
+   "competitors": {
+    "away": {
+     "name": "San Antonio Spurs",
+     "abbr": "SA",
+     "score": 0,
+     "linescores": []
+    },
+    "home": {
+     "name": "Cleveland Cavaliers",
+     "abbr": "CLE",
+     "score": 0,
+     "linescores": []
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "SA -5.5",
+    "overUnder": 224.5,
+    "moneyline": {
+     "away": -210,
+     "home": 175
+    },
+    "impliedWinProb": {
+     "away": 0.651,
+     "home": 0.349,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "pointsPerGame",
+     "player": "Donovan Mitchell",
+     "teamAbbr": "CLE",
+     "displayValue": "25.6"
+    },
+    {
+     "category": "assistsPerGame",
+     "player": "James Harden",
+     "teamAbbr": "CLE",
+     "displayValue": "6.3"
+    },
+    {
+     "category": "reboundsPerGame",
+     "player": "Jarrett Allen",
+     "teamAbbr": "CLE",
+     "displayValue": "8.3"
+    },
+    {
+     "category": "pointsPerGame",
+     "player": "Victor Wembanyama",
+     "teamAbbr": "SA",
+     "displayValue": "32.2"
+    },
+    {
+     "category": "assistsPerGame",
+     "player": "Stephon Castle",
+     "teamAbbr": "SA",
+     "displayValue": "6.4"
+    },
+    {
+     "category": "reboundsPerGame",
+     "player": "Victor Wembanyama",
+     "teamAbbr": "SA",
+     "displayValue": "12.4"
+    }
+   ],
+   "context": {
+    "brief": "SPURS @ CAVALIERS\nScheduled · NBC · Rocket Mortgage FieldHouse\n\nVictor Wembanyama's 32.2 PPG this season leads San Antonio into Cleveland as a 4.5-point road favorite despite the Spurs' 10-2 road record facing the Cavaliers' 7-7 home mark. Donovan Mitchell counters at 25.6 PPG this season for a Cavaliers team 10-15 overall, needing to tighten rotations against a Spurs offense built around Wembanyama's two-way dominance and Stephon Castle's 6.4 APG this season.",
+    "briefType": "game_live",
+    "injuriesCount": {
+     "away": 5,
+     "home": 2
+    },
+    "seasonSeriesSummary": "Series starts 12/15"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:04.701Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "nba|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401910104",
+   "archiveId": "NBA_2026-12-14_e401910104",
+   "espnEventId": "401910104",
+   "sport": "nba",
+   "league": "NBA",
+   "state": "final",
+   "start": "2026-12-15T00:00Z",
+   "venue": {
+    "name": "Spectrum Center",
+    "city": "Charlotte",
+    "state": "NC",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Toronto Raptors",
+     "abbr": "TOR",
+     "score": 99,
+     "linescores": [
+      28,
+      21,
+      29,
+      21
+     ]
+    },
+    "home": {
+     "name": "Charlotte Hornets",
+     "abbr": "CHA",
+     "score": 110,
+     "linescores": [
+      23,
+      30,
+      29,
+      28
+     ]
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "CHA -1.5",
+    "overUnder": 211.5,
+    "moneyline": {
+     "away": -105,
+     "home": -113
+    },
+    "impliedWinProb": {
+     "away": 0.491,
+     "home": 0.509,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "points",
+     "player": "Brandon Miller",
+     "teamAbbr": "CHA",
+     "displayValue": "23"
+    },
+    {
+     "category": "assists",
+     "player": "Coby White",
+     "teamAbbr": "CHA",
+     "displayValue": "6"
+    },
+    {
+     "category": "rebounds",
+     "player": "Moussa Diabate",
+     "teamAbbr": "CHA",
+     "displayValue": "16"
+    },
+    {
+     "category": "points",
+     "player": "Scottie Barnes",
+     "teamAbbr": "TOR",
+     "displayValue": "29"
+    },
+    {
+     "category": "assists",
+     "player": "Scottie Barnes",
+     "teamAbbr": "TOR",
+     "displayValue": "6"
+    },
+    {
+     "category": "rebounds",
+     "player": "Jamison Battle",
+     "teamAbbr": "TOR",
+     "displayValue": "11"
+    }
+   ],
+   "context": {
+    "brief": "Charlotte's 110-99 victory over Toronto hinged on the 11-point margin that the Hornets built and protected from the final minutes onward. The Raptors never closed within 3 points in regulation, unable to manufacture a one-possession game despite trailing by 11 at the finish. Charlotte's depth and ball movement—evidenced by the final margin expanding from early deficit stages—overwhelmed Toronto's offensive rhythm across 48 minutes. The 99-point output by the Raptors reflected a team that could not sustain field goal percentage efficiency or three-point shooting volume when the game tightened. With neither squad reaching triple digits until the final stretch, Charlotte's ability to maintain an 11-point spread through the closing sequence proved decisive in a defensive grind where rebounds determined possession chains and second chances never materialized for Toronto's comeback attempt.",
+    "briefType": "night_owl",
+    "injuriesCount": {
+     "away": 4,
+     "home": 1
+    },
+    "seasonSeriesSummary": "Series tied 1-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:05.371Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "nhl|pre": {
+   "schema": "field.gio.v1",
+   "id": "nhl:2026020536",
+   "archiveId": null,
+   "espnEventId": null,
+   "sport": "nhl",
+   "league": "NHL",
+   "state": "pre",
+   "start": "2026-12-16T00:00:00Z",
+   "venue": {
+    "name": "TD Garden",
+    "city": null,
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Florida Panthers",
+     "abbr": "FLA",
+     "score": null,
+     "linescores": null
+    },
+    "home": {
+     "name": "Boston Bruins",
+     "abbr": "BOS",
+     "score": null,
+     "linescores": null
+    }
+   },
+   "market": null,
+   "leaders": [],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:06.028Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "unavailable"
+    }
+   }
+  },
+  "nhl|final": {
+   "schema": "field.gio.v1",
+   "id": "nhl:2026020531",
+   "archiveId": null,
+   "espnEventId": null,
+   "sport": "nhl",
+   "league": "NHL",
+   "state": "final",
+   "start": "2026-12-14T19:00:00Z",
+   "venue": {
+    "name": "Canadian Tire Centre",
+    "city": null,
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Buffalo Sabres",
+     "abbr": "BUF",
+     "score": 4,
+     "linescores": null
+    },
+    "home": {
+     "name": "Ottawa Senators",
+     "abbr": "OTT",
+     "score": 3,
+     "linescores": null
+    }
+   },
+   "market": null,
+   "leaders": [],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:06.203Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "unavailable"
+    }
+   }
+  },
+  "epl|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401879205",
+   "archiveId": "EPL_2026-12-14_e401879205",
+   "espnEventId": "401879205",
+   "sport": "epl",
+   "league": "EPL",
+   "state": "final",
+   "start": "2026-12-14T20:00Z",
+   "venue": {
+    "name": "The MKM Stadium",
+    "city": "Hull",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "USA Net",
+      "market": "National",
+      "type": "TV"
+     },
+     {
+      "label": "Universo",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Tottenham Hotspur",
+     "abbr": "TOT",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Hull City",
+     "abbr": "HUL",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "TOT -130",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": -130,
+     "home": 380
+    },
+    "impliedWinProb": {
+     "away": 0.54,
+     "home": 0.199,
+     "draw": 0.262
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Oliver McBurnie",
+     "teamAbbr": "HUL",
+     "displayValue": "4"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Semi Ajayi",
+     "teamAbbr": "HUL",
+     "displayValue": "14"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Nobel Mendy",
+     "teamAbbr": "HUL",
+     "displayValue": "20"
+    },
+    {
+     "category": "saves",
+     "player": "Konstantinos Tzolakis",
+     "teamAbbr": "HUL",
+     "displayValue": "5"
+    },
+    {
+     "category": "totalShots",
+     "player": "Pedro Porro",
+     "teamAbbr": "TOT",
+     "displayValue": "3"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Micky van de Ven",
+     "teamAbbr": "TOT",
+     "displayValue": "92"
+    }
+   ],
+   "context": {
+    "brief": "FIELD GAME BRIEF\nHull 2, Spurs 0 · Full Time · MKM Stadium\n\nAn own goal handed Spurs a 10th-minute lead, but Ollie McBurnie's 21st-minute penalty erased the advantage entirely. McBurnie's conversion flipped momentum at MKM Stadium, and Hull's defense held firm for a clean-sheet victory that improved the hosts to 7–6–3 this season while Spurs dropped to 5–6–5, unable to recover after surrendering the spot kick.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "TOT leads series 4-0-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:15.771Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "mls|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401938766",
+   "archiveId": "MLS_2026-12-12_e401938766",
+   "espnEventId": "401938766",
+   "sport": "mls",
+   "league": "MLS",
+   "state": "final",
+   "start": "2026-12-12T23:30Z",
+   "venue": {
+    "name": "Gillette Stadium",
+    "city": "Foxborough, Massachusetts",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Apple TV",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Charlotte FC",
+     "abbr": "CLT",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "New England Revolution",
+     "abbr": "NE",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "NE -110",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 260,
+     "home": -110
+    },
+    "impliedWinProb": {
+     "away": 0.258,
+     "home": 0.487,
+     "draw": 0.255
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Dor Turgeman",
+     "teamAbbr": "NE",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Carles Gil",
+     "teamAbbr": "NE",
+     "displayValue": "83"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Ethan Kohler",
+     "teamAbbr": "NE",
+     "displayValue": "16"
+    },
+    {
+     "category": "saves",
+     "player": "Matt Turner",
+     "teamAbbr": "NE",
+     "displayValue": "3"
+    },
+    {
+     "category": "totalShots",
+     "player": "Idan Toklomati",
+     "teamAbbr": "CLT",
+     "displayValue": "4"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Andrew Privett",
+     "teamAbbr": "CLT",
+     "displayValue": "50"
+    }
+   ],
+   "context": {
+    "brief": "New England's pressing defense shut down Charlotte's build from the back, forcing early turnovers that yielded two goals and a clean sheet. The Revolution controlled Charlotte's rhythm by applying pressure high up the pitch, preventing the visitors from establishing any sustained attacking sequence. Charlotte created few clear chances and could not break through New England's defensive shape. The 2-goal margin reflects New England's clinical finishing on limited opportunities against a Charlotte side that never threatened the goalkeeper consistently. New England's defensive organization and Charlotte's inability to find penetrative passing lanes decided the match.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "CLT leads series 3-2"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:18.138Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "ucl|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401915283",
+   "archiveId": "UEFA Champions League_2026-12-09_e401915283",
+   "espnEventId": "401915283",
+   "sport": "ucl",
+   "league": "UEFA Champions League",
+   "state": "final",
+   "start": "2026-12-09T17:45Z",
+   "venue": {
+    "name": "Estadio La Cartuja",
+    "city": "Sevilla",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Como",
+     "abbr": "COMO",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Real Betis",
+     "abbr": "BET",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "COMO +145",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 145,
+     "home": 180
+    },
+    "impliedWinProb": {
+     "away": 0.39,
+     "home": 0.341,
+     "draw": 0.269
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Facundo Bernal",
+     "teamAbbr": "BET",
+     "displayValue": "3"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Isco",
+     "teamAbbr": "BET",
+     "displayValue": "45"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Diego Llorente",
+     "teamAbbr": "BET",
+     "displayValue": "8"
+    },
+    {
+     "category": "saves",
+     "player": "Álvaro Valles",
+     "teamAbbr": "BET",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Trevoh Chalobah",
+     "teamAbbr": "COMO",
+     "displayValue": "3"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Lucas Da Cunha",
+     "teamAbbr": "COMO",
+     "displayValue": "80"
+    }
+   ],
+   "context": {
+    "brief": "Betis and Como finished in a 0-0 draw at Estadio La Cartuja, leaving both clubs with identical 4-1-1 records through six matches this season. Paramount+ broadcast the stalemate as neither side converted their chances to break the deadlock. Both teams remain locked at 4-1-1 through six matches this season.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:21.167Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "europa|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401915511",
+   "archiveId": "UEFA Europa League_2026-12-10_e401915511",
+   "espnEventId": "401915511",
+   "sport": "europa",
+   "league": "UEFA Europa League",
+   "state": "final",
+   "start": "2026-12-10T17:45Z",
+   "venue": {
+    "name": "Lotto Park",
+    "city": "Brussels",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "TSG Hoffenheim",
+     "abbr": "TSG",
+     "score": 4,
+     "linescores": null
+    },
+    "home": {
+     "name": "Anderlecht",
+     "abbr": "AND",
+     "score": 1,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "TSG +130",
+    "overUnder": 3.5,
+    "moneyline": {
+     "away": 130,
+     "home": 190
+    },
+    "impliedWinProb": {
+     "away": 0.417,
+     "home": 0.331,
+     "draw": 0.252
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Thelo Aasgaard",
+     "teamAbbr": "AND",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Mario Stroeykens",
+     "teamAbbr": "AND",
+     "displayValue": "57"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Giulian Biancone",
+     "teamAbbr": "AND",
+     "displayValue": "18"
+    },
+    {
+     "category": "saves",
+     "player": "Colin Coosemans",
+     "teamAbbr": "AND",
+     "displayValue": "11"
+    },
+    {
+     "category": "totalShots",
+     "player": "Fisnik Asllani",
+     "teamAbbr": "TSG",
+     "displayValue": "8"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Leon Avdullahu",
+     "teamAbbr": "TSG",
+     "displayValue": "65"
+    }
+   ],
+   "context": {
+    "brief": "TSG Hoffenheim secured a 4–1 victory against Anderlecht by exploiting high-pressing transitions that forced defensive errors. This 3-goal margin reflects a tactical shift where Hoffenheim utilized vertical passing lanes to bypass the Anderlecht midfield. While Anderlecht struggled to maintain structure, Hoffenheim converted their chances with efficiency to build the lead. The 4–1 final score highlights the disparity in tactical execution throughout the match. Hoffenheim maintained a disciplined defensive shape, preventing Anderlecht from finding rhythm. This result leaves Anderlecht searching for defensive consistency while Hoffenheim moves forward with a clear tactical identity.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "TSG leads series 1-0"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:24.169Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "conference|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401915731",
+   "archiveId": null,
+   "espnEventId": "401915731",
+   "sport": "conference",
+   "league": "UEFA Europa Conference League",
+   "state": "pre",
+   "start": "2026-12-17T20:00Z",
+   "venue": {
+    "name": "Johan Cruijff Arena",
+    "city": "Amsterdam",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Getafe",
+     "abbr": "GET",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Ajax Amsterdam",
+     "abbr": "AJA",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "AJA -215",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 550,
+     "home": -215
+    },
+    "impliedWinProb": {
+     "away": 0.147,
+     "home": 0.653,
+     "draw": 0.199
+    }
+   },
+   "leaders": [
+    {
+     "category": "goalsLeaders",
+     "player": "Tolu Arokodare",
+     "teamAbbr": "AJA",
+     "displayValue": "Matches: 4, Goals: 3"
+    },
+    {
+     "category": "assistsLeaders",
+     "player": "Abdellah Ouazane",
+     "teamAbbr": "AJA",
+     "displayValue": "Matches: 5, Assists: 2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Tolu Arokodare",
+     "teamAbbr": "AJA",
+     "displayValue": "15"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Youri Baas",
+     "teamAbbr": "AJA",
+     "displayValue": "342"
+    },
+    {
+     "category": "saves",
+     "player": "Marc-André ter Stegen",
+     "teamAbbr": "AJA",
+     "displayValue": "14"
+    },
+    {
+     "category": "goalsLeaders",
+     "player": "Ramón Terrats",
+     "teamAbbr": "GET",
+     "displayValue": "Matches: 5, Goals: 2"
+    }
+   ],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": "Series tied 1-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:26.923Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "ok"
+    }
+   }
+  },
+  "conference|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401915737",
+   "archiveId": "UEFA Europa Conference League_2026-12-10_e401915737",
+   "espnEventId": "401915737",
+   "sport": "conference",
+   "league": "UEFA Europa Conference League",
+   "state": "final",
+   "start": "2026-12-10T15:30Z",
+   "venue": {
+    "name": "Almaty Ortalyk Stadium",
+    "city": "Almaty",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Universitatea Craiova",
+     "abbr": "CRA",
+     "score": 3,
+     "linescores": null
+    },
+    "home": {
+     "name": "Kairat Almaty",
+     "abbr": "KAI",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "CRA +120",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 120,
+     "home": 245
+    },
+    "impliedWinProb": {
+     "away": 0.434,
+     "home": 0.277,
+     "draw": 0.289
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Marc Gual",
+     "teamAbbr": "KAI",
+     "displayValue": "7"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Damir Kasabulat",
+     "teamAbbr": "KAI",
+     "displayValue": "87"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Aleksandr Shirobokov",
+     "teamAbbr": "KAI",
+     "displayValue": "12"
+    },
+    {
+     "category": "totalShots",
+     "player": "Stefan Baiaram",
+     "teamAbbr": "CRA",
+     "displayValue": "2"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Oleksandr Romanchuk",
+     "teamAbbr": "CRA",
+     "displayValue": "41"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Nikola Stevanovic",
+     "teamAbbr": "CRA",
+     "displayValue": "15"
+    }
+   ],
+   "context": {
+    "brief": "Universitatea Craiova exploited high-pressing transitions to secure a 3-0 result against Kairat Almaty. The 3-goal margin reflects a tactical failure by Kairat Almaty to organize their defensive line against rapid counter-attacks. Universitatea Craiova maintained a clean sheet by limiting space in the central channels throughout the 90 minutes. This 3-0 victory highlights the efficiency of the visitors in converting opportunities into goals. Kairat Almaty struggled to recover shape after losing the ball, allowing Universitatea Craiova to dictate the flow of play. The 3-goal deficit forces Kairat Almaty to re-evaluate their defensive structure.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:27.467Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "eflchamp|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401880096",
+   "archiveId": "EFL Championship_2026-12-13_e401880096",
+   "espnEventId": "401880096",
+   "sport": "eflchamp",
+   "league": "EFL Championship",
+   "state": "final",
+   "start": "2026-12-13T14:00Z",
+   "venue": {
+    "name": "LNER Stadium",
+    "city": "Lincoln",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Norwich City",
+     "abbr": "NOR",
+     "score": 2,
+     "linescores": null
+    },
+    "home": {
+     "name": "Lincoln City",
+     "abbr": "LCN",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "NOR +125",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 125,
+     "home": 220
+    },
+    "impliedWinProb": {
+     "away": 0.426,
+     "home": 0.3,
+     "draw": 0.274
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Recco Hackett-Fairchild",
+     "teamAbbr": "LCN",
+     "displayValue": "3"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Andrei Coubis",
+     "teamAbbr": "LCN",
+     "displayValue": "29"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Andrei Coubis",
+     "teamAbbr": "LCN",
+     "displayValue": "13"
+    },
+    {
+     "category": "saves",
+     "player": "George Wickens",
+     "teamAbbr": "LCN",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Benjamin Chrisene",
+     "teamAbbr": "NOR",
+     "displayValue": "2"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Harry Darling",
+     "teamAbbr": "NOR",
+     "displayValue": "71"
+    }
+   ],
+   "context": {
+    "brief": "FIELD GAME BRIEF\nLincoln City 2–2 Norwich City | EFL Championship\n\nKvistgaarden and Hackett-Fairchild—each carrying 5 goals this season into their LNER Stadium meeting—both found the net within 10 minutes, with Norwich's Musaba equalizing late. Lincoln's 5-5-11 record and Norwich's 8-5-8 means neither side pulled clear this Championship afternoon on Paramount+.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:42.367Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "eflone|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401880825",
+   "archiveId": "EFL League One_2026-12-15_e401880825",
+   "espnEventId": "401880825",
+   "sport": "eflone",
+   "league": "EFL League One",
+   "state": "pre",
+   "start": "2026-12-15T19:45Z",
+   "venue": {
+    "name": "Oakwell",
+    "city": "Barnsley",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Milton Keynes Dons",
+     "abbr": "MKD",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Barnsley",
+     "abbr": "BAR",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "MKD +115",
+    "overUnder": 3.5,
+    "moneyline": {
+     "away": 115,
+     "home": 195
+    },
+    "impliedWinProb": {
+     "away": 0.437,
+     "home": 0.319,
+     "draw": 0.244
+    }
+   },
+   "leaders": [
+    {
+     "category": "goalsLeaders",
+     "player": "Cameron McGeehan",
+     "teamAbbr": "BAR",
+     "displayValue": "Matches: 17, Goals: 4"
+    },
+    {
+     "category": "assistsLeaders",
+     "player": "Reyes Cleary",
+     "teamAbbr": "BAR",
+     "displayValue": "Matches: 17, Assists: 4"
+    },
+    {
+     "category": "totalShots",
+     "player": "Cameron McGeehan",
+     "teamAbbr": "BAR",
+     "displayValue": "42"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Arley Kay",
+     "teamAbbr": "BAR",
+     "displayValue": "503"
+    },
+    {
+     "category": "saves",
+     "player": "Cieran Slicker",
+     "teamAbbr": "BAR",
+     "displayValue": "26"
+    },
+    {
+     "category": "goalsLeaders",
+     "player": "Aaron Collins",
+     "teamAbbr": "MKD",
+     "displayValue": "Matches: 17, Goals: 15"
+    }
+   ],
+   "context": {
+    "brief": "Aaron Collins leads MK Dons with 15 goals this season, but Barnsley's 2-5-11 record at Oakwell presents a defensive test—the hosts concede regularly despite Cameron McGeehan's 4-goal output this season. MK Dons enter at +115 on the line.",
+    "briefType": "game_live",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "Series tied 2-2-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:44.705Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "eflone|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401880705",
+   "archiveId": "EFL League One_2026-12-12_e401880705",
+   "espnEventId": "401880705",
+   "sport": "eflone",
+   "league": "EFL League One",
+   "state": "final",
+   "start": "2026-12-12T12:30Z",
+   "venue": {
+    "name": "Pirelli Stadium",
+    "city": "Burton-upon-Trent, Staffordshire",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Reading",
+     "abbr": "REA",
+     "score": 5,
+     "linescores": null
+    },
+    "home": {
+     "name": "Burton Albion",
+     "abbr": "BRT",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "REA -150",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": -150,
+     "home": 350
+    },
+    "impliedWinProb": {
+     "away": 0.569,
+     "home": 0.211,
+     "draw": 0.22
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Caylon Vickers",
+     "teamAbbr": "BRT",
+     "displayValue": "2"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Harvey Araujo",
+     "teamAbbr": "BRT",
+     "displayValue": "41"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Curtis Tilt",
+     "teamAbbr": "BRT",
+     "displayValue": "8"
+    },
+    {
+     "category": "saves",
+     "player": "Corey Addai",
+     "teamAbbr": "BRT",
+     "displayValue": "6"
+    },
+    {
+     "category": "totalShots",
+     "player": "Jack Marriott",
+     "teamAbbr": "REA",
+     "displayValue": "7"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Lewis Wing",
+     "teamAbbr": "REA",
+     "displayValue": "41"
+    }
+   ],
+   "context": {
+    "brief": "Reading's 3-goal margin over Burton Albion turns on a collapse in Burton's pressing structure after the opening phase. Reading's clinical finishing—five goals across the match—exploited space that Burton's defensive line left exposed once initial intensity dropped. Burton managed two goals but never threatened a clean sheet, allowing Reading to control the second half without pressing themselves into fatigue. The 5-2 scoreline reflects Reading's ability to shift from reactive defending to sustained attacks once Burton's shape fractured.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "REA leads series 3-2"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:45.185Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "efltwo|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401881345",
+   "archiveId": "EFL League Two_2026-12-15_e401881345",
+   "espnEventId": "401881345",
+   "sport": "efltwo",
+   "league": "EFL League Two",
+   "state": "pre",
+   "start": "2026-12-15T19:45Z",
+   "venue": {
+    "name": "JobServe Community Stadium",
+    "city": "Colchester",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Port Vale",
+     "abbr": "PTV",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Colchester United",
+     "abbr": "COL",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "PTV +120",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 120,
+     "home": 230
+    },
+    "impliedWinProb": {
+     "away": 0.43,
+     "home": 0.287,
+     "draw": 0.283
+    }
+   },
+   "leaders": [
+    {
+     "category": "goalsLeaders",
+     "player": "Harry Anderson",
+     "teamAbbr": "COL",
+     "displayValue": "Matches: 13, Goals: 4"
+    },
+    {
+     "category": "assistsLeaders",
+     "player": "Oscar Thorn",
+     "teamAbbr": "COL",
+     "displayValue": "Matches: 17, Assists: 5"
+    },
+    {
+     "category": "totalShots",
+     "player": "Moses Sesay",
+     "teamAbbr": "COL",
+     "displayValue": "35"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Jack Tucker",
+     "teamAbbr": "COL",
+     "displayValue": "761"
+    },
+    {
+     "category": "saves",
+     "player": "Thimothee Lo-Tutala",
+     "teamAbbr": "COL",
+     "displayValue": "56"
+    },
+    {
+     "category": "goalsLeaders",
+     "player": "George Byers",
+     "teamAbbr": "PTV",
+     "displayValue": "Matches: 15, Goals: 4"
+    }
+   ],
+   "context": {
+    "brief": "FIELD Game Brief: Colchester vs Port Vale\n\nHarry Anderson's 4 goals this season lead Colchester into this matchup against Port Vale, whose George Byers has also scored 4 goals this season. Colchester sits at 4-6-8 this season while Port Vale holds 8-4-6 this season. DraftKings favors Port Vale at +120. The JobServe Community Stadium hosts this EFL League Two fixture.",
+    "briefType": "game_live",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "Series tied 2-2-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:47.764Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "efltwo|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401881225",
+   "archiveId": "EFL League Two_2026-12-12_e401881225",
+   "espnEventId": "401881225",
+   "sport": "efltwo",
+   "league": "EFL League Two",
+   "state": "final",
+   "start": "2026-12-12T12:30Z",
+   "venue": {
+    "name": "SMH Group Stadium",
+    "city": "Chesterfield",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Grimsby Town",
+     "abbr": "GRI",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Chesterfield",
+     "abbr": "CHES",
+     "score": 1,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "CHES -105",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 265,
+     "home": -105
+    },
+    "impliedWinProb": {
+     "away": 0.259,
+     "home": 0.485,
+     "draw": 0.256
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Joel Randall",
+     "teamAbbr": "CHES",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Ryan Stirk",
+     "teamAbbr": "CHES",
+     "displayValue": "64"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Kyle McFadzean",
+     "teamAbbr": "CHES",
+     "displayValue": "9"
+    },
+    {
+     "category": "saves",
+     "player": "Zachary Hemming",
+     "teamAbbr": "CHES",
+     "displayValue": "3"
+    },
+    {
+     "category": "totalShots",
+     "player": "Iwan Morgan",
+     "teamAbbr": "GRI",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Cian Doyle",
+     "teamAbbr": "GRI",
+     "displayValue": "21"
+    }
+   ],
+   "context": {
+    "brief": "Chesterfield's solitary goal proved sufficient to dismantle Grimsby Town's shape, handing the visitors a 1-goal victory on the road. The match turned on Chesterfield's ability to press high and force Grimsby into rushed possession transitions, disrupting the home side's build-out rhythm early. Grimsby created limited chances and failed to breach Chesterfield's defensive line, ultimately recording a shutout defeat. Chesterfield's clinical approach—converting the single opportunity into the match-winner—reflected superior tactical discipline in a close contest. The clean sheet represented the difference in a one-goal game where margin and execution aligned.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "CHES leads series 4-0-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:48.257Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "eflcup|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401932185",
+   "archiveId": "EFL Cup_2026-12-15_e401932185",
+   "espnEventId": "401932185",
+   "sport": "eflcup",
+   "league": "EFL Cup",
+   "state": "pre",
+   "start": "2026-12-15T20:00Z",
+   "venue": {
+    "name": "Etihad Stadium",
+    "city": "Manchester",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Bradford City",
+     "abbr": "BRA",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Manchester City",
+     "abbr": "MNC",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "MNC -575",
+    "overUnder": 3.5,
+    "moneyline": {
+     "away": 1000,
+     "home": -575
+    },
+    "impliedWinProb": {
+     "away": 0.084,
+     "home": 0.785,
+     "draw": 0.132
+    }
+   },
+   "leaders": [
+    {
+     "category": "goalsLeaders",
+     "player": "Floyd Samba",
+     "teamAbbr": "MNC",
+     "displayValue": "Matches: 2, Goals: 2"
+    },
+    {
+     "category": "assistsLeaders",
+     "player": "Rayan Aït-Nouri",
+     "teamAbbr": "MNC",
+     "displayValue": "Matches: 2, Assists: 2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Rayan Cherki",
+     "teamAbbr": "MNC",
+     "displayValue": "7"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Vitor Reis",
+     "teamAbbr": "MNC",
+     "displayValue": "205"
+    },
+    {
+     "category": "saves",
+     "player": "Gerónimo Rulli",
+     "teamAbbr": "MNC",
+     "displayValue": "4"
+    },
+    {
+     "category": "goalsLeaders",
+     "player": "Will Swan",
+     "teamAbbr": "BRA",
+     "displayValue": "Matches: 4, Goals: 2"
+    }
+   ],
+   "context": {
+    "brief": "FIELD Game Brief: Bradford @ Man City\n\nMan City's -575 moneyline odds suggest a 85% implied win probability at home against League Two opposition. Bradford holds the second-lowest budget in the EFL Cup field, visiting the Etihad Stadium where City won 11 of its last 12 matches this season. The over/under sits at 3.5 goals.",
+    "briefType": "game_live",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "MNC leads series 2-0"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:53.047Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "efltrophy|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401936579",
+   "archiveId": "EFL Trophy_2026-12-09_e401936579",
+   "espnEventId": "401936579",
+   "sport": "efltrophy",
+   "league": "EFL Trophy",
+   "state": "final",
+   "start": "2026-12-09T19:00Z",
+   "venue": {
+    "name": "Home Park",
+    "city": "Plymouth",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Peterborough United",
+     "abbr": "PET",
+     "score": 3,
+     "linescores": null
+    },
+    "home": {
+     "name": "Plymouth Argyle",
+     "abbr": "PLY",
+     "score": 3,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "PLY -170",
+    "overUnder": 3.5,
+    "moneyline": {
+     "away": 370,
+     "home": -170
+    },
+    "impliedWinProb": {
+     "away": 0.198,
+     "home": 0.586,
+     "draw": 0.216
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Ronan Curtis",
+     "teamAbbr": "PLY",
+     "displayValue": "6"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Alex Hartridge",
+     "teamAbbr": "PLY",
+     "displayValue": "76"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Alex Mitchell",
+     "teamAbbr": "PLY",
+     "displayValue": "9"
+    },
+    {
+     "category": "saves",
+     "player": "James Storer",
+     "teamAbbr": "PLY",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Chris Conn-Clarke",
+     "teamAbbr": "PET",
+     "displayValue": "6"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Josh Feeney",
+     "teamAbbr": "PET",
+     "displayValue": "37"
+    }
+   ],
+   "context": {
+    "brief": "Connor Conn-Clarke scored 3 goals tonight at Home Park, but Peterborough United required a 4-2 penalty shootout victory to advance past Plymouth Argyle after a 3-3 draw tonight. J. Rendle and A. Hartridge added 1 goal each tonight for Plymouth, while R. Curtis contributed 1 goal tonight for Peterborough.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "PET leads series 3-2"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:07:56.559Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "facup|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401933801",
+   "archiveId": "FA Cup_2026-12-07_e401933801",
+   "espnEventId": "401933801",
+   "sport": "facup",
+   "league": "FA Cup",
+   "state": "final",
+   "start": "2026-12-07T19:30Z",
+   "venue": {
+    "name": "Nethermoor Park",
+    "city": "Guiseley",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ESPN+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Notts County",
+     "abbr": "NCO",
+     "score": 4,
+     "linescores": null
+    },
+    "home": {
+     "name": "Guiseley",
+     "abbr": "GUI",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "NCO -195",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": -195,
+     "home": 500
+    },
+    "impliedWinProb": {
+     "away": 0.633,
+     "home": 0.159,
+     "draw": 0.208
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Kallan Murphy",
+     "teamAbbr": "GUI",
+     "displayValue": "4"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Charlie Staniland",
+     "teamAbbr": "GUI",
+     "displayValue": "31"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Lebrun Mbeka",
+     "teamAbbr": "GUI",
+     "displayValue": "18"
+    },
+    {
+     "category": "saves",
+     "player": "Jake Oram",
+     "teamAbbr": "GUI",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Luka Smyth",
+     "teamAbbr": "NCO",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Dean Campbell",
+     "teamAbbr": "NCO",
+     "displayValue": "50"
+    }
+   ],
+   "context": {
+    "brief": "Notts County overcame a -195 moneyline tonight to defeat Guiseley 4-2 at Nethermoor Park. L. Smyth netted 2 goals tonight, while C. Wilson converted 2 penalties tonight. H. Mustapha and L. Ness added 1 goal each tonight. Guiseley managed 3 shots tonight during this FA Cup broadcast on ESPN+.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:00.379Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "laliga|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401882772",
+   "archiveId": "La Liga_2026-12-14_e401882772",
+   "espnEventId": "401882772",
+   "sport": "laliga",
+   "league": "La Liga",
+   "state": "final",
+   "start": "2026-12-14T20:00Z",
+   "venue": {
+    "name": "RCDE Stadium",
+    "city": "Barcelona",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ESPN Deportes",
+      "market": "National",
+      "type": "TV"
+     },
+     {
+      "label": "ESPN+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Celta Vigo",
+     "abbr": "CEL",
+     "score": 1,
+     "linescores": null
+    },
+    "home": {
+     "name": "Espanyol",
+     "abbr": "ESP",
+     "score": 1,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "CEL +155",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 155,
+     "home": 190
+    },
+    "impliedWinProb": {
+     "away": 0.374,
+     "home": 0.329,
+     "draw": 0.298
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Bryan Zaragoza",
+     "teamAbbr": "ESP",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Vanja Drkusic",
+     "teamAbbr": "ESP",
+     "displayValue": "72"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Vanja Drkusic",
+     "teamAbbr": "ESP",
+     "displayValue": "17"
+    },
+    {
+     "category": "saves",
+     "player": "Ángel Fortuño",
+     "teamAbbr": "ESP",
+     "displayValue": "3"
+    },
+    {
+     "category": "totalShots",
+     "player": "Pablo Durán",
+     "teamAbbr": "CEL",
+     "displayValue": "4"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Hugo Álvarez",
+     "teamAbbr": "CEL",
+     "displayValue": "45"
+    }
+   ],
+   "context": {
+    "brief": "FIELD GAME BRIEF\nEspanyol 1–1 Celta Vigo | Full Time | ESPN Deportes\n\nJosé Hernández's 16th-minute goal gave Espanyol (4–6–6 this season) a home advantage that evaporated when Ilaix Moriba equalized in the 84th minute, leaving both teams with a draw at RCDE Stadium. Espanyol controlled possession but couldn't hold the lead; Celta (2–8–6 this season) salvaged a road point before Álvaro Febas's red card in the 90+4th minute.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "ESP leads series 3-1-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:01.991Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "seriea|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401875032",
+   "archiveId": "Serie A_2026-12-14_e401875032",
+   "espnEventId": "401875032",
+   "sport": "seriea",
+   "league": "Serie A",
+   "state": "final",
+   "start": "2026-12-14T17:30Z",
+   "venue": {
+    "name": "New Balance Arena",
+    "city": "Bergamo",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Paramount+",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Genoa",
+     "abbr": "GEN",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Atalanta",
+     "abbr": "ATA",
+     "score": 3,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "ATA -135",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 320,
+     "home": -135
+    },
+    "impliedWinProb": {
+     "away": 0.221,
+     "home": 0.532,
+     "draw": 0.247
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Nikola Krstovic",
+     "teamAbbr": "ATA",
+     "displayValue": "6"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Mario Pasalic",
+     "teamAbbr": "ATA",
+     "displayValue": "70"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Thomas Kristensen",
+     "teamAbbr": "ATA",
+     "displayValue": "13"
+    },
+    {
+     "category": "saves",
+     "player": "Marco Sportiello",
+     "teamAbbr": "ATA",
+     "displayValue": "3"
+    },
+    {
+     "category": "totalShots",
+     "player": "Milutin Osmajic",
+     "teamAbbr": "GEN",
+     "displayValue": "3"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Johan Vásquez",
+     "teamAbbr": "GEN",
+     "displayValue": "93"
+    }
+   ],
+   "context": {
+    "brief": "Atalanta's three-goal margin over Genoa hinged on defensive pressing that left Genoa unable to build from the back. Atalanta's high-line aggression forced turnovers in dangerous areas, converting chances with clinical efficiency to secure the clean sheet. Genoa's midfield struggled to break the press and transition forward, surrendering space on the flanks that Atalanta exploited repeatedly. The 3-0 scoreline reflects Atalanta's superior intensity in winning possession in the attacking third and converting low-volume opportunities into goals.",
+    "briefType": "night_owl",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "ATA leads series 4-0-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:03.686Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "bundesliga|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401884706",
+   "archiveId": "Bundesliga_2026-12-13_e401884706",
+   "espnEventId": "401884706",
+   "sport": "bundesliga",
+   "league": "Bundesliga",
+   "state": "final",
+   "start": "2026-12-13T14:30Z",
+   "venue": {
+    "name": "MEWA ARENA",
+    "city": "Mainz",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Fandango",
+      "market": "National",
+      "type": "STREAMING"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "SC Freiburg",
+     "abbr": "SCF",
+     "score": 4,
+     "linescores": null
+    },
+    "home": {
+     "name": "Mainz",
+     "abbr": "M05",
+     "score": 1,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "M05 +150",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 175,
+     "home": 150
+    },
+    "impliedWinProb": {
+     "away": 0.336,
+     "home": 0.37,
+     "draw": 0.294
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Eric Martel",
+     "teamAbbr": "M05",
+     "displayValue": "4"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Stefan Posch",
+     "teamAbbr": "M05",
+     "displayValue": "51"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Fabio Gruber",
+     "teamAbbr": "M05",
+     "displayValue": "13"
+    },
+    {
+     "category": "saves",
+     "player": "Robin Zentner",
+     "teamAbbr": "M05",
+     "displayValue": "5"
+    },
+    {
+     "category": "totalShots",
+     "player": "Igor Matanovic",
+     "teamAbbr": "SCF",
+     "displayValue": "5"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Philipp Lienhart",
+     "teamAbbr": "SCF",
+     "displayValue": "77"
+    }
+   ],
+   "context": {
+    "brief": "Igor Matanovic scored twice this season to lead Freiburg past Mainz 4-1 at the MEWA ARENA, with the 8-3-2 visitors outscoring the 5-1-7 hosts despite Phillip Tietz matching Matanovic's 8 goals this season for the struggling home side.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "SCF leads series 2-0-3"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:05.721Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "ligue1|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401876372",
+   "archiveId": "Ligue 1_2026-12-13_e401876372",
+   "espnEventId": "401876372",
+   "sport": "ligue1",
+   "league": "Ligue 1",
+   "state": "final",
+   "start": "2026-12-13T14:00Z",
+   "venue": {
+    "name": "Stade du Moustoir - Yves Allainmat",
+    "city": "Lorient",
+    "state": null,
+    "indoor": null
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "beIn Sports",
+      "market": "National",
+      "type": "TV"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Lille",
+     "abbr": "LILL",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Lorient",
+     "abbr": "LOR",
+     "score": 2,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "DraftKings",
+    "details": "LILL +135",
+    "overUnder": 2.5,
+    "moneyline": {
+     "away": 135,
+     "home": 230
+    },
+    "impliedWinProb": {
+     "away": 0.407,
+     "home": 0.29,
+     "draw": 0.303
+    }
+   },
+   "leaders": [
+    {
+     "category": "totalShots",
+     "player": "Mamadou Koné",
+     "teamAbbr": "LOR",
+     "displayValue": "6"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Arthur Avom",
+     "teamAbbr": "LOR",
+     "displayValue": "77"
+    },
+    {
+     "category": "defensiveInterventions",
+     "player": "Montassar Talbi",
+     "teamAbbr": "LOR",
+     "displayValue": "10"
+    },
+    {
+     "category": "saves",
+     "player": "Yvon Mvogo",
+     "teamAbbr": "LOR",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalShots",
+     "player": "Ayase Ueda",
+     "teamAbbr": "LILL",
+     "displayValue": "2"
+    },
+    {
+     "category": "accuratePasses",
+     "player": "Isaac Cossier",
+     "teamAbbr": "LILL",
+     "displayValue": "69"
+    }
+   ],
+   "context": {
+    "brief": "FIELD GAME BRIEF\nLorient 2, Lille 0 · Full Time · Stade du Moustoir\n\nLorient's numerical advantage proved decisive: a red card to Lille's N. Mukau in the 18th minute shifted the entire match. Playing with one fewer player for 72 minutes, Lille couldn't prevent N. Mbamba's 84th-minute opener or G. Bernardeau's penalty conversion in stoppage time. Both teams entered with identical 6-4-4 records this season, but Lorient's home-field edge—and Lille's depleted roster—determined the outcome on beIn Sports.",
+    "briefType": "game_recap",
+    "injuriesCount": null,
+    "seasonSeriesSummary": "LILL leads series 3-1-1"
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:07.570Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "nfl|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401873124",
+   "archiveId": null,
+   "espnEventId": "401873124",
+   "sport": "nfl",
+   "league": "NFL",
+   "state": "pre",
+   "start": "2026-12-18T01:15Z",
+   "venue": {
+    "name": "SoFi Stadium",
+    "city": "Inglewood",
+    "state": "CA",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "Prime Video",
+      "market": "National",
+      "type": "Streaming"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "San Francisco 49ers",
+     "abbr": "SF",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Los Angeles Chargers",
+     "abbr": "LAC",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "SF -10.5",
+    "overUnder": 50.5,
+    "moneyline": {
+     "away": -670,
+     "home": 486
+    },
+    "impliedWinProb": {
+     "away": 0.836,
+     "home": 0.164,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "passingYards",
+     "player": "Justin Herbert",
+     "teamAbbr": "LAC",
+     "displayValue": "206/328, 2,312 YDS, 11 TD, 14 INT"
+    },
+    {
+     "category": "rushingYards",
+     "player": "Omarion Hampton",
+     "teamAbbr": "LAC",
+     "displayValue": "192 CAR, 764 YDS, 6 TD"
+    },
+    {
+     "category": "receivingYards",
+     "player": "Ladd McConkey",
+     "teamAbbr": "LAC",
+     "displayValue": "36 REC, 533 YDS, 4 TD"
+    },
+    {
+     "category": "sacks",
+     "player": "Khalil Mack",
+     "teamAbbr": "LAC",
+     "displayValue": "5"
+    },
+    {
+     "category": "totalTackles",
+     "player": "Del'Shawn Phillips",
+     "teamAbbr": "LAC",
+     "displayValue": "78"
+    },
+    {
+     "category": "passingYards",
+     "player": "Brock Purdy",
+     "teamAbbr": "SF",
+     "displayValue": "251/352, 3,149 YDS, 29 TD, 5 INT"
+    }
+   ],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": {
+     "away": 5,
+     "home": 5
+    },
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:45.745Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "ok"
+    }
+   }
+  },
+  "nfl|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401873123",
+   "archiveId": "NFL_2026-12-14_e401873123",
+   "espnEventId": "401873123",
+   "sport": "nfl",
+   "league": "NFL",
+   "state": "final",
+   "start": "2026-12-15T01:15Z",
+   "venue": {
+    "name": "EverBank Stadium",
+    "city": "Jacksonville",
+    "state": "FL",
+    "indoor": false
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ESPN",
+      "market": "National",
+      "type": "TV"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Pittsburgh Steelers",
+     "abbr": "PIT",
+     "score": 9,
+     "linescores": null
+    },
+    "home": {
+     "name": "Jacksonville Jaguars",
+     "abbr": "JAX",
+     "score": 27,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "JAX -6",
+    "overUnder": 36.5,
+    "moneyline": {
+     "away": 225,
+     "home": -275
+    },
+    "impliedWinProb": {
+     "away": 0.296,
+     "home": 0.704,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "passingYards",
+     "player": "Trevor Lawrence",
+     "teamAbbr": "JAX",
+     "displayValue": "17/28, 175 YDS, 1 TD, 1 INT"
+    },
+    {
+     "category": "rushingYards",
+     "player": "Bhayshul Tuten",
+     "teamAbbr": "JAX",
+     "displayValue": "20 CAR, 79 YDS, 1 TD"
+    },
+    {
+     "category": "receivingYards",
+     "player": "Jakobi Meyers",
+     "teamAbbr": "JAX",
+     "displayValue": "9 REC, 88 YDS, 1 TD"
+    },
+    {
+     "category": "sacks",
+     "player": "Travon Walker",
+     "teamAbbr": "JAX",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalTackles",
+     "player": "Foyesade Oluokun",
+     "teamAbbr": "JAX",
+     "displayValue": "8"
+    },
+    {
+     "category": "passingYards",
+     "player": "Mason Rudolph",
+     "teamAbbr": "PIT",
+     "displayValue": "19/30, 231 YDS, 1 INT"
+    }
+   ],
+   "context": {
+    "brief": "Jacksonville's defense forced Pittsburgh into a 18-point deficit that the Steelers never closed, with the final 27-9 margin reflecting the Jaguars' control throughout. Pittsburgh managed only 9 points across the full game, while Jacksonville's 27-point output came from multiple scoring phases. The Steelers' offensive execution fell short of the efficiency required to compete; their limited first down production and struggling red zone performance against Jacksonville's defense made the 18-point margin inevitable by game's end. Jacksonville's ability to generate scoring opportunities while limiting Pittsburgh's offensive rhythm decided this contest tactically. The loss leaves Pittsburgh facing unfavorable series positioning against a Jacksonville team that demonstrated clear offensive and defensive advantages in this 27-9 victory.",
+    "briefType": "night_owl",
+    "injuriesCount": {
+     "away": 5,
+     "home": 5
+    },
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:46.215Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "cfb|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401874403",
+   "archiveId": "CFB_2026-12-15_e401874403",
+   "espnEventId": "401874403",
+   "sport": "cfb",
+   "league": "NCAAF",
+   "state": "pre",
+   "start": "2026-12-15T22:30Z",
+   "venue": {
+    "name": "Cramton Bowl",
+    "city": "Montgomery",
+    "state": "AL",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ESPN",
+      "market": "National",
+      "type": "TV"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Kennesaw State Owls",
+     "abbr": "KENN",
+     "score": 0,
+     "linescores": null
+    },
+    "home": {
+     "name": "Tulsa Golden Hurricane",
+     "abbr": "TLSA",
+     "score": 0,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "TLSA -4",
+    "overUnder": 55.5,
+    "moneyline": {
+     "away": 160,
+     "home": -192
+    },
+    "impliedWinProb": {
+     "away": 0.369,
+     "home": 0.631,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "passingYards",
+     "player": "Baylor Hayes",
+     "teamAbbr": "TLSA",
+     "displayValue": "207/312, 2,493 YDS, 22 TD, 4 INT"
+    },
+    {
+     "category": "rushingYards",
+     "player": "Damari Alston",
+     "teamAbbr": "TLSA",
+     "displayValue": "149 CAR, 689 YDS, 9 TD"
+    },
+    {
+     "category": "receivingYards",
+     "player": "Oran Singleton Jr.",
+     "teamAbbr": "TLSA",
+     "displayValue": "78 REC, 949 YDS, 10 TD"
+    },
+    {
+     "category": "sacks",
+     "player": "Thomas Davis",
+     "teamAbbr": "TLSA",
+     "displayValue": "8"
+    },
+    {
+     "category": "totalTackles",
+     "player": "Chris Thompson Jr.",
+     "teamAbbr": "TLSA",
+     "displayValue": "109"
+    },
+    {
+     "category": "passingYards",
+     "player": "Rickie Collins",
+     "teamAbbr": "KENN",
+     "displayValue": "165/236, 1,687 YDS, 7 TD, 7 INT"
+    }
+   ],
+   "context": {
+    "brief": "Baylor Hayes has completed 207 of 312 passes for 2,493 yards and 22 touchdowns this season while Tulsa sits at 4-4 in conference play, but the Golden Hurricane have won 4 of their last 5 home games and face a Kennesaw State squad that enters at 3-3 on the road. Kennesaw State's Boogie Woods III rushed for 748 yards and 11 touchdowns this season, yet Tulsa's pass-catchers—led by Oran Singleton Jr. with 78 receptions for 949 yards and 10 touchdowns this season—give the home side a receiving advantage that should pressure Collins' decision-making in a 4-point spread.",
+    "briefType": "pre_game",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:48.835Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "cfb|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401874421",
+   "archiveId": "CFB_2026-12-12_e401874421",
+   "espnEventId": "401874421",
+   "sport": "cfb",
+   "league": "NCAAF",
+   "state": "final",
+   "start": "2026-12-12T17:00Z",
+   "venue": {
+    "name": "Mercedes-Benz Stadium",
+    "city": "Atlanta",
+    "state": "GA",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ABC",
+      "market": "National",
+      "type": "TV"
+     },
+     {
+      "label": "ERADM",
+      "market": "National",
+      "type": "Radio"
+     }
+    ],
+    "hasOta": true
+   },
+   "competitors": {
+    "away": {
+     "name": "Prairie View A&M Panthers",
+     "abbr": "PV",
+     "score": 51,
+     "linescores": null
+    },
+    "home": {
+     "name": "South Carolina State Bulldogs",
+     "abbr": "SCST",
+     "score": 34,
+     "linescores": null
+    }
+   },
+   "market": {
+    "provider": "Draft Kings",
+    "details": "SCST -7",
+    "overUnder": 52.5,
+    "moneyline": {
+     "away": 207,
+     "home": -267
+    },
+    "impliedWinProb": {
+     "away": 0.309,
+     "home": 0.691,
+     "draw": null
+    }
+   },
+   "leaders": [
+    {
+     "category": "passingYards",
+     "player": "Keely Watson",
+     "teamAbbr": "SCST",
+     "displayValue": "26/45, 327 YDS, 3 TD, 3 INT"
+    },
+    {
+     "category": "rushingYards",
+     "player": "Ricorian Brown",
+     "teamAbbr": "SCST",
+     "displayValue": "14 CAR, 57 YDS"
+    },
+    {
+     "category": "receivingYards",
+     "player": "DJ Maultsby",
+     "teamAbbr": "SCST",
+     "displayValue": "3 REC, 110 YDS, 1 TD"
+    },
+    {
+     "category": "sacks",
+     "player": "KB Bonds",
+     "teamAbbr": "SCST",
+     "displayValue": "2"
+    },
+    {
+     "category": "totalTackles",
+     "player": "Tyler Jones",
+     "teamAbbr": "SCST",
+     "displayValue": "7"
+    },
+    {
+     "category": "passingYards",
+     "player": "Tevin Carter",
+     "teamAbbr": "PV",
+     "displayValue": "15/25, 309 YDS, 2 TD"
+    }
+   ],
+   "context": {
+    "brief": "Prairie View 51, SC State 34\n\nPrairie View walked into Mercedes-Benz Stadium and simply overpowered SC State, turning what could've been competitive into a 17-point rout. The Panthers' offense was relentless—51 points in a neutral venue is a statement—while the Bulldogs' defense couldn't find a rhythm. This wasn't about one play or one quarter. It was about one team showing up ready and the other hoping to keep pace. December 13th will be remembered less for the final score than for the gap between what Prairie View brought and what SC State could answer.",
+    "briefType": "game_brief",
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:49.458Z",
+    "sources": {
+     "slate": "ok",
+     "context": "ok",
+     "summary": "ok"
+    }
+   }
+  },
+  "cbb|pre": {
+   "schema": "field.gio.v1",
+   "id": "espn:401926121",
+   "archiveId": null,
+   "espnEventId": "401926121",
+   "sport": "cbb",
+   "league": "NCAAM",
+   "state": "pre",
+   "start": "2026-12-15T22:00Z",
+   "venue": {
+    "name": "William J. Nicks Building",
+    "city": "Prairie View",
+    "state": "TX",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "SWAC TV",
+      "market": "Home",
+      "type": "Streaming"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Texas College Steers",
+     "abbr": "TXCL",
+     "score": 0,
+     "linescores": []
+    },
+    "home": {
+     "name": "Prairie View A&M Panthers",
+     "abbr": "PV",
+     "score": 0,
+     "linescores": []
+    }
+   },
+   "market": null,
+   "leaders": [
+    {
+     "category": "pointsPerGame",
+     "player": "Michael Eley",
+     "teamAbbr": "PV",
+     "displayValue": "14.0"
+    },
+    {
+     "category": "assistsPerGame",
+     "player": "Davian Williams",
+     "teamAbbr": "PV",
+     "displayValue": "2.8"
+    },
+    {
+     "category": "reboundsPerGame",
+     "player": "Davis Bynum",
+     "teamAbbr": "PV",
+     "displayValue": "6.6"
+    }
+   ],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:51.303Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "ok"
+    }
+   }
+  },
+  "cbb|live": {
+   "schema": "field.gio.v1",
+   "id": "espn:401929361",
+   "archiveId": null,
+   "espnEventId": "401929361",
+   "sport": "cbb",
+   "league": "NCAAM",
+   "state": "live",
+   "start": "2026-12-15T17:00Z",
+   "venue": {
+    "name": "College Park Center",
+    "city": "Arlington",
+    "state": "TX",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "ESPN+",
+      "market": "National",
+      "type": "Streaming"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "LeTourneau Yellow Jackets",
+     "abbr": "LETU",
+     "score": 37,
+     "linescores": [
+      27,
+      10
+     ]
+    },
+    "home": {
+     "name": "UT Arlington Mavericks",
+     "abbr": "UTA",
+     "score": 63,
+     "linescores": [
+      45,
+      18
+     ]
+    }
+   },
+   "market": null,
+   "leaders": [
+    {
+     "category": "points",
+     "player": "Tristan Hankins",
+     "teamAbbr": "UTA",
+     "displayValue": "14"
+    },
+    {
+     "category": "assists",
+     "player": "Mier Panoam",
+     "teamAbbr": "UTA",
+     "displayValue": "10"
+    },
+    {
+     "category": "rebounds",
+     "player": "Mier Panoam",
+     "teamAbbr": "UTA",
+     "displayValue": "5"
+    },
+    {
+     "category": "points",
+     "player": "Patrick Penosky",
+     "teamAbbr": "LETU",
+     "displayValue": "9"
+    },
+    {
+     "category": "assists",
+     "player": "Cooper Smith",
+     "teamAbbr": "LETU",
+     "displayValue": "2"
+    },
+    {
+     "category": "rebounds",
+     "player": "Cooper Smith",
+     "teamAbbr": "LETU",
+     "displayValue": "3"
+    }
+   ],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:51.643Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "ok"
+    }
+   }
+  },
+  "cbb|final": {
+   "schema": "field.gio.v1",
+   "id": "espn:401919854",
+   "archiveId": null,
+   "espnEventId": "401919854",
+   "sport": "cbb",
+   "league": "NCAAM",
+   "state": "final",
+   "start": "2026-12-15T16:00Z",
+   "venue": {
+    "name": "Merkert Gymnasium",
+    "city": "South Easton",
+    "state": "MA",
+    "indoor": true
+   },
+   "broadcast": {
+    "streams": [
+     {
+      "label": "NESN",
+      "market": "Home",
+      "type": "TV"
+     },
+     {
+      "label": "NEC Front Row",
+      "market": "Home",
+      "type": "TV"
+     }
+    ],
+    "hasOta": false
+   },
+   "competitors": {
+    "away": {
+     "name": "Regis College Pride",
+     "abbr": "RGIS",
+     "score": 46,
+     "linescores": [
+      20,
+      26
+     ]
+    },
+    "home": {
+     "name": "Stonehill Skyhawks",
+     "abbr": "STO",
+     "score": 100,
+     "linescores": [
+      46,
+      54
+     ]
+    }
+   },
+   "market": null,
+   "leaders": [
+    {
+     "category": "points",
+     "player": "Eli Greenberg",
+     "teamAbbr": "STO",
+     "displayValue": "20"
+    },
+    {
+     "category": "assists",
+     "player": "Felipe Patino",
+     "teamAbbr": "STO",
+     "displayValue": "4"
+    },
+    {
+     "category": "rebounds",
+     "player": "Jack Medalie",
+     "teamAbbr": "STO",
+     "displayValue": "8"
+    },
+    {
+     "category": "points",
+     "player": "Aamyr Sullivan",
+     "teamAbbr": "RGIS",
+     "displayValue": "11"
+    },
+    {
+     "category": "assists",
+     "player": "Aamyr Sullivan",
+     "teamAbbr": "RGIS",
+     "displayValue": "2"
+    },
+    {
+     "category": "rebounds",
+     "player": "Aamyr Sullivan",
+     "teamAbbr": "RGIS",
+     "displayValue": "4"
+    }
+   ],
+   "context": {
+    "brief": null,
+    "briefType": null,
+    "injuriesCount": null,
+    "seasonSeriesSummary": null
+   },
+   "provenance": {
+    "assembledAt": "2026-12-15T18:08:52.017Z",
+    "sources": {
+     "slate": "ok",
+     "context": "not_archived",
+     "summary": "ok"
+    }
+   }
+  }
+ }
+}

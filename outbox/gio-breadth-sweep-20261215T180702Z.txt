@@ -1,0 +1,68 @@
+GIO breadth sweep, ET date 2026-12-15, relay https://field-relay-nba.jeffunglesbee.workers.dev
+checked 29 of 93 cells (31 sports x 3 states): 29 PASS, 0 FAIL, 64 had no game in the window, 0 not measurable (the sport's slate did not answer)
+Coverage: 31 sports (the V2_LEAGUES keys of field-relay-nba src/index.js) x 3 states. PASS means checkGio's shape rules held, not that every field is populated.
+Among the 29 answered cells: context ok 22, not_archived 7, unavailable 0; summary ok 27, unavailable 2.
+
+sport          pre                                   live                                  final
+nba            PASS c=ok s=ok                        NONE                                  PASS c=ok s=ok
+nhl            PASS c=not_archived s=unavailable     NONE                                  PASS c=not_archived s=unavailable
+mlb            NONE                                  NONE                                  NONE
+wnba           NONE                                  NONE                                  NONE
+epl            NONE                                  NONE                                  PASS c=ok s=ok
+mls            NONE                                  NONE                                  PASS c=ok s=ok
+ucl            NONE                                  NONE                                  PASS c=ok s=ok
+europa         NONE                                  NONE                                  PASS c=ok s=ok
+conference     PASS c=not_archived s=ok              NONE                                  PASS c=ok s=ok
+uclqual        NONE                                  NONE                                  NONE
+europaqual     NONE                                  NONE                                  NONE
+conferencequal NONE                                  NONE                                  NONE
+eflchamp       NONE                                  NONE                                  PASS c=ok s=ok
+eflone         PASS c=ok s=ok                        NONE                                  PASS c=ok s=ok
+efltwo         PASS c=ok s=ok                        NONE                                  PASS c=ok s=ok
+eflcup         PASS c=ok s=ok                        NONE                                  NONE
+efltrophy      NONE                                  NONE                                  PASS c=ok s=ok
+facup          NONE                                  NONE                                  PASS c=ok s=ok
+laliga         NONE                                  NONE                                  PASS c=ok s=ok
+seriea         NONE                                  NONE                                  PASS c=ok s=ok
+bundesliga     NONE                                  NONE                                  PASS c=ok s=ok
+ligue1         NONE                                  NONE                                  PASS c=ok s=ok
+wc26           NONE                                  NONE                                  NONE
+pga            NONE                                  NONE                                  NONE
+afl            NONE                                  NONE                                  NONE
+aflw           NONE                                  NONE                                  NONE
+atp            NONE                                  NONE                                  NONE
+wta            NONE                                  NONE                                  NONE
+nfl            PASS c=not_archived s=ok              NONE                                  PASS c=ok s=ok
+cfb            PASS c=ok s=ok                        NONE                                  PASS c=ok s=ok
+cbb            PASS c=not_archived s=ok              PASS c=not_archived s=ok              PASS c=not_archived s=ok
+
+Answered cells (date, event asked, richness):
+  nba pre PASS 2026-12-15 401910115 (espnEventId) HTTP 200; venue name+city indoor=true market=yes leaders=6 streams=1 injuries=7 brief=game_live(464) archiveId=yes
+  nba final PASS 2026-12-14 401910104 (espnEventId) HTTP 200; venue name+city indoor=true market=yes leaders=6 streams=0 injuries=5 brief=night_owl(897) archiveId=yes
+  nhl pre PASS 2026-12-15 nhl:2026020536 (id) HTTP 200; venue name indoor=null market=no leaders=0 streams=0 injuries=null brief=none(0) archiveId=no
+  nhl final PASS 2026-12-14 nhl:2026020531 (id) HTTP 200; venue name indoor=null market=no leaders=0 streams=0 injuries=null brief=none(0) archiveId=no
+  epl final PASS 2026-12-14 401879205 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=2 injuries=null brief=game_recap(413) archiveId=yes
+  mls final PASS 2026-12-12 401938766 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=night_owl(672) archiveId=yes
+  ucl final PASS 2026-12-09 401915283 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_recap(306) archiveId=yes
+  europa final PASS 2026-12-10 401915511 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=night_owl(688) archiveId=yes
+  conference pre PASS 2026-12-17 401915731 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=none(0) archiveId=no
+  conference final PASS 2026-12-10 401915737 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=night_owl(651) archiveId=yes
+  eflchamp final PASS 2026-12-13 401880096 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_recap(363) archiveId=yes
+  eflone pre PASS 2026-12-15 401880825 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=0 injuries=null brief=game_live(237) archiveId=yes
+  eflone final PASS 2026-12-12 401880705 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=0 injuries=null brief=night_owl(542) archiveId=yes
+  efltwo pre PASS 2026-12-15 401881345 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=0 injuries=null brief=game_live(369) archiveId=yes
+  efltwo final PASS 2026-12-12 401881225 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=0 injuries=null brief=night_owl(663) archiveId=yes
+  eflcup pre PASS 2026-12-15 401932185 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_live(324) archiveId=yes
+  efltrophy final PASS 2026-12-09 401936579 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=0 injuries=null brief=game_recap(305) archiveId=yes
+  facup final PASS 2026-12-07 401933801 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_recap(292) archiveId=yes
+  laliga final PASS 2026-12-14 401882772 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=2 injuries=null brief=game_recap(426) archiveId=yes
+  seriea final PASS 2026-12-14 401875032 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=night_owl(548) archiveId=yes
+  bundesliga final PASS 2026-12-13 401884706 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_recap(234) archiveId=yes
+  ligue1 final PASS 2026-12-13 401876372 (espnEventId) HTTP 200; venue name+city indoor=null market=yes leaders=6 streams=1 injuries=null brief=game_recap(505) archiveId=yes
+  nfl pre PASS 2026-12-17 401873124 (espnEventId) HTTP 200; venue name+city indoor=true market=yes leaders=6 streams=1 injuries=10 brief=none(0) archiveId=no
+  nfl final PASS 2026-12-14 401873123 (espnEventId) HTTP 200; venue name+city indoor=false market=yes leaders=6 streams=1 injuries=10 brief=night_owl(841) archiveId=yes
+  cfb pre PASS 2026-12-15 401874403 (espnEventId) HTTP 200; venue name+city indoor=true market=yes leaders=6 streams=1 injuries=null brief=pre_game(570) archiveId=yes
+  cfb final PASS 2026-12-12 401874421 (espnEventId) HTTP 200; venue name+city indoor=true market=yes leaders=6 streams=2 injuries=null brief=game_brief(561) archiveId=yes
+  cbb pre PASS 2026-12-15 401926121 (espnEventId) HTTP 200; venue name+city indoor=true market=no leaders=3 streams=1 injuries=null brief=none(0) archiveId=no
+  cbb live PASS 2026-12-15 401929361 (espnEventId) HTTP 200; venue name+city indoor=true market=no leaders=6 streams=1 injuries=null brief=none(0) archiveId=no
+  cbb final PASS 2026-12-15 401919854 (espnEventId) HTTP 200; venue name+city indoor=true market=no leaders=6 streams=2 injuries=null brief=none(0) archiveId=no
