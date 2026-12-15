@@ -1,0 +1,118 @@
+{
+  "schema": "field.gio.v1",
+  "id": "espn:401910098",
+  "archiveId": "NBA_2026-12-13_e401910098",
+  "espnEventId": "401910098",
+  "sport": "nba",
+  "league": "NBA",
+  "state": "final",
+  "start": "2026-12-13T20:00Z",
+  "venue": {
+    "name": "Barclays Center",
+    "city": "Brooklyn",
+    "state": "NY",
+    "indoor": true
+  },
+  "broadcast": {
+    "streams": [
+      {
+        "label": "DAZN (YES)",
+        "market": "Home",
+        "type": "Streaming"
+      }
+    ],
+    "hasOta": false
+  },
+  "competitors": {
+    "away": {
+      "name": "Boston Celtics",
+      "abbr": "BOS",
+      "score": 115,
+      "linescores": [
+        23,
+        24,
+        44,
+        24
+      ]
+    },
+    "home": {
+      "name": "Brooklyn Nets",
+      "abbr": "BKN",
+      "score": 105,
+      "linescores": [
+        29,
+        26,
+        22,
+        28
+      ]
+    }
+  },
+  "market": {
+    "provider": "Draft Kings",
+    "details": "BOS -7.5",
+    "overUnder": 213.5,
+    "moneyline": {
+      "away": -316,
+      "home": 255
+    },
+    "impliedWinProb": {
+      "away": 0.729,
+      "home": 0.271,
+      "draw": null
+    }
+  },
+  "leaders": [
+    {
+      "category": "points",
+      "player": "Julius Randle",
+      "teamAbbr": "BKN",
+      "displayValue": "26"
+    },
+    {
+      "category": "assists",
+      "player": "Julius Randle",
+      "teamAbbr": "BKN",
+      "displayValue": "4"
+    },
+    {
+      "category": "rebounds",
+      "player": "Day'Ron Sharpe",
+      "teamAbbr": "BKN",
+      "displayValue": "9"
+    },
+    {
+      "category": "points",
+      "player": "Jayson Tatum",
+      "teamAbbr": "BOS",
+      "displayValue": "36"
+    },
+    {
+      "category": "assists",
+      "player": "Jayson Tatum",
+      "teamAbbr": "BOS",
+      "displayValue": "11"
+    },
+    {
+      "category": "rebounds",
+      "player": "Mitchell Robinson",
+      "teamAbbr": "BOS",
+      "displayValue": "7"
+    }
+  ],
+  "context": {
+    "brief": null,
+    "injuriesCount": {
+      "away": 3,
+      "home": 3
+    },
+    "seasonSeriesSummary": "BOS leads series 2-0"
+  },
+  "provenance": {
+    "assembledAt": "2026-12-15T00:45:03.284Z",
+    "sources": {
+      "slate": "ok",
+      "context": "ok",
+      "summary": "ok"
+    }
+  }
+}
