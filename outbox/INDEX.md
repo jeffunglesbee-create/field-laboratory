@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `1ea8592` | 2026-12-15 | [cc-session-2026-12-15-gio-lib-mutations.md](cc-session-2026-12-15-gio-lib-mutations.md) | fix: check-gio-live's self-test defends what it claims; 13 mutation entries, 8 survived the old one |
+| `1ea8592` | 2026-12-15 | [gio-check-mutation-after-2026-12-15.json](gio-check-mutation-after-2026-12-15.json) | fix: check-gio-live's self-test defends what it claims; 13 mutation entries, 8 survived the old one |
+| `1ea8592` | 2026-12-15 | [gio-check-mutation-before-2026-12-15.json](gio-check-mutation-before-2026-12-15.json) | fix: check-gio-live's self-test defends what it claims; 13 mutation entries, 8 survived the old one |
+| `c121f54` | 2026-12-15 | [cc-session-2026-12-15-gio-lib-mutations.md](cc-session-2026-12-15-gio-lib-mutations.md) | outbox: gio done condition met on the deployed relay, context.brief is a stored game brief |
 | `4f699da` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T094714Z.json](gio-live-2026-12-13-401910098-20261215T094714Z.json) | probe: field.gio.v1 assembled from the deployed relay, run 49511378358 |
 | `4f699da` | 2026-12-15 | [gio-live-2026-12-13-401910098-20261215T094714Z.txt](gio-live-2026-12-13-401910098-20261215T094714Z.txt) | probe: field.gio.v1 assembled from the deployed relay, run 49511378358 |
 | `181ec14` | 2026-12-15 | [cc-session-2026-12-15-gio-context-shape.md](cc-session-2026-12-15-gio-context-shape.md) | fix: gio-lib read archive.briefs, a key /context/game does not serve; 35 mutation entries and a 16-scenario self-test |
