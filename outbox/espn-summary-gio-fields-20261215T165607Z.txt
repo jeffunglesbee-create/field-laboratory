@@ -1,0 +1,48 @@
+ESPN summary probe for the GIO extractors, from a runner at 2026-12-15T16:56:17.361Z
+Coverage: 4 events (3 of the 14 soccer competitions the relay serves, 1 NHL event) x 3 reads, plus 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.
+Controls: positive OK (the fields the sweep saw are visible to this probe); negative OK (no fields for an event that does not exist)
+
+NBA final (positive control)  basketball/nba  event 401910104
+  bare     HTTP 200, 440380 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, header, plays, article, videos, wallclockAvailable, meta, winprobability, standings
+  headers  HTTP 200, 440380 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+  relay    HTTP 200, 440380 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+EPL final  soccer/eng.1  event 401879205
+  bare     HTTP 200, 445938 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue The MKM Stadium / Hull / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, article, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 445938 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue The MKM Stadium / Hull / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+  relay    HTTP 200, 445938 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue The MKM Stadium / Hull / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+MLS final  soccer/usa.1  event 401938766
+  bare     HTTP 200, 394865 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, article, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 394865 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+  relay    HTTP 200, 394865 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+La Liga final  soccer/esp.1  event 401882772
+  bare     HTTP 200, 431796 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue RCDE Stadium / Barcelona / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, news, rosters, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 431796 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue RCDE Stadium / Barcelona / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+  relay    HTTP 200, 431796 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null
+           would serve: venue RCDE Stadium / Barcelona / indoor false; market DraftKings o/u 2.5 ml true; leaders 6; injuries {"away":0,"home":0}; series yes
+NHL final  hockey/nhl  event 401892926
+  bare     HTTP 200, 468826 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, plays, article, videos, header, wallclockAvailable, onIce, meta, standings
+  headers  HTTP 200, 468826 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+  relay    HTTP 200, 468826 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+no such event (negative control)  soccer/eng.1  event 999999999999
+  bare     HTTP 400 body: "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+  headers  HTTP 400 body: "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+  relay    HTTP 400 body: "espn-summary returned 400"

@@ -1,0 +1,1037 @@
+{
+ "schema": "field.espn-summary-gio-fields-probe.v1",
+ "measuredAt": "2026-12-15T16:56:17.361Z",
+ "controls": [
+  {
+   "role": "positive",
+   "ok": true,
+   "why": "the fields the sweep saw are visible to this probe"
+  },
+  {
+   "role": "negative",
+   "ok": true,
+   "why": "no fields for an event that does not exist"
+  }
+ ],
+ "results": [
+  {
+   "label": "NBA final (positive control)",
+   "path": "basketball/nba",
+   "event": "401910104",
+   "role": "positive",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 440380,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "header",
+       "plays",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "winprobability",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 440380,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "header",
+       "plays",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "winprobability",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 440380,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "header",
+       "plays",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "winprobability",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "EPL final",
+   "path": "soccer/eng.1",
+   "event": "401879205",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 445938,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.731,
+         "home": 0.269,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 445938,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.731,
+         "home": 0.269,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 445938,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.731,
+         "home": 0.269,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "MLS final",
+   "path": "soccer/usa.1",
+   "event": "401938766",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 394865,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.347,
+         "home": 0.653,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 394865,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.347,
+         "home": 0.653,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 394865,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.347,
+         "home": 0.653,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "La Liga final",
+   "path": "soccer/esp.1",
+   "event": "401882772",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 431796,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.532,
+         "home": 0.468,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 431796,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.532,
+         "home": 0.468,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 431796,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": false
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.532,
+         "home": 0.468,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 0,
+        "home": 0
+       },
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "NHL final",
+   "path": "hockey/nhl",
+   "event": "401892926",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 468826,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 3,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 468826,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 3,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 468826,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 3,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "no such event (negative control)",
+   "path": "soccer/eng.1",
+   "event": "999999999999",
+   "role": "negative",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 400,
+     "bytes": 219,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+    },
+    {
+     "variant": "headers",
+     "status": 400,
+     "bytes": 219,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+    },
+    {
+     "variant": "relay",
+     "status": 400,
+     "bytes": 25,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "espn-summary returned 400"
+    }
+   ]
+  }
+ ]
+}
