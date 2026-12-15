@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `72d9a8f` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49512116293 |
 | `265f35c` | 2026-12-15 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-15 [skip ci] |
 | `265f35c` | 2026-12-15 | [sport-vocabulary-2026-12-15T09-56-09-221Z.json](sport-vocabulary-2026-12-15T09-56-09-221Z.json) | drift-sentinel: ok on 2026-12-15 [skip ci] |
 | `1ea8592` | 2026-12-15 | [cc-session-2026-12-15-gio-lib-mutations.md](cc-session-2026-12-15-gio-lib-mutations.md) | fix: check-gio-live's self-test defends what it claims; 13 mutation entries, 8 survived the old one |
