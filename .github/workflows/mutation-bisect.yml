@@ -1,0 +1,80 @@
+# Cut a slice of the mutation table into short parallel jobs, to find the one mutation that does not end.
+# scripts/mutation-bisect-plan.mjs; docs/CC-CMD-2026-11-06-gate-residuals-remaining.md (A4).
+#
+# WHY IT EXISTS (Rule 42, 2026-12-15). `mutation shard 8 of 8` of verify-full was cancelled at its cap on two runs in a row (90 minutes, then 150), 830 job-minutes and 2.5 hours for the second, and its log
+# ends at "build driver: watch, ready" with nothing after it: the harness printed no line per mutation. The harness prints one now (`start [<id>] k of N`), and this runs the suspect slice as 19 jobs of
+# about 16 neighbouring mutations each, so the job that does not finish is cancelled at its own cap in minutes and its log ends at the name of the mutation that did not end.
+#
+# It extends mutation-ids-probe.yml, which runs three named lists under two drivers; this runs as many lists as the plan makes, under one. Dispatch only: it is a question, not a monitor.
+# The second round is the same workflow with `ids` set to the chunk that hung (its ids are in that job's "Which ids" step), `chunks` set to its length, so each mutation runs alone.
+name: mutation-bisect
+
+on:
+  workflow_dispatch:
+    inputs:
+      shard:
+        description: 'The slice of the table, as the harness reads it: i/N (default 8/8, the shard that hung)'
+        required: false
+        default: '8/8'
+      chunks:
+        description: 'How many parallel jobs to cut it into (at most 19: one more job plans, and 20 run at once)'
+        required: false
+        default: '19'
+      ids:
+        description: 'Comma-separated ids replacing the slice (a second round: the chunk that hung, split again). Empty means the shard.'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    name: plan the chunks
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Cut the slice into chunks
+        id: plan
+        env:
+          SHARD: ${{ inputs.shard }}
+          CHUNKS: ${{ inputs.chunks }}
+          IDS: ${{ inputs.ids }}
+        run: |
+          node scripts/mutation-bisect-plan.mjs --self-test
+          if [ -n "$IDS" ]; then
+            node scripts/mutation-bisect-plan.mjs --ids "$IDS" --chunks "$CHUNKS" > "$RUNNER_TEMP/matrix.json"
+          else
+            node scripts/mutation-bisect-plan.mjs --shard "$SHARD" --chunks "$CHUNKS" > "$RUNNER_TEMP/matrix.json"
+          fi
+          echo "matrix=$(cat "$RUNNER_TEMP/matrix.json")" >> "$GITHUB_OUTPUT"
+
+  chunk:
+    name: bisect chunk ${{ matrix.chunk }}
+    needs: plan
+    runs-on: ubuntu-latest
+    # A chunk of 16 mutations is about 5 to 15 minutes beside a 5 minute build. 25 is a ceiling that a hung chunk meets and a slow one does not; the harness's own limit on one expectation is 30 minutes
+    # (EXPECT_LIMIT_S), longer than this on purpose, so that THIS cap decides and the log ends at the last `start [<id>]` line.
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Which ids
+        env:
+          IDS: ${{ matrix.ids }}
+        run: echo "chunk ${{ matrix.chunk }}: $IDS"
+      - uses: ./.github/actions/mutation-shard
+        with:
+          ids: ${{ matrix.ids }}
+          mode: watch
+          artifact: mutation-bisect-${{ matrix.chunk }}

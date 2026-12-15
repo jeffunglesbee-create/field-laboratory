@@ -1,5 +1,7 @@
 # CC-Session 2026-12-15: the mutation shards outgrew their 90-minute cap
 
+> **Corrected 2026-12-15 (Rule 100).** The premise of this change, that shard 8 was "only slow", was refuted by the re-run (`verify-full` 49444539553: shard 8 cancelled again, at 150 min 16 s). The cap raise is kept, for shard 2 (92 min 46 s); shard 8 is a hang, and `outbox/cc-session-2026-12-15-shard-bisect.md` is where it is chased. Read "STAGED: the pass itself" below as: the run did not pass.
+
 Owner order, this session: "raise and re-run". Builds on `docs/CC-CMD-2026-11-03-gate-speed.md` (DONE) and `docs/GATE-TIMING.md` (its rule: raise the shard cap and the gate's wait together once the slowest shard passes about 70 minutes). No new CC-CMD (BUILD-ON-A).
 
 ## Before (measured)
