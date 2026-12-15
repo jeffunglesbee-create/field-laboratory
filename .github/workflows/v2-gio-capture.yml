@@ -66,9 +66,27 @@ jobs:
             ' "${base}.json"
           } > "${base}.txt" 2>&1 || true
           rm -f "${base}.headers"
+          rc=0
+          # The served object must pass the same checker as the laboratory's own (schema, sources, event, names, context.briefType beside context.brief)...
+          node scripts/check-gio-live.mjs "${base}.json" --event "${EVENT}" >> "${base}.txt" 2>&1 || rc=$?
+          # ...and the relay's two routes must agree about the brief of the game, read in this same run: /v2/gio against the first of archive.gameBriefs on /context/game/<archiveId>.
+          archive="$(node -p 'JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).archiveId' "${base}.json" 2>/dev/null || echo null)"
+          ctxcode="$(curl -sS -o "${base}.context.json" -w '%{http_code}' "https://field-relay-nba.jeffunglesbee.workers.dev/context/game/${archive}")" || ctxcode="curl-failed"
+          echo "GET /context/game/${archive}: HTTP ${ctxcode}" >> "${base}.txt"
+          node -e '
+            const fs = require("fs");
+            const g = JSON.parse(fs.readFileSync(process.argv[1], "utf8"));
+            const c = JSON.parse(fs.readFileSync(process.argv[2], "utf8"));
+            const first = c.archive && Array.isArray(c.archive.gameBriefs) ? c.archive.gameBriefs[0] : undefined;
+            const same = !!first && g.context.brief === first.brief_text && g.context.briefType === first.brief_type;
+            console.log("/v2/gio brief:               " + (typeof g.context.brief === "string" ? g.context.brief.length + " chars, type " + JSON.stringify(g.context.briefType) : JSON.stringify(g.context.brief)));
+            console.log("/context/game gameBriefs[0]: " + (first ? first.brief_text.length + " chars, type " + JSON.stringify(first.brief_type) : "none"));
+            console.log("TWO ROUTES AGREE ON THE BRIEF: " + same);
+            process.exit(same ? 0 : 1);
+          ' "${base}.json" "${base}.context.json" >> "${base}.txt" 2>&1 || rc=$?
           cat "${base}.txt"
           cat "${base}.txt" >> "$GITHUB_STEP_SUMMARY"
-          [ "${code}" = "200" ]
+          [ "${code}" = "200" ] && [ "${rc}" = "0" ]
 
       - name: Commit the evidence
         if: always()
@@ -77,7 +95,7 @@ jobs:
           git config user.name "FIELD CI"
           # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
           shopt -s nullglob
-          files=(outbox/v2-gio-*T*Z.json outbox/v2-gio-*T*Z.txt)
+          files=(outbox/v2-gio-*T*Z.json outbox/v2-gio-*T*Z.txt outbox/v2-gio-*T*Z.context.json)
           git add -- "${files[@]}"
           git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
           git commit -m "probe: GET /v2/gio body and what it served from the deployed relay, run ${GITHUB_RUN_ID}"

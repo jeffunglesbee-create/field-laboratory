@@ -1,0 +1,116 @@
+{
+ "at": "2026-12-15T10:32:29.820Z",
+ "sha": "b44b99ae00f9d60aaedf80fcd0a1ff80d23273f4",
+ "mode": "watch",
+ "noBrowser": true,
+ "shard": null,
+ "ids": [
+  "gio-brief-read-from-the-wrong-key",
+  "gio-brief-note-is-a-brief",
+  "gio-brief-type-not-served",
+  "gio-brief-type-without-a-brief",
+  "gio-brief-type-guessed",
+  "gio-brief-last-not-first"
+ ],
+ "tableSize": 2502,
+ "cleanDigest": null,
+ "baseline": {
+  "ran": 1,
+  "failing": 0,
+  "notApplicable": [],
+  "results": [
+   {
+    "cmd": "node scripts/gio-lib.mjs --self-test",
+    "passed": true
+   }
+  ]
+ },
+ "baselineMs": 37,
+ "wallMs": 285,
+ "records": [
+  {
+   "id": "gio-brief-read-from-the-wrong-key",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 43,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-brief-note-is-a-brief",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 39,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-brief-type-not-served",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 38,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-brief-type-without-a-brief",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 36,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-brief-type-guessed",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 39,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-brief-last-not-first",
+   "file": "scripts/gio-lib.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/gio-lib.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 35,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  }
+ ]
+}

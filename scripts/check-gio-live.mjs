@@ -8,10 +8,11 @@
 //   3. provenance.sources.context is one of ok | not_archived | unavailable, and .summary is one of ok | unavailable
 //   4. espnEventId equals the event that was asked for
 //   5. both competitors carry a name
+//   6. context.briefType is present, a string or null, and null whenever context.brief is not a text
 // It does NOT judge the content (scores, odds, leaders): the committed object is the evidence and a reader judges it.
 //
 // Usage:  node scripts/check-gio-live.mjs <file.json> --event <espn event id>
-//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each of ten broken ones must fail, by name; four legitimate variants pass; four non-objects fail)
+//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each of fourteen broken ones must fail, by name; six legitimate variants pass; four non-objects fail)
 import { readFileSync } from 'node:fs'
 import { isMain } from './checks.mjs'
 
@@ -35,6 +36,12 @@ export function checkGio(gio, eventId) {
   for (const side of ['away', 'home']) {
     if (!gio.competitors?.[side]?.name) fails.push(`competitors.${side}.name is missing`)
   }
+  // The type of the brief is served beside its text (owner, 2026-12-15: "Besides the text"): the key is there, it is a string or null, and a type with no text is not a thing.
+  const ctx = gio.context
+  if (!ctx || typeof ctx !== 'object') fails.push('context is missing')
+  else if (ctx.briefType === undefined) fails.push('context.briefType is missing')
+  else if (ctx.briefType !== null && typeof ctx.briefType !== 'string') fails.push(`context.briefType is ${JSON.stringify(ctx.briefType)}, not a string or null`)
+  else if (ctx.briefType !== null && (typeof ctx.brief !== 'string' || ctx.brief === '')) fails.push('context.briefType is set but context.brief is not a text: a type with no text')
   return fails
 }
 
@@ -43,6 +50,7 @@ function selfTest() {
     schema: 'field.gio.v1',
     espnEventId: '401910098',
     competitors: { away: { name: 'Boston Celtics' }, home: { name: 'Brooklyn Nets' } },
+    context: { brief: 'Boston closed it out.', briefType: 'game_brief' },
     provenance: { sources: { slate: 'ok', context: 'ok', summary: 'ok' } },
   })
   const cases = [
@@ -56,6 +64,10 @@ function selfTest() {
     ['no provenance.sources', g => { delete g.provenance.sources }, 'provenance.sources is missing'],
     ['a summary state outside the enumeration', g => { g.provenance.sources.summary = 'maybe' }, 'sources.summary'],
     ['not_archived is a context state and not a summary state', g => { g.provenance.sources.summary = 'not_archived' }, 'sources.summary'],
+    ['no context block', g => { delete g.context }, 'context is missing'],
+    ['no briefType beside the brief', g => { delete g.context.briefType }, 'context.briefType is missing'],
+    ['a briefType that is not a string', g => { g.context.briefType = 7 }, 'not a string or null'],
+    ['a briefType with no text beside it', g => { g.context.brief = null }, 'a type with no text'],
   ]
   // What must be ACCEPTED matters as much: a checker that rejects a legitimate object fails the probe for a reason the relay did not give.
   const accepted = [
@@ -63,6 +75,8 @@ function selfTest() {
     ['a context that is unavailable', g => { g.provenance.sources.context = 'unavailable' }, '401910098'],
     ['a summary that is unavailable', g => { g.provenance.sources.summary = 'unavailable' }, '401910098'],
     ['any event, when none was asked for', g => { g.espnEventId = '7' }, undefined],
+    ['no stored brief: no text and no type', g => { g.context.brief = null; g.context.briefType = null }, '401910098'],
+    ['a stored brief that has no type', g => { g.context.briefType = null }, '401910098'],
   ]
   const clean = checkGio(good(), '401910098')
   if (clean.length) { console.error(`check-gio-live self-test FAIL: the good object was rejected: ${clean.join('; ')}`); process.exit(1) }

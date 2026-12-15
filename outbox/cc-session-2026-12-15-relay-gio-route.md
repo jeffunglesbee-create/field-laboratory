@@ -27,3 +27,25 @@ A second assembler beside `scripts/gio-lib.mjs`. The lab's reads three relay rou
 ## Refutation of the prediction, stated before the read
 
 Refuted if the deployed `/v2/gio` for event 401910098 serves `context.brief` equal to the 510-character `game_brief` text, or `context.brief` null. Confirmed if it serves the 409-character `game_live` text.
+
+## Prediction vs reading (run 49518478301, `outbox/v2-gio-401910098-20261215T102625Z.{json,txt}`)
+
+The refutation test written beforehand ("refuted if `/v2/gio` serves the 510-character `game_brief` or null") did not fire: the deployed route served a 409-character brief and no `briefType`.
+Which ROW it came from is NOT established: the served text is stored under both `game_live_nba_401910098` and `game_recap_nba_401910098` (identical text, matched in D1). The route's query would pick
+`game_live` (updated last); the payload cannot tell. The two routes of the relay disagreed (409 against 510 characters) for the same game, which is established.
+
+## The owner's answers, built (field-relay-nba `135c502`, `6fc1e09`; jubilant-bassoon `4fb92d4`)
+
+1. **Relay** (`src/gio-v1.js`, `src/index.js`, `scripts/check-gio-v1.mjs`, session doc `field-relay-nba/outbox/cc-session-2026-12-15-gio-brief-type.md`): `/v2/gio` reads briefs through `findBriefs`, serves `context.briefType`, no `note` fallback; B1 to B7 and M7 to M12, 12 of 12 mutations caught by their declared rows. `CONTRACTS.md` synced in both repos (identical on `origin/main`).
+2. **Laboratory** (this commit): `gio-lib.mjs` carries `briefType` and drops the `note` fallback; **a correction of my own earlier work:** the scenario and entry I wrote this morning pinned `note` as the brief's fallback ("a game with no stored brief has its row's note as brief") without ever probing what `note` holds. D1 says it is an event or venue label
+   (NBA 72 of 457 rows, 14 to 23 characters; `Frisco Football Classic`, `Rico Hoey -14`), so the pin defended a defect. The scenario is reversed and the entry is now `gio-brief-note-is-a-brief` (the fallback coming back is CAUGHT).
+3. `check-gio-live.mjs`: `context.briefType` must be present, a string or null, and null whenever `context.brief` is not a text (a type with no text is not a thing). Five entries (`gio-check-context-missing-unchecked`, `gio-check-brief-type-missing-accepted`, `gio-check-brief-type-not-a-string-accepted`,
+   `gio-check-brief-type-without-text-accepted`, `gio-check-null-brief-type-refused`): written before the self-test cases, all 5 SURVIVED (`outbox/gio-check-brieftype-mutation-before-2026-12-15.json`); with 6 cases added all 5 CAUGHT (`...-after-...json`).
+   `gio-lib` entries for the type: 4 new (`gio-brief-type-not-served`, `gio-brief-type-without-a-brief`, `gio-brief-type-guessed`, `gio-brief-last-not-first`) and the two brief entries re-anchored, 6 of 6 caught (`outbox/gio-brief-mutation-after-2026-12-15.json`); `--anchors` 0 stale.
+4. `.github/workflows/v2-gio-capture.yml` now runs the laboratory's checker on the relay-served body and reads `/context/game/<archiveId>` in the same run; it is red unless the object passes AND the two routes agree on the brief and its type.
+   Dry run on the pre-deploy body (`outbox/v2-gio-401910098-20261215T102625Z.json`): the checker exits 1 (`context.briefType is missing`) and the comparison says `agree: false`, so both can fail.
+
+## Done condition, and its state
+
+`field-relay-nba` deploy run 49519220661 (head `135c502`) is the gate. Done when `gh api -X POST .../v2-gio-capture.yml/dispatches -f ref=main` produces an `outbox/v2-gio-401910098-*.txt` whose last lines read
+`check-gio-live PASS` and `TWO ROUTES AGREE ON THE BRIEF: true`, with `context.briefType` `game_brief` and the 510-character brief. NOT yet run: the deploy had not finished when this section was written.

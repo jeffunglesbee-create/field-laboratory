@@ -1,0 +1,101 @@
+{
+ "at": "2026-12-15T10:33:10.133Z",
+ "sha": "b44b99ae00f9d60aaedf80fcd0a1ff80d23273f4",
+ "mode": "watch",
+ "noBrowser": true,
+ "shard": null,
+ "ids": [
+  "gio-check-context-missing-unchecked",
+  "gio-check-brief-type-missing-accepted",
+  "gio-check-brief-type-not-a-string-accepted",
+  "gio-check-brief-type-without-text-accepted",
+  "gio-check-null-brief-type-refused"
+ ],
+ "tableSize": 2507,
+ "cleanDigest": null,
+ "baseline": {
+  "ran": 1,
+  "failing": 0,
+  "notApplicable": [],
+  "results": [
+   {
+    "cmd": "node scripts/check-gio-live.mjs --self-test",
+    "passed": true
+   }
+  ]
+ },
+ "baselineMs": 41,
+ "wallMs": 258,
+ "records": [
+  {
+   "id": "gio-check-context-missing-unchecked",
+   "file": "scripts/check-gio-live.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/check-gio-live.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 44,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-check-brief-type-missing-accepted",
+   "file": "scripts/check-gio-live.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/check-gio-live.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 41,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-check-brief-type-not-a-string-accepted",
+   "file": "scripts/check-gio-live.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/check-gio-live.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 36,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-check-brief-type-without-text-accepted",
+   "file": "scripts/check-gio-live.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/check-gio-live.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 38,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  },
+  {
+   "id": "gio-check-null-brief-type-refused",
+   "file": "scripts/check-gio-live.mjs",
+   "kind": "script",
+   "verdict": "caught",
+   "expect": "node scripts/check-gio-live.mjs --self-test",
+   "buildMs": 0,
+   "restoreMs": 0,
+   "expectMs": 40,
+   "digestChanged": null,
+   "cycles": 0,
+   "digest": null,
+   "crashRetries": 0
+  }
+ ]
+}

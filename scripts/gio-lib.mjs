@@ -91,10 +91,12 @@ export function assembleGio({
   // GET /context/game/{id} serves `archive` as { gameBriefs, slateBrief, priorBrief } and has no `briefs` key (field-relay-nba src/index.js, findBriefs;
   // asked of the DEPLOYED Worker 2026-12-15, run 49509817319, data/context-game-NBA_2026-12-13_e401910098.json). `archive.briefs` is the /context/date shape,
   // and reading it here left context.brief null beside a context source of 'ok' while the game had 5 stored briefs. gameBriefs is newest first, of any
-  // brief_type (game_brief, night_owl, game_recap, pre_game in that capture): the newest one is taken, as the old read intended.
-  const brief = Array.isArray(contextResp?.archive?.gameBriefs) && contextResp.archive.gameBriefs[0]?.brief_text
-    ? contextResp.archive.gameBriefs[0].brief_text
-    : (ctxGame?.note || null);
+  // brief_type (game_brief, night_owl, game_recap, pre_game in that capture): the newest one is taken, and its type is served beside the text (owner, 2026-12-15:
+  // "Besides the text"). The game row's `note` is NOT a brief and is not a fallback for one: in ARCHIVE_DB it is an event or venue label (NBA 72 of 457 rows,
+  // 14 to 23 characters; golf 'Rico Hoey -14'; read from D1 2026-12-15), so as a fallback it put a label in `brief` with nothing to say it was one.
+  const storedBrief = Array.isArray(contextResp?.archive?.gameBriefs) ? contextResp.archive.gameBriefs[0] : null;
+  const brief = storedBrief?.brief_text ? storedBrief.brief_text : null;
+  const briefType = brief ? (storedBrief.brief_type || null) : null;
 
   const seasonSeriesSummary = Array.isArray(summaryResp?.seasonseries) && summaryResp.seasonseries[0]?.summary
     ? summaryResp.seasonseries[0].summary
@@ -150,6 +152,7 @@ export function assembleGio({
     leaders: extractLeaders(summaryResp),
     context: {
       brief,
+      briefType,
       injuriesCount: extractInjuriesCount(summaryResp, awayId, homeId),
       seasonSeriesSummary,
     },
@@ -283,17 +286,30 @@ async function runSelfTest() {
       summaryResp: { injuries: [{ team: { id: '2' }, injuries: [{}, {}, {}] }, { team: { id: '17' }, injuries: [{}] }] },
     });
     assert.equal(gio.context.brief, text);
+    assert.equal(gio.context.briefType, capture.archive.gameBriefs[0].brief_type);
+    assert.equal(gio.context.briefType, 'game_brief', 'the type beside the text, from the capture');
     assert.equal(gio.archiveId, capture.game.id);
     assert.equal(gio.provenance.sources.context, 'ok');
     assert.deepEqual(gio.context.injuriesCount, { away: 3, home: 1 }, "each team's injury list counts toward its own side (ids from the capture's game row)");
   });
 
-  scenario('the brief: the game row note when there is no stored brief, and null when there is neither; archive.briefs is not a key of this route', () => {
+  scenario('the brief: null, with a null type, when there is no stored brief (the game row note is an event label, not a brief); archive.briefs is not a key of this route; a brief with no type has a null one', () => {
     const ctx = (archive, note) => ({ ok: true, resolved: true, game: { id: 'X', note }, archive });
     const slateGame = { id: 'g1', sport: 'nba' };
-    assert.equal(assembleGio({ slateGame, contextResp: ctx({ gameBriefs: [], slateBrief: null, priorBrief: null }, 'a note') }).context.brief, 'a note');
-    assert.equal(assembleGio({ slateGame, contextResp: ctx({ gameBriefs: [], slateBrief: null, priorBrief: null }, null) }).context.brief, null);
-    assert.equal(assembleGio({ slateGame, contextResp: ctx({ briefs: [{ brief_text: 'WRONG KEY' }], gameBriefs: [] }, null) }).context.brief, null);
+    const none = { gameBriefs: [], slateBrief: null, priorBrief: null };
+    for (const c of [assembleGio({ slateGame, contextResp: ctx(none, 'Frisco Football Classic') }), assembleGio({ slateGame, contextResp: ctx(none, null) })]) {
+      assert.equal(c.context.brief, null);
+      assert.equal(c.context.briefType, null);
+    }
+    const wrongKey = assembleGio({ slateGame, contextResp: ctx({ briefs: [{ brief_type: 'game_brief', brief_text: 'WRONG KEY' }], gameBriefs: [] }, null) });
+    assert.equal(wrongKey.context.brief, null);
+    assert.equal(wrongKey.context.briefType, null);
+    const typed = assembleGio({ slateGame, contextResp: ctx({ gameBriefs: [{ brief_type: 'night_owl', brief_text: 'Newest.' }, { brief_type: 'game_brief', brief_text: 'Older.' }] }, null) });
+    assert.deepEqual([typed.context.brief, typed.context.briefType], ['Newest.', 'night_owl'], 'the first of gameBriefs, with its own type');
+    const untyped = assembleGio({ slateGame, contextResp: ctx({ gameBriefs: [{ brief_text: 'No type.' }] }, null) });
+    assert.deepEqual([untyped.context.brief, untyped.context.briefType], ['No type.', null], 'a missing brief_type is null, not a guess');
+    const empty = assembleGio({ slateGame, contextResp: ctx({ gameBriefs: [{ brief_type: 'game_brief', brief_text: '' }] }, null) });
+    assert.deepEqual([empty.context.brief, empty.context.briefType], [null, null], 'a brief with no text has no type');
   });
 
   scenario('a score of 0 is a score; a missing score is the archive row\'s', () => {
