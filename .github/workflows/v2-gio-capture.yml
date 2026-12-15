@@ -1,0 +1,96 @@
+# What does the DEPLOYED relay's GET /v2/gio return for one game?
+# field-relay-nba serves field.gio.v1 itself (src/gio-v1.js, deployed 2026-12-15, docs/CC-CMD-2026-12-14-v2-gio-route.md there). It is a second assembler beside
+# scripts/gio-lib.mjs: it reads ARCHIVE_DB directly, and its brief is `SELECT brief_text FROM briefs WHERE game_id = <espn event id> ORDER BY updated_at DESC LIMIT 1`.
+# For event 401910098 the briefs table (read from D1 on 2026-12-15) holds six rows, three of them with game_id 401910098 (game_recap, pre_game, game_live), and the newest by
+# updated_at is a game_live row; /context/game serves the game_brief for the same game. This asks the Worker which one /v2/gio serves.
+# The sandbox cannot read *.workers.dev (the agent proxy answers 403), so a runner is the only place this can be asked (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# Evidence: outbox/v2-gio-<event>-<UTC>.json (the body, byte for byte) and .txt (HTTP status and headers of interest, the keys that matter).
+# One GET to the owner's own relay: handleV2Games for one sport and date, the same cost class as gio-live-probe. DISPATCH ONLY, no schedule.
+name: v2-gio-capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      sport:
+        description: 'sport param'
+        required: false
+        default: 'nba'
+      date:
+        description: 'date param (YYYY-MM-DD)'
+        required: false
+        default: '2026-12-13'
+      event:
+        description: 'ESPN event id'
+        required: false
+        default: '401910098'
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the route and report what it served
+        id: fetch
+        continue-on-error: true
+        env:
+          SPORT: ${{ inputs.sport }}
+          DATE: ${{ inputs.date }}
+          EVENT: ${{ inputs.event }}
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          base="outbox/v2-gio-${EVENT}-${stamp}"
+          url="https://field-relay-nba.jeffunglesbee.workers.dev/v2/gio?sport=${SPORT}&date=${DATE}&event=${EVENT}"
+          code="$(curl -sS -D "${base}.headers" -o "${base}.json" -w '%{http_code}' "${url}")" || code="curl-failed"
+          {
+            echo "GET /v2/gio?sport=${SPORT}&date=${DATE}&event=${EVENT} at ${stamp}: HTTP ${code}, $(wc -c < "${base}.json") bytes"
+            grep -i '^x-field-\|^cache-control\|^content-type' "${base}.headers" || true
+            node -e '
+              const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+              console.log("top keys:     " + Object.keys(d).join(", "));
+              console.log("schema:       " + d.schema + "   id: " + d.id + "   archiveId: " + d.archiveId + "   state: " + d.state);
+              console.log("sources:      " + JSON.stringify(d.provenance && d.provenance.sources));
+              const c = d.context || {};
+              console.log("context keys: " + Object.keys(c).join(", "));
+              console.log("brief:        " + (typeof c.brief === "string" ? c.brief.length + " chars, head " + JSON.stringify(c.brief.slice(0, 80)) : JSON.stringify(c.brief)));
+              console.log("briefType:    " + JSON.stringify(c.briefType));
+            ' "${base}.json"
+          } > "${base}.txt" 2>&1 || true
+          rm -f "${base}.headers"
+          cat "${base}.txt"
+          cat "${base}.txt" >> "$GITHUB_STEP_SUMMARY"
+          [ "${code}" = "200" ]
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/v2-gio-*T*Z.json outbox/v2-gio-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: GET /v2/gio body and what it served from the deployed relay, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the route did not answer 200
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "v2-gio-capture: the fetch step's outcome was ${{ steps.fetch.outcome }}. The committed .txt says the HTTP status."
+          exit 1
