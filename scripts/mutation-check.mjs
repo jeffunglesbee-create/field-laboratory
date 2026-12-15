@@ -1250,7 +1250,10 @@ const MUTATIONS = [
       'fs.writeFileSync(f,t.replace(m[0],other.repeat(40)+m[2]+m[3]))' +
       '"',
     restore: 'cp "$STASH"/history-boundary.txt docs/history-boundary.txt',
-    expect: 'node scripts/run-row.mjs "every governed commit paired source with outbox"',
+    // THE BOUNDARY HALF OF THE AUDIT, not the whole row. The row ("every governed commit paired source with outbox") is also red whenever any governed commit has no outbox entry, and this entry's
+    // baseline has to be green on a clean boundary: with the row as the expectation, one such commit (1c4d34b, 2026-12-15) failed the baseline, the harness voided the 153 results of its shard,
+    // and the full gate lost 20 points beside the row's own 10 (verify-full run 49475943730). `history-check --boundary-only` judges the boundary and its count, and says it did not judge the rest.
+    expect: 'node scripts/history-check.mjs --boundary-only',
   },
 
   // --- the harness's own teeth --------------------------------------------
@@ -20675,6 +20678,32 @@ const MUTATIONS = [
     find: "    name: mutation shard ${{ matrix.index }} of 16\n",
     replace: "    name: mutation shard ${{ matrix.index }} of 8\n",
     expect: 'node scripts/sharded-row-check.mjs --self-test',
+  },
+  // The count comparison of history-check.mjs had no entry of its own: the one world entry above flips the sha to one that is not in the history, which is caught by the missing-boundary branch and
+  // never reaches the comparison. These are broken in the script and answered by the fixture repository of its self-test.
+  {
+    id: 'history-count-comparison-removed',
+    file: 'scripts/history-check.mjs',
+    claim: "a boundary moved without its count is caught: the declared number of violations before the boundary is compared with the real one",
+    find: "if (predatingCount !== PRE_RULE_VIOLATIONS) {",
+    replace: "if (false) {",
+    expect: 'node scripts/history-check.mjs --self-test',
+  },
+  {
+    id: 'history-count-mismatch-not-a-failure',
+    file: 'scripts/history-check.mjs',
+    claim: "a count that moved is a failure of the check, not only a printed line",
+    find: "Both are legitimate; neither is silent. Re-derive both together.\\n`)\n  failed = true\n",
+    replace: "Both are legitimate; neither is silent. Re-derive both together.\\n`)\n  failed = false\n",
+    expect: 'node scripts/history-check.mjs --self-test',
+  },
+  {
+    id: 'history-boundary-only-flag-ignored',
+    file: 'scripts/history-check.mjs',
+    claim: "--boundary-only does not judge the governed commits: with the flag ignored, a clean boundary beside a governed commit with no outbox entry would fail the mutation harness's baseline again",
+    find: "const BOUNDARY_ONLY = process.argv.includes('--boundary-only')",
+    replace: "const BOUNDARY_ONLY = false",
+    expect: 'node scripts/history-check.mjs --self-test',
   },
 ]
 

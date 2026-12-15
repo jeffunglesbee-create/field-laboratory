@@ -1,0 +1,22 @@
+# Session 2026-12-15: the boundary mutation no longer depends on the live history
+
+Second half of the owner's "Yes" (the first half, the tenth boundary move, is `outbox/cc-session-2026-12-15-history-boundary-tenth.md`). Builds on `docs/CC-CMD-2026-11-06-gate-residuals-remaining.md` (a baseline that is red voids a shard) and `scripts/history-check.mjs`'s own header. No new CC-CMD (BUILD-ON-A): no open CC-CMD covers it (searched `history-boundary-moved`, `run-row.mjs`, `PRE_RULE_VIOLATIONS` in `docs/CC-CMD-*.md`).
+
+## The fault (measured, not read)
+`verify-full` run 49475943730 scored 94/100 and lost 30 points to one owner commit: 10 for the history row, which is red for the right reason, and 20 for the mutation row, which was red for a different one. The table entry `history-boundary-moved` (flips the boundary sha and expects the row to fail) used the whole row, `node scripts/run-row.mjs "every governed commit paired source with outbox"`, as its expectation. With `1c4d34b` live the row is red on a clean boundary, so shard 14's baseline had one expectation already failing and `mutation-merge` voided all 153 of its results (0 survived). One bad commit cost three times its own row, and would again.
+
+A second finding, from reading the entry: it flips the sha to one that is not in the history, which `history-check` catches in the missing-boundary branch and never reaches `predatingCount !== PRE_RULE_VIOLATIONS`. No table entry defended that comparison, which is what the entry's own claim ("moving the rule boundary without the count is caught") is about. `grep` of the table for `history-check` and `PRE_RULE_VIOLATIONS` found none.
+
+## What was changed
+1. `scripts/history-check.mjs`: a `--boundary-only` mode. It judges the boundary and its count and prints that it did not judge the governed commits (so its pass cannot be read as the row passing). The gate row still runs the full audit, without the flag.
+2. `scripts/history-check.mjs --self-test`: seven new clauses on a fixture repository built for the case (a violation before the boundary, the clean boundary commit, a violation after it), running the real script with that directory as its working directory: the mode passes on a right count beside a governed violation and says it did not judge it; the full audit on the same fixture fails and names the commit; a declared count of 0 and of 2 against 1 real violation each fail with "count moved"; an unknown boundary fails. 10 clauses before, 17 now. `GIT_*` is stripped from the fixture's environment, so the clauses hold under a git hook.
+3. `scripts/mutation-check.mjs`: `history-boundary-moved` now expects `node scripts/history-check.mjs --boundary-only`; three new entries break the script itself and are answered by the fixture: `history-count-comparison-removed`, `history-count-mismatch-not-a-failure`, `history-boundary-only-flag-ignored`.
+
+## Verified in this container
+- The four entries alone: CAUGHT. `--anchors` 2448 of 2451, 0 stale. `history-check --self-test` 17 of 17; harness `--self-test` 225 of 225; `row-confidence` 30 of 30; orphans, rows, gate-rows, import purity and no-bdl exit 0.
+- **The decoupling, shown on the fault itself.** With the OLD boundary (`177412ba / 40`) put back in the working tree, `1c4d34b` is a live violation: `history-check` fails naming it, and `run-row.mjs "every governed commit paired source with outbox"` exits 1 (the old expectation, which voided the shard). On that same tree `mutation-check --only history-boundary-moved` reports "the unmutated tree passes every expectation" and the entry CAUGHT. The new boundary was restored after (`git status` showed only the two script files).
+
+## What this does not do
+- The gate row itself is unchanged and still fails on any governed commit without an outbox entry, as the rule says; the next owner commit of that shape costs 10 points and not 30, and the boundary move is still the only thing that clears the row.
+- Other entries whose expectations read live repository state are not audited here (e.g. a row red for a reason of its own voids the entries that run it). Not searched; named so it is not assumed clean.
+- The next full run is the proof of the score: STAGED. Unblocked when `verify-full` is dispatched on `main` after this lands; done condition: 530/530 and no failing row. Verify: `gh api -X POST repos/jeffunglesbee-create/field-laboratory/actions/workflows/verify-full.yml/dispatches -f ref=main`, then the `full` job's log ends with a score line and no "FAILING ROW(S)".

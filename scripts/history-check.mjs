@@ -69,11 +69,19 @@
 // beside a scripts/ change. Visibility, not prevention — the same claim
 // docs/gate-rows.txt makes, and for the same reason.
 //
-// Usage:  node scripts/history-check.mjs           (audit)
+// Usage:  node scripts/history-check.mjs                    (audit)
+//         node scripts/history-check.mjs --boundary-only    (the boundary and its count; governed commits are not judged)
 //         node scripts/history-check.mjs --self-test
+//
+// --boundary-only exists for the mutation harness, not for the gate. The gate row runs the full audit. A mutation that defends the boundary needs a baseline that is green on a clean
+// BOUNDARY, and the full audit is red whenever any governed commit has no outbox entry: on 2026-12-15 one such commit (1c4d34b) made the harness's baseline for the boundary mutation fail,
+// and the harness voided all 153 results of its shard, which took 20 points off the full gate besides the 10 of the row itself (verify-full run 49475943730).
 
-import { execSync } from 'node:child_process'
-import { readFileSync } from 'node:fs'
+import { execSync, spawnSync } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createChecks, isMain } from './checks.mjs'
 
 // Read, not hardcoded — see docs/history-boundary.txt for why the pair lives
@@ -238,11 +246,54 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
   check('the two causes do not render the same line',
     orphan !== unknown, 'one message for two actions is the defect being fixed')
 
+  // The count comparison and --boundary-only, on a repository built for the case. The script reads docs/history-boundary.txt and runs git in its working directory, so each run is the real
+  // script in a fixture directory: a commit that breaks the rule before the boundary, the boundary commit (clean), and a commit that breaks the rule after it. None of this reads the real history,
+  // which is the point: a mutation that defends the boundary must not be answerable by whatever the real history looks like today.
+  const SELF = fileURLToPath(import.meta.url)
+  const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')))
+  const dir = mkdtempSync(join(tmpdir(), 'history-check-'))
+  try {
+    const git = (...a) => {
+      const r = spawnSync('git', ['-c', 'user.email=t@t', '-c', 'user.name=t', '-c', 'commit.gpgsign=false', ...a], { cwd: dir, env, encoding: 'utf8' })
+      if (r.status !== 0) throw new Error(`fixture: git ${a.join(' ')}: ${r.stderr}`)
+      return r.stdout.trim()
+    }
+    const put = (path, text) => { mkdirSync(dirname(join(dir, path)), { recursive: true }); writeFileSync(join(dir, path), text) }
+    git('init', '-q')
+    put('src/a.fs', '1'); git('add', '-A'); git('commit', '-q', '-m', 'a violation before the boundary')
+    put('src/b.fs', '1'); put('outbox/n.md', '1'); git('add', '-A'); git('commit', '-q', '-m', 'the boundary commit, clean')
+    const boundary = git('rev-parse', 'HEAD')
+    put('src/c.fs', '1'); git('add', '-A'); git('commit', '-q', '-m', 'a violation after the boundary')
+    const run = (declared, args = [], sha = boundary) => {
+      put('docs/history-boundary.txt', `# fixture\n${sha}  ${declared}\n`)
+      const r = spawnSync(process.execPath, [SELF, ...args], { cwd: dir, env, encoding: 'utf8' })
+      return { status: r.status, out: `${r.stdout}${r.stderr}` }
+    }
+    const right = run(1, ['--boundary-only'])
+    check('--boundary-only passes when the count is right, though a governed commit has no outbox entry (it is not judged here)',
+      right.status === 0 && /has not moved/.test(right.out), JSON.stringify(right))
+    check('...and says so, so that its pass cannot be read as the row passing',
+      /not judged/.test(right.out) && !/every governed commit changed source and outbox together/.test(right.out), right.out)
+    const full = run(1)
+    check('the full audit on the same fixture fails and names the governed commit',
+      full.status === 1 && /a violation after the boundary/.test(full.out), JSON.stringify(full))
+    for (const wrong of [0, 2]) {
+      const r = run(wrong, ['--boundary-only'])
+      check(`a declared count of ${wrong} against 1 real violation before the boundary fails: moving the boundary without the count is caught`,
+        r.status === 1 && new RegExp(`count moved: 1, declared ${wrong}`).test(r.out), JSON.stringify(r))
+    }
+    const unknownSha = run(1, ['--boundary-only'], 'a'.repeat(40))
+    check('a boundary that is not in the history fails, in the boundary-only mode as in the full one', unknownSha.status !== 0, JSON.stringify(unknownSha))
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+
   process.exit(summarize() === 0 ? 0 : 1)
 }
 
 // Guarded, so importing `isViolation` does not walk 400 commits and exit.
 if (isMain(import.meta.url)) {
+const BOUNDARY_ONLY = process.argv.includes('--boundary-only')
 const { live, predatingCount, scanned } = audit()
 
 console.log(`\nPer-commit source/outbox correlation over ${scanned} commits`)
@@ -260,7 +311,9 @@ if (predatingCount !== PRE_RULE_VIOLATIONS) {
   console.log(`PASS  the rule boundary has not moved`)
 }
 
-if (live.length > 0) {
+if (BOUNDARY_ONLY) {
+  console.log(`NOTE  --boundary-only: ${live.length} governed commit(s) not judged in this mode. The row "every governed commit paired source with outbox" is the full audit, run without the flag.`)
+} else if (live.length > 0) {
   console.log(`FAIL  ${live.length} commit(s) changed source without an outbox entry:`)
   // Named, never counted — a count tells you a problem exists and nothing else.
   for (const c of live) console.log(`      → ${c.sha.slice(0, 7)}  ${c.subject}`)
