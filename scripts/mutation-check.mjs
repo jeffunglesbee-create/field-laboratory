@@ -3306,7 +3306,7 @@ const MUTATIONS = [
     file: 'scripts/row-confidence.mjs',
     claim: "the determinism scan reads comments, strings and regular expressions as a scanner does, not as three passes that disagree about a `//` in a string",
     find: "  const code = stripNonCode(src)\n",
-    replace: "  const code = src\n    .replace(/\\/\\*[\\s\\S]*?\\*\\//g, ' ')\n    .split('\\n').map(l => l.replace(/\\/\\/.*$/, '')).join('\\n')\n    .replace(/(['\"`])(?:\\\\.|(?!\\1)[\\s\\S])*\\1/g, \"''\")\n",
+    replace: "  const code = src\n    .replace(/\\/\\*[\\s\\S]*?\\*\\//g, ' ')\n    .split('\\n').map(l => l.replace(/\\/\\/.*$/, '')).join('\\n')\n    .replace(/(['\"`])(?:\\\\[\\s\\S]|(?!\\1)[^\\\\])*\\1/g, \"''\")\n",
     expect: 'node scripts/row-confidence.mjs --self-test',
   },
   {

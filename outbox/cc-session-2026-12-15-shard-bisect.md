@@ -24,6 +24,22 @@ Each attempt was a whole `verify-full`: 830 job-minutes and 2.5 hours to learn t
 ## Defect found by the first dispatch (matter-of-fact)
 The first version of `mutation-bisect.yml` (`e145f27c`, landed as `4bc67403`) was not valid YAML: `run: echo "chunk ${{ matrix.chunk }}: $IDS"` has `: ` inside a plain scalar. GitHub refused it (push run 49468899717 with no jobs; dispatch answered 422 "Workflow does not have 'workflow_dispatch' trigger"). `npm run check:workflows` read 82/82 and `check-browser-gate.py` read `gated` on that same file, so neither parses a workflow as YAML for validity. `actionlint` named the line and column; with the colon removed it is clean, and `yaml.safe_load` over every workflow and action file in the tree parses all of them (measured, 0 failures). The first push cost one run with no jobs, no runner minutes.
 
+## Result: run 49469228686 on `94e63c80`, 19 chunks, 05:13 to 05:40 UTC (27 minutes of wall clock, about 120 job-minutes summed from the jobs' start and end times)
+| chunks | outcome | what the log says |
+|---|---|---|
+| 1, 2, 7 to 19 (16 chunks) | success | every mutation CAUGHT, 2 to 12 minutes each |
+| 3 | **cancelled at the 25-minute cap** | last line `start [row-scan-pairs-quotes-across-the-file] 12 of 16`, 05:23:49; nothing after it for 17 minutes. Its 13th to 16th mutations did not run |
+| 4, 5, 6 | failure, at the unmutated baseline | `row-confidence --self-test` 29/30: "the harness reads the clock 4x and captures it 2x". All their mutations ran (`16 record(s), 0 survived` in chunk 4). A defect of mine in `81a3a82d`, see the correction in `outbox/cc-session-2026-12-15-a4-expectation-limit.md`; fixed in `05a73aee` |
+
+**The hung mutation is `row-scan-pairs-quotes-across-the-file`** (table entry in `scripts/mutation-check.mjs`, target `scripts/row-confidence.mjs`, expectation `node scripts/row-confidence.mjs --self-test`). Its replacement puts three naive passes in place of `stripNonCode`; the third is `/(['"`])(?:\\.|(?!\1)[\s\S])*\1/g`, whose two alternatives both match a backslash, so a string without a closing quote makes the engine try every way of splitting its backslashes.
+- Reproduced here (not read): the mutated `row-confidence --self-test` ran 4 minutes of CPU (`user 3m59`) and was ended by `timeout 240`, exit 124.
+- The input that does it is one file: of the 265 files in `scripts/`, only `scripts/nba-client-path-probe.mjs` took over 3 seconds through the three passes (each file under `timeout 3`). It was added by `51fbbdea` on 2026-12-08, the day after the last green full run (2026-12-07, run 47890683937, shard 8 in 86 minutes). Until then no script the self-test scans carried a string that triggered it, which is why the entry passed for weeks and then did not.
+- Every shard that holds a mutation hanging like this would be cancelled at its cap, which is what runs 49429809831 and 49444539553 showed, with nothing in the log to say so; the start line and the A4 limit (30 minutes, then a named fatal) exist because of it.
+
+**Fix.** The mutant's string pass is made unambiguous (`(?:\\[\s\S]|(?!\1)[^\\])*`: a backslash takes its next character, any other character is not a backslash), which keeps the three-passes-in-the-wrong-order shape the claim is about and cannot split a backslash run two ways. On the same file the unambiguous form takes 2 ms. The entry alone: CAUGHT in 1.6 s (it was 4 minutes and no answer). With the mutant in place (measured at `05a73aee`, in a scratch checkout) `row-confidence --self-test` fails 6 of 30 checks, the first of them "A `//` INSIDE A STRING DOES NOT HIDE WHAT COMES AFTER IT", which is the entry's claim; the unmutated tree reads 30/30 there.
+
+**Not yet run.** Chunk 3's 13th to 16th mutations, and the whole table under the corrected harness: `verify-full` is the next step, at the cost of the full 8-shard run.
+
 ## STAGED (Rule 74): the run itself
 Staged: `mutation-bisect.yml`. Blocked by: a workflow cannot be dispatched before it is on `main`, and this container cannot run it (the matrix, the composite action and the runner build are the runner's). Unblocked when: dispatched on `main` after this lands. Verify:
 ```bash
@@ -31,4 +47,4 @@ gh api -X POST repos/jeffunglesbee-create/field-laboratory/actions/workflows/mut
 # then, per chunk job: conclusion success, or cancelled/failure with a log whose last `start [<id>] k of N` line names the mutation.
 gh api repos/jeffunglesbee-create/field-laboratory/actions/runs/<run id>/jobs --paginate -q '.jobs[] | [.name, .conclusion] | @tsv'
 ```
-Done condition: the hung mutation is named (its id, from a cancelled chunk's log), or every chunk passes, which would say the hang depends on the whole shard's order and not on any one mutation (a finding, and the next question).
+Done condition: the hung mutation is named (its id, from a cancelled chunk's log), or every chunk passes, which would say the hang depends on the whole shard's order and not on any one mutation (a finding, and the next question). MET 2026-12-15: named, reproduced, fixed (above).
