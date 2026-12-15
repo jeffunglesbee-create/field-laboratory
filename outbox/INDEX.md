@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7875741` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49591569281 |
+| `8d820b1` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | docs: the GIO breadth sweep ran (29 of 93 cells, all PASS); summary leg confirmed only for espnSport sports, and NHL, CBB and postseason games are unreachable |
+| `b5d6362` | 2026-12-15 | [gio-breadth-sweep-20261215T163722Z.json](gio-breadth-sweep-20261215T163722Z.json) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49591579200 |
+| `b5d6362` | 2026-12-15 | [gio-breadth-sweep-20261215T163722Z.txt](gio-breadth-sweep-20261215T163722Z.txt) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49591579200 |
+| `6b3c49e` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | feat: GIO breadth sweep, one game per sport and state asked of the deployed relay |
+| `d3d8b45` | 2026-12-15 | [cc-session-2026-12-15-live-check-deploy-landed.md](cc-session-2026-12-15-live-check-deploy-landed.md) | docs: the live-check deploy-landed red of 09:48Z was the newest landable commit's verify still running; the proposal is filed on the deploy-landed CC-CMD |
+| `854721f` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | docs: the client consumer of the relay's field.gio.v1 is deployed (jubilant-bassoon run 49559516398) |
+| `f99ab1f` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `0655b1d` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | docs: the relay serves briefType on the deployed Worker and the client consumer was read live (run 49525786640; jubilant-bassoon run 49528694106) |
 | `c9a0a21` | 2026-12-15 | [v2-gio-401910098-20261215T110713Z.context.json](v2-gio-401910098-20261215T110713Z.context.json) | probe: GET /v2/gio body and what it served from the deployed relay, run 49525786640 |
 | `c9a0a21` | 2026-12-15 | [v2-gio-401910098-20261215T110713Z.json](v2-gio-401910098-20261215T110713Z.json) | probe: GET /v2/gio body and what it served from the deployed relay, run 49525786640 |
