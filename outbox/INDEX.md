@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0655b1d` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | docs: the relay serves briefType on the deployed Worker and the client consumer was read live (run 49525786640; jubilant-bassoon run 49528694106) |
+| `c9a0a21` | 2026-12-15 | [v2-gio-401910098-20261215T110713Z.context.json](v2-gio-401910098-20261215T110713Z.context.json) | probe: GET /v2/gio body and what it served from the deployed relay, run 49525786640 |
+| `c9a0a21` | 2026-12-15 | [v2-gio-401910098-20261215T110713Z.json](v2-gio-401910098-20261215T110713Z.json) | probe: GET /v2/gio body and what it served from the deployed relay, run 49525786640 |
+| `c9a0a21` | 2026-12-15 | [v2-gio-401910098-20261215T110713Z.txt](v2-gio-401910098-20261215T110713Z.txt) | probe: GET /v2/gio body and what it served from the deployed relay, run 49525786640 |
+| `8099aa9` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `439a4e2` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49520148711 |
 | `d8696b4` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
 | `d8696b4` | 2026-12-15 | [gio-brief-mutation-after-2026-12-15.json](gio-brief-mutation-after-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
