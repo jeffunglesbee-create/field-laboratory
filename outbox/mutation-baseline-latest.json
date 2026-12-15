@@ -1,12 +1,10 @@
 {
-  "at": "2026-12-07T19:56:25.024Z",
+  "at": "2026-12-15T06:55:09.103Z",
   "scope": "full",
   "ran": 117,
-  "from_mutations": 2428,
-  "failing": 0,
-  "notApplicable": [
-    "node scripts/run-row.mjs \"this session wrote its outbox\""
-  ],
+  "from_mutations": 2447,
+  "failing": 1,
+  "notApplicable": [],
   "results": [
     {
       "cmd": "node scripts/pickem-check.mjs",
@@ -154,8 +152,7 @@
     },
     {
       "cmd": "node scripts/run-row.mjs \"this session wrote its outbox\"",
-      "passed": false,
-      "notApplicable": true
+      "passed": true
     },
     {
       "cmd": "node scripts/run-row.mjs \"source changes arrive with an outbox entry\"",
@@ -163,7 +160,9 @@
     },
     {
       "cmd": "node scripts/run-row.mjs \"every governed commit paired source with outbox\"",
-      "passed": true
+      "passed": false,
+      "status": 1,
+      "tail": "FAIL  every governed commit paired source with outbox\n  node scripts/history-check.mjs\n      FAIL  1 commit(s) changed source without an outbox entry:\n            → 1c4d34b  Add read-only Big Balls Sports Data source census"
     },
     {
       "cmd": "bash -c '! node scripts/mutation-check.mjs --only known-survivor'",
@@ -479,19 +478,27 @@
     }
   ],
   "shards": {
-    "of": 8,
+    "of": 16,
     "mode": "watch",
     "wallMs": [
-      4486524,
-      4783829,
-      3886756,
-      5117074,
-      4631930,
-      5099449,
-      5299850,
-      5112001
+      2588278,
+      2410324,
+      2795576,
+      2336690,
+      2693598,
+      1960420,
+      2205310,
+      2324975,
+      2077161,
+      2083383,
+      3056817,
+      2668615,
+      2092384,
+      2125750,
+      2368323,
+      2678369
     ],
-    "longestMs": 5299850,
-    "sumMs": 38417413
+    "longestMs": 3056817,
+    "sumMs": 38465973
   }
 }
