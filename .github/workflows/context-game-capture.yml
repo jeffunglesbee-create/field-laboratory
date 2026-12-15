@@ -1,0 +1,91 @@
+# What does the DEPLOYED relay's GET /context/game/{id} actually return?
+# scripts/gio-lib.mjs reads contextResp.archive.briefs[0].brief_text. The relay's source (field-relay-nba src/index.js, findBriefs) builds `archive` as
+# { gameBriefs, slateBrief, priorBrief } and no `briefs` key, and the committed GIO evidence (outbox/gio-live-2026-12-13-401910098-20261215T004501Z.json) reads
+# context.brief = null beside context source "ok". Source is not the deployed Worker: this asks the Worker. The sandbox cannot read *.workers.dev (the agent
+# proxy answers 403), so a runner is the only place this can be asked (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# Evidence: outbox/context-game-<id>-<UTC>.json (the body, byte for byte) and outbox/context-game-<id>-<UTC>.txt (HTTP status, the keys of the body and of
+# its `archive`, the length of each list in `archive`), committed to the branch the run was dispatched on (main). One GET request to the owner's own relay.
+# DISPATCH ONLY, no schedule (CLAUDE.md, "Actions budget").
+name: context-game-capture
+
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: 'The id after /context/game/ (the GIO evidence carries archiveId NBA_2026-12-13_e401910098).'
+        required: false
+        default: 'NBA_2026-12-13_e401910098'
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch the route and report its shape
+        id: fetch
+        continue-on-error: true
+        env:
+          GAME: ${{ inputs.game }}
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          base="outbox/context-game-${GAME}-${stamp}"
+          url="https://field-relay-nba.jeffunglesbee.workers.dev/context/game/${GAME}"
+          code="$(curl -sS -o "${base}.json" -w '%{http_code}' "${url}")" || code="curl-failed"
+          {
+            echo "GET /context/game/${GAME} at ${stamp}: HTTP ${code}, $(wc -c < "${base}.json") bytes"
+            node -e '
+              const d = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8"));
+              console.log("body keys:    " + Object.keys(d).join(", "));
+              console.log("resolved:     " + d.resolved + "   id_form: " + d.id_form);
+              const a = d.archive;
+              if (a === null || typeof a !== "object") { console.log("archive:      " + JSON.stringify(a)); process.exit(0); }
+              console.log("archive keys: " + Object.keys(a).join(", "));
+              for (const k of Object.keys(a)) {
+                const v = a[k];
+                console.log("  archive." + k + ": " + (Array.isArray(v) ? "array of " + v.length : v === null ? "null" : typeof v) +
+                  (Array.isArray(v) && v[0] && typeof v[0] === "object" ? "; first item keys: " + Object.keys(v[0]).join(", ") : "") +
+                  (!Array.isArray(v) && v && typeof v === "object" ? "; keys: " + Object.keys(v).join(", ") : ""));
+              }
+              console.log("has archive.briefs:     " + Object.prototype.hasOwnProperty.call(a, "briefs"));
+              console.log("has archive.gameBriefs: " + Object.prototype.hasOwnProperty.call(a, "gameBriefs"));
+              console.log("game.note:    " + JSON.stringify(d.game && d.game.note));
+            ' "${base}.json"
+          } > "${base}.txt" 2>&1 || true
+          cat "${base}.txt"
+          cat "${base}.txt" >> "$GITHUB_STEP_SUMMARY"
+          [ "${code}" = "200" ]
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/context-game-*T*Z.json outbox/context-game-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: GET /context/game body and shape from the deployed relay, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the route did not answer 200
+        if: steps.fetch.outcome != 'success'
+        run: |
+          echo "context-game-capture: the fetch step's outcome was ${{ steps.fetch.outcome }}. The committed .txt says the HTTP status."
+          exit 1
