@@ -17,9 +17,9 @@
 //     conclusion. It does not sit out the rest of a wait that cannot succeed.
 //   - a shard that is still running when the attempts are spent is named with its job state.
 //
-// Time is counted in POLLS, not read from a clock: `attempts` x `interval` is the budget (300 x 30 s = 150 min). It has to outlast the 150 minutes a shard job
+// Time is counted in POLLS, not read from a clock: `attempts` x `interval` is the budget (180 x 30 s = 90 min). It has to outlast the 90 minutes a shard job
 // is allowed to run (`sharded-row-check.mjs` reads both and fails if it does not), or the gate would give up on a shard that the runner still lets finish: one shard alone on the idle
-// dev container took 43 minutes on 2026-11-06 (docs/GATE-TIMING.md), and 80 polls were 40; on a runner on 2026-12-15 a shard needed 90 minutes or more and the old 200 polls (100 minutes) left 10 minutes over the old 90-minute cap. This script is
+// dev container took 43 minutes on 2026-11-06 (docs/GATE-TIMING.md), and 80 polls were 40; on a runner on 2026-12-15, with eight shards, a shard needed 90 minutes or more and the old 200 polls (100 minutes) left 10 minutes over the old 90-minute cap; with sixteen the slowest takes 52 (two runs), and 90 is the cap again. This script is
 // named in the gate's mutation row, and row-confidence.mjs permits a clock read only as a captured constant.
 //
 // THE TOKEN GOES TO THE API AND NOWHERE ELSE. The artifact download answers with a redirect to blob storage; fetch drops the
@@ -38,7 +38,7 @@ const indexOf = name => Number(/^mutation-shard-(\d+)-of-/.exec(name)[1])
 const sleep = ms => new Promise(r => setTimeout(r, ms))
 
 /** The wait, in polls and seconds between them. `sharded-row-check.mjs` reads these through `optionsOf`, so the budget it compares with the shard jobs' cap is the one the command really uses. */
-export const DEFAULT_ATTEMPTS = 300
+export const DEFAULT_ATTEMPTS = 180
 export const DEFAULT_INTERVAL_S = 30
 
 /** The command's options, from an argv in `process.argv`'s shape (`[node, script, <dir>, ...flags]`). */

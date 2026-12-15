@@ -86,10 +86,11 @@ jobs:
   shard:
     name: mutation shard ${{ matrix.index }} of 16
     runs-on: ubuntu-latest
-    # One shard alone took 43 minutes on the idle 4-core dev container (docs/GATE-TIMING.md, 2026-11-06). Measured on a runner 2026-12-15 (run 49429809831): seven shards took 62 to 90 minutes and the eighth was cancelled at this cap
-    # (it had run 89 minutes in its harness step), which failed the gate's mutation row on a run in which nothing else was wrong. This bounds a hung browser mutation; it is raised from 90 so that a shard that is only slow is not cancelled.
+    # One shard alone took 43 minutes on the idle 4-core dev container (docs/GATE-TIMING.md, 2026-11-06). On a runner with eight shards (2026-12-15, runs 49429809831 and 49444539553) the healthy ones took 62 to 93 minutes, and the cap was
+    # 90 and then 150. With sixteen shards the slowest took 52 min 0 s and 52 min 7 s on two runs (49475943730 and 49496602916; the others 32 to 50): this is 90, 1.7 times that, so a shard that is only slow is not cancelled and a hung one
+    # costs 90 minutes and not 150. This bounds a hung browser mutation; a hung EXPECTATION ends sooner, at 30 minutes, with the mutation named (EXPECT_LIMIT_S in scripts/mutation-check.mjs). Re-measure when the slowest passes about 70 minutes.
     # The gate's wait for the shards (scripts/mutation-await.mjs) has to outlast it, and scripts/sharded-row-check.mjs fails if it does not: change one and the other with it.
-    timeout-minutes: 150
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
