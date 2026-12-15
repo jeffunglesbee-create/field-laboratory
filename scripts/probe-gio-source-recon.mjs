@@ -413,6 +413,21 @@ export async function live({ relaySrc, outBase }) {
   const pos = out.gamecenter.final1?.viaRelay?.landing
   if (!pos || pos.status !== 200 || !pos.scalars?.homeAbbrev) failures.push(`A positive control: the latest final's landing through the relay did not answer with a home team (status ${pos?.status ?? 'none'})`)
 
+  // F: what GET /v2/gio serves for those same NHL games today, asked by the slate's own id (g.id === event is one of the route's three match rules).
+  out.gioNow = {}
+  for (const [k, g] of Object.entries(picks)) {
+    if (!g) { out.gioNow[k] = null; continue }
+    const r = await get(`${RELAY}/v2/gio?sport=nhl&date=${g.date}&event=${encodeURIComponent(g.id)}`)
+    const b = r.body && typeof r.body === 'object' ? r.body : null
+    out.gioNow[k] = {
+      asked: `/v2/gio?sport=nhl&date=${g.date}&event=${g.id}`, status: r.status, error: b?.error ?? null,
+      id: b?.id ?? null, archiveId: b?.archiveId ?? null, espnEventId: b?.espnEventId ?? null, sources: b?.provenance?.sources ?? null,
+      venue: b?.venue ?? null, hasBrief: Boolean(b?.context?.brief), briefType: b?.context?.briefType ?? null, market: b?.market ?? null, leaders: Array.isArray(b?.leaders) ? b.leaders.length : null,
+      injuriesCount: b?.context?.injuriesCount ?? null,
+    }
+    await pause(300)
+  }
+
   // C
   const bsd = await readBsd(today)
   out.bsd = { perDay: bsd.perDay, ...eventFieldReport(bsd.events) }
@@ -488,6 +503,12 @@ export function report(o) {
     }
   }
   p(`   negative control (nonexistent id): relay HTTP ${o.negativeControlGamecenter.relayStatus}, direct HTTP ${o.negativeControlGamecenter.directStatus}`)
+  p('')
+  p('F. What GET /v2/gio serves for those NHL games today (asked by the slate id)')
+  for (const [k, v] of Object.entries(o.gioNow)) {
+    if (!v) { p(`   ${k}: no such game`); continue }
+    p(`   ${k}: ${v.asked} -> HTTP ${v.status}${v.error ? ` error ${v.error}` : ''}; id ${v.id}; archiveId ${v.archiveId}; espnEventId ${v.espnEventId}; sources ${JSON.stringify(v.sources)}; venue ${JSON.stringify(v.venue)}; brief ${v.hasBrief} (${v.briefType}); market ${JSON.stringify(v.market)}; leaders ${v.leaders}; injuriesCount ${JSON.stringify(v.injuriesCount)}`)
+  }
   p('')
   p(`C. BSD events by date (relay): ${JSON.stringify(o.bsd.perDay)}; events ${o.bsd.events}; venue NAME on any event row: ${o.bsd.hasVenueName}`)
   p(`   event row fields (count of ${o.bsd.events}): ${Object.entries(o.bsd.fieldCounts).map(([k, v]) => `${k}:${v}`).join(' ')}`)

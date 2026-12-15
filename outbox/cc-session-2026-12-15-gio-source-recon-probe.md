@@ -15,6 +15,7 @@ Lab half of Phase 1 of the "GIO Source Resilience and Sport-Independent Game Ide
 3. BSD events by date (relay cache) for the last three days: the field names of the event row and whether any carries a venue name.
 4. The relay's own `src/bsd-game-join.js` (imported from the checkout, not copied) applied to every soccer slate game of the last three dates, and the archive's stored `bsd_event_id` for the same games set beside it.
 5. The relay's read-only `/archive/date/<d>` for the same nine dates: each NHL slate game's two archive twins (the row whose `espn_event_id` column holds the NHL game id, and the ESPN-keyed row matched on the archive date and on the full name ending with the row's nickname), checked against ESPN's own scoreboard as an independent reading.
+6. What `GET /v2/gio` serves today for the same three NHL games, asked by the slate id (the route already matches `g.id === event`): the baseline the later phases are measured against.
 
 ## Verified in the sandbox
 
