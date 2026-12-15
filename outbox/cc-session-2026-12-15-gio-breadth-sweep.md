@@ -1,4 +1,4 @@
-# Session 2026-12-15: the GIO breadth sweep (built; the live run is the next step)
+# Session 2026-12-15: the GIO breadth sweep (built and run)
 
 Session doc (Rule 67). Spec: `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md`, section 4. Owner's order for this step, 2026-12-15: "Yes, run the breadth sweep" and, after the first interruption, "Yes, resume the sweep".
 
@@ -26,3 +26,14 @@ Start: `d3d8b45f` (lab main). This commit: the sweep, its workflow and the two d
 
 ## Done condition and the next step
 See section 4 of the CC-CMD. The next step is the dispatch of `gio-breadth-sweep.yml`; its evidence commit and a RESULT section here follow.
+
+## RESULT
+- Pushed `6b3c49e0`; dispatched `gio-breadth-sweep.yml` (run 49591579200, 16:37Z, success, 135 s; the self-test and the mutation run passed in the same job before the live step).
+- Evidence on `main`: `outbox/gio-breadth-sweep-20261215T163722Z.json` (77,915 bytes, every answer byte for byte) and `.txt`.
+- `checked 29 of 93 cells (31 sports x 3 states): 29 PASS, 0 FAIL, 64 had no game in the window, 0 not measurable`. Done-condition assertion: `rows=31 total=93 asked+none+noSlate=93`.
+- The premise (summary leg only for sports with `espnSport`) was tried and held: 9 of 9 answered `espnSport` cells `summary: ok`, 20 of 20 others `unavailable`.
+- New findings, each checked in D1 before being written (details in section 4 of the CC-CMD): NHL games are unreachable from `/v2/gio` (slate has no `espnEventId`; the archive holds the game twice, once with the NHLE id in `espn_event_id`; 38 of 649 NHL rows); CBB games are in a third table the route does not read; a `game_live` brief is served for a scheduled game when it is the newest.
+- Not measured: mlb and wnba (no game in the window), live state for 30 of 31 sports (run at 11:37 ET), whether ESPN's summary would answer for the sports that skip it.
+
+## Next
+The probe in section 4 "Next" (1), then the relay change, then an evening sweep. No relay or client file was changed in this session.
