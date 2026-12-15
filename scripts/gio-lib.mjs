@@ -22,13 +22,15 @@ export function mlToProb(ml) {
   return n < 0 ? (-n) / (-n + 100) : 100 / (n + 100);
 }
 
-export function computeImpliedWinProb(pickcenter, sport) {
+// Same rule as the relay's computeImpliedWinProb (field-relay-nba src/gio-v1.js, changed 2026-12-15): the draw share follows the draw PRICE, `drawOdds.moneyLine`, present in 15 of 15
+// soccer events probed 2026-12-15 (outbox/espn-summary-gio-fields-20261215T170705Z.*) and absent in the NBA and NHL events; `drawMoneyLine` was present in 0 of 15. This took a list of
+// 9 sports, which left out 4 of the 15 probed competitions (eflchamp, eflone, efltwo, efltrophy).
+export function computeImpliedWinProb(pickcenter) {
   if (!pickcenter) return null;
   const awayRaw = mlToProb(pickcenter.awayTeamOdds?.moneyLine);
   const homeRaw = mlToProb(pickcenter.homeTeamOdds?.moneyLine);
   if (awayRaw == null || homeRaw == null) return null;
-  const isSoccer = ['epl', 'laliga', 'seriea', 'bundesliga', 'ligue1', 'mls', 'ucl', 'facup', 'eflcup'].includes(sport);
-  const drawRaw = isSoccer ? mlToProb(pickcenter.drawOdds?.moneyLine ?? pickcenter.drawMoneyLine) : null;
+  const drawRaw = mlToProb(pickcenter.drawOdds?.moneyLine);
   const total = awayRaw + homeRaw + (drawRaw ?? 0);
   if (total <= 0) return null;
   const round3 = v => Math.round((v / total) * 1000) / 1000;
@@ -58,8 +60,10 @@ function extractLeaders(summaryResp) {
   return out.slice(0, 6);
 }
 
+// Same rule as the relay's (2026-12-15): a summary with no `injuries` list says nothing about injuries, so null; a list that is present and has no entry for a team is 0 for that team.
 function extractInjuriesCount(summaryResp, awayId, homeId) {
-  const groups = Array.isArray(summaryResp?.injuries) ? summaryResp.injuries : [];
+  if (!Array.isArray(summaryResp?.injuries)) return null;
+  const groups = summaryResp.injuries;
   let away = 0;
   let home = 0;
   for (const g of groups) {
@@ -119,7 +123,8 @@ export function assembleGio({
       name: venueInfo?.fullName || g.venue || ctxGame?.venue || null,
       city: venueInfo?.address?.city || null,
       state: venueInfo?.address?.state || null,
-      indoor: venueInfo ? venueInfo.grass === false : null,
+      // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15); a venue with no `grass` key says nothing: null, not false.
+      indoor: typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null,
     },
     broadcast: {
       streams,
@@ -147,7 +152,7 @@ export function assembleGio({
         away: pc.awayTeamOdds?.moneyLine ?? null,
         home: pc.homeTeamOdds?.moneyLine ?? null,
       },
-      impliedWinProb: computeImpliedWinProb(pc, g.sport),
+      impliedWinProb: computeImpliedWinProb(pc),
     } : null,
     leaders: extractLeaders(summaryResp),
     context: {
@@ -358,18 +363,30 @@ async function runSelfTest() {
     for (const v of [0, '0', 'abc', undefined, null, NaN, Infinity]) assert.equal(mlToProb(v), null, String(v));
   });
 
-  scenario('implied win probability: the margin is removed, a draw only for a sport with draws, one missing side is null', () => {
+  scenario('a summary with no injuries list (soccer) and a venue with no grass key say nothing: injuriesCount and indoor are null, not 0 and 0 and not outdoor', () => {
+    const soccer = assembleGio({ slateGame: { id: 'g' }, summaryResp: { gameInfo: { venue: { fullName: 'The Ground', address: { city: 'Hull' } } } } });
+    assert.equal(soccer.context.injuriesCount, null);
+    assert.equal(soccer.venue.indoor, null);
+    assert.equal(soccer.venue.name, 'The Ground');
+    assert.equal(assembleGio({ slateGame: { id: 'g' } }).context.injuriesCount, null, 'no summary at all');
+    assert.deepEqual(assembleGio({ slateGame: { id: 'g' }, summaryResp: { injuries: [] } }).context.injuriesCount, { away: 0, home: 0 }, 'a present, empty list is 0 and 0');
+  });
+
+  scenario('implied win probability: the margin is removed, the draw share follows the draw price (not the sport), one missing side is null', () => {
     const two = { awayTeamOdds: { moneyLine: -316 }, homeTeamOdds: { moneyLine: 255 } };
     // by hand: 316/416 = 0.759615 and 100/355 = 0.281690, total 1.041305; 0.759615 / 1.041305 = 0.729 and 0.281690 / 1.041305 = 0.271 (they sum to 1)
-    assert.deepEqual(computeImpliedWinProb(two, 'nba'), { away: 0.729, home: 0.271, draw: null });
+    assert.deepEqual(computeImpliedWinProb(two), { away: 0.729, home: 0.271, draw: null });
     const three = { awayTeamOdds: { moneyLine: 150 }, homeTeamOdds: { moneyLine: 200 }, drawOdds: { moneyLine: 230 } };
     // by hand: 0.4, 0.333333 and 0.303030, total 1.036364: 0.386, 0.322 and 0.292 (they sum to 1)
-    assert.deepEqual(computeImpliedWinProb(three, 'epl'), { away: 0.386, home: 0.322, draw: 0.292 });
-    // the same payload for a sport with no draw: the draw price is no part of it. By hand: 0.4 / 0.733333 = 0.545 and 0.333333 / 0.733333 = 0.455
-    assert.deepEqual(computeImpliedWinProb(three, 'nba'), { away: 0.545, home: 0.455, draw: null });
-    assert.equal(computeImpliedWinProb({ awayTeamOdds: { moneyLine: -316 } }, 'nba'), null, 'no home price');
-    assert.equal(computeImpliedWinProb({ homeTeamOdds: { moneyLine: 255 } }, 'nba'), null, 'no away price');
-    assert.equal(computeImpliedWinProb(null, 'nba'), null);
+    assert.deepEqual(computeImpliedWinProb(three), { away: 0.386, home: 0.322, draw: 0.292 });
+    // Until 2026-12-15 this row asserted that the SAME payload for an 'nba' game left the draw price out (0.545 / 0.455), because the draw was read only for a list of 9 sports. The list
+    // left out 4 of the 15 soccer competitions probed on that day, whose draw price ESPN publishes, and no probed NBA or NHL event carries one, so the share follows the price.
+    // By hand, a competition no list named (eflone: -150 / +350 / +330): 0.6, 0.222222 and 0.232558, total 1.05478: 0.569, 0.211 and 0.22 (they sum to 1)
+    assert.deepEqual(computeImpliedWinProb({ awayTeamOdds: { moneyLine: -150 }, homeTeamOdds: { moneyLine: 350 }, drawOdds: { moneyLine: 330 } }), { away: 0.569, home: 0.211, draw: 0.22 });
+    assert.equal(computeImpliedWinProb({ ...two, drawMoneyLine: 230 }).draw, null, 'drawMoneyLine is a key ESPN did not send in 15 of 15 events: not read');
+    assert.equal(computeImpliedWinProb({ awayTeamOdds: { moneyLine: -316 } }), null, 'no home price');
+    assert.equal(computeImpliedWinProb({ homeTeamOdds: { moneyLine: 255 } }), null, 'no away price');
+    assert.equal(computeImpliedWinProb(null), null);
   });
 
   scenario('leaders: at most six, an empty category is skipped, each carries its team', () => {
