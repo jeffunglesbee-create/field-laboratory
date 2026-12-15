@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4e0f0d0` | 2026-12-15 | [cc-session-2026-12-15-gio-source-recon-probe.md](cc-session-2026-12-15-gio-source-recon-probe.md) | probe: GIO source recon reads the archive twins of each NHL slate game and checks them against ESPN's scoreboard; soccer archive bsd_event_id against the strict join |
+| `a70e869` | 2026-12-15 | [gio-source-recon-20261215T174152Z.json](gio-source-recon-20261215T174152Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49605574585 |
+| `a70e869` | 2026-12-15 | [gio-source-recon-20261215T174152Z.txt](gio-source-recon-20261215T174152Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49605574585 |
+| `179f689` | 2026-12-15 | [cc-session-2026-12-15-gio-source-recon-probe.md](cc-session-2026-12-15-gio-source-recon-probe.md) | probe: GIO source recon (NHL gamecenter, NHL-to-ESPN identity crosswalk, BSD events, strict soccer join), dispatch-only, self-test 15 rows each mutated |
+| `d9e603b` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `02a2ffa` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49601153838 |
 | `d961d56` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | fix: the lab GIO assembler follows the relay's three extractor rules |
 | `10e45bf` | 2026-12-15 | [espn-summary-gio-fields-20261215T171054Z.json](espn-summary-gio-fields-20261215T171054Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49598964894 |
