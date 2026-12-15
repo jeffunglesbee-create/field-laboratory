@@ -1,0 +1,67 @@
+# What does the DEPLOYED relay's GET /v2/gio serve for each of the 31 sports it knows, and for a game in each state (pre, live, final)?
+# GET /v2/gio has been read live for two games (NBA 401910098, NFL 401873119). By reading field-relay-nba src/gio-v1.js the summary leg runs only where V2_LEAGUES
+# carries `espnSport`, which six of the 31 entries do; this asks the Worker instead of reading the source. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md,
+# "Follow-up 2026-12-15: breadth". The sandbox cannot read *.workers.dev (the agent proxy answers 403), so a runner is the only place this can be asked
+# (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# The self-test (13 rows) and the mutation run (11 mutants, each must turn exactly its declared rows red, Rule 90) come BEFORE the live sweep, so the evidence below
+# exists only when the sweep is able to fail. The sweep prints "checked N of M cells" (Rule 91). Evidence: outbox/gio-breadth-sweep-<UTC>.json (every answer, byte for byte,
+# and the per-cell verdicts) and .txt (the summary line, the matrix, the richness of each answered cell).
+# Cost: at most 13 /v2/games calls per sport (it stops at the first date range that holds the three states) and at most 93 /v2/gio calls, 150 ms apart, to the
+# owner's own relay; handleV2Games reads ESPN and KV only (no Odds API credits). DISPATCH ONLY, no schedule.
+name: gio-breadth-sweep
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sweep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The sweep can fail (self-test, then Rule 90 mutation run)
+        run: |
+          node scripts/gio-breadth-sweep.mjs --self-test
+          node scripts/gio-breadth-sweep.mjs --mutate
+
+      - name: Ask the deployed relay, one game per sport and state
+        id: sweep
+        continue-on-error: true
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          node scripts/gio-breadth-sweep.mjs --live --out "outbox/gio-breadth-sweep-${stamp}"
+          cat "outbox/gio-breadth-sweep-${stamp}.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/gio-breadth-sweep-*T*Z.json outbox/gio-breadth-sweep-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: GET /v2/gio for one game per sport and state from the deployed relay, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when no sport's slate answered
+        if: steps.sweep.outcome != 'success'
+        run: |
+          echo "gio-breadth-sweep: the sweep step's outcome was ${{ steps.sweep.outcome }}. The committed .txt, if any, says why."
+          exit 1
