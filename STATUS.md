@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `94e63c8` at "Every gate row has teeth" — 1 of 122 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 49469229626](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49469229626)
+**running** on `c477b5e`
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `e940453` — failing step unknown: the run's steps could not be read — [run 49471432005](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/49471432005)
+`live-check` (post-deploy, against the deployed page): **running** on `c477b5e`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `39c83f3` — behind newest deployable `94e63c8` (deploy not landed) |
+| Cloudflare Workers | live | `39c83f3` — behind newest deployable `c477b5e` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

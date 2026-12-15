@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c477b5e` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: verify-full runs sixteen mutation shards, not eight, and a check reads the six places that hold the count together |
+| `b8276a6` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | fix: a mutant whose string regex backtracked without end on nba-client-path-probe.mjs hung shard 8 of the full gate; make it terminate and stay caught |
+| `0800cbd` | 2026-12-15 | [cc-session-2026-12-15-a4-expectation-limit.md](cc-session-2026-12-15-a4-expectation-limit.md) | fix: the A4 expectation limit read the clock bare, which row-confidence refuses, so every mutation that runs its self-test failed the baseline |
 | `e940453` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49469229626 |
 | `94e63c8` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: mutation-bisect.yml was not valid YAML (a colon in a plain scalar), so GitHub refused to dispatch it |
 | `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
