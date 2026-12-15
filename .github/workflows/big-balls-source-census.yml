@@ -1,0 +1,36 @@
+name: Big Balls Sports Data — Source Census
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/big-balls-source-census.mjs"
+      - ".github/workflows/big-balls-source-census.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  census:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run read-only source census
+        env:
+          BIGBALLS_API_KEY: ${{ secrets.BIGBALLS_API_KEY }}
+        run: node scripts/big-balls-source-census.mjs
+      - name: Upload census report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: big-balls-source-census
+          path: |
+            outbox/big-balls-source-census-latest.json
+            outbox/big-balls-source-census-latest.md
+          if-no-files-found: warn
+          retention-days: 30
