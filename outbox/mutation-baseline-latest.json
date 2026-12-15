@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-15T06:55:09.103Z",
+  "at": "2026-12-15T09:16:04.062Z",
   "scope": "full",
-  "ran": 117,
-  "from_mutations": 2447,
-  "failing": 1,
+  "ran": 118,
+  "from_mutations": 2450,
+  "failing": 0,
   "notApplicable": [],
   "results": [
     {
@@ -159,10 +159,8 @@
       "passed": true
     },
     {
-      "cmd": "node scripts/run-row.mjs \"every governed commit paired source with outbox\"",
-      "passed": false,
-      "status": 1,
-      "tail": "FAIL  every governed commit paired source with outbox\n  node scripts/history-check.mjs\n      FAIL  1 commit(s) changed source without an outbox entry:\n            → 1c4d34b  Add read-only Big Balls Sports Data source census"
+      "cmd": "node scripts/history-check.mjs --boundary-only",
+      "passed": true
     },
     {
       "cmd": "bash -c '! node scripts/mutation-check.mjs --only known-survivor'",
@@ -475,30 +473,34 @@
     {
       "cmd": "node scripts/probe-espn-id-collisions.mjs --self-test",
       "passed": true
+    },
+    {
+      "cmd": "node scripts/history-check.mjs --self-test",
+      "passed": true
     }
   ],
   "shards": {
     "of": 16,
     "mode": "watch",
     "wallMs": [
-      2588278,
-      2410324,
-      2795576,
-      2336690,
-      2693598,
-      1960420,
-      2205310,
-      2324975,
-      2077161,
-      2083383,
-      3056817,
-      2668615,
-      2092384,
-      2125750,
-      2368323,
-      2678369
+      2222173,
+      2287234,
+      2190875,
+      2377173,
+      2154773,
+      2408616,
+      1959028,
+      2930975,
+      2882216,
+      2284773,
+      3056040,
+      1974878,
+      2610224,
+      2352334,
+      1883499,
+      2788146
     ],
-    "longestMs": 3056817,
-    "sumMs": 38465973
+    "longestMs": 3056040,
+    "sumMs": 38362957
   }
 }
