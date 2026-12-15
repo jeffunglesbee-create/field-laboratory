@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-13T22:14:17.454Z",
+  "at": "2026-12-15T02:40:46.068Z",
   "method": "table-v2: ppg + 0.25*gdpg + 0.10*gfpg, home +0.42, scale 1.14, draw 0.27 for every match",
   "join": {
     "resolved": 20,
@@ -54,7 +54,7 @@
     {
       "subject": "epl-fixture-146",
       "provenance": "Modelled",
-      "value": "0.451163/0.270000/0.278837"
+      "value": "0.490890/0.270000/0.239110"
     }
   ]
 }
