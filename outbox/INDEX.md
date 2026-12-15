@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `ab1319a` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `7ffec97` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49496580496 |
+| `687315d` | 2026-12-15 | [cc-session-2026-12-15-history-row-hermetic.md](cc-session-2026-12-15-history-row-hermetic.md) | ci: the mutation that defends the history boundary no longer reads the live history, so one bad commit costs its own row and not the mutation row |
+| `9102120` | 2026-12-15 | [cc-session-2026-12-15-history-boundary-tenth.md](cc-session-2026-12-15-history-boundary-tenth.md) | docs: move the history boundary a tenth time, 177412ba/40 -> d96b46c9/41, absorbing 1c4d34b |
+| `b02c32d` | 2026-12-15 | [cc-session-2026-12-14-gio-live-runner.md](cc-session-2026-12-14-gio-live-runner.md) | outbox: the first sixteen-shard full run (52 min, 94/100, one cause), and the GIO live run read as verified |
+| `b02c32d` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | outbox: the first sixteen-shard full run (52 min, 94/100, one cause), and the GIO live run read as verified |
+| `d923328` | 2026-12-15 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of ff70bb8 [skip ci] |
 | `dfded3b` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49475027174 |
 | `c477b5e` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: verify-full runs sixteen mutation shards, not eight, and a check reads the six places that hold the count together |
 | `b8276a6` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | fix: a mutant whose string regex backtracked without end on nba-client-path-probe.mjs hung shard 8 of the full gate; make it terminate and stay caught |
