@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `94e63c8` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: mutation-bisect.yml was not valid YAML (a colon in a plain scalar), so GitHub refused to dispatch it |
 | `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-bisect.md](cc-session-2026-12-15-shard-bisect.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
 | `4bc6740` | 2026-12-15 | [cc-session-2026-12-15-shard-cap.md](cc-session-2026-12-15-shard-cap.md) | ci: a dispatch-only workflow that runs one slice of the mutation table as parallel short jobs, to name the mutation that hangs shard 8 |
 | `81a3a82` | 2026-12-15 | [cc-session-2026-12-15-a4-expectation-limit.md](cc-session-2026-12-15-a4-expectation-limit.md) | ci: end an expectation that never ends at its limit and name the mutation (residual A4), and print a start line per mutation |
