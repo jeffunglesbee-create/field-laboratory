@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `37abadd` | 2026-12-15 | [cc-session-2026-12-15-gio-source-recon-probe.md](cc-session-2026-12-15-gio-source-recon-probe.md) | probe: GIO source recon also reads what GET /v2/gio serves for NHL games today (the baseline) |
+| `2ea27da` | 2026-12-15 | [gio-source-recon-20261215T174704Z.json](gio-source-recon-20261215T174704Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49606644663 |
+| `2ea27da` | 2026-12-15 | [gio-source-recon-20261215T174704Z.txt](gio-source-recon-20261215T174704Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49606644663 |
 | `4e0f0d0` | 2026-12-15 | [cc-session-2026-12-15-gio-source-recon-probe.md](cc-session-2026-12-15-gio-source-recon-probe.md) | probe: GIO source recon reads the archive twins of each NHL slate game and checks them against ESPN's scoreboard; soccer archive bsd_event_id against the strict join |
 | `a70e869` | 2026-12-15 | [gio-source-recon-20261215T174152Z.json](gio-source-recon-20261215T174152Z.json) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49605574585 |
 | `a70e869` | 2026-12-15 | [gio-source-recon-20261215T174152Z.txt](gio-source-recon-20261215T174152Z.txt) | probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run 49605574585 |
