@@ -21,6 +21,9 @@ Each attempt was a whole `verify-full`: 830 job-minutes and 2.5 hours to learn t
 - Broken on purpose, each caught by the self-test: the remainder given to the wrong chunks (`c <= extra`), the chunk count not capped at the id count, the block size rounded up, one id too many per block, the cursor moving one short. One more mutant (a no-op rewrite of the cursor) was not caught because it changes nothing; it is not a hole.
 - `npm run check:workflows` 82/82 and `check-browser-gate.py` verdict `gated` with the new workflow in the tree.
 
+## Defect found by the first dispatch (matter-of-fact)
+The first version of `mutation-bisect.yml` (`e145f27c`, landed as `4bc67403`) was not valid YAML: `run: echo "chunk ${{ matrix.chunk }}: $IDS"` has `: ` inside a plain scalar. GitHub refused it (push run 49468899717 with no jobs; dispatch answered 422 "Workflow does not have 'workflow_dispatch' trigger"). `npm run check:workflows` read 82/82 and `check-browser-gate.py` read `gated` on that same file, so neither parses a workflow as YAML for validity. `actionlint` named the line and column; with the colon removed it is clean, and `yaml.safe_load` over every workflow and action file in the tree parses all of them (measured, 0 failures). The first push cost one run with no jobs, no runner minutes.
+
 ## STAGED (Rule 74): the run itself
 Staged: `mutation-bisect.yml`. Blocked by: a workflow cannot be dispatched before it is on `main`, and this container cannot run it (the matrix, the composite action and the runner build are the runner's). Unblocked when: dispatched on `main` after this lands. Verify:
 ```bash

@@ -72,7 +72,7 @@ jobs:
       - name: Which ids
         env:
           IDS: ${{ matrix.ids }}
-        run: echo "chunk ${{ matrix.chunk }}: $IDS"
+        run: echo "chunk ${{ matrix.chunk }} - $IDS"
       - uses: ./.github/actions/mutation-shard
         with:
           ids: ${{ matrix.ids }}
