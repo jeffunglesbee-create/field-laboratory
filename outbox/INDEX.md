@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `86072b2` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | feat: probe all 15 soccer competitions and the price-block shape; correct six to seven |
+| `c086838` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | docs: ESPN summary probe result for the GIO extractors (run 49595705844) |
+| `39b79b8` | 2026-12-15 | [espn-summary-gio-fields-20261215T165607Z.json](espn-summary-gio-fields-20261215T165607Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49595705844 |
+| `39b79b8` | 2026-12-15 | [espn-summary-gio-fields-20261215T165607Z.txt](espn-summary-gio-fields-20261215T165607Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49595705844 |
+| `aec1e39` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | feat: probe whether ESPN's summary fills the GIO fields for soccer and hockey |
+| `4d6f3c6` | 2026-12-15 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7875741` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49591569281 |
 | `8d820b1` | 2026-12-15 | [cc-session-2026-12-15-gio-breadth-sweep.md](cc-session-2026-12-15-gio-breadth-sweep.md) | docs: the GIO breadth sweep ran (29 of 93 cells, all PASS); summary leg confirmed only for espnSport sports, and NHL, CBB and postseason games are unreachable |
 | `b5d6362` | 2026-12-15 | [gio-breadth-sweep-20261215T163722Z.json](gio-breadth-sweep-20261215T163722Z.json) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49591579200 |
