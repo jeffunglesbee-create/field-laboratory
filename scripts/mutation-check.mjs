@@ -20611,6 +20611,38 @@ const MUTATIONS = [
     replace: "if (false) return lines.join('\\n')",
     expect: "node scripts/check-script-orphans.mjs --self-test",
   },
+  {
+    id: 'expectation-limit-removed',
+    file: 'scripts/mutation-check.mjs',
+    claim: "an expectation that never ends is ended at its limit, not left to hold its shard until the job's cap cancels it",
+    find: "const limited = (cmd, limitS) => `exec timeout -s TERM -k 5 ${limitS} sh -c ${shq(cmd)}`",
+    replace: "const limited = (cmd, limitS) => `exec sh -c ${shq(cmd)}`",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'expectation-timeout-reads-as-caught',
+    file: 'scripts/mutation-check.mjs',
+    claim: "an expectation that was ended at its limit is not a caught mutation: the run stops and names it, instead of printing a verdict",
+    find: "if (!passed && Date.now() - t0 >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(",
+    replace: "if (false) fatal(",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'mutation-start-line-dropped',
+    file: 'scripts/mutation-check.mjs',
+    claim: "a mutation says it has started before its verdict exists, so a log that ends mid-run names the one it ended in",
+    find: "  console.log(`  start [${m.id}] ${++started} of ${selected.length}`)",
+    replace: "  ++started",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'timeout-missing-not-refused',
+    file: 'scripts/mutation-check.mjs',
+    claim: "a PATH with no `timeout` is refused up front: without it every expectation would exit 127 and every mutation would read as caught",
+    find: "try { execSync('command -v timeout', { stdio: 'ignore' }) } catch { fatal(",
+    replace: "try { execSync('command -v timeout', { stdio: 'ignore' }) } catch { void (",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
 ]
 
 // `selfTestOnly` mutations are EXPECTED to survive. They are the harness's own
@@ -21043,9 +21075,11 @@ const expectOf = m => {
   if (process.env.MUTATION_FAULT === 'expect-writes-unrelated') return `date +%s > unrelated-during-window.txt && ${m.expect}`
   // ...or is ended by a signal (a Ctrl-C reaching it, a crash, the OOM killer), or sends this run a SIGTERM while it works and then passes.
   if (process.env.MUTATION_FAULT === 'expect-interrupted') return 'kill -INT $$'
-  if (process.env.MUTATION_FAULT === 'expect-terms-the-run') return 'kill -TERM $PPID && sleep 0.3'
+  if (process.env.MUTATION_FAULT === 'expect-terms-the-run') return `kill -TERM ${process.pid} && sleep 0.3`
   if (process.env.MUTATION_FAULT === 'expect-child-killed') return 'sleep 5 & kill -KILL $!; wait $!'
   // ...or prints without end (an infinite loop in a mutated check), which the output limit ends: a command that floods has failed, it has not been killed from outside.
+  // ...or never ends (a mutated check that loops): the harness ends it at its limit and says so. It sleeps for 20 s, so that a harness with no limit finishes the clause instead of hanging it.
+  if (process.env.MUTATION_FAULT === 'expect-hangs') return 'sleep 20'
   if (process.env.MUTATION_FAULT === 'expect-floods') return 'node -e "process.stdout.write(\'x\'.repeat(2 * 1024 * 1024))"'
   // ...or starts a harness run of its own that is SIGKILLed with a mutation applied (it keeps its state beneath this run's), and then runs the real expectation.
   if (process.env.MUTATION_FAULT === 'expect-strands-a-child') return `MUTATION_KILL_AT=source-applied node scripts/mutation-check.mjs --only known-survivor; ${m.expect}`
@@ -21072,6 +21106,19 @@ let lastMissingBrowser = false
 let lastSignal = null
 // Test-only: MUTATION_OUTPUT_LIMIT lowers it, so the self-test can run an expectation past the limit with kilobytes of output (a real flood past 256 MiB took 3.1 s here, measured 2026-11-05, and does it again for every run of the self-test).
 const OUTPUT_LIMIT = Number(process.env.MUTATION_OUTPUT_LIMIT) || 256 * 1024 * 1024
+// AN EXPECTATION THAT NEVER ENDS. `run()` is synchronous and had no limit, so a mutant whose check looped forever held its shard until the JOB's cap ended it (2026-12-15, `verify-full` runs 49429809831 and
+// 49444539553: `mutation shard 8 of 8` was cancelled at 90 and then at 150 minutes, uploaded nothing, and the gate's row read "a shard will never upload" with no mutation named; the residual is A4 in
+// docs/CC-CMD-2026-11-06-gate-residuals-remaining.md). The limit is generous on purpose: no expectation's own time is recorded, and the slowest comparable step on record is `check:proof`, 6 to 7 minutes on
+// a runner (`verify-full.yml`). It ends a hung one in 30 minutes instead of 150, and names it. A command that is killed has given no answer, so a timeout stops the run as any other kill does (`lastSignal`):
+// the mutation is neither caught nor a survivor.
+const EXPECT_LIMIT_S = 1800
+// Test-only, through the fault that is already announced on stderr (`expect-hangs`): the limit is 2 s for it, and the command sleeps for 20.
+const expectLimitS = () => process.env.MUTATION_FAULT === 'expect-hangs' ? 2 : EXPECT_LIMIT_S
+// `exec timeout`: the process this run starts IS `timeout`, which re-raises a signal that ended its command (an expectation that kills itself with SIGINT still reads as SIGINT in `lastSignal`) and, at the
+// limit, signals its whole process group, so a `node` started by the shell goes with it. `sh -c` inside: an expectation is shell text. A signal sent to the TERMINAL's group (Ctrl-C) no longer reaches the
+// expectation, which is now in a group of its own: it ends when it ends (at most the limit), and the interrupt is acted on then.
+const shq = s => `'${String(s).replace(/'/g, `'\\''`)}'`
+const limited = (cmd, limitS) => `exec timeout -s TERM -k 5 ${limitS} sh -c ${shq(cmd)}`
 const run = (cmd, extra) => {
   lastSignal = null
   lastMissingBrowser = false
@@ -23158,6 +23205,20 @@ if (process.argv.includes('--self-test')) {
       kfl.status === 0 && /PASS\s+\[known-survivor\]/.test(text(kfl)) && !/ended by/.test(text(kfl)) && read(join(repo, 'docs/gate-rows.txt')) === rows && !existsSync(join(repo, '.mutation-state')),
       `status ${kfl.status}; ${text(kfl).split('\n').filter(l => /PASS|FAIL|::error::/.test(l)).join(' | ').slice(0, 240)}`)
     reset()
+    // An expectation that NEVER ENDS is ended at its limit (2 s for this fault, 30 minutes for a real run) and the run stops, naming the mutation. A run with no limit would pass the survivor after 20 s, which is the control.
+    const kh = go(['--only', 'known-survivor'], { MUTATION_FAULT: 'expect-hangs' })
+    check('E24: ...and so is one that NEVER ENDS: the harness ends it at its limit, names the mutation and the limit, prints no verdict, exits 1, and puts the file and the state back (a run with no limit would reach the survivor\'s own verdict after 20 s)',
+      kh.status === 1 && /\[known-survivor\] its expectation timed out after 2 s/.test(text(kh)) && !/(PASS|FAIL)\s+\[known-survivor\]/.test(text(kh)) && read(join(repo, 'docs/gate-rows.txt')) === rows && !existsSync(join(repo, '.mutation-state')),
+      `status ${kh.status}; ${text(kh).split('\n').filter(l => /PASS|FAIL|::error::|start \[/.test(l)).join(' | ').slice(0, 240)}`)
+    check('E24: ...and a mutation says it has STARTED before its verdict exists, so a log that ends mid-run names the one it ended in: `start [known-survivor] 1 of 1` is in the hung run\'s output',
+      /start \[known-survivor\] 1 of 1/.test(text(kh)), text(kh).split('\n').filter(l => /start \[|::error::/.test(l)).join(' | ').slice(0, 240))
+    reset()
+    // `timeout` missing from the PATH would make every expectation exit 127 and every mutation read as caught. The run refuses before touching anything.
+    const knt = go(['--only', 'known-survivor'], { PATH: '/nonexistent' })
+    check('E24: ...and a PATH with no `timeout` on it is refused up front, naming `timeout`, exit 1, no verdict, and the file and the state untouched (otherwise every expectation would exit 127 and every mutation would read as caught)',
+      knt.status === 1 && /`timeout` \(GNU coreutils\) is not on the PATH/.test(text(knt)) && !/(PASS|FAIL)\s+\[known-survivor\]/.test(text(knt)) && read(join(repo, 'docs/gate-rows.txt')) === rows && !existsSync(join(repo, '.mutation-state')),
+      `status ${knt.status}; ${text(knt).slice(0, 300)}`)
+    reset()
     // A test hook that is set is NAMED on stderr before the run does anything, and the run goes on. The three hooks below do nothing but exist (a fault that only reports the environment, a moment no
     // run reaches, a limit equal to the default), so the run is an ordinary one with three hooks set; the control is the same run with none.
     const khk = go(['--only', 'known-survivor'], { MUTATION_FAULT: 'expect-reports-env', MUTATION_KILL_AT: 'nowhere', MUTATION_OUTPUT_LIMIT: String(256 * 1024 * 1024) })
@@ -23818,7 +23879,12 @@ const fatal = msg => {
  * Not fixed here: a SIGKILL of this process leaves the expectation's own children running (it needs a spawn with process groups, which `run()` being synchronous rules out).
  */
 const expectation = async m => {
-  const passed = run(expectOf(m))
+  const limitS = expectLimitS()
+  const t0 = Date.now()
+  const passed = run(limited(expectOf(m), limitS))
+  // Ended by the limit: `timeout` exits 124 (its TERM was enough) or 137 (the KILL after 5 s was needed) and the command ran for the whole limit. Told apart from a kill from outside by the time it ran, and
+  // checked BEFORE the signal rule, which would read 137 as "ended by status 137" and say nothing of why.
+  if (!passed && Date.now() - t0 >= limitS * 1000 - 250 && /^exit (124|137)(:|$)/.test(lastFailure)) fatal(`[${m.id}] its expectation timed out after ${limitS} s: a command that never ends has given no answer, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
   if (lastSignal) fatal(`[${m.id}] its expectation was ended by ${lastSignal}: a command that is killed has not failed, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
   // A browser that was there for the baseline and is not here is not a catch: the check never ran. Stopping is the only honest answer (the baseline lists what needs none).
   if (lastMissingBrowser) fatal(`[${m.id}] its expectation needed a browser and found none, but its baseline ran without one: a check that could not start has not failed, so the mutation is neither caught nor a survivor, and the run stops. The file and the state are put back as for any other exit.`)
@@ -23845,6 +23911,9 @@ const cleanBefore = what => {
 const retryNote = (id, what) => (n, errors) => console.log(`  RETRY [${id}] ${what}: the build failed (${String(errors?.[0] ?? '').replace(/\x1b\[[0-9;]*m/g, '').slice(0, 160)}); building again to see whether it fails the same way (${n})`)
 const kindOf = m => (m.mutate ? 'world' : m.file.startsWith('src/') ? 'src' : m.file === 'index.html' ? 'html' : 'script')
 
+// The limit above needs GNU `timeout`. Without it every expectation would exit 127, which reads as a failed check: every mutation caught. Refused up front, before anything is touched.
+try { execSync('command -v timeout', { stdio: 'ignore' }) } catch { fatal('`timeout` (GNU coreutils) is not on the PATH: the expectation limit needs it, and without it every expectation would fail and every mutation would read as caught.') }
+let started = 0
 for (const m of selected) {
   // Not run, and not counted as caught: the row this mutation would break is
   // not scored on this run at all. The count is printed with the baseline above.
@@ -23853,6 +23922,8 @@ for (const m of selected) {
     records.push({ id: m.id, kind: kindOf(m), verdict: 'n/a', expect: m.expect, ...(noBrowserExpects.has(m.expect) ? { noBrowser: true } : {}) })
     continue
   }
+  // A log that ends mid-run (a cancelled job's does) names the mutation it ended in. The verdicts are printed at the end, so before this a hung shard's log said nothing of where.
+  console.log(`  start [${m.id}] ${++started} of ${selected.length}`)
   // A WORLD mutation changes something outside the source — a file the check
   // reads, a workflow, an outbox entry. The outbox and history rows have their
   // logic inside gate-checks.mjs, so a source mutation there would be circular:
