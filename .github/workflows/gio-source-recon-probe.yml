@@ -1,0 +1,67 @@
+# What do NHL's own gamecenter endpoints and BSD hold, and can an NHL slate game be tied to its ESPN and archive twins without a name resolver? Phase 1 of the "GIO Source
+# Resilience and Sport-Independent Game Identity" handoff of 2026-12-15 (field-relay-nba outbox/cc-session-2026-12-15-gio-source-resilience-findings.md). The sandbox cannot
+# reach api-web.nhle.com, ESPN or *.workers.dev, so a runner asks (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
+#
+# The self-test (15 rows, each broken on purpose in scripts/probe-gio-source-recon.mjs's own mutation pass) runs first. The run's controls fail the step when broken: a nonexistent
+# NHL game must not answer 200, a final's landing must carry a home team, a home/away-swapped join must join nothing, and the relay's strict soccer join must join at least one
+# slate game. Coverage is printed in the result itself (Rule 91). Cost: about 25 NHL reads x2 hosts, 9 slate+scoreboard pairs, up to 12 BSD list pages (the relay's edge cache), 54
+# soccer slate reads. DISPATCH ONLY, no schedule.
+name: gio-source-recon-probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/field-relay-nba
+          path: .relay-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The probe can fail (self-test)
+        run: node scripts/probe-gio-source-recon.mjs --self-test
+
+      - name: Read NHL gamecenter, the NHL and ESPN slates, BSD events and the strict soccer join
+        id: probe
+        continue-on-error: true
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          node scripts/probe-gio-source-recon.mjs --live --relay-src .relay-src --out "outbox/gio-source-recon-${stamp}"
+          cat "outbox/gio-source-recon-${stamp}.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/gio-source-recon-*T*Z.json outbox/gio-source-recon-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: NHL gamecenter, NHL identity crosswalk and BSD events for the GIO source recon, from a runner, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe's step failed
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "gio-source-recon-probe: the probe step's outcome was ${{ steps.probe.outcome }}. The committed .txt, if any, says why."
+          exit 1
