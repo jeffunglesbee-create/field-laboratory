@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `439a4e2` | 2026-12-15 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49520148711 |
 | `d8696b4` | 2026-12-15 | [cc-session-2026-12-15-relay-gio-route.md](cc-session-2026-12-15-relay-gio-route.md) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
 | `d8696b4` | 2026-12-15 | [gio-brief-mutation-after-2026-12-15.json](gio-brief-mutation-after-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
 | `d8696b4` | 2026-12-15 | [gio-check-brieftype-mutation-after-2026-12-15.json](gio-check-brieftype-mutation-after-2026-12-15.json) | fix: the lab GIO carries briefType and no longer takes the game row's note for a brief |
