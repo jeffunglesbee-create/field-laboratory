@@ -1,6 +1,6 @@
 # CC-CMD 2026-12-14: Game Intelligence Object (`field.gio.v1`) vertical slice
 
-**Status:** BUILT and committed (`3390681d`, on `main`). Filed 2026-12-14 under `LAB-FIRST-A`. The `--live` run is wired to a runner (`.github/workflows/gio-live-probe.yml`, `scripts/check-gio-live.mjs`; `outbox/cc-session-2026-12-14-gio-live-runner.md`); STAGED until that run is read (Rule 74). Open, not built: mutation entries for `gio-lib.mjs` (Rule 90), and the owner's choice of how the client gets a `field.gio.v1`.
+**Status:** BUILT and committed (`3390681d`, on `main`). Filed 2026-12-14 under `LAB-FIRST-A`. The `--live` run is wired to a runner (`.github/workflows/gio-live-probe.yml`, `scripts/check-gio-live.mjs`; `outbox/cc-session-2026-12-14-gio-live-runner.md`); **VERIFIED on the lab side 2026-12-15**: run 49431891677 produced `field.gio.v1` for event 401910098 with all three sources `ok`, and `check-gio-live` passes on the committed evidence (`668113a0`). Open, not built: mutation entries for `gio-lib.mjs` (Rule 90), and the owner's choice of how the client gets a `field.gio.v1`.
 
 ## 1. BUILD-ON-A Check
 - Searched `docs/CC-CMD-*.md` in `field-laboratory` and `field-relay-nba` for `field.gio.v1` and `gio-lib.mjs`: no existing CC-CMD covers the canonical `GIO v1` assembler.
