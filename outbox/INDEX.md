@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `fc1a51c` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49803874666 |
+| `1ba2917` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | gio: the lab lists the 14 BSD-covered sport keys and derives identity.bsd as the relay's route does |
+| `1ba2917` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4b-bsd-keys.md](cc-session-2026-12-16-gio-phase4b-bsd-keys.md) | gio: the lab lists the 14 BSD-covered sport keys and derives identity.bsd as the relay's route does |
+| `cc0608b` | 2026-12-16 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of c034c9e [skip ci] |
 | `41f0a59` | 2026-12-16 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-16 [skip ci] |
 | `41f0a59` | 2026-12-16 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-16 [skip ci] |
 | `41f0a59` | 2026-12-16 | [sport-vocabulary-2026-12-16T12-37-57-614Z.json](sport-vocabulary-2026-12-16T12-37-57-614Z.json) | drift-sentinel: ok on 2026-12-16 [skip ci] |
