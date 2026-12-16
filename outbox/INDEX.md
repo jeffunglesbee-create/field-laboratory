@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d84ab86` | 2026-12-16 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-16T17:34 [skip ci] |
 | `b3a26fd` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | outbox, docs: record the runner results for Phase 4b (1ba29175) and Phase 4 |
 | `b3a26fd` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4b-bsd-keys.md](cc-session-2026-12-16-gio-phase4b-bsd-keys.md) | outbox, docs: record the runner results for Phase 4b (1ba29175) and Phase 4 |
 | `2c26254` | 2026-12-16 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 1ba2917 [skip ci] |
