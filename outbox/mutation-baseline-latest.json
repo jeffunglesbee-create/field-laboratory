@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-16T21:53:08.516Z",
+  "at": "2026-12-16T22:57:07.432Z",
   "scope": "full",
-  "ran": 121,
-  "from_mutations": 2633,
+  "ran": 123,
+  "from_mutations": 2679,
   "failing": 0,
   "notApplicable": [],
   "results": [
@@ -475,6 +475,14 @@
       "passed": true
     },
     {
+      "cmd": "node scripts/mutation-shards.mjs --self-test",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/mutation-costs.mjs --self-test",
+      "passed": true
+    },
+    {
       "cmd": "node scripts/history-check.mjs --self-test",
       "passed": true
     },
@@ -492,27 +500,29 @@
     }
   ],
   "shards": {
-    "of": 16,
+    "of": 18,
     "mode": "watch",
     "wallMs": [
-      2171368,
-      2112330,
-      2073441,
-      2055282,
-      2679899,
-      2325570,
-      2886237,
-      2802466,
-      2649307,
-      2758933,
-      2036134,
-      2705650,
-      1967083,
-      2568516,
-      1857643,
-      2367726
+      1973493,
+      1928252,
+      1847705,
+      2048533,
+      2127308,
+      2391325,
+      1854982,
+      2059930,
+      2210400,
+      2232861,
+      1946850,
+      2412310,
+      2783389,
+      1915725,
+      1772893,
+      1801235,
+      1785601,
+      1958963
     ],
-    "longestMs": 2886237,
-    "sumMs": 38017585
+    "longestMs": 2783389,
+    "sumMs": 37051755
   }
 }
