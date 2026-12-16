@@ -20,7 +20,7 @@
 //   node scripts/probe-espn-summary-gio-fields.mjs --live [--out outbox/espn-summary-gio-fields-<stamp>]
 import { writeFileSync } from 'node:fs'
 import { isMain } from './checks.mjs'
-import { assembleGio } from './gio-lib.mjs'
+import { assembleGio, indoorFamilyOfSport } from './gio-lib.mjs'
 
 export const ESPN = 'https://site.api.espn.com/apis/site/v2/sports'
 export const RELAY = 'https://field-relay-nba.jeffunglesbee.workers.dev'
@@ -62,6 +62,8 @@ export function describe(summary, sport = 'x') {
   const g = assembleGio({
     slateGame: { id: 'espn:0', espnEventId: '0', sport, league: 'X', state: 'final', away: { name: 'away' }, home: { name: 'home' } },
     summaryResp: s,
+    // The route passes the league's sport family (`indoor` is served for basketball and hockey only); the lab's copy of that table gives the same family for the same key.
+    sportFamily: indoorFamilyOfSport(sport),
   })
   const pc0 = Array.isArray(s.pickcenter) && s.pickcenter[0] && typeof s.pickcenter[0] === 'object' ? s.pickcenter[0] : null
   const ml = o => (o && typeof o === 'object' && o.moneyLine != null ? o.moneyLine : null)
@@ -182,15 +184,15 @@ function selfTest() {
   const soccerLike = { gameInfo: { venue: { fullName: 'Ground', address: { city: 'Town' } } }, odds: [{ provider: { name: 'Book' } }], boxscore: {}, rosters: [] }
   const rows = [
     ['P1 a full basketball-shaped summary shows all five inputs and every field the route would serve', () => {
-      const d = describe(full)
+      const d = describe(full, 'nba')
       return present(d).length === 5 && d.gio.venue.name === 'Arena' && d.gio.venue.city === 'Town' && d.gio.venue.indoor === true && d.gio.market?.provider === 'Book'
         && d.gio.market.overUnder === 220.5 && d.gio.leaders === 1 && d.gio.injuriesCount.away === 2 && d.gio.injuriesCount.home === 1 && d.gio.seasonSeriesSummary === 'AAA leads 1-0'
     }],
     ['P2 an empty summary shows none and serves nothing', () => { const d = describe({}); return present(d).length === 0 && d.gio.market === null && d.gio.leaders === 0 && d.gio.venue.name === null }],
     ['P3 a soccer-shaped summary with `odds` and no `pickcenter` is reported as that, and serves no market', () => {
       const d = describe(soccerLike)
-      // raw.grass is null here (the summary has no `grass`), which the live output prints beside what the route would serve for `indoor`: the extractor
-      // (gio-lib.mjs:122, relay gio-v1.js:111) is `venueInfo ? venueInfo.grass === false : null`, so a venue WITHOUT `grass` serves indoor false, not null.
+      // raw.grass is null here (the summary has no `grass`), which the live output prints beside what the route would serve for `indoor`: null, because `indoor` needs a boolean `grass`
+      // AND a basketball or hockey sport (gio-lib.mjs, relay gio-v1.js), so a venue WITHOUT `grass` says nothing.
       return d.raw.odds === 1 && d.raw.pickcenter === null && d.gio.market === null && present(d).join() === 'venue' && d.gio.venue.name === 'Ground' && d.raw.grass === null
     }],
     ['P4 null, a string and an array do not throw and show nothing', () => [null, 'x', [], 7].every(v => present(describe(v)).length === 0)],
@@ -201,11 +203,15 @@ function selfTest() {
       return withDraw.drawOddsMl === 240 && withDraw.drawOddsKeys.join() === 'moneyLine' && withDraw.drawMoneyLine === null && flat.drawMoneyLine === 240 && flat.drawOddsMl === null
         && none.drawOddsMl === null && none.drawMoneyLine === null && none.drawOddsKeys === null && none.pickcenter0Keys.join() === 'awayTeamOdds,homeTeamOdds'
     }],
-    ['P9 the sport slug reaches the assembler: the same three-way prices give a draw share only for a sport the assembler lists as soccer', () => {
-      const body = { pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 }, drawOdds: { moneyLine: 240 } }] }
-      const soccer = describe(body, 'epl').gio.market.impliedWinProb
-      const other = describe(body, 'x').gio.market.impliedWinProb
-      return soccer.draw != null && other.draw === null
+    ['P9 the draw share follows the draw PRICE, not the sport (the relay rule since 2026-12-15): a price block with a draw price gives a draw share for any sport, one without gives none', () => {
+      const withDraw = { pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 }, drawOdds: { moneyLine: 240 } }] }
+      const noDraw = { pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 } }] }
+      return ['epl', 'x', 'nba'].every(sp => describe(withDraw, sp).gio.market.impliedWinProb.draw != null && describe(noDraw, sp).gio.market.impliedWinProb.draw === null)
+    }],
+    ['P12 the sport reaches the assembler for `indoor`: grass false is indoor for a basketball and a hockey key, and null for a football, a baseball, a soccer and an unknown key', () => {
+      const body = { gameInfo: { venue: { fullName: 'V', grass: false } } }
+      return describe(body, 'nba').gio.venue.indoor === true && describe(body, 'nhl').gio.venue.indoor === true
+        && ['nfl', 'cfb', 'mlb', 'epl', 'x'].every(sp => describe(body, sp).gio.venue.indoor === null)
     }],
     ['P10 the target list has 15 soccer events, one per competition, every one under soccer/, and no event id appears twice', () =>
       TARGETS.filter(t => t.soccer).length === 15 && new Set(TARGETS.filter(t => t.soccer).map(t => t.sport)).size === 15 && TARGETS.filter(t => t.soccer).every(t => t.path.startsWith('soccer/'))

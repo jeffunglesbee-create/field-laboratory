@@ -50,6 +50,16 @@ export function bsdIdentityOf(sport, { contextOk = true, contextRow = null, brie
   return /^\d+$/.test(id) ? { bsd: 'archive_stored', bsdEventId: id } : { bsd: 'none', bsdEventId: null };
 }
 
+// INDOOR OF A SPORT (2026-12-16, the owner's decision "Keep for basketball and hockey"). The relay serves `venue.indoor` only for the sports in its INDOOR_SURFACE_FAMILIES (field-relay-nba
+// src/gio-v1.js): a non-grass surface implies a building for a basketball court and a hockey rink, not for football turf (Cramton Bowl, Mercedes-Benz Stadium and SoFi read `true` on 2026-12-15),
+// and ESPN's summary venue has no roof key. For every other sport `indoor` is null whatever `grass` says. INDOOR_SPORT_FAMILIES is a COPY of the relay's table, not the source: the keys of the relay's
+// V2_LEAGUES that its `sportFamilyOf` puts in one of those two families, read 2026-12-16 at relay b3f6aa1 (nba, wnba, cbb: ESPN's `basketball`; nhl: `nhleSource`). The copy is held by
+// scripts/check-gio-parity.mjs, which runs the relay's own `sportFamilyOf` over EVERY key of the relay's own table and fails on a key where the two disagree, so a key added, one removed, or a changed
+// family cannot pass unseen.
+export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);
+export const INDOOR_SPORT_FAMILIES = Object.freeze({ nba: 'basketball', wnba: 'basketball', cbb: 'basketball', nhl: 'hockey' });
+export const indoorFamilyOfSport = (sport) => INDOOR_SPORT_FAMILIES[String(sport).toLowerCase()] ?? null;
+
 // The identity of a slate game when no route has resolved it: its own ESPN id (or not_attempted), its NHL id, and the BSD answer it is given (not_attempted when it is given none).
 const identityOfSlate = (g, { bsd = 'not_attempted', bsdEventId = null } = {}) => ({ espn: g.espnEventId ? 'slate' : 'not_attempted', espnEventId: g.espnEventId || null, nhleGameId: g.nhleGameId != null ? String(g.nhleGameId) : null, bsd, bsdEventId });
 // Two venue names are the same when they fold to the same letters and digits (the relay's `fold`, src/gio-identity.js: accents, case and punctuation do not make a difference).
@@ -133,6 +143,11 @@ export function assembleGio({
   summaryAttempted = summaryResp !== null,
   briefAttempted = contextResp !== null,
   bsdVenue = null,
+  // bsdLineups: the BSD adapter's answer about who is unavailable (relay src/gio-bsd.js extractBsdUnavailable / fetchBsdLineups), null when it was not asked. This repository cannot reach BSD, so
+  // like bsdVenue it is taken as given, in the shape the relay's adapter returns.
+  bsdLineups = null,
+  // sportFamily: the relay's `sportFamilyOf(the league's V2_LEAGUES entry)`. Only INDOOR_SURFACE_FAMILIES get an `indoor`; a caller that passes nothing gets null for it.
+  sportFamily = null,
 }) {
   const g = slateGame || {};
   const nat = nativeNhl;
@@ -177,7 +192,17 @@ export function assembleGio({
   const bsdConflict = present(bsdName) && present(venueName.value) && venueName.source !== 'bsd' && fold(venueName.value) !== fold(bsdName)
     ? { [venueName.source]: venueName.value, bsd: bsdName } : null;
   const leadersPick = firstPresent([['espn_summary', extractLeaders(summaryResp)], ['nhl_native', nat?.leaders]]);
-  const injuriesCount = extractInjuriesCount(summaryResp, awayId, homeId);
+  // Who is unavailable: BSD's list ranks first (the only source with names, reasons and suspensions) and serves only when it holds at least one entry; ESPN's count is the answer when BSD gave none.
+  // Same rule as the relay's (2026-12-16).
+  const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;
+  const injuriesPick = firstPresent([['bsd', bsdUnavail?.injuriesCount], ['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)]]);
+  const injuriesCount = injuriesPick.value;
+  const bsdInjuriesNote = bsdLineups ? {
+    ...(bsdLineups.reason ? { bsd: bsdLineups.reason } : {}),
+    ...(bsdLineups.lineupStatus !== null ? { lineupStatus: bsdLineups.lineupStatus, beta: bsdLineups.beta } : {}),
+    ...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),
+    ...(bsdLineups.dropped ? { dropped: bsdLineups.dropped } : {}),
+  } : {};
   const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;
   const linescoresHome = g.linescores?.home || nat?.linescores?.home || null;
   const groups = {
@@ -192,7 +217,7 @@ export function assembleGio({
     },
     leaders: { state: leadersPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: leadersPick.source },
     market: { state: pc ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted'), source: pc ? 'espn_summary' : null },
-    injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted'), source: injuriesCount !== null ? 'espn_summary' : null },
+    injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted'), source: injuriesPick.source, ...bsdInjuriesNote },
     series: { state: seriesPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: seriesPick.source },
     brief: { state: brief ? 'ok' : (briefAttempted ? 'unavailable' : 'not_attempted'), source: brief ? 'archive' : null },
   };
@@ -217,8 +242,9 @@ export function assembleGio({
       name: venueName.value,
       city: venueCity.value,
       state: venueInfo?.address?.state || null,
-      // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15); a venue with no `grass` key says nothing: null, not false.
-      indoor: typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null,
+      // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15): served as indoor only for the sports in INDOOR_SURFACE_FAMILIES (owner, 2026-12-16), null for every other one; a venue with
+      // no `grass` key says nothing either: null, not false.
+      indoor: INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null,
     },
     broadcast: {
       streams,
@@ -253,6 +279,8 @@ export function assembleGio({
       brief,
       briefType,
       injuriesCount,
+      suspensionsCount: bsdUnavail?.suspensionsCount ?? null,
+      unavailablePlayers: bsdUnavail?.unavailablePlayers ?? null,
       seasonSeriesSummary,
     },
     provenance: {
@@ -263,8 +291,8 @@ export function assembleGio({
         summary: summaryOk ? 'ok' : 'unavailable',
         // Present only for a game the NHL adapter was asked about.
         ...(nat ? { nhl: nat.landingOk || nat.rightRailOk ? 'ok' : 'unavailable' } : {}),
-        // Present only for a game BSD was asked about.
-        ...(bsdVenue ? { bsd: bsdVenue.venue ? 'ok' : 'unavailable' } : {}),
+        // Present only for a game BSD was asked about: ok when any BSD document supplied a value that was used.
+        ...(bsdVenue || bsdLineups ? { bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable' } : {}),
       },
       groups,
     },
@@ -306,7 +334,7 @@ export async function fetchAndAssembleGio({
   // archive's twin lookup (no public relay route serves them), so `identity.espn` is the slate's own ESPN id or not_attempted. `identity.bsd` is the relay route's rule (`bsdIdentityOf`) read
   // off the body of /context/game, which carries the archive row's `bsd_event_id` (read 2026-12-16 on 13 BSD-covered games: the same id the relay's /v2/gio served, on every one).
   return assembleGio({
-    slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk, summaryAttempted: Boolean(slateGame.espnEventId), briefAttempted: true,
+    slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk, summaryAttempted: Boolean(slateGame.espnEventId), briefAttempted: true, sportFamily: indoorFamilyOfSport(sport),
     identity: identityOfSlate(slateGame, bsdIdentityOf(sport, { contextOk, contextRow: contextResp?.game ?? null, briefAttempted: true })),
   });
 }
@@ -361,6 +389,7 @@ async function runSelfTest() {
         injuries: [{ team: { id: '2' }, injuries: [{ id: '1' }] }],
       },
       assembledAt: '2026-12-14T17:20:00Z',
+      sportFamily: 'basketball',
     });
     assert.equal(sample.schema, 'field.gio.v1');
     assert.equal(sample.archiveId, 'NBA_2026-12-13_e401910098');
@@ -437,8 +466,31 @@ async function runSelfTest() {
     assert.equal(assembleGio({ slateGame: { id: 'g1', espnEventId: '77' } }).id, 'g1');
     assert.equal(assembleGio({ slateGame: { espnEventId: '77' } }).id, 'espn:77');
     assert.equal(assembleGio({ slateGame: { sport: 'nba' } }).id, null);
-    assert.equal(assembleGio({ slateGame: { id: 'g' }, summaryResp: { gameInfo: { venue: { fullName: 'V', grass: true } } } }).venue.indoor, false);
-    assert.equal(assembleGio({ slateGame: { id: 'g' }, summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, true);
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'basketball', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: true } } } }).venue.indoor, false);
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'basketball', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, true);
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'hockey', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, true);
+    // An indoor family is necessary, not sufficient: with no venue block, no summary at all, or a venue block with no grass key, the surface is unknown, so null and not false (outdoor).
+    for (const family of ['basketball', 'hockey']) {
+      assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family }).venue.indoor, null, `${family}, no summary`);
+      assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: {} } }).venue.indoor, null, `${family}, no venue block`);
+      assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: { venue: { fullName: 'V' } } } }).venue.indoor, null, `${family}, a venue with no grass key`);
+      assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: { venue: { fullName: 'V', grass: 'yes' } } } }).venue.indoor, null, `${family}, a grass value that is not a boolean`);
+    }
+  });
+
+  scenario('indoor is served for basketball and hockey only: a turf football venue, baseball, soccer, a family nobody classified and no family at all say null, whatever grass says', () => {
+    for (const family of ['football', 'baseball', 'australian-football', 'soccer', 'curling', null]) {
+      for (const grass of [false, true]) {
+        assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: { venue: { fullName: 'SoFi Stadium', grass } } } }).venue.indoor, null, `${family} grass ${grass}`);
+      }
+    }
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, summaryResp: { gameInfo: { venue: { fullName: 'Arena', grass: false } } } }).venue.indoor, null, 'a caller that passes no family');
+  });
+
+  scenario('indoorFamilyOfSport: nba, wnba and cbb are basketball, nhl is hockey, the sport key is lower-cased, and every other key (football, baseball, soccer, an unknown one) has no family', () => {
+    assert.deepEqual(['nba', 'wnba', 'cbb', 'NBA', 'nhl'].map(indoorFamilyOfSport), ['basketball', 'basketball', 'basketball', 'basketball', 'hockey']);
+    for (const k of ['nfl', 'cfb', 'mlb', 'afl', 'epl', 'mls', 'pga', 'atp', 'nope', '', undefined]) assert.equal(indoorFamilyOfSport(k), null, String(k));
+    assert.deepEqual([...INDOOR_SURFACE_FAMILIES], ['basketball', 'hockey']);
   });
 
   scenario('provenance: each source reads ok only when it answered, by default and when told', () => {
@@ -634,6 +686,44 @@ async function runSelfTest() {
     assert.equal(assembleGio({ slateGame: { id: 'g' }, bsdVenue: { venue: null } }).provenance.groups.venue.bsd, 'unavailable', 'a refusal that names no reason is unavailable');
     assert.equal('bsd' in assembleGio({ slateGame: { id: 'g' } }).provenance.sources, false);
     assert.equal('bsd' in assembleGio({ slateGame: { id: 'g' }, bsdVenue: bsd }).provenance.groups.venue, false, 'the reason is for a refusal only');
+  });
+
+  // Who is unavailable (2026-12-16, owner: "We need injuries and suspensions per side ... the player names and free-text reasons"). `bsdLineups` is the relay adapter's answer for a BSD-covered game
+  // (field-relay-nba src/gio-bsd.js extractBsdUnavailable); the expected values are written by hand from the contract, not read off this function's output.
+  scenario('who is unavailable: BSD ranks first and is the only source of suspensions, names and reasons; ESPN\'s count stands in when BSD lists nobody; nothing is zero that no source sent', () => {
+    const lineups = (over = {}) => ({
+      reason: null, lineupStatus: 'predicted', beta: true,
+      injuriesCount: { away: 1, home: 0 }, suspensionsCount: { away: 0, home: 1 },
+      unavailablePlayers: { away: [{ name: 'A One', status: 'injured', reason: 'Knee' }], home: [{ name: 'H One', status: 'suspended', reason: null }] },
+      uncounted: 0, dropped: 0, ...over,
+    });
+    const nothing = (reason, over = {}) => ({ reason, lineupStatus: null, beta: null, injuriesCount: null, suspensionsCount: null, unavailablePlayers: null, uncounted: 0, dropped: 0, ...over });
+    const espnInjuries = { injuries: [{ team: { id: '2' }, injuries: [{}, {}, {}] }, { team: { id: '17' }, injuries: [{}] }] };
+    const ctx = { ok: true, resolved: true, game: { id: 'X', away_team_id: '2', home_team_id: '17' } };
+    const served = assembleGio({ slateGame: { id: 'g' }, bsdLineups: lineups() });
+    assert.deepEqual(served.context.injuriesCount, { away: 1, home: 0 });
+    assert.deepEqual(served.context.suspensionsCount, { away: 0, home: 1 });
+    assert.deepEqual(served.context.unavailablePlayers, { away: [{ name: 'A One', status: 'injured', reason: 'Knee' }], home: [{ name: 'H One', status: 'suspended', reason: null }] });
+    assert.deepEqual(served.provenance.groups.injuries, { state: 'ok', source: 'bsd', lineupStatus: 'predicted', beta: true }, 'no reason, no uncounted and no dropped key on a clean list');
+    assert.equal(served.provenance.sources.bsd, 'ok', 'a list that was used makes BSD ok');
+    const ranked = assembleGio({ slateGame: { id: 'g' }, contextResp: ctx, summaryResp: espnInjuries, bsdLineups: lineups() });
+    assert.deepEqual([ranked.context.injuriesCount, ranked.provenance.groups.injuries.source], [{ away: 1, home: 0 }, 'bsd'], 'BSD\'s count beats ESPN\'s 3 and 1');
+    const standIn = assembleGio({ slateGame: { id: 'g' }, contextResp: ctx, summaryResp: espnInjuries, bsdLineups: nothing('no_entries', { lineupStatus: 'confirmed', beta: false, dropped: 2 }) });
+    assert.deepEqual(standIn.context.injuriesCount, { away: 3, home: 1 }, 'ESPN\'s count answers when BSD listed nobody');
+    assert.deepEqual([standIn.context.suspensionsCount, standIn.context.unavailablePlayers], [null, null], 'suspensions and names have no other source');
+    assert.deepEqual(standIn.provenance.groups.injuries, { state: 'ok', source: 'espn_summary', bsd: 'no_entries', lineupStatus: 'confirmed', beta: false, dropped: 2 });
+    assert.equal(standIn.provenance.sources.bsd, 'unavailable', 'BSD was asked and nothing of it was used');
+    const none = assembleGio({ slateGame: { id: 'g' }, bsdLineups: nothing('lineups_unavailable') });
+    assert.deepEqual([none.context.injuriesCount, none.context.suspensionsCount, none.context.unavailablePlayers], [null, null, null], 'no source sent a count: null, never 0');
+    assert.deepEqual(none.provenance.groups.injuries, { state: 'unavailable', source: null, bsd: 'lineups_unavailable' }, 'a refusal with no lineup state carries neither lineupStatus nor beta');
+    const odd = assembleGio({ slateGame: { id: 'g' }, bsdLineups: lineups({ uncounted: 1, dropped: 3, lineupStatus: 'status-absent', beta: null }) });
+    assert.deepEqual(odd.provenance.groups.injuries, { state: 'ok', source: 'bsd', lineupStatus: 'status-absent', beta: null, uncounted: 1, dropped: 3 });
+    const notAsked = assembleGio({ slateGame: { id: 'g' } });
+    assert.deepEqual([notAsked.context.suspensionsCount, notAsked.context.unavailablePlayers, 'bsd' in notAsked.provenance.sources], [null, null, false], 'BSD not asked: the fields are null and the source is absent');
+    assert.equal(notAsked.provenance.groups.injuries.state, 'not_attempted');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, bsdLineups: nothing('event_mismatch') }).provenance.groups.injuries.state, 'unavailable', 'asked and refused is unavailable, not not_attempted');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, bsdVenue: { venue: { name: 'V', city: 'C' }, reason: null }, bsdLineups: nothing('lineups_unavailable') }).provenance.sources.bsd, 'ok', 'a venue from BSD makes BSD ok whatever the lineups did');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, bsdVenue: { venue: null, reason: 'kickoff_mismatch' }, bsdLineups: lineups() }).provenance.sources.bsd, 'ok', 'a list from BSD makes BSD ok whatever the venue did');
   });
 
   // fetchAndAssembleGio, against a stubbed fetch: the relay is not reachable from every sandbox, and what is asked of it is part of what this assembles.

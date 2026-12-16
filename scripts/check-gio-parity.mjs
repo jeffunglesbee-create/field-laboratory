@@ -24,6 +24,7 @@
 //         node scripts/check-gio-parity.mjs --mutate [--relay-src <dir>]            (each mutation of gio-lib.mjs must turn the parity red, by name)
 //         node scripts/check-gio-parity.mjs --self-test                              (the comparison engine, no relay needed)
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
@@ -67,7 +68,7 @@ export function labInputOf(inp, assembledAt = AT) {
     slateOk, contextOk: inp.contextOk ?? true, summaryOk: inp.summaryOk ?? summaryResp !== null, assembledAt,
     nativeNhl: inp.nativeNhl ?? null, identity: inp.identity ?? null,
     summaryAttempted: inp.summaryAttempted ?? summaryResp !== null, briefAttempted: inp.briefAttempted ?? (inp.contextRow ?? null) !== null,
-    bsdVenue: inp.bsdVenue ?? null,
+    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null,
   }
 }
 
@@ -116,6 +117,25 @@ export const FLOORS = [
   { what: 'a series from nhl_native', seen: o => o.provenance?.groups?.series?.source === 'nhl_native' },
   { what: 'a series from espn_summary', seen: o => o.provenance?.groups?.series?.source === 'espn_summary' },
   { what: 'a stored brief', seen: o => o.provenance?.groups?.brief?.state === 'ok' },
+  { what: 'injuries from bsd (a named list, per-side counts)', seen: o => o.provenance?.groups?.injuries?.source === 'bsd' && o.context?.unavailablePlayers != null },
+  { what: 'injuries from bsd while ESPN also sent a count (BSD ranks first)', seen: o => o.provenance?.groups?.injuries?.source === 'bsd' && o.provenance?.sources?.summary === 'ok' && o.context?.injuriesCount != null },
+  { what: 'injuries from espn_summary beside the reason BSD gave nothing', seen: o => o.provenance?.groups?.injuries?.source === 'espn_summary' && typeof o.provenance.groups.injuries.bsd === 'string' },
+  { what: 'injuries unavailable beside the reason BSD gave nothing (counts null, never 0)', seen: o => o.provenance?.groups?.injuries?.state === 'unavailable' && typeof o.provenance.groups.injuries.bsd === 'string' && o.context?.injuriesCount === null },
+  ...['lineups_unavailable', 'event_mismatch', 'no_unavailable_players', 'no_entries'].map(v => ({ what: `the injuries group naming ${v}`, seen: o => o.provenance?.groups?.injuries?.bsd === v })),
+  { what: 'suspensions served for a side', seen: o => (o.context?.suspensionsCount?.away ?? 0) + (o.context?.suspensionsCount?.home ?? 0) > 0 },
+  { what: 'a side with nobody listed reading 0 and [] beside a side with a player', seen: o => ['away', 'home'].some(k => o.context?.unavailablePlayers?.[k]?.length === 0 && o.context.injuriesCount?.[k] === 0 && o.context.suspensionsCount?.[k] === 0) },
+  { what: 'an unavailable player named with BSD\'s free-text reason', seen: o => ['away', 'home'].some(k => (o.context?.unavailablePlayers?.[k] ?? []).some(p => typeof p.reason === 'string' && p.reason !== '')) },
+  { what: 'an unavailable player named with no reason (null, never an empty text)', seen: o => ['away', 'home'].some(k => (o.context?.unavailablePlayers?.[k] ?? []).some(p => p.reason === null)) },
+  ...['predicted', 'confirmed', 'status-absent', 'status-unrecognised:partial'].map(v => ({ what: `the injuries group carrying lineupStatus ${v}`, seen: o => o.provenance?.groups?.injuries?.lineupStatus === v })),
+  { what: 'beta true beside a lineup state', seen: o => o.provenance?.groups?.injuries?.beta === true },
+  { what: 'beta false beside a lineup state', seen: o => o.provenance?.groups?.injuries?.beta === false },
+  { what: 'an entry counted in neither count (uncounted on the injuries group)', seen: o => o.provenance?.groups?.injuries?.uncounted > 0 },
+  { what: 'an entry dropped for want of a name (dropped on the injuries group)', seen: o => o.provenance?.groups?.injuries?.dropped > 0 },
+  { what: 'sources.bsd ok on the lineups alone (no venue value from bsd)', seen: o => o.provenance?.sources?.bsd === 'ok' && o.provenance?.groups?.venue?.source !== 'bsd' && o.provenance?.groups?.venue?.citySource !== 'bsd' && o.context?.unavailablePlayers != null },
+  { what: 'venue.indoor true (a basketball or hockey venue whose surface is not grass)', seen: o => o.venue?.indoor === true },
+  { what: 'venue.indoor false (a basketball or hockey venue whose surface is grass)', seen: o => o.venue?.indoor === false },
+  { what: 'venue.indoor null for a soccer venue (no family) whose summary carries a grass flag', seen: o => o.sport === 'epl' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
+  { what: 'venue.indoor null for a football venue whose summary carries a grass flag', seen: o => o.sport === 'cfb' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
 ]
 export function unmetFloors(outputs, floors = FLOORS) { return floors.filter(f => !outputs.some(x => f.seen(x.relay))).map(f => f.what) }
 
@@ -131,10 +151,10 @@ export async function loadRelay(dir) {
   const [v1, ident, nhl, bsd] = await Promise.all([imp('gio-v1.js'), imp('gio-identity.js'), imp('gio-nhl.js'), imp('gio-bsd.js')])
   const fx = n => JSON.parse(readFileSync(join(root, 'outbox', n), 'utf8'))
   return {
-    root, assemble: v1.assembleGioV1, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue,
+    root, assemble: v1.assembleGioV1, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES,
     fixtures: {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
-      bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
+      bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
     },
   }
 }
@@ -143,8 +163,16 @@ const team = t => ({ name: `${t.placeName.default} ${t.commonName.default}`, abb
 
 export function buildCases(relay) {
   const { fixtures: F } = relay
+  // The relay's copy of the two lineups captures is the laboratory's own files: same bytes, by the hashes the relay's fixture records and the hashes of data/lineups-*.json here.
+  for (const k of ['confirmed', 'predicted']) {
+    const mine = createHash('sha256').update(readFileSync(join(HERE, '..', 'data', `lineups-${k}.json`))).digest('hex')
+    const theirs = F.bsdLineups?.source?.files?.[k]?.sha256
+    assert.equal(theirs, mine, `the relay's lineups ${k} capture (${theirs}) is not the laboratory's data/lineups-${k}.json (${mine})`)
+  }
   const cases = []
-  const add = (family, name, input) => cases.push({ family, name: `${family}: ${name}`, input })
+  // `sportFamily` is what the relay's route would pass for the game's league: the relay's own `sportFamilyOf` over the relay's own V2_LEAGUES entry, so both assemblers get the SAME family and the
+  // lab's key table (`indoorFamilyOfSport`) is not what feeds them: that table is held separately, over every key, by compareIndoorFamilies.
+  const add = (family, name, input) => cases.push({ family, name: `${family}: ${name}`, input: { ...input, sportFamily: input.sportFamily ?? relay.sportFamilyOf?.(relay.leagues?.[input.slateGame?.sport]) ?? null } })
 
   // NHL: every captured game, the slate game as the relay's adaptNhle builds one (the NHL's own id, no ESPN id), through the identity rule over the real archive rows.
   for (const g of F.nhlNative.games) {
@@ -236,6 +264,40 @@ export function buildCases(relay) {
     add('soccer', `${tag}, a sport BSD does not cover`, { slateGame: slate, contextRow: r, briefRow: null, summaryResp: standIn, summaryOk: true, identity: ident('not_applicable'), summaryAttempted: true, briefAttempted: true, bsdVenue: null })
     add('soccer', `${tag}, the archive read failed (identity.bsd lookup_failed, context unavailable)`, { slateGame: slate, contextRow: null, briefRow: null, summaryResp: standIn, summaryOk: true, contextOk: false, identity: { ...ident('none'), bsd: 'lookup_failed' }, summaryAttempted: true, briefAttempted: true, bsdVenue: null })
     add('soccer', `${tag}, the archive row stores no BSD id`, { slateGame: slate, contextRow: r, briefRow: null, summaryResp: standIn, summaryOk: true, identity: ident('none'), summaryAttempted: true, briefAttempted: true, bsdVenue: null })
+
+    // WHO IS UNAVAILABLE (2026-12-16). BSD's lineups document of a soccer game, through the relay's own extractor, over the two REAL captures of 2026-10-11 (the relay's copy of them is checked below to be
+    // the laboratory's data/lineups-*.json byte for byte) re-addressed to this game's BSD id (a body about another game is refused as event_mismatch, so the id is the one field changed). The
+    // ESPN injury lists, the odd entries and the missing keys below are SIMULATED: the captures hold neither. One game carries them all, so the cases do not multiply by eight.
+    if (b === F.bsd.games[0]) {
+      const id = String(b.bsdEventId)
+      const as = (body, over = {}) => ({ ...body, event_id: Number(id), ...over })
+      const lu = body => relay.extractBsdUnavailable({ body, bsdEventId: id })
+      const withKey = (body, key, value) => { const o = JSON.parse(JSON.stringify(body)); if (value === undefined) delete o[key]; else o[key] = value; return o }
+      const CONF = as(F.bsdLineups.confirmed), PRED = as(F.bsdLineups.predicted)
+      const ctx2 = { ...r, away_team_id: '2', home_team_id: '17' }
+      const espnInj = { ...standIn, injuries: [{ team: { id: '2' }, injuries: [{}, {}, {}] }, { team: { id: '17' }, injuries: [{}] }] }
+      const base = { slateGame: slate, contextRow: r, briefRow: null, summaryResp: standIn, summaryOk: true, identity: ident(), summaryAttempted: true, briefAttempted: true, bsdVenue: null }
+      const unav = (what, over) => add('soccer', `${tag}, who is unavailable: ${what}`, { ...base, ...over })
+      unav('the lineup confirmed (every entry named, reasons as BSD wrote them)', { bsdLineups: lu(CONF) })
+      unav('the lineup predicted', { bsdLineups: lu(PRED) })
+      unav('BSD ranks first: its count is served beside ESPN\'s 3 and 1 (SIMULATED ESPN injuries)', { contextRow: ctx2, summaryResp: espnInj, bsdLineups: lu(CONF) })
+      unav('the lineups did not answer and ESPN\'s count stands in (SIMULATED ESPN injuries)', { contextRow: ctx2, summaryResp: espnInj, bsdLineups: lu(null) })
+      unav('the lineups did not answer and nothing else asked: null, never 0', { summaryResp: null, summaryOk: false, bsdLineups: lu(null) })
+      unav('the body is about another game', { contextRow: ctx2, summaryResp: espnInj, bsdLineups: lu(as(CONF, { event_id: Number(id) + 1 })) })
+      unav('both lists empty (BSD does not say none from not reported), ESPN\'s count stands in', { contextRow: ctx2, summaryResp: espnInj, bsdLineups: lu(withKey(CONF, 'unavailable_players', { home: [], away: [] })) })
+      unav('no unavailable_players key at all', { summaryResp: null, summaryOk: false, bsdLineups: lu(withKey(CONF, 'unavailable_players', undefined)) })
+      unav('odd entries (SIMULATED): a status that is neither word is listed and counted in neither, a short name stands in for a missing name, a blank reason is null, nameless entries are dropped', {
+        bsdLineups: lu(withKey(CONF, 'unavailable_players', { away: [{ id: 1, name: 'Odd One', short_name: 'O. One', status: 'doubtful', reason: 'Illness' }, { id: 2, name: null, short_name: 'S. Name', status: 'injured', reason: '  ' }, { id: 3, name: '', short_name: '', status: 'injured', reason: 'x' }, 'not an object'], home: [{ id: 4, name: 'Home One', short_name: 'H. One', status: 'suspended', reason: 'Red card' }] })),
+      })
+      unav('the lineup state is absent from the body', { bsdLineups: lu(withKey(CONF, 'lineup_status', undefined)) })
+      unav('the lineup state is a word nobody documented', { bsdLineups: lu(withKey(PRED, 'lineup_status', 'partial')) })
+      // ESPN's summary was never attempted (a game with no ESPN id, as a BSD-only slate will give): BSD's lineups are the only thing asked about injuries, so a nothing from BSD is `unavailable` and not `not_attempted`
+      const noEspn = { identity: { ...ident(), espn: 'none', espnEventId: null }, summaryResp: null, summaryOk: false, summaryAttempted: false }
+      unav('ESPN\'s summary was not attempted and the lineups did not answer: unavailable, not not_attempted', { ...noEspn, bsdLineups: lu(null) })
+      unav('ESPN\'s summary was not attempted and the lineups answered: the list is the only source', { ...noEspn, bsdLineups: lu(CONF) })
+      unav('BSD named the venue too, from its own other documents (sources.bsd ok on both)', { summaryResp: null, summaryOk: false, contextRow: { ...r, venue: null }, bsdVenue: bsd, bsdLineups: lu(CONF) })
+      unav('BSD refused the venue and gave the lineups (sources.bsd ok on the lineups alone)', { summaryResp: null, summaryOk: false, contextRow: { ...r, venue: null }, bsdVenue: refused, bsdLineups: lu(PRED) })
+    }
   }
 
   // The states the route reaches without either adapter, from the lab's own real /context/game body (an NBA game of the deployed relay, run 49509817319).
@@ -243,6 +305,22 @@ export function buildCases(relay) {
   const nba = { id: 'espn:401910098', espnEventId: '401910098', sport: 'nba', league: 'NBA', state: 'final', start: '2026-12-13T20:00Z', away: { name: 'Boston Celtics', abbr: 'BOS', score: 115 }, home: { name: 'Brooklyn Nets', abbr: 'BKN', score: 105 }, linescores: { away: [23, 24, 44, 24], home: [29, 26, 22, 28] }, venue: 'Barclays Center', streams: [{ label: 'DAZN (YES)', market: 'Home', type: 'Streaming' }] }
   const nbaSummary = { gameInfo: { venue: { fullName: 'Barclays Center', address: { city: 'Brooklyn', state: 'NY' }, grass: false } }, pickcenter: [{ provider: { name: 'DraftKings' }, details: 'BOS -7.5', overUnder: 213.5, awayTeamOdds: { moneyLine: -316, teamId: '2' }, homeTeamOdds: { moneyLine: 255, teamId: '17' } }], leaders: [{ team: { abbreviation: 'BOS' }, leaders: [{ name: 'points', leaders: [{ athlete: { displayName: 'Jayson Tatum' }, displayValue: '32' }] }] }], injuries: [{ team: { id: '2' }, injuries: [{ id: '1' }] }], seasonseries: [{ summary: 'BOS leads series 2-1' }] }
   add('nba', 'the deployed relay\'s own /context/game body, a summary, the stored brief', { slateGame: nba, contextRow: capture.game, briefRow: capture.archive.gameBriefs[0], summaryResp: nbaSummary, identity: null, briefAttempted: true })
+  // `indoor` is served for basketball and hockey only (owner, 2026-12-16): a basketball venue on grass is false, a football venue's turf says nothing (null) whatever the flag says.
+  const grassNba = { ...nbaSummary, gameInfo: { venue: { ...nbaSummary.gameInfo.venue, grass: true } } }
+  add('nba', 'a basketball venue whose surface is grass: indoor false', { slateGame: nba, contextRow: capture.game, briefRow: null, summaryResp: grassNba, identity: null, briefAttempted: true })
+  for (const grass of [false, true]) {
+    add('football', `a football venue whose summary says grass ${grass}: indoor is null, a surface is not a roof`, {
+      slateGame: { id: 'espn:3', espnEventId: '3', sport: 'cfb', league: 'CFB', state: 'final', start: '2026-12-13T20:00Z', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null,
+      summaryResp: { gameInfo: { venue: { fullName: 'A Stadium', address: { city: 'A City', state: 'ST' }, grass } } }, identity: null, summaryAttempted: true, briefAttempted: false,
+    })
+  }
+  // A sport the relay gives NO family (soccer): the family is null, and a null family serves no `indoor` whatever the flag says. A gate that failed open on a missing family would serve it here.
+  for (const grass of [false, true]) {
+    add('soccer', `a soccer venue whose summary says grass ${grass}: no family, indoor is null`, {
+      slateGame: { id: 'espn:4', espnEventId: '4', sport: 'epl', league: 'EPL', state: 'final', start: '2026-12-13T20:00Z', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null,
+      summaryResp: { gameInfo: { venue: { fullName: 'A Ground', address: { city: 'A City' }, grass } } }, identity: null, summaryAttempted: true, briefAttempted: false,
+    })
+  }
   add('nba', 'the same game, no summary (ESPN did not answer), the archive row only', { slateGame: nba, contextRow: capture.game, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game of the slate alone: no period scores can exist', { slateGame: { id: 'espn:1', espnEventId: '1', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game as the relay\'s slate serves it: period scores are empty lists (read live 2026-12-16, an NBA and a CBB pre game)', { slateGame: { id: 'espn:2', espnEventId: '2', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' }, linescores: { away: [], home: [] } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
@@ -327,14 +405,48 @@ export async function compareBsdIdentity(relay, lab, scenarios = BSD_SCENARIOS) 
   return { comparisons, sports: sports.length, covered: relayCovered.length, scenarios: scenarios.length, failures, unseen: BSD_STATES.filter(x => !seen.has(x)) }
 }
 
+// ---- the sports `indoor` is served for: the relay's rule over every sport key of its own table against the lab's copy -----------------------------------------------------------
+/**
+ * The relay's `sportFamilyOf` over EVERY key of its own V2_LEAGUES, against the lab's `indoorFamilyOfSport`. A key the relay serves `indoor` for (its family is one of the relay's
+ * INDOOR_SURFACE_FAMILIES) must have that family in the lab, and every other key must have none; the sport key is written in capitals as well (the route lower-cases it); the two lists of
+ * families must be the same set; and a key in the lab's table that the relay does not have is a failure. A table that serves no key at all would pass over nothing, so it fails.
+ */
+export function compareIndoorFamilies(relay, lab) {
+  const failures = []
+  const none = (error, name = 'the module') => ({ comparisons: 0, sports: 0, served: 0, failures: [{ name, error }] })
+  if (typeof relay.sportFamilyOf !== 'function' || !Array.isArray(relay.INDOOR_SURFACE_FAMILIES)) return none("the relay's gio-v1.js exports no sportFamilyOf and INDOOR_SURFACE_FAMILIES", 'the relay module')
+  if (typeof lab.indoorFamilyOfSport !== 'function' || !Array.isArray(lab.INDOOR_SURFACE_FAMILIES) || !lab.INDOOR_SPORT_FAMILIES) return none('it exports no indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES and INDOOR_SPORT_FAMILIES', 'the lab module')
+  const rl = [...relay.INDOOR_SURFACE_FAMILIES].sort().join(',')
+  const ll = [...lab.INDOOR_SURFACE_FAMILIES].sort().join(',')
+  if (rl !== ll) failures.push({ name: 'the sports indoor is served for', error: `the relay serves ${rl || '(none)'}; the lab ${ll || '(none)'}` })
+  const sports = Object.keys(relay.leagues)
+  let comparisons = 0
+  let served = 0
+  for (const sport of sports) {
+    const rf = relay.sportFamilyOf(relay.leagues[sport])
+    const want = relay.INDOOR_SURFACE_FAMILIES.includes(rf) ? rf : null
+    if (want !== null) served++
+    for (const [how, key] of [['', sport], [' (written in capitals)', sport.toUpperCase()]]) {
+      comparisons++
+      let got
+      try { got = lab.indoorFamilyOfSport(key) } catch (e) { failures.push({ name: `${sport}${how}`, error: `the lab's indoorFamilyOfSport threw: ${e.message}` }); continue }
+      if (got !== want) failures.push({ name: `${sport}${how}`, error: `the relay gives it ${want ?? 'no indoor family'} (its family is ${rf ?? 'none'}); the lab gives ${got ?? 'no indoor family'}` })
+    }
+  }
+  for (const k of Object.keys(lab.INDOOR_SPORT_FAMILIES)) if (!sports.includes(k)) failures.push({ name: k, error: "the lab's table has a sport key the relay's table does not" })
+  if (sports.length === 0 || served === 0) failures.push({ name: 'the relay table', error: `${sports.length} sport keys, ${served} of them served indoor: a parity over nothing would pass` })
+  return { comparisons, sports: sports.length, served, failures }
+}
+
 // `floors` is FLOORS; the self-test passes none, so that the verdict can be read on the identity.bsd part alone (with the real floors and no outputs every floor is unmet and the verdict is FAIL whatever else is true).
-export function summarize(result, cases, labelled, bsd = null, floors = FLOORS) {
+export function summarize(result, cases, labelled, bsd = null, floors = FLOORS, indoor = null) {
   const byFamily = {}
   for (const c of cases) byFamily[c.family] = (byFamily[c.family] ?? 0) + 1
   const paths = result.outputs.reduce((n, o) => n + Object.keys(flatten(o.relay)).length, 0)
   const unmet = unmetFloors(result.outputs, floors)
   const bsdFailed = Boolean(bsd) && (bsd.failures.length > 0 || bsd.unseen.length > 0)
-  const failed = result.failures.length > 0 || unmet.length > 0 || bsdFailed
+  const indoorFailed = Boolean(indoor) && indoor.failures.length > 0
+  const failed = result.failures.length > 0 || unmet.length > 0 || bsdFailed || indoorFailed
   const lines = [`check-gio-parity: compared ${cases.length} cases (${Object.entries(byFamily).map(([k, v]) => `${k} ${v}`).join(', ')}), ${paths} key paths of the relay's objects, ${floors.length - unmet.length} of ${floors.length} coverage floors met`]
   for (const f of result.failures) {
     lines.push(`FAIL ${f.name}`)
@@ -349,9 +461,15 @@ export function summarize(result, cases, labelled, bsd = null, floors = FLOORS) 
     if (bsd.failures.length > 8) lines.push(`  ... and ${bsd.failures.length - 8} more`)
     for (const u of bsd.unseen) lines.push(`FLOOR not met: no identity.bsd comparison produced ${u}`)
   }
+  if (indoor) {
+    lines.push(`check-gio-parity: venue.indoor: ${indoor.comparisons} comparisons of the relay's own sportFamilyOf against the lab's indoorFamilyOfSport, over the relay's ${indoor.sports} sport keys (${indoor.served} served indoor), each also written in capitals`)
+    for (const f of indoor.failures.slice(0, 8)) lines.push(`FAIL venue.indoor ${f.name}: ${f.error}`)
+    if (indoor.failures.length > 8) lines.push(`  ... and ${indoor.failures.length - 8} more`)
+  }
   const bsdFail = bsd ? `, ${bsd.failures.length} identity.bsd comparison(s) differ, ${bsd.unseen.length} identity.bsd state(s) unseen` : ''
-  const bsdPass = bsd ? `; identity.bsd agreed on ${bsd.comparisons} of ${bsd.comparisons} comparisons` : ''
-  lines.push(failed ? `check-gio-parity FAIL: ${result.failures.length} case(s) differ, ${unmet.length} floor(s) not met${bsdFail} (${labelled})` : `check-gio-parity PASS: the lab's assembleGio and the relay's assembleGioV1 returned the same object on ${cases.length} of ${cases.length} cases${bsdPass} (${labelled})`)
+  const indoorFail = indoor ? `, ${indoor.failures.length} venue.indoor comparison(s) differ` : ''
+  const bsdPass = (bsd ? `; identity.bsd agreed on ${bsd.comparisons} of ${bsd.comparisons} comparisons` : '') + (indoor ? `; venue.indoor family agreed on ${indoor.comparisons} of ${indoor.comparisons} comparisons` : '')
+  lines.push(failed ? `check-gio-parity FAIL: ${result.failures.length} case(s) differ, ${unmet.length} floor(s) not met${bsdFail}${indoorFail} (${labelled})` : `check-gio-parity PASS: the lab's assembleGio and the relay's assembleGioV1 returned the same object on ${cases.length} of ${cases.length} cases${bsdPass} (${labelled})`)
   return { failed, lines }
 }
 
@@ -375,13 +493,28 @@ export const MUTATIONS = [
   ['series-nhl-native-dropped', "\n    ['nhl_native', nat?.seasonSeriesSummary],\n", "\n"],
   ['asked-ignores-the-nhl-documents', "const asked = summaryAttempted || nat !== null;", "const asked = summaryAttempted;"],
   ['market-unattempted-reads-unavailable', "market: { state: pc ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted')", "market: { state: pc ? 'ok' : 'unavailable'"],
-  ['injuries-unattempted-reads-unavailable', "injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted')", "injuries: { state: injuriesCount !== null ? 'ok' : 'unavailable'"],
+  ['injuries-unattempted-reads-unavailable', "injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted')", "injuries: { state: injuriesCount !== null ? 'ok' : 'unavailable'"],
   ['brief-unattempted-reads-unavailable', "brief: { state: brief ? 'ok' : (briefAttempted ? 'unavailable' : 'not_attempted')", "brief: { state: brief ? 'ok' : 'unavailable'"],
   ['identity-twin-is-not-ok', "['slate', 'archive_twin'].includes(ident.espn)", "['slate'].includes(ident.espn)"],
   ['identity-unattempted-reads-unavailable', "state: ident.espn === 'not_attempted' ? 'not_attempted' : 'unavailable'", "state: 'unavailable'"],
   ['identity-bsd-id-dropped', "bsd: ident.bsdEventId ?? null } },", "bsd: null } },"],
   ['sources-nhl-needs-both-documents', "nat.landingOk || nat.rightRailOk ? 'ok' : 'unavailable'", "nat.landingOk && nat.rightRailOk ? 'ok' : 'unavailable'"],
-  ['sources-bsd-always-ok', "...(bsdVenue ? { bsd: bsdVenue.venue ? 'ok' : 'unavailable' } : {})", "...(bsdVenue ? { bsd: 'ok' } : {})"],
+  ['sources-bsd-always-ok', "...(bsdVenue || bsdLineups ? { bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable' } : {})", "...(bsdVenue || bsdLineups ? { bsd: 'ok' } : {})"],
+  // who is unavailable (the lab's mirror of the relay's rule)
+  ['unavail-espn-ranked-first', "[['bsd', bsdUnavail?.injuriesCount], ['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)]]", "[['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)], ['bsd', bsdUnavail?.injuriesCount]]"],
+  ['unavail-bsd-count-dropped', "[['bsd', bsdUnavail?.injuriesCount], ['espn_summary'", "[['espn_summary'"],
+  ['unavail-suspensions-dropped', "suspensionsCount: bsdUnavail?.suspensionsCount ?? null,", "suspensionsCount: null,"],
+  ['unavail-players-dropped', "unavailablePlayers: bsdUnavail?.unavailablePlayers ?? null,", "unavailablePlayers: null,"],
+  ['unavail-reason-dropped', "...(bsdLineups.reason ? { bsd: bsdLineups.reason } : {}),", ""],
+  ['unavail-lineup-state-dropped', "...(bsdLineups.lineupStatus !== null ? { lineupStatus: bsdLineups.lineupStatus, beta: bsdLineups.beta } : {}),", ""],
+  ['unavail-beta-dropped', "{ lineupStatus: bsdLineups.lineupStatus, beta: bsdLineups.beta }", "{ lineupStatus: bsdLineups.lineupStatus }"],
+  ['unavail-uncounted-always', "...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),", "...{ uncounted: bsdLineups.uncounted },"],
+  ['unavail-uncounted-dropped', "...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),", ""],
+  ['unavail-dropped-not-carried', "...(bsdLineups.dropped ? { dropped: bsdLineups.dropped } : {}),", ""],
+  ['unavail-asked-is-not-attempted', "(summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted')", "(summaryAttempted ? 'unavailable' : 'not_attempted')"],
+  ['unavail-refusal-serves-a-list', "const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;", "const bsdUnavail = bsdLineups ? bsdLineups : null;"],
+  ['unavail-source-ignores-the-list', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
+  ['unavail-source-key-needs-venue', "...(bsdVenue || bsdLineups ? {", "...(bsdVenue ? {"],
   ['espn-id-from-the-slate-not-the-identity', "espnEventId: ident.espnEventId,\n    // How the ESPN id", "espnEventId: g.espnEventId || null,\n    // How the ESPN id"],
   ['leaders-empty-is-null', "leaders: leadersPick.value ?? [],", "leaders: leadersPick.value ?? null,"],
   // identity.bsd of a sport key (compareBsdIdentity): the copy of the relay's table, and the rule that reads the archive row
@@ -393,6 +526,15 @@ export const MUTATIONS = [
   ['bsd-failed-read-is-ignored', "  if (!contextOk) return { bsd: 'lookup_failed', bsdEventId: null };\n", ""],
   ['bsd-id-may-be-any-word', "/^\\d+$/.test(id) ? { bsd: 'archive_stored'", "/^\\w+$/.test(id) ? { bsd: 'archive_stored'"],
   ['bsd-stored-id-not-served', "{ bsd: 'archive_stored', bsdEventId: id }", "{ bsd: 'archive_stored', bsdEventId: null }"],
+  // the sports `indoor` is served for (the assembler's gate, and the copy of the relay's table that compareIndoorFamilies holds)
+  ['indoor-sport-gate-dropped', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "typeof venueInfo?.grass === 'boolean' ?"],
+  ['indoor-fail-open-without-a-family', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "(sportFamily == null || INDOOR_SURFACE_FAMILIES.includes(sportFamily)) && typeof venueInfo?.grass === 'boolean' ?"],
+  ['indoor-served-for-football', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey', 'football']);"],
+  ['indoor-hockey-family-dropped', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);"],
+  ['indoor-nhl-key-dropped', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball' });"],
+  ['indoor-football-key-added', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball', nhl: 'hockey', nfl: 'football' });"],
+  ['indoor-key-the-relay-lacks-added', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball', nhl: 'hockey', xyz: 'basketball' });"],
+  ['indoor-sport-key-not-lower-cased', "INDOOR_SPORT_FAMILIES[String(sport).toLowerCase()] ?? null", "INDOOR_SPORT_FAMILIES[String(sport)] ?? null"],
 ]
 
 // The same, the other way round: the RELAY's assembler moves and the lab's stays. A parity that could only see the lab change would be silent when the relay did, which is the case the
@@ -403,11 +545,26 @@ export const RELAY_MUTATIONS = [
   ['relay-ranks-the-slate-above-espn-for-a-venue', "[['espn_summary', venueInfo?.fullName], ['slate', g.venue], ['nhl_native', nat?.venue?.name]", "[['slate', g.venue], ['espn_summary', venueInfo?.fullName], ['nhl_native', nat?.venue?.name]"],
   ['relay-ranks-bsd-first-for-a-city', "const venueCity = firstPresent([['espn_summary', venueInfo?.address?.city], ['nhl_native', nat?.venue?.city], ['bsd', bsdVenue?.venue?.city]]);", "const venueCity = firstPresent([['bsd', bsdVenue?.venue?.city], ['espn_summary', venueInfo?.address?.city], ['nhl_native', nat?.venue?.city]]);"],
   ['relay-drops-the-venue-conflict', "...(nameConflict || bsdConflict ? { conflict: nameConflict || bsdConflict } : {}), ", ""],
+  // who is unavailable, decided by the relay (the lab's order, keys and notes must follow)
+  ['relay-ranks-espn-injuries-above-bsd', "[['bsd', bsdUnavail?.injuriesCount], ['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)]]", "[['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)], ['bsd', bsdUnavail?.injuriesCount]]"],
+  ['relay-drops-the-suspension-counts', "suspensionsCount: bsdUnavail?.suspensionsCount ?? null,", "suspensionsCount: null,"],
+  ['relay-drops-the-named-list', "unavailablePlayers: bsdUnavail?.unavailablePlayers ?? null,", "unavailablePlayers: null,"],
+  ['relay-drops-the-lineup-state', "...(bsdLineups.lineupStatus !== null ? { lineupStatus: bsdLineups.lineupStatus, beta: bsdLineups.beta } : {}),", ""],
+  ['relay-drops-the-reason-beside-the-group', "...(bsdLineups.reason ? { bsd: bsdLineups.reason } : {}),", ""],
+  ['relay-notes-uncounted-always', "...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),", "...{ uncounted: bsdLineups.uncounted },"],
+  ['relay-reads-a-refusal-as-not-attempted', "(summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted')", "(summaryAttempted ? 'unavailable' : 'not_attempted')"],
+  ['relay-serves-a-list-for-a-refusal', "const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;", "const bsdUnavail = bsdLineups ? bsdLineups : null;"],
+  ['relay-ignores-the-list-in-sources-bsd', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
   ['relay-reads-a-missing-injuries-list-as-zero', "if (!Array.isArray(summaryResp?.injuries)) return null;", "if (!Array.isArray(summaryResp?.injuries)) return { away: 0, home: 0 };"],
   // identity.bsd, decided by the route (the lab's bsdIdentityOf and BSD_COVERED_SPORTS must follow)
   ['relay-covers-every-sport-with-bsd', "const bsdApplicable = Number.isFinite(v2Leagues?.[sport]?.bsdLeagueId);", "const bsdApplicable = true;"],
   ['relay-reads-any-text-as-a-stored-bsd-id', "/^\\d+$/.test(String(contextRow?.bsd_event_id ?? ''))", "String(contextRow?.bsd_event_id ?? '') !== ''"],
   ['relay-reads-a-failed-archive-as-none', "if (!contextOk) bsdVia = 'lookup_failed';", "if (false) bsdVia = 'lookup_failed';"],
+  // the sports `indoor` is served for, decided by the relay (the lab's gate, key table and family list must follow)
+  ['relay-serves-indoor-for-football', "export const INDOOR_SURFACE_FAMILIES = ['basketball', 'hockey'];", "export const INDOOR_SURFACE_FAMILIES = ['basketball', 'hockey', 'football'];"],
+  ['relay-serves-indoor-for-every-sport', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "typeof venueInfo?.grass === 'boolean' ?"],
+  ['relay-classifies-the-nhl-as-nothing', "  if (cfg?.nhleSource === true) return 'hockey';\n", ""],
+  ['relay-classifies-wnba-as-nothing', "  if (typeof cfg?.espnSport === 'string') return cfg.espnSport;\n", "  if (typeof cfg?.espnSport === 'string' && cfg.espnLeague !== 'wnba') return cfg.espnSport;\n"],
 ]
 
 async function mutate(relayDir) {
@@ -422,6 +579,7 @@ async function mutate(relayDir) {
     assert.equal(clean.failures.length, 0, 'the unmutated lab assembler must already agree with the relay, or a red result below means nothing')
     const cleanBsd = await compareBsdIdentity(relay, labNow)
     assert.deepEqual([cleanBsd.failures.length, cleanBsd.unseen.length], [0, 0], 'the unmutated lab must already agree with the relay on identity.bsd, or a red result below means nothing')
+    assert.equal(compareIndoorFamilies(relay, labNow).failures.length, 0, 'the unmutated lab must already agree with the relay on the sports indoor is served for, or a red result below means nothing')
     for (const [id, find, replace] of MUTATIONS) {
       const n = original.split(find).length - 1
       if (n !== 1) { results.push({ id, status: 'BROKEN', why: `the anchor occurs ${n} times, not once` }); continue }
@@ -431,9 +589,10 @@ async function mutate(relayDir) {
       writeFileSync(file, text)
       let r
       let b
-      try { const mod = await loadLabModule(file); r = compareCases(cases, relay.assemble, mod.assembleGio); b = await compareBsdIdentity(relay, mod) } catch (e) { results.push({ id, status: 'BROKEN', why: `the mutated module did not load: ${e.message}` }); continue }
-      const red = r.failures.length > 0 || b.failures.length > 0
-      results.push({ id, status: red ? 'CAUGHT' : 'NOT CAUGHT', why: !red ? 'every case and every identity.bsd comparison still agreed' : r.failures.length ? `${r.failures.length} of ${cases.length} cases differ, e.g. ${r.failures[0].name.slice(0, 70)}` : `${b.failures.length} of ${b.comparisons} identity.bsd comparisons differ, e.g. ${b.failures[0].name.slice(0, 70)}` })
+      let ind
+      try { const mod = await loadLabModule(file); r = compareCases(cases, relay.assemble, mod.assembleGio); b = await compareBsdIdentity(relay, mod); ind = compareIndoorFamilies(relay, mod) } catch (e) { results.push({ id, status: 'BROKEN', why: `the mutated module did not load: ${e.message}` }); continue }
+      const red = r.failures.length > 0 || b.failures.length > 0 || ind.failures.length > 0
+      results.push({ id, status: red ? 'CAUGHT' : 'NOT CAUGHT', why: !red ? 'every case and every identity.bsd and venue.indoor comparison still agreed' : r.failures.length ? `${r.failures.length} of ${cases.length} cases differ, e.g. ${r.failures[0].name.slice(0, 70)}` : b.failures.length ? `${b.failures.length} of ${b.comparisons} identity.bsd comparisons differ, e.g. ${b.failures[0].name.slice(0, 70)}` : `${ind.failures.length} of ${ind.comparisons} venue.indoor comparisons differ, e.g. ${ind.failures[0].name.slice(0, 70)}` })
     }
     // the relay's side: a scratch "checkout" that is a copy of src/ with one file edited and a link to the real outbox (the fixtures)
     const labMod = await loadLabModule(join(HERE, 'gio-lib.mjs'))
@@ -450,9 +609,10 @@ async function mutate(relayDir) {
       symlinkSync(join(relay.root, 'outbox'), join(root, 'outbox'))
       let r
       let b
-      try { const moved = await loadRelay(root); r = compareCases(buildCases(moved), moved.assemble, labAssemble); b = await compareBsdIdentity(moved, labMod) } catch (e) { results.push({ id, status: 'BROKEN', why: `the mutated relay did not load: ${e.message}` }); continue }
-      const red = r.failures.length > 0 || b.failures.length > 0
-      results.push({ id, status: red ? 'CAUGHT' : 'NOT CAUGHT', why: !red ? 'every case and every identity.bsd comparison still agreed' : r.failures.length ? `${r.failures.length} cases differ, e.g. ${r.failures[0].name.slice(0, 70)}` : `${b.failures.length} of ${b.comparisons} identity.bsd comparisons differ, e.g. ${b.failures[0].name.slice(0, 70)}` })
+      let ind
+      try { const moved = await loadRelay(root); r = compareCases(buildCases(moved), moved.assemble, labAssemble); b = await compareBsdIdentity(moved, labMod); ind = compareIndoorFamilies(moved, labMod) } catch (e) { results.push({ id, status: 'BROKEN', why: `the mutated relay did not load: ${e.message}` }); continue }
+      const red = r.failures.length > 0 || b.failures.length > 0 || ind.failures.length > 0
+      results.push({ id, status: red ? 'CAUGHT' : 'NOT CAUGHT', why: !red ? 'every case and every identity.bsd and venue.indoor comparison still agreed' : r.failures.length ? `${r.failures.length} cases differ, e.g. ${r.failures[0].name.slice(0, 70)}` : b.failures.length ? `${b.failures.length} of ${b.comparisons} identity.bsd comparisons differ, e.g. ${b.failures[0].name.slice(0, 70)}` : `${ind.failures.length} of ${ind.comparisons} venue.indoor comparisons differ, e.g. ${ind.failures[0].name.slice(0, 70)}` })
     }
   } finally { rmSync(dir, { recursive: true, force: true }) }
   for (const r of results) console.log(`${r.status.padEnd(11)} ${r.id}: ${r.why}`)
@@ -504,11 +664,14 @@ async function selfTest() {
     assert.ok(!skipped.failures.some(f => f.error), 'validate: false skips the check (it is for the engine rows only)')
   })
   row('labInputOf passes every field the relay takes, explicitly', () => {
-    const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false }
+    const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false, sportFamily: 'hockey' }
     const out = labInputOf(inp)
-    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'briefAttempted', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'slateGame', 'slateOk', 'summaryAttempted', 'summaryOk', 'summaryResp'])
+    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
+    assert.equal(out.sportFamily, 'hockey'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).sportFamily, null, 'no family given: null, so no indoor')
     assert.equal(out.summaryAttempted, false); assert.equal(out.briefAttempted, true); assert.equal(out.contextOk, false); assert.equal(out.slateOk, false); assert.equal(out.summaryOk, false)
     assert.deepEqual(out.bsdVenue, { venue: null, reason: 'r' })
+    assert.deepEqual(labInputOf({ ...inp, bsdLineups: { reason: 'no_entries' } }).bsdLineups, { reason: 'no_entries' }, 'the lineups answer is handed to the lab as given')
+    assert.equal(out.bsdLineups, null, 'no lineups answer given: null, so the group says BSD was not asked')
     const dflt = labInputOf({ slateGame: { id: 'g' }, summaryResp: {} })
     assert.deepEqual([dflt.summaryOk, dflt.summaryAttempted, dflt.briefAttempted, dflt.slateOk, dflt.contextOk], [true, true, false, true, true], 'the relay\'s own defaults, written out')
   })
@@ -594,6 +757,50 @@ async function selfTest() {
     const noRoute = await compareBsdIdentity({ leagues }, lab); assert.match(noRoute.failures[0].error, /handleV2GioRoute/)
     const noLab = await compareBsdIdentity({ route: route(), leagues }, {}); assert.match(noLab.failures[0].error, /bsdIdentityOf/)
   })
+  await arow('compareIndoorFamilies: agreeing sides pass over every key (also in capitals); a key one side lacks, a differing family list, a family one side gives another, a module that exports nothing and a table that serves nothing are each reported', async () => {
+    const lab = await loadLabModule(join(HERE, 'gio-lib.mjs'))
+    const mk = (extra = {}) => ({
+      INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey'],
+      sportFamilyOf: cfg => cfg.family ?? null,
+      leagues: { nba: { family: 'basketball' }, wnba: { family: 'basketball' }, cbb: { family: 'basketball' }, nhl: { family: 'hockey' }, nfl: { family: 'football' }, epl: {} },
+      ...extra,
+    })
+    const good = compareIndoorFamilies(mk(), lab)
+    assert.deepEqual(good.failures, []); assert.equal(good.sports, 6); assert.equal(good.served, 4); assert.equal(good.comparisons, 12, 'every key, also written in capitals')
+    // the relay serves a key the lab gives nothing (here, a new basketball key); the relay drops one the lab still serves; the relay adds a family the lab lacks
+    const relayMore = compareIndoorFamilies(mk({ leagues: { ...mk().leagues, ncaaw: { family: 'basketball' } } }), lab)
+    assert.ok(relayMore.failures.some(f => f.name === 'ncaaw' && /relay gives it basketball.*lab gives no indoor family/.test(f.error)), 'a key the relay serves and the lab does not know is named')
+    const relayDropsNhl = compareIndoorFamilies(mk({ leagues: { ...mk().leagues, nhl: {} } }), lab)
+    assert.ok(relayDropsNhl.failures.some(f => f.name === 'nhl' && /relay gives it no indoor family.*lab gives hockey/.test(f.error)), 'a key the relay no longer serves and the lab still does is named')
+    const labExtra = compareIndoorFamilies(mk({ leagues: { nba: { family: 'basketball' }, nhl: { family: 'hockey' } } }), lab)
+    assert.ok(labExtra.failures.some(f => f.name === 'wnba' && /lab's table has a sport key the relay's table does not/.test(f.error)), "a key only the lab's table holds is named")
+    const listsDiffer = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey', 'football'] }), lab)
+    assert.ok(listsDiffer.failures.some(f => f.name === 'the sports indoor is served for' && /relay serves basketball,football,hockey; the lab basketball,hockey/.test(f.error)), 'two lists of families that differ are named')
+    const differentFamily = compareIndoorFamilies(mk({ leagues: { ...mk().leagues, nhl: { family: 'basketball' } } }), lab)
+    assert.ok(differentFamily.failures.some(f => f.name === 'nhl' && /relay gives it basketball.*lab gives hockey/.test(f.error)), 'a key given another family is named')
+    const nothingServed = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey'], leagues: { nfl: { family: 'football' }, epl: {} } }), { ...lab, INDOOR_SPORT_FAMILIES: {} })
+    assert.ok(nothingServed.failures.some(f => f.name === 'the relay table' && /0 of them served indoor/.test(f.error)), 'a table that serves nothing proves nothing and fails')
+    const throws = compareIndoorFamilies(mk(), { ...lab, indoorFamilyOfSport: () => { throw new Error('lab down') } })
+    assert.equal(throws.failures.length, throws.comparisons, 'a lab function that throws fails every comparison, it does not pass them'); assert.match(throws.failures[0].error, /lab's indoorFamilyOfSport threw: lab down/)
+    assert.match(compareIndoorFamilies({ leagues: {} }, lab).failures[0].error, /sportFamilyOf and INDOOR_SURFACE_FAMILIES/)
+    assert.match(compareIndoorFamilies(mk(), {}).failures[0].error, /indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES and INDOOR_SPORT_FAMILIES/)
+    assert.equal(compareIndoorFamilies(mk(), {}).comparisons, 0, 'a module that cannot be read compares nothing and says so')
+    // a lab that forgets the capitals: the route lower-cases the key, the lab's table must too
+    const noCaps = compareIndoorFamilies(mk(), { ...lab, indoorFamilyOfSport: k => lab.INDOOR_SPORT_FAMILIES[k] ?? null })
+    assert.ok(noCaps.failures.length > 0 && noCaps.failures.every(f => f.name.endsWith('(written in capitals)')), 'only the capitals comparisons are red')
+  })
+  row('summarize with venue.indoor: a differing comparison alone is FAIL and named, a clean one is PASS with its denominator, and the call without it is unchanged', () => {
+    const base = { failures: [], outputs: [] }
+    const indGood = { comparisons: 62, sports: 31, served: 4, failures: [] }
+    const indRed = { ...indGood, failures: [{ name: 'nhl', error: 'the relay gives it hockey (its family is hockey); the lab gives no indoor family' }] }
+    const cases = [{ family: 'f', name: 'c1' }]
+    const good = summarize(base, cases, 'x', null, [], indGood)
+    assert.equal(good.failed, false); assert.ok(good.lines.at(-1).startsWith('check-gio-parity PASS') && good.lines.at(-1).includes('venue.indoor family agreed on 62 of 62 comparisons'), good.lines.at(-1))
+    assert.ok(good.lines.some(l => l.includes('venue.indoor: 62 comparisons') && l.includes('31 sport keys (4 served indoor)')))
+    const red = summarize(base, cases, 'x', null, [], indRed)
+    assert.equal(red.failed, true, 'a differing venue.indoor comparison alone fails the run'); assert.ok(red.lines.some(l => l.startsWith('FAIL venue.indoor nhl: the relay gives it hockey')), red.lines.join('\n')); assert.ok(red.lines.at(-1).includes('1 venue.indoor comparison(s) differ'))
+    assert.equal(summarize(base, cases, 'x', null, []).lines.some(l => l.includes('venue.indoor')), false, 'no venue.indoor line when none is given')
+  })
   row('summarize with identity.bsd: a differing comparison or an unseen state is FAIL and named, a clean one is PASS with its denominator, and the call without it is unchanged', () => {
     const base = { failures: [], outputs: [] }
     const bsdGood = { comparisons: 248, sports: 31, covered: 14, scenarios: 8, failures: [], unseen: [] }
@@ -611,7 +818,7 @@ async function selfTest() {
     assert.ok(red.lines.some(l => l.includes('248 comparisons of the relay\'s own handleV2GioRoute') && l.includes('31 sport keys (14 covered by BSD)') && l.includes('5 of 5 identity.bsd states seen')))
     assert.equal(summarize(base, cases, 'x').lines.some(l => l.startsWith('check-gio-parity: identity.bsd:') || l.startsWith('FAIL identity.bsd')), false, 'no identity.bsd comparison line when none is given')
   })
-  console.log(`check-gio-parity self-test PASS (${rows} rows: the diff, the input mapping, the comparison, the floors, the verdict, the mutation table, the relay's table of sports, the identity.bsd comparison)`)
+  console.log(`check-gio-parity self-test PASS (${rows} rows: the diff, the input mapping, the comparison, the floors, the verdict, the mutation table, the relay's table of sports, the identity.bsd comparison, the venue.indoor comparison)`)
 }
 
 if (isMain(import.meta.url)) {
@@ -632,7 +839,7 @@ if (isMain(import.meta.url)) {
       const labFile = opt('--lab') ?? join(HERE, 'gio-lib.mjs')
       const labMod = await loadLabModule(labFile)
       const result = compareCases(cases, relay.assemble, labMod.assembleGio)
-      const v = summarize(result, cases, `relay ${relay.root}, lab ${resolve(labFile)}`, await compareBsdIdentity(relay, labMod))
+      const v = summarize(result, cases, `relay ${relay.root}, lab ${resolve(labFile)}`, await compareBsdIdentity(relay, labMod), FLOORS, compareIndoorFamilies(relay, labMod))
       for (const l of v.lines) (v.failed ? console.error : console.log)(l)
       process.exit(v.failed ? 1 : 0)
     }

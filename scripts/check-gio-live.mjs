@@ -61,6 +61,7 @@ export function checkGio(gio, eventId, { requireGroups = false } = {}) {
   checkIdentity(gio, fails, requireGroups)
   checkSources(gio, fails)
   checkGroups(gio, fails, requireGroups)
+  checkUnavailable(gio, fails, requireGroups)
   return fails
 }
 
@@ -123,6 +124,66 @@ function checkGroups(gio, fails, require) {
     const upstream = SOURCE_STATE[g.source]
     if (g.state === 'ok' && upstream && upstream(src) !== 'ok') fails.push(`provenance.groups.${name} is sourced from ${g.source} and provenance.sources says that source is ${JSON.stringify(upstream(src))}`)
     if (g.state === 'ok' && g.source === 'archive' && src.context === 'unavailable') fails.push(`provenance.groups.${name} is sourced from the archive and provenance.sources.context is unavailable`)
+  }
+}
+
+// Who is unavailable (relay CONTRACTS.md, "Who is unavailable", 2026-12-16): per-side counts of injured and suspended players and the named list BSD gave, served together or not at all. The counts are
+// not free-standing values: they are counts OF the list, so the checker recounts them (a count that disagrees with the list beside it is a defect in one of the two), and a list from BSD makes
+// the injuries group read `ok` from `bsd`. Only checked when the keys are there: an object from before 2026-12-16 has neither, and is accepted unless the producer is known to be current.
+const LINEUP_STATUS = /^(predicted|confirmed|status-absent|status-unrecognised:.+)$/
+const INJURIES_BSD_REASONS = ['lineups_unavailable', 'event_mismatch', 'no_unavailable_players', 'no_entries']
+const SIDES = ['away', 'home']
+const isCount = v => Number.isInteger(v) && v >= 0
+const sidesOf = v => v && typeof v === 'object' && !Array.isArray(v) && 'away' in v && 'home' in v
+
+function checkUnavailable(gio, fails, require) {
+  const c = gio.context
+  if (!c || typeof c !== 'object') return
+  for (const k of ['suspensionsCount', 'unavailablePlayers']) if (!(k in c) && require) fails.push(`context.${k} is missing`)
+  const sus = c.suspensionsCount ?? null, list = c.unavailablePlayers ?? null
+  const grp = gio.provenance?.groups?.injuries
+  if ((sus === null) !== (list === null)) { fails.push(`context.suspensionsCount is ${sus === null ? 'null' : 'set'} and context.unavailablePlayers is ${list === null ? 'null' : 'set'}: they are served together or not at all`); return }
+  if (grp && typeof grp === 'object') {
+    if ('lineupStatus' in grp && !(typeof grp.lineupStatus === 'string' && LINEUP_STATUS.test(grp.lineupStatus))) fails.push(`provenance.groups.injuries.lineupStatus is ${JSON.stringify(grp.lineupStatus)}, not predicted | confirmed | status-absent | status-unrecognised:<word>`)
+    if ('lineupStatus' in grp !== 'beta' in grp) fails.push('provenance.groups.injuries carries lineupStatus and beta together or neither')
+    if ('beta' in grp && grp.beta !== null && typeof grp.beta !== 'boolean') fails.push(`provenance.groups.injuries.beta is ${JSON.stringify(grp.beta)}, not a boolean or null`)
+    if ('bsd' in grp && !INJURIES_BSD_REASONS.includes(grp.bsd)) fails.push(`provenance.groups.injuries.bsd is ${JSON.stringify(grp.bsd)}, not one of ${INJURIES_BSD_REASONS.join(' | ')}`)
+    for (const k of ['uncounted', 'dropped']) if (k in grp && !(Number.isInteger(grp[k]) && grp[k] > 0)) fails.push(`provenance.groups.injuries.${k} is ${JSON.stringify(grp[k])}, not a positive whole number (it is left out when it is zero)`)
+  }
+  if (list === null) {
+    if (grp && typeof grp === 'object') {
+      if (grp.source === 'bsd') fails.push('provenance.groups.injuries is sourced from bsd and context.unavailablePlayers is null')
+      if ('uncounted' in grp) fails.push('provenance.groups.injuries.uncounted is set and context.unavailablePlayers is null: nothing was listed to be left uncounted')
+    }
+    return
+  }
+  if (!sidesOf(list)) { fails.push('context.unavailablePlayers is not an object with away and home'); return }
+  if (!sidesOf(sus) || !SIDES.every(k => isCount(sus[k]))) { fails.push(`context.suspensionsCount is ${JSON.stringify(sus)}, not {away, home} whole numbers`); return }
+  const inj = c.injuriesCount
+  if (!sidesOf(inj) || !SIDES.every(k => isCount(inj[k]))) { fails.push(`context.unavailablePlayers is set and context.injuriesCount is ${JSON.stringify(inj)}, not {away, home} whole numbers`); return }
+  let total = 0
+  for (const side of SIDES) {
+    const entries = list[side]
+    if (!Array.isArray(entries)) { fails.push(`context.unavailablePlayers.${side} is not a list`); continue }
+    entries.forEach((e, i) => {
+      const at = `context.unavailablePlayers.${side}[${i}]`
+      if (!e || typeof e !== 'object' || Array.isArray(e)) { fails.push(`${at} is not an object`); return }
+      if (!(typeof e.name === 'string' && e.name.trim() !== '')) fails.push(`${at}.name is ${JSON.stringify(e.name)}, not a text`)
+      for (const k of ['status', 'reason']) if (e[k] !== null && typeof e[k] !== 'string') fails.push(`${at}.${k} is ${JSON.stringify(e[k])}, not a text or null`)
+      if (typeof e.reason === 'string' && e.reason.trim() === '') fails.push(`${at}.reason is blank: a blank reason is null`)
+    })
+    total += entries.length
+    const injured = entries.filter(e => e?.status === 'injured').length, suspended = entries.filter(e => e?.status === 'suspended').length
+    if (injured !== inj[side]) fails.push(`context.injuriesCount.${side} is ${inj[side]} and the list holds ${injured} injured on that side`)
+    if (suspended !== sus[side]) fails.push(`context.suspensionsCount.${side} is ${sus[side]} and the list holds ${suspended} suspended on that side`)
+  }
+  if (total === 0) fails.push('context.unavailablePlayers holds no entry on either side: with none usable the three fields are null, never zero')
+  const uncounted = total - inj.away - inj.home - sus.away - sus.home
+  if (uncounted !== (grp?.uncounted ?? 0)) fails.push(`the list holds ${uncounted} entries that are neither injured nor suspended and provenance.groups.injuries.uncounted says ${JSON.stringify(grp?.uncounted ?? 0)}`)
+  if (grp && typeof grp === 'object') {
+    if (grp.source !== 'bsd') fails.push(`context.unavailablePlayers is set and provenance.groups.injuries.source is ${JSON.stringify(grp.source)}, not bsd`)
+    if (typeof grp.lineupStatus !== 'string') fails.push('context.unavailablePlayers is set and provenance.groups.injuries carries no lineupStatus: the list is read with the lineup state it was read in')
+    if ('bsd' in grp) fails.push(`provenance.groups.injuries names the reason BSD gave nothing (${grp.bsd}) and context.unavailablePlayers is set`)
   }
 }
 
@@ -190,7 +251,7 @@ function selfTest() {
     broadcast: { streams: [{ label: 'NBCSCA' }] },
     leaders: [{ category: 'first star' }],
     market: { provider: 'DraftKings' },
-    context: { brief: 'Montréal closed it out.', briefType: 'game_recap', injuriesCount: { away: 1, home: 0 }, seasonSeriesSummary: 'SJS leads series 2-0' },
+    context: { brief: 'Montréal closed it out.', briefType: 'game_recap', injuriesCount: { away: 1, home: 0 }, suspensionsCount: null, unavailablePlayers: null, seasonSeriesSummary: 'SJS leads series 2-0' },
     provenance: {
       sources: { slate: 'ok', context: 'ok', summary: 'ok', nhl: 'ok' },
       groups: {
@@ -207,6 +268,16 @@ function selfTest() {
     },
   })
   const notOk = (g, name, over = {}) => { g.provenance.groups[name] = { state: 'unavailable', source: null, ...over } }
+  // The object of a soccer game whose injuries came from BSD's lineups document: one away player out, one home player out, one home player suspended, the lineup predicted. Each case changes ONE thing.
+  const withBsd = g => {
+    g.identity.bsd = 'archive_stored'; g.identity.providerIds.bsd = '642951'
+    g.provenance.sources.bsd = 'ok'
+    g.provenance.groups.injuries = { state: 'ok', source: 'bsd', lineupStatus: 'predicted', beta: true }
+    g.context.injuriesCount = { away: 1, home: 1 }
+    g.context.suspensionsCount = { away: 0, home: 1 }
+    g.context.unavailablePlayers = { away: [{ name: 'A One', status: 'injured', reason: 'Knee' }], home: [{ name: 'H One', status: 'injured', reason: null }, { name: 'H Two', status: 'suspended', reason: 'Red card' }] }
+  }
+  const bsdAsked = (g, injuries) => { g.provenance.sources.bsd = 'unavailable'; g.provenance.groups.injuries = injuries }
   const casesNew = [
     // The needle names the ENUMERATION rule ("not one of ..."): `identity.espn is` alone also matches the rule for an id carried beside a status that found none, and the case then passed with the enumeration rule deleted (mutation gio-check-identity-espn-unchecked survived).
     ['identity.espn outside the enumeration', g => { g.identity.espn = 'wat' }, 'not one of slate | archive_twin'],
@@ -237,6 +308,32 @@ function selfTest() {
     ['a group sourced from ESPN while sources.summary says unavailable', g => { g.provenance.sources.summary = 'unavailable' }, 'sourced from espn_summary and provenance.sources says'],
     ['a group sourced from BSD with no sources.bsd', g => { g.provenance.groups.venue = { state: 'ok', source: 'bsd', citySource: 'bsd' } }, 'sourced from bsd and provenance.sources says'],
     ['a group sourced from the archive while sources.context says unavailable', g => { g.provenance.sources.context = 'unavailable' }, 'sourced from the archive'],
+    // who is unavailable (2026-12-16): each case starts from the good BSD object and breaks ONE thing
+    ['suspension counts and no list', g => { withBsd(g); g.context.unavailablePlayers = null }, 'served together or not at all'],
+    ['a list and no suspension counts', g => { withBsd(g); g.context.suspensionsCount = null }, 'served together or not at all'],
+    ['an injury count that is not the list\'s injured', g => { withBsd(g); g.context.injuriesCount.home = 2 }, 'context.injuriesCount.home is 2 and the list holds 1'],
+    ['a suspension count that is not the list\'s suspended', g => { withBsd(g); g.context.suspensionsCount.home = 0 }, 'context.suspensionsCount.home is 0 and the list holds 1'],
+    ['an entry that is neither injured nor suspended, with no uncounted noted', g => { withBsd(g); g.context.unavailablePlayers.away.push({ name: 'A Two', status: 'doubtful', reason: null }) }, 'neither injured nor suspended and provenance.groups.injuries.uncounted says 0'],
+    ['an uncounted noted for a list that has none', g => { withBsd(g); g.provenance.groups.injuries.uncounted = 1 }, 'neither injured nor suspended and provenance.groups.injuries.uncounted says 1'],
+    ['a list with no entry on either side', g => { withBsd(g); g.context.unavailablePlayers = { away: [], home: [] }; g.context.injuriesCount = { away: 0, home: 0 }; g.context.suspensionsCount = { away: 0, home: 0 } }, 'holds no entry on either side'],
+    ['an entry with no name', g => { withBsd(g); g.context.unavailablePlayers.away[0].name = null }, 'is null, not a text'],
+    ['an entry with a blank name', g => { withBsd(g); g.context.unavailablePlayers.away[0].name = '  ' }, 'not a text'],
+    ['an entry whose reason is blank text', g => { withBsd(g); g.context.unavailablePlayers.away[0].reason = ' ' }, 'a blank reason is null'],
+    ['an entry whose status is a number', g => { withBsd(g); g.context.unavailablePlayers.away[0].status = 1 }, 'not a text or null'],
+    ['a side that is not a list', g => { withBsd(g); g.context.unavailablePlayers.away = {} }, 'context.unavailablePlayers.away is not a list'],
+    ['a list with only an away side', g => { withBsd(g); delete g.context.unavailablePlayers.home }, 'not an object with away and home'],
+    ['a suspension count that is not a whole number', g => { withBsd(g); g.context.suspensionsCount.away = '0' }, 'not {away, home} whole numbers'],
+    ['a list and no injury count', g => { withBsd(g); g.context.injuriesCount = null }, 'context.injuriesCount is null'],
+    ['a list under a group that names another source', g => { withBsd(g); g.provenance.groups.injuries.source = 'espn_summary' }, 'is "espn_summary", not bsd'],
+    ['a list with no lineup state', g => { withBsd(g); delete g.provenance.groups.injuries.lineupStatus; delete g.provenance.groups.injuries.beta }, 'carries no lineupStatus'],
+    ['a lineup state outside the words', g => { withBsd(g); g.provenance.groups.injuries.lineupStatus = 'probable' }, 'not predicted | confirmed'],
+    ['a lineup state with no beta', g => { withBsd(g); delete g.provenance.groups.injuries.beta }, 'lineupStatus and beta together or neither'],
+    ['a beta that is not a boolean', g => { withBsd(g); g.provenance.groups.injuries.beta = 'true' }, 'not a boolean or null'],
+    ['a list beside the reason BSD gave nothing', g => { withBsd(g); g.provenance.groups.injuries.bsd = 'no_entries' }, 'names the reason BSD gave nothing'],
+    ['a BSD reason outside the enumeration', g => { bsdAsked(g, { state: 'unavailable', source: null, bsd: 'timeout' }) }, 'not one of lineups_unavailable'],
+    ['a group sourced from bsd and no list', g => { withBsd(g); g.context.suspensionsCount = null; g.context.unavailablePlayers = null }, 'sourced from bsd and context.unavailablePlayers is null'],
+    ['an uncounted noted and no list', g => { bsdAsked(g, { state: 'unavailable', source: null, bsd: 'no_entries', lineupStatus: 'predicted', beta: false, uncounted: 1 }); g.context.injuriesCount = null }, 'nothing was listed'],
+    ['a dropped noted as zero', g => { bsdAsked(g, { state: 'unavailable', source: null, bsd: 'no_entries', lineupStatus: 'predicted', beta: false, dropped: 0 }); g.context.injuriesCount = null }, 'provenance.groups.injuries.dropped is 0'],
   ]
   const acceptedNew = [
     ['the good NHL object', g => g, undefined],
@@ -260,6 +357,17 @@ function selfTest() {
       g.provenance.groups.linescores = { state: 'not_applicable', source: null }; g.competitors.away.linescores = []; g.competitors.home.linescores = []
     }, undefined],
     ['a brief found under no archive row: sources.context not_archived and the brief group still ok from the archive', g => { g.provenance.sources.context = 'not_archived' }, undefined],
+    ['injuries from BSD: counts, suspensions and the named list, the lineup predicted', g => withBsd(g), undefined],
+    ['injuries from BSD on a confirmed lineup, a side with nobody out reading 0 and []', g => { withBsd(g); g.provenance.groups.injuries.lineupStatus = 'confirmed'; g.provenance.groups.injuries.beta = false; g.context.unavailablePlayers.away = []; g.context.injuriesCount.away = 0 }, undefined],
+    ['injuries from BSD with a status that is neither word: listed, counted in neither, noted', g => { withBsd(g); g.context.unavailablePlayers.away.push({ name: 'A Two', status: 'doubtful', reason: 'Illness' }); g.provenance.groups.injuries.uncounted = 1 }, undefined],
+    ['injuries from BSD with a status BSD did not state and an entry dropped for want of a name', g => { withBsd(g); g.context.unavailablePlayers.away.push({ name: 'A Two', status: null, reason: null }); g.provenance.groups.injuries.uncounted = 1; g.provenance.groups.injuries.dropped = 2; g.provenance.groups.injuries.lineupStatus = 'status-unrecognised:partial' }, undefined],
+    ['BSD asked and its lists empty, nothing else answered: null counts, the reason and the lineup state on the group', g => {
+      bsdAsked(g, { state: 'unavailable', source: null, bsd: 'no_entries', lineupStatus: 'predicted', beta: false, dropped: 2 }); g.context.injuriesCount = null
+    }, undefined],
+    ['BSD asked and not answering: null counts and the reason alone', g => { bsdAsked(g, { state: 'unavailable', source: null, bsd: 'lineups_unavailable' }); g.context.injuriesCount = null }, undefined],
+    ['BSD asked, nothing listed, ESPN\'s count the stand-in: the group ok from espn_summary and the reason beside it, no names and no suspensions', g => {
+      g.provenance.sources.bsd = 'unavailable'; g.provenance.groups.injuries = { state: 'ok', source: 'espn_summary', bsd: 'no_entries', lineupStatus: 'status-absent', beta: null }
+    }, undefined],
   ]
   for (const [name, mutate, asked] of acceptedNew) {
     const g = goodNew(); mutate(g)
@@ -280,6 +388,13 @@ function selfTest() {
   const required = checkGio(before, '401910098', { requireGroups: true })
   for (const [name, needle] of [['identity', 'identity is missing'], ['provenance.groups', 'provenance.groups is missing']]) {
     if (!required.some(m => m.includes(needle))) { console.error(`check-gio-live self-test FAIL: with requireGroups, a missing ${name} was not caught by name (got: ${required.join('; ') || 'nothing'})`); process.exit(1) }
+  }
+  // A producer known to be current serves both new keys, null or not: a missing key is named, and an object from before 2026-12-16 (neither key) is accepted without the flag.
+  const noKeys = goodNew(); delete noKeys.context.suspensionsCount; delete noKeys.context.unavailablePlayers
+  if (checkGio(noKeys, '401892930').length) { console.error('check-gio-live self-test FAIL: an object with neither unavailable-players key was rejected by default'); process.exit(1) }
+  const missing = checkGio(noKeys, '401892930', { requireGroups: true })
+  for (const k of ['suspensionsCount', 'unavailablePlayers']) {
+    if (!missing.some(m => m.includes(`context.${k} is missing`))) { console.error(`check-gio-live self-test FAIL: with requireGroups, a missing context.${k} was not caught by name (got: ${missing.join('; ') || 'nothing'})`); process.exit(1) }
   }
   console.log(`check-gio-live self-test PASS (1 good object accepted, ${cases.length} of ${cases.length} broken objects rejected by name, ${accepted.length} legitimate variants accepted, 4 non-objects rejected; identity, adapter sources and field groups: ${casesNew.length} of ${casesNew.length} defects named, ${acceptedNew.length} legitimate objects accepted, old objects accepted by default and refused with requireGroups)`)
 }
