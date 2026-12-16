@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b3a26fd` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | outbox, docs: record the runner results for Phase 4b (1ba29175) and Phase 4 |
+| `b3a26fd` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4b-bsd-keys.md](cc-session-2026-12-16-gio-phase4b-bsd-keys.md) | outbox, docs: record the runner results for Phase 4b (1ba29175) and Phase 4 |
+| `2c26254` | 2026-12-16 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 1ba2917 [skip ci] |
+| `a7229e5` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `fc1a51c` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49803874666 |
 | `1ba2917` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | gio: the lab lists the 14 BSD-covered sport keys and derives identity.bsd as the relay's route does |
 | `1ba2917` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4b-bsd-keys.md](cc-session-2026-12-16-gio-phase4b-bsd-keys.md) | gio: the lab lists the 14 BSD-covered sport keys and derives identity.bsd as the relay's route does |
