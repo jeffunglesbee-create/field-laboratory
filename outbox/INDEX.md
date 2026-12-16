@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `41f0a59` | 2026-12-16 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-16 [skip ci] |
+| `41f0a59` | 2026-12-16 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-16 [skip ci] |
+| `41f0a59` | 2026-12-16 | [sport-vocabulary-2026-12-16T12-37-57-614Z.json](sport-vocabulary-2026-12-16T12-37-57-614Z.json) | drift-sentinel: ok on 2026-12-16 [skip ci] |
+| `7834ed2` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `19aafb8` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49790819348 |
 | `c034c9e` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | gio: the lab's assembler level with the relay's, and a parity check that holds it there |
 | `0579f9e` | 2026-12-16 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-16 [skip ci] |
