@@ -1,8 +1,8 @@
 {
-  "at": "2026-12-15T09:16:04.062Z",
+  "at": "2026-12-16T12:50:41.451Z",
   "scope": "full",
-  "ran": 118,
-  "from_mutations": 2450,
+  "ran": 120,
+  "from_mutations": 2561,
   "failing": 0,
   "notApplicable": [],
   "results": [
@@ -477,30 +477,38 @@
     {
       "cmd": "node scripts/history-check.mjs --self-test",
       "passed": true
+    },
+    {
+      "cmd": "node scripts/gio-lib.mjs --self-test",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/check-gio-live.mjs --self-test",
+      "passed": true
     }
   ],
   "shards": {
     "of": 16,
     "mode": "watch",
     "wallMs": [
-      2222173,
-      2287234,
-      2190875,
-      2377173,
-      2154773,
-      2408616,
-      1959028,
-      2930975,
-      2882216,
-      2284773,
-      3056040,
-      1974878,
-      2610224,
-      2352334,
-      1883499,
-      2788146
+      2391566,
+      2597671,
+      2666183,
+      2339202,
+      1932019,
+      2504000,
+      2494931,
+      2681019,
+      2710968,
+      3104863,
+      3145955,
+      2481649,
+      2230404,
+      1940311,
+      2702519,
+      2705753
     ],
-    "longestMs": 3056040,
-    "sumMs": 38362957
+    "longestMs": 3145955,
+    "sumMs": 40629013
   }
 }
