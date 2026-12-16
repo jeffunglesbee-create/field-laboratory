@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `01ac011` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `d1cf8de` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49929307620 |
+| `f9a601d` | 2026-12-16 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | record: the cost-table refresh is proven on the runner (item 4 met) |
+| `7f12925` | 2026-12-16 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | mutation-costs: pass gh's escape-sequence flag where gh knows it |
+| `0405ca8` | 2026-12-16 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | record: the 18-shard cut measured on verify-full run 49916440786 |
+| `fda6cda` | 2026-12-16 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 580ca0a [skip ci] |
+| `4650e27` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `210d5af` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49916337255 |
 | `b0c28c6` | 2026-12-16 | [espn-summary-gio-fields-20261216T220841Z.json](espn-summary-gio-fields-20261216T220841Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49916445619 |
 | `b0c28c6` | 2026-12-16 | [espn-summary-gio-fields-20261216T220841Z.txt](espn-summary-gio-fields-20261216T220841Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49916445619 |
