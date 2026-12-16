@@ -10,7 +10,8 @@
 //   node scripts/mutation-costs.mjs --check [--shards N]                                           the table against the harness's current ids: coverage and the predicted cut; exit 1 when stale
 //   node scripts/mutation-costs.mjs --self-test
 import { spawnSync } from 'node:child_process'
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { chmodSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createChecks, finish, isMain } from './checks.mjs'
 import { readCostTable, statsOf, tableCost } from './mutation-shards.mjs'
@@ -83,18 +84,25 @@ const repoOf = () => {
   if (!m) throw new Error('no GITHUB_REPOSITORY and no origin URL to read the repository from')
   return m[1]
 }
-const gh = path => {
-  const r = spawnSync('gh', ['api', path], { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
+// A runner's `gh` (2026-12-16, refresh run 49926314866) refuses the text of a job log that holds terminal escape codes, which the colour of a step's output does, unless it is given
+// `--allow-escape-sequences`. An older `gh` (2.89.0, the sandbox's) has neither the refusal nor the flag and rejects the flag as an unknown one. So the flag goes exactly where `gh` knows it, and
+// that is asked of `gh` itself with a call that cannot fail any other way (`rate_limit` is free); any answer but "unknown flag" (a refusal for the network, a missing `gh`) leaves the flag on, so the
+// real call fails loudly with its own reason instead of being mistaken for an old `gh`.
+export const knowsEscapeFlag = stderr => !/unknown flag/i.test(String(stderr))
+export const ghArgsOf = (path, knows) => ['api', ...(knows ? ['--allow-escape-sequences'] : []), path]
+const gh = (path, knows) => {
+  const r = spawnSync('gh', ghArgsOf(path, knows), { encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
   if (r.status !== 0) throw new Error(`gh api ${path} failed (exit ${r.status}): ${String(r.stderr).slice(0, 300)}`)
   return r.stdout
 }
 
-const readRun = runId => {
+export const readRun = runId => {
   const repo = repoOf()
-  const run = JSON.parse(gh(`repos/${repo}/actions/runs/${runId}`))
-  const jobs = JSON.parse(gh(`repos/${repo}/actions/runs/${runId}/jobs?per_page=100`)).jobs.filter(j => /mutation shard \d+ of \d+/.test(j.name))
+  const knows = knowsEscapeFlag(spawnSync('gh', ['api', '--allow-escape-sequences', 'rate_limit'], { encoding: 'utf8' }).stderr)
+  const run = JSON.parse(gh(`repos/${repo}/actions/runs/${runId}`, knows))
+  const jobs = JSON.parse(gh(`repos/${repo}/actions/runs/${runId}/jobs?per_page=100`, knows)).jobs.filter(j => /mutation shard \d+ of \d+/.test(j.name))
   if (jobs.length === 0) throw new Error(`run ${runId} has no \`mutation shard i of N\` job (is it a verify-full run?)`)
-  const logs = Object.fromEntries(jobs.map(j => [j.name, gh(`repos/${repo}/actions/jobs/${j.id}/logs`)]))
+  const logs = Object.fromEntries(jobs.map(j => [j.name, gh(`repos/${repo}/actions/jobs/${j.id}/logs`, knows)]))
   return { run: Number(runId), sha: run.head_sha, endedAt: run.updated_at, jobs: jobs.length, logs }
 }
 
@@ -158,6 +166,41 @@ if (isMain(import.meta.url)) {
       check('a cut whose slowest shard is over 10% above the mean is a problem, and exactly 10% is not', problemsOf(cov(100, 100, 0, 100), st(100, 111)).some(w => /11\.0% over the mean, over 10%/.test(w)) && problemsOf(cov(100, 100, 0, 100), st(100, 110)).length === 0)
       check('every problem is reported, not the first', problemsOf(cov(100, 50, 50, 100), st(100, 200)).length === 3)
     }
+    // THE REAL SPAWN PATH, against a `gh` that is a file on PATH (a model of gh's two behaviours, not gh): the runner's refuses a log without the flag and answers it with the flag; the sandbox's has no
+    // such flag and says so. `readRun` must read the same job log from either, and it is the only code that asks. The runner's refusal is the text that failed run 49926314866.
+    {
+      const bin = mkdtempSync(join(tmpdir(), 'costs-gh-'))
+      const stub = mode => {
+        writeFileSync(join(bin, 'gh'), `#!/usr/bin/env node
+const a = process.argv.slice(2), path = a.at(-1), flag = a.includes('--allow-escape-sequences'), mode = ${JSON.stringify(mode)}
+const say = (t, code = 0) => { (code ? process.stderr : process.stdout).write(t); process.exit(code) }
+if (a[0] !== 'api') say('not an api call', 2)
+if (flag && mode === 'old') say('unknown flag: --allow-escape-sequences', 1)
+if (path === 'rate_limit') say('{}')
+if (path === 'repos/o/r/actions/runs/7') say(JSON.stringify({ head_sha: 'abc', updated_at: 't' }))
+if (path === 'repos/o/r/actions/runs/7/jobs?per_page=100') say(JSON.stringify({ jobs: [{ name: 'mutation shard 1 of 2', id: 11 }, { name: 'full', id: 12 }] }))
+if (path === 'repos/o/r/actions/jobs/11/logs') {
+  if (mode === 'new' && !flag) say('the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway', 1)
+  say('\\u001b[36;1mthe log\\u001b[0m')
+}
+say('no such path ' + path, 1)
+`)
+        chmodSync(join(bin, 'gh'), 0o755)
+      }
+      const readWith = mode => {
+        stub(mode)
+        const was = { PATH: process.env.PATH, GITHUB_REPOSITORY: process.env.GITHUB_REPOSITORY }
+        process.env.PATH = `${bin}:${was.PATH}`; process.env.GITHUB_REPOSITORY = 'o/r'
+        try { return readRun(7) } catch (e) { return { error: e.message } } finally { process.env.PATH = was.PATH; if (was.GITHUB_REPOSITORY === undefined) delete process.env.GITHUB_REPOSITORY; else process.env.GITHUB_REPOSITORY = was.GITHUB_REPOSITORY }
+      }
+      const LOG = '\u001b[36;1mthe log\u001b[0m'
+      const fresh = readWith('new'), old = readWith('old')
+      check('a gh that refuses escape codes without its flag: the run is read, the log with its escape codes intact', fresh.error === undefined && fresh.logs['mutation shard 1 of 2'] === LOG && fresh.sha === 'abc', fresh.error ?? JSON.stringify(fresh.logs))
+      check('a gh that has no such flag (it would reject it as unknown): the run is read the same, with no flag passed', old.error === undefined && old.logs['mutation shard 1 of 2'] === LOG && old.sha === 'abc', old.error ?? JSON.stringify(old.logs))
+      rmSync(bin, { recursive: true, force: true })
+    }
+    check('the flag is asked about by its answer: only "unknown flag" means gh lacks it; a network error, an empty answer and a missing gh (no stderr at all) leave it on', knowsEscapeFlag('unknown flag: --allow-escape-sequences') === false && knowsEscapeFlag('Unknown flag') === false && knowsEscapeFlag('') === true && knowsEscapeFlag('HTTP 502: Bad Gateway') === true && knowsEscapeFlag(null) === true && knowsEscapeFlag(undefined) === true)
+    check('the argument list puts the flag after `api` and before the path, only when gh knows it', JSON.stringify(ghArgsOf('p?x=1', true)) === '["api","--allow-escape-sequences","p?x=1"]' && JSON.stringify(ghArgsOf('p', false)) === '["api","p"]')
     finish(summarize())
   } else if (args.includes('--check')) {
     const r = spawnSync(process.execPath, ['scripts/mutation-check.mjs', '--list-ids'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })

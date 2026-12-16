@@ -21049,6 +21049,63 @@ const MUTATIONS = [
     replace: "  return problems.slice(0, 1)\n}\n",
     expect: "node scripts/mutation-costs.mjs --self-test",
   },
+  // THE GH FLAG (2026-12-16): the refresh workflow's first run failed because the runner's gh refuses log text with escape codes unless given a flag the sandbox's gh does not have. Each part is broken in the script and answered by the self-test's two stub gh files.
+  {
+    id: "cost-gh-escape-flag-never-passed",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a gh that refuses log text with escape codes is given its flag: the refresh run read nothing without it",
+    find: "...(knows ? ['--allow-escape-sequences'] : [])",
+    replace: "...([])",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-escape-flag-always-passed",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a gh that has no such flag is not given it: it would reject the flag as unknown and the sandbox could not read a run",
+    find: "...(knows ? ['--allow-escape-sequences'] : [])",
+    replace: "...(true ? ['--allow-escape-sequences'] : [])",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-escape-flag-after-the-path",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the flag goes before the path in the argument list",
+    find: "['api', ...(knows ? ['--allow-escape-sequences'] : []), path]",
+    replace: "['api', path, ...(knows ? ['--allow-escape-sequences'] : [])]",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-probe-reads-any-answer-as-unknown",
+    file: "scripts/mutation-costs.mjs",
+    claim: "only an `unknown flag` answer means gh lacks the flag: an empty answer, a network error or a missing gh do not",
+    find: "export const knowsEscapeFlag = stderr => !/unknown flag/i.test(String(stderr))",
+    replace: "export const knowsEscapeFlag = stderr => !String(stderr)",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-probe-skipped",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the run reader asks gh whether it knows the flag instead of assuming it does not",
+    find: "const knows = knowsEscapeFlag(spawnSync('gh', ['api', '--allow-escape-sequences', 'rate_limit'], { encoding: 'utf8' }).stderr)",
+    replace: "const knows = false",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-probe-sends-no-flag",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the probe sends the flag: without it an old gh is never asked and is mistaken for a new one",
+    find: "['api', '--allow-escape-sequences', 'rate_limit']",
+    replace: "['api', 'rate_limit']",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-gh-log-read-drops-the-answer",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the job log is read with the answer of the probe, not without it",
+    find: "gh(`repos/${repo}/actions/jobs/${j.id}/logs`, knows)",
+    replace: "gh(`repos/${repo}/actions/jobs/${j.id}/logs`)",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
   // The count comparison of history-check.mjs had no entry of its own: the one world entry above flips the sha to one that is not in the history, which is caught by the missing-boundary branch and
   // never reaches the comparison. These are broken in the script and answered by the fixture repository of its self-test.
   {
