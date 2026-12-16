@@ -9,10 +9,10 @@
 //   node scripts/mutation-bisect-plan.mjs --shard 8/8 --chunks 19 [--ids a,b,c]   prints the matrix `{ "include": [{ "chunk": 1, "ids": "a,b,..." }, ...] }` as one line of JSON
 //
 // `--ids` replaces the slice with an explicit comma-separated list (a second round: the chunk that hung, split again). The ids are read from the table by the harness's own `--list-ids`, and the slice is
-// cut by the harness's own `shardOf`, so the chunks are the ones a real shard runs.
+// cut by the harness's own `shardOf` with the committed cost table (`tableCost()`), so the chunks are the ones a real shard runs.
 import { spawnSync } from 'node:child_process'
 import { isMain } from './checks.mjs'
-import { shardOf } from './mutation-lib.mjs'
+import { shardOf, tableCost, uniformCost } from './mutation-lib.mjs'
 
 /** Contiguous blocks, in the table's own order, none empty while there are ids for them: sizes differ by at most one. Contiguous and not round-robin, so that a mutation whose effect leaks into the next ones
  *  (a stray process, a file left moved) still has its neighbours beside it in the same job, as it does in a real shard. */
@@ -57,7 +57,7 @@ const selfTest = () => {
   expect('a STRANGER id is named', problemsWith([...good.slice(0, -1), [...good.at(-1), 'zzz']], ids).some(p => p === 'zzz is not in the slice'))
   expect('a chunk count of 0 is refused', (() => { try { chunksOf(ids, 0); return false } catch { return true } })())
   // the cut is the harness's own: shard 3 of 4 of the ids is what shardOf gives, and the plan covers it exactly
-  const slice = shardOf(ids, 3, 4)
+  const slice = shardOf(ids, 3, 4, uniformCost)
   expect('a slice cut by shardOf is covered exactly', problemsWith(chunksOf(slice, 2), slice).length === 0 && slice.length > 0)
   if (fails.length) { for (const f of fails) console.error(`FAIL: ${f}`); console.error(`mutation-bisect-plan self-test: ${fails.length} failing`); process.exit(1) }
   console.log('mutation-bisect-plan self-test PASS (11 checks, 4 broken plans each named)')
@@ -75,7 +75,7 @@ if (isMain(import.meta.url)) {
       const [i, n] = String(arg('--shard') ?? '8/8').split('/').map(Number)
       const r = spawnSync(process.execPath, ['scripts/mutation-check.mjs', '--list-ids'], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
       if (r.status !== 0) { console.error(`mutation-check --list-ids failed (exit ${r.status}): ${String(r.stderr).slice(0, 300)}`); process.exit(1) }
-      slice = shardOf(JSON.parse(r.stdout), i, n)
+      slice = shardOf(JSON.parse(r.stdout), i, n, tableCost())
     }
     const plan = chunksOf(slice, chunks)
     const problems = problemsWith(plan, slice)

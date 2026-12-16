@@ -22,7 +22,7 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, 
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { createChecks, finish, isMain } from './checks.mjs'
-import { shardOf } from './mutation-lib.mjs'
+import { shardOf, tableCost, uniformCost } from './mutation-lib.mjs'
 
 // ONE CLOCK READ, CAPTURED (row-confidence.mjs): this script is named in the gate's mutation row.
 const MERGED_AT = new Date()
@@ -55,10 +55,10 @@ const same = (a, b) => JSON.stringify(a) === JSON.stringify(b)
 const BROKEN = new Set(['anchor-missing', 'not-applied', 'build-fault'])
 
 /**
- * Pure. `files` are `readShardSet`'s, `allIds` the table of THIS tree, `sha` its HEAD, `n` the split.
+ * Pure. `files` are `readShardSet`'s, `allIds` the table of THIS tree, `sha` its HEAD, `n` the split, `costOf` the cost function the shards were cut by (the harness's own: tableCost()).
  * Returns { structural, verdict, counts, baseline, records } and never throws on a bad shard: a bad shard is a problem, not a crash.
  */
-export const mergeShards = ({ files, allIds, sha, n, readProblems = [] }) => {
+export const mergeShards = ({ files, allIds, sha, n, costOf, readProblems = [] }) => {
   const structural = [...readProblems]
   const verdict = []
   const owner = new Map()
@@ -72,7 +72,7 @@ export const mergeShards = ({ files, allIds, sha, n, readProblems = [] }) => {
     if (data.tableSize !== allIds.length) structural.push(`${where}: saw a table of ${data.tableSize} mutations, this tree has ${allIds.length}`)
     modes.add(data.mode)
 
-    const want = shardOf(allIds, i, n)
+    const want = shardOf(allIds, i, n, costOf)
     const got = Array.isArray(data.ids) ? data.ids : []
     if (!same(got, want)) {
       const missing = want.filter(id => !got.includes(id))
@@ -170,7 +170,7 @@ const selfTest = () => {
   // A complete, passing set built from the same partition function the merge checks against, so the baseline case is the real shape.
   const build = () => Array.from({ length: N }, (_, k) => {
     const i = k + 1
-    const ids = shardOf(IDS, i, N)
+    const ids = shardOf(IDS, i, N, uniformCost)
     const cmds = [...new Set(ids.map(id => EXPECT[id]))]
     return {
       i, name: shardFileName(i, N),
@@ -182,7 +182,7 @@ const selfTest = () => {
       },
     }
   })
-  const merge = (files, extra = {}) => mergeShards({ files, allIds: IDS, sha: SHA, n: N, ...extra })
+  const merge = (files, extra = {}) => mergeShards({ files, allIds: IDS, sha: SHA, n: N, costOf: uniformCost, ...extra })
   const clone = x => JSON.parse(JSON.stringify(x))
   const has = (list, re) => list.some(p => re.test(p))
 
@@ -299,7 +299,7 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
   const allIds = JSON.parse(listed)
 
   const { files, problems: readProblems } = readShardSet(dir, n)
-  const merged = mergeShards({ files, allIds, sha, n, readProblems })
+  const merged = mergeShards({ files, allIds, sha, n, costOf: tableCost(), readProblems })
 
   const { check, summarize } = createChecks()
   console.log(`\nMerging ${n} shard(s) from ${dir}\n`)

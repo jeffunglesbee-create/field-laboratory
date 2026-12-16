@@ -22,6 +22,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createChecks, finish, isMain } from './checks.mjs'
+import { parseShard, shardOf, uniformCost } from './mutation-shards.mjs'
 
 export const stripAnsi = s => String(s).replace(/\x1b\[[0-9;]*m/g, '')
 
@@ -137,19 +138,9 @@ export const diffManifests = (clean, now, cap = 10) => {
 
 // --- sharding ----------------------------------------------------------------------
 
-export const parseShard = text => {
-  const m = /^(\d+)\/(\d+)$/.exec(String(text ?? ''))
-  if (!m) throw new Error(`--shard wants i/N (for example 3/8), got ${JSON.stringify(text)}`)
-  const i = Number(m[1]), n = Number(m[2])
-  if (n < 1 || i < 1 || i > n) throw new Error(`--shard ${text}: i must be between 1 and N`)
-  return { i, n }
-}
-
-/** The ids that shard `i` of `n` runs: positions i-1, i-1+n, ... Stable for a given list, and every id lands in exactly one shard. */
-export const shardOf = (ids, i, n) => {
-  parseShard(`${i}/${n}`)
-  return ids.filter((_, k) => k % n === i - 1)
-}
+// The cut moved to mutation-shards.mjs on 2026-12-16 (balanced by what each entry costs, not by position); re-exported here so a caller's import does not change. The cost function is a required
+// argument of shardOf: `tableCost()` for the real table, `uniformCost` (the old round robin) for synthetic ids.
+export { parseShard, shardOf, statsOf, tableCost, uniformCost } from './mutation-shards.mjs'
 
 // --- the builders ------------------------------------------------------------------
 
@@ -620,10 +611,10 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
 
   check('shardOf gives every id to exactly one shard', (() => {
     const ids = Array.from({ length: 23 }, (_, k) => `m${k}`)
-    const all = [1, 2, 3, 4, 5].flatMap(i => shardOf(ids, i, 5))
+    const all = [1, 2, 3, 4, 5].flatMap(i => shardOf(ids, i, 5, uniformCost))
     return all.length === ids.length && new Set(all).size === ids.length && ids.every(x => all.includes(x))
   })())
-  check('MUTATION: shard 0 or shard N+1 is refused', (() => { try { shardOf(['a'], 0, 2); return false } catch { try { shardOf(['a'], 3, 2); return false } catch { return true } } })())
+  check('MUTATION: shard 0 or shard N+1 is refused', (() => { try { shardOf(['a'], 0, 2, uniformCost); return false } catch { try { shardOf(['a'], 3, 2, uniformCost); return false } catch { return true } } })())
   check('MUTATION: a malformed --shard is refused', (() => { try { parseShard('3-8'); return false } catch { return true } })())
   check('parseShard reads 3/8', JSON.stringify(parseShard('3/8')) === JSON.stringify({ i: 3, n: 8 }))
 

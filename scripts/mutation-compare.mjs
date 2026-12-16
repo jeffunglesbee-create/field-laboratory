@@ -23,7 +23,7 @@ import { dirname } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { createChecks, finish, isMain } from './checks.mjs'
 import { mergeShards, readShardSet, shardFileName } from './mutation-merge.mjs'
-import { shardOf } from './mutation-lib.mjs'
+import { shardOf, tableCost, uniformCost } from './mutation-lib.mjs'
 
 // ONE CLOCK READ, CAPTURED (row-confidence.mjs reads every script a gate row names; this one is not, but the shape is the repo's).
 const COMPARED_AT = new Date()
@@ -34,7 +34,7 @@ const REBUILDS = new Set(['src', 'html'])
 export const compareRuns = ({ watch, full, allIds, sha, n }) => {
   const problems = []
   const side = (label, set, mode) => {
-    const merged = mergeShards({ files: set.files, allIds, sha, n, readProblems: set.readProblems ?? [] })
+    const merged = mergeShards({ files: set.files, allIds, sha, n, costOf: tableCost(), readProblems: set.readProblems ?? [] })
     for (const p of merged.structural) problems.push(`${label}: ${p}`)
     // The verdict findings too: a run whose baseline was already red, or that held a broken mutation, makes every "caught" below it meaningless, and a comparison
     // that reads only the structure would report equal verdicts and a legacy count of caught mutations over a red baseline.
@@ -105,7 +105,7 @@ const selfTest = () => {
   const N = 2
   const make = mode => {
     const files = [1, 2].map(i => {
-      const ids = shardOf(IDS, i, N)
+      const ids = shardOf(IDS, i, N, uniformCost)
       return {
         i, name: shardFileName(i, N),
         data: {

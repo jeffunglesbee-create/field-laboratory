@@ -1,6 +1,6 @@
 # One shard of the mutation table: build the site, run `mutation-check.mjs --shard i/N`, upload the result.
 #
-# ONE DEFINITION, THREE USERS. `verify-full.yml` runs eight of these in parallel and its gate row reads them back;
+# ONE DEFINITION, THREE USERS. `verify-full.yml` runs one per shard in parallel (the count is in that file) and its gate row reads them back;
 # `mutation-equivalence.yml` runs eight under each build driver. Written three times, the copies would drift, and a
 # shard that builds differently from the one it is compared with makes the comparison about the build, not the driver.
 #

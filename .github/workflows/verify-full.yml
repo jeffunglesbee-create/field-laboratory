@@ -41,18 +41,24 @@
 # TOPOLOGY, CHANGED 2026-11-03 (docs/CC-CMD-2026-11-03-gate-speed.md)
 #
 # The mutation suite is 87% of the gate (4003 to 5688 s of 4624 to 6513 s on the last four ledger lines), and it was one
-# runner, strictly in series, paying a whole-project compile (34.5 s) per mutation of `src/`. It is now SIXTEEN shard jobs
-# (`mutation shard i of 16`; eight until 2026-12-15, see SIXTEEN SHARDS below), each running its slice of the table with the incremental compiler (`--build watch`, about 3 to
+# runner, strictly in series, paying a whole-project compile (34.5 s) per mutation of `src/`. It is now EIGHTEEN shard jobs
+# (`mutation shard i of 18`; eight until 2026-12-15 and sixteen until 2026-12-16, see the SHARDS paragraphs below), each running its slice of the table with the incremental compiler (`--build watch`, about 3 to
 # 8 s per compile and byte-identical to the full compile for every mutation the compiler accepts: outbox/mutation-equivalence-latest.json;
 # watch re-checks the file that changed and not the files after it, so a watch survivor is confirmed by a full compile before it stands). The `full` job does not
-# wait for them. It builds, runs every other row, and its mutation row (`GATE_MUTATION_SHARDS=16`) polls this run's
+# wait for them. It builds, runs every other row, and its mutation row (`GATE_MUTATION_SHARDS=18`) polls this run's
 # artifacts, then merges them: scripts/mutation-await.mjs, scripts/mutation-merge.mjs. The merge refuses unless the
-# sixteen shards are exactly the table, all of this commit, with no survivor. Locally, `npm run gate` is unchanged.
+# eighteen shards are exactly the table, all of this commit, with no survivor. Locally, `npm run gate` is unchanged.
 #
 # SIXTEEN SHARDS, 2026-12-15 (outbox/cc-session-2026-12-15-shard-bisect.md). With eight, a full run was 2.5 hours twice running (runs 49429809831 and 49444539553: the slowest healthy shard 90 and 93 minutes,
-# and one shard that hung on a mutant, found and fixed the same day), and the owner's order was that it cannot keep taking that long. The table is cut round-robin (`shardOf`), so sixteen shards hold
-# half the mutations each: the same job-minutes plus a build and an install per extra job (about 5 minutes each, 8 more jobs), and about half the wall clock. 16 shard jobs and the `full` job are 17 of the 20 that run at once.
-# Held in six places that no check reads together: the matrix, this job's name, `of:`, the artifact name, and `GATE_MUTATION_SHARDS` on both gate steps; change them together.
+# and one shard that hung on a mutant, found and fixed the same day), and the owner's order was that it cannot keep taking that long. The table was cut round-robin (`shardOf`) until 2026-12-16, so sixteen shards held
+# half the mutations each: the same job-minutes plus a build and an install per extra job (about 5 minutes each, 8 more jobs), and about half the wall clock.
+# Held in six places, read together by scripts/sharded-row-check.mjs: the matrix, this job's name, `of:`, the artifact name, and `GATE_MUTATION_SHARDS` on both gate steps; change them together.
+#
+# EIGHTEEN SHARDS, CUT BY COST, 2026-12-16 (outbox/cc-session-2026-12-16-shard-cost-balance.md). The owner's order: an item that takes hours to run is not acceptable. On the last full run (49803948461, 54 minutes of wall clock) the sixteen shards took 33.3 to 53.6 minutes each
+# (673 job-minutes), because a round-robin cut ignores what each mutation costs (one entry is under 3 s and another 190 s) and the slowest shard sets the wall clock. `shardOf` now cuts by the cost of each mutation, read from that run's own shard logs
+# (docs/mutation-costs.json, rebuilt with `node scripts/mutation-costs.mjs --run <a verify-full run id>`; `--check` fails when it has gone stale), heaviest first onto the lightest shard. Scored against ANOTHER run's costs (49496602916), the slowest of eighteen shards is 34.0 minutes
+# of mutation work, where round robin gives 37.6; scored against the costs it was cut from it is 32.9, which is optimistic and is not the number to cite. Eighteen and not more: 18 shard jobs and the `full` job are 19 of the 20 jobs that ran at once at this account's
+# measured peak (2026-12-16: 20 concurrent, the longest queue 66 s; consistent with a cap of 20, not proven), so more shards would wait for a slot, not run; the floor is the work divided by that cap. The first run on this cut is the measurement, and it is recorded in the session doc, not here.
 #
 # The pre-gate `check:proof` step now runs only `proof-check.mjs --self-test`: its suite half was the gate's own proof row run a
 # second time ("run twice here", below). The row reports the same failure, and thirteen minutes (a minute and a half since the proof checks became one batched compile, 2026-11-03) is not an early warning.
@@ -84,7 +90,7 @@ jobs:
   # One slice of the mutation table. The job name is read by scripts/mutation-await.mjs (`jobName`), which uses it to stop
   # waiting for a shard whose job has finished without uploading; change one and the other with it.
   shard:
-    name: mutation shard ${{ matrix.index }} of 16
+    name: mutation shard ${{ matrix.index }} of 18
     runs-on: ubuntu-latest
     # One shard alone took 43 minutes on the idle 4-core dev container (docs/GATE-TIMING.md, 2026-11-06). On a runner with eight shards (2026-12-15, runs 49429809831 and 49444539553) the healthy ones took 62 to 93 minutes, and the cap was
     # 90 and then 150. With sixteen shards the slowest took 52 min 0 s and 52 min 7 s on two runs (49475943730 and 49496602916; the others 32 to 50): this is 90, 1.7 times that, so a shard that is only slow is not cancelled and a hung one
@@ -94,7 +100,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+        index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
     steps:
       # Full history, as in `full`: the history rows' world mutations walk the log to its root.
       - uses: actions/checkout@v4
@@ -103,9 +109,9 @@ jobs:
       - uses: ./.github/actions/mutation-shard
         with:
           index: ${{ matrix.index }}
-          of: 16
+          of: 18
           mode: watch
-          artifact: mutation-shard-${{ matrix.index }}-of-16
+          artifact: mutation-shard-${{ matrix.index }}-of-18
 
   full:
     runs-on: ubuntu-latest
@@ -218,7 +224,7 @@ jobs:
       # This is also the only place the mutation suite now runs: the gate's
       # `breaking each invariant makes a check fail` row is
       #   --self-test && the full suite && --only known-survivor must FAIL,
-      # where "the full suite" is, on this workflow, the eight shard jobs above read back and merged.
+      # where "the full suite" is, on this workflow, the shard jobs above read back and merged.
       # PEAK SLATE. Added 2026-09-05.
       #
       # Every browser check in this repo loaded a two-card capture, while the
@@ -245,7 +251,7 @@ jobs:
         if: steps.chromium.outcome == 'success'
         env:
           # The mutation row reads the shard jobs' results instead of running the suite: see TOPOLOGY above.
-          GATE_MUTATION_SHARDS: '16'
+          GATE_MUTATION_SHARDS: '18'
           # For scripts/mutation-await.mjs, which lists this run's artifacts. `actions: read` is granted above.
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run gate
@@ -257,7 +263,7 @@ jobs:
         id: browserless-gate
         if: steps.chromium.outcome != 'success'
         env:
-          GATE_MUTATION_SHARDS: '16'
+          GATE_MUTATION_SHARDS: '18'
           GITHUB_TOKEN: ${{ github.token }}
         run: npm run gate:browserless
 

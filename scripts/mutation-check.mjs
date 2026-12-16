@@ -48,7 +48,7 @@ import { fileURLToPath } from 'node:url'
 import { join, dirname, resolve } from 'node:path'
 import { createChecks, finish } from './checks.mjs'
 import { isLive, startOf, statOf } from './run-marker.mjs'
-import { WatchBuild, FullBuild, digestDir, parseShard, shardOf, verdictOf, stopwatch, compileSteadily, confirmFullCompile, MISSING_BROWSER, notApplicableBecause, ownSelfTest, failedBaseline } from './mutation-lib.mjs'
+import { WatchBuild, FullBuild, digestDir, parseShard, shardOf, statsOf, tableCost, verdictOf, stopwatch, compileSteadily, confirmFullCompile, MISSING_BROWSER, notApplicableBecause, ownSelfTest, failedBaseline } from './mutation-lib.mjs'
 
 const ONLY = process.argv.includes('--only') ? process.argv[process.argv.indexOf('--only') + 1] : null
 // A flag given without a value is a usage error. It used to read as "not given", so `--ids "$LIST"` with an empty LIST, or a trailing `--shard`, ran the whole table
@@ -2684,8 +2684,16 @@ const MUTATIONS = [
     id: 'restart-list-misses-a-module',
     file: 'scripts/mutation-check.mjs',
     claim: "every module the harness is built from is one a heal restarts for",
-    find: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs'].map(f =>",
-    replace: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs'].map(f =>",
+    find: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs', 'mutation-shards.mjs'].map(f =>",
+    replace: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'mutation-shards.mjs'].map(f =>",
+    expect: 'node scripts/mutation-check.mjs --self-test',
+  },
+  {
+    id: 'restart-list-misses-the-shard-module',
+    file: 'scripts/mutation-check.mjs',
+    claim: "the module that cuts the shards is one a heal restarts for: the harness imports it through mutation-lib.mjs, and a process left running a mutated copy of it would cut every shard wrongly",
+    find: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs', 'mutation-shards.mjs'].map(f =>",
+    replace: "['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs'].map(f =>",
     expect: 'node scripts/mutation-check.mjs --self-test',
   },
   {
@@ -5551,7 +5559,7 @@ const MUTATIONS = [
     id: "shard-env-removed-from-verify-full",
     file: ".github/workflows/verify-full.yml",
     claim: "verify-full sets GATE_MUTATION_SHARDS, or CI runs the whole suite in-process again",
-    find: "see TOPOLOGY above.\n          GATE_MUTATION_SHARDS: '16'\n",
+    find: "see TOPOLOGY above.\n          GATE_MUTATION_SHARDS: '18'\n",
     replace: "see TOPOLOGY above.\n",
     expect: "node scripts/sharded-row-check.mjs --self-test",
   },
@@ -5559,7 +5567,7 @@ const MUTATIONS = [
     id: "shard-env-emptied-in-verify-full",
     file: ".github/workflows/verify-full.yml",
     claim: "verify-full sets GATE_MUTATION_SHARDS to a number, not to nothing",
-    find: "see TOPOLOGY above.\n          GATE_MUTATION_SHARDS: '16'",
+    find: "see TOPOLOGY above.\n          GATE_MUTATION_SHARDS: '18'",
     replace: "see TOPOLOGY above.\n          GATE_MUTATION_SHARDS: ''",
     expect: "node scripts/sharded-row-check.mjs --self-test",
   },
@@ -5567,7 +5575,7 @@ const MUTATIONS = [
     id: "shard-env-removed-from-the-browserless-gate",
     file: ".github/workflows/verify-full.yml",
     claim: "the browserless gate of verify-full sets GATE_MUTATION_SHARDS too, or it would skip the mutation row it is meant to run",
-    find: "        if: steps.chromium.outcome != 'success'\n        env:\n          GATE_MUTATION_SHARDS: '16'\n",
+    find: "        if: steps.chromium.outcome != 'success'\n        env:\n          GATE_MUTATION_SHARDS: '18'\n",
     replace: "        if: steps.chromium.outcome != 'success'\n        env:\n",
     expect: "node scripts/sharded-row-check.mjs --self-test",
   },
@@ -5575,7 +5583,7 @@ const MUTATIONS = [
     id: "shard-env-differs-in-the-browserless-gate",
     file: ".github/workflows/verify-full.yml",
     claim: "the browserless gate reads the same number of shards as the gate",
-    find: "        if: steps.chromium.outcome != 'success'\n        env:\n          GATE_MUTATION_SHARDS: '16'\n",
+    find: "        if: steps.chromium.outcome != 'success'\n        env:\n          GATE_MUTATION_SHARDS: '18'\n",
     replace: "        if: steps.chromium.outcome != 'success'\n        env:\n          GATE_MUTATION_SHARDS: '4'\n",
     expect: "node scripts/sharded-row-check.mjs --self-test",
   },
@@ -17101,8 +17109,8 @@ const MUTATIONS = [
     id: "no-launch-check-pin-constant-stale",
     file: "scripts/no-launch-check.mjs",
     claim: "the pinned count is the guard's count",
-    find: "export const EXPECTED_COMMANDS = 79",
-    replace: "export const EXPECTED_COMMANDS = 78",
+    find: "export const EXPECTED_COMMANDS = 81",
+    replace: "export const EXPECTED_COMMANDS = 80",
     expect: "node scripts/no-launch-check.mjs --self-test",
   },
   // THE DOOR'S COMPARISON (2026-12-09): `--pin-only` is what .githooks/pre-commit runs on every commit as `npm run check:no-launch-pin`. Each clause of pinOnlyVerdict refuses a shape the others pass (a list of the pinned size behind an exit 1,
@@ -20651,15 +20659,15 @@ const MUTATIONS = [
     id: 'shard-matrix-one-short',
     file: '.github/workflows/verify-full.yml',
     claim: "the shard matrix lists as many shards as the rest of the workflow says: one short leaves a slice of the table that no job runs",
-    find: "index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]",
-    replace: "index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]",
+    find: "index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]",
+    replace: "index: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]",
     expect: 'node scripts/sharded-row-check.mjs --self-test',
   },
   {
     id: 'shard-of-left-at-the-old-count',
     file: '.github/workflows/verify-full.yml',
     claim: "the shard action is told the same count as the matrix: told fewer, each job cuts a larger slice and the slices overlap",
-    find: "          of: 16\n",
+    find: "          of: 18\n",
     replace: "          of: 8\n",
     expect: 'node scripts/sharded-row-check.mjs --self-test',
   },
@@ -20667,7 +20675,7 @@ const MUTATIONS = [
     id: 'shard-artifact-name-left-at-the-old-count',
     file: '.github/workflows/verify-full.yml',
     claim: "the shard artifact is named for the same count the gate waits for, or the wait looks for files no job uploads",
-    find: "artifact: mutation-shard-${{ matrix.index }}-of-16",
+    find: "artifact: mutation-shard-${{ matrix.index }}-of-18",
     replace: "artifact: mutation-shard-${{ matrix.index }}-of-8",
     expect: 'node scripts/sharded-row-check.mjs --self-test',
   },
@@ -20675,9 +20683,371 @@ const MUTATIONS = [
     id: 'shard-job-name-left-at-the-old-count',
     file: '.github/workflows/verify-full.yml',
     claim: "the shard job is named for the same count as the matrix: the gate's wait reads the name to tell a finished shard from a running one",
-    find: "    name: mutation shard ${{ matrix.index }} of 16\n",
+    find: "    name: mutation shard ${{ matrix.index }} of 18\n",
     replace: "    name: mutation shard ${{ matrix.index }} of 8\n",
     expect: 'node scripts/sharded-row-check.mjs --self-test',
+  },
+  // The cost-balanced cut of the shards (scripts/mutation-shards.mjs) and the reader of the cost table (scripts/mutation-costs.mjs), 2026-12-16 (docs/CC-CMD-2026-11-03-gate-speed.md, Cut by cost). Each is broken in the module and answered by that module's
+  // own self-test (0.3 s), except the real call sites, which are pinned by a row of the shard module's self-test that reads the five calls with comments blanked.
+  {
+    id: "shard-cost-ascending-order",
+    file: "scripts/mutation-shards.mjs",
+    claim: "the cut gives the heaviest entry out first: lightest first leaves the heavy ones for last and the slowest shard is not the mean any more",
+    find: "cost[b] - cost[a] || a - b",
+    replace: "cost[a] - cost[b] || a - b",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-equal-costs-reversed",
+    file: "scripts/mutation-shards.mjs",
+    claim: "entries of equal cost keep their table order, so equal costs are the old round robin and every runner computes the same cut",
+    find: "cost[b] - cost[a] || a - b",
+    replace: "cost[b] - cost[a] || b - a",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-heaviest-shard-chosen",
+    file: "scripts/mutation-shards.mjs",
+    claim: "each entry goes to the shard that is lightest so far, not heaviest",
+    find: "if (load[s] < load[lightest]) lightest = s",
+    replace: "if (load[s] > load[lightest]) lightest = s",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-ties-to-highest-shard",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a tie goes to the lower-numbered shard, which is what makes equal costs the old round robin",
+    find: "if (load[s] < load[lightest]) lightest = s",
+    replace: "if (load[s] <= load[lightest]) lightest = s",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-function-not-required",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a cut with no cost function is refused, not made by position",
+    find: "if (typeof costOf !== 'function') throw new Error(",
+    replace: "if (false) throw new Error(",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-shard-count-not-checked",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a split into no shards, or into a fraction of one, is refused by the planner itself (statsOf reaches it without the shard spec parser)",
+    find: "if (!Number.isInteger(n) || n < 1) throw new Error(`shardOf: n must be",
+    replace: "if (false) throw new Error(`shardOf: n must be",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-negative-not-refused",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a negative cost for an id is refused naming the id",
+    find: "!Number.isFinite(c) || c < 0) throw new Error(`shardOf: the cost of",
+    replace: "!Number.isFinite(c)) throw new Error(`shardOf: the cost of",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cost-nan-not-refused",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a cost that is not a finite number is refused naming the id",
+    find: "typeof c !== 'number' || !Number.isFinite(c) || c < 0) throw new Error(`shardOf: the cost of",
+    replace: "typeof c !== 'number' || c < 0) throw new Error(`shardOf: the cost of",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-table-negative-cost-accepted",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a cost table with a negative cost is refused when it is read",
+    find: "!Number.isFinite(c) || c < 0) throw new Error(`the cost of",
+    replace: "!Number.isFinite(c)) throw new Error(`the cost of",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-table-even-median-takes-upper",
+    file: "scripts/mutation-shards.mjs",
+    claim: "the median of an even count is the mean of the middle two",
+    find: "(sorted[mid - 1] + sorted[mid]) / 2",
+    replace: "sorted[mid]",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-table-median-sorted-as-text",
+    file: "scripts/mutation-shards.mjs",
+    claim: "the median is taken over costs sorted as numbers, not as text",
+    find: ".sort((a, b) => a - b)\n  const mid",
+    replace: ".sort()\n  const mid",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-table-empty-accepted",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a cost table that names no id is refused: it has no median to give an unknown id",
+    find: "if (entries.length === 0) throw new Error(",
+    replace: "if (false) throw new Error(",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-unknown-id-costs-nothing",
+    file: "scripts/mutation-shards.mjs",
+    claim: "an id the table does not know costs the median, not nothing",
+    find: "? table.ids[id] : table.median)",
+    replace: "? table.ids[id] : 0)",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-unknown-id-by-prototype",
+    file: "scripts/mutation-shards.mjs",
+    claim: "an id named like something on Object.prototype is not a known id",
+    find: "(Object.hasOwn(table.ids, id) ? table.ids[id]",
+    replace: "(id in table.ids ? table.ids[id]",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cut-reads-the-next-shard",
+    file: "scripts/mutation-shards.mjs",
+    claim: "shard i gets the ids planned for shard i (1-based), not the next one",
+    find: "shardOfPos[k] === i - 1)",
+    replace: "shardOfPos[k] === i)",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-cut-spec-not-parsed",
+    file: "scripts/mutation-shards.mjs",
+    claim: "shardOf refuses shard 0 and shard n+1 itself",
+    find: "  parseShard(`${i}/${n}`)\n  const { shardOfPos }",
+    replace: "  const { shardOfPos }",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-stats-unknown-zero",
+    file: "scripts/mutation-shards.mjs",
+    claim: "the count of ids the table does not know is printed as it is, not as zero",
+    find: "unknown: ids.length - known }",
+    replace: "unknown: 0 }",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-stats-max-is-the-lightest",
+    file: "scripts/mutation-shards.mjs",
+    claim: "the heaviest shard reported is the heaviest",
+    find: "max: Math.max(...load), min: Math.min(...load)",
+    replace: "max: Math.min(...load), min: Math.min(...load)",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-spec-upper-bound-dropped",
+    file: "scripts/mutation-shards.mjs",
+    claim: "shard n+1 of n is refused",
+    find: "if (n < 1 || i < 1 || i > n) throw",
+    replace: "if (n < 1 || i < 1) throw",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-spec-lower-bound-dropped",
+    file: "scripts/mutation-shards.mjs",
+    claim: "shard 0 of n is refused",
+    find: "if (n < 1 || i < 1 || i > n) throw",
+    replace: "if (n < 1 || i > n) throw",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-table-missing-file-falls-back",
+    file: "scripts/mutation-shards.mjs",
+    claim: "a missing cost table is an error that says how to rebuild it, never a cut by position",
+    find: "} catch (e) { throw new Error(`the cost table ${String(path)} cannot be read",
+    replace: "} catch (e) { return () => 1; throw new Error(`the cost table ${String(path)} cannot be read",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-harness-reads-no-table",
+    file: "scripts/mutation-check.mjs",
+    claim: "the harness reads the committed cost table when it is given --shard",
+    find: "const shardCost = shardSpec ? (() => { try { return tableCost() }",
+    replace: "const shardCost = shardSpec ? (() => { try { return (() => 1) }",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-harness-cut-ignores-the-table",
+    file: "scripts/mutation-check.mjs",
+    claim: "the harness cuts its shard by the table it read",
+    find: "shardOf(eligible.map(m => m.id), shardSpec.i, shardSpec.n, shardCost)",
+    replace: "shardOf(eligible.map(m => m.id), shardSpec.i, shardSpec.n, () => 1)",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-merge-cuts-by-position",
+    file: "scripts/mutation-merge.mjs",
+    claim: "the merge demands the cut the shard jobs were made by, not a cut by position",
+    find: "costOf: tableCost(), readProblems })",
+    replace: "costOf: uniformCost, readProblems })",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-compare-cuts-by-position",
+    file: "scripts/mutation-compare.mjs",
+    claim: "the comparison demands the cut the shard jobs were made by, not a cut by position",
+    find: "costOf: tableCost(), readProblems: set.readProblems",
+    replace: "costOf: uniformCost, readProblems: set.readProblems",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "shard-bisect-plans-by-position",
+    file: "scripts/mutation-bisect-plan.mjs",
+    claim: "the bisect plan chunks the shard a real run cuts, not one cut by position",
+    find: "shardOf(JSON.parse(r.stdout), i, n, tableCost())",
+    replace: "shardOf(JSON.parse(r.stdout), i, n, uniformCost)",
+    expect: "node scripts/mutation-shards.mjs --self-test",
+  },
+  {
+    id: "cost-log-time-backwards-accepted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a shard log whose time goes backwards is refused: a cost taken from it is a wrong number",
+    find: "if (starts.length && at < starts.at(-1).at) throw",
+    replace: "if (false) throw",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-k-repeat-accepted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a shard log whose k does not increase is refused",
+    find: "if (starts.length && Number(s[2]) <= starts.at(-1).k) throw",
+    replace: "if (false) throw",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-id-repeat-accepted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a shard log that starts the same id twice is refused",
+    find: "if (starts.some(x => x.id === s[1])) throw",
+    replace: "if (false) throw",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-last-entry-guessed-zero",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the last entry of a log with no `wrote` line has no cost: it is counted unmeasured, never given zero",
+    find: "secs: end === null ? null : (end - s.at) / 1000",
+    replace: "secs: end === null ? 0 : (end - s.at) / 1000",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-entry-ends-at-its-own-start",
+    file: "scripts/mutation-costs.mjs",
+    claim: "an entry runs to the NEXT start line",
+    find: "starts[q + 1].at : wroteAt",
+    replace: "starts[q].at : wroteAt",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-wrote-line-ignored",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the last entry runs to the `wrote` line",
+    find: "else if (WROTE.test(m[2]) && starts.length) wroteAt = at",
+    replace: "else if (false) wroteAt = at",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-wrote-before-start-counted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a `wrote` line before the first start does not end the last entry",
+    find: "WROTE.test(m[2]) && starts.length) wroteAt",
+    replace: "WROTE.test(m[2])) wroteAt",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-logs-same-id-in-two-logs-accepted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "an id in two shard logs is refused: two different tables were cut",
+    find: "if (Object.hasOwn(ids, e.id)) throw new Error",
+    replace: "if (false) throw new Error",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-unmeasured-entry-recorded",
+    file: "scripts/mutation-costs.mjs",
+    claim: "an unmeasured entry is left out of the table, not recorded",
+    find: "if (e.secs === null) continue",
+    replace: "if (false) continue",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-log-without-start-accepted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a log with no start line is not a shard log and is refused",
+    find: "if (p.entries.length === 0) throw new Error",
+    replace: "if (false) throw new Error",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-table-ids-not-sorted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the table lists its ids sorted, so the same run gives the same file whatever order the logs were read in",
+    find: "Object.entries(ids).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))",
+    replace: "Object.entries(ids)",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-table-seconds-not-rounded",
+    file: "scripts/mutation-costs.mjs",
+    claim: "costs are written to a tenth of a second",
+    find: "ids[e.id] = Math.round(e.secs * 10) / 10",
+    replace: "ids[e.id] = e.secs",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-coverage-stale-not-counted",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the ids a table names that the harness no longer has are counted",
+    find: "const stale = Object.keys(table.ids).filter(id => !have.has(id)).length",
+    replace: "const stale = 0",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-coverage-everything-measured",
+    file: "scripts/mutation-costs.mjs",
+    claim: "the ids a table does not know are counted as unknown",
+    find: "const measured = harnessIds.filter(id => Object.hasOwn(table.ids, id)).length",
+    replace: "const measured = harnessIds.length",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-problems-measured-not-reported",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a table that measured too little of the harness is a problem",
+    find: "if (c.measured / c.ids < MIN_MEASURED) problems.push",
+    replace: "if (false) problems.push",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-problems-measured-boundary",
+    file: "scripts/mutation-costs.mjs",
+    claim: "exactly the minimum measured share is not a problem",
+    find: "c.measured / c.ids < MIN_MEASURED",
+    replace: "c.measured / c.ids <= MIN_MEASURED",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-problems-stale-not-reported",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a table most of whose ids are gone is a problem",
+    find: "if (c.stale / c.known > MAX_STALE) problems.push",
+    replace: "if (false) problems.push",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-problems-skew-not-reported",
+    file: "scripts/mutation-costs.mjs",
+    claim: "a cut whose slowest shard is far over the mean is a problem",
+    find: "if (st.max > st.mean * MAX_SKEW) problems.push",
+    replace: "if (false) problems.push",
+    expect: "node scripts/mutation-costs.mjs --self-test",
+  },
+  {
+    id: "cost-problems-first-only",
+    file: "scripts/mutation-costs.mjs",
+    claim: "every problem is reported, not the first",
+    find: "  return problems\n}\n",
+    replace: "  return problems.slice(0, 1)\n}\n",
+    expect: "node scripts/mutation-costs.mjs --self-test",
   },
   // The count comparison of history-check.mjs had no entry of its own: the one world entry above flips the sha to one that is not in the history, which is caught by the missing-boundary branch and
   // never reaches the comparison. These are broken in the script and answered by the fixture repository of its self-test.
@@ -22209,7 +22579,16 @@ if (shardSpec && IDS) {
   console.error('--shard and --ids both choose which mutations run; give one of them.')
   process.exit(2)
 }
-const subsetIds = IDS ? IDS.split(',').filter(Boolean) : shardSpec ? shardOf(eligible.map(m => m.id), shardSpec.i, shardSpec.n) : null
+// THE CUT IS BY COST (scripts/mutation-shards.mjs, docs/mutation-costs.json): every shard job computes it alone from the same table, so they agree. A missing or malformed table stops the run (exit 2); there is
+// no fallback to a cut by position.
+const shardCost = shardSpec ? (() => { try { return tableCost() } catch (e) { console.error(`--shard ${SHARD}: ${e.message}`); process.exit(2) } })() : null
+const subsetIds = IDS ? IDS.split(',').filter(Boolean) : shardSpec ? shardOf(eligible.map(m => m.id), shardSpec.i, shardSpec.n, shardCost) : null
+if (shardSpec) {
+  const st = statsOf(eligible.map(m => m.id), shardSpec.n, shardCost)
+  const mine = (subsetIds ?? []).reduce((a, id) => a + shardCost(id), 0)
+  const min = x => (x / 60).toFixed(1)
+  console.log(`  shard ${SHARD}: ${(subsetIds ?? []).length} of ${eligible.length} mutations, about ${min(mine)} minutes of mutation work; the cut of all ${st.n} shards has a slowest of ${min(st.max)}, a mean of ${min(st.mean)} and a lightest of ${min(st.min)}; the cost table (run ${shardCost.table.source?.run}) does not know ${st.unknown} of ${st.ids} ids, which cost its median of ${shardCost.table.median} s`)
+}
 const selected = ONLY
   ? MUTATIONS.filter(m => m.id === ONLY)
   : subsetIds ? eligible.filter(m => subsetIds.includes(m.id)) : eligible
@@ -22515,7 +22894,7 @@ let buildDirty = false
 // The files a heal wrote back. A heal that restores a file THIS PROCESS IS BUILT FROM leaves the process running the mutated copy it had already loaded.
 const healedFiles = new Set()
 // Every file this process loaded as code: this one and what it imports, transitively (the self-test reads the import lines and fails if one is missing here).
-const SELF_SOURCES = ['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs'].map(f => join(dirname(fileURLToPath(import.meta.url)), f))
+const SELF_SOURCES = ['mutation-check.mjs', 'mutation-lib.mjs', 'checks.mjs', 'run-marker.mjs', 'mutation-shards.mjs'].map(f => join(dirname(fileURLToPath(import.meta.url)), f))
 
 // Test-only: lets the self-test end a real run at a chosen moment in a way no handler can catch (SIGKILL), or with a throw the handler can.
 const KILL_AT = process.env.MUTATION_KILL_AT || null
@@ -24095,7 +24474,7 @@ if (process.argv.includes('--self-test')) {
     mkdirSync(join(repo, 'scripts'), { recursive: true })
     mkdirSync(join(repo, 'docs'))
     mkdirSync(join(repo, 'outbox'))
-    for (const f of ['mutation-check.mjs', 'checks.mjs', 'mutation-lib.mjs', 'run-marker.mjs']) copyFileSync(join(dirname(here), f), join(repo, 'scripts', f))
+    for (const f of ['mutation-check.mjs', 'checks.mjs', 'mutation-lib.mjs', 'run-marker.mjs', 'mutation-shards.mjs']) copyFileSync(join(dirname(here), f), join(repo, 'scripts', f))
     // The row an expectation runs. Empty, it passes; with ROW_FAILS_ON_STUB set it fails while a write-up is a stub, which makes `outbox-stub` a CAUGHT mutation (a run that ends green).
     writeFileSync(join(repo, 'scripts', 'run-row.mjs'),
       "import { readdirSync, readFileSync } from 'node:fs'\nif (process.env.ROW_FAILS_ON_STUB && readdirSync('outbox').some(f => readFileSync('outbox/' + f, 'utf8') === 'stub\\n')) process.exit(1)\n")
@@ -24538,7 +24917,7 @@ if (process.argv.includes('--self-test')) {
     if (haveProc) {
       const drepo = join(scratch, 'e22-repo')
       for (const d of ['scripts', 'src', 'bin']) mkdirSync(join(drepo, d), { recursive: true })
-      for (const f of ['mutation-check.mjs', 'checks.mjs', 'mutation-lib.mjs', 'run-marker.mjs']) copyFileSync(join(dirname(here), f), join(drepo, 'scripts', f))
+      for (const f of ['mutation-check.mjs', 'checks.mjs', 'mutation-lib.mjs', 'run-marker.mjs', 'mutation-shards.mjs']) copyFileSync(join(dirname(here), f), join(drepo, 'scripts', f))
       copyFileSync(join(dirname(here), 'fixtures', 'fake-fable-watch.mjs'), join(drepo, 'scripts', 'fake-fable-watch.mjs'))
       const original = 'module Pickem\nlet f home away =\n        if home = away then None\n        else Some 1\n'
       writeFileSync(join(drepo, 'src', 'Pickem.fs'), original)
@@ -25125,10 +25504,13 @@ if (process.argv.includes('--self-test')) {
     'writes, the committed baseline is 1 of 1 and the full one is gone')
 
   const ids = eligible.map(m => m.id)
-  const parts = [1, 2, 3, 4, 5, 6, 7, 8].map(i => shardOf(ids, i, 8))
-  check('THE SHARDS PARTITION THE TABLE: every eligible id is in exactly one of 8 shards',
-    parts.flat().length === ids.length && new Set(parts.flat()).size === ids.length && ids.every(id => parts.flat().includes(id)),
-    `${parts.flat().length} ids across the shards, ${new Set(parts.flat()).size} distinct, ${ids.length} in the table`)
+  const costOf = tableCost()
+  for (const N of [8, 18]) {
+    const parts = Array.from({ length: N }, (_, k) => shardOf(ids, k + 1, N, costOf))
+    check(`THE SHARDS PARTITION THE TABLE: every eligible id is in exactly one of ${N} shards, cut by the committed cost table`,
+      parts.flat().length === ids.length && new Set(parts.flat()).size === ids.length && ids.every(id => parts.flat().includes(id)),
+      `${parts.flat().length} ids across the shards, ${new Set(parts.flat()).size} distinct, ${ids.length} in the table`)
+  }
   check('A SHARD (or an --ids list) DOES NOT WRITE THE BASELINE ARTIFACT, so eight of them cannot overwrite one record',
     writesBaseline(null, null) === true && writesBaseline(null, ['a']) === false && writesBaseline('known-survivor', null) === false,
     'only a run of the whole table writes it')
