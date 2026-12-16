@@ -1,0 +1,6179 @@
+{
+ "schema": "field.espn-summary-gio-fields-probe.v1",
+ "measuredAt": "2026-12-16T22:09:14.262Z",
+ "controls": [
+  {
+   "role": "positive",
+   "ok": true,
+   "why": "the fields the sweep saw are visible to this probe"
+  },
+  {
+   "role": "negative",
+   "ok": true,
+   "why": "no fields for an event that does not exist"
+  }
+ ],
+ "results": [
+  {
+   "label": "NBA final (positive control)",
+   "path": "basketball/nba",
+   "event": "401910104",
+   "role": "positive",
+   "sport": "nba",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 434437,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "article",
+       "videos",
+       "plays",
+       "winprobability",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -105,
+       "homeMl": -113,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 434437,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "article",
+       "videos",
+       "plays",
+       "winprobability",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -105,
+       "homeMl": -113,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 434437,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "article",
+       "videos",
+       "plays",
+       "winprobability",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -105,
+       "homeMl": -113,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Spectrum Center",
+        "city": "Charlotte",
+        "state": "NC",
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 211.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.491,
+         "home": 0.509,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 4,
+        "home": 1
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "epl",
+   "path": "soccer/eng.1",
+   "event": "401879205",
+   "sport": "epl",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 447491,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "article",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -130,
+       "homeMl": 380,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.54,
+         "home": 0.199,
+         "draw": 0.262
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 447491,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "article",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -130,
+       "homeMl": 380,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.54,
+         "home": 0.199,
+         "draw": 0.262
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 447491,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "article",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -130,
+       "homeMl": 380,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "The MKM Stadium",
+        "city": "Hull",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.54,
+         "home": 0.199,
+         "draw": 0.262
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TOT leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "mls",
+   "path": "soccer/usa.1",
+   "event": "401938766",
+   "sport": "mls",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 394185,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 260,
+       "homeMl": -110,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.258,
+         "home": 0.487,
+         "draw": 0.255
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 394185,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 260,
+       "homeMl": -110,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.258,
+         "home": 0.487,
+         "draw": 0.255
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 394185,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 260,
+       "homeMl": -110,
+       "drawOddsMl": 265,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Gillette Stadium",
+        "city": "Foxborough, Massachusetts",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.258,
+         "home": 0.487,
+         "draw": 0.255
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CLT leads series 3-2"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "ucl",
+   "path": "soccer/uefa.champions",
+   "event": "401915283",
+   "sport": "ucl",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 452667,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 145,
+       "homeMl": 180,
+       "drawOddsMl": 255,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Estadio La Cartuja",
+        "city": "Sevilla",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.39,
+         "home": 0.341,
+         "draw": 0.269
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 452667,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 145,
+       "homeMl": 180,
+       "drawOddsMl": 255,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Estadio La Cartuja",
+        "city": "Sevilla",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.39,
+         "home": 0.341,
+         "draw": 0.269
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 452667,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 145,
+       "homeMl": 180,
+       "drawOddsMl": 255,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Estadio La Cartuja",
+        "city": "Sevilla",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.39,
+         "home": 0.341,
+         "draw": 0.269
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "europa",
+   "path": "soccer/uefa.europa",
+   "event": "401915511",
+   "sport": "europa",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 449248,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 130,
+       "homeMl": 190,
+       "drawOddsMl": 280,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Lotto Park",
+        "city": "Brussels",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.417,
+         "home": 0.331,
+         "draw": 0.252
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TSG leads series 1-0"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 449248,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 130,
+       "homeMl": 190,
+       "drawOddsMl": 280,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Lotto Park",
+        "city": "Brussels",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.417,
+         "home": 0.331,
+         "draw": 0.252
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TSG leads series 1-0"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 449248,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 130,
+       "homeMl": 190,
+       "drawOddsMl": 280,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Lotto Park",
+        "city": "Brussels",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.417,
+         "home": 0.331,
+         "draw": 0.252
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "TSG leads series 1-0"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "conference",
+   "path": "soccer/uefa.europa.conf",
+   "event": "401915737",
+   "sport": "conference",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 374586,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 120,
+       "homeMl": 245,
+       "drawOddsMl": 230,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Almaty Ortalyk Stadium",
+        "city": "Almaty",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.434,
+         "home": 0.277,
+         "draw": 0.289
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 374586,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 120,
+       "homeMl": 245,
+       "drawOddsMl": 230,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Almaty Ortalyk Stadium",
+        "city": "Almaty",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.434,
+         "home": 0.277,
+         "draw": 0.289
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 374586,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 120,
+       "homeMl": 245,
+       "drawOddsMl": 230,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Almaty Ortalyk Stadium",
+        "city": "Almaty",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.434,
+         "home": 0.277,
+         "draw": 0.289
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "eflchamp",
+   "path": "soccer/eng.2",
+   "event": "401880096",
+   "sport": "eflchamp",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 389467,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 125,
+       "homeMl": 220,
+       "drawOddsMl": 250,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "LNER Stadium",
+        "city": "Lincoln",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.426,
+         "home": 0.3,
+         "draw": 0.274
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 389467,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 125,
+       "homeMl": 220,
+       "drawOddsMl": 250,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "LNER Stadium",
+        "city": "Lincoln",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.426,
+         "home": 0.3,
+         "draw": 0.274
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 389467,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 125,
+       "homeMl": 220,
+       "drawOddsMl": 250,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "LNER Stadium",
+        "city": "Lincoln",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.426,
+         "home": 0.3,
+         "draw": 0.274
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "eflone",
+   "path": "soccer/eng.3",
+   "event": "401880705",
+   "sport": "eflone",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 335896,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "keyEvents",
+       "commentary",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "seasonseries",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -150,
+       "homeMl": 350,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Pirelli Stadium",
+        "city": "Burton-upon-Trent, Staffordshire",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.569,
+         "home": 0.211,
+         "draw": 0.22
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "REA leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 335896,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "keyEvents",
+       "commentary",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "seasonseries",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -150,
+       "homeMl": 350,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Pirelli Stadium",
+        "city": "Burton-upon-Trent, Staffordshire",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.569,
+         "home": 0.211,
+         "draw": 0.22
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "REA leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 335896,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "keyEvents",
+       "commentary",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -150,
+       "homeMl": 350,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Pirelli Stadium",
+        "city": "Burton-upon-Trent, Staffordshire",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.569,
+         "home": 0.211,
+         "draw": 0.22
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "REA leads series 3-2"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "efltwo",
+   "path": "soccer/eng.4",
+   "event": "401881225",
+   "sport": "efltwo",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 312891,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "keyEvents",
+       "commentary",
+       "header",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 265,
+       "homeMl": -105,
+       "drawOddsMl": 270,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "SMH Group Stadium",
+        "city": "Chesterfield",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.259,
+         "home": 0.485,
+         "draw": 0.256
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CHES leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 312891,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "keyEvents",
+       "commentary",
+       "header",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 265,
+       "homeMl": -105,
+       "drawOddsMl": 270,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "SMH Group Stadium",
+        "city": "Chesterfield",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.259,
+         "home": 0.485,
+         "draw": 0.256
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CHES leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 312891,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "keyEvents",
+       "commentary",
+       "header",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 265,
+       "homeMl": -105,
+       "drawOddsMl": 270,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "SMH Group Stadium",
+        "city": "Chesterfield",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.259,
+         "home": 0.485,
+         "draw": 0.256
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "CHES leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "eflcup",
+   "path": "soccer/eng.league_cup",
+   "event": "401932185",
+   "sport": "eflcup",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 340472,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 1400,
+       "homeMl": -800,
+       "drawOddsMl": 700,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Etihad Stadium",
+        "city": "Manchester",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.062,
+         "home": 0.823,
+         "draw": 0.116
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "MNC leads series 2-0"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 340472,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "article",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 1400,
+       "homeMl": -800,
+       "drawOddsMl": 700,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Etihad Stadium",
+        "city": "Manchester",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.062,
+         "home": 0.823,
+         "draw": 0.116
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "MNC leads series 2-0"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 403,
+     "bytes": 29,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "ESPN Summary path not allowed"
+    }
+   ]
+  },
+  {
+   "label": "efltrophy",
+   "path": "soccer/eng.trophy",
+   "event": "401936579",
+   "sport": "efltrophy",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 290998,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "keyEvents",
+       "commentary",
+       "shootout",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 370,
+       "homeMl": -170,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Home Park",
+        "city": "Plymouth",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.198,
+         "home": 0.586,
+         "draw": 0.216
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "PET leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 290998,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "keyEvents",
+       "commentary",
+       "shootout",
+       "header",
+       "videos",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 370,
+       "homeMl": -170,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Home Park",
+        "city": "Plymouth",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.198,
+         "home": 0.586,
+         "draw": 0.216
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "PET leads series 3-2"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 290998,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "keyEvents",
+       "commentary",
+       "shootout",
+       "header",
+       "videos",
+       "wallclockAvailable",
+       "seasonseries",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 370,
+       "homeMl": -170,
+       "drawOddsMl": 330,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Home Park",
+        "city": "Plymouth",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 3.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.198,
+         "home": 0.586,
+         "draw": 0.216
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "PET leads series 3-2"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "facup",
+   "path": "soccer/eng.fa",
+   "event": "401933801",
+   "sport": "facup",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 357902,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -195,
+       "homeMl": 500,
+       "drawOddsMl": 360,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 2,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Nethermoor Park",
+        "city": "Guiseley",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.633,
+         "home": 0.159,
+         "draw": 0.208
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 357902,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -195,
+       "homeMl": 500,
+       "drawOddsMl": 360,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 2,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Nethermoor Park",
+        "city": "Guiseley",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.633,
+         "home": 0.159,
+         "draw": 0.208
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 357902,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": -195,
+       "homeMl": 500,
+       "drawOddsMl": 360,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 2,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Nethermoor Park",
+        "city": "Guiseley",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.633,
+         "home": 0.159,
+         "draw": 0.208
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "laliga",
+   "path": "soccer/esp.1",
+   "event": "401882772",
+   "sport": "laliga",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 434163,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 155,
+       "homeMl": 190,
+       "drawOddsMl": 220,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.374,
+         "home": 0.329,
+         "draw": 0.298
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 434163,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 155,
+       "homeMl": 190,
+       "drawOddsMl": 220,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.374,
+         "home": 0.329,
+         "draw": 0.298
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 434163,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "header",
+       "videos",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 155,
+       "homeMl": 190,
+       "drawOddsMl": 220,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "RCDE Stadium",
+        "city": "Barcelona",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.374,
+         "home": 0.329,
+         "draw": 0.298
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ESP leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "seriea",
+   "path": "soccer/ita.1",
+   "event": "401875032",
+   "sport": "seriea",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 429499,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 320,
+       "homeMl": -135,
+       "drawOddsMl": 275,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "New Balance Arena",
+        "city": "Bergamo",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.221,
+         "home": 0.532,
+         "draw": 0.247
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ATA leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 429499,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 320,
+       "homeMl": -135,
+       "drawOddsMl": 275,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "New Balance Arena",
+        "city": "Bergamo",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.221,
+         "home": 0.532,
+         "draw": 0.247
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ATA leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 429499,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 320,
+       "homeMl": -135,
+       "drawOddsMl": 275,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "New Balance Arena",
+        "city": "Bergamo",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.221,
+         "home": 0.532,
+         "draw": 0.247
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "ATA leads series 4-0-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "bundesliga",
+   "path": "soccer/ger.1",
+   "event": "401884706",
+   "sport": "bundesliga",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 391514,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 175,
+       "homeMl": 150,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "MEWA ARENA",
+        "city": "Mainz",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.336,
+         "home": 0.37,
+         "draw": 0.294
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "SCF leads series 2-0-3"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 391514,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 175,
+       "homeMl": 150,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "MEWA ARENA",
+        "city": "Mainz",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.336,
+         "home": 0.37,
+         "draw": 0.294
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "SCF leads series 2-0-3"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 391514,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 175,
+       "homeMl": 150,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "MEWA ARENA",
+        "city": "Mainz",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.336,
+         "home": 0.37,
+         "draw": 0.294
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "SCF leads series 2-0-3"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "ligue1",
+   "path": "soccer/fra.1",
+   "event": "401876372",
+   "sport": "ligue1",
+   "soccer": true,
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 415993,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "rosters",
+       "news",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 135,
+       "homeMl": 230,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Stade du Moustoir - Yves Allainmat",
+        "city": "Lorient",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.407,
+         "home": 0.29,
+         "draw": 0.303
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "LILL leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 415993,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 135,
+       "homeMl": 230,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Stade du Moustoir - Yves Allainmat",
+        "city": "Lorient",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.407,
+         "home": 0.29,
+         "draw": 0.303
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "LILL leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 415993,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "hasOdds",
+       "news",
+       "rosters",
+       "videos",
+       "header",
+       "seasonseries",
+       "keyEvents",
+       "commentary",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "drawOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 135,
+       "homeMl": 230,
+       "drawOddsMl": 215,
+       "drawMoneyLine": null,
+       "drawOddsKeys": [
+        "moneyLine"
+       ]
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": null,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "shortName",
+        "address",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 3,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Stade du Moustoir - Yves Allainmat",
+        "city": "Lorient",
+        "state": null,
+        "indoor": null
+       },
+       "market": {
+        "provider": "DraftKings",
+        "overUnder": 2.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.407,
+         "home": 0.29,
+         "draw": 0.303
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": "LILL leads series 3-1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "NHL final",
+   "path": "hockey/nhl",
+   "event": "401892926",
+   "sport": "nhl",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 445389,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 124,
+       "homeMl": -148,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 2,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 445389,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 124,
+       "homeMl": -148,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 2,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 445389,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "leaders",
+       "seasonseries",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "news",
+       "plays",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "onIce",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 124,
+       "homeMl": -148,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": 1
+      },
+      "gio": {
+       "venue": {
+        "name": "Canadian Tire Centre",
+        "city": "Ottawa",
+        "state": null,
+        "indoor": true
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 6.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.428,
+         "home": 0.572,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 2,
+        "home": 2
+       },
+       "seasonSeriesSummary": "Series tied 1-1"
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "NFL pre, SoFi Stadium",
+   "path": "football/nfl",
+   "event": "401873124",
+   "sport": "nfl",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 122731,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "header",
+       "predictor",
+       "winprobability",
+       "news",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "ticketsInfo",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -670,
+       "homeMl": 488,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "SoFi Stadium",
+        "city": "Inglewood",
+        "state": "CA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.837,
+         "home": 0.163,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 122731,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "header",
+       "predictor",
+       "winprobability",
+       "news",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "ticketsInfo",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -670,
+       "homeMl": 488,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "SoFi Stadium",
+        "city": "Inglewood",
+        "state": "CA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.837,
+         "home": 0.163,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 122731,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "lastFiveGames",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "header",
+       "predictor",
+       "winprobability",
+       "news",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "ticketsInfo",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": -670,
+       "homeMl": 488,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "SoFi Stadium",
+        "city": "Inglewood",
+        "state": "CA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 50.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.837,
+         "home": 0.163,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "NFL final, EverBank Stadium",
+   "path": "football/nfl",
+   "event": "401873123",
+   "sport": "nfl",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 605542,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 225,
+       "homeMl": -275,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": true,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "EverBank Stadium",
+        "city": "Jacksonville",
+        "state": "FL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.296,
+         "home": 0.704,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 605542,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 225,
+       "homeMl": -275,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": true,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "EverBank Stadium",
+        "city": "Jacksonville",
+        "state": "FL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.296,
+         "home": 0.704,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 605542,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "injuries",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "header",
+       "article",
+       "videos",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "showTeamLogos",
+        "footer"
+       ],
+       "awayMl": 225,
+       "homeMl": -275,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": true,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": 2,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "EverBank Stadium",
+        "city": "Jacksonville",
+        "state": "FL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 36.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.296,
+         "home": 0.704,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": {
+        "away": 5,
+        "home": 5
+       },
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "CFB pre, Cramton Bowl",
+   "path": "football/college-football",
+   "event": "401874403",
+   "sport": "cfb",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 592252,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 150,
+       "homeMl": -180,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Cramton Bowl",
+        "city": "Montgomery",
+        "state": "AL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.384,
+         "home": 0.616,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 592252,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 150,
+       "homeMl": -180,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Cramton Bowl",
+        "city": "Montgomery",
+        "state": "AL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.384,
+         "home": 0.616,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 592252,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 150,
+       "homeMl": -180,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Cramton Bowl",
+        "city": "Montgomery",
+        "state": "AL",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 56.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.384,
+         "home": 0.616,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "CFB final, Mercedes-Benz Stadium",
+   "path": "football/college-football",
+   "event": "401874421",
+   "sport": "cfb",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 200,
+     "bytes": 646054,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 207,
+       "homeMl": -267,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Mercedes-Benz Stadium",
+        "city": "Atlanta",
+        "state": "GA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 52.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.309,
+         "home": 0.691,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "headers",
+     "status": 200,
+     "bytes": 646054,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 207,
+       "homeMl": -267,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Mercedes-Benz Stadium",
+        "city": "Atlanta",
+        "state": "GA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 52.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.309,
+         "home": 0.691,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    },
+    {
+     "variant": "relay",
+     "status": 200,
+     "bytes": 646054,
+     "described": {
+      "topKeys": [
+       "boxscore",
+       "format",
+       "gameInfo",
+       "drives",
+       "leaders",
+       "broadcasts",
+       "pickcenter",
+       "odds",
+       "againstTheSpread",
+       "scoringPlays",
+       "news",
+       "winprobability",
+       "article",
+       "videos",
+       "header",
+       "wallclockAvailable",
+       "meta",
+       "standings"
+      ],
+      "shape": {
+       "pickcenter0Keys": [
+        "provider",
+        "details",
+        "overUnder",
+        "spread",
+        "overOdds",
+        "underOdds",
+        "awayTeamOdds",
+        "homeTeamOdds",
+        "links",
+        "moneyline",
+        "pointSpread",
+        "total",
+        "link",
+        "header",
+        "footer"
+       ],
+       "awayMl": 207,
+       "homeMl": -267,
+       "drawOddsMl": null,
+       "drawMoneyLine": null,
+       "drawOddsKeys": null
+      },
+      "raw": {
+       "venue": true,
+       "venueCity": true,
+       "grass": false,
+       "venueKeys": [
+        "id",
+        "guid",
+        "fullName",
+        "address",
+        "grass",
+        "images"
+       ],
+       "venueIndoor": null,
+       "pickcenter": 1,
+       "odds": 0,
+       "leaders": 2,
+       "injuries": null,
+       "seasonseries": null
+      },
+      "gio": {
+       "venue": {
+        "name": "Mercedes-Benz Stadium",
+        "city": "Atlanta",
+        "state": "GA",
+        "indoor": null
+       },
+       "market": {
+        "provider": "Draft Kings",
+        "overUnder": 52.5,
+        "hasMoneyline": true,
+        "impliedWinProb": {
+         "away": 0.309,
+         "home": 0.691,
+         "draw": null
+        }
+       },
+       "leaders": 6,
+       "injuriesCount": null,
+       "seasonSeriesSummary": null
+      }
+     },
+     "parseError": null
+    }
+   ]
+  },
+  {
+   "label": "no such event (negative control)",
+   "path": "soccer/eng.1",
+   "event": "999999999999",
+   "role": "negative",
+   "sport": "epl",
+   "reads": [
+    {
+     "variant": "bare",
+     "status": 400,
+     "bytes": 219,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+    },
+    {
+     "variant": "headers",
+     "status": 400,
+     "bytes": 219,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+    },
+    {
+     "variant": "relay",
+     "status": 400,
+     "bytes": 25,
+     "described": null,
+     "parseError": null,
+     "bodyStart": "espn-summary returned 400"
+    }
+   ]
+  }
+ ]
+}
