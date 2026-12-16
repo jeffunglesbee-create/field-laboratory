@@ -9,7 +9,7 @@
  * documents, the archive, BSD last; a source with nothing never replaces one that has). What it does NOT mirror is how an input is FETCHED: the NHL adapter (`src/gio-nhl.js`),
  * the BSD adapter (`src/gio-bsd.js`) and the archive twin lookup (`src/gio-identity.js`) need hosts and a database this repository does not reach, so `assembleGio` takes their
  * ANSWERS as inputs (`nativeNhl`, `bsdVenue`, `identity`), in the shape the relay's own adapters return, and `fetchAndAssembleGio` (which reads three public relay routes)
- * passes none of them. The mirror is held level by `scripts/check-gio-parity.mjs`, which runs this function and the relay's on the same real captures and fails on any
+ * passes none of the adapters' answers; it passes `identity`, whose BSD part (`bsdIdentityOf`) is the relay route's own rule read off the `/context/game` body. The mirror is held level by `scripts/check-gio-parity.mjs`, which runs this function and the relay's on the same real captures and fails on any
  * difference; this file's own self-test pins the same behaviour without the relay (the mutation table, `gio-*` entries).
  */
 
@@ -32,6 +32,26 @@ function firstPresent(candidates) {
   for (const [source, value] of candidates) if (present(value)) return { value, source };
   return { value: null, source: null };
 }
+
+// IDENTITY.BSD OF A SPORT (2026-12-16, the owner's order to add the fourteen keys). The relay's route (field-relay-nba src/gio-v1.js handleV2GioRoute) says `not_applicable` for a sport whose
+// V2_LEAGUES entry has no numeric `bsdLeagueId`. For one that has it, it reads the BSD id off the archive row (`bsd_event_id`): `archive_stored` when that is a run of digits, `none` when
+// the game has no row or the row has no id, `lookup_failed` when the archive read failed, `not_attempted` when the archive was not asked. `bsdIdentityOf` is that rule. BSD_COVERED_SPORTS is a
+// COPY of the relay's table, not the source: the keys of V2_LEAGUES (field-relay-nba src/index.js) with a numeric `bsdLeagueId`, read 2026-12-16 at relay 93833be (all soccer). The copy is held
+// by scripts/check-gio-parity.mjs, which runs the relay's own route over EVERY sport key of the relay's own table and fails on a key where the two disagree, so a key added to the relay, one
+// removed, or a changed rule cannot pass unseen.
+export const BSD_COVERED_SPORTS = Object.freeze([
+  'epl', 'mls', 'ucl', 'europa', 'conference', 'uclqual', 'europaqual', 'conferencequal', 'eflchamp', 'eflcup', 'laliga', 'seriea', 'bundesliga', 'ligue1',
+]);
+export function bsdIdentityOf(sport, { contextOk = true, contextRow = null, briefAttempted = true } = {}) {
+  if (!BSD_COVERED_SPORTS.includes(String(sport).toLowerCase())) return { bsd: 'not_applicable', bsdEventId: null };
+  if (!briefAttempted) return { bsd: 'not_attempted', bsdEventId: null };
+  if (!contextOk) return { bsd: 'lookup_failed', bsdEventId: null };
+  const id = String(contextRow?.bsd_event_id ?? '');
+  return /^\d+$/.test(id) ? { bsd: 'archive_stored', bsdEventId: id } : { bsd: 'none', bsdEventId: null };
+}
+
+// The identity of a slate game when no route has resolved it: its own ESPN id (or not_attempted), its NHL id, and the BSD answer it is given (not_attempted when it is given none).
+const identityOfSlate = (g, { bsd = 'not_attempted', bsdEventId = null } = {}) => ({ espn: g.espnEventId ? 'slate' : 'not_attempted', espnEventId: g.espnEventId || null, nhleGameId: g.nhleGameId != null ? String(g.nhleGameId) : null, bsd, bsdEventId });
 // Two venue names are the same when they fold to the same letters and digits (the relay's `fold`, src/gio-identity.js: accents, case and punctuation do not make a difference).
 const fold = s => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
 // The territory the NHL's own broadcast list is for, named in the group (relay src/gio-nhl.js NHL_NATIVE_TERRITORY).
@@ -116,7 +136,7 @@ export function assembleGio({
 }) {
   const g = slateGame || {};
   const nat = nativeNhl;
-  const ident = identity || { espn: g.espnEventId ? 'slate' : 'not_attempted', espnEventId: g.espnEventId || null, nhleGameId: g.nhleGameId != null ? String(g.nhleGameId) : null, bsd: 'not_attempted', bsdEventId: null };
+  const ident = identity || identityOfSlate(g);
   const ctxGame = contextResp?.game || null;
   const venueInfo = summaryResp?.gameInfo?.venue || null;
   const pc = Array.isArray(summaryResp?.pickcenter) ? summaryResp.pickcenter[0] : null;
@@ -283,8 +303,12 @@ export async function fetchAndAssembleGio({
 
   // This function asks /context/game for every game and asks the summary only for a game with an ESPN id, so those two are what was ATTEMPTED whether or not they answered
   // (the group of a source that was asked and did not answer is `unavailable`, of one that was not asked `not_attempted`). It does not reach the NHL's documents, BSD or the
-  // archive's twin lookup (no public relay route serves them), so `identity` is the default: the slate's own ESPN id or not_attempted, and BSD not_attempted.
-  return assembleGio({ slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk, summaryAttempted: Boolean(slateGame.espnEventId), briefAttempted: true });
+  // archive's twin lookup (no public relay route serves them), so `identity.espn` is the slate's own ESPN id or not_attempted. `identity.bsd` is the relay route's rule (`bsdIdentityOf`) read
+  // off the body of /context/game, which carries the archive row's `bsd_event_id` (read 2026-12-16 on 13 BSD-covered games: the same id the relay's /v2/gio served, on every one).
+  return assembleGio({
+    slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk, summaryAttempted: Boolean(slateGame.espnEventId), briefAttempted: true,
+    identity: identityOfSlate(slateGame, bsdIdentityOf(sport, { contextOk, contextRow: contextResp?.game ?? null, briefAttempted: true })),
+  });
 }
 
 // The self-test. Each scenario is named, and a failed assertion is reported under its scenario's name.
@@ -653,7 +677,44 @@ async function runSelfTest() {
     const skipped = await withFetch(route({ slate: () => slateOf([noEvent]), context: () => reply(200, { ok: true, resolved: false, game: null, archive: { gameBriefs: [] } }) }), () => fetchAndAssembleGio({ date: '2026-12-13' }));
     assert.deepEqual([skipped.provenance.groups.market.state, skipped.provenance.groups.leaders.state, skipped.provenance.groups.identity.state], ['not_attempted', 'not_attempted', 'not_attempted'], 'the summary needs an ESPN id and none was asked for');
     assert.equal(skipped.provenance.groups.brief.state, 'unavailable', '/context/game is asked for every game, so a brief it did not give is unavailable');
-    assert.equal(failed.identity.bsd, 'not_attempted', 'this function does not ask BSD'); assert.equal('nhl' in failed.provenance.sources, false);
+    assert.equal(failed.identity.bsd, 'not_applicable', 'the default sport is nba, which BSD does not cover'); assert.equal('nhl' in failed.provenance.sources, false);
+  });
+
+  scenario('bsdIdentityOf: the fourteen sport keys the relay gives a bsdLeagueId are applicable and every other key is not; the relay route\'s four states, and not_attempted when the archive was not asked', () => {
+    assert.equal(BSD_COVERED_SPORTS.length, 14); assert.equal(new Set(BSD_COVERED_SPORTS).size, 14, 'no key twice'); assert.ok(BSD_COVERED_SPORTS.every(k => k === k.toLowerCase()), 'keys as the relay writes them');
+    assert.ok(Object.isFrozen(BSD_COVERED_SPORTS), 'a list that cannot be pushed to by another module');
+    for (const k of ['epl', 'ligue1', 'uclqual', 'conferencequal', 'eflcup']) assert.ok(BSD_COVERED_SPORTS.includes(k), k);
+    for (const k of ['nba', 'nhl', 'wc26', 'facup', 'eflone', 'efltwo', 'efltrophy', 'pga', 'cbb', 'nfl']) assert.equal(bsdIdentityOf(k, { contextRow: { bsd_event_id: '5' } }).bsd, 'not_applicable', `${k}: BSD does not cover it, a stored id beside it changes nothing`);
+    const row = id => ({ contextRow: { bsd_event_id: id } });
+    assert.deepEqual(bsdIdentityOf('epl', row('642951')), { bsd: 'archive_stored', bsdEventId: '642951' });
+    assert.deepEqual(bsdIdentityOf('epl', row(642951)), { bsd: 'archive_stored', bsdEventId: '642951' }, 'a number is served as the string the relay serves');
+    assert.deepEqual(bsdIdentityOf('epl', row('007')), { bsd: 'archive_stored', bsdEventId: '007' }, 'a run of digits is a run of digits, leading zeros kept');
+    for (const bad of [null, undefined, '', 'abc', '12a', ' 5', '5 ', '-5', '5.5']) assert.deepEqual(bsdIdentityOf('epl', row(bad)), { bsd: 'none', bsdEventId: null }, `not an id: ${JSON.stringify(bad)}`);
+    assert.deepEqual(bsdIdentityOf('epl', { contextRow: null }), { bsd: 'none', bsdEventId: null }, 'a game with no row');
+    assert.deepEqual(bsdIdentityOf('epl'), { bsd: 'none', bsdEventId: null }, 'the defaults: the archive was asked, it answered, there is no row');
+    assert.deepEqual(bsdIdentityOf('epl', { contextOk: false, ...row('642951') }), { bsd: 'lookup_failed', bsdEventId: null }, 'a failed read is not none, and an id beside it is not read');
+    assert.deepEqual(bsdIdentityOf('epl', { briefAttempted: false, ...row('642951') }), { bsd: 'not_attempted', bsdEventId: null }, 'the archive was not asked');
+    assert.deepEqual(bsdIdentityOf('nba', { contextOk: false, briefAttempted: false }), { bsd: 'not_applicable', bsdEventId: null }, 'not applicable outranks a failed or skipped read');
+    assert.equal(bsdIdentityOf('EPL', row('1')).bsd, 'archive_stored', 'the relay lower-cases the sport before it looks it up');
+    assert.equal(bsdIdentityOf(undefined).bsd, 'not_applicable'); assert.equal(bsdIdentityOf(null).bsd, 'not_applicable');
+  });
+
+  scenario('fetchAndAssembleGio: identity.bsd is the relay route\'s rule read off the /context/game body: archive_stored with the id, none, lookup_failed, not_applicable', async () => {
+    const epl = { id: 'espn:7', espnEventId: '7', sport: 'epl', away: team('A', 'A', 1), home: team('B', 'B', 2) };
+    const soccerRoute = ctx => route({ slate: () => slateOf([epl]), context: ctx, summary: () => reply(200, {}) });
+    const stored = await withFetch(soccerRoute(() => reply(200, { ok: true, resolved: true, game: { id: 'X', bsd_event_id: '642951' }, archive: { gameBriefs: [] } })), () => fetchAndAssembleGio({ sport: 'epl', date: '2026-12-13', eventId: '7', espnPath: 'soccer/eng.1' }));
+    assert.deepEqual([stored.identity.bsd, stored.identity.providerIds.bsd, stored.identity.espn], ['archive_stored', '642951', 'slate']);
+    const noId = await withFetch(soccerRoute(() => reply(200, { ok: true, resolved: true, game: { id: 'X', bsd_event_id: null }, archive: { gameBriefs: [] } })), () => fetchAndAssembleGio({ sport: 'epl', date: '2026-12-13', eventId: '7', espnPath: 'soccer/eng.1' }));
+    assert.deepEqual([noId.identity.bsd, noId.identity.providerIds.bsd], ['none', null]);
+    const noRow = await withFetch(soccerRoute(() => reply(200, { ok: true, resolved: false, game: null, archive: { gameBriefs: [] } })), () => fetchAndAssembleGio({ sport: 'epl', date: '2026-12-13', eventId: '7', espnPath: 'soccer/eng.1' }));
+    assert.equal(noRow.identity.bsd, 'none', 'a game with no archive row (the relay says none, read live 2026-12-16 on a not-yet-joined game)');
+    const failed = await withFetch(soccerRoute(() => reply(500, {})), () => fetchAndAssembleGio({ sport: 'epl', date: '2026-12-13', eventId: '7', espnPath: 'soccer/eng.1' }));
+    assert.deepEqual([failed.identity.bsd, failed.identity.providerIds.bsd], ['lookup_failed', null]);
+    const down = await withFetch(soccerRoute(() => { throw new Error('network down'); }), () => fetchAndAssembleGio({ sport: 'epl', date: '2026-12-13', eventId: '7', espnPath: 'soccer/eng.1' }));
+    assert.equal(down.identity.bsd, 'lookup_failed', 'a fetch that throws is a read that failed');
+    const nbaWithId = await withFetch(route({ context: () => reply(200, { ok: true, resolved: true, game: { id: 'X', bsd_event_id: '5' }, archive: { gameBriefs: [] } }) }), () => fetchAndAssembleGio({ date: '2026-12-13', eventId: '1' }));
+    assert.deepEqual([nbaWithId.identity.bsd, nbaWithId.identity.providerIds.bsd], ['not_applicable', null], 'nba is not a BSD sport: an id in the body is not read');
+    assert.equal(stored.provenance.groups.identity.state, 'ok', 'the identity group still follows how the ESPN id was obtained'); assert.equal('bsd' in stored.provenance.sources, false, 'BSD itself was not asked for a venue');
   });
 
   scenario('fetchAndAssembleGio: a context fetch that fails outright, or answers not ok, is unavailable and its body is not read', async () => {
