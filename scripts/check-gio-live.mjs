@@ -9,17 +9,33 @@
 //   4. espnEventId equals the event that was asked for
 //   5. both competitors carry a name
 //   6. context.briefType is present, a string or null, and null whenever context.brief is not a text
+//   7. (2026-12-16, source-resilience Phase 4) the fields the relay's route has served since 2026-12-15, each checked WHEN PRESENT, because older committed evidence predates them
+//      (`{ requireGroups: true }`, or `--require-groups`, makes their absence a failure, for a producer known to be current):
+//        identity            espn and bsd are one of the relay's statuses, providerIds carries espn, nhle and bsd (a string or null), and the object's espnEventId is providerIds.espn
+//        provenance.sources  nhl and bsd, when present, are ok or unavailable
+//        provenance.groups   all nine groups, each with a state of ok | unavailable | not_applicable | not_attempted, a named source when ok and none when not, and a state that
+//                            AGREES with the value beside it: no zero for a number no source sent (injuries not ok => injuriesCount is null), no value under a state that says there is none,
+//                            no group sourced from a source whose own state says it did not answer
 // It does NOT judge the content (scores, odds, leaders): the committed object is the evidence and a reader judges it.
 //
-// Usage:  node scripts/check-gio-live.mjs <file.json> --event <espn event id>
-//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each of fourteen broken ones must fail, by name; six legitimate variants pass; four non-objects fail)
+// Usage:  node scripts/check-gio-live.mjs <file.json> --event <espn event id> [--require-groups]
+//         node scripts/check-gio-live.mjs --self-test   (a good object passes; each broken one must fail, by name, the rules of 1 to 6 and of 7; legitimate variants pass; four non-objects fail)
 import { readFileSync } from 'node:fs'
 import { isMain } from './checks.mjs'
 
 const CONTEXT_STATES = ['ok', 'not_archived', 'unavailable']
 const SUMMARY_STATES = ['ok', 'unavailable']
+// The relay's enumerations (field-relay-nba CONTRACTS.md, the GIO section; src/gio-identity.js for the ESPN statuses, src/gio-v1.js for the rest).
+const ADAPTER_STATES = ['ok', 'unavailable']
+const GROUP_STATES = ['ok', 'unavailable', 'not_applicable', 'not_attempted']
+const IDENTITY_ESPN = ['slate', 'archive_twin', 'not_attempted', 'none', 'ambiguous', 'start_mismatch', 'lookup_failed']
+const IDENTITY_BSD = ['archive_stored', 'none', 'lookup_failed', 'not_attempted', 'not_applicable']
+export const GROUP_NAMES = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief']
+// A group's source names where the value came from; the one that is an upstream with its own state in provenance.sources must have answered.
+const SOURCE_STATE = { espn_summary: s => s.summary, nhl_native: s => s.nhl, bsd: s => s.bsd }
+const idOrNull = v => v === null || typeof v === 'string'
 
-export function checkGio(gio, eventId) {
+export function checkGio(gio, eventId, { requireGroups = false } = {}) {
   const fails = []
   if (!gio || typeof gio !== 'object') return ['not an object']
   if (gio.schema !== 'field.gio.v1') fails.push(`schema is ${JSON.stringify(gio.schema)}, not "field.gio.v1"`)
@@ -42,7 +58,72 @@ export function checkGio(gio, eventId) {
   else if (ctx.briefType === undefined) fails.push('context.briefType is missing')
   else if (ctx.briefType !== null && typeof ctx.briefType !== 'string') fails.push(`context.briefType is ${JSON.stringify(ctx.briefType)}, not a string or null`)
   else if (ctx.briefType !== null && (typeof ctx.brief !== 'string' || ctx.brief === '')) fails.push('context.briefType is set but context.brief is not a text: a type with no text')
+  checkIdentity(gio, fails, requireGroups)
+  checkSources(gio, fails)
+  checkGroups(gio, fails, requireGroups)
   return fails
+}
+
+function checkIdentity(gio, fails, require) {
+  const id = gio.identity
+  if (id === undefined) { if (require) fails.push('identity is missing'); return }
+  if (!id || typeof id !== 'object') { fails.push('identity is not an object'); return }
+  if (!IDENTITY_ESPN.includes(id.espn)) fails.push(`identity.espn is ${JSON.stringify(id.espn)}, not one of ${IDENTITY_ESPN.join(' | ')}`)
+  if (!IDENTITY_BSD.includes(id.bsd)) fails.push(`identity.bsd is ${JSON.stringify(id.bsd)}, not one of ${IDENTITY_BSD.join(' | ')}`)
+  const p = id.providerIds
+  if (!p || typeof p !== 'object') { fails.push('identity.providerIds is missing'); return }
+  for (const k of ['espn', 'nhle', 'bsd']) if (!idOrNull(p[k])) fails.push(`identity.providerIds.${k} is ${JSON.stringify(p[k])}, not a string or null`)
+  if ((gio.espnEventId ?? null) !== (p.espn ?? null)) fails.push(`espnEventId ${JSON.stringify(gio.espnEventId)} is not identity.providerIds.espn ${JSON.stringify(p.espn)}`)
+  if (['slate', 'archive_twin'].includes(id.espn) && !(typeof p.espn === 'string' && p.espn)) fails.push(`identity.espn is ${id.espn} but identity.providerIds.espn is ${JSON.stringify(p.espn)}, not an event id`)
+  if (!['slate', 'archive_twin'].includes(id.espn) && p.espn) fails.push(`identity.espn is ${id.espn} but identity.providerIds.espn is ${JSON.stringify(p.espn)}`)
+  if ((id.bsd === 'archive_stored') !== /^\d+$/.test(String(p.bsd ?? ''))) fails.push(`identity.bsd is ${id.bsd} and identity.providerIds.bsd is ${JSON.stringify(p.bsd)}: a stored id and an id must go together`)
+}
+
+function checkSources(gio, fails) {
+  const src = gio.provenance?.sources
+  if (!src) return
+  for (const k of ['nhl', 'bsd']) if (k in src && !ADAPTER_STATES.includes(src[k])) fails.push(`provenance.sources.${k} is ${JSON.stringify(src[k])}, not ok | unavailable`)
+}
+
+// What each group's `ok` means about the value beside it. A group that is not ok must leave that value absent (null, or an empty list), and an ok group must have it.
+const HAS = {
+  venue: g => Boolean(g.venue?.name),
+  broadcast: g => Array.isArray(g.broadcast?.streams) && g.broadcast.streams.length > 0,
+  // an empty list is no value: the relay's slate gives [] for a game not started (read live 2026-12-16, an NBA and a CBB pre game), beside a not_applicable group
+  linescores: g => [g.competitors?.away?.linescores, g.competitors?.home?.linescores].some(l => Array.isArray(l) && l.length > 0),
+  leaders: g => Array.isArray(g.leaders) && g.leaders.length > 0,
+  market: g => g.market != null,
+  injuries: g => g.context?.injuriesCount != null,
+  series: g => typeof g.context?.seasonSeriesSummary === 'string' && g.context.seasonSeriesSummary !== '',
+  brief: g => typeof g.context?.brief === 'string' && g.context.brief !== '',
+}
+
+function checkGroups(gio, fails, require) {
+  const groups = gio.provenance?.groups
+  if (groups === undefined) { if (require) fails.push('provenance.groups is missing'); return }
+  if (!groups || typeof groups !== 'object') { fails.push('provenance.groups is not an object'); return }
+  const src = gio.provenance?.sources ?? {}
+  for (const name of GROUP_NAMES) {
+    const g = groups[name]
+    if (!g || typeof g !== 'object') { fails.push(`provenance.groups.${name} is missing`); continue }
+    if (!GROUP_STATES.includes(g.state)) { fails.push(`provenance.groups.${name}.state is ${JSON.stringify(g.state)}, not one of ${GROUP_STATES.join(' | ')}`); continue }
+    if (g.state === 'ok' && !(typeof g.source === 'string' && g.source)) fails.push(`provenance.groups.${name} is ok and names no source`)
+    if (g.state !== 'ok' && g.source !== null) fails.push(`provenance.groups.${name} is ${g.state} and names a source (${JSON.stringify(g.source)})`)
+    if (name === 'identity') {
+      if (g.state !== 'ok' && !(typeof g.reason === 'string' && g.reason)) fails.push(`provenance.groups.identity is ${g.state} and gives no reason`)
+      continue
+    }
+    if (HAS[name]) {
+      const has = HAS[name](gio)
+      if (g.state === 'ok' && !has) fails.push(`provenance.groups.${name} is ok and there is no ${name} value beside it`)
+      if (g.state !== 'ok' && has) fails.push(`provenance.groups.${name} is ${g.state} and there is a ${name} value beside it`)
+    }
+    // a value zero is a value: injuries that no source sent are null, never {away: 0, home: 0}
+    if (name === 'injuries' && g.state !== 'ok' && gio.context?.injuriesCount != null) fails.push(`provenance.groups.injuries is ${g.state} but context.injuriesCount is ${JSON.stringify(gio.context.injuriesCount)}, not null`)
+    const upstream = SOURCE_STATE[g.source]
+    if (g.state === 'ok' && upstream && upstream(src) !== 'ok') fails.push(`provenance.groups.${name} is sourced from ${g.source} and provenance.sources says that source is ${JSON.stringify(upstream(src))}`)
+    if (g.state === 'ok' && g.source === 'archive' && src.context === 'unavailable') fails.push(`provenance.groups.${name} is sourced from the archive and provenance.sources.context is unavailable`)
+  }
 }
 
 function selfTest() {
@@ -97,7 +178,110 @@ function selfTest() {
       process.exit(1)
     }
   }
-  console.log(`check-gio-live self-test PASS (1 good object accepted, ${cases.length} of ${cases.length} broken objects rejected by name, ${accepted.length} legitimate variants accepted, 4 non-objects rejected)`)
+  // Rule 7: the identity block, the adapters' sources and the nine field groups. The object is an NHL game whose ESPN twin was found in the archive (every group ok), written out
+  // by hand, so that each case below changes ONE thing and the checker must name it. Before 2026-12-16 `checkGio` did not look at any of this: an object with four defects in these
+  // fields passed (probed 2026-12-16 with the relay's own object for an NHL game).
+  const goodNew = () => ({
+    schema: 'field.gio.v1',
+    espnEventId: '401892930',
+    identity: { espn: 'archive_twin', bsd: 'not_applicable', providerIds: { espn: '401892930', nhle: '2026020535', bsd: null } },
+    competitors: { away: { name: 'San Jose Sharks', linescores: [1, 0, 1] }, home: { name: 'Montréal Canadiens', linescores: [2, 1, 2] } },
+    venue: { name: 'Bell Centre', city: 'Montréal' },
+    broadcast: { streams: [{ label: 'NBCSCA' }] },
+    leaders: [{ category: 'first star' }],
+    market: { provider: 'DraftKings' },
+    context: { brief: 'Montréal closed it out.', briefType: 'game_recap', injuriesCount: { away: 1, home: 0 }, seasonSeriesSummary: 'SJS leads series 2-0' },
+    provenance: {
+      sources: { slate: 'ok', context: 'ok', summary: 'ok', nhl: 'ok' },
+      groups: {
+        identity: { state: 'ok', source: 'archive_twin' },
+        venue: { state: 'ok', source: 'espn_summary', citySource: 'espn_summary' },
+        broadcast: { state: 'ok', source: 'nhl_native', territory: 'US' },
+        linescores: { state: 'ok', source: 'nhl_native' },
+        leaders: { state: 'ok', source: 'espn_summary' },
+        market: { state: 'ok', source: 'espn_summary' },
+        injuries: { state: 'ok', source: 'espn_summary' },
+        series: { state: 'ok', source: 'espn_summary' },
+        brief: { state: 'ok', source: 'archive' },
+      },
+    },
+  })
+  const notOk = (g, name, over = {}) => { g.provenance.groups[name] = { state: 'unavailable', source: null, ...over } }
+  const casesNew = [
+    // The needle names the ENUMERATION rule ("not one of ..."): `identity.espn is` alone also matches the rule for an id carried beside a status that found none, and the case then passed with the enumeration rule deleted (mutation gio-check-identity-espn-unchecked survived).
+    ['identity.espn outside the enumeration', g => { g.identity.espn = 'wat' }, 'not one of slate | archive_twin'],
+    ['identity.bsd outside the enumeration', g => { g.identity.bsd = 'wat' }, 'not one of archive_stored'],
+    ['no providerIds', g => { delete g.identity.providerIds }, 'identity.providerIds is missing'],
+    ['a providerId that is a number', g => { g.identity.providerIds.nhle = 2026020535 }, 'identity.providerIds.nhle is'],
+    ['espnEventId is not the ESPN provider id', g => { g.espnEventId = '1' }, 'is not identity.providerIds.espn'],
+    ['an ESPN id obtained and none carried', g => { g.identity.providerIds.espn = null; g.espnEventId = null }, 'not an event id'],
+    ['no ESPN id obtained and one carried', g => { g.identity.espn = 'none' }, 'identity.providerIds.espn'],
+    ['a stored BSD id and none carried', g => { g.identity.bsd = 'archive_stored' }, 'a stored id and an id must go together'],
+    ['a BSD id carried and none stored', g => { g.identity.providerIds.bsd = '642951' }, 'a stored id and an id must go together'],
+    ['sources.nhl outside the enumeration', g => { g.provenance.sources.nhl = 'maybe' }, 'provenance.sources.nhl'],
+    ['sources.bsd outside the enumeration', g => { g.provenance.sources.bsd = 'ok2' }, 'provenance.sources.bsd'],
+    ['provenance.groups that is not an object', g => { g.provenance.groups = 'x' }, 'provenance.groups is not an object'],
+    ['a group missing', g => { delete g.provenance.groups.market }, 'provenance.groups.market is missing'],
+    ['a group state outside the enumeration', g => { g.provenance.groups.venue.state = 'maybe' }, 'provenance.groups.venue.state'],
+    ['an ok group that names no source', g => { g.provenance.groups.venue.source = null }, 'is ok and names no source'],
+    ['a group that is not ok and names a source', g => { notOk(g, 'series', { source: 'nhl_native' }); g.context.seasonSeriesSummary = null }, 'is unavailable and names a source'],
+    ['an identity group that is not ok and gives no reason', g => { g.provenance.groups.identity = { state: 'unavailable', source: null }; g.identity.espn = 'none'; g.identity.providerIds.espn = null; g.espnEventId = null }, 'gives no reason'],
+    ['a venue group ok with no venue name', g => { g.venue.name = null }, 'provenance.groups.venue is ok and there is no venue value'],
+    ['a market group unavailable with a market beside it', g => { notOk(g, 'market') }, 'provenance.groups.market is unavailable and there is a market value'],
+    ['injuries unavailable and a zero served for them', g => { notOk(g, 'injuries'); g.context.injuriesCount = { away: 0, home: 0 } }, 'not null'],
+    ['a linescores group not_applicable with period scores beside it', g => { g.provenance.groups.linescores = { state: 'not_applicable', source: null } }, 'provenance.groups.linescores is not_applicable and there is a linescores value'],
+    ['a linescores group ok with only empty lists', g => { g.competitors.away.linescores = []; g.competitors.home.linescores = [] }, 'provenance.groups.linescores is ok and there is no linescores value'],
+    ['a leaders group ok with no leaders', g => { g.leaders = [] }, 'provenance.groups.leaders is ok and there is no leaders value'],
+    ['a brief group ok with no brief', g => { g.context.brief = null; g.context.briefType = null }, 'provenance.groups.brief is ok and there is no brief value'],
+    ['a group sourced from the NHL while sources.nhl says unavailable', g => { g.provenance.sources.nhl = 'unavailable' }, 'sourced from nhl_native and provenance.sources says'],
+    ['a group sourced from ESPN while sources.summary says unavailable', g => { g.provenance.sources.summary = 'unavailable' }, 'sourced from espn_summary and provenance.sources says'],
+    ['a group sourced from BSD with no sources.bsd', g => { g.provenance.groups.venue = { state: 'ok', source: 'bsd', citySource: 'bsd' } }, 'sourced from bsd and provenance.sources says'],
+    ['a group sourced from the archive while sources.context says unavailable', g => { g.provenance.sources.context = 'unavailable' }, 'sourced from the archive'],
+  ]
+  const acceptedNew = [
+    ['the good NHL object', g => g, undefined],
+    ['no ESPN id found: identity none, the identity group unavailable with its reason, NHL documents carrying the venue and streams', g => {
+      g.identity = { espn: 'none', bsd: 'not_applicable', providerIds: { espn: null, nhle: '2026020535', bsd: null } }; g.espnEventId = null
+      g.provenance.groups.identity = { state: 'unavailable', source: null, reason: 'none' }
+      g.provenance.sources.summary = 'unavailable'
+      g.provenance.groups.venue = { state: 'ok', source: 'nhl_native', citySource: 'nhl_native' }
+      for (const k of ['leaders', 'series']) g.provenance.groups[k].source = 'nhl_native'
+      notOk(g, 'market', { state: 'not_attempted' }); g.market = null
+      notOk(g, 'injuries', { state: 'not_attempted' }); g.context.injuriesCount = null
+    }, undefined],
+    ['a BSD refusal: sources.bsd unavailable and the venue group carrying the reason', g => {
+      g.provenance.sources.bsd = 'unavailable'; g.provenance.groups.venue.bsd = 'kickoff_mismatch'; g.identity.bsd = 'archive_stored'; g.identity.providerIds.bsd = '642951'
+    }, undefined],
+    ['a venue conflict recorded beside an ok venue', g => { g.provenance.groups.venue.conflict = { espn_summary: 'A', nhl_native: 'B' } }, undefined],
+    ['a game not started: the period scores are not_applicable and absent', g => {
+      g.provenance.groups.linescores = { state: 'not_applicable', source: null }; g.competitors.away.linescores = null; g.competitors.home.linescores = null
+    }, undefined],
+    ['a game not started as the relay serves it: the period scores are not_applicable and empty lists (an NBA pre game, read live 2026-12-16)', g => {
+      g.provenance.groups.linescores = { state: 'not_applicable', source: null }; g.competitors.away.linescores = []; g.competitors.home.linescores = []
+    }, undefined],
+    ['a brief found under no archive row: sources.context not_archived and the brief group still ok from the archive', g => { g.provenance.sources.context = 'not_archived' }, undefined],
+  ]
+  for (const [name, mutate, asked] of acceptedNew) {
+    const g = goodNew(); mutate(g)
+    const r = checkGio(g, asked, { requireGroups: true })
+    if (r.length) { console.error(`check-gio-live self-test FAIL: "${name}" was rejected (${r.join('; ')})`); process.exit(1) }
+  }
+  for (const [name, mutate, needle] of casesNew) {
+    const g = goodNew(); mutate(g)
+    const r = checkGio(g, '401892930')
+    if (!r.some(m => m.includes(needle))) {
+      console.error(`check-gio-live self-test FAIL: "${name}" was not caught by name (got: ${r.join('; ') || 'nothing'})`)
+      process.exit(1)
+    }
+  }
+  // An object from before the relay served these fields has none of them, and is accepted unless the producer is known to be current.
+  const before = good()
+  if (checkGio(before, '401910098').length) { console.error('check-gio-live self-test FAIL: an object with no identity and no groups was rejected by default'); process.exit(1) }
+  const required = checkGio(before, '401910098', { requireGroups: true })
+  for (const [name, needle] of [['identity', 'identity is missing'], ['provenance.groups', 'provenance.groups is missing']]) {
+    if (!required.some(m => m.includes(needle))) { console.error(`check-gio-live self-test FAIL: with requireGroups, a missing ${name} was not caught by name (got: ${required.join('; ') || 'nothing'})`); process.exit(1) }
+  }
+  console.log(`check-gio-live self-test PASS (1 good object accepted, ${cases.length} of ${cases.length} broken objects rejected by name, ${accepted.length} legitimate variants accepted, 4 non-objects rejected; identity, adapter sources and field groups: ${casesNew.length} of ${casesNew.length} defects named, ${acceptedNew.length} legitimate objects accepted, old objects accepted by default and refused with requireGroups)`)
 }
 
 // Importing this file (for checkGio) must not run the command line: scripts/import-purity-check.mjs imports every exporting module, and failed this file's first version (exit 2 on import).
@@ -111,7 +295,7 @@ if (isMain(import.meta.url)) {
     if (!file) { console.error('usage: check-gio-live.mjs <file.json> --event <id> | --self-test'); process.exit(2) }
     let gio
     try { gio = JSON.parse(readFileSync(file, 'utf8')) } catch (e) { console.error(`check-gio-live: ${file} is not JSON (${e.message})`); process.exit(1) }
-    const fails = checkGio(gio, eventId)
+    const fails = checkGio(gio, eventId, { requireGroups: args.includes('--require-groups') })
     if (fails.length) { for (const f of fails) console.error(`FAIL: ${f}`); console.error(`check-gio-live: ${fails.length} failing`); process.exit(1) }
     console.log(`check-gio-live PASS: ${file} is field.gio.v1 for event ${eventId ?? '(any)'}; sources ${JSON.stringify(gio.provenance.sources)}`)
   }

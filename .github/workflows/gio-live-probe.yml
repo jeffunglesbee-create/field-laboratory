@@ -51,7 +51,7 @@ jobs:
           node scripts/gio-lib.mjs --live --date "${GIO_DATE}" --event "${GIO_EVENT}" > "${base}.json" 2>> "${base}.txt" || rc=$?
           echo "live exit: ${rc}" >> "${base}.txt"
           if [ "${rc}" -eq 0 ]; then
-            node scripts/check-gio-live.mjs "${base}.json" --event "${GIO_EVENT}" >> "${base}.txt" 2>&1 || rc=$?
+            node scripts/check-gio-live.mjs "${base}.json" --event "${GIO_EVENT}" --require-groups >> "${base}.txt" 2>&1 || rc=$?
           fi
           cat "${base}.txt"
           cat "${base}.txt" >> "$GITHUB_STEP_SUMMARY"

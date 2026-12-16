@@ -1,0 +1,58 @@
+# Is this repository's second assembler (scripts/gio-lib.mjs) level with the relay's (field-relay-nba src/gio-v1.js)? Phase 4 of the "GIO Source Resilience and Sport-Independent
+# Game Identity" handoff of 2026-12-15 (docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, section 5).
+#
+# scripts/check-gio-parity.mjs runs BOTH assemblers on the same inputs (the relay's own committed captures, read through the relay's own extractors) and fails on any difference in
+# the object they return. Nothing is fetched: both are pure, so this needs no secret and spends no upstream credit. It reads a checkout of the relay (a public repository).
+#
+# Three questions, in order: the checker's own engine (self-test), the parity over the real captures, and whether the parity can fail (every mutation of gio-lib.mjs, and of a COPY of
+# the relay's gio-v1.js, must turn it red). It runs when the assembler, the checker or this file change, and on request. The day the RELAY changes and this repository does not is
+# asked by drift-sentinel.yml, whose daily run already holds a checkout of the relay; a path filter on this repository cannot see the relay move.
+name: gio-parity
+
+on:
+  push:
+    paths:
+      - 'scripts/gio-lib.mjs'
+      - 'scripts/check-gio-parity.mjs'
+      - 'scripts/check-gio-live.mjs'
+      - '.github/workflows/gio-parity.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/field-relay-nba
+          path: .relay-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The checker's engine can fail (self-test)
+        run: node scripts/check-gio-parity.mjs --self-test
+
+      - name: The assembler's own self-test and the shape checker's
+        run: |
+          node scripts/gio-lib.mjs --self-test
+          node scripts/check-gio-live.mjs --self-test
+
+      - name: The two assemblers agree over the relay's captures
+        run: |
+          set -o pipefail
+          node scripts/check-gio-parity.mjs --relay-src .relay-src | tee gio-parity.txt
+          cat gio-parity.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The parity goes red when either assembler changes (mutations)
+        run: |
+          set -o pipefail
+          node scripts/check-gio-parity.mjs --mutate --relay-src .relay-src | tee gio-parity-mutate.txt
+          tail -1 gio-parity-mutate.txt >> "$GITHUB_STEP_SUMMARY"

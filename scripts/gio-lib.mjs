@@ -2,6 +2,15 @@
 /**
  * gio-lib.mjs — Canonical Game Intelligence Object (field.gio.v1) assembler.
  * LAB-FIRST-A: pure factual/statistical assembly + provenance tracking (ADR-002 / Rule F compliant).
+ *
+ * LEVEL WITH THE RELAY (2026-12-16, source-resilience Phase 4). assembleGio below mirrors field-relay-nba `src/gio-v1.js` assembleGioV1: the same identity block, the same
+ * field-group provenance (`provenance.groups`: ok | unavailable | not_applicable | not_attempted), the same `sources.nhl` and `sources.bsd` (present only for a game that
+ * adapter was asked about), the same rank of sources for venue, city, streams, period scores, leaders and the season series (ESPN's summary first, the slate, the NHL's own
+ * documents, the archive, BSD last; a source with nothing never replaces one that has). What it does NOT mirror is how an input is FETCHED: the NHL adapter (`src/gio-nhl.js`),
+ * the BSD adapter (`src/gio-bsd.js`) and the archive twin lookup (`src/gio-identity.js`) need hosts and a database this repository does not reach, so `assembleGio` takes their
+ * ANSWERS as inputs (`nativeNhl`, `bsdVenue`, `identity`), in the shape the relay's own adapters return, and `fetchAndAssembleGio` (which reads three public relay routes)
+ * passes none of them. The mirror is held level by `scripts/check-gio-parity.mjs`, which runs this function and the relay's on the same real captures and fails on any
+ * difference; this file's own self-test pins the same behaviour without the relay (the mutation table, `gio-*` entries).
  */
 
 import assert from 'node:assert/strict';
@@ -15,6 +24,18 @@ export function isOtaNetwork(label) {
   const up = String(label || '').toUpperCase().trim();
   return OTA_NETWORKS.some(n => new RegExp(`(^|[^A-Z0-9])${n}([^A-Z0-9]|$)`).test(up));
 }
+
+// A value counts as present when it is not null, undefined, an empty string or an empty list (the relay's rule, src/gio-v1.js). firstPresent walks the sources in the order given,
+// the preferred source first, and returns the first present value with the NAME of the source it came from: a source that has nothing never replaces one that has.
+const present = v => v !== null && v !== undefined && v !== '' && !(Array.isArray(v) && v.length === 0);
+function firstPresent(candidates) {
+  for (const [source, value] of candidates) if (present(value)) return { value, source };
+  return { value: null, source: null };
+}
+// Two venue names are the same when they fold to the same letters and digits (the relay's `fold`, src/gio-identity.js: accents, case and punctuation do not make a difference).
+const fold = s => String(s ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]/g, '');
+// The territory the NHL's own broadcast list is for, named in the group (relay src/gio-nhl.js NHL_NATIVE_TERRITORY).
+const NHL_NATIVE_TERRITORY = 'US';
 
 export function mlToProb(ml) {
   const n = Number(ml);
@@ -83,12 +104,24 @@ export function assembleGio({
   contextOk = contextResp !== null,
   summaryOk = summaryResp !== null,
   assembledAt = new Date().toISOString(),
+  // The inputs the relay's assembler has beyond these (field-relay-nba src/gio-v1.js), with the relay's defaults.
+  // nativeNhl: the NHL adapter's answer (relay src/gio-nhl.js extractNhlNative), null when it was not asked. identity: how the ESPN event id (and the BSD id) was obtained, the
+  // relay route's `{ espn, espnEventId, nhleGameId, bsd, bsdEventId }`. summaryAttempted / briefAttempted: whether ESPN's summary / the archive's briefs were asked at all, which is what
+  // separates `unavailable` from `not_attempted` in provenance.groups. bsdVenue: the BSD adapter's answer (relay src/gio-bsd.js fetchBsdVenue), null when BSD was not asked.
+  nativeNhl = null,
+  identity = null,
+  summaryAttempted = summaryResp !== null,
+  briefAttempted = contextResp !== null,
+  bsdVenue = null,
 }) {
   const g = slateGame || {};
+  const nat = nativeNhl;
+  const ident = identity || { espn: g.espnEventId ? 'slate' : 'not_attempted', espnEventId: g.espnEventId || null, nhleGameId: g.nhleGameId != null ? String(g.nhleGameId) : null, bsd: 'not_attempted', bsdEventId: null };
   const ctxGame = contextResp?.game || null;
   const venueInfo = summaryResp?.gameInfo?.venue || null;
   const pc = Array.isArray(summaryResp?.pickcenter) ? summaryResp.pickcenter[0] : null;
-  const streams = Array.isArray(g.streams) ? g.streams : [];
+  const streamPick = firstPresent([['slate', Array.isArray(g.streams) ? g.streams : null], ['nhl_native', nat?.streams]]);
+  const streams = streamPick.value ?? [];
   const awayId = ctxGame?.away_team_id ?? pc?.awayTeamOdds?.teamId ?? null;
   const homeId = ctxGame?.home_team_id ?? pc?.homeTeamOdds?.teamId ?? null;
 
@@ -102,9 +135,47 @@ export function assembleGio({
   const brief = storedBrief?.brief_text ? storedBrief.brief_text : null;
   const briefType = brief ? (storedBrief.brief_type || null) : null;
 
-  const seasonSeriesSummary = Array.isArray(summaryResp?.seasonseries) && summaryResp.seasonseries[0]?.summary
-    ? summaryResp.seasonseries[0].summary
-    : null;
+  const seriesPick = firstPresent([
+    ['espn_summary', Array.isArray(summaryResp?.seasonseries) ? summaryResp.seasonseries[0]?.summary : null],
+    ['nhl_native', nat?.seasonSeriesSummary],
+  ]);
+  const seasonSeriesSummary = seriesPick.value;
+
+  // Field-group provenance, one record per group: `state` and the `source` of the value (the relay's words, src/gio-v1.js).
+  //   ok             a value is present; `source` names where it came from (espn_summary, nhl_native, slate, archive, bsd)
+  //   unavailable    no value, and a source that could carry it was asked (or is the slate) and did not supply it
+  //   not_applicable no value, and the game's state means none can exist (a game that has not started has no period scores)
+  //   not_attempted  no value, and the source that could carry it was not asked (ESPN's summary needs an ESPN id; the archive needs an id to look up)
+  // Every number in the object is a number a source sent: an absent one is null here and `unavailable` there, never 0.
+  const asked = summaryAttempted || nat !== null;
+  const venueName = firstPresent([['espn_summary', venueInfo?.fullName], ['slate', g.venue], ['nhl_native', nat?.venue?.name], ['archive', ctxGame?.venue], ['bsd', bsdVenue?.venue?.name]]);
+  const venueCity = firstPresent([['espn_summary', venueInfo?.address?.city], ['nhl_native', nat?.venue?.city], ['bsd', bsdVenue?.venue?.city]]);
+  const nameConflict = present(venueInfo?.fullName) && present(nat?.venue?.name) && fold(venueInfo.fullName) !== fold(nat.venue.name)
+    ? { espn_summary: venueInfo.fullName, nhl_native: nat.venue.name } : null;
+  // BSD ranks last, so when it was asked and named the venue differently from the source that won, the GIO keeps the winner's name and records what BSD said (never a silent overwrite).
+  const bsdName = bsdVenue?.venue?.name;
+  const bsdConflict = present(bsdName) && present(venueName.value) && venueName.source !== 'bsd' && fold(venueName.value) !== fold(bsdName)
+    ? { [venueName.source]: venueName.value, bsd: bsdName } : null;
+  const leadersPick = firstPresent([['espn_summary', extractLeaders(summaryResp)], ['nhl_native', nat?.leaders]]);
+  const injuriesCount = extractInjuriesCount(summaryResp, awayId, homeId);
+  const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;
+  const linescoresHome = g.linescores?.home || nat?.linescores?.home || null;
+  const groups = {
+    identity: ['slate', 'archive_twin'].includes(ident.espn)
+      ? { state: 'ok', source: ident.espn }
+      : { state: ident.espn === 'not_attempted' ? 'not_attempted' : 'unavailable', source: null, reason: ident.espn },
+    venue: { state: venueName.value ? 'ok' : 'unavailable', source: venueName.source, citySource: venueCity.source, ...(nameConflict || bsdConflict ? { conflict: nameConflict || bsdConflict } : {}), ...(bsdVenue && !bsdVenue.venue ? { bsd: bsdVenue.reason || 'unavailable' } : {}) },
+    broadcast: { state: streamPick.value ? 'ok' : 'unavailable', source: streamPick.source, ...(streamPick.source === 'nhl_native' ? { territory: NHL_NATIVE_TERRITORY } : {}) },
+    linescores: {
+      state: g.state === 'pre' ? 'not_applicable' : (linescoresAway || linescoresHome ? 'ok' : 'unavailable'),
+      source: g.state === 'pre' ? null : (g.linescores?.away || g.linescores?.home ? 'slate' : (linescoresAway || linescoresHome ? 'nhl_native' : null)),
+    },
+    leaders: { state: leadersPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: leadersPick.source },
+    market: { state: pc ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted'), source: pc ? 'espn_summary' : null },
+    injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted'), source: injuriesCount !== null ? 'espn_summary' : null },
+    series: { state: seriesPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: seriesPick.source },
+    brief: { state: brief ? 'ok' : (briefAttempted ? 'unavailable' : 'not_attempted'), source: brief ? 'archive' : null },
+  };
 
   const contextSource = !contextOk
     ? 'unavailable'
@@ -114,14 +185,17 @@ export function assembleGio({
     schema: 'field.gio.v1',
     id: g.id || (g.espnEventId ? `espn:${g.espnEventId}` : null),
     archiveId: ctxGame?.id || null,
-    espnEventId: g.espnEventId || null,
+    espnEventId: ident.espnEventId,
+    // How the ESPN id was obtained, and every provider id the game is known by (crosswalk metadata: none of them is the GIO's identity, `id` is).
+    // identity.bsd: how the BSD id was obtained (archive_stored, none, lookup_failed, not_attempted) or not_applicable for a sport BSD does not cover.
+    identity: { espn: ident.espn, bsd: ident.bsd ?? 'not_attempted', providerIds: { espn: ident.espnEventId, nhle: ident.nhleGameId, bsd: ident.bsdEventId ?? null } },
     sport: g.sport || null,
     league: g.league || null,
     state: g.state || null,
     start: g.start || ctxGame?.start_time || null,
     venue: {
-      name: venueInfo?.fullName || g.venue || ctxGame?.venue || null,
-      city: venueInfo?.address?.city || null,
+      name: venueName.value,
+      city: venueCity.value,
       state: venueInfo?.address?.state || null,
       // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15); a venue with no `grass` key says nothing: null, not false.
       indoor: typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null,
@@ -135,13 +209,13 @@ export function assembleGio({
         name: g.away?.name || ctxGame?.away || null,
         abbr: g.away?.abbr || null,
         score: g.away?.score ?? ctxGame?.away_score ?? null,
-        linescores: g.linescores?.away || null,
+        linescores: linescoresAway,
       },
       home: {
         name: g.home?.name || ctxGame?.home || null,
         abbr: g.home?.abbr || null,
         score: g.home?.score ?? ctxGame?.home_score ?? null,
-        linescores: g.linescores?.home || null,
+        linescores: linescoresHome,
       },
     },
     market: pc ? {
@@ -154,11 +228,11 @@ export function assembleGio({
       },
       impliedWinProb: computeImpliedWinProb(pc),
     } : null,
-    leaders: extractLeaders(summaryResp),
+    leaders: leadersPick.value ?? [],
     context: {
       brief,
       briefType,
-      injuriesCount: extractInjuriesCount(summaryResp, awayId, homeId),
+      injuriesCount,
       seasonSeriesSummary,
     },
     provenance: {
@@ -167,7 +241,12 @@ export function assembleGio({
         slate: slateOk ? 'ok' : 'unavailable',
         context: contextSource,
         summary: summaryOk ? 'ok' : 'unavailable',
+        // Present only for a game the NHL adapter was asked about.
+        ...(nat ? { nhl: nat.landingOk || nat.rightRailOk ? 'ok' : 'unavailable' } : {}),
+        // Present only for a game BSD was asked about.
+        ...(bsdVenue ? { bsd: bsdVenue.venue ? 'ok' : 'unavailable' } : {}),
       },
+      groups,
     },
   };
 }
@@ -202,7 +281,10 @@ export async function fetchAndAssembleGio({
   const contextResp = contextOk ? await ctxRes.json() : null;
   const summaryResp = summaryOk ? await sumRes.json() : null;
 
-  return assembleGio({ slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk });
+  // This function asks /context/game for every game and asks the summary only for a game with an ESPN id, so those two are what was ATTEMPTED whether or not they answered
+  // (the group of a source that was asked and did not answer is `unavailable`, of one that was not asked `not_attempted`). It does not reach the NHL's documents, BSD or the
+  // archive's twin lookup (no public relay route serves them), so `identity` is the default: the slate's own ESPN id or not_attempted, and BSD not_attempted.
+  return assembleGio({ slateGame, contextResp, summaryResp, slateOk, contextOk, summaryOk, summaryAttempted: Boolean(slateGame.espnEventId), briefAttempted: true });
 }
 
 // The self-test. Each scenario is named, and a failed assertion is reported under its scenario's name.
@@ -414,6 +496,122 @@ async function runSelfTest() {
     assert.deepEqual(gio.context.injuriesCount, { away: 1, home: 2 }, 'a third team counts toward neither');
   });
 
+  // Level with the relay (2026-12-16, source-resilience Phase 4). The expected values below are written by hand from the contract (field-relay-nba CONTRACTS.md, the GIO section), not read off
+  // this function's output; scripts/check-gio-parity.mjs is what asks the relay's own assembler the same questions over real captures.
+  const groupsOf = x => Object.fromEntries(Object.entries(x.provenance.groups).map(([k, v]) => [k, `${v.state}${v.source ? `:${v.source}` : ''}`]));
+  const nativeNhl = (over = {}) => ({
+    attempted: true, landingOk: true, rightRailOk: true,
+    venue: { name: 'SAP Center', city: 'San Jose' },
+    streams: [{ label: 'NBCSCA', market: 'Home', type: null }],
+    leaders: [{ category: 'first star', player: 'I. Stenberg', teamAbbr: 'SJS', displayValue: '1 G' }],
+    linescores: { away: [1, 0, 1], home: [2, 1, 2] },
+    seasonSeriesSummary: 'SJS leads series 2-0',
+    ...over,
+  });
+
+  scenario('identity: the default is the slate\'s own ESPN id or not_attempted, BSD not_attempted; a given identity is served as given, ids and all', () => {
+    const dflt = assembleGio({ slateGame: { id: 'espn:7', espnEventId: '7' } });
+    assert.deepEqual(dflt.identity, { espn: 'slate', bsd: 'not_attempted', providerIds: { espn: '7', nhle: null, bsd: null } });
+    assert.equal(dflt.espnEventId, '7');
+    const nhlSlate = { id: 'nhl:2026020531', nhleGameId: 2026020531, sport: 'nhl' };
+    const none = assembleGio({ slateGame: nhlSlate });
+    assert.deepEqual(none.identity, { espn: 'not_attempted', bsd: 'not_attempted', providerIds: { espn: null, nhle: '2026020531', bsd: null } }, 'the NHL id is a string, and there is no ESPN id');
+    assert.equal(none.espnEventId, null);
+    const twin = assembleGio({ slateGame: nhlSlate, identity: { espn: 'archive_twin', espnEventId: '401892926', nhleGameId: '2026020531', bsd: 'not_applicable', bsdEventId: null } });
+    assert.equal(twin.espnEventId, '401892926', 'the resolved ESPN id, not the slate\'s (which has none)');
+    assert.deepEqual(twin.identity, { espn: 'archive_twin', bsd: 'not_applicable', providerIds: { espn: '401892926', nhle: '2026020531', bsd: null } });
+    const soccer = assembleGio({ slateGame: { id: 'espn:1', espnEventId: '1' }, identity: { espn: 'slate', espnEventId: '1', nhleGameId: null, bsd: 'archive_stored', bsdEventId: '642951' } });
+    assert.deepEqual([soccer.identity.bsd, soccer.identity.providerIds.bsd], ['archive_stored', '642951']);
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, identity: { espn: 'none', espnEventId: null, nhleGameId: null } }).identity.bsd, 'not_attempted', 'an identity with no bsd key reads not_attempted');
+  });
+
+  scenario('groups, ESPN answered: each group says ok with its source; the identity group follows how the id was obtained', () => {
+    const x = assembleGio({
+      slateGame: { id: 'espn:1', espnEventId: '1', state: 'final', venue: 'Slate Arena', linescores: { away: [1], home: [2] }, streams: [{ label: 'ESPN' }] },
+      contextResp: { ok: true, resolved: true, game: { id: 'X', away_team_id: '2', home_team_id: '17' }, archive: { gameBriefs: [{ brief_type: 'game_brief', brief_text: 'Text.' }] } },
+      summaryResp: {
+        gameInfo: { venue: { fullName: 'Summary Arena', address: { city: 'Town' } } }, pickcenter: [{ awayTeamOdds: { moneyLine: -150, teamId: '2' }, homeTeamOdds: { moneyLine: 130, teamId: '17' } }],
+        leaders: [{ team: { abbreviation: 'A' }, leaders: [{ name: 'points', leaders: [{ athlete: { displayName: 'P' }, displayValue: '3' }] }] }], injuries: [], seasonseries: [{ summary: 'A leads 1-0' }],
+      },
+    });
+    assert.deepEqual(groupsOf(x), {
+      identity: 'ok:slate', venue: 'ok:espn_summary', broadcast: 'ok:slate', linescores: 'ok:slate', leaders: 'ok:espn_summary', market: 'ok:espn_summary', injuries: 'ok:espn_summary', series: 'ok:espn_summary', brief: 'ok:archive',
+    });
+    assert.equal(x.provenance.groups.venue.citySource, 'espn_summary');
+    assert.deepEqual(Object.keys(x.provenance.sources), ['slate', 'context', 'summary'], 'no nhl and no bsd key for a game neither adapter was asked about');
+    assert.equal(x.venue.name, 'Summary Arena', 'ESPN\'s summary is first for a venue name, the slate\'s second');
+    assert.equal(assembleGio({ slateGame: { id: 'g', nhleGameId: 1 }, identity: { espn: 'archive_twin', espnEventId: '9', nhleGameId: '1' } }).provenance.groups.identity.state, 'ok');
+    assert.equal(assembleGio({ slateGame: { id: 'g', nhleGameId: 1 }, identity: { espn: 'archive_twin', espnEventId: '9', nhleGameId: '1' } }).provenance.groups.identity.source, 'archive_twin');
+  });
+
+  scenario('groups, nothing asked and nothing found: not_attempted where no source was asked, unavailable where one was and gave nothing, not_applicable for the period scores of a game not started; never a zero', () => {
+    const bare = assembleGio({ slateGame: { id: 'g', state: 'final' } });
+    assert.deepEqual(groupsOf(bare), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'not_attempted', market: 'not_attempted', injuries: 'not_attempted', series: 'not_attempted', brief: 'not_attempted' });
+    assert.deepEqual(bare.provenance.groups.identity, { state: 'not_attempted', source: null, reason: 'not_attempted' });
+    const asked = assembleGio({ slateGame: { id: 'g', espnEventId: '1', state: 'final' }, contextResp: { ok: true, resolved: false, game: null, archive: { gameBriefs: [] } }, summaryResp: null, summaryOk: false, summaryAttempted: true, briefAttempted: true });
+    assert.deepEqual(groupsOf(asked), { identity: 'ok:slate', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'unavailable', injuries: 'unavailable', series: 'unavailable', brief: 'unavailable' });
+    assert.equal(asked.market, null); assert.equal(asked.context.injuriesCount, null); assert.deepEqual(asked.leaders, []);
+    const pre = assembleGio({ slateGame: { id: 'g', state: 'pre' } });
+    assert.deepEqual([pre.provenance.groups.linescores.state, pre.provenance.groups.linescores.source], ['not_applicable', null]);
+    for (const reason of ['none', 'ambiguous', 'start_mismatch', 'lookup_failed']) {
+      const g = assembleGio({ slateGame: { id: 'g' }, identity: { espn: reason, espnEventId: null, nhleGameId: '1' } }).provenance.groups.identity;
+      assert.deepEqual(g, { state: 'unavailable', source: null, reason }, `an ESPN id that was looked for and not found (${reason}) is unavailable, and says why`);
+    }
+  });
+
+  scenario('the NHL\'s own documents: venue, city, streams (with their territory), period scores, leaders and the season series fill what ESPN and the slate lack; sources.nhl says whether either document answered', () => {
+    const x = assembleGio({ slateGame: { id: 'nhl:1', nhleGameId: 1, sport: 'nhl', state: 'final' }, nativeNhl: nativeNhl() });
+    assert.deepEqual([x.venue.name, x.venue.city], ['SAP Center', 'San Jose']);
+    assert.deepEqual(x.broadcast.streams, [{ label: 'NBCSCA', market: 'Home', type: null }]);
+    assert.deepEqual(x.competitors.away.linescores, [1, 0, 1]); assert.deepEqual(x.competitors.home.linescores, [2, 1, 2]);
+    assert.equal(x.leaders[0].player, 'I. Stenberg'); assert.equal(x.context.seasonSeriesSummary, 'SJS leads series 2-0');
+    assert.deepEqual(groupsOf(x), { identity: 'not_attempted', venue: 'ok:nhl_native', broadcast: 'ok:nhl_native', linescores: 'ok:nhl_native', leaders: 'ok:nhl_native', market: 'not_attempted', injuries: 'not_attempted', series: 'ok:nhl_native', brief: 'not_attempted' });
+    assert.equal(x.provenance.groups.broadcast.territory, 'US', 'a list of the NHL\'s own says which territory it is for');
+    assert.equal(x.provenance.groups.venue.citySource, 'nhl_native');
+    assert.equal(x.provenance.sources.nhl, 'ok');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, nativeNhl: nativeNhl({ rightRailOk: false }) }).provenance.sources.nhl, 'ok', 'one document answering is enough');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, nativeNhl: nativeNhl({ landingOk: false }) }).provenance.sources.nhl, 'ok');
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, nativeNhl: nativeNhl({ landingOk: false, rightRailOk: false, venue: null, streams: [], leaders: [], linescores: null, seasonSeriesSummary: null }) }).provenance.sources.nhl, 'unavailable');
+    const down = assembleGio({ slateGame: { id: 'g', state: 'final' }, nativeNhl: nativeNhl({ landingOk: false, rightRailOk: false, venue: null, streams: [], leaders: [], linescores: null, seasonSeriesSummary: null }) });
+    assert.deepEqual(groupsOf(down), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'not_attempted', injuries: 'not_attempted', series: 'unavailable', brief: 'not_attempted' }, 'the adapter was asked, so leaders and series are unavailable, not not_attempted');
+    // a source that has nothing never replaces one that has: the slate's streams and period scores stand over the NHL's
+    const slateWins = assembleGio({ slateGame: { id: 'g', state: 'final', streams: [{ label: 'ESPN' }], linescores: { away: [9], home: [8] } }, nativeNhl: nativeNhl() });
+    assert.deepEqual(slateWins.broadcast.streams, [{ label: 'ESPN' }]); assert.deepEqual(slateWins.competitors.away.linescores, [9]);
+    assert.deepEqual([slateWins.provenance.groups.broadcast.source, slateWins.provenance.groups.linescores.source], ['slate', 'slate']);
+    assert.equal('territory' in slateWins.provenance.groups.broadcast, false, 'the territory is named only for the NHL\'s own list');
+  });
+
+  scenario('a venue named two ways: the preferred source\'s name is kept and the other is recorded as a conflict; case, accents and punctuation are not a difference', () => {
+    const espn = name => ({ gameInfo: { venue: { fullName: name, address: { city: 'Town' } } } });
+    const two = assembleGio({ slateGame: { id: 'g' }, summaryResp: espn('Rogers Place'), nativeNhl: nativeNhl({ venue: { name: 'Edmonton Arena', city: 'Edmonton' } }) });
+    assert.equal(two.venue.name, 'Rogers Place'); assert.equal(two.venue.city, 'Town');
+    assert.deepEqual(two.provenance.groups.venue.conflict, { espn_summary: 'Rogers Place', nhl_native: 'Edmonton Arena' });
+    const same = assembleGio({ slateGame: { id: 'g' }, summaryResp: espn('Bell Centre'), nativeNhl: nativeNhl({ venue: { name: 'BELL CÉNTRE.', city: 'Montréal' } }) });
+    assert.equal('conflict' in same.provenance.groups.venue, false);
+    const noConflictWhenOneIsMissing = assembleGio({ slateGame: { id: 'g' }, summaryResp: espn('Rogers Place'), nativeNhl: nativeNhl({ venue: { name: null, city: 'Edmonton' } }) });
+    assert.equal('conflict' in noConflictWhenOneIsMissing.provenance.groups.venue, false, 'a name that is absent is not a different name');
+  });
+
+  scenario('BSD ranks last: it names a venue or a city only when nothing before it does, a differing name is recorded not served, a refusal says why, and sources.bsd exists only when BSD was asked', () => {
+    const bsd = { venue: { name: 'Bsd Ground', city: 'Bsd Town' }, reason: null };
+    const fills = assembleGio({ slateGame: { id: 'g' }, bsdVenue: bsd });
+    assert.deepEqual([fills.venue.name, fills.venue.city], ['Bsd Ground', 'Bsd Town']);
+    assert.deepEqual([fills.provenance.groups.venue.source, fills.provenance.groups.venue.citySource], ['bsd', 'bsd']);
+    assert.equal(fills.provenance.sources.bsd, 'ok');
+    const cityOnly = assembleGio({ slateGame: { id: 'g', venue: 'Slate Ground' }, bsdVenue: bsd });
+    assert.deepEqual([cityOnly.venue.name, cityOnly.venue.city], ['Slate Ground', 'Bsd Town'], 'the slate names it, BSD gives the city');
+    assert.deepEqual(cityOnly.provenance.groups.venue.conflict, { slate: 'Slate Ground', bsd: 'Bsd Ground' }, 'and what BSD called it is recorded, never served');
+    const espnCity = assembleGio({ slateGame: { id: 'g' }, summaryResp: { gameInfo: { venue: { fullName: null, address: { city: 'Espn Town' } } } }, bsdVenue: bsd });
+    assert.deepEqual([espnCity.venue.name, espnCity.venue.city], ['Bsd Ground', 'Espn Town'], 'ESPN has the city: BSD\'s is not used');
+    const agrees = assembleGio({ slateGame: { id: 'g', venue: 'BSD GROUND' }, bsdVenue: bsd });
+    assert.equal('conflict' in agrees.provenance.groups.venue, false, 'the same name in another case is not a conflict');
+    const refused = assembleGio({ slateGame: { id: 'g' }, bsdVenue: { venue: null, reason: 'kickoff_mismatch', kickoff: null } });
+    assert.equal(refused.provenance.sources.bsd, 'unavailable'); assert.equal(refused.provenance.groups.venue.bsd, 'kickoff_mismatch'); assert.equal(refused.venue.name, null);
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, bsdVenue: { venue: null } }).provenance.groups.venue.bsd, 'unavailable', 'a refusal that names no reason is unavailable');
+    assert.equal('bsd' in assembleGio({ slateGame: { id: 'g' } }).provenance.sources, false);
+    assert.equal('bsd' in assembleGio({ slateGame: { id: 'g' }, bsdVenue: bsd }).provenance.groups.venue, false, 'the reason is for a refusal only');
+  });
+
   // fetchAndAssembleGio, against a stubbed fetch: the relay is not reachable from every sandbox, and what is asked of it is part of what this assembles.
   const slateOf = games => reply(200, { games });
   const g1 = { id: 'espn:1', espnEventId: '1', sport: 'nba', away: team('A', 'A', 1), home: team('B', 'B', 2) };
@@ -446,6 +644,16 @@ async function runSelfTest() {
       assert.equal(calls.some(u => u.includes('/espn-summary/')), false, calls.join(' '));
       assert.equal(gio.provenance.sources.summary, 'unavailable');
     });
+  });
+
+  scenario('fetchAndAssembleGio: a source it asked and that did not answer is unavailable in its group, and a source it did not ask is not_attempted', async () => {
+    const failed = await withFetch(route({ summary: () => reply(503, {}), context: () => reply(500, {}) }), () => fetchAndAssembleGio({ date: '2026-12-13', eventId: '1' }));
+    assert.deepEqual([failed.provenance.groups.market.state, failed.provenance.groups.leaders.state, failed.provenance.groups.brief.state], ['unavailable', 'unavailable', 'unavailable'], 'asked, no answer');
+    const noEvent = { id: 'g9', sport: 'nba', away: team('A', 'A', 1), home: team('B', 'B', 2) };
+    const skipped = await withFetch(route({ slate: () => slateOf([noEvent]), context: () => reply(200, { ok: true, resolved: false, game: null, archive: { gameBriefs: [] } }) }), () => fetchAndAssembleGio({ date: '2026-12-13' }));
+    assert.deepEqual([skipped.provenance.groups.market.state, skipped.provenance.groups.leaders.state, skipped.provenance.groups.identity.state], ['not_attempted', 'not_attempted', 'not_attempted'], 'the summary needs an ESPN id and none was asked for');
+    assert.equal(skipped.provenance.groups.brief.state, 'unavailable', '/context/game is asked for every game, so a brief it did not give is unavailable');
+    assert.equal(failed.identity.bsd, 'not_attempted', 'this function does not ask BSD'); assert.equal('nhl' in failed.provenance.sources, false);
   });
 
   scenario('fetchAndAssembleGio: a context fetch that fails outright, or answers not ok, is unavailable and its body is not read', async () => {

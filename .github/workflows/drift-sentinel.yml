@@ -283,6 +283,14 @@ jobs:
         if: always()
         run: npm run check:epl-alias-coverage
 
+      # THE SECOND GIO ASSEMBLER, AGAINST THE RELAY'S (source-resilience Phase 4, 2026-12-16; docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, section 5).
+      # scripts/gio-lib.mjs mirrors field-relay-nba src/gio-v1.js. A path filter on this repository cannot see the relay's assembler move, so this daily step does: it runs both on the
+      # relay's committed captures and is red on any difference, on any contract enumeration the cases no longer reach, and when the relay's modules cannot be read. It reads the same
+      # checkout as the step above, fetches nothing and spends nothing.
+      - name: The lab's GIO assembler is level with the relay's
+        if: always()
+        run: node scripts/check-gio-parity.mjs --relay-src .relay-src
+
       - name: Append to the drift log
         if: always()
         run: |
