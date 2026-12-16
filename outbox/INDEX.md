@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `19aafb8` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49790819348 |
+| `c034c9e` | 2026-12-16 | [cc-session-2026-12-16-gio-phase4-lab-mirror.md](cc-session-2026-12-16-gio-phase4-lab-mirror.md) | gio: the lab's assembler level with the relay's, and a parity check that holds it there |
 | `0579f9e` | 2026-12-16 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-16 [skip ci] |
 | `0579f9e` | 2026-12-16 | [sport-vocabulary-2026-12-16T05-49-25-797Z.json](sport-vocabulary-2026-12-16T05-49-25-797Z.json) | drift-sentinel: ok on 2026-12-16 [skip ci] |
 | `317a938` | 2026-12-16 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-16T02:39 [skip ci] |
