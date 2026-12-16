@@ -95,3 +95,4 @@
 {"id":"687315d7720c-e3b0c44298fc","sha":"687315d7720c76dbdcb76557e015102828cb2063","dirty":false,"ci":true,"fixture":"context-2026-09-05","rows":126,"sports":8,"cards":119,"groups":8,"mountMs":421,"budgetMs":5000}
 {"id":"c034c9ec9a94-e3b0c44298fc","sha":"c034c9ec9a943005b190d9ca64e844f315c6f24a","dirty":false,"ci":true,"fixture":"context-2026-09-05","rows":126,"sports":8,"cards":119,"groups":8,"mountMs":456,"budgetMs":5000}
 {"id":"1ba29175b581-e3b0c44298fc","sha":"1ba29175b581e2091fa5e6436b2a3a9d5893f056","dirty":false,"ci":true,"fixture":"context-2026-09-05","rows":126,"sports":8,"cards":119,"groups":8,"mountMs":310,"budgetMs":5000}
+{"id":"e8d40068eb57-e3b0c44298fc","sha":"e8d40068eb5736d05cbf1ea148e019de11cd72db","dirty":false,"ci":true,"fixture":"context-2026-09-05","rows":126,"sports":8,"cards":119,"groups":8,"mountMs":474,"budgetMs":5000}
