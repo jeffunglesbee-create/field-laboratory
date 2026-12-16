@@ -1,7 +1,7 @@
 # Session 2026-12-16: GIO Phase 4, the lab's assembler brought level with the relay's
 
 **Scope.** `field-laboratory` only. The relay (`field-relay-nba`, read at `4a9ab6c`, working tree clean) and the client were read, not changed.
-**HEAD progression.** Lab `5f1b6598` (start) to this commit (end). **Push:** held for the owner's separate approval (the Phase 2 and Phase 3 pattern); nothing in this record has run on a runner yet. The deployed relay was read once from the sandbox (below), after the owner allowed the host.
+**HEAD progression.** Lab `5f1b6598` (start) to this commit (end). **Push:** approved by the owner and pushed as `c034c9ec` (2026-12-16; at the time this paragraph was written the push was held and nothing had run on a runner). The deployed relay was read once from the sandbox (below), after the owner allowed the host.
 **CC-CMD.** `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md`, new section 5 (BUILD-ON-A: added there, not filed again). Its Status said "Nothing is open"; section 5 says what this adds.
 **Owner order.** "Yes, build Phase 4 locally" (2026-12-16), in answer to: bring `scripts/gio-lib.mjs` in line with `identity.bsd`, `provenance.groups` and `sources.bsd`/`sources.nhl`, committed straight to lab `main`.
 
@@ -82,7 +82,7 @@ I ran `node scripts/mutation-check.mjs --help`. That command has no help flag, s
 | item | blocked by | unblocked when | verify |
 |---|---|---|---|
 | DONE 2026-12-16: the full mutation table and the gate's 20 points (run 49790894505, `total 100`, 530 of 530) | the sandbox run did not finish in 9184 s | the push, then `verify-full.yml` is dispatched (it runs weekly and on `workflow_dispatch`, not per push; 16 shards, `GATE_MUTATION_SHARDS=16`) | the ledger line the run appends to `docs/confidence-log.jsonl` for the pushed SHA has `total: 100`, and the run's `full` job is green; read both before citing it |
-| The runner proof of Phase 4 | the push is held | the owner approves the lab push | `gh api repos/jeffunglesbee-create/field-laboratory/actions/workflows/gio-parity.yml/runs` shows a run on the pushed SHA with `conclusion: success`; its artifact `gio-parity.txt` carries `150 of 150` and `32 of 32` |
+| DONE 2026-12-16 (run 49790819231, success): the runner proof of Phase 4 | the push was held | the owner approved the lab push | `gh api repos/jeffunglesbee-create/field-laboratory/actions/workflows/gio-parity.yml/runs` shows a run on the pushed SHA with `conclusion: success`; its artifact `gio-parity.txt` carries `150 of 150` and `32 of 32` |
 | The runner sweep on the pushed code | the push | `gio-breadth-sweep.yml` is dispatched after the push | the committed `outbox/gio-breadth-sweep-<UTC>.json` has `summary.fail === 0`, and its `.txt` carries the matrix |
 | The NHL in-play shape in the parity | no in-play NHL capture exists | `nhl-gio-fixture-capture.yml --when-live` runs during a live game | a committed live fixture; add a case family for it and re-run the parity |
 | A live read of the BSD fallback itself | ESPN answers for every soccer game, so the fallback never fires on the normal path | the owner decides on a Worker-side switch that turns ESPN off for a read | stored in the relay's Phase 3 session doc, section 12 |

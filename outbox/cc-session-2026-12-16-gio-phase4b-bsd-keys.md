@@ -1,7 +1,7 @@
 # Session 2026-12-16: GIO Phase 4b, the 14 BSD-covered sport keys in the lab, held against the relay's route
 
 **Scope.** `field-laboratory` only. The relay (`field-relay-nba`, fast-forwarded from `4a9ab6c` to `93833be`; the 21 commits between them touch only `outbox/`, read with `git diff --name-only 4a9ab6c origin/main | grep -vc '^outbox/'` = `0`) and the client were read, not changed.
-**HEAD progression.** Lab `c034c9ec` (Phase 4, pushed; `gio-parity.yml` run 49790819231 success, `verify` run 49790819348 success; `verify-full.yml` run 49790894505 success, 17 of 17 jobs, ledger line for `c034c9ec` `total 100`, 530 of 530, 3127 s) to the commit that carries this file. **Commit and push:** held for the owner's separate approval.
+**HEAD progression.** Lab `c034c9ec` (Phase 4, pushed; `gio-parity.yml` run 49790819231 success, `verify` run 49790819348 success; `verify-full.yml` run 49790894505 success, 17 of 17 jobs, ledger line for `c034c9ec` `total 100`, 530 of 530, 3127 s) to the commit that carries this file. **Commit and push:** approved by the owner ("Yes", 2026-12-16), pushed to `main` as `1ba29175`. **Runner results, read 2026-12-16:** `gio-parity.yml` run 49803874661 (push) success, its job log: 150 of 150 cases, 36 of 36 floors, `identity.bsd agreed on 248 of 248 comparisons`, 43 of 43 mutations turned the parity red; `verify` run 49803874666 success; `guards` run 49803874496 success; `verify-full.yml` run 49803948461 (dispatched on the pushed SHA) success, 17 of 17 jobs, ledger line 123 of `docs/confidence-log.jsonl` for `1ba29175`: mode `full`, `total` 100, 530 of 530, 3156 s, `dirty: true` (the Phase 4 line `c034c9ec` carries the same flag).
 **CC-CMD.** `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md` section 5, extended (BUILD-ON-A: added there, not filed again). Its record of the soccer lists is corrected there (below).
 **Owner order.** "Yes, add the 14 BSD keys" (2026-12-16), in answer to: add the 14 BSD-covered soccer keys to the lab so `identity.bsd` matches the relay's route, or leave the difference recorded.
 
@@ -45,7 +45,7 @@
 
 ## NOT verified
 
-1. **Not committed, not pushed, nothing of this has run on a runner.** The owner has not been asked for the commit yet. The confidence gate has not been run for this change: the local full run does not finish in this sandbox (9184 s without finishing the previous attempt), the runner's `verify-full.yml` is the route, and it has not run on a commit that contains this.
+1. **Resolved after this section was first written** (commit `1ba29175`, runner results in the HEAD progression above). Still not observed: the daily `drift-sentinel.yml` step that carries the `identity.bsd` line has not yet run on a commit that contains it, and `gio-breadth-sweep.yml` was not dispatched (not approved). The `gio-parity` numbers above were read from the job log, not from the `gio-parity.txt` artifact.
 2. **The lab's `lookup_failed` arm on a real `/context/game` failure** was never seen live. It is tested against the relay's own route with a failing archive stub (the parity), and in the self-test with a 500 and a thrown fetch.
 3. **The `not_attempted` arm for a covered key** cannot occur on the lab's live path (`briefAttempted` is always true there); it is tested as a function and against the relay's route with no archive database.
 4. **A covered game with no ESPN event id on the slate.** The relay reads the archive row by `espn_event_id`; the lab asks `/context/game` by the slate id, which may find a row the relay's route would not look for. No such game was in the sweep.
@@ -60,9 +60,9 @@ The sandbox reads the relay through the allow-listed host with `NODE_USE_ENV_PRO
 
 | item | blocked by | unblocked when | verify |
 |---|---|---|---|
-| Commit and push of Phase 4b | the owner's separate approval | the owner says yes | `git merge-base --is-ancestor HEAD origin/main` after the push |
-| The runner proof of the identity.bsd comparison | the push | `gio-parity.yml` runs on the pushed SHA | its log carries `identity.bsd agreed on 248 of 248 comparisons` and `43 of 43 mutations turned the parity red`; the daily `drift-sentinel.yml` step carries the first line |
-| The full confidence gate for this change | the push | `verify-full.yml` is dispatched on the pushed SHA (16 shards) | the ledger line it appends to `docs/confidence-log.jsonl` for that SHA has `total: 100`, and its `full` job is green |
+| DONE 2026-12-16: commit and push of Phase 4b | the owner's separate approval | the owner said yes | `git merge-base --is-ancestor 1ba29175 origin/main` after the push |
+| DONE 2026-12-16 (run 49803874661, job log): the runner proof of the identity.bsd comparison; the `drift-sentinel.yml` step is not yet seen | the push | `gio-parity.yml` runs on the pushed SHA | its log carries `identity.bsd agreed on 248 of 248 comparisons` and `43 of 43 mutations turned the parity red`; the daily `drift-sentinel.yml` step carries the first line |
+| DONE 2026-12-16 (run 49803948461, ledger `total` 100, 530 of 530): the full confidence gate for this change | the push | `verify-full.yml` is dispatched on the pushed SHA (16 shards) | the ledger line it appends to `docs/confidence-log.jsonl` for that SHA has `total: 100`, and its `full` job is green |
 | A game with no ESPN id in a covered sport, live | none in the sweep window | one appears (a competition the slate lists without an ESPN id) | the same scratch comparison; the lab's `identity.bsd` equals the relay's |
 
 ## Files
