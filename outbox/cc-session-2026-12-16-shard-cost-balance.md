@@ -3,7 +3,7 @@
 **Owner order, 2026-12-16 21:05Z:** "Chunk that to get that time down, we should never be in a position where an item takes an estimated 8-13 hours to run, not acceptable".
 Precedent: 2026-12-15, "it cannot keep taking that long" (eight shards to sixteen; `outbox/cc-session-2026-12-15-shard-bisect.md`).
 
-**Status: BUILT AND VERIFIED LOCALLY. NOT PUSHED. NOT MEASURED ON A RUNNER.** The measurement is the first `verify-full` run on this cut; nothing below claims its number.
+**Status: PUSHED as `580ca0ac`; MEASURED ONCE on run 49916440786 (section 9). The slowest shard job took 47.6 min against a written prediction of 39 to 43, so the prediction is REFUTED and was investigated (section 9). The refresh workflow ran once, by itself, and FAILED; its cause is found, its fix is not yet pushed.**
 Filed under the CC-CMD that already owns this subject (BUILD-ON-A): `docs/CC-CMD-2026-11-03-gate-speed.md`, section "Cut by cost".
 
 ## 1. What "8-13 hours" refers to: an assumption, stated
@@ -16,7 +16,7 @@ appearance is the order itself. Two readings fit it, both from measured numbers:
 | (a) the runner gate, `verify-full`: summed shard job time | 673 job-minutes = 11.2 h over 16 shards; wall clock 54 min | run 49803948461 |
 | (b) the local `npm run gate`: its mutation row runs the whole table serially | 590 minutes of mutation work = 9.8 h, plus builds | same run's per-entry costs |
 
-**This session acted on (a).** (b) is unchanged, and section 7 says what it would take. I have not confirmed with the owner which one was meant.
+**This session acted on (a).** The owner confirmed it in the session, 2026-12-16 after the push (asked which of the two was meant; answer: "The runner gate, the 16 shards"). (b) is unchanged and was not asked for; section 7 says what it would take.
 
 ## 2. Measured: why sixteen shards took 54 minutes
 
@@ -42,7 +42,7 @@ Run 49803948461 (13:08:06Z to 14:02:25Z, commit `1ba29175`), each shard's own lo
 **Predicted slowest shard job on the new cut:** 34.0 (mutation work, out of sample) + 1.1 + 4.1 = 39.2 min; the model's under-prediction on the two measured runs (3.7% and 9.7%) puts it at **about 39 to 43 min**, against 53.6 measured.
 That is a prediction. Against the old cut's measured slowest shard of 49.4 to 53.6 min it is 13 to 27% lower, with the same job-minutes and two more jobs.
 
-## 4. What was built (all local, uncommitted until the commit named in section 8)
+## 4. What was built (landed as `580ca0ac`)
 
 - `scripts/mutation-shards.mjs` (new): `shardOf(ids, i, n, costOf)`, the longest-processing-time cut. `costOf` is a required argument, so a caller that forgets it throws and no run silently falls back to a cut by position. An id the table does not know costs the table's median, and the count of such ids is printed wherever a cut is used (Rule 91). Equal costs reproduce the old round robin exactly.
 - `scripts/mutation-costs.mjs` (new): reads a `verify-full` run's shard logs into `docs/mutation-costs.json`; `--check` reports, and exits 1 on, a table that measured under 90% of the harness's ids, that has over 25% of its ids gone, or whose own cut is more than 10% off balance (`problemsOf`, tested). It is a report for a person, not a gate: see the pre-commit finding below.
@@ -72,20 +72,59 @@ That is a prediction. Against the old cut's measured slowest shard of 49.4 to 53
 
 ## 6. Not verified, and what verifies it
 
-- **The 18-shard run.** Dispatch `verify-full` on the pushed commit; read the slowest shard job and the wall clock against 53.6 and 54 min, and the Rule 91 line in each shard's log (the cut's slowest, mean, lightest). A measured wall clock over about 45 min means the model's under-prediction is larger than the two runs showed; investigate, do not explain.
-- **The refresh workflow.** Dispatch `mutation-costs-refresh.yml` once with the run id of that first measurement; it should either commit a table or say "the table is unchanged".
-- **The platform's concurrency limit.** Unlooked-up; the 20 is an observed peak.
+- **The 18-shard run.** Done: section 9. One run is one sample; it measured a slowest shard of 47.6 min, over the 45-min line. A second run with nothing else live would separate "this cut" from "this run's neighbours".
+- **The refresh workflow.** It ran once, on its own, and failed (section 9.3). Not yet shown to write a table. The fix is built locally; the proof is one dispatch with this run's id.
+- **The platform's concurrency limit.** Not looked up. Section 9.1 shows the arithmetic of one run that fits a limit of 20 exactly (4 jobs queued = 19 own + 5 others - 20); that is an observation, not the account's limit.
 - **The cut with a run in flight.** A commit that changes the table while a `verify-full` run is live cannot change that run's cut (every shard job and the merge read the table in the run's own checkout), but I did not run that case.
 
-## 7. What would lower it further, and the reading of the order left open
+## 7. What would lower it further (reading (b) is not wanted: owner, 2026-12-16)
 
 Each needs an owner decision or a build of its own; none was done.
 
-- **(b), the local `npm run gate`.** Its mutation row runs the whole table in one process, about 9.8 h of mutation work. This session's change does not reach it. The gate already has a path that reads shard artifacts instead of running the row (`GATE_MUTATION_SHARDS` with `scripts/mutation-await.mjs`, today for a run's own artifacts); pointing a local gate at a `verify-full` run of the same commit would make its mutation row cost the runner's wall clock instead. That changes what a local score rests on, so it is a decision, not a build I made on a guess.
+- **(b), the local `npm run gate`.** The owner named (a) as the item meant, so this is recorded and not proposed. Its mutation row runs the whole table in one process, about 9.8 h of mutation work. This session's change does not reach it. The gate already has a path that reads shard artifacts instead of running the row (`GATE_MUTATION_SHARDS` with `scripts/mutation-await.mjs`, today for a run's own artifacts); pointing a local gate at a `verify-full` run of the same commit would make its mutation row cost the runner's wall clock instead. That changes what a local score rests on, so it is a decision, not a build I made on a guess.
 - **A5** in `docs/CC-CMD-2026-11-06-gate-residuals-remaining.md`: early exit for the whole-self-test entries (about 246 entries, 7,208 s of serial work documented there; the saving is unmeasured). Held for the owner there.
 - **Baseline duplication:** 65 summed minutes of baseline, 4.1 per shard, paid again by every added shard.
 - **Affected-only selection on push:** changes what a push proves; owner decision.
 
 ## 8. State
 
-Local commit pending in this session; push to `main` needs the owner's approval, and so does the `verify-full` dispatch that measures it. Run 49904215669 (the 16-shard topology on the GIO commit `15507f21`'s tree) is still in flight and is **not** the measurement of this change; dispatching `verify-full` while it runs would cancel it (`cancel-in-progress`).
+Pushed as `580ca0ac` on 2026-12-16 (owner: "Yes, commit and push, and dispatch both workflows"). `verify-full` run 49916440786 measured it (section 9). Run 49904215669 (16 shards, the old cut) finished green before that dispatch. The record commit that carries this section is separate from the code commit. Open: the refresh workflow's fix, and the decision in section 9.4.
+
+## 9. Measured: `verify-full` run 49916440786 on `580ca0ac`
+
+Dispatched 22:04:56Z, ended 22:57:21Z, conclusion success; 18 `mutation shard i of 18` jobs, all success. Read from the jobs API and from each shard's own log (`/tmp` copies, not committed).
+
+| | slowest shard job | mean | sum | wall clock |
+|---|---|---|---|---|
+| run 49803948461, round robin, 16 shards | 53.6 min | 42.1 | 673 | 54 min |
+| run 49904215669, round robin, 16 shards | 49.4 min | - | - | 50.2 min |
+| **run 49916440786, cut by cost, 18 shards** | **47.6 min (shard 13)** | 35.4 | 637.2 | 52.4 min |
+
+Slowest job: 6.0 min under the first baseline, 1.8 min under the second. The next slowest are 41.5, 41.0, 38.3, 38.0; the fastest is 30.8. The prediction written before the run was 39 to 43 min. **It was wrong, and 47.6 is over the 45 min line, so this section is the investigation (Rule 77).**
+
+### 9.1 The wall clock is set by queueing, not by the cut
+
+Shard 14 waited 18.7 min for a runner and then ran 32.8 min (ended +51.6 of the run's 52.4). Shards 12, 18 and 4 waited 1.5, 4.4 and 5.9 min. The other jobs live at that time, counted over the five repositories' runs, were 5 at 22:05, 2 from 22:11 to 22:23 and 1 from 22:24. This run holds 19 jobs (18 shards and the `full` job, which keeps a slot for the whole run). 19 + 5 = 24; with a limit of 20 that queues 4 jobs, and 4 jobs queued. Shard 14 started at 22:23:46, the minute the others fell to 1 (19 + 1 = 20). The arithmetic fits a limit of 20 exactly. **Not looked up:** the limit itself. What it means: 16 shards held 17 slots and left 3; 18 hold 19 and leave 1, so any two other jobs live at once delay the last shard. Those jobs here were this push's own `verify` (1 to 3 jobs) and the relay's `Repo guards` run (a 40 to 47 min job). The slowest shard job (47.6) is the clean number; the 52.4 min wall clock is not a clean measure of the cut.
+
+### 9.2 Shard 13 is a slow job, not a slow set of entries
+
+The cut gave every shard 33.1 min of table cost. Measured mutation work per shard ran 26.9 to 40.4 min; shard 13 was 40.4 (1.22 times its table cost) and had a 7.2 min lead-in (checkout, build, baseline; the middle shard's is about 4.0), which is 47.6 in all. Over all 18 shards measured work was 554.4 min against 595.5 predicted (0.93), so the table is not biased. The test that separates "these entries are slow" from "this job was slow": the same entries in run 49904215669, on other jobs. Median of measured cost over table cost, entries of 5 s or more (66 per shard):
+
+| shard | this run | run 49904215669 |
+|---|---|---|
+| 13 | 1.16 | 1.01 |
+| 12 | 1.11 | 1.03 |
+| 6 | 1.14 | 1.01 |
+| 9 | 1.11 | 1.02 |
+| 17 | 0.86 | 1.04 |
+| 15 | 0.93 | 1.00 |
+
+The entries cost what the table says on another job and 16 percent more on shard 13's, so job speed varies by about 0.86 to 1.16 here, a spread of 1.35 between the fastest and the slowest. A cut fixed before the run cannot see that. **Not identified:** what made the jobs differ (runner hardware, neighbours on the host); the logs cannot say. **The premise refuted:** the prediction took the model's 4 to 10 percent under-prediction as the error; the run shows a spread several times that.
+
+### 9.3 The refresh workflow ran by itself and failed (done-condition item 4 is NOT met)
+
+`mutation-costs-refresh.yml` fired on `workflow_run` at 22:57:23Z, two seconds after the run ended (run 49926314866), and failed at the step "Read the run's shard logs and rewrite the table": `gh api repos/.../actions/jobs/153843309657/logs failed (exit 1): the response contains terminal escape sequences; pass --allow-escape-sequences to output it anyway`. The runner's `gh` refuses log text that holds escape codes; the sandbox's `gh` (2.89.0) has no such flag and did not refuse, which is why the local build of the table worked. The commit step was skipped and `docs/mutation-costs.json` is unchanged. My defect, found by the first run: nothing before it could have failed this way, because every test fakes `gh`.
+
+### 9.4 What this leaves, and the decision it needs
+
+Cut by cost works as built (the table is not biased, every shard got 33.1 min of table cost) and moved the slowest job from 53.6 to 47.6 min, short of its target. What would move it further is a different kind of change, and each is the owner's call: **(a)** keep 18 and accept queueing when other runs overlap; **(b)** go back to 16 shards under the cost cut (headroom of 3 slots, a slower slowest shard); **(c)** replace the static cut by a shared queue the shards pull from, so a slow job takes fewer entries and a fast one more, which the measured spread of 1.35 argues for and which is a build of its own. Not chosen here.
