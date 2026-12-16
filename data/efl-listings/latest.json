@@ -1,17 +1,10 @@
 {
- "capturedAt": "2026-12-15T05:48:08.833Z",
+ "capturedAt": "2026-12-16T03:58:48.295Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 40,
+   "declaredTotal": 39,
    "events": [
-    {
-     "title": "Doncaster Rovers vs. Oxford United",
-     "home": "Doncaster Rovers",
-     "away": "Oxford United",
-     "streamStart": "2026-12-15T19:05:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Crewe Alexandra vs. Salford City",
      "home": "Crewe Alexandra",
@@ -128,6 +121,13 @@
      "title": "Wolves vs. Swansea City",
      "home": "Wolves",
      "away": "Swansea City",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stoke City vs. Wrexham",
+     "home": "Stoke City",
+     "away": "Wrexham",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     }
@@ -1216,28 +1216,28 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-15T05:30:00.000Z",
-     "stop": "2026-12-15T06:00:00.000Z",
-     "title": "MASL Monday",
-     "episode": "MASL Monday",
-     "desc": "A weekly look at all the indoor soccer action in the Major Arena Soccer League, with a little irreverence along the way.",
+     "start": "2026-12-16T03:00:00.000Z",
+     "stop": "2026-12-16T04:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-15T06:00:00.000Z",
-     "stop": "2026-12-15T07:00:00.000Z",
+     "start": "2026-12-16T04:00:00.000Z",
+     "stop": "2026-12-16T05:00:00.000Z",
      "title": "90 in 60",
-     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
-     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
+     "episode": "EFL Carabao Cup -- Man. City vs. Bradford City",
+     "desc": "Best of the football match in 60 minutes.",
      "competition": "90 in 60",
-     "home": "EFL Carabao Cup -- Liverpool",
-     "away": "Chelsea"
+     "home": "EFL Carabao Cup -- Man. City",
+     "away": "Bradford City"
     },
     {
-     "start": "2026-12-15T07:00:00.000Z",
-     "stop": "2026-12-15T08:00:00.000Z",
+     "start": "2026-12-16T05:00:00.000Z",
+     "stop": "2026-12-16T06:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1246,18 +1246,18 @@
      "away": null
     },
     {
-     "start": "2026-12-15T08:00:00.000Z",
-     "stop": "2026-12-15T09:00:00.000Z",
+     "start": "2026-12-16T06:00:00.000Z",
+     "stop": "2026-12-16T07:00:00.000Z",
      "title": "90 in 60",
-     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
-     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
+     "episode": "EFL Carabao Cup -- Man. City vs. Bradford City",
+     "desc": "Best of the football match in 60 minutes.",
      "competition": "90 in 60",
-     "home": "EFL Carabao Cup -- Liverpool",
-     "away": "Chelsea"
+     "home": "EFL Carabao Cup -- Man. City",
+     "away": "Bradford City"
     },
     {
-     "start": "2026-12-15T09:00:00.000Z",
-     "stop": "2026-12-15T10:00:00.000Z",
+     "start": "2026-12-16T07:00:00.000Z",
+     "stop": "2026-12-16T08:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1266,18 +1266,18 @@
      "away": null
     },
     {
-     "start": "2026-12-15T10:00:00.000Z",
-     "stop": "2026-12-15T11:00:00.000Z",
+     "start": "2026-12-16T08:00:00.000Z",
+     "stop": "2026-12-16T09:00:00.000Z",
      "title": "90 in 60",
-     "episode": "EFL Carabao Cup -- Liverpool vs. Chelsea",
-     "desc": "EFL Carabao Cup match replay from 28 October 2026.",
+     "episode": "EFL Carabao Cup -- Man. City vs. Bradford City",
+     "desc": "Best of the football match in 60 minutes.",
      "competition": "90 in 60",
-     "home": "EFL Carabao Cup -- Liverpool",
-     "away": "Chelsea"
+     "home": "EFL Carabao Cup -- Man. City",
+     "away": "Bradford City"
     },
     {
-     "start": "2026-12-15T11:00:00.000Z",
-     "stop": "2026-12-15T12:00:00.000Z",
+     "start": "2026-12-16T09:00:00.000Z",
+     "stop": "2026-12-16T10:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1286,8 +1286,18 @@
      "away": null
     },
     {
-     "start": "2026-12-15T12:00:00.000Z",
-     "stop": "2026-12-15T13:00:00.000Z",
+     "start": "2026-12-16T10:00:00.000Z",
+     "stop": "2026-12-16T11:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EFL Carabao Cup -- Man. City vs. Bradford City",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EFL Carabao Cup -- Man. City",
+     "away": "Bradford City"
+    },
+    {
+     "start": "2026-12-16T11:00:00.000Z",
+     "stop": "2026-12-16T12:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1296,8 +1306,18 @@
      "away": null
     },
     {
-     "start": "2026-12-15T13:00:00.000Z",
-     "stop": "2026-12-15T15:00:00.000Z",
+     "start": "2026-12-16T12:00:00.000Z",
+     "stop": "2026-12-16T13:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EFL Carabao Cup -- Man. City vs. Bradford City",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EFL Carabao Cup -- Man. City",
+     "away": "Bradford City"
+    },
+    {
+     "start": "2026-12-16T13:00:00.000Z",
+     "stop": "2026-12-16T15:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1306,18 +1326,8 @@
      "away": null
     },
     {
-     "start": "2026-12-15T15:00:00.000Z",
-     "stop": "2026-12-15T17:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-15T17:00:00.000Z",
-     "stop": "2026-12-15T19:00:00.000Z",
+     "start": "2026-12-16T15:00:00.000Z",
+     "stop": "2026-12-16T17:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
