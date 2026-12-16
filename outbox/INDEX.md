@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `210d5af` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49916337255 |
+| `b0c28c6` | 2026-12-16 | [espn-summary-gio-fields-20261216T220841Z.json](espn-summary-gio-fields-20261216T220841Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49916445619 |
+| `b0c28c6` | 2026-12-16 | [espn-summary-gio-fields-20261216T220841Z.txt](espn-summary-gio-fields-20261216T220841Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49916445619 |
+| `580ca0a` | 2026-12-16 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | mutation shards: cut the table by cost, 18 shards, refresh the cost table after each full run |
+| `ebf7603` | 2026-12-16 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of e8d4006 [skip ci] |
+| `e8811f7` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4a780ba` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49903185344 |
 | `15507f2` | 2026-12-16 | [cc-session-2026-12-16-gio-indoor-families-lab.md](cc-session-2026-12-16-gio-indoor-families-lab.md) | gio: the laboratory mirrors the relay's venue.indoor family rule and the per-side unavailable-players fields |
 | `15507f2` | 2026-12-16 | [cc-session-2026-12-16-gio-unavailable-players-lab.md](cc-session-2026-12-16-gio-unavailable-players-lab.md) | gio: the laboratory mirrors the relay's venue.indoor family rule and the per-side unavailable-players fields |
