@@ -52,3 +52,20 @@ So the ESPN event ids of the three games are in nothing readable from here, and 
 The dispatched run is green, its committed `outbox/espn-summary-gio-fields-<stamp>.txt` has `found 1` for both past games and a `READ` line for each with `venue.grass` and `the route would serve venue.indoor`, and the figures are written into `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md` section 6, "Not done" item 3.
 
 If the value is `grass false` for an outdoor game, the route serves `indoor: true` for it. That is a decision for the owner (a rule keyed on something other than `grass` for hockey venues the NHL marks `neutralSite` with a special event, or serving `null` for them); nothing is changed in the relay or the lab assembler on this commit.
+
+## 7. Result (run 49945087546, green, on `fcf4fcab`; workflow-committed evidence `fd9cd1ed`: `outbox/espn-summary-gio-fields-20261217T005032Z.{txt,json}`, schema v2, `problems: []`, controls true)
+
+Coverage (printed in the run's own text, Rule 91): 3 of 3 outdoor NHL games found on ESPN's scoreboard, each exactly once, plus the discovery's two controls (the known arena game found by id; the nonexistent venue not found); each found game read 3 ways.
+
+| game | ESPN event | scoreboard venue `indoor` | summary `venue.grass` (bare / headers / relay) | the route would serve `venue.indoor` |
+|---|---|---|---|---|
+| Winter Classic 2026-01-02, NYR at FLA, loanDepot park | `401802992` | true | false / false / false | true |
+| Stadium Series 2026-02-01, BOS at TBL, Raymond James Stadium | `401803224` | false | false / false / false | true |
+| Winter Classic 2026-12-31, COL at UTA, Rice-Eccles Stadium (state `pre`) | `401891812` | false | false / false / false | true |
+| (control) BUF at OTT 2026-12-14, Canadian Tire Centre, listed in the discovery's own control | `401892926` | true | false (earlier run) | true |
+
+- ESPN listed the 2026-12-31 game on 2026-12-17 (state `pre`), so its summary is readable now; its summary has no `pickcenter` yet (inputs present: venue, leaders, injuries, seasonseries).
+- ESPN's summary venue has keys `id,fullName,address,grass,images`: no `indoor`. Its scoreboard venue has `id,fullName,address,indoor`.
+- **Finding:** ESPN's summary says `grass: false` for an open-air stadium with a rink in it, so the route's rule for hockey (`indoor = grass === false`) serves `indoor: true` for the Winter Classic at Rice-Eccles Stadium on 2026-12-31. That is wrong for that game. Read before the game: `GET /v2/gio?sport=nhl&date=2026-12-31&event=2026020647` on the deployed relay should say `venue.indoor: true` today (not read: `/v2/gio` is not on the sandbox's probe allow-list, and a runner read costs a dispatch).
+- Not measured: whether the scoreboard `indoor` is present for every hockey arena or on other sports' scoreboards (the 12-14 and 12-15 boards listed 16 distinct venues; `indoor` was read for one of them); how the 2026-01-02 game at a roofed ballpark was played (ESPN's `indoor true` is the venue's, not the game's).
+- Decision for the owner (nothing is changed): serve hockey `venue.indoor` from the scoreboard venue's own `indoor` (the relay's slate already reads that block for `fullName`), or serve `null` for hockey unless that flag is present, or leave `grass`. The relay holds the contract (Rule 60); the lab's `gio-lib.mjs` and `check-gio-parity.mjs` mirror it and would move with it.
