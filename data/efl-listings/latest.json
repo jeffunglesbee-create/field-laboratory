@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-17T15:28:12.846Z",
+ "capturedAt": "2026-12-17T16:46:28.436Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -255,7 +255,26 @@
      "home": "Bolton Wanderers",
      "away": "Burnley",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "West Ham United",
+     "away": "Norwich City",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "Fubo",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -274,30 +293,19 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Charlton Athletic",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "West Ham United",
-     "away": "Norwich City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "Wolverhampton Wanderers",
      "away": "Swansea City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
      "services": [
       "Paramount+"
      ]
@@ -406,6 +414,17 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "West Bromwich Albion",
      "away": "Stoke City",
      "services": [
@@ -441,17 +460,6 @@
      "timeEt": "10:00 AM",
      "home": "Middlesbrough",
      "away": "Preston North End",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 1,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Birmingham City",
-     "away": "Portsmouth",
      "services": [
       "Paramount+"
      ]
@@ -505,28 +513,6 @@
      "day": 16,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Sheffield United",
-     "away": "Bristol City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Bolton Wanderers",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "Lincoln City",
      "away": "Millwall",
      "services": [
@@ -551,6 +537,28 @@
      "timeEt": "10:00 AM",
      "home": "Preston North End",
      "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Bolton Wanderers",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Sheffield United",
+     "away": "Bristol City",
      "services": [
       "Paramount+"
      ]
@@ -810,7 +818,8 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "Cristiano Ronaldo on alert as Manchester United look to raid Al Nassr for defender Mohamed Simakan"
      ]
     }
    ]
@@ -1594,6 +1603,16 @@
      "title": "MASL Soccer",
      "episode": "Utica City FC at Empire Strykers",
      "desc": "From Toyota Arena in Ontario, Calif.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-18T05:30:00.000Z",
+     "stop": "2026-12-18T06:30:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
      "competition": null,
      "home": null,
      "away": null
