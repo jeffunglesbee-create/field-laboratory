@@ -1,0 +1,263 @@
+ESPN summary probe for the GIO extractors, from a runner at 2026-12-17T00:51:18.671Z
+Coverage: 15 of 19 soccer-pathed entries of V2_LEAGUES (18 with sport soccer, plus wc26; the 4 without a game in the sweep window are uclqual, europaqual, conferencequal, wc26), 1 NHL arena event, 4 football events (2 NFL, 2 CFB: turf venues whose roofs differ), 3 of 3 outdoor NHL games found on ESPN's scoreboard by venue (0 not found: see "Outdoor NHL games" below), each read 3 ways, plus 2 controls and the discovery's 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.
+Controls: positive OK (the fields the sweep saw are visible to this probe); negative OK (no fields for an event that does not exist)
+
+Outdoor NHL games (found on ESPN's scoreboard by venue; the route serves hockey `venue.indoor` as `venue.grass === false`)
+  NHL outdoor: Winter Classic 2026-01-02 (NYR at FLA, loanDepot park) [past]: found 1; board 20260102 HTTP 200, 4 events; board 20260103 HTTP 200, 13 events
+    event 401802992 "New York Rangers at Florida Panthers" 2026-01-03T01:00Z state post; scoreboard venue "loanDepot park" (Miami) indoor true, keys id,fullName,address,indoor
+  NHL outdoor: Stadium Series 2026-02-01 (BOS at TBL, Raymond James Stadium) [past]: found 1; board 20260201 HTTP 200, 3 events; board 20260202 HTTP 200, 10 events
+    event 401803224 "Boston Bruins at Tampa Bay Lightning" 2026-02-01T23:30Z state post; scoreboard venue "Raymond James Stadium" (Tampa) indoor false, keys id,fullName,address,indoor
+  NHL outdoor: Winter Classic 2026-12-31 (COL at UTA, Rice-Eccles Stadium) [upcoming]: found 1; board 20261231 HTTP 200, 8 events; board 20270101 HTTP 200, 5 events
+    event 401891812 "Colorado Avalanche at Utah Mammoth" 2026-12-31T23:00Z state pre; scoreboard venue "Rice-Eccles Stadium" (Salt Lake City) indoor false, keys id,fullName,address,indoor
+  discovery control: a known arena game is found by its id [positive]: found 1; board 20261214 HTTP 200, 5 events; board 20261215 HTTP 200, 11 events
+    event 401892926 "Buffalo Sabres at Ottawa Senators" 2026-12-14T19:00Z state post; scoreboard venue "Canadian Tire Centre" (Ottawa) indoor true, keys id,fullName,address,indoor
+  discovery control: a venue that does not exist is not found [negative]: found 0; board 20261214 HTTP 200, 5 events; board 20261215 HTTP 200, 11 events
+    board 20261214 venues: Canadian Tire Centre | Xfinity Mobile Arena | Bell Centre | Ball Arena | SAP Center at San Jose
+    board 20261215 venues: TD Garden | KeyBank Center | Prudential Center | PPG Paints Arena | Nationwide Arena | Little Caesars Arena | Enterprise Center | Bridgestone Arena | Grand Casino Arena | Delta Center | American Airlines Center
+  READ NHL outdoor: Winter Classic 2026-01-02 (NYR at FLA, loanDepot park): event 401802992: ESPN summary venue "loanDepot park" grass false, own indoor null; the route would serve venue.indoor true
+  READ NHL outdoor: Stadium Series 2026-02-01 (BOS at TBL, Raymond James Stadium): event 401803224: ESPN summary venue "Raymond James Stadium" grass false, own indoor null; the route would serve venue.indoor true
+  READ NHL outdoor: Winter Classic 2026-12-31 (COL at UTA, Rice-Eccles Stadium): event 401891812: ESPN summary venue "Rice-Eccles Stadium" grass false, own indoor null; the route would serve venue.indoor true
+
+NBA final (positive control)  basketball/nba  event 401910104
+  bare     HTTP 200, 434109 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+           venue keys: id,guid,fullName,shortName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): -105/-113/null/null; drawOdds keys none; implied (lab list, sport nba) {"away":0.491,"home":0.509,"draw":null}
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, article, videos, plays, header, wallclockAvailable, meta, winprobability, standings
+  headers  HTTP 200, 434109 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+  relay    HTTP 200, 434109 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Spectrum Center / Charlotte / indoor true; market DraftKings o/u 211.5 ml true; leaders 6; injuries {"away":4,"home":1}; series yes
+epl  soccer/eng.1  event 401879205
+  bare     HTTP 200, 447149 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue The MKM Stadium / Hull / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): -130/380/265/null; drawOdds keys moneyLine; implied (lab list, sport epl) {"away":0.54,"home":0.199,"draw":0.262}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, article, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 447149 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue The MKM Stadium / Hull / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 447149 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue The MKM Stadium / Hull / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+mls  soccer/usa.1  event 401938766
+  bare     HTTP 200, 394428 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 260/-110/265/null; drawOdds keys moneyLine; implied (lab list, sport mls) {"away":0.258,"home":0.487,"draw":0.255}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, article, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 394428 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 394428 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Gillette Stadium / Foxborough, Massachusetts / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+ucl  soccer/uefa.champions  event 401915283
+  bare     HTTP 200, 452667 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Estadio La Cartuja / Sevilla / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 145/180/255/null; drawOdds keys moneyLine; implied (lab list, sport ucl) {"away":0.39,"home":0.341,"draw":0.269}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, seasonseries, header, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 452667 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Estadio La Cartuja / Sevilla / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 452667 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Estadio La Cartuja / Sevilla / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+europa  soccer/uefa.europa  event 401915511
+  bare     HTTP 200, 449248 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Lotto Park / Brussels / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 130/190/280/null; drawOdds keys moneyLine; implied (lab list, sport europa) {"away":0.417,"home":0.331,"draw":0.252}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 449248 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Lotto Park / Brussels / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 449248 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Lotto Park / Brussels / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+conference  soccer/uefa.europa.conf  event 401915737
+  bare     HTTP 200, 374586 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Almaty Ortalyk Stadium / Almaty / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 120/245/230/null; drawOdds keys moneyLine; implied (lab list, sport conference) {"away":0.434,"home":0.277,"draw":0.289}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, header, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 374586 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Almaty Ortalyk Stadium / Almaty / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 374586 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Almaty Ortalyk Stadium / Almaty / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+eflchamp  soccer/eng.2  event 401880096
+  bare     HTTP 200, 389467 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue LNER Stadium / Lincoln / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 125/220/250/null; drawOdds keys moneyLine; implied (lab list, sport eflchamp) {"away":0.426,"home":0.3,"draw":0.274}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, header, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 389467 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue LNER Stadium / Lincoln / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 389467 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue LNER Stadium / Lincoln / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+eflone  soccer/eng.3  event 401880705
+  bare     HTTP 200, 335896 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Pirelli Stadium / Burton-upon-Trent, Staffordshire / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): -150/350/330/null; drawOdds keys moneyLine; implied (lab list, sport eflone) {"away":0.569,"home":0.211,"draw":0.22}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, header, videos, keyEvents, commentary, wallclockAvailable, meta, seasonseries, standings
+  headers  HTTP 200, 335896 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Pirelli Stadium / Burton-upon-Trent, Staffordshire / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 335896 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Pirelli Stadium / Burton-upon-Trent, Staffordshire / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+efltwo  soccer/eng.4  event 401881225
+  bare     HTTP 200, 312891 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue SMH Group Stadium / Chesterfield / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 265/-105/270/null; drawOdds keys moneyLine; implied (lab list, sport efltwo) {"away":0.259,"home":0.485,"draw":0.256}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, header, videos, keyEvents, commentary, wallclockAvailable, meta, seasonseries, standings
+  headers  HTTP 200, 312891 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue SMH Group Stadium / Chesterfield / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 312891 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue SMH Group Stadium / Chesterfield / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+eflcup  soccer/eng.league_cup  event 401932185
+  bare     HTTP 200, 336656 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Etihad Stadium / Manchester / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 1400/-800/700/null; drawOdds keys moneyLine; implied (lab list, sport eflcup) {"away":0.062,"home":0.823,"draw":0.116}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, article, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 336656 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Etihad Stadium / Manchester / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 403 body: "ESPN Summary path not allowed"
+efltrophy  soccer/eng.trophy  event 401936579
+  bare     HTTP 200, 290998 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Home Park / Plymouth / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 370/-170/330/null; drawOdds keys moneyLine; implied (lab list, sport efltrophy) {"away":0.198,"home":0.586,"draw":0.216}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, header, videos, keyEvents, commentary, shootout, wallclockAvailable, seasonseries, meta, standings
+  headers  HTTP 200, 290998 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Home Park / Plymouth / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 290998 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Home Park / Plymouth / indoor null; market DraftKings o/u 3.5 ml true; leaders 6; injuries null; series yes
+facup  soccer/eng.fa  event 401933801
+  bare     HTTP 200, 357902 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 2; venue.grass null; venue.indoor null
+           would serve: venue Nethermoor Park / Guiseley / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): -195/500/360/null; drawOdds keys moneyLine; implied (lab list, sport facup) {"away":0.633,"home":0.159,"draw":0.208}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, header, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 357902 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 2; venue.grass null; venue.indoor null
+           would serve: venue Nethermoor Park / Guiseley / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 357902 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 2; venue.grass null; venue.indoor null
+           would serve: venue Nethermoor Park / Guiseley / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series no
+laliga  soccer/esp.1  event 401882772
+  bare     HTTP 200, 433064 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue RCDE Stadium / Barcelona / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 155/190/220/null; drawOdds keys moneyLine; implied (lab list, sport laliga) {"away":0.374,"home":0.329,"draw":0.298}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, videos, news, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 433064 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue RCDE Stadium / Barcelona / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 433064 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue RCDE Stadium / Barcelona / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+seriea  soccer/ita.1  event 401875032
+  bare     HTTP 200, 429499 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue New Balance Arena / Bergamo / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 320/-135/275/null; drawOdds keys moneyLine; implied (lab list, sport seriea) {"away":0.221,"home":0.532,"draw":0.247}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, news, rosters, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 429499 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue New Balance Arena / Bergamo / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 429499 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue New Balance Arena / Bergamo / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+bundesliga  soccer/ger.1  event 401884706
+  bare     HTTP 200, 391782 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue MEWA ARENA / Mainz / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 175/150/215/null; drawOdds keys moneyLine; implied (lab list, sport bundesliga) {"away":0.336,"home":0.37,"draw":0.294}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, header, videos, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 391782 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue MEWA ARENA / Mainz / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 391782 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue MEWA ARENA / Mainz / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+ligue1  soccer/fra.1  event 401876372
+  bare     HTTP 200, 415993 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Stade du Moustoir - Yves Allainmat / Lorient / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+           venue keys: id,guid,fullName,shortName,address,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,drawOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 135/230/215/null; drawOdds keys moneyLine; implied (lab list, sport ligue1) {"away":0.407,"home":0.29,"draw":0.303}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, broadcasts, pickcenter, odds, hasOdds, rosters, news, videos, header, seasonseries, keyEvents, commentary, wallclockAvailable, meta, standings
+  headers  HTTP 200, 415993 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Stade du Moustoir - Yves Allainmat / Lorient / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+  relay    HTTP 200, 415993 bytes; GIO inputs present: venue, pickcenter, leaders, seasonseries; odds[] 3; venue.grass null; venue.indoor null
+           would serve: venue Stade du Moustoir - Yves Allainmat / Lorient / indoor null; market DraftKings o/u 2.5 ml true; leaders 6; injuries null; series yes
+NHL final  hockey/nhl  event 401892926
+  bare     HTTP 200, 442874 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+           venue keys: id,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 124/-148/null/null; drawOdds keys none; implied (lab list, sport nhl) {"away":0.428,"home":0.572,"draw":null}
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, plays, header, article, videos, wallclockAvailable, onIce, meta, standings
+  headers  HTTP 200, 442874 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+  relay    HTTP 200, 442874 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Canadian Tire Centre / Ottawa / indoor true; market DraftKings o/u 6.5 ml true; leaders 6; injuries {"away":3,"home":2}; series yes
+NFL pre, SoFi Stadium  football/nfl  event 401873124
+  bare     HTTP 200, 125987 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue SoFi Stadium / Inglewood / indoor null; market DraftKings o/u 50.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+           venue keys: id,guid,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): -660/483/null/null; drawOdds keys none; implied (lab list, sport nfl) {"away":0.835,"home":0.165,"draw":null}
+           top-level keys: boxscore, format, gameInfo, lastFiveGames, leaders, injuries, broadcasts, pickcenter, odds, againstTheSpread, winprobability, news, predictor, header, ticketsInfo, article, wallclockAvailable, meta, standings
+  headers  HTTP 200, 125987 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue SoFi Stadium / Inglewood / indoor null; market DraftKings o/u 50.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+  relay    HTTP 200, 125987 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue SoFi Stadium / Inglewood / indoor null; market DraftKings o/u 50.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+NFL final, EverBank Stadium  football/nfl  event 401873123
+  bare     HTTP 200, 605404 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass true; venue.indoor null
+           would serve: venue EverBank Stadium / Jacksonville / indoor null; market DraftKings o/u 36.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+           venue keys: id,guid,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 225/-275/null/null; drawOdds keys none; implied (lab list, sport nfl) {"away":0.296,"home":0.704,"draw":null}
+           top-level keys: boxscore, format, gameInfo, drives, leaders, injuries, broadcasts, pickcenter, odds, againstTheSpread, article, scoringPlays, videos, news, winprobability, header, wallclockAvailable, meta, standings
+  headers  HTTP 200, 605404 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass true; venue.indoor null
+           would serve: venue EverBank Stadium / Jacksonville / indoor null; market DraftKings o/u 36.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+  relay    HTTP 200, 605404 bytes; GIO inputs present: venue, pickcenter, leaders, injuries; odds[] 0; venue.grass true; venue.indoor null
+           would serve: venue EverBank Stadium / Jacksonville / indoor null; market DraftKings o/u 36.5 ml true; leaders 6; injuries {"away":5,"home":5}; series no
+CFB pre, Cramton Bowl  football/college-football  event 401874403
+  bare     HTTP 200, 525194 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Cramton Bowl / Montgomery / indoor null; market DraftKings o/u 56.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 150/-180/null/null; drawOdds keys none; implied (lab list, sport cfb) {"away":0.384,"home":0.616,"draw":null}
+           top-level keys: boxscore, format, gameInfo, drives, leaders, broadcasts, pickcenter, odds, againstTheSpread, scoringPlays, news, winprobability, header, article, videos, wallclockAvailable, meta, standings
+  headers  HTTP 200, 525194 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Cramton Bowl / Montgomery / indoor null; market DraftKings o/u 56.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 525194 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Cramton Bowl / Montgomery / indoor null; market DraftKings o/u 56.5 ml true; leaders 6; injuries null; series no
+CFB final, Mercedes-Benz Stadium  football/college-football  event 401874421
+  bare     HTTP 200, 578996 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Mercedes-Benz Stadium / Atlanta / indoor null; market DraftKings o/u 52.5 ml true; leaders 6; injuries null; series no
+           venue keys: id,guid,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 207/-267/null/null; drawOdds keys none; implied (lab list, sport cfb) {"away":0.309,"home":0.691,"draw":null}
+           top-level keys: boxscore, format, gameInfo, drives, leaders, broadcasts, pickcenter, odds, againstTheSpread, news, scoringPlays, winprobability, article, videos, header, wallclockAvailable, meta, standings
+  headers  HTTP 200, 578996 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Mercedes-Benz Stadium / Atlanta / indoor null; market DraftKings o/u 52.5 ml true; leaders 6; injuries null; series no
+  relay    HTTP 200, 578996 bytes; GIO inputs present: venue, pickcenter, leaders; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Mercedes-Benz Stadium / Atlanta / indoor null; market DraftKings o/u 52.5 ml true; leaders 6; injuries null; series no
+no such event (negative control)  soccer/eng.1  event 999999999999
+  bare     HTTP 400 body: "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+  headers  HTTP 400 body: "{\"code\":400,\"message\":\"Error invoking GET: http://sports.core.api.espn.pvt/v2/sports/soccer/leagues/"
+  relay    HTTP 400 body: "espn-summary returned 400"
+NHL outdoor: Winter Classic 2026-01-02 (NYR at FLA, loanDepot park)  hockey/nhl  event 401802992
+  bare     HTTP 200, 458632 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue loanDepot park / Miami / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":5,"home":2}; series yes
+           venue keys: id,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 114/-135/null/null; drawOdds keys none; implied (lab list, sport nhl) {"away":0.449,"home":0.551,"draw":null}
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, plays, article, videos, header, wallclockAvailable, onIce, meta, standings
+  headers  HTTP 200, 458797 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue loanDepot park / Miami / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":5,"home":2}; series yes
+  relay    HTTP 200, 458797 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue loanDepot park / Miami / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":5,"home":2}; series yes
+NHL outdoor: Stadium Series 2026-02-01 (BOS at TBL, Raymond James Stadium)  hockey/nhl  event 401803224
+  bare     HTTP 200, 490626 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Raymond James Stadium / Tampa / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":4,"home":5}; series yes
+           venue keys: id,fullName,address,grass,images
+           price block keys: provider,details,overUnder,spread,overOdds,underOdds,awayTeamOdds,homeTeamOdds,links,moneyline,pointSpread,total,link,header,showTeamLogos,footer; ml away/home/draw(drawOdds)/draw(drawMoneyLine): 180/-218/null/null; drawOdds keys none; implied (lab list, sport nhl) {"away":0.343,"home":0.657,"draw":null}
+           top-level keys: boxscore, format, gameInfo, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, plays, header, article, videos, wallclockAvailable, meta, onIce, standings
+  headers  HTTP 200, 490626 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Raymond James Stadium / Tampa / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":4,"home":5}; series yes
+  relay    HTTP 200, 490626 bytes; GIO inputs present: venue, pickcenter, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Raymond James Stadium / Tampa / indoor true; market DraftKings o/u 5.5 ml true; leaders 6; injuries {"away":4,"home":5}; series yes
+NHL outdoor: Winter Classic 2026-12-31 (COL at UTA, Rice-Eccles Stadium)  hockey/nhl  event 401891812
+  bare     HTTP 200, 123523 bytes; GIO inputs present: venue, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Rice-Eccles Stadium / Salt Lake City / indoor true; market null; leaders 6; injuries {"away":0,"home":0}; series yes
+           venue keys: id,fullName,address,grass,images
+           price block keys: none; ml away/home/draw(drawOdds)/draw(drawMoneyLine): null/null/null/null; drawOdds keys none; implied (lab list, sport nhl) null
+           top-level keys: boxscore, format, gameInfo, goalies, lastFiveGames, leaders, seasonseries, injuries, broadcasts, pickcenter, odds, againstTheSpread, news, header, wallclockAvailable, ticketsInfo, meta, standings
+  headers  HTTP 200, 123523 bytes; GIO inputs present: venue, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Rice-Eccles Stadium / Salt Lake City / indoor true; market null; leaders 6; injuries {"away":0,"home":0}; series yes
+  relay    HTTP 200, 123523 bytes; GIO inputs present: venue, leaders, injuries, seasonseries; odds[] 0; venue.grass false; venue.indoor null
+           would serve: venue Rice-Eccles Stadium / Salt Lake City / indoor true; market null; leaders 6; injuries {"away":0,"home":0}; series yes
