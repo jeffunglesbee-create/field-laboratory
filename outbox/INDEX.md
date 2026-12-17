@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `756fa10` | 2026-12-17 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-17T22:28 [skip ci] |
+| `557ba26` | 2026-12-17 | [cc-session-2026-12-17-label-coverage-lab.md](cc-session-2026-12-17-label-coverage-lab.md) | docs: the label-coverage check's CI read, and a wording fix in the laboratory session doc |
+| `557ba26` | 2026-12-17 | [label-coverage-check-ci-read-2026-12-17.txt](label-coverage-check-ci-read-2026-12-17.txt) | docs: the label-coverage check's CI read, and a wording fix in the laboratory session doc |
+| `3bf346e` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3ec14b2` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50144648728 |
 | `83cc7aa` | 2026-12-17 | [cc-session-2026-12-17-label-coverage-lab.md](cc-session-2026-12-17-label-coverage-lab.md) | ci: a check fails when a soccer label the relay writes is one its backfill does not call soccer |
 | `83cc7aa` | 2026-12-17 | [label-coverage-check-runs-2026-12-17.txt](label-coverage-check-runs-2026-12-17.txt) | ci: a check fails when a soccer label the relay writes is one its backfill does not call soccer |
