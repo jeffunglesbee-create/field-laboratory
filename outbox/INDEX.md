@@ -12,6 +12,18 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6712152` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49945075421 |
+| `b8309f3` | 2026-12-17 | [cc-session-2026-12-17-outdoor-nhl-venue-probe.md](cc-session-2026-12-17-outdoor-nhl-venue-probe.md) | docs: ESPN's summary says grass false for the outdoor NHL games, so the route would serve indoor true |
+| `fd9cd1e` | 2026-12-17 | [espn-summary-gio-fields-20261217T005032Z.json](espn-summary-gio-fields-20261217T005032Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49945087546 |
+| `fd9cd1e` | 2026-12-17 | [espn-summary-gio-fields-20261217T005032Z.txt](espn-summary-gio-fields-20261217T005032Z.txt) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49945087546 |
+| `fcf4fca` | 2026-12-17 | [cc-session-2026-12-17-outdoor-nhl-venue-probe.md](cc-session-2026-12-17-outdoor-nhl-venue-probe.md) | probe: find the outdoor NHL games on ESPN's scoreboard and read what their venue says |
+| `074e8a4` | 2026-12-17 | [cc-session-2026-12-16-gio-indoor-families-lab.md](cc-session-2026-12-16-gio-indoor-families-lab.md) | docs: the breadth sweep ran on the pushed code, and the GIO records say what is pushed |
+| `074e8a4` | 2026-12-17 | [cc-session-2026-12-16-gio-unavailable-players-lab.md](cc-session-2026-12-16-gio-unavailable-players-lab.md) | docs: the breadth sweep ran on the pushed code, and the GIO records say what is pushed |
+| `1f17910` | 2026-12-17 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-17T00:36 [skip ci] |
+| `f5fe764` | 2026-12-17 | [gio-breadth-sweep-20261217T003217Z.json](gio-breadth-sweep-20261217T003217Z.json) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49942214180 |
+| `f5fe764` | 2026-12-17 | [gio-breadth-sweep-20261217T003217Z.txt](gio-breadth-sweep-20261217T003217Z.txt) | probe: GET /v2/gio for one game per sport and state from the deployed relay, run 49942214180 |
+| `a40ec18` | 2026-12-17 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | record: the second 18-shard measurement, and the ruling to keep 18 |
+| `2177d70` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `91026ea` | 2026-12-17 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of f9a601d [skip ci] |
 | `01ac011` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d1cf8de` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49929307620 |
