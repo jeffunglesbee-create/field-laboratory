@@ -58,6 +58,7 @@
     "check:pickem": "node scripts/pickem-check.mjs",
     "check:state": "node scripts/state-check.mjs",
     "check:drama-reading": "node scripts/drama-reading-check.mjs",
+    "check:backfill-soccer-labels": "node scripts/check-backfill-soccer-labels.mjs --self-test && node scripts/mutate-backfill-soccer-labels.mjs",
     "check:outlet-registry": "node scripts/outlet-registry-check.mjs",
     "check:scout-coinflip": "node scripts/scout-coinflip-check.mjs",
     "check:deep-cuts": "node scripts/deep-cuts-check.mjs",

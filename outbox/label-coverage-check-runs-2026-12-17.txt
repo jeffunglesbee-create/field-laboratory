@@ -1,0 +1,1034 @@
+LABEL-COVERAGE CHECK: RUN RECORDS (2026-12-17)
+
+What this is. The unedited output of every command that produced a number in outbox/cc-session-2026-12-17-label-coverage-lab.md, and the source of each scratch probe that is not
+committed as a file (they are probes and sweeps of one session, not part of the check). Part A is output. Part B is source. Nothing below is edited except that a section's header
+names the command that produced it.
+
+The scripts under test (the final bytes: none of them was edited after the runs below):
+  scripts/check-backfill-soccer-labels.mjs  31162 bytes, 382 lines, sha256 c1f80711c118e4a77e068652f85f36f400f403ab6ddbc43b2b25546eead290b6
+  scripts/mutate-backfill-soccer-labels.mjs  53981 bytes, 542 lines, sha256 ed4aebb66b74c8ec86eb0e60816782654342e5bd0f7cfe31113249be7fe2ba9b
+
+The relay sources the live readings read: field-relay-nba fff339f. src/index.js and scripts/drama-backfill.mjs are identical at origin/main a536142 (git diff --quiet fff339f origin/main
+-- src/index.js scripts/drama-backfill.mjs exits 0, read 2026-12-17).
+
+====================================================================================================
+A1   $ node premises.mjs /home/user/field-relay-nba   (Rule 100: one command per premise, before the check was built; re-run 2026-12-17 on the same sources)
+====================================================================================================
+P1  anchor '\n  const LEAGUES = [' occurs  =>  1
+P1b  the same text without the newline ('  const LEAGUES = [') occurs  =>  2
+P1c  any 'const LEAGUES = [' occurs  =>  2
+P1d  first '\n  ];' after the anchor sits this many bytes on  =>  10699
+P2  LEAGUES literal evaluates: rows / soccer rows / distinct soccer labels  =>  26 / 19 / 19
+P2b  row keys seen  =>  sport,league,label,individual
+P2c  raw regex (comment lines dropped) soccer labels vs evaluated: equal sets  =>  true (19 raw)
+P2d  'sport:' soccer text inside comment lines of the block  =>  0
+P3  anchor 'const SOCCER_LEAGUE_LABELS = {' occurs  =>  1
+P3b  SOCCER_LEAGUE_LABELS evaluates: entries  =>  19
+P3c  raw line scan values vs evaluated values: equal sets  =>  true (19 raw)
+P3d  LEAGUES soccer label set equals SOCCER_LEAGUE_LABELS value set  =>  true
+P4  classifier anchors occur (from, to)  =>  1, 1
+P4b  slice order ok (from before to)  =>  true
+P4c  slice evaluates with no parameters; typeof  =>  function
+P5  labels classified soccer / total distinct  =>  19 / 19
+P5b  any label NOT soccer  =>  []
+P5c  controls: classifySport('') / ('NBA') / (null)  =>  other / other / other
+P6  NUL bytes in src/index.js (latin1 read)  =>  2
+
+====================================================================================================
+A2   $ node premises-neg.mjs /home/user/field-relay-nba   (the same probe with one premise made false on purpose, to show the probe can say false: P3c)
+====================================================================================================
+P1  anchor '\n  const LEAGUES = [' occurs  =>  1
+P1b  the same text without the newline ('  const LEAGUES = [') occurs  =>  2
+P1c  any 'const LEAGUES = [' occurs  =>  2
+P1d  first '\n  ];' after the anchor sits this many bytes on  =>  10699
+P2  LEAGUES literal evaluates: rows / soccer rows / distinct soccer labels  =>  26 / 19 / 19
+P2b  row keys seen  =>  sport,league,label,individual
+P2c  raw regex (comment lines dropped) soccer labels vs evaluated: equal sets  =>  true (19 raw)
+P2d  'sport:' soccer text inside comment lines of the block  =>  0
+P3  anchor 'const SOCCER_LEAGUE_LABELS = {' occurs  =>  1
+P3b  SOCCER_LEAGUE_LABELS evaluates: entries  =>  19
+P3c  raw line scan values vs evaluated values: equal sets  =>  false (18 raw)
+P3d  LEAGUES soccer label set equals SOCCER_LEAGUE_LABELS value set  =>  true
+P4  classifier anchors occur (from, to)  =>  1, 1
+P4b  slice order ok (from before to)  =>  true
+P4c  slice evaluates with no parameters; typeof  =>  function
+P5  labels classified soccer / total distinct  =>  19 / 19
+P5b  any label NOT soccer  =>  []
+P5c  controls: classifySport('') / ('NBA') / (null)  =>  other / other / other
+P6  NUL bytes in src/index.js (latin1 read)  =>  2
+
+====================================================================================================
+A3   $ node anchors.mjs /home/user/field-relay-nba   (how many times each candidate anchor occurs in the real sources; the harness uses the frozen copies of the same text)
+====================================================================================================
+ 1 idx "    {sport:'soccer',    league:'eng.1',      label:'EPL'},"
+ 1 idx "    {sport:'soccer',    league:'ger.1',      label:'Bundesliga'},"
+ 1 idx "    {sport:'soccer',    league:'fra.1',      label:'Ligue 1'},"
+ 1 idx "    {sport:'soccer',    league:'eng.fa',       label:'FA Cup'},"
+ 1 idx "    wc26:       'FIFA World Cup',"
+ 1 idx "    ucl:        'UEFA Champions League',"
+ 1 idx "    epl:        'EPL',"
+ 1 idx "\n  const LEAGUES = ["
+ 1 idx "const SOCCER_LEAGUE_LABELS = {"
+ 1 idx "          const LEAGUES = ["
+ 1 bf "s === 'epl' || "
+ 1 bf "s === 'serie a' || "
+ 1 bf "s === 'efl championship' || "
+ 1 bf "s === 'fa cup' || "
+ 1 bf "s === 'efl cup' || "
+ 0 bf "s === 'efl trophy' || "
+ 1 bf "s.includes('soccer') || "
+ 2 bf "s.includes('world cup') || "
+ 1 bf "s.includes('wc26') ||"
+ 2 bf "s.includes('fifa') || "
+ 1 bf "s.includes('mls') || "
+ 0 bf "s.includes('liga') || "
+ 1 bf "s.includes('ligue') || "
+ 1 bf "s.includes('premier') || "
+ 1 bf "s.includes('league')) return 'soccer';"
+ 1 bf "  return 'other';\n}\n\nfunction soccerLeagueSlug"
+ 1 bf "function classifySport(sport) {"
+ 1 bf "function classifySport"
+ 1 bf "// === FIFA rankings (in-memory cache) ==="
+ 1 bf "  if (!sport) return 'other';"
+
+====================================================================================================
+A4   $ node scripts/check-backfill-soccer-labels.mjs --self-test
+====================================================================================================
+PASS  S01 tables whose every soccer label the classifier calls soccer pass: exit 0, five labels read, the coverage line says checked 5 of 5
+PASS  S02 a soccer row of the cron table that the classifier calls other fails, and the label and the table are named
+PASS  S03 a value of SOCCER_LEAGUE_LABELS that the classifier calls other fails, and that table is named
+PASS  S04 a label in both tables is named once, with both tables
+PASS  S05 a classifier without the exact name 'serie a' fails on Serie A and on no other label (the owner-approved mutation, in a fixture)
+PASS  S06 a row of another sport is not read: a basketball row labelled Copa del Rey passes
+PASS  S07 a commented-out soccer row is not a label
+PASS  S08 a row the evaluation sees and the text scan cannot (a double-quoted sport) is VOID, not a pass
+PASS  S09 a row the text scan sees and the evaluation cannot (inside a block comment) is VOID, not a pass
+PASS  S10 an entry of SOCCER_LEAGUE_LABELS the evaluation sees and the line scan cannot (a double-quoted value) is VOID, not a pass
+PASS  S11 a trailing comment on a row, and on an entry, does not make either reading blind
+PASS  S12 a start anchor that occurs twice is VOID and the count is said
+PASS  S13 a start anchor that occurs nowhere is VOID, for each of the three pieces, and the piece is named
+PASS  S14 an end anchor that does not follow its start is VOID, for the cron table and for the classifier
+PASS  S15 a table of the same name indented ten spaces is not the cron table: Copa del Rey in it is never read
+PASS  S16 a table ends at the first end marker after its start: a later array with a bad soccer row is not read
+PASS  S17 a table that holds no soccer row, and one that holds no label, are VOID: a check that read nothing does not pass
+PASS  S18 a classifier that calls every name soccer is VOID by its control, not a pass
+PASS  S19 a classifier that calls the empty name soccer is VOID by its control
+PASS  S20 a classifier that does not evaluate is VOID and says so
+PASS  S21 a table that is not a plain literal (a call in a row) is VOID and says so
+PASS  S22 the classifier is evaluated, not pattern-matched: a name that only a comment mentions is not a name it knows
+PASS  S23 a label the classifier calls another class than other (mlb) is also not soccer, and the class is printed
+PASS  S24 a label is classified exactly as stored: a trailing space makes a different label, and it is named
+PASS  S25 every unclassified label is named, not only the first, in sorted order, and the verdict counts them
+PASS  S26 a soccer row with no label is VOID, not skipped
+PASS  S27 the report says what it read and what it did not: both tables with their lines and counts, the classifier, the repair on a failure, the not-covered line
+PASS  S28 run as a command with --relay DIR: a good tree exits 0, a bad one exits 1 and names the label, a directory with neither source exits 2
+PASS  S29 run as a command, a --relay with no directory, an unknown argument, and an unknown argument after a good --relay DIR, each exit 2 with the usage line
+PASS  S30 an end marker that stands earlier in the file than a table is not that table's end: the table is read from its own start
+PASS  S31 a LEAGUES row that carries no sport is VOID and says so
+PASS  S32 two blind spots of the same size do not cancel: the readings are compared label for label, not by count
+PASS  S33 a label written twice in one table is one label: it is counted once and the table is named once
+PASS  S34 a row written with spaces inside its braces and around its colons and comma is read by the text scan as well as by the evaluation (a formatter must not make the check blind)
+PASS  S35 the last entry of SOCCER_LEAGUE_LABELS, written with no trailing comma, is read by the line scan as well as by the evaluation
+self-test: 35/35
+
+====================================================================================================
+A5   $ node scripts/check-backfill-soccer-labels.mjs --relay /home/user/field-relay-nba   (the live reading)
+====================================================================================================
+BACKFILL-LABELS-A: every soccer label the relay can write is one the backfill's own classifySport calls soccer
+LEAGUES (src/index.js line 8905, the cron table): 19 soccer rows of 26, 19 distinct labels; read twice, evaluated 19 and text scan 19
+SOCCER_LEAGUE_LABELS (src/index.js line 2470): 19 labels, 19 distinct; read twice, evaluated 19 and text scan 19
+classifier: scripts/drama-backfill.mjs classifySport (line 305), evaluated, not pattern-matched; controls: the empty name and NBA are not soccer
+checked 19 of 19 soccer labels: 19 called soccer by classifySport, 0 not (LEAGUES 19, SOCCER_LEAGUE_LABELS 19, in both 19)
+not covered: a label another writer stores that neither table lists (the client's own sport strings, any label D1 holds); a soccer competition added to neither table; a name outside both tables, which no clause of the classifier was asked about
+verdict: PASS: all 19 soccer labels are called soccer
+
+====================================================================================================
+A6   $ node owner-pair.mjs   (the two mutations the owner approved, on COPIES OF THE REAL relay sources, by direct command; CONTROL first)
+====================================================================================================
+
+=== CONTROL  the unmutated real relay sources
+$ node scripts/check-backfill-soccer-labels.mjs --relay <copy>   -> exit 0
+BACKFILL-LABELS-A: every soccer label the relay can write is one the backfill's own classifySport calls soccer
+LEAGUES (src/index.js line 8905, the cron table): 19 soccer rows of 26, 19 distinct labels; read twice, evaluated 19 and text scan 19
+SOCCER_LEAGUE_LABELS (src/index.js line 2470): 19 labels, 19 distinct; read twice, evaluated 19 and text scan 19
+classifier: scripts/drama-backfill.mjs classifySport (line 305), evaluated, not pattern-matched; controls: the empty name and NBA are not soccer
+checked 19 of 19 soccer labels: 19 called soccer by classifySport, 0 not (LEAGUES 19, SOCCER_LEAGUE_LABELS 19, in both 19)
+not covered: a label another writer stores that neither table lists (the client's own sport strings, any label D1 holds); a soccer competition added to neither table; a name outside both tables, which no clause of the classifier was asked about
+verdict: PASS: all 19 soccer labels are called soccer
+
+=== I01      a soccer row labelled Copa del Rey added to the cron table, after the Ligue 1 row
+$ node scripts/check-backfill-soccer-labels.mjs --relay <copy>   -> exit 1
+BACKFILL-LABELS-A: every soccer label the relay can write is one the backfill's own classifySport calls soccer
+LEAGUES (src/index.js line 8905, the cron table): 20 soccer rows of 27, 20 distinct labels; read twice, evaluated 20 and text scan 20
+SOCCER_LEAGUE_LABELS (src/index.js line 2470): 19 labels, 19 distinct; read twice, evaluated 19 and text scan 19
+classifier: scripts/drama-backfill.mjs classifySport (line 305), evaluated, not pattern-matched; controls: the empty name and NBA are not soccer
+UNCLASSIFIED  "Copa del Rey"  (LEAGUES)  classifySport returns "other", so the backfill stores that final NotScored (drama_peak 0), write-once, before any ESPN request
+repair: add the exact name to classifySport in scripts/drama-backfill.mjs, one exact name each as the existing ones are; never a substring such as cup, which would call soccer a name it does not mean
+checked 20 of 20 soccer labels: 19 called soccer by classifySport, 1 not (LEAGUES 20, SOCCER_LEAGUE_LABELS 19, in both 19)
+not covered: a label another writer stores that neither table lists (the client's own sport strings, any label D1 holds); a soccer competition added to neither table; a name outside both tables, which no clause of the classifier was asked about
+verdict: FAIL: 1 of 20 soccer labels is not called soccer by classifySport
+
+=== I02      the classifier loses the exact name 'serie a'
+$ node scripts/check-backfill-soccer-labels.mjs --relay <copy>   -> exit 1
+BACKFILL-LABELS-A: every soccer label the relay can write is one the backfill's own classifySport calls soccer
+LEAGUES (src/index.js line 8905, the cron table): 19 soccer rows of 26, 19 distinct labels; read twice, evaluated 19 and text scan 19
+SOCCER_LEAGUE_LABELS (src/index.js line 2470): 19 labels, 19 distinct; read twice, evaluated 19 and text scan 19
+classifier: scripts/drama-backfill.mjs classifySport (line 305), evaluated, not pattern-matched; controls: the empty name and NBA are not soccer
+UNCLASSIFIED  "Serie A"  (LEAGUES, SOCCER_LEAGUE_LABELS)  classifySport returns "other", so the backfill stores that final NotScored (drama_peak 0), write-once, before any ESPN request
+repair: add the exact name to classifySport in scripts/drama-backfill.mjs, one exact name each as the existing ones are; never a substring such as cup, which would call soccer a name it does not mean
+checked 19 of 19 soccer labels: 18 called soccer by classifySport, 1 not (LEAGUES 19, SOCCER_LEAGUE_LABELS 19, in both 19)
+not covered: a label another writer stores that neither table lists (the client's own sport strings, any label D1 holds); a soccer competition added to neither table; a name outside both tables, which no clause of the classifier was asked about
+verdict: FAIL: 1 of 19 soccer labels is not called soccer by classifySport
+
+====================================================================================================
+A7   $ node scripts/mutate-backfill-soccer-labels.mjs   (the harness: 34 input mutants on the frozen texts, 54 guard mutants on a copy of the check)
+====================================================================================================
+positive control: the unmutated copy passes
+control: self-test: 35/35  (35 cases; the text of the check and its printed run list the same 35)
+control: the unmutated frozen texts pass: checked 19 of 19 soccer labels
+ok    I01 a soccer row labelled Copa del Rey is added to the cron table: exit 1, FAIL, named [Copa del Rey]
+ok    I02 the classifier loses the exact name 'serie a': exit 1, FAIL, named [Serie A]
+ok    I03 a soccer row of the cron table is relabelled Copa del Rey (Bundesliga stays in the other table): exit 1, FAIL, named [Copa del Rey]
+ok    I04 a value of SOCCER_LEAGUE_LABELS is Copa del Rey: exit 1, FAIL, named [Copa del Rey]
+ok    I05 the classifier loses 'efl championship': exit 1, FAIL, named [EFL Championship]
+ok    I06 the classifier loses 'fa cup': exit 1, FAIL, named [FA Cup]
+ok    I07 the classifier loses 'efl cup': exit 1, FAIL, named [EFL Cup]
+ok    I08 the classifier loses 'efl trophy': exit 1, FAIL, named [EFL Trophy]
+ok    I09 the classifier loses 'epl': exit 1, FAIL, named [EPL]
+ok    I10 the classifier loses s.includes('mls'): exit 1, FAIL, named [MLS]
+ok    I11 the classifier loses s.includes('liga') (Bundesliga holds it too; 'league' does not reach either): exit 1, FAIL, named [Bundesliga, La Liga]
+ok    I12 the classifier loses s.includes('ligue'): exit 1, FAIL, named [Ligue 1]
+ok    I13 the classifier loses s.includes('league') (eight labels are named by 'league' alone): exit 1, FAIL, named [EFL League One, EFL League Two, UEFA Champions League, UEFA Champions League Qualifying, UEFA Europa Conference League, UEFA Europa Conference League Qualifying, UEFA Europa League, UEFA Europa League Qualifying]
+ok    I14 the classifier loses 'world cup' and 'fifa' together: exit 1, FAIL, named [FIFA World Cup]
+ok    E01 EQUIVALENT: the classifier loses s.includes('soccer') (no label of either table holds the word): exit 0, PASS, named []
+ok    E02 EQUIVALENT: the classifier loses s.includes('premier') (no label holds it; EPL is the exact name): exit 0, PASS, named []
+ok    E03 EQUIVALENT: the classifier loses s.includes('wc26') (no label holds it): exit 0, PASS, named []
+ok    E04 EQUIVALENT: the classifier loses 'world cup' alone ('fifa' still names FIFA World Cup): exit 0, PASS, named []
+ok    E05 EQUIVALENT: the classifier loses 'fifa' alone ('world cup' still names FIFA World Cup): exit 0, PASS, named []
+ok    I15 the classifier never says soccer (its soccer branch returns other): every label is named: exit 1, FAIL, named [Bundesliga, EFL Championship, EFL Cup, EFL League One, EFL League Two, EFL Trophy, EPL, FA Cup, FIFA World Cup, La Liga, Ligue 1, MLS, Serie A, UEFA Champions League, UEFA Champions League Qualifying, UEFA Europa Conference League, UEFA Europa Conference League Qualifying, UEFA Europa League, UEFA Europa League Qualifying]
+ok    I16 the classifier says soccer for every name (the last line returns soccer): VOID by the control, not a pass: exit 2, VOID, named [], reason as declared
+ok    I17 the classifier says soccer for the empty name: VOID by the control: exit 2, VOID, named [], reason as declared
+ok    E06 EQUIVALENT: a row of another sport is labelled Copa del Rey (not a soccer row, so not this check): exit 0, PASS, named []
+ok    E07 EQUIVALENT: a commented-out soccer row labelled Copa del Rey (a comment is not a row): exit 0, PASS, named []
+ok    E08 EQUIVALENT: a trailing comment on a cron-table row (the text scan must still read the row, not call it blind): exit 0, PASS, named []
+ok    E09 EQUIVALENT: a trailing comment on a SOCCER_LEAGUE_LABELS entry (the line scan must still read the entry): exit 0, PASS, named []
+ok    I18 the ten-space decoy table gets a two-space indent: the cron-table anchor occurs twice: exit 2, VOID, named [], reason as declared
+ok    I19 the cron table is renamed: the anchor occurs nowhere: exit 2, VOID, named [], reason as declared
+ok    I20 SOCCER_LEAGUE_LABELS is renamed: the anchor occurs nowhere: exit 2, VOID, named [], reason as declared
+ok    I21 classifySport is renamed (the anchor is a prefix of the new name, which then evaluates to nothing): exit 2, VOID, named [], reason as declared
+ok    I22 the FIFA rankings banner that ends the classifier's text is renamed: the end anchor occurs nowhere: exit 2, VOID, named [], reason as declared
+ok    I23 a cron-table row is written with a double-quoted sport: evaluated, and invisible to the text scan: exit 2, VOID, named [], reason as declared
+ok    I24 a SOCCER_LEAGUE_LABELS value is double-quoted: evaluated, and invisible to the line scan: exit 2, VOID, named [], reason as declared
+ok    I25 a soccer row inside a block comment: seen by the text scan, not by the evaluation: exit 2, VOID, named [], reason as declared
+ok    G01 the cron-table anchor matches at any indent (the ten-space table of the same name is found too: every fixture holds it, so every run is VOID): red [S01,S02,S03,S04,S05,S06,S07,S08,S09,S10,S11,S12,S13,S14,S15,S16,S17,S18,S19,S20,S21,S22,S23,S24,S25,S26,S27,S28,S30,S31,S32,S33,S34,S35]
+ok    G02 a start anchor that occurs more than once is not VOID (only one that occurs nowhere is): red [S12]
+ok    G03 the start-anchor VOID line does not name the piece: red [S12,S13]
+ok    G04 the end-anchor VOID line does not name the piece: red [S14]
+ok    G05 a piece ends at the first end marker anywhere in the file, not the first one after its start: red [S30]
+ok    G06 a piece ends at the LAST end marker in the file, not the first one after its start: red [S16]
+ok    G07 the line a piece starts on is one too low when the anchor begins with a newline: red [S27]
+ok    G08 a piece that does not evaluate is not recorded (the run goes on with nothing, and throws): red [S20,S21]
+ok    G09 a LEAGUES row with no sport is accepted and ignored: red [S31]
+ok    G10 a soccer label that is not a non-empty string is not a VOID of its own (the two readings then disagree, with another message): red [S26]
+ok    G11 the text scan reads comment lines too: red [S07]
+ok    G12 the text scan drops only comment lines that start in column 0 (an indented comment row is read): red [S07]
+ok    G13 the row scan accepts a double-quoted sport (so a row the evaluation sees is no longer one the scan is blind to): red [S08,S32]
+ok    G14 the line scan accepts a double-quoted value: red [S10]
+ok    G15 the line scan does not tolerate a trailing comment on an entry (so it is blind to a harmless row): red [S11]
+ok    G16 the two readings of the cron table are not compared: red [S08,S09,S32]
+ok    G17 the two readings of SOCCER_LEAGUE_LABELS are not compared: red [S10]
+ok    G18 the readings are compared by count, not label for label: red [S32]
+ok    G19 a cron table with no soccer row is not VOID: red [S17]
+ok    G20 a SOCCER_LEAGUE_LABELS with no entry is not VOID: red [S17]
+ok    G21 the control on the name NBA is gone: red [S18]
+ok    G22 the control on the empty name is gone: red [S19]
+ok    G23 only the class 'other' counts as not soccer (a label called mlb passes): red [S23]
+ok    G24 a label is trimmed before it is classified: red [S24]
+ok    G25 the first label that is not soccer ends the classification: red [S25]
+ok    G26 the labels are classified and printed in the order the tables hold them, not sorted: red [S25]
+ok    G27 a table is listed once per row that carries the label, not once: red [S33]
+ok    G28 the count of labels in both tables is the count of all labels: red [S02,S03]
+ok    G29 a label that is not soccer does not change the exit code: red [S02,S03,S04,S05,S22,S23,S24,S25,S28]
+ok    G30 VOID exits 1, the code of a label that is not soccer: red [S08,S09,S10,S12,S13,S14,S17,S18,S19,S20,S21,S26,S28,S31,S32]
+ok    G31 the coverage line has no denominator: red [S01,S02,S03,S33]
+ok    G32 the not-covered line is not the not-covered line: red [S27]
+ok    G33 the repair line is printed on a pass too: red [S27]
+ok    G34 the class the classifier returned is not printed (it says other every time): red [S23]
+ok    G35 the label is printed without quotes: red [S02,S03,S04,S05,S23,S25,S28]
+ok    G36 only the first table that holds a label is named: red [S04,S05]
+ok    G37 a source that cannot be read is not VOID (the check goes on with the error object and throws): red [S28]
+ok    G38 the command exits 0 whatever the verdict: red [S28]
+ok    G39 a usage error exits 1, the code of a label that is not soccer: red [S29]
+ok    G40 the command ignores --relay and reads the current directory: red [S28]
+ok    G41 --relay with no directory is not a usage error: red [S29]
+ok    G42 an unknown argument is not a usage error: red [S29]
+ok    G43 an unknown argument after a good --relay DIR is not a usage error (every argument must be unknown, not any): red [S29]
+ok    G44 the row scan does not allow spaces after the opening brace: red [S34]
+ok    G45 the row scan does not allow spaces after "sport:": red [S34]
+ok    G46 the row scan does not allow spaces between the sport and the comma: red [S34]
+ok    G47 the row scan does not allow spaces after "label:": red [S34]
+ok    G48 the line scan requires a trailing comma (the last entry of a table has none): red [S35]
+ok    G49 the VOID line for a SOCCER_LEAGUE_LABELS anchor misnames the piece: red [S13]
+ok    G50 the report does not open with its title line: red [S27]
+ok    GE1 VOID-ONLY: the row scan is greedy between the sport and the label (it differs only on a row with two label keys before its first closing brace: a repeated key, which the original calls blind, or a nested object, which the mutant calls blind; neither table has one): red []
+ok    GE2 EQUIVALENT: the second N of "checked N of N" is the evaluated count (the readings agreed label for label, or the run was VOID, so the two cannot differ on a run that prints it): red []
+ok    GE3 VOID-ONLY: the readings are compared in document order, not sorted (they differ only for a table with an integer-like key, which JavaScript lists first and none has; a run where they differed would be VOID): red []
+ok    GE4 VOID-ONLY: the control on the empty name tests for anything but 'other' (it differs only for a classifier that answers neither soccer nor other for the empty name; the relay's, and every fixture's, answers other; one that did would be VOID): red []
+
+75 of 75 mutations caught: each turned exactly its declared result (a mutant that turned any other result is not counted); 13 of 13 declared-green mutants (EQUIVALENT or VOID-ONLY, each with its reason in its line) stayed green
+coverage: 88 of 88 mutants applied (anchors unique, text changed): 34 input mutants against the frozen texts IDX and BF (199 and 30 lines), 54 guard mutants against check-backfill-soccer-labels.mjs; 35 of 35 self-test cases are the declared red set of at least one guard mutant
+not covered: the process exit when the check is imported rather than run; the wording of the explanatory lines; the test runner's own tally and exit lines (the controls above and every red set here depend on them, but no mutant of them is run); what a copy in another repository does with its own tree (each repository runs the check on itself, in the step that runs this harness); the relay's live text, which is the check's own run and not these mutants' subject
+
+real	0m16.029s
+user	0m11.713s
+sys	0m4.514s
+
+====================================================================================================
+A8   $ node h-paths.mjs   (Rule 90 for the harness itself: 17 scenarios, each makes the harness fail one way on scratch copies; the declared result is in each line)
+====================================================================================================
+ok    H00 the unedited pair, copied side by side, runs clean (the scratch layout itself works): exit 0 (declared 0); 75 of 75 mutations caught: each turned exactly its declared result (a mutant that turned any other result is not counted); 13 of 13 declared-green mutants (EQUIVALENT or VOID-ONLY, each with its reason in its line) stayed green 
+ok    H01 G02 declares a red set that is not the one it makes (S13 for S12): exit 1 (declared 1); MISS G02 a start anchor that occurs more than once is not VOID (only one that occurs nowhere is): red [S12], declared [S13]
+ok    H02 I01 declares exit 0 where the check exits 1: exit 1 (declared 1); MISS I01 a soccer row labelled Copa del Rey is added to the cron table: exit 1, FAIL, named [Copa del Rey], declared exit 0 PASS
+ok    H03 a mutant whose anchor occurs more than once aborts, it is not reported as not caught: exit 3 (declared 3); ABORT: HX1: anchor 1 occurs 140 times
+ok    H04 a mutant that declares a case the check does not have aborts: exit 3 (declared 3); ABORT: HX2 declares S99, which is not a case of check-backfill-soccer-labels.mjs
+ok    H05 a mutant whose replacement changes nothing aborts: exit 3 (declared 3); ABORT: HX3: anchor 1 changed nothing
+ok    H06 the unmutated check copy is red (a case that always throws): control 1 stops the run: exit 1 (declared 1); FAIL — the UNMUTATED copy is red, or its --self-test never ran, so no verdict below would be about the mutation (exit 1, red [S99]
+ok    H07 the unmutated check copy prints no tally line: control 1 stops the run: exit 1 (declared 1); FAIL — the UNMUTATED copy is red, or its --self-test never ran, so no verdict below would be about the mutation (exit 0, red [], tally line ABSENT
+ok    H08 a case the check's text lists but its run never executes (inside a block comment): the case list read from the text and the one the run printed differ, control 1 stops the run: exit 1 (declared 1); FAIL — the case list read from the check's text (36:
+ok    H09 the unmutated frozen texts fail the check (a Copa del Rey entry added to the labels table): control 2 stops the run: exit 1 (declared 1); FAIL — the UNMUTATED frozen texts do not pass the check (exit 1)
+ok    H10 an argument is a usage error: exit 3 (declared 3); ABORT: usage: node scripts/mutate-backfill-soccer-labels.mjs
+ok    H11 a VOID mutant that declares no reason aborts: exit 3 (declared 3); ABORT: I16 declares a VOID and not its reason
+ok    H12 a VOID mutant whose declared reason is not the reason the check gives is a miss: exit 1 (declared 1); MISS I16 the classifier says soccer for every name (the last line returns soccer): VOID by the control, not a pass: exit 2, VOID, named [], REASON NOT AS DECLARED
+ok    H13 a mutant declared green that turns the check red is a miss (GE3 made to say every reading differs): exit 1 (declared 1); MISS GE3 VOID-ONLY: the readings are compared in document order, not sorted (they differ only for a table with an integer-like key, which JavaScript lists first and none has; a run where they differed would be VOID): red [S01,S02,
+ok    H14 an input mutant declared green that turns the check red is a miss (E06 given a soccer sport): exit 1 (declared 1); MISS E06 EQUIVALENT: a row of another sport is labelled Copa del Rey (not a soccer row, so not this check): exit 1, FAIL
+ok    H15 G02 declares one case more than it turns red (S12 and S13): exit 1 (declared 1); MISS G02 a start anchor that occurs more than once is not VOID (only one that occurs nowhere is): red [S12], declared [S12,S13]
+ok    H16 a case the run prints and the text reading misses (written [ 'S35'): a declared red set names it, so the harness aborts before running anything: exit 3 (declared 3); ABORT: G48 declares S35, which is not a case of check-backfill-soccer-labels.mjs
+
+17 of 17 harness red paths as declared (17 scenarios; 10 exit 1, 6 exit 3, 1 exit 0)
+
+real	1m55.796s
+user	1m24.386s
+sys	0m32.775s
+done-exit=0
+
+====================================================================================================
+A9   $ node scripts/mutate-copy-check.mjs --only backfill-soccer-labels   (the laboratory's own check of every mutate script: seven clauses, no exemption)
+====================================================================================================
+
+checked 1 of 22 mutate scripts (28 files named scripts/mutate-*, 6 exempt); 75 of 75 mutations caught inside them
+  exempt: mutate-copy-check.mjs: this file: it runs the others, it is not one of them
+  exempt: mutate-drama-backfill.py: needs .relay-src/scripts/drama-backfill.mjs, a checkout of another repo that its verify.yml job makes ("FAIL: no script at ..." when absent); works in a tempfile.TemporaryDirectory by its source
+  exempt: mutate-patent-watch.py: needs .client-src/.github/scripts/patent_watch.py, a checkout of another repo that its verify.yml job makes ("FAIL: no watcher at ..." when absent); works in a tempfile.TemporaryDirectory by its source
+  exempt: mutate-ppubs-probe.py: works in a tempfile.TemporaryDirectory by its source, but it had not finished in 200 s natively nor in 300 s under the python guard, so it is not run here; ppubs-query-probe.yml runs it
+  exempt: mutate-uefa-fit.mjs: works in an os.tmpdir() directory by its source (mkdtemp, removed on exit), but its control and 33 mutants are 34 runs of a check that took 43 s on a runner (run 46071082308) against this check's 180 s timeout, and it takes --only but no --self-test; uefa-fit-mutate.yml runs it
+  exempt: mutate-uefa-replicate.mjs: works in an os.tmpdir() directory by its source (mkdtemp, removed on exit), but its control and 109 mutants are 110 runs of scripts/check-uefa-replicate.mjs (each creating temp git repos) that exceed this check's 180 s timeout (measured run 46226628845: SIGKILL / exit null), and check-uefa-replicate.mjs takes no --self-test; uefa-replicate-run.yml runs it
+COVERAGE: the node guard wraps writeFileSync, appendFileSync, copyFileSync, renameSync, unlinkSync, rmSync, truncateSync (string or Buffer path) on scripts/ itself and under it.
+It does NOT see: the callback forms of those seven (fs.writeFile, fs.appendFile, fs.copyFile, fs.rename, fs.unlink, fs.rm, fs.truncate); fs.promises; write streams (fs.createWriteStream); openSync with a write flag, and the writeSync on its descriptor; mkdirSync, mkdtempSync and rmdirSync of a directory under scripts/; symlinkSync and linkSync into scripts/; chmodSync and utimesSync; a URL path; a path that reaches scripts/ through a symlinked directory; a shell-out. --self-test attempts 20 forms under those statements, each on a fresh fixture, and requires every one to succeed.
+cpSync is in neither list: on Node v22.22.0 (measured 2026-11-05) a file copy into scripts/ is refused only because cpSync calls the wrapped copyFileSync, and a directory copy is not seen; which of the two a Node does is not promised.
+The python guard sees an open for writing, os.rename, os.remove, os.truncate and shutil.rmtree, on scripts/ itself and under it.
+It does NOT see: os.symlink and os.link into scripts/; os.mkdir and os.rmdir of a directory under scripts/; os.chmod and os.utime; an open or a remove relative to a directory descriptor (dir_fd); a path that reaches scripts/ through a symlinked directory; a shell-out. --self-test attempts 10 forms under those statements, each on a fresh fixture, and requires every one to succeed.
+
+PASS  there are scripts to check
+PASS  EVERY scripts/mutate-* FILE IS CHECKED OR EXEMPT WITH A REASON, AND EVERY WORKFLOW RUN LINE NAMES ONE (22 checked + 6 exempt = 28 files; 23 distinct run lines in .github/workflows)
+PASS  backfill-soccer-labels: runs to the end and every mutation is caught, with $TMPDIR behind a symlink
+PASS  backfill-soccer-labels: prints the positive control
+PASS  backfill-soccer-labels: a copy that cannot run stops it (the control is enforced, not only printed)
+PASS  backfill-soccer-labels: a copy whose self-test never ran stops it too (exit 0 and no output is not a pass)
+PASS  backfill-soccer-labels: writes nothing under scripts/ that its guard can see (the coverage is printed at the end)
+PASS  backfill-soccer-labels: wrote somewhere else, so the clause above is not vacuous
+PASS  backfill-soccer-labels: removes its temporary copy when it ends, whether it passes or stops (nothing is left in $TMPDIR)
+
+9/9 checks passed
+
+real	0m17.471s
+user	0m12.691s
+sys	0m5.166s
+
+====================================================================================================
+A10   $ node sweep.mjs scripts/check-backfill-soccer-labels.mjs   (mechanical operator sweep of the check's logic region, run through the check's own --self-test; SURVIVED = the self-test cannot tell it from the original)
+====================================================================================================
+191 candidate mutants over 383 lines (logic lines 41-166 and 360-383)
+killed 152, SURVIVED 7, invalid (syntax) 32, unchanged 0
+L56  [delete line]
+    was: /** The text of one piece and the line it starts on, or why it cannot be found exactly once. */
+    now: (deleted)
+L76  [delete line]
+    was: /** What `a` holds that `b` does not, counting repeats. */
+    now: (deleted)
+L86  [delete line]
+    was: /** The verdict on two source texts: { code, checked, of, bad: [{ label, tables, cls }], lines }. */
+    now: (deleted)
+L153  [delete line]
+    was: /** The verdict on a relay checkout: reads the two sources from DIR. */
+    now: (deleted)
+L365  [delete line]
+    was: console.log(`${ok ? 'PASS' : 'FAIL'}  ${id} ${what}`)
+    now: (deleted)
+L366  [delete line]
+    was: if (!ok) failed += 1
+    now: (deleted)
+L369  [op \?  -> "? !"]
+    was: process.exit(failed ? 1 : 0)
+    now: process.exit(failed ? !1 : 0)
+
+====================================================================================================
+A11   $ node sweep-re.mjs scripts/check-backfill-soccer-labels.mjs   (deleting each token of the three regex lines of the second reading, one at a time)
+====================================================================================================
+regex token deletions: 43 distinct, killed 34, SURVIVED 7, invalid 2
+L70 delete "\\{" at col 17
+    const RAW_ROW = /\s*sport:\s*'soccer'\s*,[^}]*?label:\s*'([^']+)'/g
+L70 delete "," at col 42
+    const RAW_ROW = /\{\s*sport:\s*'soccer'\s*[^}]*?label:\s*'([^']+)'/g
+L70 delete "?" at col 48
+    const RAW_ROW = /\{\s*sport:\s*'soccer'\s*,[^}]*label:\s*'([^']+)'/g
+L71 delete "^" at col 19
+    const RAW_ENTRY = /\s*[A-Za-z0-9_]+:\s*'([^']+)'\s*,?\s*(?:\/\/.*)?$/
+L71 delete "\\s*" at col 49
+    const RAW_ENTRY = /^\s*[A-Za-z0-9_]+:\s*'([^']+)',?\s*(?:\/\/.*)?$/
+L71 delete "\\/\\/" at col 60
+    const RAW_ENTRY = /^\s*[A-Za-z0-9_]+:\s*'([^']+)'\s*,?\s*(?:.*)?$/
+L71 delete "$" at col 68
+    const RAW_ENTRY = /^\s*[A-Za-z0-9_]+:\s*'([^']+)'\s*,?\s*(?:\/\/.*)?/
+
+====================================================================================================
+A12   $ node sweep-pieces.mjs scripts/check-backfill-soccer-labels.mjs   (boolean flips and one-character edits of each string of the PIECES table, which names the three places the check reads)
+====================================================================================================
+PIECES/pieceOf region lines 48-65: 31 mutants, killed 23, SURVIVED 6, invalid 2
+L49 [string "\\n  const LEAGUES = [" minus last char]
+    leagues: { file: INDEX, name: 'LEAGUES (the cron table)', from: '\n  const LEAGUES = ', to: '\n  ];', keepEnd: true, decl: 'LEAGUES' },
+L50 [string "const SOCCER_LEAGUE_LABELS = {" minus last char]
+    labels: { file: INDEX, name: 'SOCCER_LEAGUE_LABELS', from: 'const SOCCER_LEAGUE_LABELS = ', to: '\n};', keepEnd: true, decl: 'SOCCER_LEAGUE_LABELS' },
+L50 [string "\\n};" minus last char]
+    labels: { file: INDEX, name: 'SOCCER_LEAGUE_LABELS', from: 'const SOCCER_LEAGUE_LABELS = {', to: '\n}', keepEnd: true, decl: 'SOCCER_LEAGUE_LABELS' },
+L51 [flip false]
+    classifier: { file: BACKFILL, name: 'classifySport', from: 'function classifySport', to: '// === FIFA rankings (in-memory cache) ===', keepEnd: true, decl: 'classifySport' },
+L51 [string "function classifySport" minus last char]
+    classifier: { file: BACKFILL, name: 'classifySport', from: 'function classifySpor', to: '// === FIFA rankings (in-memory cache) ===', keepEnd: false, decl: 'classifySport' },
+L51 [string "// === FIFA rankings (in-memory cache)  minus last char]
+    classifier: { file: BACKFILL, name: 'classifySport', from: 'function classifySport', to: '// === FIFA rankings (in-memory cache) ==', keepEnd: false, decl: 'classifySport' },
+
+====================================================================================================
+A13   $ node survivors.mjs   (Rule 100 for the survivor list of A10 to A12: each survivor is claimed to differ from the original only in whether a run is VOID; (1) the same output on the real relay sources, (2) the two verdicts side by side on a crafted shape)
+====================================================================================================
+original on the real relay sources: PASS(exit 0) checked 19 of 19
+
+R1  RAW_ROW: the opening brace
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: LEAGUES evaluates to 20 soccer labels and a text scan of the same block finds 19 (evaluated only
+      crafted shape, mutant:   PASS(exit 0) checked 20 of 20
+R2a RAW_ROW: the comma after the sport (a row whose sport is an expression that evaluates to soccer)
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: LEAGUES evaluates to 20 soccer labels and a text scan of the same block finds 19 (evaluated only
+      crafted shape, mutant:   PASS(exit 0) checked 20 of 20
+R2b RAW_ROW: the comma after the sport (a row whose sport evaluates to something that is not soccer)
+      real sources: identical output and exit code to the original
+      crafted shape, original: PASS(exit 0) checked 19 of 19
+      crafted shape, mutant:   VOID(exit 2) src/index.js: LEAGUES evaluates to 19 soccer labels and a text scan of the same block finds 20 (evaluated only
+R3  RAW_ROW: the lazy quantifier (GE1 in the harness; a row with two label keys)
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: LEAGUES evaluates to 20 soccer labels and a text scan of the same block finds 20 (evaluated only
+      crafted shape, mutant:   PASS(exit 0) checked 20 of 20
+R4  RAW_ENTRY: the start anchor
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: SOCCER_LEAGUE_LABELS evaluates to 20 labels and a text scan of the same block finds 19 (evaluate
+      crafted shape, mutant:   PASS(exit 0) checked 20 of 20
+R5  RAW_ENTRY: the whitespace between the closing quote and the comma
+      real sources: identical output and exit code to the original
+      crafted shape, original: PASS(exit 0) checked 19 of 19
+      crafted shape, mutant:   VOID(exit 2) src/index.js: SOCCER_LEAGUE_LABELS evaluates to 19 labels and a text scan of the same block finds 18 (evaluate
+R6  RAW_ENTRY: the // that opens a trailing comment
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: SOCCER_LEAGUE_LABELS evaluates to 19 labels and a text scan of the same block finds 18 (evaluate
+      crafted shape, mutant:   PASS(exit 0) checked 19 of 19
+R7  RAW_ENTRY: the end anchor
+      real sources: identical output and exit code to the original
+      crafted shape, original: VOID(exit 2) src/index.js: SOCCER_LEAGUE_LABELS evaluates to 19 labels and a text scan of the same block finds 18 (evaluate
+      crafted shape, mutant:   PASS(exit 0) checked 19 of 19
+GE3 the two readings are compared in document order, not sorted
+      real sources: identical output and exit code to the original
+      crafted shape, original: PASS(exit 0) checked 20 of 20
+      crafted shape, mutant:   VOID(exit 2) src/index.js: SOCCER_LEAGUE_LABELS evaluates to 20 labels and a text scan of the same block finds 20 (evaluate
+GE4 the empty-name control tests for anything but other
+      real sources: identical output and exit code to the original
+      crafted shape, original: PASS(exit 0) checked 19 of 19
+      crafted shape, mutant:   VOID(exit 2) scripts/drama-backfill.mjs: classifySport calls NBA soccer, so it does not tell soccer from anything else and 
+P1  PIECES.leagues: the opening bracket of the start anchor
+      real sources: identical output and exit code to the original
+P2  PIECES.labels: the opening brace of the start anchor
+      real sources: identical output and exit code to the original
+P3  PIECES.labels: the semicolon of the end anchor
+      real sources: identical output and exit code to the original
+P4  PIECES.classifier: keepEnd true (the banner comment joins the evaluated text)
+      real sources: identical output and exit code to the original
+P5  PIECES.classifier: the last letter of the start anchor
+      real sources: identical output and exit code to the original
+P6  PIECES.classifier: the last character of the end anchor
+      real sources: identical output and exit code to the original
+
+16 survivors measured; 0 not as claimed
+
+====================================================================================================
+A14   $ python3 scripts/check-browser-gate.py --plain-commands (before and after the two verify.yml steps), compared as sets
+====================================================================================================
+before: 81 commands, after: 81 commands, added: [], removed: []; node scripts/no-launch-check.mjs --pin-only: ok: the guard lists 81 command(s), the pinned 81 (EXPECTED_COMMANDS)
+(the two steps are in the drama-backfill job, which the browser guard's target jobs, verify and live, do not include)
+
+####################################################################################################
+PART B: SOURCE OF THE SCRATCH PROBES (not committed as files)
+####################################################################################################
+
+----------------------------------------------------------------------------------------------------
+premises.mjs
+----------------------------------------------------------------------------------------------------
+// Probe, not the check: one command per premise, run against the relay at HEAD (Rule 100).
+import fs from 'node:fs'
+const root = process.argv[2] || '.'
+const idx = fs.readFileSync(`${root}/src/index.js`, 'latin1')
+const nul = (idx.match(/\x00/g) || []).length
+const src = idx.replace(/\x00/g, '')
+const bf = fs.readFileSync(`${root}/scripts/drama-backfill.mjs`, 'utf8')
+const count = (s, n) => { let c = 0; for (let i = s.indexOf(n); i !== -1; i = s.indexOf(n, i + n.length)) c++; return c }
+const out = []
+const P = (id, claim, val) => out.push(`${id}  ${claim}  =>  ${val}`)
+P('P1', "anchor '\\n  const LEAGUES = [' occurs", count(src, '\n  const LEAGUES = ['))
+P('P1b', "the same text without the newline ('  const LEAGUES = [') occurs", count(src, '  const LEAGUES = ['))
+P('P1c', "any 'const LEAGUES = [' occurs", count(src, 'const LEAGUES = ['))
+const s0 = src.indexOf('\n  const LEAGUES = [')
+const open = s0 + '\n  const LEAGUES = '.length
+const endMark = src.indexOf('\n  ];', s0)
+P('P1d', "first '\\n  ];' after the anchor sits this many bytes on", endMark - s0)
+const lit = src.slice(open, endMark + '\n  ]'.length)
+let rows; try { rows = new Function('return ' + lit)() } catch (e) { rows = null; P('P2', 'LEAGUES literal evaluates', 'THROWS ' + e.message) }
+if (rows) {
+  const soc = rows.filter(r => r.sport === 'soccer')
+  P('P2', 'LEAGUES literal evaluates: rows / soccer rows / distinct soccer labels', `${rows.length} / ${soc.length} / ${new Set(soc.map(r => r.label)).size}`)
+  P('P2b', 'row keys seen', [...new Set(rows.flatMap(r => Object.keys(r)))].join(','))
+  const rawBlock = src.slice(open, endMark).split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n')
+  const rawLabels = [...rawBlock.matchAll(/\{\s*sport:\s*'soccer'\s*,[^}]*?label:\s*'([^']+)'/g)].map(m => m[1])
+  P('P2c', 'raw regex (comment lines dropped) soccer labels vs evaluated: equal sets', (JSON.stringify([...new Set(rawLabels)].sort()) === JSON.stringify([...new Set(soc.map(r => r.label))].sort())) + ` (${rawLabels.length} raw)`)
+  P('P2d', "'sport:' soccer text inside comment lines of the block", src.slice(open, endMark).split('\n').filter(l => /^\s*\/\//.test(l) && /sport:\s*'soccer'/.test(l)).length)
+  var tableLabels = soc.map(r => r.label)
+}
+const a = 'const SOCCER_LEAGUE_LABELS = {'
+P('P3', `anchor '${a}' occurs`, count(src, a))
+const i3 = src.indexOf(a); const j3 = src.indexOf('\n};', i3)
+let labels; try { labels = new Function('return ' + src.slice(i3 + a.length - 1, j3 + 2))() } catch (e) { P('P3b', 'labels literal evaluates', 'THROWS ' + e.message) }
+if (labels) {
+  P('P3b', 'SOCCER_LEAGUE_LABELS evaluates: entries', Object.keys(labels).length)
+  const body = src.slice(i3, j3).split('\n').filter(l => !/^\s*\/\//.test(l))
+  const rawVals = body.map(l => l.match(/^\s*[A-Za-z0-9_]+:\s*'([^']+)',?\s*$/)).filter(Boolean).map(m => m[1])
+  P('P3c', 'raw line scan values vs evaluated values: equal sets', (JSON.stringify([...rawVals].sort()) === JSON.stringify(Object.values(labels).sort())) + ` (${rawVals.length} raw)`)
+  P('P3d', 'LEAGUES soccer label set equals SOCCER_LEAGUE_LABELS value set', JSON.stringify([...new Set(tableLabels)].sort()) === JSON.stringify(Object.values(labels).sort()))
+}
+const A = 'function classifySport', Z = '// === FIFA rankings (in-memory cache) ==='
+P('P4', `classifier anchors occur (from, to)`, `${count(bf, A)}, ${count(bf, Z)}`)
+const slice = bf.slice(bf.indexOf(A), bf.indexOf(Z))
+P('P4b', 'slice order ok (from before to)', bf.indexOf(A) < bf.indexOf(Z))
+let cls; try { cls = new Function(slice + '\nreturn classifySport;')() } catch (e) { P('P4c', 'slice evaluates with NO parameters', 'THROWS ' + e.message) }
+if (cls) {
+  P('P4c', 'slice evaluates with no parameters; typeof', typeof cls)
+  const all = [...new Set([...(tableLabels || []), ...Object.values(labels || {})])]
+  const res = all.map(l => [l, cls(l)])
+  P('P5', 'labels classified soccer / total distinct', `${res.filter(r => r[1] === 'soccer').length} / ${all.length}`)
+  P('P5b', 'any label NOT soccer', JSON.stringify(res.filter(r => r[1] !== 'soccer')))
+  P('P5c', "controls: classifySport('') / ('NBA') / (null)", `${cls('')} / ${cls('NBA')} / ${cls(null)}`)
+}
+P('P6', 'NUL bytes in src/index.js (latin1 read)', nul)
+console.log(out.join('\n'))
+
+----------------------------------------------------------------------------------------------------
+premises-neg.mjs
+----------------------------------------------------------------------------------------------------
+// Probe, not the check: one command per premise, run against the relay at HEAD (Rule 100).
+import fs from 'node:fs'
+const root = process.argv[2] || '.'
+const idx = fs.readFileSync(`${root}/src/index.js`, 'latin1')
+const nul = (idx.match(/\x00/g) || []).length
+const src = idx.replace(/\x00/g, '')
+const bf = fs.readFileSync(`${root}/scripts/drama-backfill.mjs`, 'utf8')
+const count = (s, n) => { let c = 0; for (let i = s.indexOf(n); i !== -1; i = s.indexOf(n, i + n.length)) c++; return c }
+const out = []
+const P = (id, claim, val) => out.push(`${id}  ${claim}  =>  ${val}`)
+P('P1', "anchor '\\n  const LEAGUES = [' occurs", count(src, '\n  const LEAGUES = ['))
+P('P1b', "the same text without the newline ('  const LEAGUES = [') occurs", count(src, '  const LEAGUES = ['))
+P('P1c', "any 'const LEAGUES = [' occurs", count(src, 'const LEAGUES = ['))
+const s0 = src.indexOf('\n  const LEAGUES = [')
+const open = s0 + '\n  const LEAGUES = '.length
+const endMark = src.indexOf('\n  ];', s0)
+P('P1d', "first '\\n  ];' after the anchor sits this many bytes on", endMark - s0)
+const lit = src.slice(open, endMark + '\n  ]'.length)
+let rows; try { rows = new Function('return ' + lit)() } catch (e) { rows = null; P('P2', 'LEAGUES literal evaluates', 'THROWS ' + e.message) }
+if (rows) {
+  const soc = rows.filter(r => r.sport === 'soccer')
+  P('P2', 'LEAGUES literal evaluates: rows / soccer rows / distinct soccer labels', `${rows.length} / ${soc.length} / ${new Set(soc.map(r => r.label)).size}`)
+  P('P2b', 'row keys seen', [...new Set(rows.flatMap(r => Object.keys(r)))].join(','))
+  const rawBlock = src.slice(open, endMark).split('\n').filter(l => !/^\s*\/\//.test(l)).join('\n')
+  const rawLabels = [...rawBlock.matchAll(/\{\s*sport:\s*'soccer'\s*,[^}]*?label:\s*'([^']+)'/g)].map(m => m[1])
+  P('P2c', 'raw regex (comment lines dropped) soccer labels vs evaluated: equal sets', (JSON.stringify([...new Set(rawLabels)].sort()) === JSON.stringify([...new Set(soc.map(r => r.label))].sort())) + ` (${rawLabels.length} raw)`)
+  P('P2d', "'sport:' soccer text inside comment lines of the block", src.slice(open, endMark).split('\n').filter(l => /^\s*\/\//.test(l) && /sport:\s*'soccer'/.test(l)).length)
+  var tableLabels = soc.map(r => r.label)
+}
+const a = 'const SOCCER_LEAGUE_LABELS = {'
+P('P3', `anchor '${a}' occurs`, count(src, a))
+const i3 = src.indexOf(a); const j3 = src.indexOf('\n};', i3)
+let labels; try { labels = new Function('return ' + src.slice(i3 + a.length - 1, j3 + 2))() } catch (e) { P('P3b', 'labels literal evaluates', 'THROWS ' + e.message) }
+if (labels) {
+  P('P3b', 'SOCCER_LEAGUE_LABELS evaluates: entries', Object.keys(labels).length)
+  const body = src.slice(i3, j3).split('\n').filter(l => !/^\s*\/\//.test(l))
+  const rawVals = body.slice(2).map(l => l.match(/^\s*[A-Za-z0-9_]+:\s*'([^']+)',?\s*$/)).filter(Boolean).map(m => m[1])
+  P('P3c', 'raw line scan values vs evaluated values: equal sets', (JSON.stringify([...rawVals].sort()) === JSON.stringify(Object.values(labels).sort())) + ` (${rawVals.length} raw)`)
+  P('P3d', 'LEAGUES soccer label set equals SOCCER_LEAGUE_LABELS value set', JSON.stringify([...new Set(tableLabels)].sort()) === JSON.stringify(Object.values(labels).sort()))
+}
+const A = 'function classifySport', Z = '// === FIFA rankings (in-memory cache) ==='
+P('P4', `classifier anchors occur (from, to)`, `${count(bf, A)}, ${count(bf, Z)}`)
+const slice = bf.slice(bf.indexOf(A), bf.indexOf(Z))
+P('P4b', 'slice order ok (from before to)', bf.indexOf(A) < bf.indexOf(Z))
+let cls; try { cls = new Function(slice + '\nreturn classifySport;')() } catch (e) { P('P4c', 'slice evaluates with NO parameters', 'THROWS ' + e.message) }
+if (cls) {
+  P('P4c', 'slice evaluates with no parameters; typeof', typeof cls)
+  const all = [...new Set([...(tableLabels || []), ...Object.values(labels || {})])]
+  const res = all.map(l => [l, cls(l)])
+  P('P5', 'labels classified soccer / total distinct', `${res.filter(r => r[1] === 'soccer').length} / ${all.length}`)
+  P('P5b', 'any label NOT soccer', JSON.stringify(res.filter(r => r[1] !== 'soccer')))
+  P('P5c', "controls: classifySport('') / ('NBA') / (null)", `${cls('')} / ${cls('NBA')} / ${cls(null)}`)
+}
+P('P6', 'NUL bytes in src/index.js (latin1 read)', nul)
+console.log(out.join('\n'))
+
+----------------------------------------------------------------------------------------------------
+anchors.mjs
+----------------------------------------------------------------------------------------------------
+import fs from 'node:fs'
+const idx = fs.readFileSync('/home/user/field-relay-nba/src/index.js', 'utf8')
+const bf = fs.readFileSync('/home/user/field-relay-nba/scripts/drama-backfill.mjs', 'utf8')
+const n = (t, s) => t.split(s).length - 1
+const R = String.raw
+const cand = [
+  ['idx', "    {sport:'soccer',    league:'eng.1',      label:'EPL'},"],
+  ['idx', "    {sport:'soccer',    league:'ger.1',      label:'Bundesliga'},"],
+  ['idx', "    {sport:'soccer',    league:'fra.1',      label:'Ligue 1'},"],
+  ['idx', "    {sport:'soccer',    league:'eng.fa',       label:'FA Cup'},"],
+  ['idx', "    wc26:       'FIFA World Cup',"],
+  ['idx', "    ucl:        'UEFA Champions League',"],
+  ['idx', "    epl:        'EPL',"],
+  ['idx', "\n  const LEAGUES = ["],
+  ['idx', "const SOCCER_LEAGUE_LABELS = {"],
+  ['idx', "          const LEAGUES = ["],
+  ['bf', "s === 'epl' || "],
+  ['bf', "s === 'serie a' || "],
+  ['bf', "s === 'efl championship' || "],
+  ['bf', "s === 'fa cup' || "],
+  ['bf', "s === 'efl cup' || "],
+  ['bf', "s === 'efl trophy' || "],
+  ['bf', "s.includes('soccer') || "],
+  ['bf', "s.includes('world cup') || "],
+  ['bf', "s.includes('wc26') ||"],
+  ['bf', "s.includes('fifa') || "],
+  ['bf', "s.includes('mls') || "],
+  ['bf', "s.includes('liga') || "],
+  ['bf', "s.includes('ligue') || "],
+  ['bf', "s.includes('premier') || "],
+  ['bf', "s.includes('league')) return 'soccer';"],
+  ['bf', "  return 'other';\n}\n\nfunction soccerLeagueSlug"],
+  ['bf', "function classifySport(sport) {"],
+  ['bf', "function classifySport"],
+  ['bf', "// === FIFA rankings (in-memory cache) ==="],
+  ['bf', "  if (!sport) return 'other';"],
+]
+for (const [w, s] of cand) console.log(String(n(w === 'idx' ? idx : bf, s)).padStart(2), w, JSON.stringify(s).slice(0, 110))
+
+----------------------------------------------------------------------------------------------------
+owner-pair.mjs
+----------------------------------------------------------------------------------------------------
+// The owner's two named mutations, run by direct command on copies of the REAL relay sources (not the harness's frozen copies):
+//   I01 a soccer row labelled Copa del Rey in the cron table; I02 the classifier without the exact name 'serie a'.
+// Control first: the unmutated copy must pass. Each edit's anchor must occur exactly once and change the text.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+
+const RELAY = '/home/user/field-relay-nba'
+const CHECK = '/home/user/field-laboratory/scripts/check-backfill-soccer-labels.mjs'
+const idx = fs.readFileSync(path.join(RELAY, 'src/index.js'), 'utf8')
+const bf = fs.readFileSync(path.join(RELAY, 'scripts/drama-backfill.mjs'), 'utf8')
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'ownerpair-')))
+process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }))
+const once = (t, from, to, id) => {
+  const n = t.split(from).length - 1
+  if (n !== 1) { console.log(`SCAFFOLD ERROR ${id}: anchor occurs ${n} times`); process.exit(9) }
+  const next = t.replace(from, () => to)
+  if (next === t) { console.log(`SCAFFOLD ERROR ${id}: changed nothing`); process.exit(9) }
+  return next
+}
+const ROW = "    {sport:'soccer',    league:'fra.1',      label:'Ligue 1'},"
+const CLAUSE = "s === 'serie a' || "
+const runs = [
+  ['CONTROL  the unmutated real relay sources', idx, bf],
+  ['I01      a soccer row labelled Copa del Rey added to the cron table, after the Ligue 1 row', once(idx, ROW, `${ROW}\n    {sport:'soccer',    league:'esp.copa_del_rey', label:'Copa del Rey'},`, 'I01'), bf],
+  ["I02      the classifier loses the exact name 'serie a'", idx, once(bf, CLAUSE, '', 'I02')],
+]
+for (const [name, i, b] of runs) {
+  const dir = path.join(root, name.slice(0, 7).trim())
+  fs.mkdirSync(path.join(dir, 'src'), { recursive: true })
+  fs.mkdirSync(path.join(dir, 'scripts'), { recursive: true })
+  fs.writeFileSync(path.join(dir, 'src/index.js'), i)
+  fs.writeFileSync(path.join(dir, 'scripts/drama-backfill.mjs'), b)
+  const r = spawnSync(process.execPath, [CHECK, '--relay', dir], { encoding: 'utf8' })
+  console.log(`\n=== ${name}\n$ node scripts/check-backfill-soccer-labels.mjs --relay <copy>   -> exit ${r.status}`)
+  console.log(((r.stdout || '') + (r.stderr || '')).trimEnd())
+}
+
+----------------------------------------------------------------------------------------------------
+h-paths.mjs
+----------------------------------------------------------------------------------------------------
+// Rule 90 for the harness itself: make scripts/mutate-backfill-soccer-labels.mjs go red on purpose, one way per scenario, on scratch copies.
+// Each scenario edits a copy of the harness (h) and/or of the check (c) with a replacement whose anchor must occur exactly once and change the text,
+// writes the pair side by side as <dir>/scripts/ (the harness finds the check beside itself), runs the harness, and compares exit code and output with what was declared.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+
+const LAB = '/home/user/field-laboratory/scripts'
+const H0 = fs.readFileSync(path.join(LAB, 'mutate-backfill-soccer-labels.mjs'), 'utf8')
+const C0 = fs.readFileSync(path.join(LAB, 'check-backfill-soccer-labels.mjs'), 'utf8')
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'hpaths-')))
+process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }))
+
+const once = (text, from, to, id) => {
+  const n = text.split(from).length - 1
+  if (n !== 1) { console.log(`SCAFFOLD ERROR ${id}: anchor occurs ${n} times: ${JSON.stringify(from).slice(0, 160)}`); process.exit(9) }
+  const next = text.replace(from, () => to)
+  if (next === text) { console.log(`SCAFFOLD ERROR ${id}: changed nothing`); process.exit(9) }
+  return next
+}
+const G02 = "red: ['S12'] },"
+const S35 = "  ['S35', 'the last entry of SOCCER_LEAGUE_LABELS"
+const GE1 = "  { id: 'GE1',"
+const SB = 'const sameBag = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())'
+const I16WHY = ', why: /^VOID {2}scripts\\/drama-backfill\\.mjs: classifySport calls NBA soccer/m } },'
+
+const S = [
+  { id: 'H00', what: 'the unedited pair, copied side by side, runs clean (the scratch layout itself works)', want: { code: 0, re: /^\d+ of \d+ mutations caught: .*\n?/m } },
+  { id: 'H01', what: 'G02 declares a red set that is not the one it makes (S13 for S12)', h: (t) => once(t, "from: 'if (n !== 1) return { void:', to: 'if (n < 1) return { void:', red: ['S12'] },", "from: 'if (n !== 1) return { void:', to: 'if (n < 1) return { void:', red: ['S13'] },", 'H01'), want: { code: 1, re: /^MISS {2}G02 .*declared \[S13\]/m } },
+  { id: 'H02', what: 'I01 declares exit 0 where the check exits 1', h: (t) => once(t, "label:'Copa del Rey'},`, expect: { code: 1, red: ['Copa del Rey'] } },\n  { id: 'I02'", "label:'Copa del Rey'},`, expect: { code: 0, red: ['Copa del Rey'] } },\n  { id: 'I02'", 'H02'), want: { code: 1, re: /^MISS {2}I01 .*declared exit 0 PASS/m } },
+  { id: 'H03', what: 'a mutant whose anchor occurs more than once aborts, it is not reported as not caught', h: (t) => once(t, GE1, `  { id: 'HX1', what: 'x', from: 'const ', to: 'let ', red: ['S01'] },\n${GE1}`, 'H03'), want: { code: 3, re: /^ABORT: HX1: anchor 1 occurs \d+ times/m } },
+  { id: 'H04', what: 'a mutant that declares a case the check does not have aborts', h: (t) => once(t, GE1, `  { id: 'HX2', what: 'x', from: '${SB.replace(/'/g, "\\'")}', to: 'const sameBag = () => false', red: ['S99'] },\n${GE1}`, 'H04'), want: { code: 3, re: /^ABORT: HX2 declares S99, which is not a case of check-backfill-soccer-labels\.mjs/m } },
+  { id: 'H05', what: 'a mutant whose replacement changes nothing aborts', h: (t) => once(t, GE1, `  { id: 'HX3', what: 'x', from: '${SB.replace(/'/g, "\\'")}', to: '${SB.replace(/'/g, "\\'")}', red: [] },\n${GE1}`, 'H05'), want: { code: 3, re: /^ABORT: HX3: anchor 1 changed nothing/m } },
+  { id: 'H06', what: 'the unmutated check copy is red (a case that always throws): control 1 stops the run', c: (t) => once(t, S35, `  ['S99', 'forced red', () => { throw new Error('forced') }],\n${S35}`, 'H06'), want: { code: 1, re: /^FAIL — the UNMUTATED copy is red, or its --self-test never ran.*red \[S99\]/m } },
+  { id: 'H07', what: 'the unmutated check copy prints no tally line: control 1 stops the run', c: (t) => once(t, 'console.log(`self-test: ${CASES.length - failed}/${CASES.length}`)', 'console.log(`selftest: ${CASES.length - failed}/${CASES.length}`)', 'H07'), want: { code: 1, re: /^FAIL — the UNMUTATED copy is red, or its --self-test never ran.*tally line ABSENT/m } },
+  { id: 'H08', what: "a case the check's text lists but its run never executes (inside a block comment): the case list read from the text and the one the run printed differ, control 1 stops the run", c: (t) => once(t, S35, `/*\n  ['S36', 'in the text, never run', () => {}],\n*/\n${S35}`, 'H08'), want: { code: 1, re: /^FAIL — the case list read from the check's text \(36:/m } },
+  { id: 'H09', what: 'the unmutated frozen texts fail the check (a Copa del Rey entry added to the labels table): control 2 stops the run', h: (t) => once(t, "const SOCCER_LEAGUE_LABELS = {\n    wc26:       'FIFA World Cup',", "const SOCCER_LEAGUE_LABELS = {\n    copa:       'Copa del Rey',\n    wc26:       'FIFA World Cup',", 'H09'), want: { code: 1, re: /^FAIL — the UNMUTATED frozen texts do not pass the check \(exit 1\)/m } },
+  { id: 'H10', what: 'an argument is a usage error', args: ['--relay', 'x'], want: { code: 3, re: /^ABORT: usage: node scripts\/mutate-backfill-soccer-labels\.mjs/m } },
+  { id: 'H11', what: 'a VOID mutant that declares no reason aborts', h: (t) => once(t, I16WHY, ' } },', 'H11'), want: { code: 3, re: /^ABORT: I16 declares a VOID and not its reason/m } },
+  { id: 'H12', what: 'a VOID mutant whose declared reason is not the reason the check gives is a miss', h: (t) => once(t, I16WHY, ', why: /no such reason/ } },', 'H12'), want: { code: 1, re: /^MISS {2}I16 .*REASON NOT AS DECLARED/m } },
+  { id: 'H13', what: 'a mutant declared green that turns the check red is a miss (GE3 made to say every reading differs)', h: (t) => once(t, "to: 'const sameBag = (a, b) => JSON.stringify(a) === JSON.stringify(b)', red: [] },", "to: 'const sameBag = () => false', red: [] },", 'H13'), want: { code: 1, re: /^MISS {2}GE3 .*declared \[\]/m } },
+  { id: 'H14', what: 'an input mutant declared green that turns the check red is a miss (E06 given a soccer sport)', h: (t) => once(t, "{sport:'basketball',league:'x',        label:'Copa del Rey'},`, expect: { code: 0 } },", "{sport:'soccer',league:'x',        label:'Copa del Rey'},`, expect: { code: 0 } },", 'H14'), want: { code: 1, re: /^MISS {2}E06 .*exit 1, FAIL/m } },
+  { id: 'H15', what: 'G02 declares one case more than it turns red (S12 and S13)', h: (t) => once(t, G02, "red: ['S12', 'S13'] },", 'H15'), want: { code: 1, re: /^MISS {2}G02 .*red \[S12\], declared \[S12,S13\]/m } },
+  { id: 'H16', what: 'a case the run prints and the text reading misses (written [ \'S35\'): a declared red set names it, so the harness aborts before running anything', c: (t) => once(t, S35, S35.replace("['S35'", "[ 'S35'"), 'H16'), want: { code: 3, re: /^ABORT: G48 declares S35, which is not a case of check-backfill-soccer-labels\.mjs/m } },
+]
+
+let bad = 0
+for (const s of S) {
+  const dir = path.join(root, s.id, 'scripts')
+  fs.mkdirSync(dir, { recursive: true })
+  const h = s.h ? s.h(H0) : H0
+  const c = s.c ? s.c(C0) : C0
+  if (s.h && h === H0) { console.log(`SCAFFOLD ERROR ${s.id}: the harness copy equals the original`); process.exit(9) }
+  if (s.c && c === C0) { console.log(`SCAFFOLD ERROR ${s.id}: the check copy equals the original`); process.exit(9) }
+  fs.writeFileSync(path.join(dir, 'mutate-backfill-soccer-labels.mjs'), h)
+  fs.writeFileSync(path.join(dir, 'check-backfill-soccer-labels.mjs'), c)
+  const r = spawnSync(process.execPath, [path.join(dir, 'mutate-backfill-soccer-labels.mjs'), ...(s.args || [])], { encoding: 'utf8' })
+  const out = (r.stdout || '') + (r.stderr || '')
+  const ok = r.status === s.want.code && s.want.re.test(out)
+  if (!ok) bad += 1
+  const hit = (out.match(s.want.re) || ['(declared line not found)'])[0].replace(/\s+/g, ' ').slice(0, 230)
+  console.log(`${ok ? 'ok  ' : 'MISS'}  ${s.id} ${s.what}: exit ${r.status} (declared ${s.want.code}); ${hit}`)
+  if (!ok) console.log(out.split('\n').slice(0, 8).join('\n'))
+}
+console.log(`\n${S.length - bad} of ${S.length} harness red paths as declared (${S.length} scenarios; ${S.filter((s) => s.want.code === 1).length} exit 1, ${S.filter((s) => s.want.code === 3).length} exit 3, ${S.filter((s) => s.want.code === 0).length} exit 0)`)
+process.exit(bad ? 1 : 0)
+
+----------------------------------------------------------------------------------------------------
+sweep.mjs
+----------------------------------------------------------------------------------------------------
+// Scratch: a mechanical operator sweep over the LOGIC region of check-backfill-soccer-labels.mjs (not its fixtures/cases).
+// Every mutant is run through the check's own --self-test; a survivor is a mutant the check's own self-test cannot tell from the original.
+import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
+import { spawn, spawnSync } from 'node:child_process'
+const CHECK = process.argv[2]
+const SRC = fs.readFileSync(CHECK, 'utf8')
+const lines = SRC.split('\n')
+const fixtureStart = lines.findIndex((l) => l.startsWith('// --self-test: each case is a claim'))
+const cliStart = lines.findIndex((l) => l.startsWith("if (IS_MAIN && process.argv.includes('--self-test'))"))
+if (fixtureStart < 0 || cliStart < 0) throw new Error('region markers not found')
+const inRegion = (i) => (i >= 40 && i < fixtureStart) || i >= cliStart
+const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sweep-')))
+const muts = []
+const add = (i, kind, from, to) => { muts.push({ i, kind, from, to }) }
+lines.forEach((line, i) => {
+  if (!inRegion(i)) return
+  const t = line.trim()
+  if (t === '' || t.startsWith('//')) return
+  // token operators, one occurrence at a time
+  const ops = [
+    [/===/g, '!=='], [/!==/g, '==='], [/&&/g, '||'], [/\|\|/g, '&&'],
+    [/ <= /g, ' > '], [/ >= /g, ' < '], [/ < /g, ' >= '], [/ > /g, ' <= '],
+    [/\.sort\(\)/g, ''], [/\.filter\(Boolean\)/g, ''], [/\.some\(/g, '.every('], [/\.every\(/g, '.some('],
+    [/\bcode: 2\b/g, 'code: 1'], [/\bcode: 1\b/g, 'code: 0'], [/process\.exit\(2\)/g, 'process.exit(1)'], [/process\.exit\(1\)/g, 'process.exit(0)'],
+    [/ \+ 1\b/g, ' + 0'], [/ - 1\b/g, ' - 0'], [/\? /g, '? !'],
+  ]
+  for (const [re, rep] of ops) {
+    let m
+    re.lastIndex = 0
+    while ((m = re.exec(line))) {
+      const before = line.slice(0, m.index)
+      const quotes = (before.match(/'/g) || []).length + (before.match(/`/g) || []).length
+      if (quotes % 2 === 1) continue // inside a string or template on this line: wording, not logic
+      add(i, `op ${re.source} -> ${JSON.stringify(rep)}`, line, line.slice(0, m.index) + rep + line.slice(m.index + m[0].length))
+    }
+  }
+  // negation removal: `!x` where x starts an identifier/paren/regex
+  for (const m of line.matchAll(/(?<![!=<>&|])!(?=[A-Za-z(\/\[])/g)) {
+    const before = line.slice(0, m.index)
+    const quotes = (before.match(/'/g) || []).length + (before.match(/`/g) || []).length
+    if (quotes % 2 === 1) continue
+    add(i, 'drop !', line, line.slice(0, m.index) + line.slice(m.index + 1))
+  }
+  // whole-line deletion
+  add(i, 'delete line', line, null)
+})
+console.log(`${muts.length} candidate mutants over ${lines.length} lines (logic lines 41-${fixtureStart} and ${cliStart + 1}-${lines.length})`)
+const results = []
+let n = 0
+const runOne = (mut, id) => new Promise((resolve) => {
+  const out = lines.slice()
+  if (mut.to === null) out.splice(mut.i, 1)
+  else out[mut.i] = mut.to
+  const f = path.join(dir, `m${id}.mjs`)
+  const text = out.join('\n')
+  if (text === SRC) return resolve({ ...mut, id, status: 'nochange' })
+  fs.writeFileSync(f, text)
+  const chk = spawnSync(process.execPath, ['--check', f], { encoding: 'utf8' })
+  if (chk.status !== 0) return resolve({ ...mut, id, status: 'invalid' })
+  const p = spawn(process.execPath, [f, '--self-test'], { stdio: ['ignore', 'pipe', 'pipe'] })
+  let o = ''
+  p.stdout.on('data', (d) => (o += d))
+  p.stderr.on('data', (d) => (o += d))
+  const timer = setTimeout(() => p.kill('SIGKILL'), 20000)
+  p.on('close', (code) => {
+    clearTimeout(timer)
+    const red = [...o.matchAll(/^FAIL {2}(S\d+) /gm)].map((m) => m[1])
+    const tally = /^self-test: ([1-9]\d*)\/\1$/m.test(o)
+    resolve({ ...mut, id, status: code === 0 && !red.length && tally ? 'SURVIVED' : 'killed', red })
+  })
+})
+const queue = muts.map((m, id) => [m, id])
+const pool = async () => { while (queue.length) { const [m, id] = queue.shift(); results.push(await runOne(m, id)); n += 1 } }
+await Promise.all(Array.from({ length: 6 }, pool))
+fs.rmSync(dir, { recursive: true, force: true })
+results.sort((a, b) => a.id - b.id)
+const by = (s) => results.filter((r) => r.status === s)
+console.log(`killed ${by('killed').length}, SURVIVED ${by('SURVIVED').length}, invalid (syntax) ${by('invalid').length}, unchanged ${by('nochange').length}`)
+for (const r of by('SURVIVED')) console.log(`L${r.i + 1}  [${r.kind}]\n    was: ${lines[r.i].trim().slice(0, 190)}\n    now: ${r.to === null ? '(deleted)' : r.to.trim().slice(0, 190)}`)
+
+----------------------------------------------------------------------------------------------------
+sweep-re.mjs
+----------------------------------------------------------------------------------------------------
+// Scratch: token-deletion sweep over the three regex lines of the check's second reading.
+import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
+import { spawn, spawnSync } from 'node:child_process'
+const CHECK = process.argv[2]
+const SRC = fs.readFileSync(CHECK, 'utf8')
+const lines = SRC.split('\n')
+const targets = lines.map((l, i) => [l, i]).filter(([l]) => /^const (codeLines|RAW_ROW|RAW_ENTRY) = /.test(l)).map(([, i]) => i)
+const TOKENS = ['\\s*', '\\{', '\\}', ',?', ',', '[^}]*?', '[^}]*', 'sport:', 'label:', "'soccer'", "'([^']+)'", '[A-Za-z0-9_]+', ':', '(?:\\/\\/.*)?', '\\/\\/', '^', '$', '/g', '+', '?', '.*']
+const muts = []
+for (const i of targets) {
+  const line = lines[i]
+  const from = line.indexOf('/') // start of the regex-ish text on this line
+  for (const tok of TOKENS) {
+    let at = line.indexOf(tok, from)
+    while (at >= 0) {
+      const to = line.slice(0, at) + line.slice(at + tok.length)
+      if (to !== line) muts.push({ i, tok, at, to })
+      at = line.indexOf(tok, at + 1)
+    }
+  }
+}
+// de-duplicate identical mutated lines
+const seen = new Set()
+const uniq = muts.filter((m) => { const k = `${m.i}|${m.to}`; if (seen.has(k)) return false; seen.add(k); return true })
+const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sweepre-')))
+const results = []
+const runOne = (m, id) => new Promise((resolve) => {
+  const out = lines.slice(); out[m.i] = m.to
+  const f = path.join(dir, `m${id}.mjs`)
+  fs.writeFileSync(f, out.join('\n'))
+  if (spawnSync(process.execPath, ['--check', f]).status !== 0) return resolve({ ...m, status: 'invalid' })
+  const p = spawn(process.execPath, [f, '--self-test'], { stdio: ['ignore', 'pipe', 'pipe'] })
+  let o = ''
+  p.stdout.on('data', (d) => (o += d)); p.stderr.on('data', (d) => (o += d))
+  p.on('close', (code) => {
+    const red = [...o.matchAll(/^FAIL {2}(S\d+) /gm)].map((x) => x[1])
+    const tally = /^self-test: ([1-9]\d*)\/\1$/m.test(o)
+    resolve({ ...m, status: code === 0 && !red.length && tally ? 'SURVIVED' : 'killed', red })
+  })
+})
+const queue = uniq.map((m, id) => [m, id])
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [m, id] = queue.shift(); results.push(await runOne(m, id)) } }))
+fs.rmSync(dir, { recursive: true, force: true })
+results.sort((a, b) => a.i - b.i || a.at - b.at)
+const by = (s) => results.filter((r) => r.status === s)
+console.log(`regex token deletions: ${uniq.length} distinct, killed ${by('killed').length}, SURVIVED ${by('SURVIVED').length}, invalid ${by('invalid').length}`)
+for (const r of by('SURVIVED')) console.log(`L${r.i + 1} delete ${JSON.stringify(r.tok)} at col ${r.at}\n    ${r.to.trim().slice(0, 200)}`)
+
+----------------------------------------------------------------------------------------------------
+sweep-pieces.mjs
+----------------------------------------------------------------------------------------------------
+// Scratch: flips of booleans, and one-character edits of each string literal, on the PIECES table and the pieceOf anchor logic.
+import fs from 'node:fs'
+import path from 'node:path'
+import os from 'node:os'
+import { spawn, spawnSync } from 'node:child_process'
+const CHECK = process.argv[2]
+const SRC = fs.readFileSync(CHECK, 'utf8')
+const lines = SRC.split('\n')
+const a = lines.findIndex((l) => l.startsWith('export const PIECES'))
+const b = lines.findIndex((l) => l.startsWith('const evalDecl'))
+const muts = []
+for (let i = a; i < b; i++) {
+  const line = lines[i]
+  if (line.trim().startsWith('//') || line.trim().startsWith('/**')) continue
+  for (const m of line.matchAll(/\b(true|false)\b/g)) muts.push({ i, kind: `flip ${m[0]}`, to: line.slice(0, m.index) + (m[0] === 'true' ? 'false' : 'true') + line.slice(m.index + m[0].length) })
+  for (const m of line.matchAll(/'((?:[^'\\]|\\.)+)'/g)) {
+    const s = m[1]
+    if (s.length < 2) continue
+    // drop the last char of the literal, drop the first char
+    muts.push({ i, kind: `string ${JSON.stringify(s).slice(0, 40)} minus last char`, to: line.slice(0, m.index + 1) + s.slice(0, -1) + line.slice(m.index + 1 + s.length) })
+    muts.push({ i, kind: `string ${JSON.stringify(s).slice(0, 40)} minus first char`, to: line.slice(0, m.index + 1) + s.slice(1) + line.slice(m.index + 1 + s.length) })
+  }
+}
+const dir = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'sweepp-')))
+const results = []
+const runOne = (m, id) => new Promise((resolve) => {
+  const out = lines.slice(); out[m.i] = m.to
+  const f = path.join(dir, `m${id}.mjs`)
+  fs.writeFileSync(f, out.join('\n'))
+  if (spawnSync(process.execPath, ['--check', f]).status !== 0) return resolve({ ...m, status: 'invalid' })
+  const p = spawn(process.execPath, [f, '--self-test'], { stdio: ['ignore', 'pipe', 'pipe'] })
+  let o = ''
+  p.stdout.on('data', (d) => (o += d)); p.stderr.on('data', (d) => (o += d))
+  p.on('close', (code) => {
+    const red = [...o.matchAll(/^FAIL {2}(S\d+) /gm)].map((x) => x[1])
+    const tally = /^self-test: ([1-9]\d*)\/\1$/m.test(o)
+    resolve({ ...m, status: code === 0 && !red.length && tally ? 'SURVIVED' : 'killed', red })
+  })
+})
+const queue = muts.map((m, id) => [m, id])
+await Promise.all(Array.from({ length: 6 }, async () => { while (queue.length) { const [m, id] = queue.shift(); results.push(await runOne(m, id)) } }))
+fs.rmSync(dir, { recursive: true, force: true })
+results.sort((x, y) => x.i - y.i)
+const by = (s) => results.filter((r) => r.status === s)
+console.log(`PIECES/pieceOf region lines ${a + 1}-${b}: ${muts.length} mutants, killed ${by('killed').length}, SURVIVED ${by('SURVIVED').length}, invalid ${by('invalid').length}`)
+for (const r of by('SURVIVED')) console.log(`L${r.i + 1} [${r.kind}]\n    ${r.to.trim().slice(0, 220)}`)
+
+----------------------------------------------------------------------------------------------------
+survivors.mjs
+----------------------------------------------------------------------------------------------------
+// Rule 100 for the survivor list of the mechanical sweeps: each survivor is claimed to differ from the original only in whether a run is VOID (never in which label is classified).
+// One command per claim: (1) on the real relay sources the mutated check prints exactly what the original prints; (2) on a crafted shape the two verdicts are shown side by side.
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import { spawnSync } from 'node:child_process'
+
+const LAB = '/home/user/field-laboratory/scripts'
+const RELAY = '/home/user/field-relay-nba'
+const CHECK = fs.readFileSync(path.join(LAB, 'check-backfill-soccer-labels.mjs'), 'utf8')
+const IDX = fs.readFileSync(path.join(RELAY, 'src/index.js'), 'utf8')
+const BF = fs.readFileSync(path.join(RELAY, 'scripts/drama-backfill.mjs'), 'utf8')
+const root = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'surv-')))
+process.on('exit', () => fs.rmSync(root, { recursive: true, force: true }))
+const R = String.raw
+const once = (t, from, to, id) => {
+  const n = t.split(from).length - 1
+  if (n !== 1) { console.log(`SCAFFOLD ERROR ${id}: anchor occurs ${n} times: ${JSON.stringify(from).slice(0, 120)}`); process.exit(9) }
+  const next = t.replace(from, () => to)
+  if (next === t) { console.log(`SCAFFOLD ERROR ${id}: changed nothing`); process.exit(9) }
+  return next
+}
+let seq = 0
+const tree = (idx, bf) => {
+  const d = path.join(root, `t${seq++}`)
+  fs.mkdirSync(path.join(d, 'src'), { recursive: true }); fs.mkdirSync(path.join(d, 'scripts'), { recursive: true })
+  fs.writeFileSync(path.join(d, 'src/index.js'), idx); fs.writeFileSync(path.join(d, 'scripts/drama-backfill.mjs'), bf)
+  return d
+}
+const checkFile = (name, text) => { const f = path.join(root, `${name}.mjs`); fs.writeFileSync(f, text); return f }
+const run = (f, dir) => { const r = spawnSync(process.execPath, [f, '--relay', dir], { encoding: 'utf8' }); return { code: r.status, out: (r.stdout || '') + (r.stderr || '') } }
+const brief = (r) => {
+  const v = (r.out.match(/^verdict: (PASS|FAIL|VOID)/m) || [, 'none'])[1]
+  const c = (r.out.match(/^checked (\d+ of \d+) soccer labels/m) || [, '-'])[1]
+  const named = [...r.out.matchAll(/^UNCLASSIFIED {2}("(?:[^"\\]|\\.)*") /gm)].map((m) => JSON.parse(m[1])).join(', ')
+  const why = (r.out.match(/^VOID {2}(.*)$/m) || [, ''])[1].slice(0, 110)
+  return `${v}(exit ${r.code})${c !== '-' ? ' checked ' + c : ''}${named ? ' named [' + named + ']' : ''}${why ? ' ' + why : ''}`
+}
+
+const RAW_ROW = R`const RAW_ROW = /\{\s*sport:\s*'soccer'\s*,[^}]*?label:\s*'([^']+)'/g`
+const RAW_ENTRY = R`const RAW_ENTRY = /^\s*[A-Za-z0-9_]+:\s*'([^']+)'\s*,?\s*(?:\/\/.*)?$/`
+const sub = (line, a, b) => once(line, a, b, 'sub')
+const LIGUE1 = "    {sport:'soccer',    league:'fra.1',      label:'Ligue 1'},"
+const EPL_ENTRY = "    epl:        'EPL',"
+const LAST_ENTRY_ANCHOR = "const SOCCER_LEAGUE_LABELS = {\n"
+const baseDir = tree(IDX, BF)
+const baseline = run(checkFile('original', CHECK), baseDir)
+
+// [id, what the sweep deleted, [check-text edit], [crafted shape: idx edit, bf edit], why the shape tells them apart]
+const M = [
+  ['R1', 'RAW_ROW: the opening brace', [RAW_ROW, sub(RAW_ROW, R`/\{\s*sport:`, R`/\s*sport:`)], [(i) => once(i, LIGUE1, `${LIGUE1}\n    {league:'x.1', sport:'soccer', label:'Premier League'},`, 'R1s'), null]],
+  ['R2a', 'RAW_ROW: the comma after the sport (a row whose sport is an expression that evaluates to soccer)', [RAW_ROW, sub(RAW_ROW, R`'soccer'\s*,[^}]*?label`, R`'soccer'\s*[^}]*?label`)], [(i) => once(i, LIGUE1, `${LIGUE1}\n    {sport:'soccer'+'', league:'x.1', label:'Premier League'},`, 'R2as'), null]],
+  ['R2b', 'RAW_ROW: the comma after the sport (a row whose sport evaluates to something that is not soccer)', [RAW_ROW, sub(RAW_ROW, R`'soccer'\s*,[^}]*?label`, R`'soccer'\s*[^}]*?label`)], [(i) => once(i, LIGUE1, `${LIGUE1}\n    {sport:'soccer'+'x', league:'x.1', label:'Premier League'},`, 'R2bs'), null]],
+  ['R3', 'RAW_ROW: the lazy quantifier (GE1 in the harness; a row with two label keys)', [RAW_ROW, sub(RAW_ROW, R`[^}]*?label`, R`[^}]*label`)], [(i) => once(i, LIGUE1, `${LIGUE1}\n    {sport:'soccer', league:'x.1', label:'A', label:'Premier League'},`, 'R3s'), null]],
+  ['R4', 'RAW_ENTRY: the start anchor', [RAW_ENTRY, sub(RAW_ENTRY, R`/^\s*[A-Za-z0-9_]+:`, R`/\s*[A-Za-z0-9_]+:`)], [(i) => once(i, LAST_ENTRY_ANCHOR, `${LAST_ENTRY_ANCHOR}    /* c */ zzz: 'Premier League',\n`, 'R4s'), null]],
+  ['R5', 'RAW_ENTRY: the whitespace between the closing quote and the comma', [RAW_ENTRY, sub(RAW_ENTRY, R`'([^']+)'\s*,?\s*(?:`, R`'([^']+)',?\s*(?:`)], [(i) => once(i, EPL_ENTRY, "    epl:        'EPL' ,", 'R5s'), null]],
+  ['R6', 'RAW_ENTRY: the // that opens a trailing comment', [RAW_ENTRY, sub(RAW_ENTRY, R`(?:\/\/.*)?$/`, R`(?:.*)?$/`)], [(i) => once(i, EPL_ENTRY, "    epl:        'EPL', /* c */", 'R6s'), null]],
+  ['R7', 'RAW_ENTRY: the end anchor', [RAW_ENTRY, sub(RAW_ENTRY, R`(?:\/\/.*)?$/`, R`(?:\/\/.*)?/`)], [(i) => once(i, EPL_ENTRY, "    epl:        'EPL', /* c */", 'R7s'), null]],
+  ['GE3', 'the two readings are compared in document order, not sorted', ['const sameBag = (a, b) => JSON.stringify([...a].sort()) === JSON.stringify([...b].sort())', 'const sameBag = (a, b) => JSON.stringify(a) === JSON.stringify(b)'], [(i) => once(i, "    wc26:       'FIFA World Cup',\n", "    wc26:       'FIFA World Cup',\n    7: 'Premier League',\n", 'GE3s'), null]],
+  ['GE4', 'the empty-name control tests for anything but other', ["if (empty === 'soccer' || nba === 'soccer') blind.push(", "if (empty !== 'other' || nba === 'soccer') blind.push("], [null, (b) => once(b, "if (!sport) return 'other';", "if (!sport) return 'mlb';", 'GE4s')]],
+  // the PIECES table: anchors shortened by one character, and a flag
+  ['P1', 'PIECES.leagues: the opening bracket of the start anchor', ["from: '\\n  const LEAGUES = [',", "from: '\\n  const LEAGUES = ',"], null],
+  ['P2', 'PIECES.labels: the opening brace of the start anchor', ["from: 'const SOCCER_LEAGUE_LABELS = {',", "from: 'const SOCCER_LEAGUE_LABELS = ',"], null],
+  ['P3', 'PIECES.labels: the semicolon of the end anchor', ["to: '\\n};', keepEnd: true, decl: 'SOCCER_LEAGUE_LABELS'", "to: '\\n}', keepEnd: true, decl: 'SOCCER_LEAGUE_LABELS'"], null],
+  ['P4', 'PIECES.classifier: keepEnd true (the banner comment joins the evaluated text)', ["to: '// === FIFA rankings (in-memory cache) ===', keepEnd: false", "to: '// === FIFA rankings (in-memory cache) ===', keepEnd: true"], null],
+  ['P5', 'PIECES.classifier: the last letter of the start anchor', ["from: 'function classifySport', to:", "from: 'function classifySpor', to:"], null],
+  ['P6', 'PIECES.classifier: the last character of the end anchor', ["to: '// === FIFA rankings (in-memory cache) ===', keepEnd: false", "to: '// === FIFA rankings (in-memory cache) ==', keepEnd: false"], null],
+]
+
+console.log(`original on the real relay sources: ${brief(baseline)}\n`)
+let bad = 0
+for (const [id, what, edit, shape] of M) {
+  const text = once(CHECK, edit[0], edit[1], id)
+  const f = checkFile(id, text)
+  const real = run(f, baseDir)
+  const sameReal = real.out === baseline.out && real.code === baseline.code
+  let line = `${id.padEnd(3)} ${what}\n      real sources: ${sameReal ? 'identical output and exit code to the original' : 'DIFFERENT: ' + brief(real)}`
+  if (!sameReal) bad += 1
+  if (shape) {
+    const dir = tree(shape[0] ? shape[0](IDX) : IDX, shape[1] ? shape[1](BF) : BF)
+    const o = run(checkFile(`${id}-orig`, CHECK), dir)
+    const m = run(f, dir)
+    line += `\n      crafted shape, original: ${brief(o)}\n      crafted shape, mutant:   ${brief(m)}`
+    const kinds = new Set([brief(o).split('(')[0], brief(m).split('(')[0]])
+    if (!kinds.has('VOID') || o.out === m.out) bad += 1
+  }
+  console.log(line)
+}
+console.log(`\n${M.length} survivors measured; ${bad} not as claimed`)
+process.exit(bad ? 1 : 0)
+

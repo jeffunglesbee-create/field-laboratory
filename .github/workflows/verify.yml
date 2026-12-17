@@ -222,6 +222,17 @@ jobs:
         if: always()
         run: python3 scripts/check-drama-backfill.py
 
+      # The label-coverage check (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md, the label-coverage check): scripts/check-backfill-soccer-labels.mjs
+      # fails when a soccer label the relay can write (the cron table, SOCCER_LEAGUE_LABELS) is one the backfill's own classifySport does not call soccer, which stores that final
+      # NotScored. Its harness breaks frozen copies of the three texts it reads and then the check itself; the last step runs the check on relay main, checked out above.
+      - name: The label-coverage check can be made to fail (88 mutants, about 20 seconds)
+        if: always()
+        run: node scripts/check-backfill-soccer-labels.mjs --self-test && node scripts/mutate-backfill-soccer-labels.mjs
+
+      - name: Every soccer label the relay writes is one its backfill calls soccer (relay main)
+        if: always()
+        run: node scripts/check-backfill-soccer-labels.mjs --relay .relay-src
+
   # Its OWN job, for the reason drama-backfill has one. WHAT IT GUARDS: scripts/client-soccer-reader-lib.mjs measures what
   # jubilant-bassoon's `fetchSoccerHistoricalStates` builds, by slicing that function out of the client's own
   # src/legacy/field.js (jubilant-bassoon default branch, checked out unpinned at .client-src), so the comparison
