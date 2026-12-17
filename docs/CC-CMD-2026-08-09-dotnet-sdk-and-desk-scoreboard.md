@@ -336,6 +336,18 @@ pre-installed — do not run `playwright install`.
 
 ---
 
+## Finding 2026-12-17: the card's win probability is the pregame closing line, and it ignores the game
+
+Found from the owner's screenshots of the desk cards on 2026-12-17 (screenshot), `src/Desk.fs` (source) and arithmetic run in that session (executed). Filed here (BUILD-ON-A) because Task 4 above built the card and its win-probability row; a search of the CC-CMDs by content ("win prob" beside "closing" and "live") found no ruling or hold on the row, and `CC-CMD-2026-08-21-closing-odds-capture` (CLOSED) is where the closing line the row reads comes from. Nothing there is changed by this finding.
+
+- **What the row reads** (source). `bestOdds` returns `ClosingOdds` when it decoded, else `OpeningOdds`. `winProbability` passes only the three moneylines and the sport's market shape to `winProbabilityFrom`. The `Game` record this view decodes carries `opening_odds` and `closing_odds` and nothing live, so the figure cannot move with the score, the clock or the state.
+- **That it is the closing line** (executed). Removing the sportsbook margin from the right-hand moneyline of each card's `A -> B` pair gives 78.5/21.5, 60.8/39.2, 63.7/36.3 and 68.5/31.5. The four cards show 79/21, 61/39, 64/36 and 69/31.
+- **What that does on the screenshot** (screenshot). Pistons 64% while trailing 97-114 at Q4 4:28. Hornets 61% on a card reading "Game over" at 86-109. A 69/31 card on a game at 122-93 in the fourth quarter. The row is labelled "win prob", and nothing on the card says it is a pregame figure.
+- **Not decoded.** The "(home ±x pts implied)" text beside it. Not read: whether the relay serves a live line at all, so whether a live probability is available to show is NOT established.
+- **Options, none decided, OWNER:** label the row as the pregame close (words only, no data change); show it for pre-game cards only and hide it for in-progress and final ones; or feed it a live line, which needs the line to exist first. The first two are free.
+
+---
+
 ## Outbox
 
 `outbox/cc-session-2026-08-09-dotnet-sdk-and-desk-scoreboard.md`: the real

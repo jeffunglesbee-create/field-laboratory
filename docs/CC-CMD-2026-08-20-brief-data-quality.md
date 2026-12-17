@@ -7,6 +7,7 @@ archive writer) — see ask 4, this is a paired cross-repo change per Rule 70
 residual D1 mutations were authorized and EXECUTED on 2026-08-23 — 604 sport
 labels corrected, 15 recaps reclassified, verify clean, zero rows skipped. See
 revisions 6, 7 and 8. Nothing in this document is outstanding.
+**Follow-up 2026-12-17 (a finding outside this document's closed scope, so it does not reopen it):** the desk screenshots of 2026-12-17 showed the mirror family of ask 2 again, a brief written as a finished game while the game was live. The cause found is recorded in `CC-CMD-2026-08-23-finality-dimension`, section "Follow-up 2026-12-17": the finality dimension abstains on the path that writes the desk's per-game briefs, and no layer refuses a brief that reads as final on a live game. Ask 2 and the Status above are unchanged.
 **Revision 3 (2026-08-21)** — see "What changed in rev 3" at the end. Rev 3
 corrects two rev-2 claims that measurement falsified; the corrections make ask 5
 *less* blocked, not more.
