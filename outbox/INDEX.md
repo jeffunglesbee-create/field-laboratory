@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `69988f7` | 2026-12-17 | [cc-session-2026-12-17-brief-findings-lab.md](cc-session-2026-12-17-brief-findings-lab.md) | docs: owner's read of the best brief and the archive findings, added to the finality CC-CMD |
+| `44e7f58` | 2026-12-17 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of e4dd42f [skip ci] |
+| `2f5b0c0` | 2026-12-17 | [cc-session-2026-12-17-brief-findings-lab.md](cc-session-2026-12-17-brief-findings-lab.md) | docs: brief findings added to the finality CC-CMD, win-prob finding to the desk CC-CMD |
+| `e4dd42f` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `6c38397` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49949753025 |
 | `593ab9a` | 2026-12-17 | [cc-session-2026-12-17-hockey-roof-flag-lab.md](cc-session-2026-12-17-hockey-roof-flag-lab.md) | gio: hockey venue.indoor is ESPN's scoreboard roof flag, not the rink surface (mirror of the relay) |
 | `aefaa19` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
