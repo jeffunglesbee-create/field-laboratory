@@ -58,3 +58,24 @@ for (const game of [ { ...base }, { ...base, finalizedAt: null }, { ...base, fin
 ## Open
 
 Asks A0 to A6 are proposals, not built, with done artifacts in the finality CC-CMD. Two owner decisions are named there (what the desk shows when a live game has no acceptable brief; what the win-prob row shows once it is not a live figure). The first build step that is unblocked and cheap is A0 (forward `job.isFinal`); it needs relay work, so it lands with a relay commit and its own `SCORING_ERAS` entry.
+
+## Later the same session: the owner's read of the finished briefs, and the archive
+
+The owner called the Pistons-Suns brief the best produced so far, named its home-record sentence as the defect ("under .500 and not as good as the road record"), and asked for more briefs of that type for NBA and the small grammatical issues tidied. Added to `CC-CMD-2026-08-23-finality-dimension` as the addendum "later" (G1 to G6, premise P5, asks A7 to A9), not as a new CC-CMD (BUILD-ON-A).
+
+What was read, and how:
+
+| statement | how | state |
+|---|---|---|
+| the Pistons-Suns text is row `game_live_nba_401910119`, score 220, the highest of 21 rows in its id range; the recap row is a copy | D1 read-only query | EXECUTED |
+| its home record is the worse of the two and under .500 (Pistons 15-12, 6-7 home, so 9-5 road) | arithmetic | EXECUTED |
+| the context gives each team one split only (the home team its home record), so the contrast could not come from it | source, `recordSummary` in `src/game-line.js` | SOURCE |
+| header leak 3.7% of live, 1.9% of recap, 3.5% of pre-game rows | D1 counts over every row, eras mixed | EXECUTED |
+| rows are overwritten in place and keep the first insert's `created_at`, `model`, `source` | a pre-game row created at 10:01Z holds a score from 02:25Z the next day | EXECUTED (inference from timestamps) |
+| Pacers and Warriors records are one game off | arithmetic on the 02:16Z text, context NOT read | OBSERVED |
+| the Wizards brief is word for word the relay's served text, generated 02:46:03Z | probe tool | RELAY |
+| why the records are off by one; the context actually sent; the length the owner wants | not read | NOT ESTABLISHED |
+
+Two of this session's own statements were corrected before commit: "seven distinct briefs pair despite with a record" (the query matched "despite" followed anywhere by "record"; it is 8 distinct texts, 4 with a record directly after it), and the Wizards text being "served at that moment" (it was generated 02:46:03Z).
+
+Nothing was built in this stretch. A0 (forward `job.isFinal`), A1, A8 and A9 are unblocked, are production changes to the relay's quality chain or prompt, and each needs its own `SCORING_ERAS` entry where it moves scores or the retry path.
