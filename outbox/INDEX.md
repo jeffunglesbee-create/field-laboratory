@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `3ec14b2` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50144648728 |
+| `83cc7aa` | 2026-12-17 | [cc-session-2026-12-17-label-coverage-lab.md](cc-session-2026-12-17-label-coverage-lab.md) | ci: a check fails when a soccer label the relay writes is one its backfill does not call soccer |
+| `83cc7aa` | 2026-12-17 | [label-coverage-check-runs-2026-12-17.txt](label-coverage-check-runs-2026-12-17.txt) | ci: a check fails when a soccer label the relay writes is one its backfill does not call soccer |
 | `be05947` | 2026-12-17 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-17 [skip ci] |
 | `be05947` | 2026-12-17 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-17 [skip ci] |
 | `be05947` | 2026-12-17 | [sport-vocabulary-2026-12-17T17-51-26-376Z.json](sport-vocabulary-2026-12-17T17-51-26-376Z.json) | drift-sentinel: ok on 2026-12-17 [skip ci] |
