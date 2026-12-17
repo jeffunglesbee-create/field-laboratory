@@ -1,6 +1,6 @@
 # Session 2026-12-16 (laboratory): the assembler mirrors the relay's per-side unavailable players
 
-Rule 67 session doc. Relay record: `field-relay-nba` `outbox/cc-session-2026-12-16-gio-unavailable-players.md`; the CC-CMD is section 7 of `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. **BUILT locally; NOT COMMITTED, NOT PUSHED.** Base `b3a26fdc`.
+Rule 67 session doc. Relay record: `field-relay-nba` `outbox/cc-session-2026-12-16-gio-unavailable-players.md`; the CC-CMD is section 7 of `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. **PUSHED 2026-12-16 as `15507f21`** (base `b3a26fdc`; one commit with the indoor-families change; `verify-full.yml` run 49904215669 green, ledger `total 100`; record corrected 2026-12-17).
 
 ## 1. What changed
 

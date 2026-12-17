@@ -2,7 +2,7 @@
 
 Rule 67 session doc, laboratory half. The relay half is `field-relay-nba` `outbox/cc-session-2026-12-16-gio-indoor-families.md`; the route's CC-CMD there is `docs/CC-CMD-2026-12-14-v2-gio-route.md` section 12; this repository's CC-CMD is `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md` section 6. Owner decisions, 2026-12-16: "2. Keep for basketball and hockey. 3. Keep both while the parity runs."
 
-**HEAD progression.** `b3a26fdc` to the commit that carries this file. **Commit and push:** held for the owner's approval; the relay change goes out in the same push window because the parity compares this repository against the relay's `main`.
+**HEAD progression.** `b3a26fdc` to the commit that carries this file. **Commit and push:** pushed 2026-12-16 as `15507f21` on the owner's approval (one commit with the unavailable-players change; record corrected 2026-12-17); the relay change went out in the same push window because the parity compares this repository against the relay's `main`.
 
 ## 1. What changed
 
