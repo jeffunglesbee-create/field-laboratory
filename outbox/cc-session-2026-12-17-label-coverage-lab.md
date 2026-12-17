@@ -18,7 +18,7 @@ The run records are in `outbox/label-coverage-check-runs-2026-12-17.txt` (sectio
 
 ## Part 2: what the check says
 
-It fails when a soccer label the relay can write is one `classifySport` in the relay's `scripts/drama-backfill.mjs` does not call `soccer`. That label would go down the `other` branch and be stored NotScored (`drama_peak` 0, `drama_arc` `'null'`), write-once, before any ESPN request: the 628 finals of 2026-08-07 to 2026-12-09 that five exact names fixed. Today 19 of 19 labels of the cron table and 19 of 19 values of `SOCCER_LEAGUE_LABELS` are called soccer (A5), so the gap is latent.
+It fails when a soccer label the relay can write is one `classifySport` in the relay's `scripts/drama-backfill.mjs` does not call `soccer`. That label would go down the `other` branch and be stored NotScored (`drama_peak` 0, `drama_arc` `'null'`), write-once, before any ESPN request. That is how the 628 finals of 2026-08-07 to 2026-12-09 for five competitions were stored, before five exact names were added to the classifier; those rows stay as stored (resetting them is D4, held for the owner and counsel, Rule 45; the relay's CC-CMD says "The 628 stay as they are"). Today 19 of 19 labels of the cron table and 19 of 19 values of `SOCCER_LEAGUE_LABELS` are called soccer (A5), so the gap is latent.
 
 - It reads three places of a relay checkout (`--relay DIR`, default `.`): the cron table `LEAGUES` (the two-space `const LEAGUES = [` to `  ];`; a ten-space table of the same name in the context probe is not it), `SOCCER_LEAGUE_LABELS`, and `classifySport` up to the banner that follows it. Each start anchor must occur exactly once.
 - Each table is read twice, evaluated and by a text scan, and the two must agree label for label or the run is VOID. The classifier is evaluated, not pattern-matched, and two controls (the empty name, NBA) must not be `soccer`. The second reading decides only VOID; the verdict is computed from the evaluated labels (A13).
@@ -62,8 +62,23 @@ Run before the check was written and again on 2026-12-17 against `fff339f` (A1 t
 
 - The check's own `not covered:` line: a label another writer stores that neither table lists (the client's own sport strings, any label D1 holds); a soccer competition added to neither table; a name outside both tables, which no clause of the classifier was asked about. A name the classifier does not know is the one thing the check cannot see until a table holds it.
 - The harness's `not covered:` line: the process exit when the check is imported rather than run; the wording of the explanatory lines; the test runner's own tally and exit lines; what a copy in another repository does with its own tree; the relay's live text.
-- **Not yet observed: the two `verify.yml` steps on a runner.** Blocked by nothing but the push. Unblocked when this commit's `verify` run finishes. Verify: `gh api -X GET repos/jeffunglesbee-create/field-laboratory/actions/runs -f head_sha=<this commit>` for the run id, then its jobs: `drama-backfill` has `The label-coverage check can be made to fail (88 mutants, about 20 seconds)` and `Every soccer label the relay writes is one its backfill calls soccer (relay main)` both `success`. The second reads relay main unpinned, so it is also a second alarm: a relay edit that opens the gap turns the laboratory's next push red as well as the relay's own steps. The result is appended below when read.
+- **Observed 2026-12-17 (Part 8): the two `verify.yml` steps on a runner.** The method, as declared before the push: `gh api -X GET repos/jeffunglesbee-create/field-laboratory/actions/runs -f head_sha=<this commit>` for the run id, then its jobs: `drama-backfill` has `The label-coverage check can be made to fail (88 mutants, about 20 seconds)` and `Every soccer label the relay writes is one its backfill calls soccer (relay main)` both `success`. The second reads relay main unpinned, so it is also a second alarm: a relay edit that opens the gap turns the laboratory's next push red as well as the relay's own steps. The result is Part 8.
 
 ## Part 7: open
 
-Nothing in this repository. The relay's part (the byte-identical copy, a step in `guards.yml` and one in `deploy.yml`, its records) is next.
+Nothing in this repository. The relay's part is built and pushed: the byte-identical copy and a step in `guards.yml` and one in `deploy.yml` are field-relay-nba `02ec3da`, its records `166511e`; what it has and has not observed is in that repository's `outbox/cc-session-2026-12-17-label-coverage-check.md`.
+
+## Part 8: CI read (2026-12-17, REST, after the push)
+
+Read with `gh api -X GET` (the runs, their jobs, and the job log). The log lines are quoted verbatim in `outbox/label-coverage-check-ci-read-2026-12-17.txt` (15 of 571 lines of the job log; the file says which).
+
+| what | result |
+|---|---|
+| `verify` run `50144648728`, head `83cc7aa5`, started 19:59:45Z, updated 20:14:04Z | completed, **success**; all eight jobs success (`verify`, `claim-sweep`, `push-lands`, `browser-gate`, `drama-backfill`, `patent-watch`, `client-soccer-reader`, `weather-availability`) |
+| `guards` run `50144648770`, head `83cc7aa5` | completed, **success** |
+| job `drama-backfill` (`154625946336`), step 8, `The label-coverage check can be made to fail (88 mutants, about 20 seconds)` | success, 20:03:48Z to 20:04:02Z (14 seconds): `self-test: 35/35`, `positive control: the unmutated copy passes`, `75 of 75 mutations caught`, `13 of 13 declared-green mutants (...) stayed green`, `coverage: 88 of 88 mutants applied` |
+| the same job, step 9, `Every soccer label the relay writes is one its backfill calls soccer (relay main)` | success, in the same second: against relay main `51356a881d5c61a667f41914342057f2e7363e94`, `checked 19 of 19 soccer labels: 19 called soccer by classifySport, 0 not (LEAGUES 19, SOCCER_LEAGUE_LABELS 19, in both 19)` and `verdict: PASS: all 19 soccer labels are called soccer` |
+
+What this shows: both steps run on a GitHub runner, the harness applies all 88 mutants there and catches 75 of 75, and the check reads relay main as it stood before the relay's own push (`51356a8`, which does not yet hold `02ec3da`) and says PASS. What it does not show: the relay's own two steps, which are that repository's record; a later laboratory run against a relay main that holds a gap (the check has only been made to fail on copies, by the harness and by the two direct mutations of Part 4).
+
+Correction made with this part: Part 2 said the 628 finals were what "five exact names fixed". The names were added after those rows were stored and the rows were not rewritten. The commit message of `83cc7aa5` carries the same loose wording and stays as pushed.
