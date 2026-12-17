@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `91026ea` | 2026-12-17 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of f9a601d [skip ci] |
 | `01ac011` | 2026-12-16 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d1cf8de` | 2026-12-16 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49929307620 |
 | `f9a601d` | 2026-12-16 | [cc-session-2026-12-16-shard-cost-balance.md](cc-session-2026-12-16-shard-cost-balance.md) | record: the cost-table refresh is proven on the runner (item 4 met) |
