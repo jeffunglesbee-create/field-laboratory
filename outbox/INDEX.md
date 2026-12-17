@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6c38397` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49949753025 |
+| `593ab9a` | 2026-12-17 | [cc-session-2026-12-17-hockey-roof-flag-lab.md](cc-session-2026-12-17-hockey-roof-flag-lab.md) | gio: hockey venue.indoor is ESPN's scoreboard roof flag, not the rink surface (mirror of the relay) |
+| `aefaa19` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `6712152` | 2026-12-17 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 49945075421 |
 | `b8309f3` | 2026-12-17 | [cc-session-2026-12-17-outdoor-nhl-venue-probe.md](cc-session-2026-12-17-outdoor-nhl-venue-probe.md) | docs: ESPN's summary says grass false for the outdoor NHL games, so the route would serve indoor true |
 | `fd9cd1e` | 2026-12-17 | [espn-summary-gio-fields-20261217T005032Z.json](espn-summary-gio-fields-20261217T005032Z.json) | probe: ESPN summary fields for the GIO extractors, from a runner, run 49945087546 |
