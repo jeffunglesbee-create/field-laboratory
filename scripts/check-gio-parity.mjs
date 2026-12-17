@@ -68,7 +68,7 @@ export function labInputOf(inp, assembledAt = AT) {
     slateOk, contextOk: inp.contextOk ?? true, summaryOk: inp.summaryOk ?? summaryResp !== null, assembledAt,
     nativeNhl: inp.nativeNhl ?? null, identity: inp.identity ?? null,
     summaryAttempted: inp.summaryAttempted ?? summaryResp !== null, briefAttempted: inp.briefAttempted ?? (inp.contextRow ?? null) !== null,
-    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null,
+    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null, roof: inp.roof ?? null,
   }
 }
 
@@ -132,8 +132,12 @@ export const FLOORS = [
   { what: 'an entry counted in neither count (uncounted on the injuries group)', seen: o => o.provenance?.groups?.injuries?.uncounted > 0 },
   { what: 'an entry dropped for want of a name (dropped on the injuries group)', seen: o => o.provenance?.groups?.injuries?.dropped > 0 },
   { what: 'sources.bsd ok on the lineups alone (no venue value from bsd)', seen: o => o.provenance?.sources?.bsd === 'ok' && o.provenance?.groups?.venue?.source !== 'bsd' && o.provenance?.groups?.venue?.citySource !== 'bsd' && o.context?.unavailablePlayers != null },
-  { what: 'venue.indoor true (a basketball or hockey venue whose surface is not grass)', seen: o => o.venue?.indoor === true },
-  { what: 'venue.indoor false (a basketball or hockey venue whose surface is grass)', seen: o => o.venue?.indoor === false },
+  { what: 'venue.indoor true (a basketball venue whose surface is not grass)', seen: o => o.sport === 'nba' && o.venue?.indoor === true },
+  { what: 'venue.indoor false (a basketball venue whose surface is grass)', seen: o => o.sport === 'nba' && o.venue?.indoor === false },
+  { what: 'venue.indoor true for a hockey venue from the scoreboard roof flag', seen: o => o.sport === 'nhl' && o.venue?.indoor === true && o.provenance?.sources?.scoreboard === 'ok' },
+  { what: 'venue.indoor false for a hockey venue whose summary says grass false (the roof flag, not the surface)', seen: o => o.sport === 'nhl' && o.venue?.indoor === false && o.provenance?.sources?.scoreboard === 'ok' },
+  { what: 'venue.indoor null for a hockey venue the scoreboard did not answer (sources.scoreboard unavailable)', seen: o => o.sport === 'nhl' && o.venue?.indoor === null && o.provenance?.sources?.scoreboard === 'unavailable' },
+  { what: 'venue.indoor null for a hockey venue whose roof was never asked (no sources.scoreboard)', seen: o => o.sport === 'nhl' && o.venue?.indoor === null && o.provenance?.sources?.summary === 'ok' && !('scoreboard' in o.provenance.sources) },
   { what: 'venue.indoor null for a soccer venue (no family) whose summary carries a grass flag', seen: o => o.sport === 'epl' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
   { what: 'venue.indoor null for a football venue whose summary carries a grass flag', seen: o => o.sport === 'cfb' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
 ]
@@ -151,7 +155,7 @@ export async function loadRelay(dir) {
   const [v1, ident, nhl, bsd] = await Promise.all([imp('gio-v1.js'), imp('gio-identity.js'), imp('gio-nhl.js'), imp('gio-bsd.js')])
   const fx = n => JSON.parse(readFileSync(join(root, 'outbox', n), 'utf8'))
   return {
-    root, assemble: v1.assembleGioV1, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES,
+    root, assemble: v1.assembleGioV1, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES: v1.INDOOR_ROOF_FAMILIES,
     fixtures: {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
       bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
@@ -321,6 +325,21 @@ export function buildCases(relay) {
       summaryResp: { gameInfo: { venue: { fullName: 'A Ground', address: { city: 'A City' }, grass } } }, identity: null, summaryAttempted: true, briefAttempted: false,
     })
   }
+  // HOCKEY (2026-12-17): `indoor` is ESPN's SCOREBOARD roof flag (the relay's fetchEspnRoof answer, handed to both assemblers as `roof`), never the summary's surface. The summary of every case says
+  // grass false (the three outdoor NHL games read 2026-12-17, run 49945087546, all did), so a rule that read the surface would say indoor true on each of them.
+  const nhl = { id: 'espn:5', espnEventId: '5', sport: 'nhl', league: 'NHL', state: 'final', start: '2026-12-13T20:00Z', away: { name: 'A' }, home: { name: 'B' } }
+  const rink = grass => ({ gameInfo: { venue: { fullName: 'A Rink', address: { city: 'A City', state: 'ST' }, grass } } })
+  const roofOf = (indoor, reason = null) => ({ asked: true, ok: indoor !== null, indoor, reason })
+  const hockeyCase = (name, roof, grass = false) => add('hockey', name, { slateGame: nhl, contextRow: null, briefRow: null, summaryResp: rink(grass), identity: null, summaryAttempted: true, briefAttempted: false, roof })
+  hockeyCase('the scoreboard says the venue is enclosed (an arena): indoor true, sources.scoreboard ok', roofOf(true))
+  hockeyCase('the scoreboard says the venue is open (an outdoor game on a rink): indoor false although the summary says grass false', roofOf(false))
+  hockeyCase('the roof flag wins over a grass surface', roofOf(true), true)
+  hockeyCase('no roof was asked (a caller that passes none): indoor null whatever the summary says, and no sources.scoreboard', null)
+  for (const reason of ['http_403', 'unreadable', 'event_absent', 'no_flag', 'bad_date', 'not_sent']) hockeyCase(`the scoreboard was asked and gave nothing (${reason}): indoor null, sources.scoreboard unavailable`, roofOf(null, reason))
+  hockeyCase('a roof answer whose flag is not a boolean (the text yes) is not a flag: indoor null, sources.scoreboard unavailable', { asked: true, ok: true, indoor: 'yes', reason: null })
+  add('hockey', 'the scoreboard was asked and the game has no summary: the flag alone still serves indoor', { slateGame: nhl, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: false, roof: roofOf(false) })
+  // The flag is for hockey only: a basketball game handed the same answer ignores it and reads its own surface.
+  add('nba', 'a basketball game handed a hockey roof answer ignores it: the surface decides', { slateGame: nba, contextRow: capture.game, briefRow: null, summaryResp: nbaSummary, identity: null, briefAttempted: true, roof: roofOf(false) })
   add('nba', 'the same game, no summary (ESPN did not answer), the archive row only', { slateGame: nba, contextRow: capture.game, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game of the slate alone: no period scores can exist', { slateGame: { id: 'espn:1', espnEventId: '1', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game as the relay\'s slate serves it: period scores are empty lists (read live 2026-12-16, an NBA and a CBB pre game)', { slateGame: { id: 'espn:2', espnEventId: '2', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' }, linescores: { away: [], home: [] } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
@@ -408,23 +427,27 @@ export async function compareBsdIdentity(relay, lab, scenarios = BSD_SCENARIOS) 
 // ---- the sports `indoor` is served for: the relay's rule over every sport key of its own table against the lab's copy -----------------------------------------------------------
 /**
  * The relay's `sportFamilyOf` over EVERY key of its own V2_LEAGUES, against the lab's `indoorFamilyOfSport`. A key the relay serves `indoor` for (its family is one of the relay's
- * INDOOR_SURFACE_FAMILIES) must have that family in the lab, and every other key must have none; the sport key is written in capitals as well (the route lower-cases it); the two lists of
- * families must be the same set; and a key in the lab's table that the relay does not have is a failure. A table that serves no key at all would pass over nothing, so it fails.
+ * INDOOR_SURFACE_FAMILIES or INDOOR_ROOF_FAMILIES) must have that family in the lab, and every other key must have none; the sport key is written in capitals as well (the route lower-cases it);
+ * each of the two lists of families must be the same set on both sides (a family moved from the surface list to the roof list is a different rule, not the same one); and a key in the lab's table
+ * that the relay does not have is a failure. A table that serves no key at all would pass over nothing, so it fails.
  */
 export function compareIndoorFamilies(relay, lab) {
   const failures = []
   const none = (error, name = 'the module') => ({ comparisons: 0, sports: 0, served: 0, failures: [{ name, error }] })
-  if (typeof relay.sportFamilyOf !== 'function' || !Array.isArray(relay.INDOOR_SURFACE_FAMILIES)) return none("the relay's gio-v1.js exports no sportFamilyOf and INDOOR_SURFACE_FAMILIES", 'the relay module')
-  if (typeof lab.indoorFamilyOfSport !== 'function' || !Array.isArray(lab.INDOOR_SURFACE_FAMILIES) || !lab.INDOOR_SPORT_FAMILIES) return none('it exports no indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES and INDOOR_SPORT_FAMILIES', 'the lab module')
-  const rl = [...relay.INDOOR_SURFACE_FAMILIES].sort().join(',')
-  const ll = [...lab.INDOOR_SURFACE_FAMILIES].sort().join(',')
-  if (rl !== ll) failures.push({ name: 'the sports indoor is served for', error: `the relay serves ${rl || '(none)'}; the lab ${ll || '(none)'}` })
+  if (typeof relay.sportFamilyOf !== 'function' || !Array.isArray(relay.INDOOR_SURFACE_FAMILIES) || !Array.isArray(relay.INDOOR_ROOF_FAMILIES)) return none("the relay's gio-v1.js exports no sportFamilyOf, INDOOR_SURFACE_FAMILIES and INDOOR_ROOF_FAMILIES", 'the relay module')
+  if (typeof lab.indoorFamilyOfSport !== 'function' || !Array.isArray(lab.INDOOR_SURFACE_FAMILIES) || !Array.isArray(lab.INDOOR_ROOF_FAMILIES) || !lab.INDOOR_SPORT_FAMILIES) return none('it exports no indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES and INDOOR_SPORT_FAMILIES', 'the lab module')
+  for (const [name, list] of [['the sports indoor is served for from the surface', 'INDOOR_SURFACE_FAMILIES'], ['the sports indoor is served for from the roof flag', 'INDOOR_ROOF_FAMILIES']]) {
+    const rl = [...relay[list]].sort().join(',')
+    const ll = [...lab[list]].sort().join(',')
+    if (rl !== ll) failures.push({ name, error: `the relay serves ${rl || '(none)'}; the lab ${ll || '(none)'}` })
+  }
+  const served_ = new Set([...relay.INDOOR_SURFACE_FAMILIES, ...relay.INDOOR_ROOF_FAMILIES])
   const sports = Object.keys(relay.leagues)
   let comparisons = 0
   let served = 0
   for (const sport of sports) {
     const rf = relay.sportFamilyOf(relay.leagues[sport])
-    const want = relay.INDOOR_SURFACE_FAMILIES.includes(rf) ? rf : null
+    const want = served_.has(rf) ? rf : null
     if (want !== null) served++
     for (const [how, key] of [['', sport], [' (written in capitals)', sport.toUpperCase()]]) {
       comparisons++
@@ -529,8 +552,19 @@ export const MUTATIONS = [
   // the sports `indoor` is served for (the assembler's gate, and the copy of the relay's table that compareIndoorFamilies holds)
   ['indoor-sport-gate-dropped', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "typeof venueInfo?.grass === 'boolean' ?"],
   ['indoor-fail-open-without-a-family', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "(sportFamily == null || INDOOR_SURFACE_FAMILIES.includes(sportFamily)) && typeof venueInfo?.grass === 'boolean' ?"],
-  ['indoor-served-for-football', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey', 'football']);"],
-  ['indoor-hockey-family-dropped', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);"],
+  ['indoor-served-for-football', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'football']);"],
+  ['indoor-basketball-family-dropped', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze([]);"],
+  // hockey's `indoor` from the scoreboard roof flag (2026-12-17): the surface is not read for hockey, a non-boolean flag is not a flag, the source is claimed only when the flag was read
+  ['indoor-hockey-back-on-the-surface', "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);", "export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);"],
+  ['indoor-roof-family-dropped', "export const INDOOR_ROOF_FAMILIES = Object.freeze(['hockey']);", "export const INDOOR_ROOF_FAMILIES = Object.freeze([]);"],
+  ['indoor-roof-for-football', "export const INDOOR_ROOF_FAMILIES = Object.freeze(['hockey']);", "export const INDOOR_ROOF_FAMILIES = Object.freeze(['hockey', 'football']);"],
+  ['indoor-roof-flag-ignored', "? (typeof roof?.indoor === 'boolean' ? roof.indoor : null)", "? (typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null)"],
+  ['indoor-roof-flag-inverted', "? (typeof roof?.indoor === 'boolean' ? roof.indoor : null)", "? (typeof roof?.indoor === 'boolean' ? !roof.indoor : null)"],
+  ['indoor-roof-missing-reads-outdoor', "? (typeof roof?.indoor === 'boolean' ? roof.indoor : null)", "? (roof ? roof.indoor === true : null)"],
+  ['indoor-roof-any-value-is-a-flag', "? (typeof roof?.indoor === 'boolean' ? roof.indoor : null)", "? (roof?.indoor ?? null)"],
+  ['sources-scoreboard-always-ok', "...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {})", "...(roof?.asked ? { scoreboard: 'ok' } : {})"],
+  ['sources-scoreboard-claimed-unasked', "...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {})", "...(roof ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : { scoreboard: 'unavailable' })"],
+  ['sources-scoreboard-dropped', "...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {}),", ""],
   ['indoor-nhl-key-dropped', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball' });"],
   ['indoor-football-key-added', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball', nhl: 'hockey', nfl: 'football' });"],
   ['indoor-key-the-relay-lacks-added', "cbb: 'basketball', nhl: 'hockey' });", "cbb: 'basketball', nhl: 'hockey', xyz: 'basketball' });"],
@@ -561,8 +595,11 @@ export const RELAY_MUTATIONS = [
   ['relay-reads-any-text-as-a-stored-bsd-id', "/^\\d+$/.test(String(contextRow?.bsd_event_id ?? ''))", "String(contextRow?.bsd_event_id ?? '') !== ''"],
   ['relay-reads-a-failed-archive-as-none', "if (!contextOk) bsdVia = 'lookup_failed';", "if (false) bsdVia = 'lookup_failed';"],
   // the sports `indoor` is served for, decided by the relay (the lab's gate, key table and family list must follow)
-  ['relay-serves-indoor-for-football', "export const INDOOR_SURFACE_FAMILIES = ['basketball', 'hockey'];", "export const INDOOR_SURFACE_FAMILIES = ['basketball', 'hockey', 'football'];"],
+  ['relay-serves-indoor-for-football', "export const INDOOR_SURFACE_FAMILIES = ['basketball'];", "export const INDOOR_SURFACE_FAMILIES = ['basketball', 'football'];"],
   ['relay-serves-indoor-for-every-sport', "INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ?", "typeof venueInfo?.grass === 'boolean' ?"],
+  ['relay-puts-hockey-back-on-the-surface', "export const INDOOR_ROOF_FAMILIES = ['hockey'];", "export const INDOOR_ROOF_FAMILIES = [];\nINDOOR_SURFACE_FAMILIES.push('hockey');"],
+  ['relay-reads-the-roof-flag-inverted', "(typeof roof?.indoor === 'boolean' ? roof.indoor : null)", "(typeof roof?.indoor === 'boolean' ? !roof.indoor : null)"],
+  ['relay-claims-the-scoreboard-always', "...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {}),", "...(roof?.asked ? { scoreboard: 'ok' } : {}),"],
   ['relay-classifies-the-nhl-as-nothing', "  if (cfg?.nhleSource === true) return 'hockey';\n", ""],
   ['relay-classifies-wnba-as-nothing', "  if (typeof cfg?.espnSport === 'string') return cfg.espnSport;\n", "  if (typeof cfg?.espnSport === 'string' && cfg.espnLeague !== 'wnba') return cfg.espnSport;\n"],
 ]
@@ -664,10 +701,11 @@ async function selfTest() {
     assert.ok(!skipped.failures.some(f => f.error), 'validate: false skips the check (it is for the engine rows only)')
   })
   row('labInputOf passes every field the relay takes, explicitly', () => {
-    const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false, sportFamily: 'hockey' }
+    const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false, sportFamily: 'hockey', roof: { asked: true, ok: true, indoor: false, reason: null } }
     const out = labInputOf(inp)
-    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
+    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'roof', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
     assert.equal(out.sportFamily, 'hockey'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).sportFamily, null, 'no family given: null, so no indoor')
+    assert.deepEqual(out.roof, { asked: true, ok: true, indoor: false, reason: null }, 'the roof answer is handed to the lab as given'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).roof, null, 'no roof answer given: null, so the scoreboard was not asked')
     assert.equal(out.summaryAttempted, false); assert.equal(out.briefAttempted, true); assert.equal(out.contextOk, false); assert.equal(out.slateOk, false); assert.equal(out.summaryOk, false)
     assert.deepEqual(out.bsdVenue, { venue: null, reason: 'r' })
     assert.deepEqual(labInputOf({ ...inp, bsdLineups: { reason: 'no_entries' } }).bsdLineups, { reason: 'no_entries' }, 'the lineups answer is handed to the lab as given')
@@ -760,7 +798,8 @@ async function selfTest() {
   await arow('compareIndoorFamilies: agreeing sides pass over every key (also in capitals); a key one side lacks, a differing family list, a family one side gives another, a module that exports nothing and a table that serves nothing are each reported', async () => {
     const lab = await loadLabModule(join(HERE, 'gio-lib.mjs'))
     const mk = (extra = {}) => ({
-      INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey'],
+      INDOOR_SURFACE_FAMILIES: ['basketball'],
+      INDOOR_ROOF_FAMILIES: ['hockey'],
       sportFamilyOf: cfg => cfg.family ?? null,
       leagues: { nba: { family: 'basketball' }, wnba: { family: 'basketball' }, cbb: { family: 'basketball' }, nhl: { family: 'hockey' }, nfl: { family: 'football' }, epl: {} },
       ...extra,
@@ -774,16 +813,23 @@ async function selfTest() {
     assert.ok(relayDropsNhl.failures.some(f => f.name === 'nhl' && /relay gives it no indoor family.*lab gives hockey/.test(f.error)), 'a key the relay no longer serves and the lab still does is named')
     const labExtra = compareIndoorFamilies(mk({ leagues: { nba: { family: 'basketball' }, nhl: { family: 'hockey' } } }), lab)
     assert.ok(labExtra.failures.some(f => f.name === 'wnba' && /lab's table has a sport key the relay's table does not/.test(f.error)), "a key only the lab's table holds is named")
-    const listsDiffer = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey', 'football'] }), lab)
-    assert.ok(listsDiffer.failures.some(f => f.name === 'the sports indoor is served for' && /relay serves basketball,football,hockey; the lab basketball,hockey/.test(f.error)), 'two lists of families that differ are named')
+    const listsDiffer = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'football'] }), lab)
+    assert.ok(listsDiffer.failures.some(f => f.name === 'the sports indoor is served for from the surface' && /relay serves basketball,football; the lab basketball$/.test(f.error)), 'two surface lists that differ are named')
+    const roofListDiffers = compareIndoorFamilies(mk({ INDOOR_ROOF_FAMILIES: ['hockey', 'football'] }), lab)
+    assert.ok(roofListDiffers.failures.some(f => f.name === 'the sports indoor is served for from the roof flag' && /relay serves football,hockey; the lab hockey$/.test(f.error)), 'two roof lists that differ are named')
+    // hockey moved from the roof list to the surface list on one side is a different rule although the union is the same: each list is compared on its own
+    const moved = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey'], INDOOR_ROOF_FAMILIES: [] }), lab)
+    assert.deepEqual(moved.failures.map(f => f.name).sort(), ['the sports indoor is served for from the roof flag', 'the sports indoor is served for from the surface'], 'a family moved between the two lists is named in both, though no key changes family')
     const differentFamily = compareIndoorFamilies(mk({ leagues: { ...mk().leagues, nhl: { family: 'basketball' } } }), lab)
     assert.ok(differentFamily.failures.some(f => f.name === 'nhl' && /relay gives it basketball.*lab gives hockey/.test(f.error)), 'a key given another family is named')
-    const nothingServed = compareIndoorFamilies(mk({ INDOOR_SURFACE_FAMILIES: ['basketball', 'hockey'], leagues: { nfl: { family: 'football' }, epl: {} } }), { ...lab, INDOOR_SPORT_FAMILIES: {} })
+    const nothingServed = compareIndoorFamilies(mk({ leagues: { nfl: { family: 'football' }, epl: {} } }), { ...lab, INDOOR_SPORT_FAMILIES: {} })
     assert.ok(nothingServed.failures.some(f => f.name === 'the relay table' && /0 of them served indoor/.test(f.error)), 'a table that serves nothing proves nothing and fails')
     const throws = compareIndoorFamilies(mk(), { ...lab, indoorFamilyOfSport: () => { throw new Error('lab down') } })
     assert.equal(throws.failures.length, throws.comparisons, 'a lab function that throws fails every comparison, it does not pass them'); assert.match(throws.failures[0].error, /lab's indoorFamilyOfSport threw: lab down/)
-    assert.match(compareIndoorFamilies({ leagues: {} }, lab).failures[0].error, /sportFamilyOf and INDOOR_SURFACE_FAMILIES/)
-    assert.match(compareIndoorFamilies(mk(), {}).failures[0].error, /indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES and INDOOR_SPORT_FAMILIES/)
+    assert.match(compareIndoorFamilies({ leagues: {} }, lab).failures[0].error, /sportFamilyOf, INDOOR_SURFACE_FAMILIES and INDOOR_ROOF_FAMILIES/)
+    assert.match(compareIndoorFamilies(mk({ INDOOR_ROOF_FAMILIES: undefined }), lab).failures[0].error, /sportFamilyOf, INDOOR_SURFACE_FAMILIES and INDOOR_ROOF_FAMILIES/, 'a relay module without the roof list is named')
+    assert.match(compareIndoorFamilies(mk(), {}).failures[0].error, /indoorFamilyOfSport, INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES and INDOOR_SPORT_FAMILIES/)
+    assert.match(compareIndoorFamilies(mk(), { ...lab, INDOOR_ROOF_FAMILIES: undefined }).failures[0].error, /INDOOR_ROOF_FAMILIES and INDOOR_SPORT_FAMILIES/, 'a lab module without the roof list is named')
     assert.equal(compareIndoorFamilies(mk(), {}).comparisons, 0, 'a module that cannot be read compares nothing and says so')
     // a lab that forgets the capitals: the route lower-cases the key, the lab's table must too
     const noCaps = compareIndoorFamilies(mk(), { ...lab, indoorFamilyOfSport: k => lab.INDOOR_SPORT_FAMILIES[k] ?? null })

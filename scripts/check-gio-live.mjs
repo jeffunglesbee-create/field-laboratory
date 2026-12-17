@@ -12,7 +12,7 @@
 //   7. (2026-12-16, source-resilience Phase 4) the fields the relay's route has served since 2026-12-15, each checked WHEN PRESENT, because older committed evidence predates them
 //      (`{ requireGroups: true }`, or `--require-groups`, makes their absence a failure, for a producer known to be current):
 //        identity            espn and bsd are one of the relay's statuses, providerIds carries espn, nhle and bsd (a string or null), and the object's espnEventId is providerIds.espn
-//        provenance.sources  nhl and bsd, when present, are ok or unavailable
+//        provenance.sources  nhl, bsd and scoreboard (2026-12-17: ESPN's scoreboard roof flag, asked for a hockey game), when present, are ok or unavailable
 //        provenance.groups   all nine groups, each with a state of ok | unavailable | not_applicable | not_attempted, a named source when ok and none when not, and a state that
 //                            AGREES with the value beside it: no zero for a number no source sent (injuries not ok => injuriesCount is null), no value under a state that says there is none,
 //                            no group sourced from a source whose own state says it did not answer
@@ -83,7 +83,7 @@ function checkIdentity(gio, fails, require) {
 function checkSources(gio, fails) {
   const src = gio.provenance?.sources
   if (!src) return
-  for (const k of ['nhl', 'bsd']) if (k in src && !ADAPTER_STATES.includes(src[k])) fails.push(`provenance.sources.${k} is ${JSON.stringify(src[k])}, not ok | unavailable`)
+  for (const k of ['nhl', 'bsd', 'scoreboard']) if (k in src && !ADAPTER_STATES.includes(src[k])) fails.push(`provenance.sources.${k} is ${JSON.stringify(src[k])}, not ok | unavailable`)
 }
 
 // What each group's `ok` means about the value beside it. A group that is not ok must leave that value absent (null, or an empty list), and an ok group must have it.
@@ -291,6 +291,7 @@ function selfTest() {
     ['a BSD id carried and none stored', g => { g.identity.providerIds.bsd = '642951' }, 'a stored id and an id must go together'],
     ['sources.nhl outside the enumeration', g => { g.provenance.sources.nhl = 'maybe' }, 'provenance.sources.nhl'],
     ['sources.bsd outside the enumeration', g => { g.provenance.sources.bsd = 'ok2' }, 'provenance.sources.bsd'],
+    ['sources.scoreboard outside the enumeration', g => { g.provenance.sources.scoreboard = 'maybe' }, 'provenance.sources.scoreboard'],
     ['provenance.groups that is not an object', g => { g.provenance.groups = 'x' }, 'provenance.groups is not an object'],
     ['a group missing', g => { delete g.provenance.groups.market }, 'provenance.groups.market is missing'],
     ['a group state outside the enumeration', g => { g.provenance.groups.venue.state = 'maybe' }, 'provenance.groups.venue.state'],

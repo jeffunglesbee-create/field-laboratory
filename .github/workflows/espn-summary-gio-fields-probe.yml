@@ -5,7 +5,7 @@
 # would fill. docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md, "Follow-up 2026-12-15: breadth", Next 1. The sandbox cannot read *.workers.dev and the ESPN host
 # is not guaranteed there either, so a runner asks (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner").
 #
-# The self-test (19 rows) runs first; the run's own controls (an NBA event that must show the fields, an event that does not exist that must show none) fail the
+# The self-test (20 rows) runs first; the run's own controls (an NBA event that must show the fields, an event that does not exist that must show none) fail the
 # step when broken. Coverage is printed in the result itself (Rule 91). Cost: 21 events + 1 nonexistent x 3 reads = 66 GETs, plus (2026-12-17) the outdoor NHL games:
 # 5 discoveries x 2 scoreboard days = 10 GETs and up to 3 found games x 3 reads = 9 GETs, 400 ms apart. DISPATCH ONLY, no schedule.
 # The outdoor NHL games (2026 Winter Classic 01-02, 2026 Stadium Series 02-01, the Winter Classic of 2026-12-31) are FOUND on ESPN's scoreboard by venue, then read like the rest:

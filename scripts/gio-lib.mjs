@@ -50,13 +50,16 @@ export function bsdIdentityOf(sport, { contextOk = true, contextRow = null, brie
   return /^\d+$/.test(id) ? { bsd: 'archive_stored', bsdEventId: id } : { bsd: 'none', bsdEventId: null };
 }
 
-// INDOOR OF A SPORT (2026-12-16, the owner's decision "Keep for basketball and hockey"). The relay serves `venue.indoor` only for the sports in its INDOOR_SURFACE_FAMILIES (field-relay-nba
-// src/gio-v1.js): a non-grass surface implies a building for a basketball court and a hockey rink, not for football turf (Cramton Bowl, Mercedes-Benz Stadium and SoFi read `true` on 2026-12-15),
-// and ESPN's summary venue has no roof key. For every other sport `indoor` is null whatever `grass` says. INDOOR_SPORT_FAMILIES is a COPY of the relay's table, not the source: the keys of the relay's
-// V2_LEAGUES that its `sportFamilyOf` puts in one of those two families, read 2026-12-16 at relay b3f6aa1 (nba, wnba, cbb: ESPN's `basketball`; nhl: `nhleSource`). The copy is held by
-// scripts/check-gio-parity.mjs, which runs the relay's own `sportFamilyOf` over EVERY key of the relay's own table and fails on a key where the two disagree, so a key added, one removed, or a changed
-// family cannot pass unseen.
-export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball', 'hockey']);
+// INDOOR OF A SPORT (2026-12-16, the owner's decision "Keep for basketball and hockey"; hockey's source changed 2026-12-17). The relay serves `venue.indoor` only for the sports in its
+// INDOOR_SURFACE_FAMILIES and INDOOR_ROOF_FAMILIES (field-relay-nba src/gio-v1.js). Basketball: a non-grass surface implies a building for a court, not for football turf (Cramton Bowl,
+// Mercedes-Benz Stadium and SoFi read `true` on 2026-12-15), and ESPN's summary venue has no roof key. Hockey: NOT the surface (owner, 2026-12-17: "Temporary rinks are built for outdoor games, so
+// they can both be played on ice and be outdoors"; ESPN's summary says `grass false` for the 2026 Winter Classic, the 2026 Stadium Series and the 2026-12-31 Winter Classic, run 49945087546) but
+// the ROOF flag on ESPN's SCOREBOARD venue, which the caller reads and passes as `roof`. For every other sport `indoor` is null whatever `grass` says. INDOOR_SPORT_FAMILIES is a COPY of the
+// relay's table, not the source: the keys of the relay's V2_LEAGUES that its `sportFamilyOf` puts in one of those two lists' families, read 2026-12-16 at relay b3f6aa1 (nba, wnba, cbb: ESPN's
+// `basketball`; nhl: `nhleSource`). The copy is held by scripts/check-gio-parity.mjs, which runs the relay's own `sportFamilyOf` over EVERY key of the relay's own table and fails on a key where
+// the two disagree, so a key added, one removed, or a changed family cannot pass unseen.
+export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);
+export const INDOOR_ROOF_FAMILIES = Object.freeze(['hockey']);
 export const INDOOR_SPORT_FAMILIES = Object.freeze({ nba: 'basketball', wnba: 'basketball', cbb: 'basketball', nhl: 'hockey' });
 export const indoorFamilyOfSport = (sport) => INDOOR_SPORT_FAMILIES[String(sport).toLowerCase()] ?? null;
 
@@ -146,8 +149,12 @@ export function assembleGio({
   // bsdLineups: the BSD adapter's answer about who is unavailable (relay src/gio-bsd.js extractBsdUnavailable / fetchBsdLineups), null when it was not asked. This repository cannot reach BSD, so
   // like bsdVenue it is taken as given, in the shape the relay's adapter returns.
   bsdLineups = null,
-  // sportFamily: the relay's `sportFamilyOf(the league's V2_LEAGUES entry)`. Only INDOOR_SURFACE_FAMILIES get an `indoor`; a caller that passes nothing gets null for it.
+  // sportFamily: the relay's `sportFamilyOf(the league's V2_LEAGUES entry)`. Only INDOOR_SURFACE_FAMILIES (from the surface) and INDOOR_ROOF_FAMILIES (from `roof`) get an `indoor`; a caller that
+  // passes nothing gets null for it.
   sportFamily = null,
+  // roof: the relay's `fetchEspnRoof` answer ({ asked, ok, indoor, reason }), null when ESPN's scoreboard was not asked. This repository's fetch (fetchAndAssembleGio) does not ask it: the relay's
+  // /espn-summary route serves `/summary` paths only, so no public relay route serves a scoreboard to it, and a hockey game assembled there gets `indoor: null` and no `sources.scoreboard`.
+  roof = null,
 }) {
   const g = slateGame || {};
   const nat = nativeNhl;
@@ -242,9 +249,11 @@ export function assembleGio({
       name: venueName.value,
       city: venueCity.value,
       state: venueInfo?.address?.state || null,
-      // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15): served as indoor only for the sports in INDOOR_SURFACE_FAMILIES (owner, 2026-12-16), null for every other one; a venue with
-      // no `grass` key says nothing either: null, not false.
-      indoor: INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null,
+      // `grass` is the playing SURFACE, not a roof (the relay's comment, 2026-12-15): served as indoor from the surface only for the sports in INDOOR_SURFACE_FAMILIES (owner, 2026-12-16); for hockey
+      // it is ESPN's scoreboard roof flag, never the surface (2026-12-17); null for every other sport. A venue with no `grass` key says nothing either: null, not false.
+      indoor: INDOOR_ROOF_FAMILIES.includes(sportFamily)
+        ? (typeof roof?.indoor === 'boolean' ? roof.indoor : null)
+        : (INDOOR_SURFACE_FAMILIES.includes(sportFamily) && typeof venueInfo?.grass === 'boolean' ? venueInfo.grass === false : null),
     },
     broadcast: {
       streams,
@@ -291,6 +300,8 @@ export function assembleGio({
         summary: summaryOk ? 'ok' : 'unavailable',
         // Present only for a game the NHL adapter was asked about.
         ...(nat ? { nhl: nat.landingOk || nat.rightRailOk ? 'ok' : 'unavailable' } : {}),
+        // Present only for a game whose roof flag was asked of ESPN's scoreboard (hockey with an ESPN id): ok when the scoreboard named the event and its venue carried the flag, unavailable otherwise.
+        ...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {}),
         // Present only for a game BSD was asked about: ok when any BSD document supplied a value that was used.
         ...(bsdVenue || bsdLineups ? { bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable' } : {}),
       },
@@ -468,14 +479,32 @@ async function runSelfTest() {
     assert.equal(assembleGio({ slateGame: { sport: 'nba' } }).id, null);
     assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'basketball', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: true } } } }).venue.indoor, false);
     assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'basketball', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, true);
-    assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'hockey', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, true);
+    // Hockey never reads the surface (2026-12-17): grass false is a rink, and a rink says nothing about a roof, so the summary alone gives null.
+    assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: 'hockey', summaryResp: { gameInfo: { venue: { fullName: 'V', grass: false } } } }).venue.indoor, null);
     // An indoor family is necessary, not sufficient: with no venue block, no summary at all, or a venue block with no grass key, the surface is unknown, so null and not false (outdoor).
-    for (const family of ['basketball', 'hockey']) {
+    for (const family of ['basketball']) {
       assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family }).venue.indoor, null, `${family}, no summary`);
       assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: {} } }).venue.indoor, null, `${family}, no venue block`);
       assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: { venue: { fullName: 'V' } } } }).venue.indoor, null, `${family}, a venue with no grass key`);
       assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, summaryResp: { gameInfo: { venue: { fullName: 'V', grass: 'yes' } } } }).venue.indoor, null, `${family}, a grass value that is not a boolean`);
     }
+  });
+
+  scenario('hockey indoor is ESPN\'s scoreboard roof flag: true and false as the flag says, null for every answer that is not a boolean, the surface ignored, and sources.scoreboard says whether the flag was read', () => {
+    const hockey = (roof, grass) => assembleGio({ slateGame: { id: 'g' }, sportFamily: 'hockey', roof, summaryResp: { gameInfo: { venue: { fullName: 'V', grass } } } });
+    assert.equal(hockey({ asked: true, ok: true, indoor: true, reason: null }, false).venue.indoor, true);
+    assert.equal(hockey({ asked: true, ok: true, indoor: false, reason: null }, false).venue.indoor, false, 'the surface says grass false and the roof flag says open: open');
+    assert.equal(hockey({ asked: true, ok: true, indoor: true, reason: null }, true).venue.indoor, true, 'the roof flag wins over a grass surface');
+    for (const reason of ['http_403', 'unreadable', 'event_absent', 'no_flag', 'bad_date', 'not_sent']) {
+      const g = hockey({ asked: true, ok: false, indoor: null, reason }, false);
+      assert.equal(g.venue.indoor, null, reason); assert.equal(g.provenance.sources.scoreboard, 'unavailable', reason);
+    }
+    assert.equal(hockey({ asked: true, ok: true, indoor: 'yes', reason: null }, false).venue.indoor, null, 'a flag that is not a boolean is not a flag');
+    assert.equal(hockey({ asked: true, ok: true, indoor: 'yes', reason: null }, false).provenance.sources.scoreboard, 'unavailable', 'and the source is not claimed');
+    assert.equal(hockey({ asked: true, ok: true, indoor: true, reason: null }, false).provenance.sources.scoreboard, 'ok');
+    assert.equal('scoreboard' in hockey(null, false).provenance.sources, false, 'not asked: no claim either way');
+    // The flag is for hockey only: another family given the same answer ignores it.
+    for (const family of ['basketball', 'football', 'soccer', null]) assert.equal(assembleGio({ slateGame: { id: 'g' }, sportFamily: family, roof: { asked: true, ok: true, indoor: true, reason: null } }).venue.indoor, null, String(family));
   });
 
   scenario('indoor is served for basketball and hockey only: a turf football venue, baseball, soccer, a family nobody classified and no family at all say null, whatever grass says', () => {
@@ -490,7 +519,8 @@ async function runSelfTest() {
   scenario('indoorFamilyOfSport: nba, wnba and cbb are basketball, nhl is hockey, the sport key is lower-cased, and every other key (football, baseball, soccer, an unknown one) has no family', () => {
     assert.deepEqual(['nba', 'wnba', 'cbb', 'NBA', 'nhl'].map(indoorFamilyOfSport), ['basketball', 'basketball', 'basketball', 'basketball', 'hockey']);
     for (const k of ['nfl', 'cfb', 'mlb', 'afl', 'epl', 'mls', 'pga', 'atp', 'nope', '', undefined]) assert.equal(indoorFamilyOfSport(k), null, String(k));
-    assert.deepEqual([...INDOOR_SURFACE_FAMILIES], ['basketball', 'hockey']);
+    assert.deepEqual([...INDOOR_SURFACE_FAMILIES], ['basketball']);
+    assert.deepEqual([...INDOOR_ROOF_FAMILIES], ['hockey']);
   });
 
   scenario('provenance: each source reads ok only when it answered, by default and when told', () => {

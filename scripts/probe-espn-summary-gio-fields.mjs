@@ -55,8 +55,9 @@ export const TARGETS = [
 ]
 
 // OUTDOOR NHL GAMES (owner order 2026-12-17: "Yes, extend the probe, commit and push it, and dispatch it"; docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md section 5, open item 3).
-// The route serves `venue.indoor` for hockey as `venue.grass === false` (relay src/gio-v1.js:242, lab gio-lib.mjs:122), and the one NHL event this probe has read is an arena
-// game. What ESPN's summary says about a rink inside a stadium has never been read, and the next such game is the Winter Classic at Rice-Eccles Stadium, 2026-12-31 23:00Z
+// Until 2026-12-17 the route served `venue.indoor` for hockey as `venue.grass === false`, and the one NHL event this probe had read was an arena game. What ESPN's summary says about
+// a rink inside a stadium had never been read. It says `grass false` for all three outdoor games (run 49945087546), so the route now serves hockey `indoor` from ESPN's SCOREBOARD
+// venue flag (relay fetchEspnRoof, lab `roof`), and this probe passes each found game's own scoreboard flag the same way. The next such game is the Winter Classic at Rice-Eccles Stadium, 2026-12-31 23:00Z
 // (NHL game 2026020647). Their ESPN event ids are in nothing this repo holds (the relay archive's NHL rows start 2026-09-19; the sandbox cannot reach ESPN), so each is
 // FOUND on ESPN's scoreboard by its venue, over the NHL's own date and the day after (ESPN dates by its own clock), then read the same three ways as every other target.
 // The NHL's schedule gave the venues (api-web.nhle.com/v1/schedule, read 2026-12-17): 2025020641 NYR at FLA, loanDepot park, 2026-01-02 01:00Z; 2025020873 BOS at TBL,
@@ -108,13 +109,15 @@ export function discoveryProblems(discoveries, results) {
 const count = v => (Array.isArray(v) ? v.length : null)
 
 // What is in the summary where the extractors look, and what the route would serve from it.
-export function describe(summary, sport = 'x') {
+export function describe(summary, sport = 'x', roof = null) {
   const s = summary && typeof summary === 'object' && !Array.isArray(summary) ? summary : {}
   const g = assembleGio({
     slateGame: { id: 'espn:0', espnEventId: '0', sport, league: 'X', state: 'final', away: { name: 'away' }, home: { name: 'home' } },
     summaryResp: s,
-    // The route passes the league's sport family (`indoor` is served for basketball and hockey only); the lab's copy of that table gives the same family for the same key.
+    // The route passes the league's sport family (`indoor` is served for basketball and hockey only); the lab's copy of that table gives the same family for the same key. For hockey the
+    // flag comes from `roof`, the route's scoreboard answer; this probe has one only for a game its discovery found, and a target read without one serves null for hockey.
     sportFamily: indoorFamilyOfSport(sport),
+    roof,
   })
   const pc0 = Array.isArray(s.pickcenter) && s.pickcenter[0] && typeof s.pickcenter[0] === 'object' ? s.pickcenter[0] : null
   const ml = o => (o && typeof o === 'object' && o.moneyLine != null ? o.moneyLine : null)
@@ -130,7 +133,7 @@ export function describe(summary, sport = 'x') {
       venue: Boolean(s.gameInfo?.venue),
       venueCity: Boolean(s.gameInfo?.venue?.address?.city),
       grass: s.gameInfo?.venue?.grass ?? null,
-      // Does the summary say indoor itself? `grass` is the SURFACE (false = artificial turf), which the extractor reads as indoor (`grass === false`).
+      // Does the summary say indoor itself? `grass` is the SURFACE (false = artificial turf or a rink), which says nothing about a roof (the extractor reads it only for basketball).
       venueKeys: s.gameInfo?.venue && typeof s.gameInfo.venue === 'object' ? Object.keys(s.gameInfo.venue) : null,
       venueIndoor: s.gameInfo?.venue?.indoor ?? null,
       pickcenter: count(s.pickcenter),
@@ -150,6 +153,9 @@ export function describe(summary, sport = 'x') {
 }
 
 // The five inputs the extractors read, as a list of the ones present.
+// The route's scoreboard answer (relay fetchEspnRoof) for a game this probe found on a scoreboard: the venue's own boolean `indoor`, or a read that gave no flag.
+export const roofOfScoreboard = m => (typeof m?.venue?.indoor === 'boolean' ? { asked: true, ok: true, indoor: m.venue.indoor, reason: null } : { asked: true, ok: false, indoor: null, reason: 'no_flag' })
+
 export const present = d => ['venue', 'pickcenter', 'leaders', 'injuries', 'seasonseries'].filter(k => (typeof d.raw[k] === 'boolean' ? d.raw[k] : (d.raw[k] ?? 0) > 0))
 
 // A control is read across the variants that answered 200: the positive must show venue, pickcenter and leaders in at least one; the negative must show none in any.
@@ -169,13 +175,13 @@ export function controlsOk(results) {
   return rows
 }
 
-async function read(url, headers, sport, fetchImpl = fetch) {
+async function read(url, headers, sport, fetchImpl = fetch, roof = null) {
   try {
     const res = await fetchImpl(url, { headers, signal: AbortSignal.timeout(30000) })
     const text = await res.text()
     let described = null
     let parseError = null
-    if (res.status === 200) { try { described = describe(JSON.parse(text), sport) } catch (e) { parseError = String(e.message).slice(0, 80) } }
+    if (res.status === 200) { try { described = describe(JSON.parse(text), sport, roof) } catch (e) { parseError = String(e.message).slice(0, 80) } }
     return { status: res.status, bytes: text.length, described, parseError, bodyStart: res.status === 200 ? undefined : text.slice(0, 100) }
   } catch (e) { return { status: 0, bytes: 0, described: null, parseError: `network: ${e.message}` } }
 }
@@ -213,8 +219,9 @@ export async function run({ fetchImpl = fetch, pauseMs = 400 } = {}) {
     const direct = `${ESPN}/${t.path}/summary?event=${t.event}`
     const via = `${RELAY}/espn-summary/sports/${t.path}/summary?event=${t.event}`
     const reads = []
+    const roof = t.scoreboard ? roofOfScoreboard(t.scoreboard) : null
     for (const [variant, url, headers] of [['bare', direct, {}], ['headers', direct, HEADERS], ['relay', via, {}]]) {
-      reads.push({ variant, ...(await read(url, headers, t.sport, fetchImpl)) })
+      reads.push({ variant, ...(await read(url, headers, t.sport, fetchImpl, roof)) })
       await pause()
     }
     results.push({ ...t, reads })
@@ -229,7 +236,7 @@ export async function run({ fetchImpl = fetch, pauseMs = 400 } = {}) {
   lines.push(`Coverage: ${nSoccer} of ${SOCCER_ENTRIES} soccer-pathed entries of V2_LEAGUES (18 with sport soccer, plus wc26; the 4 without a game in the sweep window are uclqual, europaqual, conferencequal, wc26), 1 NHL arena event, 4 football events (2 NFL, 2 CFB: turf venues whose roofs differ), ${outdoorFound} of ${outdoor.length} outdoor NHL games found on ESPN's scoreboard by venue (${outdoor.length - outdoorFound} not found: see "Outdoor NHL games" below), each read 3 ways, plus 2 controls and the discovery's 2 controls. The Worker's own bare fetch for soccer and hockey is not measured here.`)
   lines.push(`Controls: ${controls.map(c => `${c.role} ${c.ok ? 'OK' : 'BROKEN'} (${c.why})`).join('; ')}`)
   lines.push('')
-  lines.push('Outdoor NHL games (found on ESPN\'s scoreboard by venue; the route serves hockey `venue.indoor` as `venue.grass === false`)')
+  lines.push('Outdoor NHL games (found on ESPN\'s scoreboard by venue; the route serves hockey `venue.indoor` from the scoreboard venue\'s own `indoor` flag, never from `venue.grass`)')
   for (const d of discoveries) {
     lines.push(`  ${d.label} [${d.role}]: found ${d.matches.length}${d.boards.map(b => `; board ${b.date} HTTP ${b.status}, ${b.events} events`).join('')}`)
     for (const m of d.matches) lines.push(`    event ${m.id} "${m.name}" ${m.date} state ${m.state}; scoreboard venue ${m.venue ? `"${m.venue.fullName}" (${m.venue.city ?? '-'}) indoor ${m.venue.indoor}, keys ${m.venue.keys.join(',')}` : 'none'}`)
@@ -237,7 +244,7 @@ export async function run({ fetchImpl = fetch, pauseMs = 400 } = {}) {
   }
   for (const t of results.filter(r => r.outdoor)) {
     const ok = t.reads.find(r => r.status === 200 && r.described)
-    lines.push(`  READ ${t.label}: event ${t.event}: ${ok ? `ESPN summary venue "${ok.described.gio.venue.name}" grass ${ok.described.raw.grass}, own indoor ${ok.described.raw.venueIndoor}; the route would serve venue.indoor ${ok.described.gio.venue.indoor}` : 'no read answered 200'}`)
+    lines.push(`  READ ${t.label}: event ${t.event}: ${ok ? `ESPN summary venue "${ok.described.gio.venue.name}" grass ${ok.described.raw.grass}, own indoor ${ok.described.raw.venueIndoor}; scoreboard roof flag ${t.scoreboard?.venue?.indoor ?? null}; the route would serve venue.indoor ${ok.described.gio.venue.indoor}` : 'no read answered 200'}`)
   }
   for (const p of problems) lines.push(`  PROBLEM: ${p}`)
   lines.push('')
@@ -285,7 +292,8 @@ async function selfTest() {
   }
   const soccerLike = { gameInfo: { venue: { fullName: 'Ground', address: { city: 'Town' } } }, odds: [{ provider: { name: 'Book' } }], boxscore: {}, rosters: [] }
   // A stub of ESPN and the relay for the whole-run rows. Scoreboards: 20260102 holds an arena game only and 20260103 the loanDepot park game (id 9001: ESPN may date an evening game by
-  // the next day, which is why each discovery reads two dates), 20260201 AND 20260202 the same Raymond James Stadium game (9002: one event on two boards is one match),
+  // the next day, which is why each discovery reads two dates; its scoreboard says the venue is enclosed), 20260201 AND 20260202 the same Raymond James Stadium game (9002: one event on two boards is one
+  // match; its scoreboard says the venue is open), the summaries of both say `grass` as asked, so the printed `indoor` can only follow the scoreboard,
   // 20261214 the known arena game of the discovery's own control, every other date nothing. Every summary is the full basketball-shaped body with `grass` as asked, except the negative
   // control's id (404). `listed` puts the 2026-12-31 game on its board (by default ESPN has not listed it). Breaks: `drop` empties a date's board, `status` answers a date with that HTTP status, `noVenue` serves those event ids without a venue.
   const stub = ({ grass = false, drop = [], status = {}, noVenue = [], listed = false } = {}) => async url => {
@@ -296,7 +304,7 @@ async function selfTest() {
       if (status[m[1]]) return reply(status[m[1]], 'error')
       const boards = {
         20260102: [ev('9100', 'Other', 'Arena One', true)],
-        20260103: [ev('9001', 'NYR at FLA', 'loanDepot park', false)],
+        20260103: [ev('9001', 'NYR at FLA', 'loanDepot park', true)],
         20260201: [ev('9002', 'BOS at TB', 'Raymond James Stadium', false)],
         20260202: [ev('9002', 'BOS at TB', 'Raymond James Stadium', false)],
         20261214: [ev('401892926', 'OTT at BUF', 'Arena Two', true)],
@@ -338,10 +346,17 @@ async function selfTest() {
       const noDraw = { pickcenter: [{ awayTeamOdds: { moneyLine: 200 }, homeTeamOdds: { moneyLine: 150 } }] }
       return ['epl', 'x', 'nba'].every(sp => describe(withDraw, sp).gio.market.impliedWinProb.draw != null && describe(noDraw, sp).gio.market.impliedWinProb.draw === null)
     }],
-    ['P12 the sport reaches the assembler for `indoor`: grass false is indoor for a basketball and a hockey key, and null for a football, a baseball, a soccer and an unknown key', () => {
+    ['P12 the sport reaches the assembler for `indoor`: grass false is indoor for a basketball key, hockey follows only the roof answer (the surface alone gives null), and a football, a baseball, a soccer and an unknown key give null', () => {
       const body = { gameInfo: { venue: { fullName: 'V', grass: false } } }
-      return describe(body, 'nba').gio.venue.indoor === true && describe(body, 'nhl').gio.venue.indoor === true
-        && ['nfl', 'cfb', 'mlb', 'epl', 'x'].every(sp => describe(body, sp).gio.venue.indoor === null)
+      const roof = i => ({ asked: true, ok: true, indoor: i, reason: null })
+      return describe(body, 'nba').gio.venue.indoor === true && describe(body, 'nhl').gio.venue.indoor === null
+        && describe(body, 'nhl', roof(false)).gio.venue.indoor === false && describe(body, 'nhl', roof(true)).gio.venue.indoor === true
+        && ['nfl', 'cfb', 'mlb', 'epl', 'x'].every(sp => describe(body, sp, roof(true)).gio.venue.indoor === null)
+    }],
+    ['P20 roofOfScoreboard: a boolean flag on the scoreboard venue is the answer, anything else (no flag, a text, no venue, no game) is an answer with no flag', () => {
+      const m = i => ({ venue: { indoor: i } })
+      const a = roofOfScoreboard(m(true)), b = roofOfScoreboard(m(false))
+      return a.ok && a.indoor === true && b.ok && b.indoor === false && [m(undefined), m('yes'), m(null), {}, null, undefined].every(x => { const r = roofOfScoreboard(x); return r.asked && !r.ok && r.indoor === null && r.reason === 'no_flag' })
     }],
     ['P10 the target list has 15 soccer events, one per competition, every one under soccer/, and no event id appears twice', () =>
       TARGETS.filter(t => t.soccer).length === 15 && new Set(TARGETS.filter(t => t.soccer).map(t => t.sport)).size === 15 && TARGETS.filter(t => t.soccer).every(t => t.path.startsWith('soccer/'))
@@ -396,16 +411,17 @@ async function selfTest() {
       const out = r.results.filter(t => t.outdoor)
       return r.problems.length === 0 && r.controls.every(c => c.ok) && out.map(t => t.event).join() === '9001,9002' && out.every(t => t.reads.length === 3 && t.reads.every(x => x.status === 200))
         && r.results.length === TARGETS.length + 2 && r.text.includes('2 of 3 outdoor NHL games found') && r.text.includes('found 0; board 20261231 HTTP 200, 0 events')
-        && r.text.includes('event 9001: ESPN summary venue "V 9001" grass false') && r.text.includes('the route would serve venue.indoor true') && !r.text.includes('PROBLEM')
+        && r.text.includes('event 9001: ESPN summary venue "V 9001" grass false') && /event 9001: .*scoreboard roof flag true; the route would serve venue\.indoor true/.test(r.text)
+        && /event 9002: .*grass false.*scoreboard roof flag false; the route would serve venue\.indoor false/.test(r.text) && !r.text.includes('PROBLEM')
     }],
-    ['P18 the 12-31 game is read once ESPN lists it; the same run with grass true prints indoor false; and each of three breaks of the stub (a missing board, an unanswered board, an event without a venue) is a problem and not a pass', async () => {
+    ['P18 the 12-31 game is read once ESPN lists it; the same run with grass true prints the same indoor for both games (the surface is not read); and each of three breaks of the stub (a missing board, an unanswered board, an event without a venue) is a problem and not a pass', async () => {
       const grass = await run({ fetchImpl: stub({ grass: true }), pauseMs: 0 })
       const noBoard = await run({ fetchImpl: stub({ drop: ['20260201', '20260202'] }), pauseMs: 0 })
       const http500 = await run({ fetchImpl: stub({ status: { 20260102: 500 } }), pauseMs: 0 })
       const noVenue = await run({ fetchImpl: stub({ noVenue: ['9002'] }), pauseMs: 0 })
       const listed = await run({ fetchImpl: stub({ listed: true }), pauseMs: 0 })
       return listed.problems.length === 0 && listed.results.filter(t => t.outdoor).map(t => t.event).join() === '9001,9002,9003' && listed.text.includes('3 of 3 outdoor NHL games found')
-        && grass.problems.length === 0 && grass.text.includes('the route would serve venue.indoor false') && !grass.text.includes('the route would serve venue.indoor true')
+        && grass.problems.length === 0 && /event 9001: .*grass true.*scoreboard roof flag true; the route would serve venue\.indoor true/.test(grass.text) && /event 9002: .*grass true.*scoreboard roof flag false; the route would serve venue\.indoor false/.test(grass.text)
         && noBoard.problems.some(p => p.includes('Stadium Series') && p.includes('found 0 events')) && noBoard.results.filter(t => t.outdoor).length === 1
         && http500.problems.some(p => p.includes('20260102') && p.includes('HTTP 500'))
         && noVenue.problems.some(p => p.includes('9002') && p.includes('showed a venue'))
