@@ -1,0 +1,172 @@
+mutation-lib.mjs --self-test under a held write: the runs behind outbox/cc-session-2026-12-18-mutation-lib-flake-fix.md
+
+instrument   outbox/mutation-lib-hold-2026-12-18.mjs, run as: HOLD_MODE=<one|all> HOLD_MS=<ms> node --import ./outbox/mutation-lib-hold-2026-12-18.mjs <lib> --self-test
+             one = only the restore write of the row "the build recovers to clean after a failed compile"; all = every write to the watched source
+unfixed lib  git show 53d12eca:scripts/mutation-lib.mjs (sha256 ae905809fd930c88fbcea330183055017169136c798180348ba1e52fd0c2c262), 28 writes of the watched source in place
+fixed lib    scripts/mutation-lib.mjs as committed with this file: the watched source is published through a sibling file and a rename
+machine      node v22.23.5, 4 cores, Linux 6.18.44-fc-v2836 (the sandbox)
+load         the unfixed and the fixed chain of the main table ran side by side (two self-tests at once); each sweep ran alone
+assembled    from the raw outputs of the runs by a formatting script that is not committed: every figure is a run's own, and the only changes are the column layout and
+             the collapse of a repeated name in the coverage line to a count ("src.txt x28")
+coverage     26 runs: 8 in the main table on the unfixed lib, 8 on the fixed lib, 10 in the sweeps (unfixed lib, HOLD_MODE=one); runs in which the instrument held no write: 0
+
+SUMMARY (one line per run; a failed row is shown by its label, cut at 70 characters)
+lib      mode hold    exit  tally                    held writes   failed rows
+unfixed  none -       0     81/81 checks passed      -             -
+unfixed  one  290 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  290 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  290 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  all  300 ms  1     77/81 checks passed      28            "the build recovers to clean after a failed compile"; "MUTATION: an error line that arrives after \"finished\" is still seen"; "a double cycle is waited out when the settle window is longer than ..."; "MUTATION: a failed compile that a good one follows is reported as t..."
+unfixed  all  350 ms  1     78/81 checks passed      28            "MUTATION: an error line that arrives after \"finished\" is still seen"; "a double cycle is waited out when the settle window is longer than ..."; "MUTATION: a failed compile that a good one follows is reported as t..."
+unfixed  all  400 ms  1     76/81 checks passed      28            "MUTATION: a compile the compiler refuses is reported as failed, err..."; "MUTATION: an error line that arrives after \"finished\" is still seen"; "a double cycle is waited out when the settle window is longer than ..."; "MUTATION (the limit, stated): a settle window SHORTER than the gap ..."; "MUTATION: a failed compile that a good one follows is reported as t..."
+unfixed  all  500 ms  1     76/81 checks passed      28            "MUTATION: a compile the compiler refuses is reported as failed, err..."; "MUTATION: an error line that arrives after \"finished\" is still seen"; "a double cycle is waited out when the settle window is longer than ..."; "MUTATION (the limit, stated): a settle window SHORTER than the gap ..."; "MUTATION: a failed compile that a good one follows is reported as t..."
+fixed    none -       0     85/85 checks passed      -             -
+fixed    one  290 ms  0     85/85 checks passed      3             -
+fixed    one  290 ms  0     85/85 checks passed      3             -
+fixed    one  290 ms  0     85/85 checks passed      3             -
+fixed    all  300 ms  0     85/85 checks passed      28            -
+fixed    all  350 ms  0     85/85 checks passed      28            -
+fixed    all  400 ms  0     85/85 checks passed      28            -
+fixed    all  500 ms  0     85/85 checks passed      28            -
+unfixed  one  50 ms   0     81/81 checks passed      3             -
+unfixed  one  90 ms   0     81/81 checks passed      3             -
+unfixed  one  130 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  130 ms  0     81/81 checks passed      3             -
+unfixed  one  130 ms  0     81/81 checks passed      3             -
+unfixed  one  150 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  200 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  250 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  270 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+unfixed  one  280 ms  1     80/81 checks passed      3             "the build recovers to clean after a failed compile"
+
+DETAIL (the instrument's coverage line, then every failing row with the detail line it printed, verbatim)
+
+unfixed lib, no hold: exit 0, 81/81 checks passed
+  coverage: (no instrument)
+
+unfixed lib, HOLD_MODE=one HOLD_MS=290: exit 1, 80/81 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":418,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib, HOLD_MODE=one HOLD_MS=290: exit 1, 80/81 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":418,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib, HOLD_MODE=one HOLD_MS=290: exit 1, 80/81 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":417,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib, HOLD_MODE=all HOLD_MS=300: exit 1, 77/81 checks passed
+  coverage: mode=all hold=300 ms: 28 write(s) held between truncate and write: src.txt x28
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":426,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+  FAIL  MUTATION: an error line that arrives after "finished" is still seen
+        -> undefined
+  FAIL  a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+        -> {"ok":true,"ms":1688,"digest":"b12ece63ffedec3a","errors":[],"cycles":4}
+  FAIL  MUTATION: a failed compile that a good one follows is reported as the good one
+        -> {"ok":true,"ms":428,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+
+unfixed lib, HOLD_MODE=all HOLD_MS=350: exit 1, 78/81 checks passed
+  coverage: mode=all hold=350 ms: 28 write(s) held between truncate and write: src.txt x28
+  FAIL  MUTATION: an error line that arrives after "finished" is still seen
+        -> undefined
+  FAIL  a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+        -> {"ok":true,"ms":1712,"digest":"b12ece63ffedec3a","errors":[],"cycles":4}
+  FAIL  MUTATION: a failed compile that a good one follows is reported as the good one
+        -> {"ok":true,"ms":477,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+
+unfixed lib, HOLD_MODE=all HOLD_MS=400: exit 1, 76/81 checks passed
+  coverage: mode=all hold=400 ms: 28 write(s) held between truncate and write: src.txt x28
+  FAIL  MUTATION: a compile the compiler refuses is reported as failed, errors kept
+        -> {"ok":true,"ms":527,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+  FAIL  MUTATION: an error line that arrives after "finished" is still seen
+        -> undefined
+  FAIL  a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+        -> {"ok":true,"ms":1687,"digest":"b12ece63ffedec3a","errors":[],"cycles":4}
+  FAIL  MUTATION (the limit, stated): a settle window SHORTER than the gap between cycles returns after the first (production: 300 ms against Fable's own 200 ms debounce)
+        -> {"ok":true,"ms":753,"digest":"b12ece63ffedec3a","errors":[],"cycles":2}
+  FAIL  MUTATION: a failed compile that a good one follows is reported as the good one
+        -> {"ok":true,"ms":527,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+
+unfixed lib, HOLD_MODE=all HOLD_MS=500: exit 1, 76/81 checks passed
+  coverage: mode=all hold=500 ms: 28 write(s) held between truncate and write: src.txt x28
+  FAIL  MUTATION: a compile the compiler refuses is reported as failed, errors kept
+        -> {"ok":true,"ms":627,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+  FAIL  MUTATION: an error line that arrives after "finished" is still seen
+        -> undefined
+  FAIL  a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output
+        -> {"ok":true,"ms":1713,"digest":"b12ece63ffedec3a","errors":[],"cycles":4}
+  FAIL  MUTATION (the limit, stated): a settle window SHORTER than the gap between cycles returns after the first (production: 300 ms against Fable's own 200 ms debounce)
+        -> {"ok":true,"ms":752,"digest":"27b68b5485742c6e","errors":[],"cycles":2}
+  FAIL  MUTATION: a failed compile that a good one follows is reported as the good one
+        -> {"ok":true,"ms":626,"digest":"27b68b5485742c6e","errors":[],"cycles":1}
+
+fixed lib, no hold: exit 0, 85/85 checks passed
+  coverage: (no instrument)
+
+fixed lib, HOLD_MODE=one HOLD_MS=290: exit 0, 85/85 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt.<pid>.tmp x3
+
+fixed lib, HOLD_MODE=one HOLD_MS=290: exit 0, 85/85 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt.<pid>.tmp x3
+
+fixed lib, HOLD_MODE=one HOLD_MS=290: exit 0, 85/85 checks passed
+  coverage: mode=one hold=290 ms: 3 write(s) held between truncate and write: src.txt.<pid>.tmp x3
+
+fixed lib, HOLD_MODE=all HOLD_MS=300: exit 0, 85/85 checks passed
+  coverage: mode=all hold=300 ms: 28 write(s) held between truncate and write: src.txt.<pid>.tmp x28
+
+fixed lib, HOLD_MODE=all HOLD_MS=350: exit 0, 85/85 checks passed
+  coverage: mode=all hold=350 ms: 28 write(s) held between truncate and write: src.txt.<pid>.tmp x28
+
+fixed lib, HOLD_MODE=all HOLD_MS=400: exit 0, 85/85 checks passed
+  coverage: mode=all hold=400 ms: 28 write(s) held between truncate and write: src.txt.<pid>.tmp x28
+
+fixed lib, HOLD_MODE=all HOLD_MS=500: exit 0, 85/85 checks passed
+  coverage: mode=all hold=500 ms: 28 write(s) held between truncate and write: src.txt.<pid>.tmp x28
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=50: exit 0, 81/81 checks passed
+  coverage: mode=one hold=50 ms: 3 write(s) held between truncate and write: src.txt x3
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=90: exit 0, 81/81 checks passed
+  coverage: mode=one hold=90 ms: 3 write(s) held between truncate and write: src.txt x3
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=130: exit 1, 80/81 checks passed
+  coverage: mode=one hold=130 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":408,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=130: exit 0, 81/81 checks passed
+  coverage: mode=one hold=130 ms: 3 write(s) held between truncate and write: src.txt x3
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=130: exit 0, 81/81 checks passed
+  coverage: mode=one hold=130 ms: 3 write(s) held between truncate and write: src.txt x3
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=150: exit 1, 80/81 checks passed
+  coverage: mode=one hold=150 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":403,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=200: exit 1, 80/81 checks passed
+  coverage: mode=one hold=200 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":403,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=250: exit 1, 80/81 checks passed
+  coverage: mode=one hold=250 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":428,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=270: exit 1, 80/81 checks passed
+  coverage: mode=one hold=270 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":422,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}
+
+unfixed lib (sweep), HOLD_MODE=one HOLD_MS=280: exit 1, 80/81 checks passed
+  coverage: mode=one hold=280 ms: 3 write(s) held between truncate and write: src.txt x3
+  FAIL  the build recovers to clean after a failed compile
+        -> {"back":{"ok":true,"ms":408,"digest":"27b68b5485742c6e","errors":[],"cycles":1},"cleanDigest":"f55d07a5710e9474"}

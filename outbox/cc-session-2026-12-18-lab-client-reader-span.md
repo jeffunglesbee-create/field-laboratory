@@ -353,3 +353,7 @@ A route that ignored `sport` would have answered each row of that table with the
 **Not shown.** The 5 rows are NHL and NBA, so no soccer label returned a row, and the client's own request has not been seen returning one (no row of a listed sport existed at
 03:00Z). The cap property (the filter is applied before the cap of 20) needs 20 or more rows. The probe's own `not covered` line, verbatim: `a label other than the ones named above; the
 order of rows tied on date; the 503 answer of a failed D1 read; a NULL-final count above 20 unless --d1-counts is given; a request the client does not make`.
+
+## Part 7: the verify run of Part 5's push failed once on a self-test row this scope did not touch (2026-12-18)
+
+Verify run `50212179909`, on the push of Part 5 (`b4288add`), failed on attempt 1 and passed on attempt 2 (8 of 8 jobs). The failing step was step 15, the failing command `node scripts/mutation-lib.mjs --self-test`, the failing row `the build recovers to clean after a failed compile`. This scope's push touched neither that library nor its fixture (`git diff --stat b4288add~1 b4288add` over both files printed nothing), and the same self-test passed in step 99 of the same job 107 s later. The cause was reproduced and fixed in a separate commit; its record is `outbox/cc-session-2026-12-18-mutation-lib-flake-fix.md`. Nothing in Parts 1 to 6 changes.

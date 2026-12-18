@@ -17,7 +17,7 @@
 
 import { spawn, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, rmSync, mkdtempSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync, mkdirSync, rmSync, mkdtempSync, renameSync, openSync, writeSync, closeSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -674,9 +674,35 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
       check('MUTATION: a compile that fails reports ok false with the reason in errors', bc.ok === false && /exit 3/.test(bc.errors.join()) && /boom from the build/.test(bc.errors.join()), JSON.stringify(bc))
     }
 
+    // THE SOURCE THE FAKE WATCHER READS IS PUBLISHED, NEVER WRITTEN IN PLACE. The fake reads it every 50 ms and, on a change, waits 100 ms and compiles what it then
+    // finds. writeFileSync opens with O_TRUNC, so for the length of the call the file is empty: a writer held up between the truncate and the write for longer than
+    // that debounce makes the build compile an empty source (digest 27b68b54..., one cycle, no error). That is the failure of the row "the build recovers to clean
+    // after a failed compile" in lab verify run 50212179909, attempt 1 (ms 412; an injected hold of 150 to 290 ms reproduces its printed detail, ms 403 to 428, and a hold of
+    // 90 ms or less does not; the runs are in outbox/mutation-lib-hold-2026-12-18.txt, and the hold the runner really had was not observed). The text goes to
+    // a sibling file and a rename swaps it in, so the watcher reads the old text or the new text and never the gap between them. `write` is the seam the rows below
+    // use to hold the sibling's write up on purpose.
+    const publish = (p, text, write = writeFileSync) => { const tmp = `${p}.${process.pid}.tmp`; write(tmp, text); renameSync(tmp, p) }
+    {
+      const probe = join(work, 'probe.txt'); writeFileSync(probe, 'old\n')
+      const heldUp = (observe, seen) => (p, text) => { const fd = openSync(p, 'w'); seen.push(observe()); writeSync(fd, text); closeSync(fd) }
+      const inPlaceSeen = []
+      heldUp(() => readFileSync(probe, 'utf8'), inPlaceSeen)(probe, 'new\n')
+      check('MUTATION: written in place, the file is EMPTY to a reader while its writer is held up between the truncate and the write (the hazard is real, and this reader sees it)',
+        inPlaceSeen.length === 1 && inPlaceSeen[0] === '' && readFileSync(probe, 'utf8') === 'new\n', JSON.stringify(inPlaceSeen))
+      const publishedSeen = []
+      publish(probe, 'newer\n', heldUp(() => readFileSync(probe, 'utf8'), publishedSeen))
+      check('the source is published: while the sibling\'s write is held up the watched file still holds the old text, afterwards the new text, and no sibling is left',
+        publishedSeen.length === 1 && publishedSeen[0] === 'new\n' && readFileSync(probe, 'utf8') === 'newer\n' && readdirSync(work).filter(f => f.startsWith('probe.txt.')).length === 0, JSON.stringify(publishedSeen))
+      // The scan that keeps the next edit from putting the hazard back: a direct call that names the watched source as its first argument. Written so that its own text does not match.
+      const inPlaceSourceWrites = text => text.match(/\bwriteFileSync\(src,/g) ?? []
+      check('MUTATION: the scan for an in-place write of the source finds one', inPlaceSourceWrites('write' + "FileSync(src, 'x')").length === 1 && inPlaceSourceWrites('publish(src, \'x\')').length === 0)
+      const own = readFileSync(fileURLToPath(import.meta.url), 'utf8')
+      check('the self-test never writes the watched source in place', inPlaceSourceWrites(own).length === 0, `${inPlaceSourceWrites(own).length} in-place write(s) of src`)
+    }
+
     // The driver against a fake watcher that speaks Fable's protocol and writes an output that depends on its source.
     const fake = join(here, 'fixtures', 'fake-fable-watch.mjs')
-    const src = join(work, 'src.txt'); writeFileSync(src, 'clean\n')
+    const src = join(work, 'src.txt'); publish(src, 'clean\n')
     const build = (extra = {}, env = {}) => new WatchBuild({
       command: process.execPath, args: [fake, src, join(work, 'b')], cwd: work, env: { ...process.env, ...env }, outDir: join(work, 'b'), extraFiles: [],
       assemble: () => true, settleMs: 120, startTimeoutMs: 1500, cycleTimeoutMs: 8000, initialTimeoutMs: 8000, ...extra,
@@ -686,27 +712,27 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     check(`the driver waits for the first compile and records the clean digest (${started.digest})`, typeof w.cleanDigest === 'string' && w.cleanDigest.length === 16)
     w.assertClean('the first mutation')
     check('a clean build passes the pre-check', true)
-    const m = await w.compile(() => writeFileSync(src, 'mutated\n'), { label: 'mutation one' })
+    const m = await w.compile(() => publish(src, 'mutated\n'), { label: 'mutation one' })
     check('a mutation compiles, and the output differs from clean', m.ok === true && m.digest !== w.cleanDigest, JSON.stringify(m))
     let dirtyRefused = false
     try { w.assertClean('the next mutation') } catch { dirtyRefused = true }
     check('MUTATION: the pre-check REFUSES a build that is not clean (the previous mutation was not restored)', dirtyRefused)
-    const r = await w.compile(() => writeFileSync(src, 'clean\n'), { restore: true, label: 'restore one' })
+    const r = await w.compile(() => publish(src, 'clean\n'), { restore: true, label: 'restore one' })
     check('the restore compile returns to the clean digest, byte for byte', r.ok === true && r.digest === w.cleanDigest, JSON.stringify(r))
     w.assertClean('the next mutation')
-    const bad = await w.compile(() => writeFileSync(src, 'TYPE_ERROR\n'), { label: 'refused' })
+    const bad = await w.compile(() => publish(src, 'TYPE_ERROR\n'), { label: 'refused' })
     check('MUTATION: a compile the compiler refuses is reported as failed, errors kept', bad.ok === false && bad.errors.length > 0, JSON.stringify(bad))
-    const back = await w.compile(() => writeFileSync(src, 'clean\n'), { restore: true, label: 'restore after error' })
+    const back = await w.compile(() => publish(src, 'clean\n'), { restore: true, label: 'restore after error' })
     check('the build recovers to clean after a failed compile', back.ok === true && back.digest === w.cleanDigest, JSON.stringify({ back, cleanDigest: w.cleanDigest }))
     w.stop()
     await sleep(300)
 
     // Fault: the restore is written and NOT waited for. The next pre-check has to see it.
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const f = build({ fault: 'skip-restore-wait' })
     await f.start()
-    await f.compile(() => writeFileSync(src, 'mutated\n'), { label: 'mutation' })
-    const skipped = await f.compile(() => writeFileSync(src, 'clean\n'), { restore: true, label: 'restore (fault)' })
+    await f.compile(() => publish(src, 'mutated\n'), { label: 'mutation' })
+    const skipped = await f.compile(() => publish(src, 'clean\n'), { restore: true, label: 'restore (fault)' })
     let caught = false
     try { f.assertClean('the next mutation') } catch (e) { caught = /not clean/.test(e.message) }
     check('MUTATION: with skip-restore-wait the next pre-check REFUSES the stale build (exit 1 in the harness)', skipped.skipped === true && caught)
@@ -714,24 +740,24 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     await sleep(600)
 
     // A late error line (it follows "finished" by a few ms) and a double cycle.
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const late = build({}, { FAKE_LATE_ERROR: '1' })
     await late.start()
-    const lateBad = await late.compile(() => writeFileSync(src, 'TYPE_ERROR\n'), { label: 'late error' })
+    const lateBad = await late.compile(() => publish(src, 'TYPE_ERROR\n'), { label: 'late error' })
     check('MUTATION: an error line that arrives after "finished" is still seen', lateBad.ok === false && lateBad.errors.length > 0)
     late.stop()
     await sleep(300)
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const dbl = build({ settleMs: 400 }, { FAKE_DOUBLE: '1' })
     await dbl.start()
-    const dm = await dbl.compile(() => writeFileSync(src, 'mutated\n'), { label: 'double cycle' })
+    const dm = await dbl.compile(() => publish(src, 'mutated\n'), { label: 'double cycle' })
     check('a double cycle is waited out when the settle window is longer than the gap, and the digest is of the final output', dm.ok === true && dm.cycles === 2 && dm.digest !== dbl.cleanDigest, JSON.stringify(dm))
     dbl.stop()
     await sleep(300)
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const dbl2 = build({ settleMs: 120 }, { FAKE_DOUBLE: '1' })
     await dbl2.start()
-    const dm2 = await dbl2.compile(() => writeFileSync(src, 'mutated\n'), { label: 'double cycle, short window' })
+    const dm2 = await dbl2.compile(() => publish(src, 'mutated\n'), { label: 'double cycle, short window' })
     check('MUTATION (the limit, stated): a settle window SHORTER than the gap between cycles returns after the first (production: 300 ms against Fable\'s own 200 ms debounce)', dm2.cycles === 1, JSON.stringify(dm2))
     dbl2.stop()
     await sleep(500)
@@ -739,16 +765,16 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     // A compile that fails and is followed 150 ms later by one that works (a half-written file, then the whole one): the extra quiet windows a FAILED compile is held to
     // see the second cycle, and the verdict is the last cycle's. Without them the first failure would be reported, and a mutation that does compile would be
     // credited as "defended by the compiler".
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const ftg = build({ settleMs: 120 }, { FAKE_FAIL_THEN_GOOD: '1' })
     await ftg.start()
-    const fg = await ftg.compile(() => writeFileSync(src, 'TYPE_ERROR\n'), { label: 'fail then good' })
+    const fg = await ftg.compile(() => publish(src, 'TYPE_ERROR\n'), { label: 'fail then good' })
     check('MUTATION: a failed compile that a good one follows is reported as the good one', fg.ok === true && fg.cycles === 2, JSON.stringify(fg))
     ftg.stop()
     await sleep(300)
 
     // A tree that does not compile at all when the watcher starts: refused, not started on.
-    writeFileSync(src, 'TYPE_ERROR\n'); await sleep(300)
+    publish(src, 'TYPE_ERROR\n'); await sleep(300)
     const badStart = build()
     let startRefused = false
     try { await badStart.start() } catch (e) { startRefused = /the initial compile failed/.test(e.message) }
@@ -761,23 +787,23 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     {
       const startMark = join(work, 'start-mark')
       const quick = env => build({ startPauseMs: 10 }, env)
-      writeFileSync(src, 'clean\n'); await sleep(300)
+      publish(src, 'clean\n'); await sleep(300)
       const sc = quick({ FAKE_START_MODE: 'crash-once', FAKE_START_MARK: startMark })
       await sc.start()
       check('MUTATION: a watcher whose first compile crashed is stopped and started again, and the second start is the answer, counted', sc.startRepeats === 1 && typeof sc.cleanDigest === 'string', String(sc.startRepeats))
       sc.stop(); await sleep(400); rmSync(startMark, { force: true })
-      writeFileSync(src, 'clean\n'); await sleep(300)
+      publish(src, 'clean\n'); await sleep(300)
       const sd = quick({ FAKE_START_MODE: 'diag-once', FAKE_START_MARK: startMark })
       await sd.start()
       check('MUTATION: a diagnostic at start that does not come back was the flake: started again, then fine', sd.startRepeats === 1, String(sd.startRepeats))
       sd.stop(); await sleep(400)
-      writeFileSync(src, 'clean\n'); await sleep(300)
+      publish(src, 'clean\n'); await sleep(300)
       const sa = quick({ FAKE_START_MODE: 'crash-always' })
       let saMsg = ''
       try { await sa.start() } catch (e) { saMsg = e.message }
       check('MUTATION: a compiler that crashes at every start fails after the repeats, saying how many', /the initial compile failed 5 times in a row/.test(saMsg) && /internal error/.test(saMsg), saMsg.slice(0, 200))
       sa.stop(); await sleep(400)
-      writeFileSync(src, 'clean\n'); await sleep(300)
+      publish(src, 'clean\n'); await sleep(300)
       const sr = quick({ FAKE_START_MODE: 'refuse-always' })
       let srMsg = ''
       try { await sr.start() } catch (e) { srMsg = e.message }
@@ -786,38 +812,38 @@ if (isMain(import.meta.url) && process.argv.includes('--self-test')) {
     }
 
     // A watcher that is already dead, and one that dies mid-cycle: named at once, by how it died, not by a timeout.
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const dead = build({ startTimeoutMs: 15000, cycleTimeoutMs: 30000 })
     await dead.start()
     dead.child.kill('SIGKILL')
     for (let i = 0; i < 100 && dead.child; i++) await sleep(20)
     const tDead = Date.now()
     let deadMsg = ''
-    try { await dead.compile(() => writeFileSync(src, 'mutated\n'), { label: 'after death' }) } catch (e) { deadMsg = e.message }
+    try { await dead.compile(() => publish(src, 'mutated\n'), { label: 'after death' }) } catch (e) { deadMsg = e.message }
     check('MUTATION: a watcher killed between cycles is named dead with its signal, within a second and not at the timeout', /the watcher exited \(code none, signal SIGKILL\)/.test(deadMsg) && Date.now() - tDead < 3000, `${deadMsg} (${Date.now() - tDead} ms)`)
     await sleep(300)
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const mid = build({ startTimeoutMs: 15000, cycleTimeoutMs: 30000 }, { FAKE_DIE_MID: '1' })
     await mid.start()
     const tMid = Date.now()
     let midMsg = ''
-    try { await mid.compile(() => writeFileSync(src, 'mutated\n'), { label: 'dies mid-cycle' }) } catch (e) { midMsg = e.message }
+    try { await mid.compile(() => publish(src, 'mutated\n'), { label: 'dies mid-cycle' }) } catch (e) { midMsg = e.message }
     check('MUTATION: a watcher that dies mid-cycle is named with its exit code and what it last printed, not after the cycle timeout', /the watcher exited \(code 3\)/.test(midMsg) && /about to die/.test(midMsg) && Date.now() - tMid < 5000, `${midMsg} (${Date.now() - tMid} ms)`)
     mid.stop()
     await sleep(300)
 
     // A watcher that ignores the write: never assumed fresh.
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const none = build({ startTimeoutMs: 600 }, { FAKE_NO_CYCLE: '1' })
     await none.start()
     let noCycle = false
-    try { await none.compile(() => writeFileSync(src, 'mutated\n'), { label: 'ignored write' }) } catch (e) { noCycle = /began no compile/.test(e.message) }
+    try { await none.compile(() => publish(src, 'mutated\n'), { label: 'ignored write' }) } catch (e) { noCycle = /began no compile/.test(e.message) }
     check('MUTATION: a write that causes no compile is an error, not an assumed-fresh build', noCycle)
     none.stop()
     await sleep(300)
 
     // The cross-check against the build that was there before.
-    writeFileSync(src, 'clean\n'); await sleep(300)
+    publish(src, 'clean\n'); await sleep(300)
     const drift = build()
     let drifted = false
     try { await drift.start({ expectDigest: 'not-the-digest' }) } catch (e) { drifted = /is not the build that was there/.test(e.message) }
