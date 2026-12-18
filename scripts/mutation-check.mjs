@@ -6493,8 +6493,9 @@ const MUTATIONS = [
     // then the empowerment groups were appended after "Lineups". Same
     // mutation: the last declared group never reaches the page.
     // Re-anchored 2026-10-18: "BDB scout" appended after "Second Wind".
-    find: '      "Second Wind", secondWind ()\n      "BDB scout", bdbScout () ]',
-    replace: '      "Second Wind", secondWind () ]',
+    // Re-anchored 2026-12-18: "Brief age" appended after "BDB scout" (A5 of the finality CC-CMD).
+    find: '      "BDB scout", bdbScout ()\n      "Brief age", briefAge () ]',
+    replace: '      "BDB scout", bdbScout () ]',
     expect: "URL='http://localhost:8080/?tab=verify' node scripts/verify-render-check.mjs",
   },
   // --- proof-check's run marker ---------------------------------------------
@@ -22660,6 +22661,88 @@ const MUTATIONS = [
     find: "if (typeof relay.route !== 'function') return",
     replace: "if (false) return",
     expect: "node scripts/check-gio-parity.mjs --self-test",
+  },
+
+  // A5 of docs/CC-CMD-2026-08-23-finality-dimension.md: a live brief is labelled "as of" only past the next cron tick.
+  {
+    id: 'brief-age-no-slack',
+    file: 'src/BriefAge.fs',
+    claim: "the label waits for the next tick's write to land: a brief is not called late the moment the next mark passes",
+    find: 'let private slackMs = 4.0 * 60.0 * 1000.0',
+    replace: 'let private slackMs = 0.0 * 60.0 * 1000.0',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-no-next-tick',
+    file: 'src/BriefAge.fs',
+    claim: 'the label opens a whole tick after the mark that opens the write, not at the mark itself',
+    find: 'DateTimeOffset.FromUnixTimeMilliseconds(int64 (tickOpen + tickMs + slackMs))',
+    replace: 'DateTimeOffset.FromUnixTimeMilliseconds(int64 (tickOpen + slackMs))',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-from-write-time',
+    file: 'src/BriefAge.fs',
+    claim: 'the window opens from the tick mark, not from the write time (an age rule is a different rule)',
+    find: 'DateTimeOffset.FromUnixTimeMilliseconds(int64 (tickOpen + tickMs + slackMs))',
+    replace: 'DateTimeOffset.FromUnixTimeMilliseconds(int64 (ms + tickMs + slackMs))',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-inclusive-threshold',
+    file: 'src/BriefAge.fs',
+    claim: 'the label needs now strictly later than the threshold',
+    find: '        | Some written when now > labelFrom written ->',
+    replace: '        | Some written when now >= labelFrom written ->',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-labels-every-type',
+    file: 'src/BriefAge.fs',
+    claim: 'only a game_live brief is ever labelled',
+    find: '    | Some "game_live", Some stamp ->',
+    replace: '    | _, Some stamp ->',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-label-in-utc',
+    file: 'src/BriefAge.fs',
+    claim: "the label reads in FIELD's zone, America/New_York, with EST and EDT from the platform's rules",
+    find: "const p = new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York',\n    hour: 'numeric'",
+    replace: "const p = new Intl.DateTimeFormat('en-US', { timeZone: 'UTC',\n    hour: 'numeric'",
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-impossible-date-accepted',
+    file: 'src/BriefAge.fs',
+    claim: 'an impossible date is no time at all',
+    find: 'd > DateTime.DaysInMonth(y, mo) then',
+    replace: 'd > 31 then',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'brief-age-label-not-drawn',
+    file: 'src/Scoreboard.fs',
+    claim: "a live brief past the tick carries its label on the card's back face",
+    find: '         | Some label -> back.appendChild (el "div" "desk-card__brief-asof" label) |> ignore',
+    replace: '         | Some _ -> ()',
+    expect: 'node scripts/brief-age-check.mjs',
+  },
+  {
+    id: 'brief-age-reads-created-at',
+    file: 'src/Desk.fs',
+    claim: "the time is the relay's updated_at, which moves with the prose, not created_at, which never moves",
+    find: 'UpdatedAt = get.Optional.Field "updated_at" Decode.string })',
+    replace: 'UpdatedAt = get.Optional.Field "created_at" Decode.string })',
+    expect: 'node scripts/brief-age-check.mjs',
+  },
+  {
+    id: 'brief-age-label-after-text',
+    file: 'src/Scoreboard.fs',
+    claim: 'the label sits before the prose, so it reads as belonging to it',
+    find: '        (match BriefAge.asOfText System.DateTimeOffset.UtcNow brief.BriefType brief.UpdatedAt with\n         | Some label -> back.appendChild (el "div" "desk-card__brief-asof" label) |> ignore\n         | None -> ())\n        back.appendChild (el "p" "desk-card__brief-text" text) |> ignore\n',
+    replace: '        back.appendChild (el "p" "desk-card__brief-text" text) |> ignore\n        (match BriefAge.asOfText System.DateTimeOffset.UtcNow brief.BriefType brief.UpdatedAt with\n         | Some label -> back.appendChild (el "div" "desk-card__brief-asof" label) |> ignore\n         | None -> ())\n',
+    expect: 'node scripts/brief-age-check.mjs',
   },
 ]
 

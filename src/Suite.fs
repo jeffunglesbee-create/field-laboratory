@@ -6321,6 +6321,93 @@ let private seasonForecast () : Verify.Sealed list =
           23
           24 ]
 
+// ---------------------------------------------------------------------------
+// Brief age (A5 of the finality CC-CMD). A live brief is labelled "as of" only when
+// it is older than the next cron tick: the quarter-hour mark that opens its
+// `updated_at`, plus 15 minutes, plus 4 minutes of slack (measured: the 32 live rows
+// last written since 2026-12-17 21:17Z all landed 1 to 3 minutes after a mark).
+// Every instant below is a literal; the rule takes `now` as an argument.
+// ---------------------------------------------------------------------------
+
+let private briefAge () : Verify.Sealed list =
+    // Written 00:17:00 UTC, so its mark is 00:15 and the label opens after 00:34:00.
+    let written = Some "2026-12-18 00:17:00"
+    let labelled (now: string) (kind: string option) (stamp: string option) =
+        (BriefAge.asOfText (at now) kind stamp).IsSome
+    let afterwards = "2027-01-01T00:00:00Z"
+    [ Verify.check "a live brief is labelled once now is later than the next tick plus its slack"
+          (fun now -> labelled now (Some "game_live") written)
+          "2026-12-18T00:34:01Z"
+          "2026-12-18T00:33:59Z"
+
+      // Strictly later: at the threshold itself the next tick's write may still be coming.
+      Verify.check "at the threshold itself the brief is not yet late"
+          (fun now -> not (labelled now (Some "game_live") written))
+          "2026-12-18T00:34:00Z"
+          "2026-12-18T00:34:01Z"
+
+      // The window opens from the tick MARK, not from the write time. An age rule
+      // (older than 19 minutes) would put this write's threshold at 00:33:59 and
+      // pass the first of these two; a write 3:59 after a mark shares its mark's window.
+      Verify.check "a write 3 minutes 59 seconds after a tick mark shares that mark's window"
+          (fun stamp -> not (labelled "2026-12-18T00:33:59Z" (Some "game_live") (Some stamp)))
+          "2026-12-18 00:18:59"
+          "2026-12-18 00:14:59"
+
+      Verify.check "a write exactly on a tick mark opens its own window, not the previous one"
+          (fun stamp -> not (labelled "2026-12-18T00:33:59Z" (Some "game_live") (Some stamp)))
+          "2026-12-18 00:15:00"
+          "2026-12-18 00:14:59"
+
+      Verify.check "the window crosses midnight and the new year"
+          (fun now -> labelled now (Some "game_live") (Some "2026-12-31 23:50:00"))
+          "2027-01-01T00:04:01Z"
+          "2027-01-01T00:03:59Z"
+
+      Verify.check "only a game_live brief is ever labelled"
+          (fun kind -> not (labelled afterwards kind written))
+          (Some "game_recap")
+          (Some "game_live")
+
+      Verify.check "a brief with no type is never labelled"
+          (fun kind -> not (labelled afterwards kind written))
+          None
+          (Some "game_live")
+
+      Verify.check "a live brief with no updated_at gets no label, because there is no time to say"
+          (fun stamp -> not (labelled afterwards (Some "game_live") stamp))
+          None
+          written
+
+      Verify.check "an impossible date is no time at all"
+          (fun stamp -> not (labelled afterwards (Some "game_live") (Some stamp)))
+          "2026-02-30 00:17:00"
+          "2026-12-18 00:17:00"
+
+      Verify.check "an ISO string is not the relay's shape and is refused"
+          (fun stamp -> not (labelled afterwards (Some "game_live") (Some stamp)))
+          "2026-12-18T00:17:00Z"
+          "2026-12-18 00:17:00"
+
+      Verify.check "the relay's stamp is read as UTC"
+          (fun stamp ->
+              BriefAge.parseStamp stamp
+              |> Option.map (fun d -> d.ToUnixTimeMilliseconds()) = Some 1797553020000L)
+          "2026-12-18 00:17:00"
+          "2026-12-18 05:17:00"
+
+      // 01:17 UTC in December is 20:17 ET. A fixed UTC-4 reads it as 9:17 PM.
+      Verify.check "the label reads in ET: winter is UTC-5"
+          (fun stamp -> BriefAge.asOfText (at afterwards) (Some "game_live") (Some stamp) = Some "as of 8:17 PM ET")
+          "2026-12-18 01:17:00"
+          "2026-12-18 00:17:00"
+
+      // 00:17 UTC in July is 20:17 ET. A fixed UTC-5 reads it as 7:17 PM.
+      Verify.check "the label reads in ET: summer is UTC-4"
+          (fun stamp -> BriefAge.asOfText (at afterwards) (Some "game_live") (Some stamp) = Some "as of 8:17 PM ET")
+          "2026-07-18 00:17:00"
+          "2026-12-18 00:17:00" ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
       "Season forecasts", seasonForecast ()
@@ -6348,7 +6435,8 @@ let groups () : (string * Verify.Sealed list) list =
       "Flow", flow ()
       "Gravity Well", gravityWell ()
       "Second Wind", secondWind ()
-      "BDB scout", bdbScout () ]
+      "BDB scout", bdbScout ()
+      "Brief age", briefAge () ]
 
 /// The flat suite, DERIVED from the groups rather than assembled a second time.
 /// Two lists of the same eleven bindings would be two places to forget one, and

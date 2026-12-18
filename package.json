@@ -52,6 +52,7 @@
     "check:verify-panel": "node scripts/verify-render-check.mjs --self-test && URL='http://localhost:8080/?tab=verify' node scripts/verify-render-check.mjs",
     "check:team-tints": "node scripts/team-tint-render-check.mjs --self-test && URL='http://localhost:8080/?data=context-2026-08-29' node scripts/team-tint-render-check.mjs",
     "check:brief-flip": "node scripts/brief-flip-check.mjs",
+    "check:brief-age": "node scripts/brief-age-check.mjs",
     "check:pick-live": "node scripts/pick-live-check.mjs",
     "check:pick-shape": "node scripts/pick-shape-check.mjs",
     "check:live-tabs": "node scripts/live-tabs-check.mjs",

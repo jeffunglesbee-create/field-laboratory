@@ -915,7 +915,10 @@ type Brief =
       Model: string option
       WordCount: int option
       GameId: string option
-      Date: string option }
+      Date: string option
+      /// The relay's `briefs.updated_at`: "YYYY-MM-DD HH:MM:SS", UTC, no zone marker. A trigger moves it
+      /// only when the prose changes, so it is when the text was last written (`BriefAge`).
+      UpdatedAt: string option }
 
 /// Which game a brief belongs to, for the two key spaces the briefs table
 /// actually uses to address a game row on this desk.
@@ -1290,7 +1293,8 @@ let briefDecoder : Decoder<Brief> =
           Model = get.Optional.Field "model" Decode.string
           WordCount = get.Optional.Field "word_count" Decode.int
           GameId = get.Optional.Field "game_id" Decode.string
-          Date = get.Optional.Field "date" Decode.string })
+          Date = get.Optional.Field "date" Decode.string
+          UpdatedAt = get.Optional.Field "updated_at" Decode.string })
 
 /// Lifts a list decoder into a `Section`, preserving the empty/absent
 /// distinction the relay's own shape destroys on the other axis.

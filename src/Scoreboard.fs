@@ -666,6 +666,12 @@ let render (mount: HTMLElement) (game: Game) (briefOpt: Brief option) (table: un
          | Some t when t.Trim() <> "" ->
              back.appendChild (el "div" "desk-card__brief-kind" (t.Trim())) |> ignore
          | _ -> ())
+        // A5: when the brief is from, only if it is older than the next cron tick
+        // (the owner's ruling, 2026-12-18). The clock is read here, once, at the draw:
+        // the page is pull only, so the label is the age at the pull and does not tick.
+        (match BriefAge.asOfText System.DateTimeOffset.UtcNow brief.BriefType brief.UpdatedAt with
+         | Some label -> back.appendChild (el "div" "desk-card__brief-asof" label) |> ignore
+         | None -> ())
         back.appendChild (el "p" "desk-card__brief-text" text) |> ignore
 
         // Stage 2: the scoreline verdict, on the brief that made the claim.

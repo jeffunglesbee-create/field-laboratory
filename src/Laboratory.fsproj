@@ -42,6 +42,9 @@
     <Compile Include="Journalism.fs" />
     <Compile Include="Corpus.fs" />
     <Compile Include="Scoreline.fs" />
+    <!-- When a live brief is from (A5 of the finality CC-CMD): a pure rule over the relay's `updated_at`, with the clock
+         passed in. Beside Scoreline.fs because it too judges a brief against a fact outside it. Depends on nothing. -->
+    <Compile Include="BriefAge.fs" />
     <!-- Tennis scorelines: a per-set array, not a two-number score. Beside
          Scoreline.fs because it is the same kind of thing — a shape whose
          invariants are the sport's rules — and depends on nothing. -->
