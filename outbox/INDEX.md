@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c3b0cf8` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50372068686 |
+| `31e0185` | 2026-12-18 | [cc-session-2026-12-18-a3-stage2-probe-lab.md](cc-session-2026-12-18-a3-stage2-probe-lab.md) | A3 stage 2: the scoreboard leaders read, 48 events; NHL pre-game values are season totals, in-play and post-game values are game values |
+| `31e0185` | 2026-12-18 | [espn-scoreboard-leaders-20261218T192726Z.json](espn-scoreboard-leaders-20261218T192726Z.json) | A3 stage 2: the scoreboard leaders read, 48 events; NHL pre-game values are season totals, in-play and post-game values are game values |
+| `31e0185` | 2026-12-18 | [espn-scoreboard-leaders-20261218T192726Z.txt](espn-scoreboard-leaders-20261218T192726Z.txt) | A3 stage 2: the scoreboard leaders read, 48 events; NHL pre-game values are season totals, in-play and post-game values are game values |
+| `97b5b2d` | 2026-12-18 | [cc-session-2026-12-18-a3-stage2-probe-lab.md](cc-session-2026-12-18-a3-stage2-probe-lab.md) | A3 stage 2, probe first: a dispatch-only probe of ESPN's scoreboard leaders, with its self-test and 16 breaks |
+| `d14011b` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `8d8823c` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50362739276 |
 | `5b56854` | 2026-12-18 | [cc-session-2026-12-18-a3-window-census-lab.md](cc-session-2026-12-18-a3-window-census-lab.md) | A3 stage 1: a read-only census of window words on box-score figures; 33 of 49 NHL "this season" goal figures are game goals |
 | `5b56854` | 2026-12-18 | [figure-window-census-20261218T1830Z.json](figure-window-census-20261218T1830Z.json) | A3 stage 1: a read-only census of window words on box-score figures; 33 of 49 NHL "this season" goal figures are game goals |
