@@ -1,0 +1,61 @@
+# What do ESPN's scoreboard `leaders` look like for NBA and NHL events that have not started, are in play and are over? A3 stage 2 (docs/CC-CMD-2026-08-23-finality-dimension.md, owner
+# choice 2026-12-18: comparator A, the prompt's own labelled lines) needs the real text a prompt's "Season leaders:" / "Game leaders:" line is rendered from. field-relay-nba's
+# src/game-line.js renders it from each competitor's scoreboard `leaders`; no committed capture shows that shape and the authoring sandbox cannot reach ESPN, so a runner asks
+# (CLAUDE.md: "If something cannot run here, use a GitHub Actions runner"). Cost: 2 leagues x 3 days + 1 negative control = 7 GETs, 400 ms apart. DISPATCH ONLY, no schedule.
+# The self-test runs first; the run's own controls (an event must come back; a league that does not exist must return none) fail the step when broken.
+name: espn-scoreboard-leaders-probe
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The probe can fail (self-test and mutations)
+        run: |
+          node scripts/probe-espn-scoreboard-leaders.mjs --self-test
+          node scripts/mutate-probe-espn-scoreboard-leaders.mjs
+
+      - name: Ask ESPN's scoreboard
+        id: probe
+        continue-on-error: true
+        run: |
+          stamp="$(date -u +%Y%m%dT%H%M%SZ)"
+          node scripts/probe-espn-scoreboard-leaders.mjs --live --out "outbox/espn-scoreboard-leaders-${stamp}"
+          cat "outbox/espn-scoreboard-leaders-${stamp}.txt" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Commit the evidence
+        if: always()
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING (measured 2026-12-08, run 48092135130): the shell expands the globs.
+          shopt -s nullglob
+          files=(outbox/espn-scoreboard-leaders-*T*Z.json outbox/espn-scoreboard-leaders-*T*Z.txt)
+          git add -- "${files[@]}"
+          git diff --staged --quiet && { echo "FAIL: no evidence file was staged"; exit 1; }
+          git commit -m "probe: ESPN scoreboard leaders for NBA and NHL, from a runner, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
+
+      - name: Fail when the probe's step failed
+        if: steps.probe.outcome != 'success'
+        run: |
+          echo "espn-scoreboard-leaders-probe: the probe step's outcome was ${{ steps.probe.outcome }}. The committed .txt, if any, says why."
+          exit 1
