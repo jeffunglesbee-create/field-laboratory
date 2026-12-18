@@ -237,3 +237,88 @@ disables itself. The owner's read-only "3b" daily read is a separate task and st
 **Not covered** (the probe prints the same line): a label other than the ones named; the order of rows tied on date; the 503 of a failed D1 read;
 a NULL-final count above 20 without `--d1-counts`; a request the client does not make. The live run is not a verify step: what it sees depends on
 what D1 holds that minute, so a verify that ran it would go red or amber on data and not on code.
+
+## Part 5: the client's list held to the relay's tables (`scripts/check-client-drama-sports.mjs`, L3b-2)
+
+Part 3 ended by saying that the client's list equals MLB plus the relay's `SOCCER_LEAGUE_LABELS` "is not checked by a script yet". Three things can go wrong
+with a list typed by hand. A label the relay does not write is a dead entry and nothing fails. A list the route refuses (an empty label, a space at either
+end, a label over 64 characters, more than 40 labels, `sport` given twice) makes every discovery request answer 400 and the backfill does nothing; a list it
+accepts but reads otherwise (a comma, which the handler splits on; a repeated label, which it binds twice and counts twice toward the 40) asks for something
+other than what was typed. A soccer competition added to the relay's tables that the list leaves out is left out unseen. In the client, DRAMA-BACKFILL-006
+in `smoke.js` holds the text to the 20 labels typed in its `want` array, and `scripts/check-client-soccer-reader.mjs` holds the guard to a list typed in its
+own fixtures; a `grep` of the second for the relay's tables finds a comment and no read. Neither reads the relay's tables. This check does.
+
+**Premises, each with the command that could have refuted it (Rule 100), on the texts the real run read (relay `4747f0f`, client `34826340`).**
+
+| premise | command | result |
+|---|---|---|
+| the relay's LEAGUES holds 19 soccer rows of 26 | a count of `{sport:` rows by sport in `src/index.js` from line 8943 to the table's closer | basketball 2, football 2, hockey 1, baseball 1, golf 1, soccer 19 |
+| SOCCER_LEAGUE_LABELS holds 19 labels and they are the same 19 | the check's own printed line, on the same texts | `SOCCER_LEAGUE_LABELS (line 2471) 19 labels; 19 distinct soccer labels` |
+| the client's list is the 19 soccer labels and MLB | the real run | `20 labels over 22 lines`, `19 are on the list, 0 left out by name, 0 neither; 1 non-soccer label of the client held to the relay's rows`; MLB is the one `baseball`/`mlb` row of LEAGUES |
+| the client states when a league enters its list | a read of the comment above the declaration | `A league enters this list after its events are shown readable on the default slug.` |
+| **the route refuses a label that is on the list twice** (the premise of the first draft of rule E2a) | `curl` of the deployed relay, read only, no credential, 2026-12-18 before 02:45Z: `.../archive/drama-missing?limit=1&sport=MLB,MLB`, then `...&sport=MLB&sport=MLB` | **refuted**: `HTTP 200 {"ok":true,"games":[]}` for the repeated label; `HTTP 400` for `sport` given twice. The handler at `88ef266` agrees: its refusals are `_sportParams.length > 1`, more than 40 elements, and an element that is empty, padded or over 64 characters |
+
+**The refuted premise and what changed.** The first draft of E2a said the relay "answers 400 to a request that names a label twice", and the check's header
+grouped E2a with the refusals. It had not been run against the route. The one command above refuted it, found while checking this record against the files and
+before any commit. E2a stays, as a rule about a slip in the list (a repeat spends one of the 40 slots and marks an editing mistake), and its failure message, the header
+comment and the grouping of E2 now say what the route does: E2b, E2c and E2e are refusals (HTTP 400); E2d (the route splits on the comma) and E2a are accepted and read
+otherwise. The date, the method and the deploy run (50195268335) are in the check's header (Rule 73). The probe of Part 4 has no repeated-label case; this read is the evidence
+for that one claim, and it is two requests.
+
+**Added.**
+1. `scripts/check-client-drama-sports.mjs`. Nine rules as data (`RULES`): E2a no label twice; E2b 1 to 64 characters; E2c no space at either end; E2d no comma; E2e 1 to 40
+   labels; E3 every label is a soccer label the relay writes or one of `CLIENT_NON_SOCCER` (MLB); E4 every soccer label the relay writes is on the list or named in `EXCLUDED`
+   with a reason; E5 `EXCLUDED` is honest (each key a soccer label the relay writes, not on the list, with a reason of at least 8 characters); E6 each `CLIENT_NON_SOCCER` label is
+   carried by a LEAGUES row. The client's list is read by `client-drama-sports-lib.mjs`; the relay's two tables by the anchors and the evaluation of
+   `check-backfill-soccer-labels.mjs`, which runs first on the same texts and reads each table twice (a text scan and an evaluation; a disagreement is VOID there and here), and whose
+   count of soccer labels this check must equal.
+2. `scripts/mutate-client-drama-sports.mjs`: 74 mutants (62 of the check, 12 of the list reader), each a text edit of a copy in a temporary directory, each with the set of
+   self-test cases it must turn red declared in the harness's `M` table. It is also one of the files `mutate-copy-check.mjs` runs under its seven clauses.
+3. Two steps in `verify.yml`, job `client-soccer-reader`, both `if: always()`: the self-test followed by the harness, and the real run on `.client-src` and `.relay-src`
+   (both default branches, checked out unpinned). The job's header says what that costs.
+
+**A design decision, and its price.** E4 is not "the two lists are equal". The client's own comment says a league enters its list after its events are shown readable on the default slug, so an
+omission can be right. E4 makes it a decision with a name and a reason in `EXCLUDED` in place of an absence nobody chose. `EXCLUDED` is empty today (the real run prints `0 left out by
+name`). The price is cross-repo: a relay commit that adds a soccer label turns this job red until the client's list or `EXCLUDED` names it, and a red verify holds this
+repository's deploy (`deploy.yml` runs after verify succeeds on main). The failing line prints the repair.
+
+**Found while writing the mutants, before the first run of the harness.**
+1. The self-test fixtures read the file's real `CLIENT_NON_SOCCER` and `EXCLUDED`. The first legitimate edit the check's own repair line asks for (a name added to `EXCLUDED`) would
+   have turned the self-test red for a reason that is not a defect. The fixtures now own their two tables; S26 and S28, which run the real command, build their checkouts from the real tables.
+2. Guards in the relay-reading function were unreachable behind the label-coverage check, which turns the same conditions VOID first: a piece not found once, a piece that does not evaluate,
+   rows that are not objects with a sport, a soccer label that is not a non-empty string, no soccer row. They were removed (Rules 63 and 90: a guard no input reaches cannot be shown to work). The
+   count tie (S24) and the carrying of the label-coverage check's own VOID (S25) stay, each with a case that fails without it.
+3. Cases added because a mutant derived on paper would have survived: the printed lines of a pass (S01); the verdict line and the absence of a repair line on an E3 (S02); the E4 line, the neither count and the repair line (S03); a reason
+   that is not a string, and a reason of spaces or of 7 characters and a space (S05, S06); the E5 lines and the left-out count (S07, S08); `0 non-soccer labels` (S13); a blank line,
+   a text that is not a string, a label on the declaration line, a list that ends the file before its closer (S19 to S21); two rules at once (S27); the command's usage forms (S28); an
+   empty label (S29); a relay whose classifier leaves a label unclassified, which is the label-coverage check's FAIL and not a VOID here (S30); and in each rule fixture, that the rules-run
+   line names the rule only when it ran (R-E2a to R-E6).
+
+**Declared before the first run.** Every red set in the `M` table was derived from the code each mutant changes and the fixtures that reach it, with only the unmutated control run (39 of 39).
+Two mutants are declared green with their reasons in their lines (K35, the count tie against the label-coverage check's text-scan count instead of its evaluated count; K59, the denominator of
+the coverage line): a run that reaches either has the two counts equal, because they differ only when that check's two readings disagree, which it turns VOID first.
+
+**Observed.**
+
+| run | result |
+|---|---|
+| `node scripts/check-client-drama-sports.mjs --self-test` | `self-test: 39/39; 30 claims over fixtures, 9 rules each switched off in turn`, exit 0 |
+| `node scripts/mutate-client-drama-sports.mjs`, first run | `72 of 72 mutations caught: each turned exactly its declared set of cases red (...); 2 of 2 declared-green mutants (EQUIVALENT, each with its reason in its line) stayed green`; `coverage: 74 of 74 mutants applied (anchors unique, text changed): 62 of the check ... and 12 of the list reader ...; 39 of 39 self-test cases are the declared red set of at least one mutant`; exit 0. No declared set was changed after it |
+| the same, after the E2a wording fix | the same three counts, 30.7 s, exit 0 |
+| the harness made to fail, five edited copies, run again on the current harness | a red set that omits a case the mutant turns red (K01 declared `[S09]`, red `[R-E2a,S09]`): `MISS  K01 ... exit 1, tally line present, declared but not red [], red but not declared [R-E2a]`, `71 of 72 mutations caught`, exit 1. A declared green that is red (K13): `MISS  K13 ...`, `71 of 71 mutations caught`, `2 of 3 declared-green mutants ... stayed green`, exit 1. An anchor with a typo: `ABORT: K02: the anchor occurs 0 times in check-client-drama-sports.mjs, not once (...)`, exit 3. An edit that changes nothing: `ABORT: K48: the edit changed nothing`, exit 3. A declared case that does not exist: `ABORT: K01 declares S99, which is not a case of check-client-drama-sports.mjs`, exit 3 |
+| `node scripts/mutate-copy-check.mjs --only client-drama-sports` | `9/9 checks passed`, 30.4 s: the inventory (`23 checked + 6 exempt = 29 files`) and the seven clauses, each PASS: runs to the end with `$TMPDIR` behind a symlink; prints the positive control; a copy that cannot run stops it; a copy whose self-test never ran stops it; writes nothing under `scripts/`; wrote somewhere else (the clause before is not vacuous); removes its temporary copy |
+| the check on the real texts, relay `4747f0f` and client `34826340` | exit 0. `client list: DRAMA_BACKFILL_SPORTS (src/legacy/field.js line 35813): 20 labels over 22 lines`; `relay tables: LEAGUES (src/index.js line 8943, the cron table) 19 soccer rows of 26; SOCCER_LEAGUE_LABELS (line 2471) 19 labels; 19 distinct soccer labels`; `19 are on the list, 0 left out by name, 0 neither; 1 non-soccer label of the client held to the relay's rows`; `rules run: E2a E2b E2c E2d E2e E3 E4 E5 E6`; `verdict: PASS` |
+
+**The harness's own wording, found by the demonstration.** The first demonstrations printed `no tally line` on a MISS whose copy had printed its tally (the pattern wanted an
+all-green tally, and a red mutant's tally is not) and `only declared , only red R-E2a` with no brackets around the names. The MISS line now says `tally line present` or `ABSENT` and
+`declared but not red [...], red but not declared [...]`; the two MISS rows above are from the changed harness.
+
+**Unblock criteria (Rule 74), for the red this step can turn.** Red when a relay commit adds a soccer label to LEAGUES or SOCCER_LEAGUE_LABELS (E4), or a client commit changes
+`DRAMA_BACKFILL_SPORTS` into a label the relay does not write or a list the route refuses (E2, E3, E6). Cleared when the client's list names the label (after its events are shown
+readable on the default slug) or `EXCLUDED` in this file names it with a reason of at least 8 characters. Verify: `node scripts/check-client-drama-sports.mjs --client <jubilant-bassoon checkout> --relay <field-relay-nba checkout>` exits 0 and prints `verdict: PASS`.
+
+**Not covered.** The check prints its own line: whether the client can read each listed league's events on the default slug (a fact of the client's runtime); a label D1 holds that neither
+table lists; whether the list holds MLB or any one label (only the soccer side is required complete); the client's reconstructor for a label (`check-client-soccer-reader.mjs`); the live route's
+answer to the list (the probe of Part 4 sends it). The harness prints its own: the wording of the FAIL lines other than the first words of E3, E4 and the three clauses of E5; the order of
+several FAIL lines of one rule; the test runner's own tally and exit lines; the check when it is imported rather than run; the two declared tables; the label-coverage check (its own harness holds
+it); the wording of the list reader's VOID reasons; what the real texts hold (the real run reads them). Also not run live: the claim that the route splits on a comma, which is read from the handler.

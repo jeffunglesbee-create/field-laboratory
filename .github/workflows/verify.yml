@@ -249,6 +249,11 @@ jobs:
   # holds is the judge: its self-test (a stand-in route with a list of breaks, each required to turn exactly the cases its declared set names red) and its
   # control (the recorded answers of the route as it was before the filter, which the judge must turn red). It reads the client's list through
   # scripts/client-drama-sports-lib.mjs, the strict reader of DRAMA_BACKFILL_SPORTS.
+  # scripts/check-client-drama-sports.mjs holds that list to the relay's own tables (same CC-CMD, 2b): every label on it is one the relay writes, every soccer label the relay
+  # writes is on it or named in EXCLUDED with a reason, and the list is one the route accepts (1 to 40 exact labels of 1 to 64 characters). Its real run reads the client's and
+  # the relay's default branches checked out unpinned below, so a relay commit that adds a soccer label turns THIS JOB RED until the client's list or EXCLUDED names it, and a
+  # red verify holds this repository's deploy (deploy.yml waits for verify to succeed on main). That is the point of the check and its cost; the failing line prints the repair.
+  # Its self-test and mutation harness (scripts/mutate-client-drama-sports.mjs: 74 mutants of the check and the list reader, 72 each held to a declared red set and 2 declared green with their reasons) run before it.
   client-soccer-reader:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -294,6 +299,19 @@ jobs:
       - name: The sport-filter probe's judge turns the route as it was before the filter red (recorded answers)
         if: always()
         run: node scripts/probe-drama-missing-sport-filter.mjs --control outbox/drama-missing-sport-filter-before-20261218
+
+      # The client's list is held to the relay's tables (see the header above). The self-test runs the check on fixtures; the harness edits a copy of the check and of the list reader
+      # 74 ways and requires each edit to turn exactly the cases its declared set names red (two are declared green, with the reason in their lines).
+      - name: The client's drama-backfill list check can be made to fail (self-test, then every mutant held to its declared red set)
+        if: always()
+        run: |
+          node scripts/check-client-drama-sports.mjs --self-test
+          node scripts/mutate-client-drama-sports.mjs
+
+      # The real run: the client's DRAMA_BACKFILL_SPORTS against the relay's LEAGUES and SOCCER_LEAGUE_LABELS, both default branches as they stand now.
+      - name: The client's drama-backfill list is the relay's labels, each soccer label on it or left out by name (client main against relay main)
+        if: always()
+        run: node scripts/check-client-drama-sports.mjs --client .client-src --relay .relay-src
 
   verify:
     runs-on: ubuntu-latest
