@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `06f55f9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50225311611 |
+| `e8f299d` | 2026-12-18 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 53d12ec [skip ci] |
+| `3b82674` | 2026-12-18 | [cc-session-2026-12-18-mutation-lib-flake-fix.md](cc-session-2026-12-18-mutation-lib-flake-fix.md) | docs: the flake record states the no-launch pool width as read from the code, not as a measured four |
+| `dc6e3d9` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | fix: the mutation-lib self-test publishes the watched source instead of writing it in place |
+| `dc6e3d9` | 2026-12-18 | [cc-session-2026-12-18-mutation-lib-flake-fix.md](cc-session-2026-12-18-mutation-lib-flake-fix.md) | fix: the mutation-lib self-test publishes the watched source instead of writing it in place |
+| `dc6e3d9` | 2026-12-18 | [mutation-lib-hold-2026-12-18.mjs](mutation-lib-hold-2026-12-18.mjs) | fix: the mutation-lib self-test publishes the watched source instead of writing it in place |
+| `dc6e3d9` | 2026-12-18 | [mutation-lib-hold-2026-12-18.txt](mutation-lib-hold-2026-12-18.txt) | fix: the mutation-lib self-test publishes the watched source instead of writing it in place |
 | `c825b3d` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50217682169 |
 | `ede2985` | 2026-12-18 | [cc-session-2026-12-18-brief-age-a5-lab.md](cc-session-2026-12-18-brief-age-a5-lab.md) | feat: a live brief older than the next cron tick says when it is from (A5) |
 | `8cb10f8` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
