@@ -15581,6 +15581,64 @@ const MUTATIONS = [
     replace: "const OPENING_ASK_LABELS = new Set(['EPL'])\n",
     expect: "node scripts/cc-cmd-followup.mjs --self-test",
   },
+  // 2026-12-18, CC-CMD-2026-08-23-finality-dimension A3 stage 2: the drift sentinel's executor for the relay's figure-window record. Each entry breaks one claim of
+  // its three-state predicate or of the entry that carries it.
+  {
+    id: "drift-figure-window-none-compared-reads-landed",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "rows written with no comparator is not landed: the producer forwarding no leaders must not read as the record working",
+    find: "  return c.compared >= 1\n",
+    replace: "  return true\n",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-no-rows-is-a-defect",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "a date with no rows is null (nothing to observe), never not-landed",
+    find: "  if (c.rows === 0) return null\n",
+    replace: "  if (c.rows === 0) return false\n",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-ignores-ok",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "an answer that says ok:false is not landed even when it carries the counts",
+    find: "  if (j?.ok !== true || !c || typeof c.rows",
+    replace: "  if (!c || typeof c.rows",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-rows-may-be-a-string",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "a row count served as a string is not landed",
+    find: " || typeof c.rows !== 'number'",
+    replace: "",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-compared-may-be-a-string",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "a compared count served as a string is not landed, because \"4\" passes >= 1",
+    find: " || typeof c.compared !== 'number'",
+    replace: "",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-route-names-no-date",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "the sentinel reads one UTC date of the record, not the bare path",
+    find: "    route: `/quality/figure-window?date=${yesterdayUTC()}`,\n",
+    replace: "    route: '/quality/figure-window',\n",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
+  {
+    id: "drift-figure-window-predicate-always-true",
+    file: "scripts/cc-cmd-followup.mjs",
+    claim: "the entry's predicate is the one that discriminates, not one that accepts everything",
+    find: "    landed: figureWindowRecord,\n",
+    replace: "    landed: () => true,\n",
+    expect: "node scripts/cc-cmd-followup.mjs --self-test",
+  },
   // docs/CC-CMD-2026-11-11-soccer-live-scores.md, Task 8: the live-score probe, reworked 2026-11-11 after its adversarial review (20 findings held). Each entry
   // breaks one thing its verdict or its glue rests on; the pure ones are caught by its self-test, the glue by --e2e against the local page.
   {
