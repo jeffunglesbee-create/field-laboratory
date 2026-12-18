@@ -76,6 +76,13 @@ type BriefType =
     | GameLive
     /// ADDED 2026-08-29. One row in the same window, written by BracketDO.
     | BracketDelta
+    /// ADDED 2026-12-18. A `pre_game` row the relay's KV sweep overwrote with the same
+    /// game's recap (text, score and hash), relabelled by the relay on the owner's
+    /// "Relabel": 1,468 rows dated 2026-07-19..12-17 (field-relay-nba
+    /// `docs/CC-CMD-2026-12-17-sweep-overwrites-pre-game-row.md`, "Earlier days").
+    /// Observed in production 2026-12-18 (1,468 rows in `field-archive`). It is NOT
+    /// `PreGame`: its text is an after-play recap.
+    | PreGameOverwritten
     | Unmodelled of raw: string
 
 /// THE registry. Adding a case without adding it here does not compile.
@@ -92,6 +99,7 @@ let briefTypeName (t: BriefType) : string =
     | Compound -> "compound"
     | GameLive -> "game_live"
     | BracketDelta -> "bracket_delta"
+    | PreGameOverwritten -> "pre_game_overwritten"
     | Unmodelled raw -> raw
 
 let briefTypeOfString (raw: string) : BriefType =
@@ -107,6 +115,7 @@ let briefTypeOfString (raw: string) : BriefType =
     | "compound" -> Compound
     | "game_live" -> GameLive
     | "bracket_delta" -> BracketDelta
+    | "pre_game_overwritten" -> PreGameOverwritten
     | other -> Unmodelled other
 
 /// WHICH PHASE OF A GAME A BRIEF DESCRIBES.
@@ -150,6 +159,11 @@ let briefPhase (t: BriefType) : BriefPhase =
     | GameRecap -> AfterPlay
     | GameBrief | NightOwl | MlbGame | EplMatch
     | Slate | NarrativeContext | Compound | BracketDelta -> NotPhased
+    // Not `AfterPlay`, though its text is a recap's: the 199-game measurement above
+    // found every final game carries EXACTLY ONE after-brief, and the selection in
+    // `Desk.fs` relies on it. A second one would make "prefer the after-brief" a
+    // tie to break. Not `DuringPlay` either: the text reports a finished game.
+    | PreGameOverwritten -> NotPhased
     // An unrecognised type is not guessed into a phase. It stays selectable by
     // payload order and never displaces a brief whose phase is known.
     | Unmodelled _ -> NotPhased

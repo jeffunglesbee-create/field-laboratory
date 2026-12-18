@@ -27,7 +27,7 @@ import { createChecks, finish } from './checks.mjs'
 import { startAsPromise } from '../build/fable_modules/fable-library-js.5.13.0/Async.js'
 import {
   ProxyResponse, stubGenerator,
-  briefTypeOfString, briefTypeName, isModelled,
+  briefTypeOfString, briefTypeName, isModelled, briefPhase, BriefPhase,
   fallbackModel, answeringModelFromHeader, answeringName, fallbackName,
   answeredFrom, fallbackRan,
   anchoring, temporalPrecision, unanchoredStatSentences, crossSportTokens,
@@ -318,9 +318,16 @@ check('a draft carries the prompt that made it and the provenance of its model',
 // nine for exactly that reason: the capture can add a type, never silently
 // retire one.
 const CAPTURED = JSON.parse(readFileSync('data/brief-recency-corpus.json', 'utf8'))
+//
+// `pre_game_overwritten` is in the transcribed set for the same reason: the relay
+// began writing it on 2026-12-18 (1,468 relabelled rows in `field-archive`), and
+// the corpus above is dated 2026-08-23..29, so a capture of that window cannot
+// contain it. Without the literal, the first recapture after the relabel would
+// turn this assertion red for a type the registry already models.
 const SEEN = [...new Set([
   'game_recap', 'pre_game', 'game_brief', 'slate', 'night_owl',
   'mlb_game', 'epl_match', 'narrative_context', 'compound',
+  'pre_game_overwritten',
   ...CAPTURED.briefs.map(b => b.brief_type).filter(Boolean),
 ])].sort()
 const unmodelled = SEEN.filter(s => !isModelled(briefTypeOfString(s)))
@@ -331,6 +338,21 @@ check(`every brief_type production actually writes is modelled (${SEEN.length} s
 check('brief types round-trip through the registry',
   SEEN.every(s => briefTypeName(briefTypeOfString(s)) === s),
   `name(of(x)) === x for all ${SEEN.length}`)
+
+// A relabelled `pre_game` row carries a recap's text. Two ways to model it wrongly
+// are both tempting: as `pre_game` (the type it used to have, which `briefPhase`
+// calls DuringPlay although the text reports a finished game), and as a recap
+// (AfterPlay, which would give a final game a second after-brief; the selection in
+// Desk.fs relies on there being exactly one). It is its own modelled type, unphased.
+const PGO = briefTypeOfString('pre_game_overwritten')
+check('pre_game_overwritten is its own modelled type: not unknown, and not a pre_game',
+  isModelled(PGO) && PGO.tag !== briefTypeOfString('pre_game').tag &&
+  briefTypeName(PGO) === 'pre_game_overwritten',
+  `tag ${PGO.tag}, pre_game tag ${briefTypeOfString('pre_game').tag}, modelled ${isModelled(PGO)}`)
+
+check('a pre_game_overwritten brief is unphased: not during play, not after play',
+  briefPhase(PGO).tag === BriefPhase.NotPhased.tag,
+  `phase tag ${briefPhase(PGO).tag}, NotPhased is ${BriefPhase.NotPhased.tag}`)
 
 check('an unknown brief_type is reported unmodelled, not guessed',
   !isModelled(briefTypeOfString('wc_match')) &&

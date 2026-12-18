@@ -291,6 +291,39 @@ const MUTATIONS = [
     expect: 'node scripts/journalism-check.mjs',
   },
   {
+    // A relabelled row modelled as the type it USED to have. `pre_game` is
+    // DuringPlay, and this row's text reports a finished game; the registry's
+    // name for it would also come back as `pre_game`, so the round trip must
+    // object as well as the tag comparison.
+    id: 'pre-game-overwritten-read-as-pre-game',
+    file: 'src/Journalism.fs',
+    claim: 'a pre_game_overwritten brief is not read back as a pre_game',
+    find: '    | "pre_game_overwritten" -> PreGameOverwritten\n',
+    replace: '    | "pre_game_overwritten" -> PreGame\n',
+    expect: 'node scripts/journalism-check.mjs',
+  },
+  {
+    // The registry arm removed: the string falls through to `Unmodelled`, which
+    // is exactly how a new relay type looks until someone adds its case, and why
+    // the first recapture after the relabel would otherwise be the first sign.
+    id: 'pre-game-overwritten-falls-to-unmodelled',
+    file: 'src/Journalism.fs',
+    claim: 'pre_game_overwritten is a modelled brief type, not an unknown one',
+    find: '    | "pre_game_overwritten" -> PreGameOverwritten\n',
+    replace: '',
+    expect: 'node scripts/journalism-check.mjs',
+  },
+  {
+    // The tempting phase: its text IS a recap's. Calling it AfterPlay gives a
+    // final game two after-briefs, and the Desk selection assumes exactly one.
+    id: 'pre-game-overwritten-phased-as-after-play',
+    file: 'src/Journalism.fs',
+    claim: 'a pre_game_overwritten brief is unphased, not after play',
+    find: '    | PreGameOverwritten -> NotPhased\n',
+    replace: '    | PreGameOverwritten -> AfterPlay\n',
+    expect: 'node scripts/journalism-check.mjs',
+  },
+  {
     // The reachable ceiling must be the measured one. Restating it as 300 makes
     // the flat 240 bar look like a reasonable four-fifths threshold — which is
     // exactly the mistake, so ceiling-check must object. If this survives, the

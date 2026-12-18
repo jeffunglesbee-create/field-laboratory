@@ -4,7 +4,7 @@
 **Repo:** field-laboratory
 **Filed:** 2026-12-18 by CC, on the owner's "Relabel" (relay session, 2026-12-18), as the laboratory half of `field-relay-nba` `docs/CC-CMD-2026-12-17-sweep-overwrites-pre-game-row.md`, section "Earlier days"
 **Confidence gate:** `npm run gate` >= 95 before any commit
-**Status:** FILED, not built. Blocked by one thing: the relay's relabel has not been written to production yet (relay deploy `Deploy RELAY Worker` for commit `9cd89e85` first, then the D1 update). Unblocked when `SELECT count(*) FROM briefs WHERE brief_type='pre_game_overwritten'` on `field-archive` is above 0. The type is observed then, which is the standard this registry sets for adding a case (`src/Journalism.fs`, the comment above `BriefType`: "the ones OBSERVED").
+**Status:** DONE 2026-12-18. Unblock probe: `field-archive` holds 1,468 `pre_game_overwritten` rows (read 2026-12-18 through the D1 connector). Built on the owner's "build the lab brief type case": `PreGameOverwritten` in `src/Journalism.fs`, two checks and the `SEEN` literal in `scripts/journalism-check.mjs`, three mutations in `scripts/mutation-check.mjs`. Runner proof on `proof-brief-type-pgo` @ `3489cb0e`: `verify` 50233014341 success, `verify-full` 50234927629 success (gate record 530 of 530). Record: `outbox/cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md`.
 
 BUILD-ON-A: searched `docs/` for `brief_type`, `BriefType`, `Unmodelled` and `briefPhase`. `CC-CMD-2026-11-15-brief-phase-card-identity.md` is DONE and concerns the card matcher, not the registry. `CC-CMD-2026-08-20-brief-data-quality.md` is CLOSED. `CC-CMD-2026-08-22-brief-sport-contamination.md` is about sport text. None covers a new type or a mislabelled `pre_game` row. No ruling or hold is touched.
 
