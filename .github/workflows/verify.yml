@@ -237,8 +237,11 @@ jobs:
   # jubilant-bassoon's `fetchSoccerHistoricalStates` builds, by slicing that function out of the client's own
   # src/legacy/field.js (jubilant-bassoon default branch, checked out unpinned at .client-src), so the comparison
   # follows the client and a moved anchor fails instead of measuring something else. scripts/check-client-soccer-reader.mjs
-  # holds the library to hand-made summaries and then breaks the library (13) and the client's text (5), requiring every
+  # holds the library to hand-made summaries and then breaks the library and the client's text, requiring every
   # break to turn a fixture red (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md TASK 5).
+  # scripts/rehearse-probe-client-soccer-reader.mjs runs the comparison PROBE itself against a stand-in relay (the probe is
+  # runner-only) and breaks the probe, so its verdicts (the exit codes, the smoke path, the denominator printed beside every
+  # PASS) are held by something this repository keeps; it reads the relay's classifier text, checked out below at .relay-src.
   # The comparison itself runs only on request, in client-soccer-reader-comparison.yml. Needs node, nothing else.
   client-soccer-reader:
     runs-on: ubuntu-latest
@@ -251,6 +254,11 @@ jobs:
           repository: jeffunglesbee-create/jubilant-bassoon
           path: .client-src
 
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/field-relay-nba
+          path: .relay-src
+
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
@@ -261,6 +269,12 @@ jobs:
       # The served-page check (its fixture is the bundle's own spelling of the guard; it reads no network here, the live read is in client-soccer-reader-comparison.yml).
       - name: The served-page guard check can be made to fail (every break caught)
         run: node scripts/check-served-soccer-guard.mjs --self-test
+
+      # The comparison probe on a stand-in relay (3 scenarios, 25 assertions on the exit code, the printed lines and the artifact), then 12 breaks of
+      # the probe, each required to turn an assertion red (Rule 90). `if: always()` so a red step above does not hide this one.
+      - name: The comparison probe's verdicts are rehearsed on a stand-in relay, and the rehearsal can be made to fail (every break caught)
+        if: always()
+        run: CLIENT_SRC=.client-src/src/legacy/field.js RELAY_SRC=.relay-src/scripts/drama-backfill.mjs node scripts/rehearse-probe-client-soccer-reader.mjs --self-test
 
   verify:
     runs-on: ubuntu-latest

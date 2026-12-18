@@ -295,6 +295,44 @@ async function runFixtures(lib, clientSrc) {
   const unguardedSample = lib.summarize([{ ok: true, sport: 'MLS', agreement: 'short', wouldWrite: true, refused: false, scoringPlayWithoutWallclock: 0, penaltyScored: 0, penaltyScoredUnflagged: 0 }]);
   check('summarize: a client with no tally guard (a differing final that is still written) shows as wouldWriteDisagree',
     unguardedSample.wouldWriteDisagree === 1 && unguardedSample.refused === 0, JSON.stringify(unguardedSample));
+
+  // The span of a game's key events (hours between the first and last wallclock the client keeps), against N.
+  // CC-CMD 2026-12-11 "Rulings of 2026-12-17", 2b item 2. The rows are made from minutes, so the hours are exact.
+  check('spanHours: 2.5 hours between two wallclocks; null for a missing end, a non-date and an empty string',
+    lib.spanHours('2026-06-15T18:00:00Z', '2026-06-15T20:30:00Z') === 2.5 && lib.spanHours(null, '2026-06-15T20:30:00Z') === null
+    && lib.spanHours('2026-06-15T18:00:00Z', undefined) === null && lib.spanHours('garbage', '2026-06-15T20:30:00Z') === null
+    && lib.spanHours('', '2026-06-15T20:30:00Z') === null, '');
+  check('N is 6 hours and the tolerance is 25 per 10,000 (0.25%), as the CC-CMD declared them before any span was printed',
+    lib.SPAN_N_HOURS === 6 && lib.SPAN_TOLERANCE_PER_10000 === 25, `${lib.SPAN_N_HOURS} ${lib.SPAN_TOLERANCE_PER_10000}`);
+  const spanRow = (id, mins, extra = {}) => ({ ok: true, id, sport: 'EPL', date: '2026-06-15', event: id, keyEvents: 10, states: 30, wallclockFirst: at(0), wallclockLast: at(mins), ...extra });
+  const spanSample = [
+    spanRow('s1', 60), spanRow('s2', 120), spanRow('s3', 120), spanRow('s4', 180), spanRow('s5', 359), spanRow('s6', 360), spanRow('s7', 361), spanRow('s8', 1320),
+    { ok: true, id: 'nowc', sport: 'EPL', date: '2026-06-15', event: 'nowc', keyEvents: 0, states: 0, wallclockFirst: null, wallclockLast: null },
+    { ok: false, id: 'failed', sport: 'EPL', date: '2026-06-15', event: 'failed', wallclockFirst: at(0), wallclockLast: at(600000) },
+  ];
+  const sp = lib.spanSummary(spanSample);
+  check('spanSummary: measured counts the games that were read (9; the failed read is not one), withSpan those with a wallclock (8)',
+    sp.measured === 9 && sp.withSpan === 8 && sp.noWallclock === 1, JSON.stringify({ measured: sp.measured, withSpan: sp.withSpan, noWallclock: sp.noWallclock }));
+  check('spanSummary: over N is MORE than 6 hours (361 and 1,320 minutes; exactly 360 is not over), longest first, named by id',
+    JSON.stringify(sp.over.map((x) => x.id)) === '["s8","s7"]' && sp.over[0].hours === 22 && sp.over[0].sport === 'EPL' && sp.over[0].event === 's8', JSON.stringify(sp.over.map((x) => [x.id, x.hours])));
+  check('spanSummary: 2 over of 9 measured is more than the 0 allowed (floor(25 x 9 / 10,000)), so N does not stand',
+    sp.allowed === 0 && sp.stands === false && sp.N === 6, JSON.stringify({ allowed: sp.allowed, stands: sp.stands, N: sp.N }));
+  const tenSpans = lib.spanSummary(Array.from({ length: 10 }, (_, i) => spanRow(`q${i}`, (i + 1) * 60)));
+  const qs = tenSpans.quantiles;
+  check('spanSummary: the quantiles are nearest-rank (of 1 to 10 hours: p50 5, p90 9, p99 10, p99.9 10, max 10)',
+    qs.p50 === 5 && qs.p90 === 9 && qs.p99 === 10 && qs.p999 === 10 && qs.max === 10, JSON.stringify(qs));
+  const bigSample = (overCount) => [
+    ...Array.from({ length: 2325 - overCount }, (_, i) => spanRow(`b${i}`, 120)),
+    ...Array.from({ length: overCount }, (_, i) => spanRow(`o${i}`, 600)),
+  ];
+  const five = lib.spanSummary(bigSample(5));
+  const six = lib.spanSummary(bigSample(6));
+  check('spanSummary: of 2,325 measured, 5 over N stands (floor(25 x 2325 / 10,000) = 5 are allowed) and 6 does not',
+    five.measured === 2325 && five.allowed === 5 && five.over.length === 5 && five.stands === true && six.allowed === 5 && six.over.length === 6 && six.stands === false,
+    JSON.stringify({ five: [five.allowed, five.over.length, five.stands], six: [six.allowed, six.over.length, six.stands] }));
+  const emptySpans = lib.spanSummary([]);
+  check('spanSummary: no rows measure nothing (no quantile, nothing over, nothing allowed) and N stands trivially',
+    emptySpans.measured === 0 && emptySpans.quantiles.p50 === null && emptySpans.quantiles.max === null && emptySpans.over.length === 0 && emptySpans.allowed === 0 && emptySpans.stands === true, JSON.stringify(emptySpans));
   return results.map((r) => ({ ...r }));
 }
 
@@ -323,6 +361,18 @@ const LIB_BREAKS = [
   ['B20 the unflagged-penalty count is dropped', 'penaltyScoredUnflagged: penalties.filter((e) => e.scoringPlay !== true).length,', 'penaltyScoredUnflagged: 0,', 'a penalty ESPN does not flag is invisible'],
   ['B21 the refused count of the summary is dropped', 'refused: read.filter((r) => r.refused).length,', 'refused: 0,', 'the summary never reports a refusal'],
   ['B22 the unflagged-penalty total of the summary is dropped', 'penaltyScoredUnflagged: read.reduce((n, r) => n + (r.penaltyScoredUnflagged || 0), 0),', 'penaltyScoredUnflagged: 0,', 'the summary never reports an unflagged penalty'],
+  ['B23 a game of exactly N hours is over N', '.filter((x) => x.hours > nHours)', '.filter((x) => x.hours >= nHours)', 'a 6 hour game is counted among the games over 6 hours'],
+  ['B24 the allowed count rounds up', 'const allowed = Math.floor((read.length * tolerancePer10000) / 10000);', 'const allowed = Math.ceil((read.length * tolerancePer10000) / 10000);', 'one game too many is allowed over N'],
+  ['B25 a failed read is measured', 'const read = results.filter((r) => r.ok);\n  const spans = read', 'const read = results;\n  const spans = read', 'a game that was never read counts in the denominator and in the spans'],
+  ['B26 every quantile is one rank too high', 'Math.ceil((per10000 * sorted.length) / 10000) - 1)]', 'Math.ceil((per10000 * sorted.length) / 10000))]', 'the median is reported as the next value up'],
+  ['B27 games with no wallclock are not counted', 'noWallclock: read.length - spans.length,', 'noWallclock: 0,', 'a game that carries no span disappears from the denominator'],
+  ['B28 the games over N are listed shortest first', '.sort((a, b) => b.hours - a.hours);', '.sort((a, b) => a.hours - b.hours);', 'the list starts with the mildest case, not the 60-day one'],
+  ['B29 the span is in minutes, not hours', 'return (b - a) / 3600000;', 'return (b - a) / 60000;', 'every game is 60 times longer than it is'],
+  ['B30 N stands only when strictly fewer than the allowed count are over', 'stands: over.length <= allowed,', 'stands: over.length < allowed,', 'the boundary count (5 of 2,325) is read as a failure'],
+  ['B31 the tolerance is 2.5%', 'export const SPAN_TOLERANCE_PER_10000 = 25;', 'export const SPAN_TOLERANCE_PER_10000 = 250;', 'ten times as many games may be over N'],
+  ['B32 N is 8 hours', 'export const SPAN_N_HOURS = 6;', 'export const SPAN_N_HOURS = 8;', 'the declared N is not the one tested'],
+  ['B33 a game with no span is kept among the spans', '.filter((x) => x.hours !== null);', ';', 'a game that carries no wallclock is counted as having a span'],
+  ['B34 an unparseable wallclock is a span', 'if (!Number.isFinite(a) || !Number.isFinite(b)) return null;', '', 'a non-date gives NaN, not "no span"'],
 ];
 
 /** A break of the CLIENT'S text, applied to the real field.js text: proves the library measures the client's reader. */

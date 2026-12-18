@@ -18,6 +18,12 @@
 // proven by the fixtures of scripts/check-client-soccer-reader.mjs (W14 to W19). This probe writes nothing: the only
 // D1 calls are SELECTs and the summaries are GETs.
 //
+// THE SPAN (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md, "Rulings of 2026-12-17", 2b item 2).
+// The reader interpolates a state every 5 minutes between the key events it keeps, so what sets how many states it builds is the
+// span between the earliest and the latest wallclock. N = 6 hours was declared in the CC-CMD before any span was printed; this
+// prints the span of every game read (quantiles, and every game over N by id and span) and exits 4 when more than 0.25% of the
+// finals measured are over N: N does not stand then, and no other N is chosen here. A smoke run prints the verdict and does not exit on it.
+//
 // POPULATION (Rule 91: the coverage is printed, not implied). Every sport in the archive with a scored final
 // (drama_peak > 0, espn_event_id, home_score and away_score present) whose name the relay's own `classifySport` (sliced
 // from scripts/drama-backfill.mjs on relay main) calls 'soccer'. The sports in and out are printed with their counts.
@@ -33,7 +39,7 @@
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import {
-  clientSummaryUrl, measureClient, summarize, urlMatches, readOutcome, loadRelayClassifier,
+  clientSummaryUrl, measureClient, summarize, spanSummary, urlMatches, readOutcome, loadRelayClassifier,
 } from './client-soccer-reader-lib.mjs';
 
 const RELAY = process.env.RELAY_BASE || 'https://field-relay-nba.jeffunglesbee.workers.dev';
@@ -205,6 +211,17 @@ async function main() {
   console.log(`\n${failed.length} reads failed, first 20:`);
   for (const r of failed.slice(0, 20)) console.log(`  ${r.sport} event ${r.event}: ${r.error}${r.relayError ? ` X-RELAY-Error ${r.relayError}` : ''}${r.cfRay ? ` colo ${r.cfRay}` : ''}`);
 
+  // The span of the key-event wallclocks the client keeps (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md,
+  // "Rulings of 2026-12-17", 2b item 2). N is declared in that CC-CMD and in the library; this TESTS it and is not its source.
+  // Every game over N is named by id and span (the done condition), and N stands only if no more than the tolerance are over.
+  const span = spanSummary(results);
+  const hrs = (h) => (h === null ? 'none' : h.toFixed(2));
+  console.log(`\nspan of the key-event wallclocks the client keeps (N = ${span.N} h; N stands if at most ${span.allowed} of ${span.measured} are over, ${span.tolerancePer10000} per 10,000):`);
+  console.log(`  checked ${span.measured} of ${M} scored soccer finals${LIMIT ? ` (PROBE_LIMIT ${LIMIT})` : ''}: ${span.withSpan} carry a span, ${span.noWallclock} carry no wallclock`);
+  console.log(`  quantiles (hours): p50 ${hrs(span.quantiles.p50)}, p90 ${hrs(span.quantiles.p90)}, p99 ${hrs(span.quantiles.p99)}, p99.9 ${hrs(span.quantiles.p999)}, max ${hrs(span.quantiles.max)}`);
+  console.log(`  over ${span.N} h: ${span.over.length} of ${span.measured} (allowed ${span.allowed}): ${span.stands ? `N STANDS` : `N DOES NOT STAND`}`);
+  for (const g of span.over) console.log(`    ${g.hours.toFixed(2)} h  ${g.id}  ${g.sport} ${g.date} event ${g.event}: keyEvents ${g.keyEvents}, states ${g.states}`);
+
   let incomplete = false;
   if (!LIMIT && rows.length !== M) {
     incomplete = true;
@@ -221,7 +238,7 @@ async function main() {
     stamp: STAMP, relay: RELAY, limit: LIMIT || null, clientSha: CLIENT_SHA, relaySha: RELAY_SHA, clientBytes: clientSrc.length,
     classifierCanary: canary, population: { total: M, included: included.map((r) => ({ sport: r.sport, eligible: Number(r.eligible), total: Number(r.total) })),
       excluded: excluded.map((r) => ({ sport: r.sport, total: Number(r.total), scored: Number(r.scored) })) },
-    rowsFromD1: rows.length, summary: s,
+    rowsFromD1: rows.length, summary: s, span,
     rows: results.map((r) => (r.ok ? {
       id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final, wouldWrite: r.wouldWrite, refused: r.refused,
       penaltyScored: r.penaltyScored, penaltyScoredUnflagged: r.penaltyScoredUnflagged,
@@ -238,7 +255,15 @@ async function main() {
     console.log(`FAIL: the client would still write a final that differs from the stored one for ${s.wouldWriteDisagree} of ${s.read} read games; the tally guard is absent or broken.`);
     process.exit(3);
   }
-  console.log(`PASS: checked ${s.rows} of ${M}; the client would write a differing final for 0 of ${s.read} read games (refused ${s.refused}).`);
+  if (!span.stands) {
+    console.log(`STOP: ${span.over.length} of ${span.measured} games span more than ${span.N} h, and ${span.allowed} are allowed (${span.tolerancePer10000} per 10,000). N does not stand; no other N is chosen here (the CC-CMD's rule).`);
+    // A smoke run (PROBE_LIMIT) reads a handful of rows, so its allowed count is 0 and says nothing about N: it prints the verdict and does not exit on it,
+    // and it does not print the PASS line below, which says N stands.
+    if (!LIMIT) process.exit(4);
+    console.log(`SMOKE: checked ${s.rows} of ${M} (PROBE_LIMIT ${LIMIT}); ${span.over.length} of ${span.measured} span more than ${span.N} h; a smoke run prints the verdict and does not decide N.`);
+    return;
+  }
+  console.log(`PASS: checked ${s.rows} of ${M}; the client would write a differing final for 0 of ${s.read} read games (refused ${s.refused}); ${span.over.length} of ${span.measured} span more than ${span.N} h (allowed ${span.allowed}), N stands.`);
 }
 
 main().catch((e) => { console.error(`FATAL: ${e.stack || e.message}`); process.exit(1); });

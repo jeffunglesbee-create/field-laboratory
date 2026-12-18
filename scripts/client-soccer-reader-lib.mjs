@@ -191,6 +191,65 @@ export function summarize(results) {
   };
 }
 
+// ---- the span of a game's key events (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md,
+// "Rulings of 2026-12-17", 2b item 2) ----
+//
+// The client's reader keeps the key events that carry a wallclock and interpolates a state every 5 minutes between them, so
+// the number of states it builds is set by the span between the earliest and the latest wallclock, not by how much happened.
+// On 2026-12-12 two of 2,325 games built more than 100 states (La Liga event 401882849: 17,397 states from a span of about
+// 60 days; UEFA Europa Conference League event 757986: 273 states from about 22 hours).
+
+/**
+ * N: the longest span, in hours, the client's reader may turn into states. Declared in the CC-CMD before any span was printed.
+ * Reasoning, not a measurement: a match's key events run from kickoff to full time, about 2 hours of wall clock, about 3 with
+ * extra time and a shootout, and 6 leaves the same again for a suspension. The measurement below TESTS N and is not its source.
+ */
+export const SPAN_N_HOURS = 6;
+
+/**
+ * N stands only if no more than this many per 10,000 of the finals measured exceed it (25 per 10,000 is 0.25%; the count is
+ * floor(25 x measured / 10,000), 5 of 2,325 on 2026-12-12). If more do, the work stops and reports; no other N is chosen.
+ * An integer, so that the allowed count is exact arithmetic and not a float that rounds below a whole number.
+ */
+export const SPAN_TOLERANCE_PER_10000 = 25;
+
+/** Hours between two ISO wallclocks, or null when either is missing or not a date (a game with no kept wallclock has no span). */
+export function spanHours(first, last) {
+  if (first == null || last == null) return null;
+  const a = Date.parse(first);
+  const b = Date.parse(last);
+  if (!Number.isFinite(a) || !Number.isFinite(b)) return null;
+  return (b - a) / 3600000;
+}
+
+/**
+ * The span of every game that was read, against N, with the games over N named by id and span (Rule 91: `measured` is the
+ * denominator, `withSpan` the games that carry a wallclock). `over` is the games whose span is MORE than N, longest first.
+ * @param {object[]} results  the probe's rows; only `ok` rows are measured
+ */
+export function spanSummary(results, nHours = SPAN_N_HOURS, tolerancePer10000 = SPAN_TOLERANCE_PER_10000) {
+  const read = results.filter((r) => r.ok);
+  const spans = read
+    .map((r) => ({ id: r.id, sport: r.sport, date: r.date, event: r.event, keyEvents: r.keyEvents ?? 0, states: r.states ?? 0, hours: spanHours(r.wallclockFirst, r.wallclockLast) }))
+    .filter((x) => x.hours !== null);
+  const sorted = spans.map((x) => x.hours).sort((a, b) => a - b);
+  // Nearest rank, in integer arithmetic: the p-th per-10,000 quantile of n values is the value at rank ceil(p x n / 10,000).
+  const at = (per10000) => (sorted.length ? sorted[Math.min(sorted.length - 1, Math.ceil((per10000 * sorted.length) / 10000) - 1)] : null);
+  const over = spans.filter((x) => x.hours > nHours).sort((a, b) => b.hours - a.hours);
+  const allowed = Math.floor((read.length * tolerancePer10000) / 10000);
+  return {
+    N: nHours,
+    tolerancePer10000,
+    measured: read.length,
+    withSpan: spans.length,
+    noWallclock: read.length - spans.length,
+    quantiles: { p50: at(5000), p90: at(9000), p99: at(9900), p999: at(9990), max: sorted.length ? sorted[sorted.length - 1] : null },
+    over,
+    allowed,
+    stands: over.length <= allowed,
+  };
+}
+
 const WRITER_FROM = 'async function runDramaBackfillDiscovery';
 const WRITER_TO = '// ── Broadcast Narrative Index (BNI)';
 
