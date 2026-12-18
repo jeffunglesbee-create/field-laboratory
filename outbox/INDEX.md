@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4d8c083` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50191653319 |
+| `853f1aa` | 2026-12-18 | [client-soccer-reader-comparison-20261218T002314Z.json](client-soccer-reader-comparison-20261218T002314Z.json) | probe: client soccer reader vs stored finals [skip ci] |
+| `853f1aa` | 2026-12-18 | [client-soccer-reader-comparison-20261218T002314Z.log](client-soccer-reader-comparison-20261218T002314Z.log) | probe: client soccer reader vs stored finals [skip ci] |
+| `711049f` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | feat: the client soccer reader comparison measures the span of key-event wallclocks against a declared N |
+| `d06d677` | 2026-12-17 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `756fa10` | 2026-12-17 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-17T22:28 [skip ci] |
 | `557ba26` | 2026-12-17 | [cc-session-2026-12-17-label-coverage-lab.md](cc-session-2026-12-17-label-coverage-lab.md) | docs: the label-coverage check's CI read, and a wording fix in the laboratory session doc |
 | `557ba26` | 2026-12-17 | [label-coverage-check-ci-read-2026-12-17.txt](label-coverage-check-ci-read-2026-12-17.txt) | docs: the label-coverage check's CI read, and a wording fix in the laboratory session doc |
