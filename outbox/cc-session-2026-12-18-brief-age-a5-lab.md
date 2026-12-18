@@ -56,13 +56,13 @@ A `game_live` brief gets the label `as of H:MM AM/PM ET` when `now` is strictly 
 
 - The failing row is `breaking each invariant makes a check fail`, the full in-process sweep of the whole mutation table. **I stopped it** (a TERM to the harness, 4517 seconds in) at mutation 162 of 2704, which is 6.0 percent. The harness restored the mutated file (`sha256` of `scripts/mutation-check.mjs` equal to its recorded original) and `--stranded` was clean. That FAIL is the interruption, not a product failure; no mutation in the 162 that ran was reported as surviving that I read, but the row's output does not say, so this record does not claim it.
 - Why it was stopped: `docs/mutation-costs.json` puts the table at about 9.9 hours serial (35581 seconds over 2694 entries on the last runner measurement); at the rate seen here (162 entries in about 66 minutes) the local sweep would take about 18 hours, if the entries cost alike, which they do not. That row is what `verify-full.yml` shards 18 ways on a runner.
-- **The full sweep has therefore not been run on this change.** It runs on the runner after the push; the ten new mutations and the 29 related ones were run here in its place. The mutations of the other ~2,600 entries, none of which target a file this change touched, were not run.
+- **At the time of this local run the full sweep had not been run on this change.** The ten new mutations and the 29 related ones were run here in its place. It has since run on the runner: see Part 7.
 - The gate also rewrote three runner-owned records (`docs/confidence-log.jsonl`, `outbox/mutation-baseline-latest.json`, `outbox/metrics-tab-latest.png`) and the lineup check rewrote its three artifacts. None is committed here; each was restored to HEAD. The local baseline reported 5 failing commands, all sandbox causes read from their own output (four scripts that do not honour the Chromium path variable, one render check whose `api.open-meteo.com` request the sandbox proxy refuses). The committed baseline from the runner says 0 failing.
 
 ## Part 6: not verified (the honest list)
 
-1. **No deployed read.** The label has not been seen on the served page against a live `/context` payload. The render check feeds the built page a fixture rewritten in flight.
-2. **The sweep above** has not run, and the runner's `verify` run has not run on this commit.
+1. **No deployed behavioural read.** The label has not been seen on the served page against a live `/context` payload. The render check feeds the built page a fixture rewritten in flight. The deploy (Part 7) proves the page was published and answers HTTP 200, not that a live brief shows the label; the sandbox's network does not reach the deployed host, and a live game with a `game_live` brief older than the threshold is needed.
+2. ~~The sweep above has not run, and the runner's `verify` run has not run on this commit.~~ Both have since run and passed: Part 7.
 3. **Pull-only:** the label does not tick. A card drawn at a quarter past the hour never gains a label until the page is drawn again.
 4. **Where it shows:** only the lab's page draws it. Whether `jubilant-bassoon` shows per-game briefs from this route, and whether `field-tonight` needs a port, was not read.
 5. **A1** waits on this: a refused regeneration leaves `updated_at` alone, which is what makes a stale text earn the label; that behaviour is the relay's and was read in its trigger, not exercised.
@@ -72,3 +72,15 @@ A `game_live` brief gets the label `as of H:MM AM/PM ET` when `now` is strictly 
 - (i) A table of input and output pairs at the boundaries, all passing: the `Brief age` rows in `node build/VerifyMain.js`, 620 of 620.
 - (ii) The render check finds the label on the live brief past the threshold and on none within it or outside the scope, with the counts printed: `brief-age-check.mjs`, 8 of 8, `4 flippable card(s), 1 labelled`.
 - (iii) A mutation that removes the threshold and one that shifts it by a tick each go red: `brief-age-no-slack` and `brief-age-no-next-tick`, among 10 of 10 caught.
+
+## Part 7: runner results (read 2026-12-18)
+
+| run | what | result |
+|---|---|---|
+| `verify` 50217682169, push of `ede29854`, 03:30:37Z to 03:45:39Z | 8 of 8 jobs success (`claim-sweep`, `drama-backfill`, `push-lands`, `patent-watch`, `client-soccer-reader`, `browser-gate`, `verify`, `weather-availability`); the `verify` job 129 steps, 127 success, 2 skipped by design (step 60 keeps a screenshot only when the tints check fails; step 125 runs only if Chromium fails to install, and step 62 ran), 0 failed | step 62 **"A live brief older than the next cron tick says when it is from": success**, so the render check passed on the runner's Chromium; the F# suite (step 92) and the mutation-anchor check (step 99) success |
+| `guards` 50217682151, same commit | success | |
+| `verify-full` 50225222999, `workflow_dispatch` on `main` 04:30:56Z to 05:17:07Z, head `53d12eca` (contains `ede29854`; the two commits after it are a bot status refresh and a weather-availability record) | the `full` job and all 18 mutation shards success | the gate printed `530/530 points = 100/100 (bar: 95)` and `Gate passed — every row, not a passing average`; the row `breaking each invariant makes a check fail` PASS (2581 s), which is the whole table applied and caught with the merge refusing a shard set that is not exactly the table |
+| the cost table refreshed from that run (`docs/mutation-costs.json`, commit `0b0a86cb`) | 2704 entries, source run 50225222999 with 18 shard logs | all 10 `brief-age-*` entries are in it, so they ran in the shards |
+| `deploy` 50219578068, `workflow_run` of `verify`, built commit `c825b3d` (contains `ede29854`) | success: build, "Verify the built site before publishing it", Deploy (7 files uploaded, version `aabd47b2-89a5-4ee2-9215-d0572a9e53b7`), "Confirm the deployed page actually serves" | attempt 1: HTTP 200 on `https://field-laboratory.jeffunglesbee.workers.dev` |
+
+What this closes: the full mutation sweep, the runner's browser rows and the gate on the A5 tree. What it does not: whether a live brief shows the label on the deployed page (Part 6 item 1), and A5 on `jubilant-bassoon` or `field-tonight` (Part 6 item 4). The local gate in Part 5 ended at 22 of 23 rows because I stopped the sweep; the runner's gate on the same tree is 23 of 23.
