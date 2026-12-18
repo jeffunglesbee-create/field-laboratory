@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a7c2368` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `932a0dc` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50384842827 |
 | `40b2faa` | 2026-12-18 | [cc-session-2026-12-18-a3-stage2-lab-verifier.md](cc-session-2026-12-18-a3-stage2-lab-verifier.md) | feat: ask A3 stage 2, the lab side gets a daily executor for the relay's figure-window record, and the A3 CC-CMD says where stage 2 stands |
 | `8ce48ce` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
