@@ -115,6 +115,20 @@ Waiting: whether `field-tonight`'s copy has the hazard. Blocked by: the reposito
 
 ## 11. HEAD progression and what was verified where
 
-- `53d12eca` at build. The commit that lands this record, and the landing section (push time, verify run, guards run, trigger id), are added by a later docs commit.
+- `53d12eca` at build; `dc6e3d90` the fix, this record and the runs; `3b826749` one wording fix in this record (the no-launch pool width); the commit that adds section 12 follows them.
 - Verified here, locally: the fixture's constants (read), the digest identification (run), the unfixed library under the instrument (26 runs in the runs file), the fixed library under the same (8 runs), four mutants, the load comparison.
-- Verified on a runner: nothing yet. The verify run on the landing commit is item 4 above.
+- Verified on a runner: section 12 (verify run `50225311611`, guards run `50226054812`).
+
+## 12. Landing (added after the runs finished, 2026-12-18T05:19Z)
+
+| what | value |
+|---|---|
+| the fix commit | `dc6e3d90`, fast-forward from `53d12eca`, pushed 2026-12-18T04:31:36Z. The pre-commit hook passed without `--no-verify` (1 min 31 s); its `check:mutation-anchors` printed `checked 2702 of 2705 mutation anchors; 0 stale`. |
+| verify, on `dc6e3d90` | run `50225311611`, attempt 1: **success, 8 of 8 jobs**. Created 04:31:37Z; the first of its seven first-wave jobs started 04:59:51Z and the last at 05:04:40Z; the run ended 05:17:40Z. Its jobs were queued for 28 minutes while a `verify-full` run (`50225222999`, `workflow_dispatch` by the account `jeffunglesbee-create` at 04:30:56Z, head `53d12eca`; this session did not dispatch it in this window) had 19 jobs in progress. |
+| step 15 of the `verify` job | success (05:04:40Z to 05:06:30Z), the step that failed in run `50212179909`; its line for the self-test: `ok      [self-test] node scripts/mutation-lib.mjs --self-test  (exit 0; 0 launch(es); 27.0 s)` |
+| the self-test's tally | step 100 of that job, "The sharded mutation run's parts refuse what they must" (`npm run check:mutation-parts`), printed `85/85 checks passed` at 05:16:39Z. A `grep` for `80/81 checks passed` and `84/85 checks passed` over the job's log (723,182 bytes) printed nothing. `npm run check:tabs` prints its own `85/85 checks passed` in the same log at 05:07:07Z; it is another check, and a first reading of the log counted it as a second tally of this one until the heading above it was read. |
+| guards, on the fix | run `50225311607` on `dc6e3d90` was **cancelled** at 04:37:33Z by the concurrency rule of `guards.yml` (`cancel-in-progress: true`) when the docs commit `3b826749` (04:37:31Z) started run `50226054812`. That run, on a tree that holds the fix plus one outbox edit, completed **success** (04:37:32Z to 05:03:11Z). The guards of the fix are judged by `50226054812`; no guards run completed on `dc6e3d90` itself. |
+| `3b826749` | docs only: the pool width stated as the code reads it (section 1). The verify workflow's path filter did not start a verify run for it. |
+| the armed read | `trig_01HRNCSrXGgsYy5SaS8rutwV`, one shot, fires 2027-01-01T13:07:00Z, bound to this session; it reports N, K and H as item 5 of section 10 says. |
+
+Done condition (section 10): items 1 to 4 are met; item 5 waits for 2027-01-01.
