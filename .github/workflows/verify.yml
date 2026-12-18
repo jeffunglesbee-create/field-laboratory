@@ -270,8 +270,9 @@ jobs:
       - name: The served-page guard check can be made to fail (every break caught)
         run: node scripts/check-served-soccer-guard.mjs --self-test
 
-      # The comparison probe on a stand-in relay (3 scenarios, 25 assertions on the exit code, the printed lines and the artifact), then 12 breaks of
-      # the probe, each required to turn an assertion red (Rule 90). `if: always()` so a red step above does not hide this one.
+      # The comparison probe on a stand-in relay (10 scenarios, 65 assertions on the exit code, the printed lines and the artifact; seven of the ten run the span-cap
+      # oracle against the client as it is and against the same text with its cap removed), then 22 breaks of the probe, each required to turn an assertion red (Rule 90).
+      # `if: always()` so a red step above does not hide this one.
       - name: The comparison probe's verdicts are rehearsed on a stand-in relay, and the rehearsal can be made to fail (every break caught)
         if: always()
         run: CLIENT_SRC=.client-src/src/legacy/field.js RELAY_SRC=.relay-src/scripts/drama-backfill.mjs node scripts/rehearse-probe-client-soccer-reader.mjs --self-test

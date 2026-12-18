@@ -24,6 +24,13 @@
 // prints the span of every game read (quantiles, and every game over N by id and span) and exits 4 when more than 0.25% of the
 // finals measured are over N: N does not stand then, and no other N is chosen here. A smoke run prints the verdict and does not exit on it.
 //
+// THE CAP ITSELF (same section, item 4). The client refuses a game whose kept wallclocks span more than N hours (the reader returns no
+// states when it is handed the stored final, so the row stays NULL for the relay's runner). EXPECT_SPAN_CAP says what the client under
+// test is declared to do: "yes" (the client main carries the cap) or "no" (a client that does not). Every game read is then judged row by
+// row (spanCapOracle in scripts/client-soccer-reader-lib.mjs): it must be refused exactly when its rebuilt final differs from the stored one
+// or, with the cap expected, when its span is over N. A row that differs is named, and the run exits 5. With EXPECT_SPAN_CAP unset nothing is
+// judged and the output says NOT JUDGED; any other value is a typo and stops the run before it reads anything (no silent fallback).
+//
 // POPULATION (Rule 91: the coverage is printed, not implied). Every sport in the archive with a scored final
 // (drama_peak > 0, espn_event_id, home_score and away_score present) whose name the relay's own `classifySport` (sliced
 // from scripts/drama-backfill.mjs on relay main) calls 'soccer'. The sports in and out are printed with their counts.
@@ -35,15 +42,20 @@
 // which more than 5% of reads failed, or in which D1 returned fewer rows than the census counted, exits 2 and prints
 // INCOMPLETE.
 //
-// Env: RELAY_SHARED_SECRET (required), RELAY_BASE, CLIENT_SRC, RELAY_SRC, CLIENT_SHA, RELAY_SHA, PROBE_LIMIT, PROBE_STAMP.
+// Exit codes: 0 PASS; 1 FATAL (a source missing, a bad env value, an unexpected error); 2 INCOMPLETE; 3 the tally guard is absent or broken;
+// 4 N does not stand; 5 the span cap does not behave as EXPECT_SPAN_CAP says.
+//
+// Env: RELAY_SHARED_SECRET (required), RELAY_BASE, CLIENT_SRC, RELAY_SRC, CLIENT_SHA, RELAY_SHA, PROBE_LIMIT, PROBE_STAMP, EXPECT_SPAN_CAP (yes, no, or unset).
 
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
 import {
-  clientSummaryUrl, measureClient, summarize, spanSummary, urlMatches, readOutcome, loadRelayClassifier,
+  clientSummaryUrl, measureClient, summarize, spanSummary, spanCapOracle, urlMatches, readOutcome, loadRelayClassifier,
 } from './client-soccer-reader-lib.mjs';
 
 const RELAY = process.env.RELAY_BASE || 'https://field-relay-nba.jeffunglesbee.workers.dev';
 const SECRET = process.env.RELAY_SHARED_SECRET;
+const EXPECT_RAW = process.env.EXPECT_SPAN_CAP ?? '';
+const EXPECT_CAP = EXPECT_RAW === 'yes' ? true : EXPECT_RAW === 'no' ? false : null;
 const CLIENT_SRC = process.env.CLIENT_SRC || '.client-src/src/legacy/field.js';
 const RELAY_SRC = process.env.RELAY_SRC || '.relay-src/scripts/drama-backfill.mjs';
 const CLIENT_SHA = process.env.CLIENT_SHA || 'unknown';
@@ -101,6 +113,9 @@ const marks = (n) => Array(n).fill('?').join(',');
 const fmt = (o) => JSON.stringify(o);
 
 async function main() {
+  if (EXPECT_RAW !== '' && EXPECT_RAW !== 'yes' && EXPECT_RAW !== 'no') {
+    throw new Error(`EXPECT_SPAN_CAP is ${fmt(EXPECT_RAW)}; it is "yes", "no" or unset. There is no fallback: a typo here would turn the cap check into no check.`);
+  }
   for (const [what, path] of [['the client source', CLIENT_SRC], ['the relay backfill source', RELAY_SRC]]) {
     if (!existsSync(path)) throw new Error(`${what} is not at ${path}. There is no fallback: a probe that cannot read it has not measured it.`);
   }
@@ -222,6 +237,21 @@ async function main() {
   console.log(`  over ${span.N} h: ${span.over.length} of ${span.measured} (allowed ${span.allowed}): ${span.stands ? `N STANDS` : `N DOES NOT STAND`}`);
   for (const g of span.over) console.log(`    ${g.hours.toFixed(2)} h  ${g.id}  ${g.sport} ${g.date} event ${g.event}: keyEvents ${g.keyEvents}, states ${g.states}`);
 
+  // The cap, judged row by row (see the header). The coverage is printed beside the verdict (Rule 91): a read that failed says nothing about the
+  // client and is not judged, so the denominator is the rows given, not the games the archive holds.
+  const oracle = spanCapOracle(results, EXPECT_CAP);
+  console.log(`\nspan cap (EXPECT_SPAN_CAP=${EXPECT_RAW || 'unset'}):`);
+  if (!oracle.judged) {
+    console.log(`  NOT JUDGED: EXPECT_SPAN_CAP is unset, so no verdict is given on whether the client refuses the games over ${span.N} h (the span lines above are the measurement)`);
+  } else {
+    console.log(`  judged ${oracle.checked} of ${oracle.of} rows given${LIMIT ? ` (PROBE_LIMIT ${LIMIT})` : ''} (population ${M}; a read that failed is not judged); the client is expected ${oracle.expectCap ? 'to carry the cap' : 'not to carry the cap'}`);
+    console.log(`  refused although the tally agrees (only a cap does that): ${oracle.refusedForSpan}; over ${span.N} h with the tally agreeing: ${oracle.overNTallyAgrees}`);
+    console.log(`  rows where the client's refusal differs from the rule: ${oracle.differ.length}${oracle.differ.length ? ', named:' : ''}`);
+    for (const g of oracle.differ.slice(0, 40)) {
+      console.log(`    ${g.id}  ${g.sport} ${g.date} event ${g.event}: class ${g.agreement}, refused ${g.refused}, the rule says ${g.want}, span ${hrs(g.hours)} h`);
+    }
+  }
+
   let incomplete = false;
   if (!LIMIT && rows.length !== M) {
     incomplete = true;
@@ -238,7 +268,7 @@ async function main() {
     stamp: STAMP, relay: RELAY, limit: LIMIT || null, clientSha: CLIENT_SHA, relaySha: RELAY_SHA, clientBytes: clientSrc.length,
     classifierCanary: canary, population: { total: M, included: included.map((r) => ({ sport: r.sport, eligible: Number(r.eligible), total: Number(r.total) })),
       excluded: excluded.map((r) => ({ sport: r.sport, total: Number(r.total), scored: Number(r.scored) })) },
-    rowsFromD1: rows.length, summary: s, span,
+    rowsFromD1: rows.length, summary: s, span, expectSpanCap: EXPECT_RAW || null, spanCapOracle: oracle,
     rows: results.map((r) => (r.ok ? {
       id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, stored: r.stored, final: r.final, wouldWrite: r.wouldWrite, refused: r.refused,
       penaltyScored: r.penaltyScored, penaltyScoredUnflagged: r.penaltyScoredUnflagged,
@@ -255,6 +285,10 @@ async function main() {
     console.log(`FAIL: the client would still write a final that differs from the stored one for ${s.wouldWriteDisagree} of ${s.read} read games; the tally guard is absent or broken.`);
     process.exit(3);
   }
+  if (oracle.judged && oracle.differ.length > 0) {
+    console.log(`FAIL: for ${oracle.differ.length} of ${oracle.checked} games judged, the client's refusal is not what the rule says (EXPECT_SPAN_CAP=${EXPECT_RAW}); they are named above. The span cap is absent, broken or not what was declared.`);
+    process.exit(5);
+  }
   if (!span.stands) {
     console.log(`STOP: ${span.over.length} of ${span.measured} games span more than ${span.N} h, and ${span.allowed} are allowed (${span.tolerancePer10000} per 10,000). N does not stand; no other N is chosen here (the CC-CMD's rule).`);
     // A smoke run (PROBE_LIMIT) reads a handful of rows, so its allowed count is 0 and says nothing about N: it prints the verdict and does not exit on it,
@@ -263,7 +297,10 @@ async function main() {
     console.log(`SMOKE: checked ${s.rows} of ${M} (PROBE_LIMIT ${LIMIT}); ${span.over.length} of ${span.measured} span more than ${span.N} h; a smoke run prints the verdict and does not decide N.`);
     return;
   }
-  console.log(`PASS: checked ${s.rows} of ${M}; the client would write a differing final for 0 of ${s.read} read games (refused ${s.refused}); ${span.over.length} of ${span.measured} span more than ${span.N} h (allowed ${span.allowed}), N stands.`);
+  const capText = oracle.judged
+    ? `; span cap expected ${oracle.expectCap ? 'yes' : 'no'}: judged ${oracle.checked} of ${oracle.of}, 0 differ, ${oracle.refusedForSpan} refused for span of ${oracle.overNTallyAgrees} over ${span.N} h with the tally agreeing`
+    : '; span cap NOT JUDGED (EXPECT_SPAN_CAP unset)';
+  console.log(`PASS: checked ${s.rows} of ${M}; the client would write a differing final for 0 of ${s.read} read games (refused ${s.refused}); ${span.over.length} of ${span.measured} span more than ${span.N} h (allowed ${span.allowed}), N stands${capText}.`);
 }
 
 main().catch((e) => { console.error(`FATAL: ${e.stack || e.message}`); process.exit(1); });

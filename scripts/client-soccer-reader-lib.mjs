@@ -250,6 +250,39 @@ export function spanSummary(results, nHours = SPAN_N_HOURS, tolerancePer10000 = 
   };
 }
 
+/**
+ * The span cap, judged row by row against the rule the client is declared to apply (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-
+ * and-goal-tally-guard.md, "Rulings of 2026-12-17", 2b item 4: a game whose kept key events span more than N hours is refused as a tally that
+ * differs is, the reader returning no states when it is handed the stored final). A row is REFUSED when the reader built states on its own and
+ * built none with the stored final. It must be refused exactly when its rebuilt final differs from the stored one or, when the cap is expected,
+ * when its wallclocks span more than N hours. A client without the cap refuses only the first kind.
+ * @param {object[]} results  the probe's rows; only `ok` rows are judged (a read that failed says nothing about the client)
+ * @param {boolean|null|undefined} expectCap  true: the client carries the cap; false: it does not; anything else: not judged
+ * @returns {{judged:boolean, expectCap:(boolean|null), checked:number, of:number, refusedForSpan:number, overNTallyAgrees:number, differ:object[]}}
+ *   `checked` is the games judged and `of` the rows given (Rule 91). `refusedForSpan` is the games refused although their tally agrees (only a cap
+ *   can do that) and `overNTallyAgrees` the games whose tally agrees and whose span is over N: with the cap expected and nothing differing, equal.
+ */
+export function spanCapOracle(results, expectCap, nHours = SPAN_N_HOURS) {
+  const judgedRows = results.filter((r) => r.ok);
+  if (expectCap !== true && expectCap !== false) {
+    return { judged: false, expectCap: null, checked: 0, of: results.length, refusedForSpan: 0, overNTallyAgrees: 0, differ: [] };
+  }
+  const over = (r) => { const h = spanHours(r.wallclockFirst, r.wallclockLast); return h !== null && h > nHours; };
+  const want = (r) => (r.states ?? 0) > 0 && (r.agreement !== 'agree' || (expectCap && over(r)));
+  const differ = judgedRows
+    .filter((r) => Boolean(r.refused) !== want(r))
+    .map((r) => ({ id: r.id, sport: r.sport, date: r.date, event: r.event, agreement: r.agreement, refused: Boolean(r.refused), want: want(r), hours: spanHours(r.wallclockFirst, r.wallclockLast) }));
+  return {
+    judged: true,
+    expectCap,
+    checked: judgedRows.length,
+    of: results.length,
+    refusedForSpan: judgedRows.filter((r) => r.refused && r.agreement === 'agree').length,
+    overNTallyAgrees: judgedRows.filter((r) => r.agreement === 'agree' && (r.states ?? 0) > 0 && over(r)).length,
+    differ,
+  };
+}
+
 const WRITER_FROM = 'async function runDramaBackfillDiscovery';
 const WRITER_TO = '// ── Broadcast Narrative Index (BNI)';
 

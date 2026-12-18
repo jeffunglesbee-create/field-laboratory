@@ -117,6 +117,54 @@ const CASES = [
     event: '1015', summary: summary([card('H', 10), card('A', 50)]), stored: { home: 0, away: 0 },
     expect: { agreement: 'agree', final: { home: 0, away: 0 }, wouldWrite: true, refused: false },
   },
+  // ---- the span cap: field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md, "Rulings of 2026-12-17", 2b item 4.
+  // A game whose kept key events span MORE than N = 6 hours is refused as a tally that differs is: the reader built states on its own
+  // (the class says `agree` when the tally does) and builds none with the stored final. The cases are made from minutes, so the span is exact.
+  {
+    name: 'X1 key events exactly 6 hours apart (stored 1-1): read and not refused, N is the longest span allowed',
+    event: '1101', summary: summary([goal('H', 0), goal('A', 360)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: true, refused: false, wallclockFirst: at(0), wallclockLast: at(360) },
+  },
+  {
+    name: 'X2 key events 361 minutes apart (stored 1-1, the tally agrees): refused for span, nothing is built and the row stays NULL for the relay\'s runner',
+    event: '1102', summary: summary([goal('H', 0), goal('A', 361)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', final: { home: 1, away: 1 }, wouldWrite: false, refused: true },
+  },
+  {
+    name: 'X3 key events 22 hours apart (the UEFA Europa Conference League shape, event 757986, with a tally that agrees): refused for span',
+    event: '1103', summary: summary([goal('H', 0), goal('A', 1320)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', wouldWrite: false, refused: true },
+  },
+  {
+    name: 'X4 key events 60 days apart (the La Liga shape, event 401882849, with a tally that agrees): the reader on its own builds more than 17,000 states and the client, handed the stored final, builds none',
+    event: '1104', summary: summary([goal('H', 0), goal('A', 86400)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', wouldWrite: false, refused: true, statesAbove: 17000 },
+  },
+  {
+    name: 'X5 a wallclock that is not a date beside a 22 hour span: it is left out of the span and cannot switch the cap off, so the game is refused',
+    event: '1105', summary: summary([goal('H', 0), { ...card('A', 700), wallclock: 'not-a-date' }, goal('A', 1320)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', wouldWrite: false, refused: true, wallclockFirst: at(0), wallclockLast: at(1320) },
+  },
+  {
+    name: 'X6 one key event only: a span of nothing, read and written',
+    event: '1106', summary: summary([goal('H', 10)]), stored: { home: 1, away: 0 },
+    expect: { agreement: 'agree', wouldWrite: true, refused: false },
+  },
+  {
+    name: 'X7 key events listed latest first, 10 hours apart (the tally agrees): the span is the latest wallclock minus the earliest, not the last one listed minus the first, so it is refused',
+    event: '1107', summary: summary([goal('A', 600), goal('H', 0)]), stored: { home: 1, away: 1 },
+    expect: { agreement: 'agree', wouldWrite: false, refused: true },
+  },
+  {
+    name: 'X8 extra time and a shootout, 215 minutes from the first key event to the last (the tally agrees): well inside N, read and written',
+    event: '1108', summary: summary([goal('H', 5), goal('A', 100), goal('H', 215)]), stored: { home: 2, away: 1 },
+    expect: { agreement: 'agree', wouldWrite: true, refused: false },
+  },
+  {
+    name: 'X9 22 hours apart and a stored final the events do not rebuild (stored 2-1, rebuilt 1-1): refused, and the class is the tally\'s own, not the cap\'s',
+    event: '1109', summary: summary([goal('H', 0), goal('A', 1320)]), stored: { home: 2, away: 1 },
+    expect: { agreement: 'short', wouldWrite: false, refused: true },
+  },
 ];
 
 // ---- the client's WRITE path (_backfillOneDramaGame), evaluated with the reader it calls ----
@@ -185,6 +233,22 @@ const WRITE_CASES = [
   { name: 'W19 a non-MLB row that is not soccer and is 20 days old is not read either (the client has no classifier; the window covers its whole non-MLB branch)',
     game: row({ sport: 'WNBA', date: daysBefore(20), espn_event_id: '4001' }), summary: summary([goal('H', 10), goal('A', 50)]),
     expect: { posted: 0, requestedCount: 0, scorerCalls: 0 } },
+  // The span cap (2b item 4), through the write path: whether the client POSTs, not what a reader returns.
+  { name: 'W20 key events 22 hours apart with a tally that agrees (stored 1-1): read, refused for span, no POST, the scorer never ran',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), goal('A', 1320)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W21 key events exactly 6 hours apart (stored 1-1): written, N is the longest span allowed',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), goal('A', 360)]),
+    expect: { posted: 1, requestedCount: 1, scorerCalls: 1, sourceId: 'g1' } },
+  { name: 'W22 key events 361 minutes apart (stored 1-1): refused, one minute past N',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), goal('A', 361)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W23 key events 60 days apart (stored 1-1, the La Liga shape): refused, and the scorer is never handed a series of 17,000 states',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), goal('A', 86400)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  { name: 'W24 a wallclock that is not a date beside a 22 hour span: refused, the non-date cannot switch the cap off',
+    game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), { ...card('A', 700), wallclock: 'not-a-date' }, goal('A', 1320)]),
+    expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
 ];
 
 
@@ -333,6 +397,31 @@ async function runFixtures(lib, clientSrc) {
   const emptySpans = lib.spanSummary([]);
   check('spanSummary: no rows measure nothing (no quantile, nothing over, nothing allowed) and N stands trivially',
     emptySpans.measured === 0 && emptySpans.quantiles.p50 === null && emptySpans.quantiles.max === null && emptySpans.over.length === 0 && emptySpans.allowed === 0 && emptySpans.stands === true, JSON.stringify(emptySpans));
+
+  // The span cap, judged row by row (spanCapOracle). A row is REFUSED when the reader built states on its own and none with the stored final;
+  // it must be refused exactly when its tally differs or, with the cap expected, its wallclocks span more than N hours.
+  const oRow = (id, over = {}) => ({ ok: true, id, sport: 'EPL', date: '2026-06-15', event: id, agreement: 'agree', states: 30, refused: false, wallclockFirst: at(0), wallclockLast: at(100), ...over });
+  const oracleRows = [
+    oRow('inside'),                                                                    // agrees, 100 minutes, not refused
+    oRow('over', { wallclockLast: at(361), refused: true }),                           // agrees, one minute past N, refused for span
+    oRow('edge', { wallclockLast: at(360) }),                                          // agrees, exactly N, not refused
+    oRow('tally', { agreement: 'short', refused: true }),                              // the tally differs, refused by the tally
+    oRow('tally-and-over', { agreement: 'short', wallclockLast: at(1320), refused: true }), // both, refused (it is the tally's, not the cap's)
+    oRow('built-nothing', { agreement: 'no_states', states: 0 }),                      // the reader built nothing: nothing to refuse
+    { ok: false, id: 'unread', sport: 'EPL' },                                         // a read that failed says nothing about the client
+  ];
+  const withCap = lib.spanCapOracle(oracleRows, true);
+  check('spanCapOracle (cap expected): judges the 6 rows that were read of the 7 given, finds 0 differing, counts 1 refused for span and 1 over N with the tally agreeing',
+    withCap.judged === true && withCap.checked === 6 && withCap.of === 7 && withCap.differ.length === 0 && withCap.refusedForSpan === 1 && withCap.overNTallyAgrees === 1, JSON.stringify(withCap));
+  const withoutCap = lib.spanCapOracle(oracleRows, false);
+  check('spanCapOracle (cap not expected): the row refused for span is the one that differs, with the rule that it should not have been refused',
+    withoutCap.judged === true && withoutCap.differ.length === 1 && withoutCap.differ[0].id === 'over' && withoutCap.differ[0].refused === true && withoutCap.differ[0].want === false, JSON.stringify(withoutCap.differ));
+  const notRefused = lib.spanCapOracle(oracleRows.map((r) => (r.id === 'over' ? { ...r, refused: false } : r)), true);
+  check('spanCapOracle (cap expected): a game over N that the client did not refuse differs, with the rule that it should have been',
+    notRefused.differ.length === 1 && notRefused.differ[0].id === 'over' && notRefused.differ[0].refused === false && notRefused.differ[0].want === true && notRefused.differ[0].hours === 361 / 60, JSON.stringify(notRefused.differ));
+  const unset = lib.spanCapOracle(oracleRows, null);
+  check('spanCapOracle: with no expectation (null, undefined or a string) nothing is judged, and it says so with the rows it was given',
+    unset.judged === false && unset.checked === 0 && unset.of === 7 && lib.spanCapOracle(oracleRows, undefined).judged === false && lib.spanCapOracle(oracleRows, 'yes').judged === false, JSON.stringify(unset));
   return results.map((r) => ({ ...r }));
 }
 
@@ -373,6 +462,14 @@ const LIB_BREAKS = [
   ['B32 N is 8 hours', 'export const SPAN_N_HOURS = 6;', 'export const SPAN_N_HOURS = 8;', 'the declared N is not the one tested'],
   ['B33 a game with no span is kept among the spans', '.filter((x) => x.hours !== null);', ';', 'a game that carries no wallclock is counted as having a span'],
   ['B34 an unparseable wallclock is a span', 'if (!Number.isFinite(a) || !Number.isFinite(b)) return null;', '', 'a non-date gives NaN, not "no span"'],
+  ['B35 the cap is ignored when it is expected', '(expectCap && over(r))', '(false && over(r))', 'a game over N that the client refused is said to differ'],
+  ['B36 a span of exactly N is over N', 'return h !== null && h > nHours; };', 'return h !== null && h >= nHours; };', 'a 6 hour game is expected to be refused'],
+  ['B37 a read that failed is judged', 'const judgedRows = results.filter((r) => r.ok);', 'const judgedRows = results;', 'the denominator counts games that were never read'],
+  ['B38 a game that built nothing is expected to be refused', 'const want = (r) => (r.states ?? 0) > 0 && (', 'const want = (r) => (', 'a reader that found no states is expected to refuse'],
+  ['B39 a tally that differs is expected to be written', "(r.agreement !== 'agree' || (expectCap", '(false || (expectCap', 'the tally guard\'s refusals are said to differ'],
+  ['B40 no expectation is judged as "no cap"', 'if (expectCap !== true && expectCap !== false) {', 'if (false) {', 'a probe that was not told what to expect reports a verdict'],
+  ['B41 the games refused for span include the tally\'s', ".filter((r) => r.refused && r.agreement === 'agree').length", '.filter((r) => r.refused).length', 'a tally refusal is counted as the cap\'s'],
+  ['B42 the games over N include those the tally refuses', ".filter((r) => r.agreement === 'agree' && (r.states ?? 0) > 0 && over(r)).length", '.filter((r) => over(r)).length', 'the cap\'s expected count includes games it never had to refuse'],
 ];
 
 /** A break of the CLIENT'S text, applied to the real field.js text: proves the library measures the client's reader. */
@@ -394,6 +491,14 @@ const CLIENT_BREAKS = [
   ['C15 the window is gone', "  if (!isMLB && g.date < soccerBackfillCutoff()) return; // outside the 7-day window: not read, nothing written\n", '', 'a game of any age is read'],
   ['C16 the cutoff counts forward from now', 'Date.now() - SOCCER_BACKFILL_DAYS * 86400000', 'Date.now() + SOCCER_BACKFILL_DAYS * 86400000', 'every game is outside the window'],
   ['C17 the cutoff is a timestamp, not a day', 'SOCCER_BACKFILL_DAYS * 86400000).toISOString().slice(0, 10);', 'SOCCER_BACKFILL_DAYS * 86400000).toISOString();', 'a game dated on the cutoff day compares below the cutoff'],
+  ['C18 the span cap is gone', 'if (kept.length && Math.max(...kept) - Math.min(...kept) > SOCCER_MAX_SPAN_MS) return [];', '', 'a series built from key events weeks apart is written'],
+  ['C19 a span of exactly N is refused', 'Math.min(...kept) > SOCCER_MAX_SPAN_MS) return [];', 'Math.min(...kept) >= SOCCER_MAX_SPAN_MS) return [];', 'a game of exactly 6 hours is no longer written'],
+  ['C20 a wallclock that is not a date can switch the cap off', 'const kept = eventStates.map(s => s.t).filter(Number.isFinite);', 'const kept = eventStates.map(s => s.t);', 'one NaN makes the span NaN and the comparison false'],
+  ['C21 N is 60 hours', 'const SOCCER_MAX_SPAN_MS = 6 * 3600 * 1000;', 'const SOCCER_MAX_SPAN_MS = 60 * 3600 * 1000;', 'a 22 hour span is written'],
+  ['C22 N is 1 hour', 'const SOCCER_MAX_SPAN_MS = 6 * 3600 * 1000;', 'const SOCCER_MAX_SPAN_MS = 1 * 3600 * 1000;', 'a game of extra time and a shootout is refused'],
+  ['C23 the span is the last event listed minus the first, not the latest minus the earliest', 'Math.max(...kept) - Math.min(...kept)', 'kept[kept.length - 1] - kept[0]', 'events listed latest first give a negative span'],
+  ['C24 a span over N is detected and the states are returned anyway', 'Math.min(...kept) > SOCCER_MAX_SPAN_MS) return [];', 'Math.min(...kept) > SOCCER_MAX_SPAN_MS) return eventStates;', 'the cap is a warning, not a refusal'],
+  ['C25 the cap needs three kept events', 'if (kept.length && Math.max', 'if (kept.length > 2 && Math.max', 'a game of two events 22 hours apart is written'],
 ];
 
 function applyBreak(text, [name, anchor, replacement]) {

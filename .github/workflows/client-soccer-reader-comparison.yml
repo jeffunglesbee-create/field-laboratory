@@ -54,15 +54,19 @@ jobs:
         run: CLIENT_SRC=.client-src/src/legacy/field.js node scripts/check-client-soccer-reader.mjs --self-test
 
       # The comparison measures the client's SOURCE. A visitor runs the SERVED page, which is that source after the deploy's esbuild bundle and comment strip.
-      # This reads the served page for the five pieces of text that make the guard and the window, and judges it only when it serves the SW_VERSION this checkout's
+      # This reads the served page for the eight pieces of text that make the guard, the window and the span cap, and judges it only when it serves the SW_VERSION this checkout's
       # sw.js carries (a deploy that has not landed is NOT JUDGED, exit 2, not a pass). The deploy gate's own Confirm step asserts the SW_VERSION alone.
-      - name: The served page carries the tally guard and the 7-day window
+      - name: The served page carries the tally guard, the 7-day window and the span cap
         run: node scripts/check-served-soccer-guard.mjs --client .client-src 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
 
+      # EXPECT_SPAN_CAP is what the client's default branch is declared to carry: the span cap (field-relay-nba docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md,
+      # "Rulings of 2026-12-17", 2b item 2; jubilant-bassoon b97ef091). The probe judges every game it reads against that rule and exits 5 on a row that differs. A client that
+      # lost the cap turns this step red, and a typo in the value stops the probe before it reads anything.
       - name: Compare the client's reader with the stored finals
         env:
           RELAY_SHARED_SECRET: ${{ secrets.RELAY_SHARED_SECRET }}
           PROBE_LIMIT: ${{ inputs.limit }}
+          EXPECT_SPAN_CAP: 'yes'
         run: |
           export CLIENT_SHA="$(git -C .client-src rev-parse HEAD)"
           export RELAY_SHA="$(git -C .relay-src rev-parse HEAD)"
