@@ -1,0 +1,11 @@
+espn-scoreboard-leaders 2026-12-18T19:27:26.816Z
+read NBA and NHL scoreboards for 20261218, 20261217, 20261216 (ET): 48 events, 48 with leaders; 0 of 6 reads were not HTTP 200. NOT read: any other league, any other day, the summary endpoint, the Worker's own egress.
+
+NBA pre: 12 events, 12 with leaders, categories {"PPG":24,"RPG":24,"APG":24,"RAT":24}; example CHA: Brandon Miller 19.7 PPG (name=pointsPerGame, displayName=Points Per Game)
+NBA post: 16 events, 16 with leaders, categories {"Pts":32,"Reb":32,"Ast":32,"RAT":32}; example IND: Aaron Nesmith 22 Pts (name=points, displayName=Points)
+NHL in: 1 events, 1 with leaders, categories {"Goals":2,"Assists":2,"Points":2}; example OTT: Nikolas Matinpalo 1 Goals (name=goals, displayName=Goals)
+NHL pre: 7 events, 7 with leaders, categories {"Goals":14,"Assists":14,"Points":14}; example NYR: Alexis Lafreniere 14 Goals (name=goals, displayName=Goals)
+NHL post: 12 events, 12 with leaders, categories {"Goals":23,"Assists":23,"Points":23}; example BOS: Sean Kuraly 1 Goals (name=goals, displayName=Goals)
+
+negative control (hockey/no-such-league): HTTP 400, 0 events
+verdict: ok
