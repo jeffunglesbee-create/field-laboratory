@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `8d8823c` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50362739276 |
+| `5b56854` | 2026-12-18 | [cc-session-2026-12-18-a3-window-census-lab.md](cc-session-2026-12-18-a3-window-census-lab.md) | A3 stage 1: a read-only census of window words on box-score figures; 33 of 49 NHL "this season" goal figures are game goals |
+| `5b56854` | 2026-12-18 | [figure-window-census-20261218T1830Z.json](figure-window-census-20261218T1830Z.json) | A3 stage 1: a read-only census of window words on box-score figures; 33 of 49 NHL "this season" goal figures are game goals |
 | `f07f3b6` | 2026-12-18 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-18 [skip ci] |
 | `f07f3b6` | 2026-12-18 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-18 [skip ci] |
 | `f07f3b6` | 2026-12-18 | [sport-vocabulary-2026-12-18T17-36-44-101Z.json](sport-vocabulary-2026-12-18T17-36-44-101Z.json) | drift-sentinel: ok on 2026-12-18 [skip ci] |
