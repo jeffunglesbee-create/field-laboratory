@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `2837c6d` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50203854474 |
+| `bd4670e` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | feat: the client's sport allow-list is held by fixtures W25 to W32, W19 says what the guard does, and nine breaks declare their red sets |
+| `cb8b1a0` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `489329e` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50199577225 |
 | `f328868` | 2026-12-18 | [client-soccer-reader-comparison-20261218T012113Z.json](client-soccer-reader-comparison-20261218T012113Z.json) | probe: client soccer reader vs stored finals [skip ci] |
 | `f328868` | 2026-12-18 | [client-soccer-reader-comparison-20261218T012113Z.log](client-soccer-reader-comparison-20261218T012113Z.log) | probe: client soccer reader vs stored finals [skip ci] |
