@@ -12,6 +12,15 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `2b08e87` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50207106542 |
+| `a16a444` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-before-20261218/limit-3.json](drama-missing-sport-filter-before-20261218/limit-3.json) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-before-20261218/limit-40-sport-MLB.json](drama-missing-sport-filter-before-20261218/limit-40-sport-MLB.json) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-before-20261218/limit-40-sport-NoSuchLabel.json](drama-missing-sport-filter-before-20261218/limit-40-sport-NoSuchLabel.json) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-before-20261218/limit-40.json](drama-missing-sport-filter-before-20261218/limit-40.json) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-probe-20261218T020100Z.json](drama-missing-sport-filter-probe-20261218T020100Z.json) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `a16a444` | 2026-12-18 | [drama-missing-sport-filter-probe-20261218T020100Z.log](drama-missing-sport-filter-probe-20261218T020100Z.log) | feat: the relay's ?sport= filter has a live row-level probe, and its judge is held by 27 route breaks and by the route's own old answers |
+| `2e4baa0` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `2837c6d` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50203854474 |
 | `bd4670e` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | feat: the client's sport allow-list is held by fixtures W25 to W32, W19 says what the guard does, and nine breaks declare their red sets |
 | `cb8b1a0` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
