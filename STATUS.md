@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `b4288ad` — but that is not `main` HEAD
+**green** on `ede2985` — but that is not `main` HEAD
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `24531b9`
+`live-check` (post-deploy, against the deployed page): **running** on `c825b3d`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `24531b9` — newest deployable `b4288ad` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `c825b3d` — newest deployable `ede2985` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

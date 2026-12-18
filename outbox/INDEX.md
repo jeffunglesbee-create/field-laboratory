@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c825b3d` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50217682169 |
+| `ede2985` | 2026-12-18 | [cc-session-2026-12-18-brief-age-a5-lab.md](cc-session-2026-12-18-brief-age-a5-lab.md) | feat: a live brief older than the next cron tick says when it is from (A5) |
+| `8cb10f8` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `24531b9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50212179909 |
 | `37d4cce` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | outbox: the relay's ?sport= filter judged on live rows: 26 of 26, row level judged on 5 rows of 2 sports |
 | `37d4cce` | 2026-12-18 | [drama-missing-sport-filter-probe-20261218T030330Z.json](drama-missing-sport-filter-probe-20261218T030330Z.json) | outbox: the relay's ?sport= filter judged on live rows: 26 of 26, row level judged on 5 rows of 2 sports |
