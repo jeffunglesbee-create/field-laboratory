@@ -122,6 +122,13 @@ jobs:
           node scripts/claim-check.mjs --self-test
           node scripts/mutate-claim-check.mjs
 
+      # A3 of the finality CC-CMD, stage 1: the census that measures how often a stored brief puts a window word on a figure it does not belong to. Read-only; each real run is a
+      # new dated file in outbox/ (it will not overwrite one). Only its own logic runs here; the read of the relay is a run someone asks for.
+      - name: The figure-window census can be made to fail
+        run: |
+          node scripts/figure-window-census.mjs --self-test
+          node scripts/mutate-figure-window-census.mjs
+
       # Neither of these fails the build. STALE is a finding for a human —
       # rewriting a proof doc's numbers is a judgement about what the doc is
       # arguing, and that is a separate decision from detecting the drift.
