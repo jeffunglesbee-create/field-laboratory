@@ -106,3 +106,67 @@ Checked locally, before this commit:
 
 Not yet read: the `verify` run for this commit, and the comparison on the served page (it needs this commit on main and the
 workflow dispatched). Results are appended below when read.
+
+### Read after the push of `dfeb356c` (2026-12-18, 01:3xZ)
+
+- `verify` run 50199577225: success, all eight jobs (`client-soccer-reader` 01:15:29 to 01:17:57, `verify` 01:15:35 to 01:30:51); `guards` run
+  50199577330: success. The runner's `client-soccer-reader` job read the client at `dd11b46f` (the cap in, the routing not yet pushed) and
+  printed 77/77 fixtures, 66 of 66 breaks caught, 19/19 and 12 of 12 for the served-page check, 65/65 and 22 of 22 for the rehearsal.
+- The served-page comparison, run 50200154942 (dispatched 01:19:37Z, job `compare` success 01:20:01 to 01:25:33): the served page carried
+  `SW_VERSION 2026-12-17a` and 8 of 8 guard tokens, each exactly once (the three cap tokens included). Printed verdict:
+  `PASS: checked 2432 of 2432; the client would write a differing final for 0 of 2432 read games (refused 2); 2 of 2432 span more than 6 h
+  (allowed 6), N stands; span cap expected yes: judged 2432 of 2432, 0 differ, 2 refused for span of 2 over 6 h with the tally agreeing.`
+  The two are UEFA Europa Conference League 2025-10-24 event 757986 (22.10 h, 273 states) and La Liga 2026-12-09 event 401882849
+  (1448.54 h, 17,397 states). The workflow committed `outbox/client-soccer-reader-comparison-20261218T012113Z.json` and `.log`
+  (`f328868b`). The population is 2432 against 2409 at the earlier measurement; N stands on both.
+- Not read here: the behaviour of the served code, `sw.js` as served, and any page other than the root document (the probe's own
+  "not read" line, unchanged).
+
+## Part 3: the client's sport allow-list (L3b, for the routing commit of jubilant-bassoon, `SW_VERSION 2026-12-17b`)
+
+The owner's 2b ruling (item 3, D-1 of jubilant-bassoon `docs/CC-CMD-2026-07-02-drama-backfill-client.md`) has the client ask the relay for
+the sports it can rebuild and refuse a row of any other. The routing text: `runDramaBackfillDiscovery` requests
+`/archive/drama-missing?limit=20&sport=<DRAMA_BACKFILL_SPORTS, URL-encoded>`, and `_backfillOneDramaGame` begins with a guard that records
+`archive:drama-backfill-unknown-sport` and returns for a sport that is not one of the 20 labels (MLB and the relay's 19 soccer labels).
+
+**Found first, before any change here.** `check-client-soccer-reader.mjs --self-test` on the routing text, in the working tree of
+jubilant-bassoon before it was pushed, printed 76/77. W19 failed: `the client reported 1 error(s): {"fn":"archive:drama-backfill-unknown-sport",
+"message":"sport \"WNBA\" has no reconstructor here"}`. W19's premise, "the client has no classifier; the window covers its whole non-MLB
+branch", was true of the client without the guard. With it the same row is refused by name: still no read and no POST, and now one
+named error. W19 was rewritten to say that; it was not loosened to accept either behaviour.
+
+**Declared before the first run** (from reading the guard and the fixtures; the break table in the file carries the same sets):
+
+| client text | fixtures that must be red | the rest |
+|---|---|---|
+| without the routing (`dd11b46f`) | W19, W26, W27, W28, W29, W30, W31, W32 (8) | green, 96/104 |
+| with the routing | none | green, 104/104 |
+
+| break | what it does | red set declared |
+|---|---|---|
+| C26 | the guard is gone | W19, W26 to W32 (8) |
+| C27 | the guard is inverted | every W fixture (51) |
+| C28 | the labels are compared case-folded | W27 |
+| C29 | the guard records the error and carries on | W26 to W32 (7); not W19, whose stale row the window drops after the error |
+| C30 | the guard refuses without recording the error | W19, W26 to W32 (8) |
+| C31 | EFL Cup is missing from the list | W25.14 |
+| C32 | NBA is on the list | W29 |
+| C33 | MLB is missing from the list | W18, W25.01 |
+| C34 | the guard runs after the window | W19 |
+
+**Observed.** On `dd11b46f` (`git show origin/main:src/legacy/field.js` of jubilant-bassoon): 96/104, red on exactly the eight declared. On the
+routing text: 104/104. `--self-test`: `75 of 75 breaks caught (75 applied)`; the nine declared red sets held (8, 51, 1, 7, 8, 1, 1, 2 and 1
+fixtures). The harness now reports a break as caught only when the fixtures that turned red are exactly the ones it declared; the 66
+older breaks keep the rule they had (at least one fixture red).
+
+**What changed in the file** (`scripts/check-client-soccer-reader.mjs`, nothing else): `ALLOWED_SPORTS` (the fixtures' own list of the 20 labels,
+not read from the client) and `UNKNOWN_SPORT`; W19 rewritten; W25.01 to W25.20 (each allowed label reaches its reconstructor and is
+written, with no error); W26 to W32 (no sport, `epl`, `wnba`, an NBA row, an NHL row, the golf row with the id `golf_401850982`, an empty
+sport: each handed a summary that would be written, so a missing guard shows as a POST); the judge reads `expect.errors` and
+`expect.errorText` (no errors unless a fixture names them, as before); C26 to C34 with a declared fifth element; `redSetProblem`.
+
+**Not covered by these fixtures.** The discovery request's URL: the fixtures call `_backfillOneDramaGame`, not
+`runDramaBackfillDiscovery`. The client's smoke assertion DRAMA-BACKFILL-003 pins that text and DRAMA-BACKFILL-006 pins the list and the
+guard's place (12 of 12 mutants of the two turned exactly their declared assertion red; jubilant-bassoon `smoke.js`, 1371 passed, 0 failed).
+That the client's list equals MLB plus the relay's `SOCCER_LEAGUE_LABELS` is not checked by a script yet: DRAMA-BACKFILL-006 holds the
+client to the 20 labels typed in `smoke.js`, and the labels were compared with the relay's table by command when the list was written.

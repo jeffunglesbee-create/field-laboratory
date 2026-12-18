@@ -4,6 +4,8 @@
 // jubilant-bassoon src/legacy/field.js), then breaks the library and the client's text and requires every break to turn
 // the fixtures red (Rule 90: an assertion is not trusted until it has failed on purpose). Each break asserts its anchor
 // occurs exactly once and was applied before it may count; a break that changed nothing is a failure of this script.
+// A break that carries a fifth element DECLARES the fixtures that must turn red under it, and is caught only when exactly those
+// do (C26 to C34, the client's sport allow-list: fixtures W19 and W25 to W32).
 //
 // The summaries are SYNTHETIC, built to the shape the client's reader destructures (header.competitions[0].competitors[]
 // .homeAway/team.id, keyEvents[].scoringPlay/team.id/wallclock/period.number/clock.displayValue). They test logic; they
@@ -174,6 +176,14 @@ const NOW = '2099-01-10T12:00:00Z';
 const daysBefore = (n) => new Date(Date.parse(NOW.slice(0, 10) + 'T00:00:00Z') - n * 86400000).toISOString().slice(0, 10);
 const row = (over = {}) => ({ id: 'g1', sport: 'EPL', date: daysBefore(2), home: 'Home FC', away: 'Away FC', home_score: 1, away_score: 1, espn_event_id: '2001', ...over });
 
+// The sports the client's backfill rebuilds (2b item 3): MLB and the 19 soccer labels of the relay's SOCCER_LEAGUE_LABELS, in the client's order.
+// This list is the fixtures' OWN. It is not read from the client, so a label the client drops or adds turns a fixture red; the client's own
+// smoke assertion DRAMA-BACKFILL-006 holds its constant to the same 20 labels. The error the client records for any other sport:
+const ALLOWED_SPORTS = ['MLB', 'FIFA World Cup', 'EPL', 'MLS', 'UEFA Champions League', 'UEFA Europa League', 'UEFA Europa Conference League',
+  'UEFA Champions League Qualifying', 'UEFA Europa League Qualifying', 'UEFA Europa Conference League Qualifying', 'EFL Championship',
+  'EFL League One', 'EFL League Two', 'EFL Cup', 'EFL Trophy', 'FA Cup', 'La Liga', 'Serie A', 'Bundesliga', 'Ligue 1'];
+const UNKNOWN_SPORT = 'archive:drama-backfill-unknown-sport';
+
 /** Each case: a row as /archive/drama-missing lists it, the summary ESPN would answer, and what the client may do with them. */
 const WRITE_CASES = [
   { name: 'W1 a rebuilt final that agrees is written: one POST to /archive/drama carrying the row id, the scorer ran once',
@@ -230,9 +240,9 @@ const WRITE_CASES = [
   { name: 'W18 an MLB row 30 days old is still written: the window does not touch MLB, and the soccer reader is not asked',
     game: row({ sport: 'MLB', date: daysBefore(30), espn_event_id: '3001' }), summary: summary([]),
     expect: { posted: 1, requestedCount: 0, mlbCalls: 1, scorerCalls: 1, arcSport: 'mlb' } },
-  { name: 'W19 a non-MLB row that is not soccer and is 20 days old is not read either (the client has no classifier; the window covers its whole non-MLB branch)',
+  { name: 'W19 a row of a sport the client cannot rebuild (WNBA, 20 days old) is refused by name: no read, no POST, and one error names the sport',
     game: row({ sport: 'WNBA', date: daysBefore(20), espn_event_id: '4001' }), summary: summary([goal('H', 10), goal('A', 50)]),
-    expect: { posted: 0, requestedCount: 0, scorerCalls: 0 } },
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "WNBA" has no reconstructor here' } },
   // The span cap (2b item 4), through the write path: whether the client POSTs, not what a reader returns.
   { name: 'W20 key events 22 hours apart with a tally that agrees (stored 1-1): read, refused for span, no POST, the scorer never ran',
     game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), goal('A', 1320)]),
@@ -249,6 +259,38 @@ const WRITE_CASES = [
   { name: 'W24 a wallclock that is not a date beside a 22 hour span: refused, the non-date cannot switch the cap off',
     game: row({ home_score: 1, away_score: 1 }), summary: summary([goal('H', 0), { ...card('A', 700), wallclock: 'not-a-date' }, goal('A', 1320)]),
     expect: { posted: 0, requestedCount: 1, scorerCalls: 0 } },
+  // The sport allow-list (2b item 3; D-1 of jubilant-bassoon docs/CC-CMD-2026-07-02-drama-backfill-client.md): a row of a sport the client cannot rebuild is
+  // refused by name before any request. Before it, NBA rows (9 per page load), NHL rows (3) and a golf row (1) went to the soccer summary path and
+  // answered 404 or 400. Every refusal below hands the client a summary that WOULD be written (stored 1-1, one goal each), so a guard that is gone,
+  // inverted, case-folded or not returning shows as a POST or a read.
+  ...ALLOWED_SPORTS.map((label, i) => ({
+    name: `W25.${String(i + 1).padStart(2, '0')} ${label}: an allowed label reaches its reconstructor and is written, with no error`,
+    game: row({ sport: label, espn_event_id: label === 'MLB' ? '3001' : '2001' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: label === 'MLB'
+      ? { posted: 1, requestedCount: 0, mlbCalls: 1, scorerCalls: 1, sourceId: 'g1', arcSport: 'mlb' }
+      : { posted: 1, requestedCount: 1, mlbCalls: 0, scorerCalls: 1, sourceId: 'g1', arcSport: 'soccer' },
+  })),
+  { name: 'W26 a row with no sport at all is refused by name, and the error says undefined',
+    game: (() => { const r = row({ espn_event_id: '4002' }); delete r.sport; return r; })(), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport undefined has no reconstructor here' } },
+  { name: 'W27 epl is not EPL: the labels are exact, a lower-case label is refused',
+    game: row({ sport: 'epl' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "epl" has no reconstructor here' } },
+  { name: 'W28 wnba (the archive holds 23 rows under that lower-case label) is refused',
+    game: row({ sport: 'wnba', espn_event_id: '4003' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "wnba" has no reconstructor here' } },
+  { name: 'W29 an NBA row from the last two days is refused before any request: the soccer summary path is never asked for it',
+    game: row({ sport: 'NBA', espn_event_id: '401800001' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "NBA" has no reconstructor here' } },
+  { name: 'W30 an NHL row from the last two days is refused before any request',
+    game: row({ sport: 'NHL', espn_event_id: '401800002' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "NHL" has no reconstructor here' } },
+  { name: 'W31 a golf row whose event id is not a number (golf_401850982, the 400 of the 2026-12-04 addendum) is refused before any request',
+    game: row({ sport: 'golf', espn_event_id: 'golf_401850982' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "golf" has no reconstructor here' } },
+  { name: 'W32 an empty sport is refused by name',
+    game: row({ sport: '', espn_event_id: '4004' }), summary: summary([goal('H', 10), goal('A', 50)]),
+    expect: { posted: 0, requestedCount: 0, scorerCalls: 0, mlbCalls: 0, errors: [UNKNOWN_SPORT], errorText: 'sport "" has no reconstructor here' } },
 ];
 
 
@@ -307,7 +349,12 @@ async function runFixtures(lib, clientSrc) {
     if (e.sourceId !== undefined && got.post?.body.source_id !== e.sourceId) reasons.push(`source_id ${JSON.stringify(got.post?.body.source_id)}, want ${JSON.stringify(e.sourceId)}`);
     if (e.peak !== undefined && got.post?.body.drama_peak !== e.peak) reasons.push(`drama_peak ${JSON.stringify(got.post?.body.drama_peak)}, want ${e.peak}`);
     if (e.arcSport !== undefined && arc?.sport !== e.arcSport) reasons.push(`arc sport ${JSON.stringify(arc?.sport)}, want ${JSON.stringify(e.arcSport)}`);
-    if (got.errors.length) reasons.push(`the client reported ${got.errors.length} error(s): ${JSON.stringify(got.errors[0])}`);
+    // Errors: none unless the fixture names them. A fixture that names them (the sport allow-list) must see exactly those, in order,
+    // and the first one's text when `errorText` is given.
+    const wantErrors = e.errors || [];
+    const gotErrors = got.errors.map((x) => x.fn);
+    if (JSON.stringify(gotErrors) !== JSON.stringify(wantErrors)) reasons.push(`the client reported ${JSON.stringify(gotErrors)}, want ${JSON.stringify(wantErrors)}${got.errors.length ? ` (first: ${JSON.stringify(got.errors[0])})` : ''}`);
+    else if (e.errorText !== undefined && got.errors[0].message !== e.errorText) reasons.push(`the error says ${JSON.stringify(got.errors[0].message)}, want ${JSON.stringify(e.errorText)}`);
     if (got.post && !/\/archive\/drama$/.test(got.post.url)) reasons.push(`POST went to ${got.post.url}`);
     check(c.name, reasons.length === 0, reasons.join('; '));
   }
@@ -499,7 +546,40 @@ const CLIENT_BREAKS = [
   ['C23 the span is the last event listed minus the first, not the latest minus the earliest', 'Math.max(...kept) - Math.min(...kept)', 'kept[kept.length - 1] - kept[0]', 'events listed latest first give a negative span'],
   ['C24 a span over N is detected and the states are returned anyway', 'Math.min(...kept) > SOCCER_MAX_SPAN_MS) return [];', 'Math.min(...kept) > SOCCER_MAX_SPAN_MS) return eventStates;', 'the cap is a warning, not a refusal'],
   ['C25 the cap needs three kept events', 'if (kept.length && Math.max', 'if (kept.length > 2 && Math.max', 'a game of two events 22 hours apart is written'],
+  // The sport allow-list. A fifth element DECLARES the red set: the fixtures that must turn red under this break, and no others (written before
+  // the break was first run, from reading the guard and the fixtures; a break whose red set differs is not caught, it is wrong or the fixtures are).
+  // 'every write fixture' is every W fixture: the guard is the first statement of the writer, so all of them reach it.
+  ['C26 the guard is gone', "  if (!DRAMA_BACKFILL_SPORTS.includes(g.sport)) {\n    captureFieldError('archive:drama-backfill-unknown-sport', new Error(`sport ${JSON.stringify(g.sport)} has no reconstructor here`), false);\n    return;\n  }\n", '',
+    'a row of any sport is read through the soccer path and no error is recorded', ['W19', 'W26', 'W27', 'W28', 'W29', 'W30', 'W31', 'W32']],
+  ['C27 the guard is inverted', 'if (!DRAMA_BACKFILL_SPORTS.includes(g.sport)) {', 'if (DRAMA_BACKFILL_SPORTS.includes(g.sport)) {',
+    'every allowed sport is refused and every other sport is read', 'every write fixture'],
+  ['C28 the labels are compared case-folded', '!DRAMA_BACKFILL_SPORTS.includes(g.sport)', '!DRAMA_BACKFILL_SPORTS.map((s) => s.toLowerCase()).includes(String(g.sport).toLowerCase())',
+    'epl passes as EPL', ['W27']],
+  ['C29 the guard records the error and carries on', "has no reconstructor here`), false);\n    return;\n  }\n", "has no reconstructor here`), false);\n  }\n",
+    'a refused row is read and written anyway', ['W26', 'W27', 'W28', 'W29', 'W30', 'W31', 'W32']],
+  ['C30 the guard refuses without recording the error', "    captureFieldError('archive:drama-backfill-unknown-sport', new Error(`sport ${JSON.stringify(g.sport)} has no reconstructor here`), false);\n", '',
+    'a row is refused and nothing says why', ['W19', 'W26', 'W27', 'W28', 'W29', 'W30', 'W31', 'W32']],
+  ['C31 EFL Cup is missing from the list', "  'EFL League Two',\n  'EFL Cup',\n", "  'EFL League Two',\n",
+    'every EFL Cup row is refused', ['W25.14']],
+  ['C32 NBA is on the list', "const DRAMA_BACKFILL_SPORTS = [\n  'MLB',\n", "const DRAMA_BACKFILL_SPORTS = [\n  'MLB',\n  'NBA',\n",
+    'an NBA row is sent to the soccer summary path', ['W29']],
+  ['C33 MLB is missing from the list', "const DRAMA_BACKFILL_SPORTS = [\n  'MLB',\n", 'const DRAMA_BACKFILL_SPORTS = [\n',
+    'every MLB row is refused', ['W18', 'W25.01']],
+  ['C34 the guard runs after the window',
+    "  if (!DRAMA_BACKFILL_SPORTS.includes(g.sport)) {\n    captureFieldError('archive:drama-backfill-unknown-sport', new Error(`sport ${JSON.stringify(g.sport)} has no reconstructor here`), false);\n    return;\n  }\n  const sp = (g.sport || '').toLowerCase();\n  const isMLB = sp.includes('mlb') || sp.includes('baseball');\n  if (!isMLB && g.date < soccerBackfillCutoff()) return; // outside the 7-day window: not read, nothing written\n",
+    "  const sp = (g.sport || '').toLowerCase();\n  const isMLB = sp.includes('mlb') || sp.includes('baseball');\n  if (!isMLB && g.date < soccerBackfillCutoff()) return; // outside the 7-day window: not read, nothing written\n  if (!DRAMA_BACKFILL_SPORTS.includes(g.sport)) {\n    captureFieldError('archive:drama-backfill-unknown-sport', new Error(`sport ${JSON.stringify(g.sport)} has no reconstructor here`), false);\n    return;\n  }\n",
+    'a stale row of an unknown sport is dropped by the window, in silence', ['W19']],
 ];
+
+const idOf = (name) => name.split(' ')[0];
+/** The fixtures that turned red under a break, against the set the break declared. '' when they are the same. */
+function redSetProblem(declared, red, all) {
+  const want = declared === 'every write fixture' ? all.map((r) => idOf(r.name)).filter((id) => /^W\d/.test(id)) : declared;
+  const got = red.map((r) => idOf(r.name));
+  const missing = want.filter((id) => !got.includes(id));
+  const extra = got.filter((id) => !want.includes(id));
+  return missing.length || extra.length ? `missing ${JSON.stringify(missing)}, extra ${JSON.stringify(extra)}` : '';
+}
 
 function applyBreak(text, [name, anchor, replacement]) {
   const n = text.split(anchor).length - 1;
@@ -546,8 +626,11 @@ async function main() {
       applied++;
       const rs = await runFixtures(lib, mutated);
       const red = rs.filter((r) => !r.ok);
-      console.log(`${red.length ? 'CAUGHT    ' : 'NOT CAUGHT'} ${brk[0]}\n           (${brk[3]})${red.length ? `\n           <- FAIL ${red[0].name}` : ''}`);
-      if (red.length) caught++;
+      // A break that declares its red set is caught only when exactly those fixtures turned red.
+      const problem = brk[4] ? redSetProblem(brk[4], red, rs) : '';
+      const ok = red.length > 0 && !problem;
+      console.log(`${ok ? 'CAUGHT    ' : 'NOT CAUGHT'} ${brk[0]}\n           (${brk[3]})${red.length ? `\n           <- FAIL ${red[0].name}` : ''}${brk[4] ? `\n           declared red set ${problem ? `DIFFERS: ${problem}` : `held (${red.length} fixture(s))`}` : ''}`);
+      if (ok) caught++;
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });
