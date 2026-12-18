@@ -100,6 +100,8 @@ The mutation baseline it wrote (`3f431012`): scope `full`, 124 distinct expectat
 
 Coverage, stated where it is read: the full gate was measured on the proof commit `3489cb0e`, not on the landing commit; they differ only in `outbox/` and `docs/`, which the gate's rows read as inputs but the three code files are the same bytes.
 This record states no `Score:` line: the run's log line lives on the proof branch, and the weekly `verify-full` of 2026-12-21 06:00 UTC writes the first gate record for `main` after this change.
-The landing commit's own `verify` result is appended in the next commit, which touches `outbox/` and `docs/` only.
+Landing commit: `f82f2884` on `main` (rebased onto `32a4862f`, the automatic cost-table refresh from the proof's `verify-full` run; the three code files are the same blobs as the proof branch's, read after the rebase).
+`verify` 50241170955 success (8 jobs success) and `guards` 50241170797 success on `f82f2884`.
+The proof branch was removed with `delete-branches.yml` run 50242873607 (success); `git ls-remote --heads origin` no longer lists `proof-brief-type-pgo`.
 
 Not done here: the corpus `data/brief-recency-corpus.json` is not recaptured (CC-CMD item 4), so its 36 damaged `pre_game` rows keep their old label by design.
