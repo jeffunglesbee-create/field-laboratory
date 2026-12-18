@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `24531b9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50212179909 |
+| `37d4cce` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | outbox: the relay's ?sport= filter judged on live rows: 26 of 26, row level judged on 5 rows of 2 sports |
+| `37d4cce` | 2026-12-18 | [drama-missing-sport-filter-probe-20261218T030330Z.json](drama-missing-sport-filter-probe-20261218T030330Z.json) | outbox: the relay's ?sport= filter judged on live rows: 26 of 26, row level judged on 5 rows of 2 sports |
+| `37d4cce` | 2026-12-18 | [drama-missing-sport-filter-probe-20261218T030330Z.log](drama-missing-sport-filter-probe-20261218T030330Z.log) | outbox: the relay's ?sport= filter judged on live rows: 26 of 26, row level judged on 5 rows of 2 sports |
 | `1131661` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50212179909 |
 | `b4288ad` | 2026-12-18 | [cc-session-2026-12-18-lab-client-reader-span.md](cc-session-2026-12-18-lab-client-reader-span.md) | feat: the client's drama-backfill list is held to the relay's tables (L3b-2) |
 | `79a74c3` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
