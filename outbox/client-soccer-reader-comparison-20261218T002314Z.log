@@ -1,0 +1,80 @@
+=== client soccer reader vs stored finals 20261218T002314Z ===
+relay https://field-relay-nba.jeffunglesbee.workers.dev
+client 135b967d0e8bbfb086df1f14fc802eaf801dc4f9 (.client-src/src/legacy/field.js, 2370328 bytes); relay classifier from relay fc3a5c96da8c8474568eaa84613ea0f4ceac5068 (.relay-src/scripts/drama-backfill.mjs)
+classifier canary: {"Serie A":"soccer","MLB":"mlb","NBA":"other","FIFA World Cup":"soccer"}
+URL the client builds for event 1: https://field-relay-nba.jeffunglesbee.workers.dev/espn-summary/sports/soccer/fifa.world/summary?event=1
+
+sports in the archive: 32; the relay calls 19 of them soccer; 17 have scored finals (the population), 2 do not
+included (sport: eligible of total rows):
+  Bundesliga: 117 of 117
+  EFL Championship: 12 of 252
+  EFL Cup: 3 of 85
+  EFL League One: 219 of 219
+  EFL League Two: 226 of 227
+  EPL: 176 of 176
+  FIFA World Cup: 103 of 103
+  La Liga: 168 of 174
+  Ligue 1: 128 of 128
+  MLS: 330 of 754
+  Serie A: 10 of 150
+  UEFA Champions League: 297 of 297
+  UEFA Champions League Qualifying: 11 of 11
+  UEFA Europa Conference League: 243 of 261
+  UEFA Europa Conference League Qualifying: 48 of 48
+  UEFA Europa League: 297 of 297
+  UEFA Europa League Qualifying: 24 of 24
+excluded soccer (no scored final, so a stored 0 or no id; rows in the archive):
+  EFL Trophy: 109 rows, 0 scored
+  FA Cup: 60 rows, 0 scored
+population: 2412 scored soccer finals in 17 sports
+rows read from D1: 2412 (the census counted 2412)
+
+=== RESULT ===
+checked 2412 of 2412 scored soccer finals; read 2409, read failed 3
+class (what the client's reader builds on its own, against the stored final): {"agree":2409}
+  of the 0 whose rebuilt final differs, 0 carry a scoring play with no wallclock (the client's `.filter(e => e.wallclock)` drops it)
+the client, as _backfillOneDramaGame calls it (stored final handed to the reader): refused 0 of 2409 read games, would write 2409; of those writes, 0 differ from the stored final
+converted penalties (type "Penalty - Scored"): 463 games carry one; 0 of those events have no scoringPlay flag and are missed by the client
+  HTTP 404 or 410 (the client reads nothing): 0
+by sport:
+  UEFA Champions League: read 295, {"agree":295}
+  UEFA Europa League: read 297, {"agree":297}
+  UEFA Europa Conference League: read 243, {"agree":243}
+  EPL: read 176, {"agree":176}
+  Ligue 1: read 128, {"agree":128}
+  MLS: read 330, {"agree":330}
+  La Liga: read 168, {"agree":168}
+  FIFA World Cup: read 103, {"agree":103}
+  EFL League One: read 219, {"agree":219}
+  EFL League Two: read 225, {"agree":225}
+  UEFA Champions League Qualifying: read 11, {"agree":11}
+  UEFA Europa Conference League Qualifying: read 48, {"agree":48}
+  UEFA Europa League Qualifying: read 24, {"agree":24}
+  Bundesliga: read 117, {"agree":117}
+  EFL Championship: read 12, {"agree":12}
+  Serie A: read 10, {"agree":10}
+  EFL Cup: read 3, {"agree":3}
+
+0 rows the tally guard turned away, first 40:
+
+0 rows the client would still WRITE a different final for (must be 0), first 40:
+
+states the client builds per game: {"<=30":1176,"31-60":1224,"61-100":7,"101-1000":1,">1000":1}
+2 games build more than 100 states; their key-event wallclocks, first to last:
+  La Liga 2026-12-09 event 401882849: 17397 states, keyEvents 36, wallclocks 2026-10-10T12:02:23Z to 2026-12-09T20:34:58Z
+  UEFA Europa Conference League 2025-10-24 event 757986: 273 states, keyEvents 19, wallclocks 2025-10-23T16:45:54Z to 2025-10-24T14:51:44Z
+
+3 reads failed, first 20:
+  UEFA Champions League event 401862580: HTTP 403 X-RELAY-Error espn-summary-403 colo LAX
+  EFL League Two event 401881350: HTTP 403 X-RELAY-Error espn-summary-403 colo LAX
+  UEFA Champions League event 401915407: HTTP 403 X-RELAY-Error espn-summary-403 colo LAX
+
+span of the key-event wallclocks the client keeps (N = 6 h; N stands if at most 6 of 2409 are over, 25 per 10,000):
+  checked 2409 of 2412 scored soccer finals: 2409 carry a span, 0 carry no wallclock
+  quantiles (hours): p50 1.89, p90 2.00, p99 2.67, p99.9 3.81, max 1448.54
+  over 6 h: 2 of 2409 (allowed 6): N STANDS
+    1448.54 h  La Liga_2026-12-09_e401882849  La Liga 2026-12-09 event 401882849: keyEvents 36, states 17397
+    22.10 h  UEFA Europa Conference League_2025-10-24_e757986  UEFA Europa Conference League 2025-10-24 event 757986: keyEvents 19, states 273
+
+wrote outbox/client-soccer-reader-comparison-20261218T002314Z.json
+PASS: checked 2412 of 2412; the client would write a differing final for 0 of 2409 read games (refused 0); 2 of 2409 span more than 6 h (allowed 6), N stands.
