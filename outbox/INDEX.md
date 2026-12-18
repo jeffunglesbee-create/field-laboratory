@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `09f33a9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50241170955 |
+| `f82f288` | 2026-12-18 | [cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md](cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md) | feat: the brief registry models pre_game_overwritten, unphased, with three mutations |
+| `0a92bef` | 2026-12-18 | [cc-session-2026-12-18-brief-age-a5-lab.md](cc-session-2026-12-18-brief-age-a5-lab.md) | docs: A5 runner results: verify, the full verify-full sweep and the lab deploy are green |
+| `39bc21d` | 2026-12-18 | [cc-session-2026-12-18-mutation-lib-flake-fix.md](cc-session-2026-12-18-mutation-lib-flake-fix.md) | docs: the mutation-lib flake fix landed: verify 50225311611 green, guards judged on the next commit, the 14-day read armed |
+| `debd81a` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `06f55f9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50225311611 |
 | `e8f299d` | 2026-12-18 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 53d12ec [skip ci] |
 | `3b82674` | 2026-12-18 | [cc-session-2026-12-18-mutation-lib-flake-fix.md](cc-session-2026-12-18-mutation-lib-flake-fix.md) | docs: the flake record states the no-launch pool width as read from the code, not as a measured four |
