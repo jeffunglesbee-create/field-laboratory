@@ -1,17 +1,10 @@
 {
- "capturedAt": "2026-12-17T16:46:28.436Z",
+ "capturedAt": "2026-12-18T15:27:48.890Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 58,
+   "declaredTotal": 62,
    "events": [
-    {
-     "title": "Crewe Alexandra vs. Salford City",
-     "home": "Crewe Alexandra",
-     "away": "Salford City",
-     "streamStart": "2026-12-17T19:20:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Cambridge United vs. Stevenage",
      "home": "Cambridge United",
@@ -128,6 +121,13 @@
      "title": "Stoke City vs. Wrexham",
      "home": "Stoke City",
      "away": "Wrexham",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "West Ham United vs. Norwich City",
+     "home": "West Ham United",
+     "away": "Norwich City",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     }
@@ -606,7 +606,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
+      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
      ]
     }
    ]
@@ -710,7 +712,9 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
+      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
      ]
     }
    ]
@@ -718,17 +722,6 @@
   "wst_l2": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 17,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "Crewe Alexandra",
-     "away": "Salford City",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 19,
@@ -819,7 +812,8 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Cristiano Ronaldo on alert as Manchester United look to raid Al Nassr for defender Mohamed Simakan"
+      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
+      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
      ]
     }
    ]
@@ -917,186 +911,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-17T13:00:00Z",
-     "stop": "2026-12-17T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T15:00:00Z",
-     "stop": "2026-12-17T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T17:00:00Z",
-     "stop": "2026-12-17T19:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T19:00:00Z",
-     "stop": "2026-12-17T20:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T20:00:00Z",
-     "stop": "2026-12-17T22:00:00Z",
-     "title": "Carabao Cup: Fleetwood Town vs Everton",
-     "desc": "From Highbury Stadium in Lancashire, England.",
-     "competition": "Carabao Cup",
-     "home": "Fleetwood Town",
-     "away": "Everton"
-    },
-    {
-     "start": "2026-12-17T22:00:00Z",
-     "stop": "2026-12-17T23:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T23:00:00Z",
-     "stop": "2026-12-18T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T00:00:00Z",
-     "stop": "2026-12-18T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T01:00:00Z",
-     "stop": "2026-12-18T02:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T02:00:00Z",
-     "stop": "2026-12-18T03:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T03:00:00Z",
-     "stop": "2026-12-18T05:30:00Z",
-     "title": "MASL Soccer: Utica City FC at Empire Strykers",
-     "desc": "From Toyota Arena in Ontario, Calif.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T05:30:00Z",
-     "stop": "2026-12-18T06:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T06:30:00Z",
-     "stop": "2026-12-18T07:00:00Z",
-     "title": "Inside Serie A",
-     "desc": "Preview of this weekend's Italian league soccer matches.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T07:00:00Z",
-     "stop": "2026-12-18T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T08:00:00Z",
-     "stop": "2026-12-18T09:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T09:00:00Z",
-     "stop": "2026-12-18T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T10:00:00Z",
-     "stop": "2026-12-18T11:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T11:00:00Z",
-     "stop": "2026-12-18T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T12:00:00Z",
-     "stop": "2026-12-18T12:30:00Z",
-     "title": "UEFA Women's Champions League -- Knockout Play-Offs Draw",
-     "desc": "The draw for the UEFA Women's Champions League's 2026-2027 knockout play-offs.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T12:30:00Z",
-     "stop": "2026-12-18T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-18T12:30:00Z",
      "stop": "2026-12-18T15:00:00Z",
@@ -1501,6 +1315,204 @@
      "competition": "Barclays WSL",
      "home": "Charlton Athletic",
      "away": "Arsenal"
+    },
+    {
+     "start": "2026-12-20T12:00:00Z",
+     "stop": "2026-12-20T14:00:00Z",
+     "title": "Barclays WSL: Charlton Athletic vs Arsenal",
+     "desc": "From The Valley in London.",
+     "competition": "Barclays WSL",
+     "home": "Charlton Athletic",
+     "away": "Arsenal"
+    },
+    {
+     "start": "2026-12-20T14:00:00Z",
+     "stop": "2026-12-20T14:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T14:30:00Z",
+     "stop": "2026-12-20T16:30:00Z",
+     "title": "Barclays WSL: Manchester United vs Tottenham Hotspur",
+     "desc": "From Progress with Unity Stadium in Leigh, England, United Kingdom.",
+     "competition": "Barclays WSL",
+     "home": "Manchester United",
+     "away": "Tottenham Hotspur"
+    },
+    {
+     "start": "2026-12-20T16:30:00Z",
+     "stop": "2026-12-20T17:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T17:00:00Z",
+     "stop": "2026-12-20T19:00:00Z",
+     "title": "Serie A: Genoa vs Udinese",
+     "desc": "From Luigi Ferraris Stadium in Genoa, Liguria, Italy.",
+     "competition": "Serie A",
+     "home": "Genoa",
+     "away": "Udinese"
+    },
+    {
+     "start": "2026-12-20T19:00:00Z",
+     "stop": "2026-12-20T19:45:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T19:45:00Z",
+     "stop": "2026-12-20T22:00:00Z",
+     "title": "Serie A: Atalanta vs Napoli",
+     "desc": "From New Balance Arena in Bergamo, Bergamo, Italy.",
+     "competition": "Serie A",
+     "home": "Atalanta",
+     "away": "Napoli"
+    },
+    {
+     "start": "2026-12-20T22:00:00Z",
+     "stop": "2026-12-20T23:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T23:00:00Z",
+     "stop": "2026-12-21T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T00:00:00Z",
+     "stop": "2026-12-21T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T01:00:00Z",
+     "stop": "2026-12-21T02:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T02:00:00Z",
+     "stop": "2026-12-21T03:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T03:00:00Z",
+     "stop": "2026-12-21T04:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T04:00:00Z",
+     "stop": "2026-12-21T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T05:00:00Z",
+     "stop": "2026-12-21T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T06:00:00Z",
+     "stop": "2026-12-21T07:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T07:00:00Z",
+     "stop": "2026-12-21T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T08:00:00Z",
+     "stop": "2026-12-21T09:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T09:00:00Z",
+     "stop": "2026-12-21T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T10:00:00Z",
+     "stop": "2026-12-21T11:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T11:00:00Z",
+     "stop": "2026-12-21T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T12:00:00Z",
+     "stop": "2026-12-21T13:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1508,8 +1520,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-17T15:00:00.000Z",
-     "stop": "2026-12-17T17:00:00.000Z",
+     "start": "2026-12-18T15:00:00.000Z",
+     "stop": "2026-12-18T17:30:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1518,18 +1530,18 @@
      "away": null
     },
     {
-     "start": "2026-12-17T17:00:00.000Z",
-     "stop": "2026-12-17T19:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-18T17:30:00.000Z",
+     "stop": "2026-12-18T19:30:00.000Z",
+     "title": "Italian Serie A Soccer",
+     "episode": "Frosinone vs. Lazio",
+     "desc": "From Stadio Benito Stirpe in Frosinone, Lazio, Italy.",
+     "competition": "Italian Serie A Soccer",
+     "home": "Frosinone",
+     "away": "Lazio"
     },
     {
-     "start": "2026-12-17T19:00:00.000Z",
-     "stop": "2026-12-17T20:00:00.000Z",
+     "start": "2026-12-18T19:30:00.000Z",
+     "stop": "2026-12-18T19:45:00.000Z",
      "title": "CBS Sports Golazo Matchday",
      "episode": "CBS Sports Golazo Matchday",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
@@ -1538,28 +1550,18 @@
      "away": null
     },
     {
-     "start": "2026-12-17T20:00:00.000Z",
-     "stop": "2026-12-17T22:00:00.000Z",
-     "title": "EFL Cup",
-     "episode": "Fleetwood Town vs. Everton",
-     "desc": "Quarterfinal.",
-     "competition": "EFL Cup",
-     "home": "Fleetwood Town",
-     "away": "Everton"
+     "start": "2026-12-18T19:45:00.000Z",
+     "stop": "2026-12-18T22:00:00.000Z",
+     "title": "Italian Serie A Soccer",
+     "episode": "Lecce vs. Internazionale",
+     "desc": "From Via del Mare Stadium in Lecce, Apulia, Italy.",
+     "competition": "Italian Serie A Soccer",
+     "home": "Lecce",
+     "away": "Internazionale"
     },
     {
-     "start": "2026-12-17T22:00:00.000Z",
-     "stop": "2026-12-17T23:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-17T23:00:00.000Z",
-     "stop": "2026-12-18T00:00:00.000Z",
+     "start": "2026-12-18T22:00:00.000Z",
+     "stop": "2026-12-18T23:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1568,8 +1570,8 @@
      "away": null
     },
     {
-     "start": "2026-12-18T00:00:00.000Z",
-     "stop": "2026-12-18T01:00:00.000Z",
+     "start": "2026-12-18T23:00:00.000Z",
+     "stop": "2026-12-19T00:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1578,18 +1580,8 @@
      "away": null
     },
     {
-     "start": "2026-12-18T01:00:00.000Z",
-     "stop": "2026-12-18T02:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "EFL Carabao Cup - Liverpool vs. AFC Bournemouth",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "EFL Carabao Cup - Liverpool",
-     "away": "AFC Bournemouth"
-    },
-    {
-     "start": "2026-12-18T02:00:00.000Z",
-     "stop": "2026-12-18T03:00:00.000Z",
+     "start": "2026-12-19T00:00:00.000Z",
+     "stop": "2026-12-19T00:30:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1598,18 +1590,28 @@
      "away": null
     },
     {
-     "start": "2026-12-18T03:00:00.000Z",
-     "stop": "2026-12-18T05:30:00.000Z",
+     "start": "2026-12-19T00:30:00.000Z",
+     "stop": "2026-12-19T03:00:00.000Z",
      "title": "MASL Soccer",
-     "episode": "Utica City FC at Empire Strykers",
-     "desc": "From Toyota Arena in Ontario, Calif.",
+     "episode": "St. Louis Ambush at Milwaukee Wave",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-18T05:30:00.000Z",
-     "stop": "2026-12-18T06:30:00.000Z",
+     "start": "2026-12-19T03:00:00.000Z",
+     "stop": "2026-12-19T04:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-19T04:00:00.000Z",
+     "stop": "2026-12-19T05:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
