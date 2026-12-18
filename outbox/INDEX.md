@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `28a5099` | 2026-12-18 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-18 [skip ci] |
+| `28a5099` | 2026-12-18 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-18 [skip ci] |
+| `28a5099` | 2026-12-18 | [sport-vocabulary-2026-12-18T06-52-33-418Z.json](sport-vocabulary-2026-12-18T06-52-33-418Z.json) | drift-sentinel: ok on 2026-12-18 [skip ci] |
+| `43b4f89` | 2026-12-18 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `f21e363` | 2026-12-18 | [cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md](cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md) | docs: the landing commit's verify and guards are green, the proof branch is removed |
 | `09f33a9` | 2026-12-18 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50241170955 |
 | `f82f288` | 2026-12-18 | [cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md](cc-session-2026-12-18-brief-type-pre-game-overwritten-lab.md) | feat: the brief registry models pre_game_overwritten, unphased, with three mutations |
 | `0a92bef` | 2026-12-18 | [cc-session-2026-12-18-brief-age-a5-lab.md](cc-session-2026-12-18-brief-age-a5-lab.md) | docs: A5 runner results: verify, the full verify-full sweep and the lab deploy are green |
