@@ -243,6 +243,12 @@ jobs:
   # runner-only) and breaks the probe, so its verdicts (the exit codes, the smoke path, the denominator printed beside every
   # PASS) are held by something this repository keeps; it reads the relay's classifier text, checked out below at .relay-src.
   # The comparison itself runs only on request, in client-soccer-reader-comparison.yml. Needs node, nothing else.
+  # scripts/probe-drama-missing-sport-filter.mjs is the row-level proof of the relay's GET /archive/drama-missing?sport= filter (field-relay-nba
+  # docs/CC-CMD-2026-12-11-soccer-classifier-and-goal-tally-guard.md, the rulings of 2026-12-17, item 2b). Its live run reads the deployed route and is not a
+  # step here: what it sees depends on what D1 holds that minute, so a verify that ran it would go red or amber on data and not on code. What this job
+  # holds is the judge: its self-test (a stand-in route with a list of breaks, each required to turn exactly the cases its declared set names red) and its
+  # control (the recorded answers of the route as it was before the filter, which the judge must turn red). It reads the client's list through
+  # scripts/client-drama-sports-lib.mjs, the strict reader of DRAMA_BACKFILL_SPORTS.
   client-soccer-reader:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -276,6 +282,18 @@ jobs:
       - name: The comparison probe's verdicts are rehearsed on a stand-in relay, and the rehearsal can be made to fail (every break caught)
         if: always()
         run: CLIENT_SRC=.client-src/src/legacy/field.js RELAY_SRC=.relay-src/scripts/drama-backfill.mjs node scripts/rehearse-probe-client-soccer-reader.mjs --self-test
+
+      # The row-level proof of the relay's ?sport= filter (see the header above). The judge runs against a stand-in route and against each of its breaks (a route that
+      # ignores sport, matches without case, drops or invents a row, caps before it filters, and so on); a break that turns the wrong cases red, or none, fails the step.
+      - name: The sport-filter probe's judge can be made to fail (every route break held to its declared red set)
+        if: always()
+        run: node scripts/probe-drama-missing-sport-filter.mjs --self-test
+
+      # The control reads what the route answered before it had a filter (three recorded reads of one body, one with sport=NoSuchLabel and one with sport=MLB) and requires
+      # the judge to turn the sport= cases red on real recorded data, not only on the stand-in.
+      - name: The sport-filter probe's judge turns the route as it was before the filter red (recorded answers)
+        if: always()
+        run: node scripts/probe-drama-missing-sport-filter.mjs --control outbox/drama-missing-sport-filter-before-20261218
 
   verify:
     runs-on: ubuntu-latest

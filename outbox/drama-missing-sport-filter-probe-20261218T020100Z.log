@@ -1,0 +1,29 @@
+DRAMA-MISSING-SPORT-A: GET /archive/drama-missing?sport= read live and judged row by row
+base https://field-relay-nba.jeffunglesbee.workers.dev, read 2026-12-18T02:01:00.462Z; the client's list: 20 labels
+requests: 2 unfiltered reads (before and after), 9 refusals, 10 fixed labels, 0 labels taken from the unfiltered rows
+PASS (shape) P0  no sport, the first read
+PASS (shape) P1  no sport, the last read
+PASS (shape) R1  sport= (empty)
+PASS (shape) R2  sport=a,,b (an empty element)
+PASS (shape) R3  a label with a leading space
+PASS (shape) R4  a label with a trailing space
+PASS (shape) R5  sport given twice
+PASS (shape) R6  sport given twice, the second empty
+PASS (shape) R7  41 labels
+PASS (shape) R8  a label of 65 characters
+PASS (shape) R9  a trailing comma (an empty last element)
+PASS (shape) A1  sport=NoSuchLabel (no row has it)
+PASS (shape) A2  sport=MLB
+PASS (shape) A3  sport=EFL Cup
+PASS (shape) A4  sport=EFL Cup,EFL League Two
+PASS (shape) A5  sport=UEFA Europa Conference League
+PASS (shape) A6  sport=efl cup (labels are exact: lower case is another label)
+PASS (shape) A7  sport=EFL (a prefix of real labels is not a label)
+PASS (shape) A8  40 labels of 7 characters (the limit itself is allowed)
+PASS (shape) A9  one label of 64 characters (the limit itself is allowed)
+PASS (shape) A10 the client's request: limit=20 and the labels of DRAMA_BACKFILL_SPORTS
+row level: NOT JUDGED: the unfiltered list is empty, so a route that ignored sport would return the same (no) rows
+cap: not in play: the list is below the cap
+checked 21 of 21 cases: 21 PASS, 0 FAIL, 0 NOT JUDGED
+not covered: a label other than the ones named above; the order of rows tied on date; the 503 answer of a failed D1 read; a NULL-final count above 20 unless --d1-counts is given; a request the client does not make
+verdict: PARTIAL: nothing failed and the row level was NOT JUDGED; this is not a pass

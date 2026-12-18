@@ -170,3 +170,70 @@ sport: each handed a summary that would be written, so a missing guard shows as 
 guard's place (12 of 12 mutants of the two turned exactly their declared assertion red; jubilant-bassoon `smoke.js`, 1371 passed, 0 failed).
 That the client's list equals MLB plus the relay's `SOCCER_LEAGUE_LABELS` is not checked by a script yet: DRAMA-BACKFILL-006 holds the
 client to the 20 labels typed in `smoke.js`, and the labels were compared with the relay's table by command when the list was written.
+
+## Part 4: the row-level proof of the relay's `?sport=` filter (`scripts/probe-drama-missing-sport-filter.mjs`)
+
+The relay's filter (field-relay-nba `88ef266`, deployed by Deploy RELAY Worker run `50195268335`) has a done condition in its CC-CMD that
+needs a committed artifact showing `sport=<label>` returns only that label's rows. Reading rows needs at least one final with no
+`drama_peak`; the route and D1 each held none at 01:27Z and again at 02:01Z on 2026-12-18. So the instrument is built here and proved able to
+fail, what it can judge today is recorded, and the re-read is armed.
+
+**Added.**
+1. `scripts/client-drama-sports-lib.mjs` (45 lines): a strict reader of the client's `DRAMA_BACKFILL_SPORTS`. One single-quoted label per line,
+   blank lines and whole-line `//` comments skipped, the declaration found exactly once, the closing line `];`, no `eval`. Anything else is
+   VOID and names the line. On jubilant-bassoon `ca75405e` it reads 20 labels (the declaration is on line 35813).
+2. `scripts/probe-drama-missing-sport-filter.mjs` (649 lines): a collector (curl, GET only, no credential), a pure judge, a stand-in route that
+   carries one bug at a time, `--control` and `--self-test`.
+3. `outbox/drama-missing-sport-filter-before-20261218/`: four recordings of the route as it was before the filter, read 2026-12-18T00:22:58Z.
+   Three are one body (4282 bytes, 20 rows of 3 sports) answered to `limit=40`, to `limit=40&sport=NoSuchLabel` and to `limit=40&sport=MLB`; the
+   fourth is `limit=3`.
+4. Two steps in `verify.yml`, job `client-soccer-reader`: the probe's self-test and its control.
+5. `outbox/drama-missing-sport-filter-probe-20261218T020100Z.json` and `.log`: the one live run (below).
+
+**What is judged**, per request at `limit=20`. P0 and P1: no `sport`, read before and after the cases. R1 to R9: a malformed `sport` (empty, an
+empty element, a space at either end, given twice, 41 labels, 65 characters, a trailing comma), each required to answer 400 with the route's own
+wording. A1 to A10: a well-formed `sport` (no row has it, MLB, EFL Cup, two labels, `efl cup`, the prefix `EFL`, 40 labels, 64 characters, and the
+client's exact request), each required to answer 200 with only the asked labels' rows. D1 to D5: labels taken from the unfiltered rows themselves.
+With the unfiltered list non-empty and the same before and after, each rows case is compared with it as sets (exact below the cap; at the cap every
+matching row newer than the window's oldest date must be present), and `--d1-counts` adds the check that the filter is applied before the cap.
+With the list empty or changed the row level is NOT JUDGED and the exit is 2. The reason is the one behind the whole file: on an empty list a
+route that ignored `sport` answers what a correct one does. A first live proof of mine, at 01:27Z, said PASS on every row-level case without having
+compared a row; this probe cannot say that.
+
+**Declared before the first run** (the file's table): 27 rows, each with the cases it must turn red and its exit code, and a row counts as caught
+only when the cases that turned red are exactly the declared ones and the exit is the declared one. Twenty-three rows break the route: `sport` ignored;
+every row listed after the labels are validated; a label matched without case, or as a substring in any case; an empty `sport` meaning all; a padded
+label trimmed; the first of two `sport`s used; no limit of 40 labels; a 65-character label accepted; a trailing comma dropped; an extra field; a
+missing field; a dropped row; the newest row dropped; an invented row; a duplicated row; rows as strings; `ok` missing; ascending order; the cap
+applied before the filter (with `--d1-counts`); no cap; a window that moves while a route that ignores `sport` is asked; and, with no row waiting,
+a route that ignores `sport`. Four rows declare a limit and must end exit 2 with nothing red: the cap applied before the filter when no
+`--d1-counts` is given (not caught, and the run says so); a window that moves between reads (not a failure, not judged); no row waiting; and no row
+waiting with a route that validates and then lists everything (cannot be told from a correct route, the declared limit).
+
+**Observed, including what I got wrong.** The first run of the self-test passed 43 of 48. Five claims were wrong and each cause was found before
+any number was changed. Three were counts I had typed from an early version of my reasoning (14 and 12 where the run counts 15 and 15; 2 where
+the run finds 3, namely A3, A4 and A10; 28 requests where there are 26). Two were declared red sets: `okMissing` (declared 17 cases, true 12:
+with no usable first read there are no D cases) and `ascending` (declared A10, D1, D2, P0, P1; true A10, P0, P1: the D labels come from the first
+row listed, which under ascending order is the oldest, so D1 and D2 ask for a label that row has and pass). Both breaks are still caught and no
+check was loosened. The table carries a comment saying so, and its tally line says "two sets were corrected after the first run". Four claims
+(a labelled transport failure, an unreadable last read, non-object rows, a cap that was not exercised) and three breaks (an invented row, rows as
+strings, the newest row dropped) were added after.
+
+| run | result |
+|---|---|
+| `--self-test` | 55/55, 27 breaks each at its declared red set, exit 0, 2.3 s, no temporary directory left behind |
+| `--control outbox/drama-missing-sport-filter-before-20261218` | exit 0: the judge turns the old route red on 2 of 2 cases (A1 and A2: "20 row(s) of a sport that was not asked for": UEFA Europa Conference League, EFL League Two, EFL Cup) |
+| live, 2026-12-18T02:01:00Z, client list of `ca75405e` (20 labels) | exit 2. `checked 21 of 21 cases: 21 PASS, 0 FAIL, 0 NOT JUDGED` (shape). R1 to R9 all answered 400 with the route's wording; A1 to A10 and the client's own request all answered 200 `{ok:true,games:[]}`. `row level: NOT JUDGED: the unfiltered list is empty`. `verdict: PARTIAL: nothing failed and the row level was NOT JUDGED; this is not a pass` |
+
+**Unblock criteria (Rule 74).** Waiting: the row-level half of item 1's done condition. Blocked by: no NULL final exists (0 at 01:27Z and 02:01Z),
+and they exist only between a finalization sweep and the next drama-backfill run. Unblocked when: the unfiltered route lists at least one row.
+Verify: `node scripts/probe-drama-missing-sport-filter.mjs --client-src <jubilant-bassoon src/legacy/field.js> --d1-counts <{label: count}
+from SELECT sport, COUNT(*) FROM regular_season_games WHERE drama_peak IS NULL AND home_score IS NOT NULL GROUP BY sport> --out <dir>` prints
+`row level: JUDGED` and exits 0 (exit 1 names the failing case; exit 2 says why nothing was judged). Automated: scheduled task
+`trig_01PruCbNQwSehomQjmhdQcsH` (`37 4,23 * * *` UTC, first firing 2026-12-18T04:37Z) reads D1's NULL finals per label, runs the probe when there is
+one, and on exit 0 commits the two artifacts here and a result paragraph in the relay CC-CMD, then deletes itself; after 2026-12-26 it reports and
+disables itself. The owner's read-only "3b" daily read is a separate task and stays read-only.
+
+**Not covered** (the probe prints the same line): a label other than the ones named; the order of rows tied on date; the 503 of a failed D1 read;
+a NULL-final count above 20 without `--d1-counts`; a request the client does not make. The live run is not a verify step: what it sees depends on
+what D1 holds that minute, so a verify that ran it would go red or amber on data and not on code.
