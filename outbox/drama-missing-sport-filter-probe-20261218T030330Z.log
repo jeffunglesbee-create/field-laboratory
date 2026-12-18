@@ -1,0 +1,34 @@
+DRAMA-MISSING-SPORT-A: GET /archive/drama-missing?sport= read live and judged row by row
+base https://field-relay-nba.jeffunglesbee.workers.dev, read 2026-12-18T03:03:30.095Z; the client's list: 20 labels
+requests: 2 unfiltered reads (before and after), 9 refusals, 10 fixed labels, 5 labels taken from the unfiltered rows
+PASS (shape) P0  no sport, the first read
+PASS (shape) P1  no sport, the last read
+PASS (shape) R1  sport= (empty)
+PASS (shape) R2  sport=a,,b (an empty element)
+PASS (shape) R3  a label with a leading space
+PASS (shape) R4  a label with a trailing space
+PASS (shape) R5  sport given twice
+PASS (shape) R6  sport given twice, the second empty
+PASS (shape) R7  41 labels
+PASS (shape) R8  a label of 65 characters
+PASS (shape) R9  a trailing comma (an empty last element)
+PASS (rows)  A1  sport=NoSuchLabel (no row has it)
+PASS (rows)  A2  sport=MLB
+PASS (rows)  A3  sport=EFL Cup
+PASS (rows)  A4  sport=EFL Cup,EFL League Two
+PASS (rows)  A5  sport=UEFA Europa Conference League
+PASS (rows)  A6  sport=efl cup (labels are exact: lower case is another label)
+PASS (rows)  A7  sport=EFL (a prefix of real labels is not a label)
+PASS (rows)  A8  40 labels of 7 characters (the limit itself is allowed)
+PASS (rows)  A9  one label of 64 characters (the limit itself is allowed)
+PASS (rows)  A10 the client's request: limit=20 and the labels of DRAMA_BACKFILL_SPORTS
+PASS (rows)  D1  sport=NHL (the sport of the first unfiltered row)
+PASS (rows)  D2  sport=NHL,NoSuchLabel
+PASS (rows)  D3  sport=NBA (the next sport in the unfiltered list)
+PASS (rows)  D4  sport=nhl (the first sport with its letter case swapped)
+PASS (rows)  D5  sport=NH (the first sport without its last character)
+row level: JUDGED on 5 unfiltered row(s) of 2 sport(s), below the cap of 20; 15 labelled case(s) compared as sets, 15 of them discriminate (the unfiltered list holds a row of another sport that a route ignoring sport would have returned)
+cap: not in play: the list is below the cap
+checked 26 of 26 cases: 26 PASS, 0 FAIL, 0 NOT JUDGED
+not covered: a label other than the ones named above; the order of rows tied on date; the 503 answer of a failed D1 read; a NULL-final count above 20 unless --d1-counts is given; a request the client does not make
+verdict: PASS: every case held and the row level was judged

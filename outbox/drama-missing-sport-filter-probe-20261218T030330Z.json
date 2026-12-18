@@ -1,0 +1,417 @@
+{
+ "name": "scripts/probe-drama-missing-sport-filter.mjs",
+ "base": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "startedAt": "2026-12-18T03:03:30.095Z",
+ "endedAt": "2026-12-18T03:03:36.799Z",
+ "exit": 0,
+ "rowLevel": {
+  "judged": true,
+  "rows": 5,
+  "sports": 2,
+  "atCap": false,
+  "discriminating": 15,
+  "rowsCases": 15
+ },
+ "capProperty": "not in play: the list is below the cap",
+ "counts": {
+  "total": 26,
+  "pass": 26,
+  "fail": 0,
+  "notJudged": 0
+ },
+ "clientLabels": [
+  "MLB",
+  "FIFA World Cup",
+  "EPL",
+  "MLS",
+  "UEFA Champions League",
+  "UEFA Europa League",
+  "UEFA Europa Conference League",
+  "UEFA Champions League Qualifying",
+  "UEFA Europa League Qualifying",
+  "UEFA Europa Conference League Qualifying",
+  "EFL Championship",
+  "EFL League One",
+  "EFL League Two",
+  "EFL Cup",
+  "EFL Trophy",
+  "FA Cup",
+  "La Liga",
+  "Serie A",
+  "Bundesliga",
+  "Ligue 1"
+ ],
+ "d1Counts": null,
+ "cases": [
+  {
+   "id": "P0",
+   "name": "no sport, the first read",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "P1",
+   "name": "no sport, the last read",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R1",
+   "name": "sport= (empty)",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R2",
+   "name": "sport=a,,b (an empty element)",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R3",
+   "name": "a label with a leading space",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R4",
+   "name": "a label with a trailing space",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R5",
+   "name": "sport given twice",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R6",
+   "name": "sport given twice, the second empty",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R7",
+   "name": "41 labels",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R8",
+   "name": "a label of 65 characters",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "R9",
+   "name": "a trailing comma (an empty last element)",
+   "verdict": "PASS",
+   "level": "shape",
+   "problems": []
+  },
+  {
+   "id": "A1",
+   "name": "sport=NoSuchLabel (no row has it)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A2",
+   "name": "sport=MLB",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A3",
+   "name": "sport=EFL Cup",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A4",
+   "name": "sport=EFL Cup,EFL League Two",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A5",
+   "name": "sport=UEFA Europa Conference League",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A6",
+   "name": "sport=efl cup (labels are exact: lower case is another label)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A7",
+   "name": "sport=EFL (a prefix of real labels is not a label)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A8",
+   "name": "40 labels of 7 characters (the limit itself is allowed)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A9",
+   "name": "one label of 64 characters (the limit itself is allowed)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "A10",
+   "name": "the client's request: limit=20 and the labels of DRAMA_BACKFILL_SPORTS",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "D1",
+   "name": "sport=NHL (the sport of the first unfiltered row)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "D2",
+   "name": "sport=NHL,NoSuchLabel",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "D3",
+   "name": "sport=NBA (the next sport in the unfiltered list)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "D4",
+   "name": "sport=nhl (the first sport with its letter case swapped)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  },
+  {
+   "id": "D5",
+   "name": "sport=NH (the first sport without its last character)",
+   "verdict": "PASS",
+   "level": "rows",
+   "problems": [],
+   "discriminates": true,
+   "cap": "none"
+  }
+ ],
+ "requests": [
+  {
+   "id": "P0",
+   "pq": "/archive/drama-missing?limit=20",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[{\"id\":\"NHL_2026-12-17_e401892951\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Blue Jackets\",\"away\":\"Kraken\",\"home_score\":4,\"away_score\":3,\"espn_event_id\":\"401892951\"},{\"id\":\"NHL_2026-12-17_e401892950\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Capitals\",\"away\":\"Red Wings\",\"home_score\":1,\"away_score\":4,\"espn_event_id\":\"401892950\"},{\"id\":\"NHL_2026-12-17_e401892946\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Bruins\",\"away\":\"Blues\",\"home_score\":3,\"away_score\":5,\"espn_event_id\":\"401892946\"},{\"id\":\"NBA_2026-12-17_e401910131\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"76ers\",\"away\":\"Mavericks\",\"home_score\":111,\"away_score\":108,\"espn_event_id\":\"401910131\"},{\"id\":\"NBA_2026-12-17_e401910130\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"Pacers\",\"away\":\"Trail Blazers\",\"home_score\":100,\"away_score\":108,\"espn_event_id\":\"401910130\"}]}"
+  },
+  {
+   "id": "R1",
+   "pq": "/archive/drama-missing?limit=20&sport=",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R2",
+   "pq": "/archive/drama-missing?limit=20&sport=a,,b",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R3",
+   "pq": "/archive/drama-missing?limit=20&sport=%20EFL%20Cup",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R4",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup%20",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R5",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup&sport=EFL%20League%20Two",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R6",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup&sport=",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R7",
+   "pq": "/archive/drama-missing?limit=20&sport=Label01%2CLabel02%2CLabel03%2CLabel04%2CLabel05%2CLabel06%2CLabel07%2CLabel08%2CLabel09%2CLabel10%2CLabel11%2CLabel12%2CLabel13%2CLabel14%2CLabel15%2CLabel16%2CLabel17%2CLabel18%2CLabel19%2CLabel20%2CLabel21%2CLabel22%2CLabel23%2CLabel24%2CLabel25%2CLabel26%2CLabel27%2CLabel28%2CLabel29%2CLabel30%2CLabel31%2CLabel32%2CLabel33%2CLabel34%2CLabel35%2CLabel36%2CLabel37%2CLabel38%2CLabel39%2CLabel40%2CLabel41",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R8",
+   "pq": "/archive/drama-missing?limit=20&sport=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "R9",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup%2C",
+   "status": 400,
+   "text": "{\"ok\":false,\"error\":\"?sport= must be given once, as 1 to 40 exact sport labels separated by commas, each 1 to 64 characters with no leading or trailing whitespace\"}"
+  },
+  {
+   "id": "A1",
+   "pq": "/archive/drama-missing?limit=20&sport=NoSuchLabel",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A2",
+   "pq": "/archive/drama-missing?limit=20&sport=MLB",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A3",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A4",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL%20Cup%2CEFL%20League%20Two",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A5",
+   "pq": "/archive/drama-missing?limit=20&sport=UEFA%20Europa%20Conference%20League",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A6",
+   "pq": "/archive/drama-missing?limit=20&sport=efl%20cup",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A7",
+   "pq": "/archive/drama-missing?limit=20&sport=EFL",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A8",
+   "pq": "/archive/drama-missing?limit=20&sport=Label01%2CLabel02%2CLabel03%2CLabel04%2CLabel05%2CLabel06%2CLabel07%2CLabel08%2CLabel09%2CLabel10%2CLabel11%2CLabel12%2CLabel13%2CLabel14%2CLabel15%2CLabel16%2CLabel17%2CLabel18%2CLabel19%2CLabel20%2CLabel21%2CLabel22%2CLabel23%2CLabel24%2CLabel25%2CLabel26%2CLabel27%2CLabel28%2CLabel29%2CLabel30%2CLabel31%2CLabel32%2CLabel33%2CLabel34%2CLabel35%2CLabel36%2CLabel37%2CLabel38%2CLabel39%2CLabel40",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A9",
+   "pq": "/archive/drama-missing?limit=20&sport=LLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLLL",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "A10",
+   "pq": "/archive/drama-missing?limit=20&sport=MLB%2CFIFA%20World%20Cup%2CEPL%2CMLS%2CUEFA%20Champions%20League%2CUEFA%20Europa%20League%2CUEFA%20Europa%20Conference%20League%2CUEFA%20Champions%20League%20Qualifying%2CUEFA%20Europa%20League%20Qualifying%2CUEFA%20Europa%20Conference%20League%20Qualifying%2CEFL%20Championship%2CEFL%20League%20One%2CEFL%20League%20Two%2CEFL%20Cup%2CEFL%20Trophy%2CFA%20Cup%2CLa%20Liga%2CSerie%20A%2CBundesliga%2CLigue%201",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "D1",
+   "pq": "/archive/drama-missing?limit=20&sport=NHL",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[{\"id\":\"NHL_2026-12-17_e401892946\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Bruins\",\"away\":\"Blues\",\"home_score\":3,\"away_score\":5,\"espn_event_id\":\"401892946\"},{\"id\":\"NHL_2026-12-17_e401892950\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Capitals\",\"away\":\"Red Wings\",\"home_score\":1,\"away_score\":4,\"espn_event_id\":\"401892950\"},{\"id\":\"NHL_2026-12-17_e401892951\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Blue Jackets\",\"away\":\"Kraken\",\"home_score\":4,\"away_score\":3,\"espn_event_id\":\"401892951\"}]}"
+  },
+  {
+   "id": "D2",
+   "pq": "/archive/drama-missing?limit=20&sport=NHL%2CNoSuchLabel",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[{\"id\":\"NHL_2026-12-17_e401892946\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Bruins\",\"away\":\"Blues\",\"home_score\":3,\"away_score\":5,\"espn_event_id\":\"401892946\"},{\"id\":\"NHL_2026-12-17_e401892950\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Capitals\",\"away\":\"Red Wings\",\"home_score\":1,\"away_score\":4,\"espn_event_id\":\"401892950\"},{\"id\":\"NHL_2026-12-17_e401892951\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Blue Jackets\",\"away\":\"Kraken\",\"home_score\":4,\"away_score\":3,\"espn_event_id\":\"401892951\"}]}"
+  },
+  {
+   "id": "D3",
+   "pq": "/archive/drama-missing?limit=20&sport=NBA",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[{\"id\":\"NBA_2026-12-17_e401910130\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"Pacers\",\"away\":\"Trail Blazers\",\"home_score\":100,\"away_score\":108,\"espn_event_id\":\"401910130\"},{\"id\":\"NBA_2026-12-17_e401910131\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"76ers\",\"away\":\"Mavericks\",\"home_score\":111,\"away_score\":108,\"espn_event_id\":\"401910131\"}]}"
+  },
+  {
+   "id": "D4",
+   "pq": "/archive/drama-missing?limit=20&sport=nhl",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "D5",
+   "pq": "/archive/drama-missing?limit=20&sport=NH",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[]}"
+  },
+  {
+   "id": "P1",
+   "pq": "/archive/drama-missing?limit=20",
+   "status": 200,
+   "text": "{\"ok\":true,\"games\":[{\"id\":\"NHL_2026-12-17_e401892951\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Blue Jackets\",\"away\":\"Kraken\",\"home_score\":4,\"away_score\":3,\"espn_event_id\":\"401892951\"},{\"id\":\"NHL_2026-12-17_e401892950\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Capitals\",\"away\":\"Red Wings\",\"home_score\":1,\"away_score\":4,\"espn_event_id\":\"401892950\"},{\"id\":\"NHL_2026-12-17_e401892946\",\"sport\":\"NHL\",\"date\":\"2026-12-17\",\"home\":\"Bruins\",\"away\":\"Blues\",\"home_score\":3,\"away_score\":5,\"espn_event_id\":\"401892946\"},{\"id\":\"NBA_2026-12-17_e401910131\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"76ers\",\"away\":\"Mavericks\",\"home_score\":111,\"away_score\":108,\"espn_event_id\":\"401910131\"},{\"id\":\"NBA_2026-12-17_e401910130\",\"sport\":\"NBA\",\"date\":\"2026-12-17\",\"home\":\"Pacers\",\"away\":\"Trail Blazers\",\"home_score\":100,\"away_score\":108,\"espn_event_id\":\"401910130\"}]}"
+  }
+ ]
+}

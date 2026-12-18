@@ -322,3 +322,34 @@ table lists; whether the list holds MLB or any one label (only the soccer side i
 answer to the list (the probe of Part 4 sends it). The harness prints its own: the wording of the FAIL lines other than the first words of E3, E4 and the three clauses of E5; the order of
 several FAIL lines of one rule; the test runner's own tally and exit lines; the check when it is imported rather than run; the two declared tables; the label-coverage check (its own harness holds
 it); the wording of the list reader's VOID reasons; what the real texts hold (the real run reads them). Also not run live: the claim that the route splits on a comma, which is read from the handler.
+
+## Part 6: the row level of the relay's `?sport=` judged on live rows (2026-12-18T03:03:30Z)
+
+Part 4's waiting item is answered, by hand. The scheduled task Part 4 names (`trig_01PruCbNQwSehomQjmhdQcsH`, first firing 04:37Z) was deleted at 03:05Z, because a firing would
+have repeated this run and appended a second result paragraph. The owner's read-only "3b" task (`trig_01VVM1KQW5Qvxnac7GWDhMju`) is untouched.
+
+**Before the run.** At 03:00:01Z the unfiltered route (`GET /archive/drama-missing?limit=20`) listed 5 rows, all dated 2026-12-17: NHL 401892951, 401892950, 401892946 and NBA
+401910131, 401910130. The same route given the client's own request (the 20 labels of `DRAMA_BACKFILL_SPORTS`) listed 0. The 02:01Z read of Part 4 had listed none, so these rows
+appeared between 02:01Z and 03:00Z.
+
+**The run.** `node scripts/probe-drama-missing-sport-filter.mjs --client-src <jubilant-bassoon src/legacy/field.js at ca75405e> --out <dir>`, started 03:03:30.095Z and ended
+03:03:36.799Z, with no `--d1-counts` (the list is below the cap, so the cap property is not in play). Exit 0. Its lines, verbatim: `row level: JUDGED on 5 unfiltered row(s) of 2
+sport(s), below the cap of 20; 15 labelled case(s) compared as sets, 15 of them discriminate (the unfiltered list holds a row of another sport that a route ignoring sport would
+have returned)`; `cap: not in play: the list is below the cap`; `checked 26 of 26 cases: 26 PASS, 0 FAIL, 0 NOT JUDGED`. Artifacts, committed with this part:
+`outbox/drama-missing-sport-filter-probe-20261218T030330Z.json` and `.log`.
+
+**What the JSON shows** (per request, the body in `requests[].text`):
+
+| request | rows answered |
+|---|---|
+| the first and the last unfiltered read (P0, P1) | the same 5 rows; the two bodies are byte-identical |
+| `sport=NHL` (D1) and `sport=NHL,NoSuchLabel` (D2) | the 3 NHL rows |
+| `sport=NBA` (D3) | the 2 NBA rows |
+| `sport=NoSuchLabel` (A1), `MLB` (A2), `EFL Cup` (A3), `UEFA Europa Conference League` (A5), the lower-case `nhl` (D4), the prefix `NH` (D5) | 0 rows each |
+| the client's own request, the 20 labels (A10) | 0 rows |
+
+A route that ignored `sport` would have answered each row of that table with the 5 rows. The exact-label rule is read on real rows: a lower-case label and a prefix of a real label match nothing.
+
+**Not shown.** The 5 rows are NHL and NBA, so no soccer label returned a row, and the client's own request has not been seen returning one (no row of a listed sport existed at
+03:00Z). The cap property (the filter is applied before the cap of 20) needs 20 or more rows. The probe's own `not covered` line, verbatim: `a label other than the ones named above; the
+order of rows tied on date; the 503 answer of a failed D1 read; a NULL-final count above 20 unless --d1-counts is given; a request the client does not make`.
