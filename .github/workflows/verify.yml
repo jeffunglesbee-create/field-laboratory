@@ -129,6 +129,13 @@ jobs:
           node scripts/figure-window-census.mjs --self-test
           node scripts/mutate-figure-window-census.mjs
 
+      # Task 3 of the sport-vocabulary CC-CMD: the daily per-label record of the relay's live-brief checks. Only its own logic runs here (a designed day served by a fake relay: the paging, the shape, the
+      # five cross-checks, the per-label table, the record, the gates and the write that never overwrites); the read of the relay is the scheduled run (.github/workflows/live-checks-record.yml).
+      - name: The live-checks record can be made to fail
+        run: |
+          node scripts/live-checks-record.mjs --self-test
+          node scripts/mutate-live-checks-record.mjs
+
       # A3 stage 2, probe first: the ESPN scoreboard `leaders` shape the prompt's labelled lines are built from. Only its own logic runs here; the read of ESPN is a dispatched run
       # (.github/workflows/espn-scoreboard-leaders-probe.yml).
       - name: The scoreboard-leaders probe can be made to fail

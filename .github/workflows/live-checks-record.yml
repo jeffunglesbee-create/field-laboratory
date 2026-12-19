@@ -1,0 +1,83 @@
+# The daily record, per sport label, of what the relay's live-brief check decided (task 3 of docs/CC-CMD-2026-12-19-sport-vocabulary-ledger.md).
+#
+# The relay's `live_check_records` (ask A1 of docs/CC-CMD-2026-08-23-finality-dimension.md) keeps one row per live-brief check, insert-only, and GET /quality/live-checks serves it with the counts per
+# sport label under the same filter as the rows. scripts/live-checks-record.mjs reads ONE UTC date from it and writes ONE new file, outbox/live-checks-by-sport-<date>.json: the counts per label with
+# every rate beside its denominator, every hit in full, and the five cross-checks the day passed before it was written (the per-label rows sum to the day's rows, the outcomes sum to the rows, every row
+# was read, the relay's grouping equals a recount from the rows, the coverage did not move). A day that contradicts itself is NOT written: the run fails and says which check. It never overwrites a
+# file that exists, so a second run of the same day is a no-op.
+#
+# WHY A DAILY RECORD AND NOT A QUERY: the relay holds the rows, but a per-sport rule (task 2 of the CC-CMD) has to be judged against a series, label by label, that someone can read without a SQL console
+# and that cannot be edited. The owner's rulings, 2026-12-18 and 2026-12-19: the most information without deleting or overwriting anything, compounding each time.
+#
+# WHAT THE RUN CHANGES: nothing outside this repository. It sends GET requests only (one per 200 rows, to the owner's own Worker). About a minute of runner time a day (a checkout, Node, no build,
+# no .NET), which is why it is its own small workflow and not a step in drift-sentinel.yml, whose job builds the decoders and whose inputs are under a hold until the sentinel read of 2026-12-20.
+#
+# 07:51 UTC: the relay's `date` is the UTC date of the job's enqueue, so the previous UTC day is over, and the last evening games of the Americas finished about 05:00 UTC.
+name: live-checks-record
+
+on:
+  schedule:
+    - cron: '51 7 * * *'
+  workflow_dispatch:
+    inputs:
+      date:
+        description: 'The UTC date to record, YYYY-MM-DD. Empty is yesterday (UTC).'
+        required: false
+        default: ''
+      partial:
+        description: 'Record a UTC day that is not over yet. The file name then says partial and the time it was read, and it is never mistaken for the day''s record.'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-checks-record
+  cancel-in-progress: false
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The record's own logic on a designed day (no network)
+        run: node scripts/live-checks-record.mjs --self-test
+
+      - name: Read the relay and write the day's record
+        env:
+          DATE: ${{ inputs.date }}
+          PARTIAL: ${{ inputs.partial }}
+        run: |
+          flags=()
+          if [ -n "$DATE" ]; then flags+=("--date=$DATE"); fi
+          if [ "$PARTIAL" = "true" ]; then flags+=(--partial); fi
+          node scripts/live-checks-record.mjs "${flags[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"; exit "${PIPESTATUS[0]}"
+
+      - name: Commit the record
+        run: |
+          git config user.email "claude@field.dev"
+          git config user.name "FIELD CI"
+          # `git add` with ANY pathspec that matches nothing adds NOTHING, not even the pathspecs that do match (measured 2026-12-08, run 48092135130).
+          # So the shell expands the glob, only files that exist are added, and an empty stage is read below.
+          shopt -s nullglob
+          files=(outbox/live-checks-by-sport-20*.json)
+          git add -- "${files[@]}"
+          # The previous step exits 0 with "already recorded" when the day's file exists, and then nothing is staged: that is the no-op, not a failure.
+          git diff --staged --quiet && { echo "nothing new to commit: the day was already recorded"; exit 0; }
+          git commit -m "probe: the relay's live-brief checks per sport label for one UTC day, run ${GITHUB_RUN_ID}"
+          for i in 1 2 3; do
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break
+            sleep $((i * 5))
+          done
+          # the loop exits 0 when every attempt fails (its last command is `sleep`): is-ancestor, not HEAD equality, says whether the push landed
+          git fetch -q origin "${GITHUB_REF_NAME}"
+          git merge-base --is-ancestor HEAD "origin/${GITHUB_REF_NAME}" \
+            || { echo "FAIL: push did not land after retries"; exit 1; }
