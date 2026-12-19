@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e2cc4c4` | 2026-12-19 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-19T21:41 [skip ci] |
+| `8f84bad` | 2026-12-19 | [cc-session-2026-12-19-live-refusal-a1-lab.md](cc-session-2026-12-19-live-refusal-a1-lab.md) | docs: sport-specific vocabulary gets one CC-CMD and a sentence ledger, linked from the two documents it touches |
+| `8f84bad` | 2026-12-19 | [cc-session-2026-12-19-sport-vocabulary-ledger-lab.md](cc-session-2026-12-19-sport-vocabulary-ledger-lab.md) | docs: sport-specific vocabulary gets one CC-CMD and a sentence ledger, linked from the two documents it touches |
+| `ae05eff` | 2026-12-19 | [cc-session-2026-12-19-live-refusal-a1-lab.md](cc-session-2026-12-19-live-refusal-a1-lab.md) | docs: the finality reading depends on the sport, measured and recorded on the covering CC-CMD as an A2 follow-on |
+| `3c63b42` | 2026-12-19 | [cc-session-2026-12-19-live-refusal-a1-lab.md](cc-session-2026-12-19-live-refusal-a1-lab.md) | docs: A1 is deployed in the relay; the first production read (16 checks, 1 refusal that reads as a false positive) is on the finality CC-CMD |
 | `46904bd` | 2026-12-19 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-19 [skip ci] |
 | `46904bd` | 2026-12-19 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-19 [skip ci] |
 | `46904bd` | 2026-12-19 | [sport-vocabulary-2026-12-19T16-51-55-220Z.json](sport-vocabulary-2026-12-19T16-51-55-220Z.json) | drift-sentinel: ok on 2026-12-19 [skip ci] |
