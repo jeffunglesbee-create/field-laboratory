@@ -357,6 +357,25 @@ const LANDED = [
     mustFailOn: { games: { regular: [{ sport: 'MLB', opening_odds: '{"captured_at":"2026-08-27T10:01:00Z","spread":{"home":1.5,"away":-1.5}}' }] } },
     note: 'reads LANDED once one post-deploy spread carries homePrice and awayPrice as finite numbers. Until then NOT OBSERVABLE, never false — pre-deploy rows are excluded by captured_at, not counted as failures. When it lands, re-run favourite-band-census: the ten home-favourite disagreements become either a favourite\'s normal alternate line or a real defect, and CC-CMD-2026-08-25-spread-price-capture closes by naming which',
   },
+  {
+    cmd: 'CC-CMD-2026-08-23-finality-dimension (A3 stage 2, figure-window-record)',
+    ask: "record each game brief's figure windows against the leaders its prompt carried (insert-only), served at GET /quality/figure-window",
+    // Yesterday (UTC), as the other date-keyed asks: the row's `date` is the UTC date of the job's enqueue,
+    // so yesterday's slate is complete whatever time the sentinel runs. `sport=NBA` is argued on the predicate.
+    route: `/quality/figure-window?date=${yesterdayUTC()}&sport=NBA`,
+    landedOn: '2026-12-19',
+    landedIn: 'drift-sentinel run 50455108605 (2026-12-19T06:35Z), probing ?date=2026-12-18 with the open-ask predicate (all sports, compared >= 1); the NBA-keyed read of this entry was made locally against the live relay on 2026-12-19: ?date=2026-12-18 24 of 24 compared, ?date=2026-12-19 119 of 119',
+    // PROMOTED FROM THE OPEN LIST, which changes what a false reading MEANS (see `figureWindowHolds`). The file's
+    // own criterion for promotion is a second DISTINCT PROBE DATE read by the sentinel (a second run on the same
+    // date re-reads one frozen snapshot, outbox/2026-08-26-two-runs-is-one-observation.md). The sentinel has
+    // read one date (2026-12-18); its next run, 2026-12-20, reads ?date=2026-12-19 and is the second. The
+    // second date above was read locally, on a day still in progress, so it is not the sentinel's observation.
+    holds: j => figureWindowHolds(j),
+    // Judgeable rows were written and NONE had a comparator. The denominator is present on purpose: a control
+    // with `rows: 0` would exercise the null gate, not the defect path.
+    mustFailOn: { ok: true, coverage: { rows: 12, compared: 0, no_comparator: 12, sport_not_judged: 0, figures: 0, mislabels: 0 } },
+    note: 'field-relay-nba b3507ac, deployed 2026-12-18T21:32Z (run 50384807358). A comparator reached the record on NBA rows: `no rows` on an NBA-free date, REGRESSED when NBA rows exist and none carries a comparator, or the route stops answering in the contracted shape. Does NOT read the mislabel count (a measurement, read by hand) and does not see a break that hits NHL alone.',
+  },
 ]
 
 /// Golf rows and mislabelled-tour rows on a /context/date payload.
@@ -380,32 +399,40 @@ const golfRowCounts = j => {
   }
 }
 
-/// A3 stage 2: the relay's figure-window record, read for ONE UTC date.
+/// A3 stage 2: the relay's figure-window record, read for ONE UTC date and ONE sport (NBA).
 ///
-/// `GET /quality/figure-window?date=D` answers `{ ok, coverage: { rows, compared, ... }, results }`
-/// (field-relay-nba CONTRACTS.md, "GET /quality/figure-window"). The ask is that each game brief
-/// the queue consumer writes leaves a row naming the leaders its prompt carried, so the figure
-/// windows can be judged against them. The observable consequence is `coverage.compared >= 1`:
-/// at least one row had a comparator.
+/// `GET /quality/figure-window?date=D&sport=NBA` answers `{ ok, coverage: { rows, compared, no_comparator,
+/// sport_not_judged, ... }, results }` (field-relay-nba CONTRACTS.md, "GET /quality/figure-window"). The ask
+/// was that each game brief the queue consumer writes leaves a row naming the leaders its prompt carried, so
+/// the figure windows can be judged against them. The observable consequence is `coverage.compared >= 1`: at
+/// least one row had a comparator. It LANDED 2026-12-19 (it was an open ask until then, `landed:` in ASKS).
 ///
-/// THREE STATES, and which is which is the whole predicate.
-///   `null`  = the route answered and the date has no rows. An off-slate day, or the first day
-///             after the deploy (the table is created on first use and yesterday has nothing in
-///             it). It proves nothing, and `false` would read "not landed" for a date nobody
-///             wrote on.
-///   `true`  = rows exist and at least one carried a comparator: the record is being written
-///             AND the prompt's leaders reached it (the queue job's `leaders` field survived).
-///   `false` = the route does not answer in the contracted shape (before the deploy it is the
-///             catch-all's 403, which never reaches here as it is not ok; a 200 without
-///             `coverage` is the same), or rows are written and NONE had a comparator, which is
-///             the producer forwarding nothing. Both read "not yet", never a regression, because
-///             this is an open ask.
-/// The counts must be numbers: a string `"4"` passes `>= 1` in JavaScript, and a route that
-/// started serving its counts as strings would otherwise read as landed.
-const figureWindowRecord = j => {
+/// THIS IS NOW A FATAL PREDICATE, which changes what `false` means and so what the states must be. As an open
+/// ask `false` was "not yet" and cost nothing; as a landed fact `false` fails the sentinel run. So:
+///
+///   `null`  = the route answered and the date has NO ROW A COMPARATOR COULD BELONG TO: `compared +
+///             no_comparator` is 0. That is an NBA-free date (or, with no `sport` filter, a date with no NBA or
+///             NHL job at all), including a date whose rows are all `sport_not_judged`. `rows` is NOT the
+///             test: the pre-promotion predicate returned `false` for `rows > 0` with `compared` 0, which on a
+///             date of soccer and college football alone is a regression nobody caused.
+///   `true`  = at least one row carried a comparator: the record is written AND the prompt's leaders reached it.
+///   `false` = the route answered but not in the contracted shape (no `ok: true`, no `coverage`, a count that
+///             is not a number), or judgeable rows exist and NONE had a comparator: the producer forwarding
+///             nothing. Both are a landed field disappearing.
+///
+/// WHY `sport=NBA` ON THE ROUTE. Measured 2026-12-19 (`?date=...&sport=...`): NBA 24 of 24 compared on 12-18 and
+/// 119 of 119 on 12-19, no `no_comparator` row at all; NHL 16 of 18 and 64 of 115, with 51 `no_comparator` rows
+/// on 12-19 (live rows without a leaders line, and post-game prompts, which carry none). A date on which NHL
+/// wrote only post-game rows would read `compared` 0 against `no_comparator` above 0, and that is not the
+/// producer breaking. NBA has shown no such row in 143. What this gives up, said plainly: a break that hits NHL
+/// alone is not seen here. Two dates of data is what the choice rests on, and it is the reason to read the
+/// first NBA-free or NHL-only date by hand.
+/// The counts must be numbers: a string `"4"` passes `>= 1` in JavaScript, and `4 + "5"` is `"45"`, so a route
+/// that started serving its counts as strings would otherwise read as holding.
+const figureWindowHolds = j => {
   const c = j?.coverage
-  if (j?.ok !== true || !c || typeof c.rows !== 'number' || typeof c.compared !== 'number') return false
-  if (c.rows === 0) return null
+  if (j?.ok !== true || !c || typeof c.rows !== 'number' || typeof c.compared !== 'number' || typeof c.no_comparator !== 'number') return false
+  if (c.compared + c.no_comparator === 0) return null
   return c.compared >= 1
 }
 
@@ -503,21 +530,6 @@ const ASKS = [
       { sport: 'PGA Tour', home: null, away: null, home_score: -6, away_score: -6 },
     ] } },
     note: "relay 218ede4 flags the LEAGUES entry individual:true and gates the catch-up write. Reads `no rows` on any date with no golf row, which is correct and expected off-season — only a date carrying a sport='golf' row can testify. The historical sport='PGA Tour' rows are NOT covered here: deleting archive rows needs explicit human approval and is step 4 of the filed CC-CMD",
-  },
-  {
-    // An open ask whose unblock is a FUTURE EVENT (the relay push, its deploy, one slate cycle),
-    // which is the shape staged-verifier-check.mjs exists to give an executor. This is the
-    // executor for the A3 stage 2 claim in docs/CC-CMD-2026-08-23-finality-dimension.md.
-    cmd: 'CC-CMD-2026-08-23-finality-dimension (A3 stage 2, figure-window-record)',
-    ask: "record each game brief's figure windows against the leaders its prompt carried (insert-only), served at GET /quality/figure-window",
-    // Yesterday (UTC), as the other date-keyed asks: the row's `date` is the UTC date of the
-    // job's enqueue, so yesterday's slate is complete whatever time the sentinel runs.
-    route: `/quality/figure-window?date=${yesterdayUTC()}`,
-    landed: figureWindowRecord,
-    // Rows were written and NONE had a comparator. The denominator is present on purpose: a
-    // control with `rows: 0` would exercise the null gate, not the defect path.
-    mustFailOn: { ok: true, coverage: { rows: 12, compared: 0, no_comparator: 12, sport_not_judged: 0, figures: 0, mislabels: 0 } },
-    note: 'field-relay-nba b3507ac (built locally, push held when this was written). Reads `HTTP 403` until the Worker carrying the route deploys, then `no rows` until a slate cycle has written a row for a UTC date, then LANDED. It is the executor for the STAGED tag on A3 in CC-CMD-2026-08-23-finality-dimension. It does NOT read the mislabel count: that is a measurement, and it is read by hand until the lab consumer (the second item on that A3 line) exists. Promotion to the fatal LANDED list is the owner\'s call after two distinct dates read LANDED, as the closing-odds ask was.',
   },
 ]
 
@@ -788,35 +800,51 @@ if (SELF_TEST) {
     contam.landed({ results: [dated(CLEAN), dated(EVERTON)] }) === false,
     'one clean brief masks a contaminated one')
 
-  // A3 stage 2: the figure-window record. `ASKS.find` returns undefined rather than failing, so
-  // the entry's existence is asserted first (the lesson the closing-odds comment above records).
-  const fw = ASKS.find(a => a.cmd.includes('figure-window-record'))
+  // A3 stage 2: the figure-window record. LANDED 2026-12-19 and promoted from ASKS, so it is looked up in BOTH
+  // lists (the lesson the closing-odds and three-way comments record: `ASKS.find` returns undefined rather than
+  // failing, and a hard-coded list stops exercising an entry silently at the moment it is promoted). The
+  // predicate is `landed` in one list and `holds` in the other.
+  const fwEntry = [...ASKS, ...LANDED].find(a => a.cmd.includes('figure-window-record'))
   check('figure-window: the entry exists, so the rows below are exercising something',
-    !!fw && typeof fw.landed === 'function',
-    'ASKS.find returned nothing: every figure-window row below would throw or pass vacuously')
-  const fwCov = (rows, compared) => ({ ok: true, coverage: { rows, compared, no_comparator: rows - compared, sport_not_judged: 0, figures: 0, mislabels: 0 } })
-  check('figure-window: rows written and at least one compared reads LANDED',
-    fw.landed(fwCov(9, 4)) === true,
-    'the record being written with its comparator does not read as landed')
-  check('figure-window: rows written and NONE compared is not landed (the producer forwards no leaders)',
-    fw.landed(fwCov(12, 0)) === false,
-    'a producer that forwards nothing reads as landed, or as an off-day')
-  check('figure-window: a date with no rows is null, never "not landed"',
-    fw.landed(fwCov(0, 0)) === null,
-    'an off-slate day, or the day after the deploy, reads as a defect')
-  check('figure-window: the catch-all body and an empty body are not landed',
-    fw.landed({ error: 'path-not-whitelisted' }) === false && fw.landed({}) === false && fw.landed(null) === false,
-    'a route that does not exist yet reads as landed or as nothing to observe')
-  check('figure-window: ok:false with coverage in it is not landed',
-    fw.landed({ ok: false, coverage: { rows: 9, compared: 4 } }) === false,
-    'a refused answer that happens to carry the counts reads as landed')
-  check('figure-window: counts served as strings are not landed, whichever one is the string',
-    fw.landed({ ok: true, coverage: { rows: '9', compared: 4 } }) === false &&
-    fw.landed({ ok: true, coverage: { rows: 9, compared: '4' } }) === false,
-    'a string "4" passes >= 1 in JavaScript and the route reads as landed')
-  check('figure-window: the route names the path and exactly one UTC date',
-    /^\/quality\/figure-window\?date=\d{4}-\d{2}-\d{2}$/.test(fw.route),
-    `the sentinel would read ${fw.route}, which is not one date of the record`)
+    !!fwEntry && typeof (fwEntry.landed ?? fwEntry.holds) === 'function',
+    'find returned nothing: every figure-window row below would throw or pass vacuously')
+  check('figure-window: the entry is on the fatal list, once, and not still an open ask',
+    LANDED.filter(a => a.cmd.includes('figure-window-record')).length === 1 &&
+    !ASKS.some(a => a.cmd.includes('figure-window-record')),
+    'a landed fact reported as open, or reported twice')
+  const fw = { holds: fwEntry.landed ?? fwEntry.holds, route: fwEntry.route }
+  const fwCov = (rows, compared, noComparator = rows - compared) =>
+    ({ ok: true, coverage: { rows, compared, no_comparator: noComparator, sport_not_judged: rows - compared - noComparator, figures: 0, mislabels: 0 } })
+  check('figure-window: judgeable rows and at least one compared holds',
+    fw.holds(fwCov(9, 4)) === true,
+    'the record being written with its comparator does not hold')
+  // Real read, 2026-12-19, GET /quality/figure-window?date=2026-12-18&sport=NBA, the coverage object as served.
+  check('figure-window: the real 2026-12-18 NBA read (24 of 24 compared) holds',
+    fw.holds({ ok: true, coverage: { rows: 24, compared: 24, no_comparator: 0, sport_not_judged: 0, figures: 0, mislabels: 0 } }) === true,
+    'the shape the relay actually served is not recognised')
+  check('figure-window: judgeable rows and NONE compared is REGRESSED (the producer forwards no leaders)',
+    fw.holds(fwCov(12, 0)) === false,
+    'a producer that forwards nothing reads as holding, or as an off-day')
+  check('figure-window: rows that are ALL sport-not-judged are null, not a regression',
+    fw.holds(fwCov(9, 0, 0)) === null,
+    'a date of soccer and college football alone fails the sentinel run')
+  check('figure-window: a date with no rows is null, never a regression',
+    fw.holds(fwCov(0, 0)) === null,
+    'an NBA-free day reads as a defect')
+  check('figure-window: the catch-all body and an empty body are REGRESSED, not null',
+    fw.holds({ error: 'path-not-whitelisted' }) === false && fw.holds({}) === false && fw.holds(null) === false,
+    'a route that stopped answering in the contracted shape reads as nothing to observe')
+  check('figure-window: ok:false with coverage in it is REGRESSED',
+    fw.holds({ ok: false, coverage: { rows: 9, compared: 4, no_comparator: 5 } }) === false,
+    'a refused answer that happens to carry the counts reads as holding')
+  check('figure-window: counts served as strings are REGRESSED, whichever one is the string',
+    fw.holds({ ok: true, coverage: { rows: '9', compared: 4, no_comparator: 5 } }) === false &&
+    fw.holds({ ok: true, coverage: { rows: 9, compared: '4', no_comparator: 5 } }) === false &&
+    fw.holds({ ok: true, coverage: { rows: 9, compared: 4, no_comparator: '5' } }) === false,
+    'a string "4" passes >= 1 in JavaScript and 4 + "5" is "45", so the route reads as holding')
+  check('figure-window: the route names the path, exactly one UTC date and the NBA',
+    /^\/quality\/figure-window\?date=\d{4}-\d{2}-\d{2}&sport=NBA$/.test(fw.route),
+    `the sentinel would read ${fw.route}, which is not one date of the NBA record`)
 
   // ── the three-state driver, which is what actually broke ──────────────────
   check('a predicate returning null reads NOT OBSERVABLE, not REGRESSED',
