@@ -1,87 +1,10 @@
 {
- "capturedAt": "2026-12-18T15:27:48.890Z",
+ "capturedAt": "2026-12-19T14:46:18.287Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 62,
+   "declaredTotal": 58,
    "events": [
-    {
-     "title": "Cambridge United vs. Stevenage",
-     "home": "Cambridge United",
-     "away": "Stevenage",
-     "streamStart": "2026-12-18T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "West Bromwich Albion vs. Sheffield United",
-     "home": "West Bromwich Albion",
-     "away": "Sheffield United",
-     "streamStart": "2026-12-18T19:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Birmingham City vs. West Ham United",
-     "home": "Birmingham City",
-     "away": "West Ham United",
-     "streamStart": "2026-12-19T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Swansea City vs. Preston North End",
-     "home": "Swansea City",
-     "away": "Preston North End",
-     "streamStart": "2026-12-19T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wrexham vs. Queens Park Rangers",
-     "home": "Wrexham",
-     "away": "Queens Park Rangers",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Southampton vs. Blackburn Rovers",
-     "home": "Southampton",
-     "away": "Blackburn Rovers",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Burnley vs. Stoke City",
-     "home": "Burnley",
-     "away": "Stoke City",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Norwich City vs. Wolves",
-     "home": "Norwich City",
-     "away": "Wolves",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Reading vs. Leicester City",
-     "home": "Reading",
-     "away": "Leicester City",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Middlesbrough vs. Portsmouth",
-     "home": "Middlesbrough",
-     "away": "Portsmouth",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Grimsby Town vs. Barnet",
-     "home": "Grimsby Town",
-     "away": "Barnet",
-     "streamStart": "2026-12-19T14:00:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Bolton Wanderers vs. Burnley",
      "home": "Bolton Wanderers",
@@ -100,13 +23,6 @@
      "title": "Peterborough United vs. Wycombe Wanderers",
      "home": "Peterborough United",
      "away": "Wycombe Wanderers",
-     "streamStart": "2026-12-26T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "The Golazo Show",
-     "home": null,
-     "away": null,
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
@@ -130,23 +46,47 @@
      "away": "Norwich City",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
+    },
+    {
+     "title": "Blackburn Rovers vs. Birmingham City",
+     "home": "Blackburn Rovers",
+     "away": "Birmingham City",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Charlton Athletic vs. Southampton",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Salford City vs. Grimsby Town",
+     "home": "Salford City",
+     "away": "Grimsby Town",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "The Golazo Show",
+     "home": null,
+     "away": null,
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wrexham vs. Blackburn Rovers",
+     "home": "Wrexham",
+     "away": "Blackburn Rovers",
+     "streamStart": "2026-12-29T17:20:00.000Z",
+     "upcoming": true
     }
    ]
   },
   "wst": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 18,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "West Bromwich Albion",
-     "away": "Sheffield United",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 19,
@@ -180,12 +120,10 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Southampton",
-     "away": "Blackburn Rovers",
+     "home": "Burnley",
+     "away": "Stoke City",
      "services": [
-      "CBS Sports Golazo Network",
-      "Paramount+",
-      "Amazon Prime Video"
+      "Paramount+"
      ]
     },
     {
@@ -219,10 +157,12 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wrexham AFC",
-     "away": "Queens Park Rangers",
+     "home": "Southampton",
+     "away": "Blackburn Rovers",
      "services": [
-      "Paramount+"
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -230,8 +170,8 @@
      "day": 19,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Burnley",
-     "away": "Stoke City",
+     "home": "Wrexham AFC",
+     "away": "Queens Park Rangers",
      "services": [
       "Paramount+"
      ]
@@ -607,8 +547,40 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
+      "Barcelona vs Real Sociedad: Projected lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Hull City: Confirmed lineups for the 2026-27 Premier League match",
+      "How to watch Barcelona vs Real Sociedad match in the USA: Live stream and TV for 2026-27 LaLiga",
+      "How to watch Roma vs Juventus match in the USA: Live stream and TV for 2026-27 Serie A",
+      "Liverpool vs Tottenham: Projected lineups for the 2026-27 Premier League match",
+      "RB Leipzig vs Dortmund: Projected lineups for the 2026-27 Bundesliga match",
+      "AC Milan vs Como 1907: Projected lineups for the 2026-27 Serie A match",
+      "How to watch Liverpool vs Tottenham match in the USA: Live stream and TV for 2026-27 Premier League",
+      "How to watch RB Leipzig vs Dortmund match in the USA: Live stream and TV for 2026-27 Bundesliga",
+      "How to watch AC Milan vs Como 1907 match in the USA: Live stream and TV for 2026-27 Serie A",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
+      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
+      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
+      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
+      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
+      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
+      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
+      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -616,17 +588,6 @@
   "wst_l1": {
    "ok": true,
    "events": [
-    {
-     "month": "December",
-     "day": 18,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Cambridge United",
-     "away": "Stevenage",
-     "services": [
-      "Paramount+"
-     ]
-    },
     {
      "month": "December",
      "day": 19,
@@ -713,8 +674,36 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
+      "Barcelona vs Real Sociedad: Projected lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Hull City: Confirmed lineups for the 2026-27 Premier League match",
+      "How to watch Barcelona vs Real Sociedad match in the USA: Live stream and TV for 2026-27 LaLiga",
+      "How to watch Roma vs Juventus match in the USA: Live stream and TV for 2026-27 Serie A",
+      "Liverpool vs Tottenham: Projected lineups for the 2026-27 Premier League match",
+      "RB Leipzig vs Dortmund: Projected lineups for the 2026-27 Bundesliga match",
+      "AC Milan vs Como 1907: Projected lineups for the 2026-27 Serie A match",
+      "How to watch Liverpool vs Tottenham match in the USA: Live stream and TV for 2026-27 Premier League",
+      "How to watch RB Leipzig vs Dortmund match in the USA: Live stream and TV for 2026-27 Bundesliga",
+      "How to watch AC Milan vs Como 1907 match in the USA: Live stream and TV for 2026-27 Serie A",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "Here are all of the details of where you can watch Barcelona vs Real Sociedad for the 2026-27 LaLiga on US television and via legal streaming.",
+      "Here are all of the details of where you can watch Roma vs Juventus for the 2026-27 Serie A on US television and via legal streaming.",
+      "Take a look at the projected lineups for Liverpool vs Tottenham in the 2026-27 Premier League.",
+      "Take a look at the projected lineups for RB Leipzig vs Dortmund in the 2026-27 Bundesliga.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -812,8 +801,37 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "How to watch Lecce vs Inter Milan match in the USA: Live stream and TV for 2026-27 Serie A",
-      "How to watch Bayern Munich vs Werder Bremen match in the USA: Live stream and TV for 2026-27 Bundesliga"
+      "Barcelona vs Real Sociedad: Projected lineups for the 2026-27 LaLiga match",
+      "Manchester City vs Hull City: Confirmed lineups for the 2026-27 Premier League match",
+      "How to watch Barcelona vs Real Sociedad match in the USA: Live stream and TV for 2026-27 LaLiga",
+      "How to watch Roma vs Juventus match in the USA: Live stream and TV for 2026-27 Serie A",
+      "Liverpool vs Tottenham: Projected lineups for the 2026-27 Premier League match",
+      "RB Leipzig vs Dortmund: Projected lineups for the 2026-27 Bundesliga match",
+      "AC Milan vs Como 1907: Projected lineups for the 2026-27 Serie A match",
+      "How to watch Liverpool vs Tottenham match in the USA: Live stream and TV for 2026-27 Premier League",
+      "How to watch RB Leipzig vs Dortmund match in the USA: Live stream and TV for 2026-27 Bundesliga",
+      "How to watch AC Milan vs Como 1907 match in the USA: Live stream and TV for 2026-27 Serie A",
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "Here are all of the details of where you can watch Liverpool vs Tottenham for the 2026-27 Premier League on US television and via legal streaming.",
+      "Here are all of the details of where you can watch RB Leipzig vs Dortmund for the 2026-27 Bundesliga on US television and via legal streaming.",
+      "Here are all of the details of where you can watch AC Milan vs Como 1907 for the 2026-27 Serie A on US television and via legal streaming.",
+      "Manchester City vs Hull City: Projected lineups for the 2026-27 Premier League match",
+      "Take a look at the projected lineups for Manchester City vs Hull City in the 2026-27 Premier League.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -822,13 +840,6 @@
    "ok": true,
    "days": 8,
    "events": [
-    {
-     "date": "Friday, December 18, 2026",
-     "home": "West Bromwich Albion",
-     "away": "Sheffield United",
-     "time": "3:00 pm",
-     "tv": "Paramount+"
-    },
     {
      "date": "Saturday, December 19, 2026",
      "home": "Bristol City",
@@ -840,8 +851,8 @@
      "date": "Saturday, December 19, 2026",
      "home": "Swansea City",
      "away": "Preston North End",
-     "time": "7:30 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Saturday, December 19, 2026",
@@ -861,8 +872,8 @@
      "date": "Saturday, December 19, 2026",
      "home": "Birmingham City",
      "away": "West Ham United",
-     "time": "7:30 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Saturday, December 19, 2026",
@@ -905,174 +916,96 @@
      "away": "Blackburn Rovers",
      "time": "10:00 am",
      "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Sheffield United",
+     "away": "Middlesbrough",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Cardiff City",
+     "away": "Millwall",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Wolverhampton",
+     "away": "Swansea City",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Stoke City",
+     "away": "Wrexham",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Lincoln City",
+     "away": "West Bromwich Albion",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Blackburn Rovers",
+     "away": "Birmingham City",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Queens Park",
+     "away": "Bristol City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Portsmouth",
+     "away": "Watford",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "Preston North End",
+     "away": "Derby County",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Saturday, December 26, 2026",
+     "home": "West Ham United",
+     "away": "Norwich City",
+     "time": "10:00 am",
+     "tv": "Paramount+"
     }
    ]
   },
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-18T12:30:00Z",
-     "stop": "2026-12-18T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T15:00:00Z",
-     "stop": "2026-12-18T17:30:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T17:30:00Z",
-     "stop": "2026-12-18T19:30:00Z",
-     "title": "Serie A: Frosinone vs SS Lazio",
-     "desc": "From Stadio Benito Stirpe in Frosinone, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "Frosinone",
-     "away": "SS Lazio"
-    },
-    {
-     "start": "2026-12-18T19:30:00Z",
-     "stop": "2026-12-18T19:45:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T19:45:00Z",
-     "stop": "2026-12-18T22:00:00Z",
-     "title": "Serie A: Lecce vs Internazionale",
-     "desc": "From Via del Mare Stadium in Lecce, Apulia, Italy.",
-     "competition": "Serie A",
-     "home": "Lecce",
-     "away": "Internazionale"
-    },
-    {
-     "start": "2026-12-18T22:00:00Z",
-     "stop": "2026-12-18T23:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T23:00:00Z",
-     "stop": "2026-12-19T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T00:00:00Z",
-     "stop": "2026-12-19T00:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T00:30:00Z",
-     "stop": "2026-12-19T03:00:00Z",
-     "title": "MASL Soccer: St. Louis Ambush at Milwaukee Wave",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T03:00:00Z",
-     "stop": "2026-12-19T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T04:00:00Z",
-     "stop": "2026-12-19T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T05:00:00Z",
-     "stop": "2026-12-19T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T06:00:00Z",
-     "stop": "2026-12-19T07:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T07:00:00Z",
-     "stop": "2026-12-19T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T08:00:00Z",
-     "stop": "2026-12-19T09:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T09:00:00Z",
-     "stop": "2026-12-19T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T10:00:00Z",
-     "stop": "2026-12-19T11:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-19T11:00:00Z",
-     "stop": "2026-12-19T11:30:00Z",
-     "title": "Inside Serie A",
-     "desc": "Preview of this weekend's Italian league soccer matches.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-19T11:30:00Z",
      "stop": "2026-12-19T12:30:00Z",
@@ -1081,15 +1014,6 @@
      "competition": null,
      "home": null,
      "away": null
-    },
-    {
-     "start": "2026-12-19T12:30:00Z",
-     "stop": "2026-12-19T14:30:00Z",
-     "title": "Sky Bet Championship: Birmingham City vs West Ham United",
-     "desc": "From St. Andrew's @ Knighthead Park in Birmingham, England, United Kingdom.",
-     "competition": "Sky Bet Championship",
-     "home": "Birmingham City",
-     "away": "West Ham United"
     },
     {
      "start": "2026-12-19T12:30:00Z",
@@ -1130,11 +1054,11 @@
     {
      "start": "2026-12-19T17:15:00Z",
      "stop": "2026-12-19T17:30:00Z",
-     "title": "Sky Bet Championship: Birmingham City vs West Ham United",
-     "desc": "From St. Andrew's @ Knighthead Park in Birmingham, England, United Kingdom.",
-     "competition": "Sky Bet Championship",
-     "home": "Birmingham City",
-     "away": "West Ham United"
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2026-12-19T17:30:00Z",
@@ -1166,11 +1090,11 @@
     {
      "start": "2026-12-19T18:15:00Z",
      "stop": "2026-12-19T18:30:00Z",
-     "title": "Sky Bet Championship: Birmingham City vs West Ham United",
-     "desc": "From St. Andrew's @ Knighthead Park in Birmingham, England, United Kingdom.",
-     "competition": "Sky Bet Championship",
-     "home": "Birmingham City",
-     "away": "West Ham United"
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2026-12-19T18:30:00Z",
@@ -1306,15 +1230,6 @@
      "competition": null,
      "home": null,
      "away": null
-    },
-    {
-     "start": "2026-12-20T12:00:00Z",
-     "stop": "2026-12-20T14:00:00Z",
-     "title": "Barclays WSL: Charlton Athletic vs Arsenal",
-     "desc": "From The Valley in London.",
-     "competition": "Barclays WSL",
-     "home": "Charlton Athletic",
-     "away": "Arsenal"
     },
     {
      "start": "2026-12-20T12:00:00Z",
@@ -1513,6 +1428,240 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-21T13:00:00Z",
+     "stop": "2026-12-21T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T15:00:00Z",
+     "stop": "2026-12-21T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T17:00:00Z",
+     "stop": "2026-12-21T17:30:00Z",
+     "title": "Golazo Network Update",
+     "desc": "Catch up on all the latest soccer news.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T17:30:00Z",
+     "stop": "2026-12-21T18:00:00Z",
+     "title": "Golazo Network Update",
+     "desc": "Catch up on all the latest soccer news.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T18:00:00Z",
+     "stop": "2026-12-21T20:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T20:00:00Z",
+     "stop": "2026-12-21T21:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T21:00:00Z",
+     "stop": "2026-12-21T21:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T21:15:00Z",
+     "stop": "2026-12-21T21:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T21:30:00Z",
+     "stop": "2026-12-21T21:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T21:45:00Z",
+     "stop": "2026-12-21T22:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T22:00:00Z",
+     "stop": "2026-12-21T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-21T23:00:00Z",
+     "stop": "2026-12-22T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T00:00:00Z",
+     "stop": "2026-12-22T01:30:00Z",
+     "title": "2027 CONCACAF Champions Cup Draw",
+     "desc": "Coverage of the draw to determine the bracket for the 2027 Concacaf Champions Cup.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T01:30:00Z",
+     "stop": "2026-12-22T02:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T02:30:00Z",
+     "stop": "2026-12-22T02:45:00Z",
+     "title": "UCL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T02:45:00Z",
+     "stop": "2026-12-22T03:00:00Z",
+     "title": "UCL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T03:00:00Z",
+     "stop": "2026-12-22T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T04:00:00Z",
+     "stop": "2026-12-22T04:30:00Z",
+     "title": "MASL Monday",
+     "desc": "A weekly look at all the indoor soccer action in the Major Arena Soccer League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T04:30:00Z",
+     "stop": "2026-12-22T05:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T05:30:00Z",
+     "stop": "2026-12-22T06:00:00Z",
+     "title": "MASL Monday",
+     "desc": "A weekly look at all the indoor soccer action in the Major Arena Soccer League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T06:00:00Z",
+     "stop": "2026-12-22T07:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T07:00:00Z",
+     "stop": "2026-12-22T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T08:00:00Z",
+     "stop": "2026-12-22T09:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T09:00:00Z",
+     "stop": "2026-12-22T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T10:00:00Z",
+     "stop": "2026-12-22T11:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-22T11:00:00Z",
+     "stop": "2026-12-22T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1520,28 +1669,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-18T15:00:00.000Z",
-     "stop": "2026-12-18T17:30:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-18T17:30:00.000Z",
-     "stop": "2026-12-18T19:30:00.000Z",
-     "title": "Italian Serie A Soccer",
-     "episode": "Frosinone vs. Lazio",
-     "desc": "From Stadio Benito Stirpe in Frosinone, Lazio, Italy.",
-     "competition": "Italian Serie A Soccer",
-     "home": "Frosinone",
-     "away": "Lazio"
-    },
-    {
-     "start": "2026-12-18T19:30:00.000Z",
-     "stop": "2026-12-18T19:45:00.000Z",
+     "start": "2026-12-19T14:30:00.000Z",
+     "stop": "2026-12-19T15:00:00.000Z",
      "title": "CBS Sports Golazo Matchday",
      "episode": "CBS Sports Golazo Matchday",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
@@ -1550,58 +1679,118 @@
      "away": null
     },
     {
-     "start": "2026-12-18T19:45:00.000Z",
-     "stop": "2026-12-18T22:00:00.000Z",
-     "title": "Italian Serie A Soccer",
-     "episode": "Lecce vs. Internazionale",
-     "desc": "From Via del Mare Stadium in Lecce, Apulia, Italy.",
-     "competition": "Italian Serie A Soccer",
-     "home": "Lecce",
-     "away": "Internazionale"
+     "start": "2026-12-19T15:00:00.000Z",
+     "stop": "2026-12-19T17:00:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Southampton vs. Blackburn Rovers",
+     "desc": "From St. Mary's Stadium in Southampton, Hampshire, England.",
+     "competition": "EFL Championship",
+     "home": "Southampton",
+     "away": "Blackburn Rovers"
     },
     {
-     "start": "2026-12-18T22:00:00.000Z",
-     "stop": "2026-12-18T23:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-19T17:00:00.000Z",
+     "stop": "2026-12-19T17:15:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "West Bromwich Albion vs. Sheffield United",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United"
     },
     {
-     "start": "2026-12-18T23:00:00.000Z",
-     "stop": "2026-12-19T00:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-19T17:15:00.000Z",
+     "stop": "2026-12-19T17:30:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Birmingham City vs. West Ham United",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Birmingham City",
+     "away": "West Ham United"
     },
     {
-     "start": "2026-12-19T00:00:00.000Z",
-     "stop": "2026-12-19T00:30:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2026-12-19T17:30:00.000Z",
+     "stop": "2026-12-19T17:45:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Swansea City vs. Preston North End",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Swansea City",
+     "away": "Preston North End"
     },
     {
-     "start": "2026-12-19T00:30:00.000Z",
-     "stop": "2026-12-19T03:00:00.000Z",
-     "title": "MASL Soccer",
-     "episode": "St. Louis Ambush at Milwaukee Wave",
+     "start": "2026-12-19T17:45:00.000Z",
+     "stop": "2026-12-19T18:00:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Wrexham vs. Queens Park Rangers",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Wrexham",
+     "away": "Queens Park Rangers"
+    },
+    {
+     "start": "2026-12-19T18:00:00.000Z",
+     "stop": "2026-12-19T18:15:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "West Bromwich Albion vs. Sheffield United",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "West Bromwich Albion",
+     "away": "Sheffield United"
+    },
+    {
+     "start": "2026-12-19T18:15:00.000Z",
+     "stop": "2026-12-19T18:30:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Birmingham City vs. West Ham United",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Birmingham City",
+     "away": "West Ham United"
+    },
+    {
+     "start": "2026-12-19T18:30:00.000Z",
+     "stop": "2026-12-19T18:45:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Swansea City vs. Preston North End",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Swansea City",
+     "away": "Preston North End"
+    },
+    {
+     "start": "2026-12-19T18:45:00.000Z",
+     "stop": "2026-12-19T19:00:00.000Z",
+     "title": "EFL Extended Highlights",
+     "episode": "Wrexham vs. Queens Park Rangers",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "EFL Extended Highlights",
+     "home": "Wrexham",
+     "away": "Queens Park Rangers"
+    },
+    {
+     "start": "2026-12-19T19:00:00.000Z",
+     "stop": "2026-12-19T19:45:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-19T03:00:00.000Z",
-     "stop": "2026-12-19T04:00:00.000Z",
+     "start": "2026-12-19T19:45:00.000Z",
+     "stop": "2026-12-19T22:00:00.000Z",
+     "title": "Italian Serie A Soccer",
+     "episode": "AS Roma vs. Juventus",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Italian Serie A Soccer",
+     "home": "AS Roma",
+     "away": "Juventus"
+    },
+    {
+     "start": "2026-12-19T22:00:00.000Z",
+     "stop": "2026-12-19T23:30:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1610,8 +1799,38 @@
      "away": null
     },
     {
-     "start": "2026-12-19T04:00:00.000Z",
-     "stop": "2026-12-19T05:00:00.000Z",
+     "start": "2026-12-19T23:30:00.000Z",
+     "stop": "2026-12-20T01:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T01:00:00.000Z",
+     "stop": "2026-12-20T02:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "Serie A - Milan vs. Como",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "Serie A - Milan",
+     "away": "Como"
+    },
+    {
+     "start": "2026-12-20T02:00:00.000Z",
+     "stop": "2026-12-20T03:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-20T03:00:00.000Z",
+     "stop": "2026-12-20T04:30:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
