@@ -23,6 +23,7 @@ Searched `went_to_ot|WentToOvertime`, `NotScored`, `drama estimate`, `finish` ac
 - codex `2026-07-16-drama-gateway-and-amnesty-zone-held`: the card face and the arc poster are STILL HELD. Nothing here may render on a card face or in a share image.
 - field-relay-nba `docs/CC-CMD-2026-07-06-wenttoot-relay-side.md` and `docs/CC-CMD-2026-07-11-wenttoot-actual-fix.md`: the relay owns `went_to_ot`; this work reads it, never writes it.
 - ADR-002-CONTEXT.md Defense 4 and Step 4 (post-game code), Rule A (pull only, no push), `drama_peak` write-once (`WHERE drama_peak IS NULL`).
+- Added 2026-12-19 (BUILD-ON-A): `CC-CMD-2026-12-19-sport-vocabulary-ledger` maps the five layers of sport-specific vocabulary and holds a ledger of sentences read. It records one per-sport fact this document's `finishWord` also needs: a level score is a "draw" only where a game can end level (this document refuses margin 0 for NHL, NBA and CFB; the finality reading needs the same fact for "1-1 draw"), so the two share one table instead of keeping two. Nothing in this document is changed by that.
 
 ## Probe block (all run 2026-12-11; read-only; the numbers are the spec)
 
