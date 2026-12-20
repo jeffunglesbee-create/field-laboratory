@@ -1,0 +1,90 @@
+self-test: ok {"11":"arithmetic","31":"in-GIO","119-108":"in-GIO","47-3":"absent","11-point":"arithmetic"} empty-GIO nothing found: true | digits of an id or a date are not evidence: true | the brief is not its own evidence: true
+slate read: 33 games on 2026-12-18,2026-12-19 (nba,nhl); 33 final
+
+games: 33 final; GIO answered 33; 0 failed; 33 carry a brief; 0 carry none
+figures cited in those 33 briefs: 170 | in the GIO as a value 47 | arithmetic over the final score 18 | not judged (a one-digit count or small pair matches by accident) 26 | absent 79
+by kind: {"decimal":{"n":38,"in-GIO":2,"arithmetic":0,"not-judged":0,"absent":36},"int":{"n":57,"in-GIO":18,"arithmetic":4,"not-judged":0,"absent":35},"small":{"n":30,"in-GIO":0,"arithmetic":14,"not-judged":16,"absent":0},"pair":{"n":45,"in-GIO":27,"arithmetic":0,"not-judged":10,"absent":8}}
+brief types: {"night_owl":21,"game_live":4,"game_recap":7,"pre_game":1}
+
+ABSENT figures (each with its sentence, for a hand reading):
+ nba OKC @ CHA espn:401910133 | decimal 107.7 | The Hornets exploited the Thunder 107.7 DRTG, which entered the game 7.0 points better than league average, by maximizing field goal percentage and three-point shooting efficiency.
+ nba OKC @ CHA espn:401910133 | decimal 7.0 | The Hornets exploited the Thunder 107.7 DRTG, which entered the game 7.0 points better than league average, by maximizing field goal percentage and three-point shooting efficiency.
+ nba NY @ WSH espn:401910135 | decimal 109.9 | The Knicks entered the contest with a 109.9 DRTG, an elite defense rating 4.8 points better than the league average.
+ nba NY @ WSH espn:401910135 | decimal 4.8 | The Knicks entered the contest with a 109.9 DRTG, an elite defense rating 4.8 points better than the league average.
+ nba GS @ TOR espn:401910139 | int 48 | Toronto Raptors players shot 48 percent from the field, outperforming the 42 percent field goal percentage posted by Golden State Warriors starters.
+ nba GS @ TOR espn:401910139 | int 42 | Toronto Raptors players shot 48 percent from the field, outperforming the 42 percent field goal percentage posted by Golden State Warriors starters.
+ nba UTAH @ BOS espn:401910136 | decimal 111.3 | Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.
+ nba UTAH @ BOS espn:401910136 | decimal 3.4 | Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.
+ nba ORL @ BKN espn:401910137 | decimal 42.0 | The Orlando Magic shot 45.0 percent from the field, while the Brooklyn Nets finished with 42.0 percent shooting.
+ nba ORL @ BKN espn:401910137 | decimal 33.0 | Orlando Magic guards recorded 24 assists, compensating for a 33.0 percent three-point shooting performance.
+ nba ORL @ BKN espn:401910137 | int 44 | Brooklyn Nets forwards grabbed 44 rebounds, yet the 4-point margin favored the visitors.
+ nba CLE @ DET espn:401910138 | decimal 110.8 | The Cavaliers entered the matchup boasting a 110.8 DRTG, which represents an elite defense 3.9 points better than the league average.
+ nba CLE @ DET espn:401910138 | decimal 3.9 | The Cavaliers entered the matchup boasting a 110.8 DRTG, which represents an elite defense 3.9 points better than the league average.
+ nba LAC @ MIA espn:401910134 | decimal 111.0 | Miami Heat utilized their 111.0 DRTG, which stands 3.7 points better than the league average, to stifle the opposition.
+ nba LAC @ MIA espn:401910134 | decimal 3.7 | Miami Heat utilized their 111.0 DRTG, which stands 3.7 points better than the league average, to stifle the opposition.
+ nba HOU @ MEM espn:401910140 | pair 86-66 | Houston holds an 86-66 lead over Memphis with 4:59 remaining in the third quarter at FedExForum.
+ nba HOU @ MEM espn:401910140 | pair 20-7 | Houston maintains a 20-7 record this season heading into the fourth quarter.
+ nba HOU @ MEM espn:401910140 | int 21 | Alperen Sengun leads the Rockets with 21 points and 6 assists tonight, while Cam Spencer paces the Grizzlies with 22 points tonight.
+ nba HOU @ MEM espn:401910140 | int 22 | Alperen Sengun leads the Rockets with 21 points and 6 assists tonight, while Cam Spencer paces the Grizzlies with 22 points tonight.
+ nba PHX @ MIL espn:401910141 | decimal 42.0 | Milwaukee Bucks star Giannis Antetokounmpo recorded 35 points and 12 rebounds, but the team finished with a 42.0 field goal percentage.
+ nba PHX @ MIL espn:401910141 | decimal 40.0 | Phoenix Suns players converted 15 three-pointers at a 40.0 percentage rate, outperforming the 32.0 percentage mark from the Milwaukee Bucks.
+ nba PHX @ MIL espn:401910141 | int 35 | Milwaukee Bucks star Giannis Antetokounmpo recorded 35 points and 12 rebounds, but the team finished with a 42.0 field goal percentage.
+ nba PHX @ MIL espn:401910141 | int 15 | Phoenix Suns players converted 15 three-pointers at a 40.0 percentage rate, outperforming the 32.0 percentage mark from the Milwaukee Bucks.
+ nba LAL @ MIN espn:401910142 | pair 87-85 | Austin Reaves leads the Lakers with 27 points tonight as Los Angeles holds an 87-85 lead over the Timberwolves with 4:32 remaining in the third quarter at Target Center.
+ nba LAL @ MIN espn:401910142 | int 27 | Austin Reaves leads the Lakers with 27 points tonight as Los Angeles holds an 87-85 lead over the Timberwolves with 4:32 remaining in the third quarter at Target Center.
+ nba LAL @ MIN espn:401910142 | int 20 | Jonathan Kuminga paces Minnesota with 20 points tonight, while Luka Doncic records 8 assists tonight to facilitate the Lakers' offense.
+ nba SAC @ NO espn:401910143 | pair 84-79 | Kings lead 84-79 with 1:33 remaining in the third quarter at Smoothie King Center.
+ nba SAC @ NO espn:401910143 | pair 25-22 | Sacramento holds a 31-24 edge in the first, 28-33 in the second, and 25-22 in the third.
+ nba SAC @ NO espn:401910143 | int 22 | Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.
+ nba SAC @ NO espn:401910143 | int 14 | Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.
+ nba SAC @ NO espn:401910143 | int 17 | Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.
+ nba CHI @ SA espn:401910144 | pair 68-67 | Spurs lead 68-67 at the Frost Bank Center with 3:57 remaining in the third quarter.
+ nba CHI @ SA espn:401910144 | int 16 | Dylan Harper leads San Antonio with 16 points tonight, while Isaac Okoro paces Chicago with 14 points tonight.
+ nba CHI @ SA espn:401910144 | int 14 | Dylan Harper leads San Antonio with 16 points tonight, while Isaac Okoro paces Chicago with 14 points tonight.
+ nhl CHI @ OTT nhl:2026020560 | decimal .958 | Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.
+ nhl CHI @ OTT nhl:2026020560 | int 12 | Chicago converted on 2 of 5 power play opportunities, while the Ottawa penalty kill unit surrendered 12 shots during those specific man-advantage intervals.
+ nhl CHI @ OTT nhl:2026020560 | int 24 | Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.
+ nhl CHI @ OTT nhl:2026020560 | int 60 | Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.
+ nhl CHI @ OTT nhl:2026020560 | int 58 | Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.
+ nhl CHI @ OTT nhl:2026020560 | int 18 | Chicago maintained territorial pressure by winning 58% of faceoffs, effectively limiting Ottawa to 18 shots throughout the final 40 minutes of play.
+ nhl CHI @ OTT nhl:2026020560 | int 40 | Chicago maintained territorial pressure by winning 58% of faceoffs, effectively limiting Ottawa to 18 shots throughout the final 40 minutes of play.
+ nhl DET @ PHI nhl:2026020562 | pair 34-26 | Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.
+ nhl DET @ PHI nhl:2026020562 | decimal 92.3 | Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.
+ nhl DET @ PHI nhl:2026020562 | int 60 | Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.
+ nhl SEA @ PIT nhl:2026020563 | decimal .902 | Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.
+ nhl SEA @ PIT nhl:2026020563 | int 37 | Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.
+ nhl SEA @ PIT nhl:2026020563 | int 41 | Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.
+ nhl SEA @ PIT nhl:2026020563 | int 18 | Pittsburgh Penguins defenders blocked 18 shots to protect the lead.
+ nhl MTL @ BUF nhl:2026020559 | decimal 24.1 | Montreal entered the contest with a 24.1% power play, a figure reflecting a +6.1pts advantage over the playoff average.
+ nhl ANA @ MIN nhl:2026020564 | decimal 31.6 | The Ducks entered the matchup with a 31.6% power play, marking a +13.6pts increase over the playoff average.
+ nhl ANA @ MIN nhl:2026020564 | int 13 | The Ducks entered the matchup with a 31.6% power play, marking a +13.6pts increase over the playoff average.
+ nhl ANA @ MIN nhl:2026020564 | int 60 | Minnesota maintained defensive structure throughout the 60 minutes to neutralize Anaheim’s special teams.
+ nhl CAR @ COL nhl:2026020565 | decimal 11.1 | The Hurricanes entered the contest with an 11.1% power play percentage, a figure sitting 6.9 points below the current playoff average.
+ nhl CAR @ COL nhl:2026020565 | decimal 6.9 | The Hurricanes entered the contest with an 11.1% power play percentage, a figure sitting 6.9 points below the current playoff average.
+ nba POR @ CHA espn:401910145 | decimal 111.1 | Portland Trail Blazers 119-108 victory over the Charlotte Hornets hinged on a defensive performance anchored by a 111.1 DRTG, which stands 3.6 points better than the league average.
+ nba POR @ CHA espn:401910145 | decimal 3.6 | Portland Trail Blazers 119-108 victory over the Charlotte Hornets hinged on a defensive performance anchored by a 111.1 DRTG, which stands 3.6 points better than the league average.
+ nba ORL @ ATL espn:401910146 | decimal 42.0 | Trae Young directed the offense with 12 assists, helping Atlanta overcome a 42.0 field goal percentage from Orlando.
+ nba ORL @ ATL espn:401910146 | decimal 35.0 | Jalen Johnson contributed 10 rebounds to secure possessions, while the Hawks maintained a 35.0 three-point shooting clip to distance themselves from the Magic.
+ nba ORL @ ATL espn:401910146 | int 10 | Jalen Johnson contributed 10 rebounds to secure possessions, while the Hawks maintained a 35.0 three-point shooting clip to distance themselves from the Magic.
+ nba CHI @ DAL espn:401910147 | decimal 25.8 | Cooper Flagg averages 25.8 PPG this season for the Mavericks, who defend their home court tonight after posting a 9-5 record at American Airlines Center this season.
+ nba CHI @ DAL espn:401910147 | decimal 20.8 | Norman Powell contributes 20.8 PPG this season for the Bulls, who carry a 6-6 road record into this matchup against the Mavericks.
+ nba LAL @ DEN espn:401910148 | decimal 52.0 | Anthony Davis anchored the interior with 14 rebounds and 2 assists, while LeBron James managed 26 points on 52.0 field goal percentage.
+ nba LAL @ DEN espn:401910148 | decimal 38.0 | The 8-point margin reflects a shift in efficiency as Los Angeles improved to 38.0 three-point shooting.
+ nba LAL @ DEN espn:401910148 | decimal 22.0 | Denver struggled to maintain rhythm, finishing with 22.0 three-point shooting as Nikola Jokic recorded 10 assists.
+ nba LAL @ DEN espn:401910148 | decimal 44.0 | This 114-106 outcome forces a tighter series dynamic heading into the next matchup, as Los Angeles adjusted defensive rotations to limit Denver to 44.0 field goal percentage.
+ nba LAL @ DEN espn:401910148 | int 14 | Los Angeles Lakers secured a 114-106 result to narrow the series record to 1-2.
+ nhl BOS @ NJD nhl:2026020567 | pair 34-28 | The Devils outshot the Bruins 34-28 throughout the 60 minutes.
+ nhl BOS @ NJD nhl:2026020567 | decimal .929 | New Jersey goaltender Jacob Markstrom finished the contest with a .929 save percentage.
+ nhl BOS @ NJD nhl:2026020567 | int 60 | The Devils outshot the Bruins 34-28 throughout the 60 minutes.
+ nhl BOS @ NJD nhl:2026020567 | int 28 | The Devils outshot the Bruins 34-28 throughout the 60 minutes.
+ nhl CGY @ FLA nhl:2026020568 | int 60 | Florida maintained defensive structure throughout the 60 minutes, ensuring the 3-goal deficit remained intact until the final buzzer.
+ nhl UTA @ EDM nhl:2026020569 | decimal 92.9 | Edmonton goaltender Stuart Skinner finished with a 92.9 save percentage.
+ nhl UTA @ EDM nhl:2026020569 | decimal 90.6 | Utah goaltender Connor Ingram stopped 29 of 32 shots for a 90.6 save percentage.
+ nhl UTA @ EDM nhl:2026020569 | int 32 | Edmonton registered 32 shots on goal compared to 28 shots from Utah.
+ nhl UTA @ EDM nhl:2026020569 | int 28 | Edmonton registered 32 shots on goal compared to 28 shots from Utah.
+ nhl UTA @ EDM nhl:2026020569 | int 29 | Utah goaltender Connor Ingram stopped 29 of 32 shots for a 90.6 save percentage.
+ nhl UTA @ EDM nhl:2026020569 | int 54 | Edmonton maintained a 54 percent faceoff win rate throughout the game.
+ nhl TBL @ TOR nhl:2026020570 | decimal .971 | Dennis Hildeby’s .971 save percentage was the real story, however, as he turned away everything but a single puck to keep the Lightning in total control.
+ nhl MTL @ MIN nhl:2026020573 | decimal 93.3 | Fowler’s 93.3% save percentage was the quiet backbone of Montréal’s 4-3 victory, keeping the Canadiens upright while the Wild pushed the pace in their own building.
+
+NOT SHOWN: whether a window label ("this season", "in the game") sits beside each figure; that needs the hand reading above.

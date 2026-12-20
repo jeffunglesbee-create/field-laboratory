@@ -1,0 +1,100 @@
+{
+ "in_game_snapshot": {
+  "event": "401892969",
+  "state": "in",
+  "detail": "2:09 - 3rd",
+  "competitors": [
+   {
+    "abbr": "VAN",
+    "score": "1",
+    "records": [
+     {
+      "name": "overall",
+      "type": "total",
+      "summary": "7-28-2"
+     },
+     {
+      "name": "Home",
+      "type": "home",
+      "summary": "2-14-0"
+     },
+     {
+      "name": "Road",
+      "type": "road",
+      "summary": "5-14-2"
+     }
+    ]
+   },
+   {
+    "abbr": "SJ",
+    "score": "2",
+    "records": [
+     {
+      "name": "overall",
+      "type": "total",
+      "summary": "17-18-3"
+     },
+     {
+      "name": "Home",
+      "type": "home",
+      "summary": "10-7-1"
+     },
+     {
+      "name": "Road",
+      "type": "road",
+      "summary": "7-11-2"
+     }
+    ]
+   }
+  ]
+ },
+ "final_snapshot": {
+  "event": "401892969",
+  "state": "post",
+  "detail": "Final",
+  "competitors": [
+   {
+    "abbr": "VAN",
+    "score": "1",
+    "records": [
+     {
+      "name": "YTD",
+      "type": "ytd",
+      "summary": "7-29-2"
+     },
+     {
+      "name": "Home",
+      "type": "home",
+      "summary": "2-15-0"
+     },
+     {
+      "name": "Road",
+      "type": "road",
+      "summary": "5-14-2"
+     }
+    ]
+   },
+   {
+    "abbr": "SJ",
+    "score": "2",
+    "records": [
+     {
+      "name": "YTD",
+      "type": "ytd",
+      "summary": "18-18-3"
+     },
+     {
+      "name": "Home",
+      "type": "home",
+      "summary": "10-7-1"
+     },
+     {
+      "name": "Road",
+      "type": "road",
+      "summary": "8-11-2"
+     }
+    ]
+   }
+  ]
+ }
+}

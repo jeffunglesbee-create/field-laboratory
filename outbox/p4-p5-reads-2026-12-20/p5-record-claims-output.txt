@@ -1,0 +1,5 @@
+final games read: 33; with a brief: 33; with a record claim ("improved to"/"fell to"...): 1
+
+2026-12-18 nhl DET@PHI post 
+  ESPN post-final: PHI 5 W [YTD:14-17-6,Home:9-7-3,Road:5-10-3] | DET 2 [YTD:12-18-5,Home:6-10-3,Road:6-8-2]
+  CLAIM falls to 0-1 |  The Flyers now hold a 1-0 record in head-to-head play, while Detroit falls to 0-1 in these specific matchups this season.

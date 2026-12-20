@@ -1,0 +1,11 @@
+final NBA games on 2026-12-19: 4; no prompt records: 0; no final recap prompt: 2
+final recap prompt carries the POST-game record: 2; the PRE-game record: 0; neither: 0
+last in-progress prompt carries the PRE-game record: 4; the post-game record: 0; neither: 0
+  401910145 types: game_live/Scheduled, game_live/In Progress, game_live/Halftime, game_recap/Final
+  2026-12-19 401910145 CHA108 POR119 | ESPN pre 9-17,16-11 post 9-18,17-11 | last live prompt 16-11,9-17 @01:31 | final prompt 17-11,9-18 @01:45
+  401910146 types: game_live/Scheduled, game_live/In Progress, game_live/Halftime, game_recap/Final
+  2026-12-19 401910146 ATL99 ORL91 | ESPN pre 16-10,14-12 post 17-10,14-13 | last live prompt 14-12,16-10 @02:31 | final prompt 14-13,17-10 @02:45
+  401910147 types: game_live/Scheduled, game_live/In Progress, game_live/Halftime
+  2026-12-19 401910147 DAL128 CHI107 | ESPN pre 15-11,12-15 post 16-11,12-16 | last live prompt 12-15,15-11 @02:45 | final prompt -
+  401910148 types: game_live/Scheduled, game_live/In Progress
+  2026-12-19 401910148 DEN106 LAL114 | ESPN pre 14-11,21-6 post 14-12,22-6 | last live prompt 21-6,14-11 @02:46 | final prompt -
