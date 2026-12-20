@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `70b5873` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: task 2's done artifact is reworded on the owner's yes, and the lab's pushed state is corrected in the CC-CMD |
+| `c62b4dd` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d9f2b5c` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50562056117 |
 | `4140348` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the sport-vocabulary CC-CMD records tasks 2 and 3 as pushed and deployed in the relay, with the reads after the deploy |
 | `0195d52` | 2026-12-19 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the stock read under the relay's finish table is recorded in the sport-vocabulary CC-CMD |
