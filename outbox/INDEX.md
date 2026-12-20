@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `960f228` | 2026-12-20 | [cc-session-2026-12-19-live-checks-feed-lab.md](cc-session-2026-12-19-live-checks-feed-lab.md) | docs: the first daily live-checks record exists (2026-12-19, from a dispatch); the schedule had not run, so the status lines say so |
+| `fa4c7e7` | 2026-12-20 | [live-checks-by-sport-2026-12-19.json](live-checks-by-sport-2026-12-19.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 50599864133 |
+| `364084a` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `aab0bae` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50594161621 |
 | `c0ac2f1` | 2026-12-20 | [cc-session-2026-12-20-p4-p5-reads-lab.md](cc-session-2026-12-20-p4-p5-reads-lab.md) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
 | `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p4-gio-figures-output.txt](p4-p5-reads-2026-12-20/p4-gio-figures-output.txt) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
