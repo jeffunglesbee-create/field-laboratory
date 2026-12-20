@@ -1,0 +1,2 @@
+{"games":70,"feed_days_read":16,"feed_http_non200":[],"feed_rows_min_max":[250,474],"recap_served_on_ET_day":0,"recap_served_on_ET_day_plus_1":70,"recap_served_on_stored_day":70,"neither":0,"both":0}
+not on ET+1 feed: []
