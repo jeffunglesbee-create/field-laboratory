@@ -436,6 +436,38 @@ const figureWindowHolds = j => {
   return c.compared >= 1
 }
 
+/// A1 follow-on item 8: the relay files a game recap's briefs row under the game's Eastern day (field-relay-nba
+/// `c68d97bd0`, owner 2026-12-20: "Dating a day later is not intended."). Before it, `briefs.date` was the UTC day
+/// of the job's enqueue, so a recap written after 00:00Z was filed under the day AFTER its game.
+///
+/// What is read: `GET /context/date/<D>` lists the briefs filed under D (`SELECT * FROM briefs WHERE date = ?`),
+/// each with `date` (a day) and `created_at` (`YYYY-MM-DD HH:MM:SS`, UTC). The fix is observable as a recap filed
+/// under D but WRITTEN on a later UTC day: `substr(created_at, 1, 10) > date`.
+///
+/// WHY THE ROWS ARE NARROWED TO `nhl:`-KEYED CRON RECAPS. The first candidate, any recap written on a later UTC
+/// day than its date, was refuted by one query before this was written (D1 `field-archive`, 2026-12-20): 63 of
+/// 496 cron recaps since 2026-12-06 already satisfy it, with the relay unchanged (NHL 24, NBA 27, NFL 7, CFB 3,
+/// MLS 2, all keyed by an ESPN id). Those rows were filed first by the archive capture under the game's day and
+/// written later. A predicate that counted them would read LANDED on the day it was written. The 108 `nhl:`-keyed
+/// cron recaps (the NHL-final enqueue site's key) satisfy it in 0 of 108, every one filed under the UTC day it was
+/// written, so a row of that kind written after 00:00Z and filed under the day before can only have come from a
+/// job that carried `gameDay`. `source` is part of the narrowing for the same reason: a `completion-trigger` or
+/// `kv_sweep` row is not written by that site.
+///
+/// Three states. `null` = no `nhl:`-keyed cron recap is filed under this date (an NHL-free day, or the day before
+/// anything was recapped): nothing to observe, which is not "not yet". `true` = at least one was written on a later
+/// UTC day than its date. `false` = such rows exist and every one was written on its own day, which is also what an
+/// early game reads after the fix, so for an OPEN ask it means "not yet" and nothing else. A payload that is not
+/// the contracted shape reads `false`.
+const briefRowDateLanded = j => {
+  if (!Array.isArray(j?.briefs)) return false
+  const rows = j.briefs.filter(b => b?.brief_type === 'game_recap' && b?.source === 'cron' &&
+    typeof b?.game_id === 'string' && b.game_id.startsWith('nhl:'))
+  if (rows.length === 0) return null
+  const day = v => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}/.test(v)) ? v.slice(0, 10) : null
+  return rows.some(b => day(b.created_at) !== null && day(b.date) !== null && day(b.created_at) > day(b.date))
+}
+
 /** Each OPEN ask, and the observable fact that would show it landed. */
 const ASKS = [
   {
@@ -530,6 +562,19 @@ const ASKS = [
       { sport: 'PGA Tour', home: null, away: null, home_score: -6, away_score: -6 },
     ] } },
     note: "relay 218ede4 flags the LEAGUES entry individual:true and gates the catch-up write. Reads `no rows` on any date with no golf row, which is correct and expected off-season — only a date carrying a sport='golf' row can testify. The historical sport='PGA Tour' rows are NOT covered here: deleting archive rows needs explicit human approval and is step 4 of the filed CC-CMD",
+  },
+  {
+    cmd: 'CC-CMD-2026-08-23-finality-dimension (A1 follow-on item 8, brief-row-date)',
+    ask: "an NHL recap the relay wrote after 00:00Z is filed under its game's Eastern day, not the day after",
+    // Yesterday (UTC) at the sentinel's 06:35Z run is the Eastern day of the evening before, whose late games were
+    // recapped between 00:00Z and the run. `/context/date/<D>` lists the briefs filed under D.
+    route: `/context/date/${yesterdayUTC()}`,
+    landed: briefRowDateLanded,
+    // The pre-fix shape on a real day: an `nhl:`-keyed cron recap filed under the UTC day it was written (read
+    // 2026-12-19, id game_recap_nhl_nhl:2026020561, date 2026-12-19, created_at 2026-12-19 02:46:49). Rows exist, so
+    // this exercises the "not yet" path and not the null gate.
+    mustFailOn: { briefs: [{ brief_type: 'game_recap', source: 'cron', game_id: 'nhl:2026020561', date: '2026-12-19', created_at: '2026-12-19 02:46:49' }] },
+    note: 'field-relay-nba c68d97bd0, local until pushed, then a deploy. Reads `no rows` on a date with no nhl:-keyed cron recap, `not yet` while every one was written on its own day (every row before the deploy, 0 of 108), and LANDED once one was written on a later UTC day than the day it is filed under. When it lands, promote it to LANDED (once, with landedOn and landedIn) and tag the CC-CMD claim resolved. Game-complete and golf-round send no gameDay by design and are not read here.',
   },
 ]
 
@@ -845,6 +890,55 @@ if (SELF_TEST) {
   check('figure-window: the route names the path, exactly one UTC date and the NBA',
     /^\/quality\/figure-window\?date=\d{4}-\d{2}-\d{2}&sport=NBA$/.test(fw.route),
     `the sentinel would read ${fw.route}, which is not one date of the NBA record`)
+
+  // A1 follow-on item 8: the briefs row's date. Still an open ask, so it is looked up in BOTH lists for the reason the
+  // figure-window block gives (a hard-coded list stops exercising an entry silently at the moment it is promoted).
+  const brEntry = [...ASKS, ...LANDED].find(a => a.cmd.includes('brief-row-date'))
+  check('brief-row-date: the entry exists, so the rows below are exercising something',
+    !!brEntry && typeof (brEntry.landed ?? brEntry.holds) === 'function',
+    'find returned nothing: every brief-row-date row below would throw or pass vacuously')
+  const br = brEntry.landed ?? brEntry.holds
+  const brRow = (over = {}) => ({ brief_type: 'game_recap', source: 'cron', game_id: 'nhl:2026020561', date: '2026-12-19', created_at: '2026-12-19 02:46:49', ...over })
+  check('brief-row-date: an nhl: cron recap written on the day AFTER the day it is filed under is LANDED',
+    br({ briefs: [brRow({ created_at: '2026-12-20 02:46:49' })] }) === true,
+    'the fix being live does not read as landed')
+  check('brief-row-date: ONE such row among rows written on their own day is LANDED (the early games do not mask it)',
+    br({ briefs: [brRow(), brRow({ game_id: 'nhl:2026020562' }), brRow({ game_id: 'nhl:2026020563', created_at: '2026-12-20 03:10:00' })] }) === true,
+    'a day with early and late games reads as not yet')
+  check('brief-row-date: the real pre-fix shape (written on the day it is filed under) is false, never landed',
+    br({ briefs: [brRow()] }) === false,
+    'the defect surviving reads as landed')
+  check('brief-row-date: rows written on their own day are false, not null (rows exist)',
+    br({ briefs: [brRow(), brRow({ game_id: 'nhl:2026020562' })] }) === false,
+    'a day with recaps reads as nothing to observe')
+  // THE REFUTED PREMISE, as a control: 63 of 496 cron recaps since 2026-12-06 were written on a later UTC day than their date
+  // with the relay unchanged. They are keyed by an ESPN id, so they must not count.
+  check('brief-row-date: an ESPN-keyed recap written on a later day (63 of 496 already, before the fix) is not evidence',
+    br({ briefs: [brRow({ game_id: '401910146', sport: 'NBA', created_at: '2026-12-20 01:10:00' })] }) === null &&
+    br({ briefs: [brRow(), brRow({ game_id: '401910146', created_at: '2026-12-20 01:10:00' })] }) === false,
+    'the capture-first rows read as the fix landing, on the day this was written')
+  check('brief-row-date: a completion-trigger or kv_sweep row is not written by the NHL-final site and does not count',
+    br({ briefs: [brRow({ source: 'completion-trigger', created_at: '2026-12-20 02:00:00' })] }) === null &&
+    br({ briefs: [brRow({ source: 'kv_sweep', created_at: '2026-12-20 02:00:00' })] }) === null,
+    'another writer\'s late row reads as the fix landing')
+  check('brief-row-date: a row that is not a game_recap does not count',
+    br({ briefs: [brRow({ brief_type: 'pre_game', created_at: '2026-12-20 02:00:00' })] }) === null,
+    'a pre-game brief written late reads as the fix landing')
+  check('brief-row-date: a day with no nhl: cron recap is null (nothing to observe), never not-yet',
+    br({ briefs: [] }) === null && br({ briefs: [{ brief_type: 'game_recap', source: 'cron', game_id: '401910146', date: '2026-12-19', created_at: '2026-12-19 03:00:00' }] }) === null,
+    'an NHL-free day reads as the fix not yet landed')
+  check('brief-row-date: the same day is not later (a row written at 23:59 on its own day)',
+    br({ briefs: [brRow({ created_at: '2026-12-19 23:59:59' })] }) === false,
+    'a same-day row reads as landed: the comparison is >= and not >')
+  check('brief-row-date: a created_at or date that is not a day string does not count',
+    br({ briefs: [brRow({ created_at: null }), brRow({ date: undefined, created_at: '2026-12-20 02:00:00' }), brRow({ created_at: 12345 }), brRow({ created_at: 'tomorrow' }), brRow({ date: 'yesterday', created_at: '2026-12-20 02:00:00' })] }) === false,
+    'a malformed row reads as landed')
+  check('brief-row-date: the catch-all body, an empty body and a body with no briefs array are false, never null',
+    br({ error: 'path-not-whitelisted' }) === false && br({}) === false && br(null) === false && br({ briefs: null }) === false,
+    'a route that stopped answering in the contracted shape reads as nothing to observe')
+  check('brief-row-date: the route reads the briefs of one UTC date',
+    /^\/context\/date\/\d{4}-\d{2}-\d{2}$/.test(brEntry.route),
+    `the sentinel would read ${brEntry.route}, which is not one date's briefs`)
 
   // ── the three-state driver, which is what actually broke ──────────────────
   check('a predicate returning null reads NOT OBSERVABLE, not REGRESSED',
