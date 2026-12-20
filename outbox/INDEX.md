@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c5898b7` | 2026-12-20 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-20T12:51 [skip ci] |
 | `960f228` | 2026-12-20 | [cc-session-2026-12-19-live-checks-feed-lab.md](cc-session-2026-12-19-live-checks-feed-lab.md) | docs: the first daily live-checks record exists (2026-12-19, from a dispatch); the schedule had not run, so the status lines say so |
 | `fa4c7e7` | 2026-12-20 | [live-checks-by-sport-2026-12-19.json](live-checks-by-sport-2026-12-19.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 50599864133 |
 | `364084a` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
