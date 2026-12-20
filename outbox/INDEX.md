@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4140348` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the sport-vocabulary CC-CMD records tasks 2 and 3 as pushed and deployed in the relay, with the reads after the deploy |
+| `0195d52` | 2026-12-19 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the stock read under the relay's finish table is recorded in the sport-vocabulary CC-CMD |
+| `d0c9878` | 2026-12-19 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the sport-vocabulary ledger takes eleven more sentences and task 2 is recorded as built locally in the relay, push held |
+| `d8ecfbb` | 2026-12-19 | [cc-session-2026-12-19-live-checks-feed-lab.md](cc-session-2026-12-19-live-checks-feed-lab.md) | feat: a daily record of the relay's live-brief checks per sport label, insert-only, never written if it contradicts itself |
 | `e2cc4c4` | 2026-12-19 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-19T21:41 [skip ci] |
 | `8f84bad` | 2026-12-19 | [cc-session-2026-12-19-live-refusal-a1-lab.md](cc-session-2026-12-19-live-refusal-a1-lab.md) | docs: sport-specific vocabulary gets one CC-CMD and a sentence ledger, linked from the two documents it touches |
 | `8f84bad` | 2026-12-19 | [cc-session-2026-12-19-sport-vocabulary-ledger-lab.md](cc-session-2026-12-19-sport-vocabulary-ledger-lab.md) | docs: sport-specific vocabulary gets one CC-CMD and a sentence ledger, linked from the two documents it touches |
