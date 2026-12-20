@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `94fb4ce` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50674964595 |
+| `e153776` | 2026-12-20 | [cc-session-2026-12-20-brief-row-date-lab.md](cc-session-2026-12-20-brief-row-date-lab.md) | feat: the drift sentinel reads whether the relay files a late NHL recap under its game's day |
+| `8e3d3ad` | 2026-12-20 | [briefs-date-census-2026-12-20.md](briefs-date-census-2026-12-20.md) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
+| `8e3d3ad` | 2026-12-20 | [nhl-recap-date-check-2026-12-20.mjs](nhl-recap-date-check-2026-12-20.mjs) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
+| `8e3d3ad` | 2026-12-20 | [nhl-recap-date-check-2026-12-20.out.txt](nhl-recap-date-check-2026-12-20.out.txt) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
+| `8e3d3ad` | 2026-12-20 | [nhl-recap-served-check-2026-12-20.mjs](nhl-recap-served-check-2026-12-20.mjs) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
+| `8e3d3ad` | 2026-12-20 | [nhl-recap-served-check-2026-12-20.out.txt](nhl-recap-served-check-2026-12-20.out.txt) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
 | `6d3d8d6` | 2026-12-20 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `6d3d8d6` | 2026-12-20 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `6d3d8d6` | 2026-12-20 | [sport-vocabulary-2026-12-20T17-07-12-249Z.json](sport-vocabulary-2026-12-20T17-07-12-249Z.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
