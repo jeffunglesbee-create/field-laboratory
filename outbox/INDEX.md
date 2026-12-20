@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d9f2b5c` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50562056117 |
 | `4140348` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the sport-vocabulary CC-CMD records tasks 2 and 3 as pushed and deployed in the relay, with the reads after the deploy |
 | `0195d52` | 2026-12-19 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the stock read under the relay's finish table is recorded in the sport-vocabulary CC-CMD |
 | `d0c9878` | 2026-12-19 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: the sport-vocabulary ledger takes eleven more sentences and task 2 is recorded as built locally in the relay, push held |
