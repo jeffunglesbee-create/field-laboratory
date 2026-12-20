@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **green** on `d53cd78` — but that is not `main` HEAD
+`live-check` (post-deploy, against the deployed page): **running** on `e80aaa2`
 
 ## Is it published?
 
