@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `f44e2c5` | 2026-12-20 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-20T21:55 [skip ci] |
+| `8c98531` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `94fb4ce` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50674964595 |
 | `e153776` | 2026-12-20 | [cc-session-2026-12-20-brief-row-date-lab.md](cc-session-2026-12-20-brief-row-date-lab.md) | feat: the drift sentinel reads whether the relay files a late NHL recap under its game's day |
 | `8e3d3ad` | 2026-12-20 | [briefs-date-census-2026-12-20.md](briefs-date-census-2026-12-20.md) | docs: finality CC-CMD records the route (a) probe, the NHL dates and the owner ruling on day-later dating |
