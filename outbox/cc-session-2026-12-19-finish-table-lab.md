@@ -21,17 +21,17 @@ Scope: task 2 of `docs/CC-CMD-2026-12-19-sport-vocabulary-ledger.md`, the lab ha
 
 ## The stock read (added after the owner's "run step 1", 2026-12-19 22:43Z)
 
-The relay's `outbox/finish-table-stock-scan-2026-12-19.mjs` read every stored `game_live` (4,672 of 4,672) and `game_recap` (5,574 of 5,574) brief through the shipped table: a row fires on 8 of 10,246, all 8 already ledger sentences, and the live reading moves on 6. The CC-CMD's task 2 and task 4 entries carry the numbers. Two consequences are written there and need the owner: the done artifact's "20 per class" cannot be met from the stock (3, 4 and 1 candidates, all read), and the football row has no stored `game_live` row, only `live_check_records` id 82 and a quoted fragment.
+The relay's `outbox/finish-table-stock-scan-2026-12-19.mjs` read every stored `game_live` (4,672 of 4,672) and `game_recap` (5,574 of 5,574) brief through the shipped table: a row fires on 8 of 10,246, all 8 already ledger sentences, and the live reading moves on 6. The CC-CMD's task 2 and task 4 entries carry the numbers. Two consequences are written there: the done artifact's "20 per class" cannot be met from the stock (3, 4 and 1 candidates, all read), which the owner resolved on 2026-12-20 ("Yes, reword it"; the new wording is in the CC-CMD's task 2), and the football row has no stored `game_live` row, only `live_check_records` id 82 and a quoted fragment.
 
 ## Not verified, each with its unblock (Rule 74)
 
 - The table in production. Blocked by the relay push, which deploys the Worker. Unblocked by the owner's yes to that push and a green deploy; the reads are listed in the relay session doc.
-- The task 2 done artifact as written (a hand-read sample of 20 final-calling texts per class). The stock read shows it is not reachable: 3, 4 and 1 candidates, all read. It needs the owner's rewording; seeing new rows after the deploy needs a column or a retained draft on `live_check_records` (a D1 schema change, the owner's call).
+- Seeing a table hit at write time. The task 2 done artifact was reworded on the owner's yes of 2026-12-20 (every stock row read by hand, plus each new row read as it appears; met on the stock at the scan of 2026-12-20 00:50Z); a hit overwritten before a scan runs, or a draft the table hides, is not seen without a column or a retained draft on `live_check_records` (a D1 schema change, the owner's call, still open).
 - The earlier-game marker (L-017, L-018) is a ledger sentence and is not built; it enters the table only after the task 4 read says how many real final cues it would hide.
 
 ## Order of the pushes, when the owner says yes (one yes per push)
 
-The relay first (it carries the code and deploys), then this repository, cherry-picked onto `origin/main` without `68c6399c`, the sentinel promotion that waits for the 2026-12-20 07:00Z read and its own yes. The relay half is done: pushed on two yeses (`64641c759`..`a9b60cfb5`, then `4f8c94590` and `837da4b65`) and deployed (Deploy RELAY Worker run 50556592837, Repo guards run 50556592987, both green; the deploy step finished 2026-12-20 00:44Z). Nothing in this repository is pushed.
+The relay first (it carries the code and deploys), then this repository, cherry-picked onto `origin/main` without `68c6399c`, the sentinel promotion that waits for the 2026-12-20 07:00Z read and its own yes. The relay half is done: pushed on two yeses (`64641c759`..`a9b60cfb5`, then `4f8c94590` and `837da4b65`) and deployed (Deploy RELAY Worker run 50556592837, Repo guards run 50556592987, both green; the deploy step finished 2026-12-20 00:44Z). This repository's five commits (`d8ecfbbd`..`41403483`) were pushed on a third yes and read green (verify run 50562056117, guards run 50562056235); `89edad26`, the sentinel promotion, is the only commit still local.
 
 ## Read after the relay deploy, 2026-12-20 00:50Z
 
