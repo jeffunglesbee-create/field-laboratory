@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6d3d8d6` | 2026-12-20 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-20 [skip ci] |
+| `6d3d8d6` | 2026-12-20 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
+| `6d3d8d6` | 2026-12-20 | [sport-vocabulary-2026-12-20T17-07-12-249Z.json](sport-vocabulary-2026-12-20T17-07-12-249Z.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `c5898b7` | 2026-12-20 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-20T12:51 [skip ci] |
 | `960f228` | 2026-12-20 | [cc-session-2026-12-19-live-checks-feed-lab.md](cc-session-2026-12-19-live-checks-feed-lab.md) | docs: the first daily live-checks record exists (2026-12-19, from a dispatch); the schedule had not run, so the status lines say so |
 | `fa4c7e7` | 2026-12-20 | [live-checks-by-sport-2026-12-19.json](live-checks-by-sport-2026-12-19.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 50599864133 |
