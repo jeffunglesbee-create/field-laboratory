@@ -31,4 +31,13 @@ The relay's `outbox/finish-table-stock-scan-2026-12-19.mjs` read every stored `g
 
 ## Order of the pushes, when the owner says yes (one yes per push)
 
-The relay first (it carries the code and deploys), then this repository, cherry-picked onto `origin/main` without `68c6399c`, the sentinel promotion that waits for the 2026-12-20 07:00Z read and its own yes. Nothing here is pushed.
+The relay first (it carries the code and deploys), then this repository, cherry-picked onto `origin/main` without `68c6399c`, the sentinel promotion that waits for the 2026-12-20 07:00Z read and its own yes. The relay half is done: pushed on two yeses (`64641c759`..`a9b60cfb5`, then `4f8c94590` and `837da4b65`) and deployed (Deploy RELAY Worker run 50556592837, Repo guards run 50556592987, both green; the deploy step finished 2026-12-20 00:44Z). Nothing in this repository is pushed.
+
+## Read after the relay deploy, 2026-12-20 00:50Z
+
+1. Refused rows on production: `GET /quality/live-checks?outcome=refused&limit=50` answers `total` 1, record 13 (EFL League Two, recorded 2026-12-19 16:46Z, before the deploy), draft "holds a 1-1 draw". The deployed module reads that draft `calls-a-live-game-final` without the sport and `no-clear-reading` with it (`finish.applied` `soccer-holds-a-draw`). No refusal has been recorded since the deploy. Coverage: 1 of 1 refused row read.
+2. Stock scan re-run (`outbox/finish-table-stock-scan-2026-12-19.mjs` in the relay, exit 0): the table fires on 8 of 10,251 stored rows, the control of 8 known rows held (missing 0, read differently 0, rows outside the ledger 0).
+3. Served-brief read for nba, nhl and cfb: NOT JUDGED, 0 live games each at 00:51Z (exit 2). It proves nothing about the table.
+
+Not read: the table's effect on a new draft (needs a game in play whose draft uses one of the three phrases); a hidden phrase records as clean with no draft text, so a table hit is not visible in the feed until `live_check_records` gains a column or a retained draft, a D1 schema change that is the owner's call. The relay's session doc reads 2 and 3 wait for a live soccer, football or hockey game.
+
