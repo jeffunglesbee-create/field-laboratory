@@ -12,6 +12,21 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `aab0bae` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50594161621 |
+| `c0ac2f1` | 2026-12-20 | [cc-session-2026-12-20-p4-p5-reads-lab.md](cc-session-2026-12-20-p4-p5-reads-lab.md) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p4-gio-figures-output.txt](p4-p5-reads-2026-12-20/p4-gio-figures-output.txt) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p4-gio-figures.json](p4-p5-reads-2026-12-20/p4-gio-figures.json) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p4-gio-figures.mjs](p4-p5-reads-2026-12-20/p4-gio-figures.mjs) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-claims.mjs](p4-p5-reads-2026-12-20/p5-claims.mjs) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-espn-nhl-record-types-excerpt.json](p4-p5-reads-2026-12-20/p5-espn-nhl-record-types-excerpt.json) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-nhl-transition-vancouver-sanjose.jsonl](p4-p5-reads-2026-12-20/p5-nhl-transition-vancouver-sanjose.jsonl) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-prompt-records-output.txt](p4-p5-reads-2026-12-20/p5-prompt-records-output.txt) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-prompt-records-per-cycle-output.txt](p4-p5-reads-2026-12-20/p5-prompt-records-per-cycle-output.txt) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-prompts.mjs](p4-p5-reads-2026-12-20/p5-prompts.mjs) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-quant.mjs](p4-p5-reads-2026-12-20/p5-quant.mjs) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/p5-record-claims-output.txt](p4-p5-reads-2026-12-20/p5-record-claims-output.txt) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `c0ac2f1` | 2026-12-20 | [p4-p5-reads-2026-12-20/poll-p5.mjs](p4-p5-reads-2026-12-20/poll-p5.mjs) | docs: premises P4 and P5 of the finality CC-CMD are measured, with the reads, scripts and outputs kept |
+| `f1a80fe` | 2026-12-19 | [cc-session-2026-12-19-figure-window-sentinel-promotion-lab.md](cc-session-2026-12-19-figure-window-sentinel-promotion-lab.md) | feat: the drift sentinel treats the figure-window record as a landed fact, keyed to NBA rows, with a state for a date that has none |
 | `9cd3385` | 2026-12-20 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `9cd3385` | 2026-12-20 | [sport-vocabulary-2026-12-20T06-44-56-978Z.json](sport-vocabulary-2026-12-20T06-44-56-978Z.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `70b5873` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: task 2's done artifact is reworded on the owner's yes, and the lab's pushed state is corrected in the CC-CMD |
