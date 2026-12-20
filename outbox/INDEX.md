@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `9cd3385` | 2026-12-20 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-20 [skip ci] |
+| `9cd3385` | 2026-12-20 | [sport-vocabulary-2026-12-20T06-44-56-978Z.json](sport-vocabulary-2026-12-20T06-44-56-978Z.json) | drift-sentinel: ok on 2026-12-20 [skip ci] |
 | `70b5873` | 2026-12-20 | [cc-session-2026-12-19-finish-table-lab.md](cc-session-2026-12-19-finish-table-lab.md) | docs: task 2's done artifact is reworded on the owner's yes, and the lab's pushed state is corrected in the CC-CMD |
 | `c62b4dd` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d9f2b5c` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50562056117 |
