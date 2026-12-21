@@ -291,6 +291,13 @@ jobs:
         if: always()
         run: node scripts/check-gio-parity.mjs --relay-src .relay-src
 
+      # A3 OF THE FINALITY CC-CMD (docs/CC-CMD-2026-08-23-finality-dimension.md): the seven functions scripts/figure-window-census.mjs ported from field-relay-nba src/figure-window.js, and the copy of the
+      # relay's two mislabel verdicts in scripts/figure-window-per-day.mjs. A path filter on this repository cannot see the relay's file move, so this daily step does: it runs both implementations
+      # on the same sentences and is red on any difference, naming the function. It reads the same checkout as the steps above, fetches nothing and spends nothing.
+      - name: The lab's figure-window functions are level with the relay's
+        if: always()
+        run: node scripts/check-figure-window-drift.mjs --relay-src .relay-src
+
       - name: Append to the drift log
         if: always()
         run: |

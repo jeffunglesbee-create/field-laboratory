@@ -1,0 +1,53 @@
+# Are the functions scripts/figure-window-census.mjs ported from the relay's write-time figure-window record (field-relay-nba src/figure-window.js) still level with it? A3 of the finality
+# CC-CMD (docs/CC-CMD-2026-08-23-finality-dimension.md), stage 2, the drift check.
+#
+# scripts/check-figure-window-drift.mjs runs BOTH implementations of the seven ported functions on the same sentences (every sentence of the committed census files plus a built-in set) and
+# fails on any difference, naming the function and the sentence. Nothing is fetched: both are pure, so this needs no secret. It reads a checkout of the relay (a public repository).
+#
+# Two questions, in order: does the check go red when either copy changes (every mutation of the lab's copy and of a COPY of the relay's file), and are the two level now. It runs when the
+# census, the tabulation, the check or this file change, and on request. The day the RELAY changes and this repository does not is asked by drift-sentinel.yml, whose daily run already holds
+# a checkout of the relay; a path filter on this repository cannot see the relay move.
+name: figure-window-drift
+
+on:
+  push:
+    paths:
+      - 'scripts/figure-window-census.mjs'
+      - 'scripts/figure-window-per-day.mjs'
+      - 'scripts/check-figure-window-drift.mjs'
+      - '.github/workflows/figure-window-drift.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jeffunglesbee-create/field-relay-nba
+          path: .relay-src
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The comparison engine can fail (self-test)
+        run: node scripts/check-figure-window-drift.mjs --self-test
+
+      - name: The lab's functions are level with the relay's
+        run: |
+          set -o pipefail
+          node scripts/check-figure-window-drift.mjs --relay-src .relay-src | tee figure-window-drift.txt
+          cat figure-window-drift.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: The check goes red when either copy changes (mutations)
+        run: |
+          set -o pipefail
+          node scripts/check-figure-window-drift.mjs --mutate --relay-src .relay-src | tee figure-window-drift-mutate.txt
+          tail -2 figure-window-drift-mutate.txt >> "$GITHUB_STEP_SUMMARY"

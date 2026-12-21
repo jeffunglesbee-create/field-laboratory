@@ -129,6 +129,14 @@ jobs:
           node scripts/figure-window-census.mjs --self-test
           node scripts/mutate-figure-window-census.mjs
 
+      # A3 of the finality CC-CMD, the per-day tabulation (the relay's write-time record beside the census, joined on the figure) and the drift check's comparison engine. Only their own logic runs here;
+      # the reads of the relay are runs someone asks for, and the drift check against the relay's own file is the daily step of drift-sentinel.yml and figure-window-drift.yml.
+      - name: The figure-window per-day tabulation and drift check can be made to fail
+        run: |
+          node scripts/figure-window-per-day.mjs --self-test
+          node scripts/mutate-figure-window-per-day.mjs
+          node scripts/check-figure-window-drift.mjs --self-test
+
       # A8 (ii) of the finality CC-CMD: the census that counts the stored briefs which attach "despite" to a poor record after a loss (the owner's case of 2026-12-17). Read-only; each real run is a
       # new dated file in outbox/ (it will not overwrite one). Only its own logic runs here (the detector, its clause, its verbs, the tally, the day filter, the four hand-classified G3 briefs);
       # the read of the relay is a run someone asks for.

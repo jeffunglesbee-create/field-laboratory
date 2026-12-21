@@ -1,0 +1,192 @@
+{
+ "generatedAt": "2026-12-21T20:43:30.387Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "censusFile": "outbox/figure-window-census-20261221T2036Z.json",
+ "censusCoverage": "read 3 day(s) 2026-12-18..2026-12-20 (ET): 1179 briefs, 450 of type game_live/game_recap/pre_game; 80 of those are NBA or NHL game briefs of a FINAL game with at least one count figure (0 more have a count figure and a game not yet final: skipped); 50 box scores asked for, 50 read, 0 failed; 270 count figures judged. NOT read: any sport but NBA and NHL, narrative_context briefs, the brief a card shows (every stored brief of the types above counts), figures that are not a count (averages, percentages, records), games outside these days.",
+ "coverage": "census window 2026-12-18..2026-12-20 (ET days of the census file; 80 briefs, 270 figures); relay record read for date(s) 2026-12-18, 2026-12-19, 2026-12-20, 2026-12-21: 2879 of 2879 rows the route reports for those dates, 0 failed page read(s); 9 census briefs have no relay row (the relay record is written only by the game-brief queue consumer); every relay row is in a day below or in outsideCensusPopulation",
+ "reads": {
+  "2026-12-18": {
+   "routeTotal": 65,
+   "rowsRead": 65
+  },
+  "2026-12-19": {
+   "routeTotal": 1292,
+   "rowsRead": 1292
+  },
+  "2026-12-20": {
+   "routeTotal": 1066,
+   "rowsRead": 1066
+  },
+  "2026-12-21": {
+   "routeTotal": 456,
+   "rowsRead": 456
+  }
+ },
+ "failures": [],
+ "totals": {
+  "census": {
+   "briefs": 80,
+   "figures": 270,
+   "seasonWindowed": 36,
+   "seasonValueKnown": 11,
+   "gameLabelledSeason": 6
+  },
+  "relay": {
+   "briefsRecorded": 71,
+   "writes": 807,
+   "comparedWrites": 782,
+   "figures": 1632,
+   "mislabelFigureRows": {
+    "GAME-LEADER-WITH-SEASON-WINDOW": 73
+   },
+   "distinctMislabelFigures": {
+    "GAME-LEADER-WITH-SEASON-WINDOW": 57
+   },
+   "briefsWithMislabel": 19
+  },
+  "join": {
+   "censusGameLabelledSeason": 6,
+   "ofThoseFlaggedByRelay": 6,
+   "relayDistinctMislabelByCensusClass": {
+    "no census row for this figure": 39,
+    "BOTH": 1,
+    "GAME-LABELLED-SEASON": 6,
+    "EQUALS-GAME-LINE-NO-SEASON-VALUE": 2,
+    "COULD-BE-EITHER": 1,
+    "GAME-OK": 8
+   }
+  }
+ },
+ "days": {
+  "2026-12-18": {
+   "census": {
+    "briefs": 24,
+    "figures": 77,
+    "seasonWindowed": 7,
+    "seasonValueKnown": 2,
+    "gameLabelledSeason": 1
+   },
+   "relay": {
+    "briefsRecorded": 23,
+    "writes": 187,
+    "comparedWrites": 180,
+    "figures": 442,
+    "mislabelFigureRows": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 21
+    },
+    "distinctMislabelFigures": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 16
+    },
+    "briefsWithMislabel": 5
+   },
+   "join": {
+    "censusGameLabelledSeason": 1,
+    "ofThoseFlaggedByRelay": 1,
+    "relayDistinctMislabelByCensusClass": {
+     "no census row for this figure": 13,
+     "BOTH": 1,
+     "GAME-LABELLED-SEASON": 1,
+     "EQUALS-GAME-LINE-NO-SEASON-VALUE": 1
+    }
+   }
+  },
+  "2026-12-19": {
+   "census": {
+    "briefs": 20,
+    "figures": 61,
+    "seasonWindowed": 13,
+    "seasonValueKnown": 4,
+    "gameLabelledSeason": 3
+   },
+   "relay": {
+    "briefsRecorded": 17,
+    "writes": 250,
+    "comparedWrites": 243,
+    "figures": 452,
+    "mislabelFigureRows": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 26
+    },
+    "distinctMislabelFigures": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 18
+    },
+    "briefsWithMislabel": 6
+   },
+   "join": {
+    "censusGameLabelledSeason": 3,
+    "ofThoseFlaggedByRelay": 3,
+    "relayDistinctMislabelByCensusClass": {
+     "no census row for this figure": 12,
+     "GAME-LABELLED-SEASON": 3,
+     "COULD-BE-EITHER": 1,
+     "GAME-OK": 2
+    }
+   }
+  },
+  "2026-12-20": {
+   "census": {
+    "briefs": 36,
+    "figures": 132,
+    "seasonWindowed": 16,
+    "seasonValueKnown": 5,
+    "gameLabelledSeason": 2
+   },
+   "relay": {
+    "briefsRecorded": 31,
+    "writes": 370,
+    "comparedWrites": 359,
+    "figures": 738,
+    "mislabelFigureRows": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 26
+    },
+    "distinctMislabelFigures": {
+     "GAME-LEADER-WITH-SEASON-WINDOW": 23
+    },
+    "briefsWithMislabel": 8
+   },
+   "join": {
+    "censusGameLabelledSeason": 2,
+    "ofThoseFlaggedByRelay": 2,
+    "relayDistinctMislabelByCensusClass": {
+     "GAME-OK": 6,
+     "no census row for this figure": 14,
+     "GAME-LABELLED-SEASON": 2,
+     "EQUALS-GAME-LINE-NO-SEASON-VALUE": 1
+    }
+   }
+  }
+ },
+ "outsideCensusPopulation": {
+  "2026-12-18": {
+   "writes": 27,
+   "comparedWrites": 2,
+   "figures": 4,
+   "mislabelFigureRows": {},
+   "briefs": 14
+  },
+  "2026-12-19": {
+   "writes": 974,
+   "comparedWrites": 5,
+   "figures": 10,
+   "mislabelFigureRows": {},
+   "briefs": 140
+  },
+  "2026-12-20": {
+   "writes": 725,
+   "comparedWrites": 16,
+   "figures": 0,
+   "mislabelFigureRows": {},
+   "briefs": 138
+  },
+  "2026-12-21": {
+   "writes": 346,
+   "comparedWrites": 138,
+   "figures": 91,
+   "mislabelFigureRows": {
+    "GAME-LEADER-WITH-SEASON-WINDOW": 3
+   },
+   "briefs": 71
+  }
+ },
+ "censusBriefs": 80,
+ "censusBriefsWithNoRelayRow": 9
+}
