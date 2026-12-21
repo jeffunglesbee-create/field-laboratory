@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `ee15996` | 2026-12-21 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-21 [skip ci] |
+| `ee15996` | 2026-12-21 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-21 [skip ci] |
+| `ee15996` | 2026-12-21 | [sport-vocabulary-2026-12-21T20-58-29-128Z.json](sport-vocabulary-2026-12-21T20-58-29-128Z.json) | drift-sentinel: ok on 2026-12-21 [skip ci] |
 | `d23c643` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | A10: record the push and the runner read (docs only) |
 | `c2ddba5` | 2026-12-21 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-21T16:11 [skip ci] |
 | `fb45be8` | 2026-12-21 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
