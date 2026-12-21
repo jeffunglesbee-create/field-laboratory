@@ -402,6 +402,14 @@ jobs:
             exit 1
           fi
 
+      # A10 of the finality CC-CMD: the census that counts the served live briefs whose scoreline the card has moved past. It imports the F# build's Scoreline.js, so it runs here
+      # (after the build) and not in claim-sweep. Read-only; each real run is a new dated file in outbox/. Only its own logic runs here (the window classes, the comparison, the join, the
+      # brief the card shows, the tally, and real rows from 2026-12-18..21); the read of the relay is a run someone asks for.
+      - name: The stale-scoreline census can be made to fail
+        run: |
+          node scripts/stale-scoreline-census.mjs --self-test
+          node scripts/mutate-stale-scoreline-census.mjs
+
       # Rule 90 order: the coverage census and its transition alarm are wired
       # into drift-check below and into drift-sentinel's live run, so the
       # mutation harness runs FIRST. An alarm that cannot be made to fire is
