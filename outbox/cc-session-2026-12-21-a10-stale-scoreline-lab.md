@@ -81,3 +81,13 @@ Run in this sandbox, before the commit: `node scripts/stale-scoreline-census.mjs
 **Read on the runner after the push (corrected 2026-12-21):** `verify` run 50836481402 on `42276b7e` concluded `success`, and its step "The stale-scoreline census can be made to fail" concluded `success` (read from the run's jobs, job `verify`); the `guards` run beside it (50836481357) concluded `success`. This was the first run of the new step on a runner; the job builds `build/Scoreline.js` first.
 
 Not run: the full `verify-full` mutation sweep and its confidence gate, and `check:history`. No confidence figure is claimed for the whole repository; the gates named above are the ones that ran.
+
+## Part 8: the owner's rulings on the eight open asks, recorded (2026-12-21)
+
+The owner answered a table of eight open asks (R1 to R8, each with its options and a pick) with "All picks approved". The rulings are written as one paragraph in `docs/CC-CMD-2026-08-23-finality-dimension.md`, directly after the A10 status paragraph (BUILD-ON-A: added to the covering CC-CMD, no new one filed). Nothing in this part is built yet; what follows is where each ruling went on the same day.
+
+- **R8 (the CONTRACTS entry for the BSD metadata route): written, local, push held.** field-relay-nba `c2ea4efc4` and jubilant-bassoon `b82c5af0`, byte-identical copies. The route was read first for 16 of the 16 events BSD listed for 2026-12-21. Findings that changed the text: `jerseys` is `null` on 2 of 16, `real` is `false` on 5 of 56 kits, a numeric id BSD has no match for answers 200 (not 404), and field-tonight is a third reader (the first draft said two). Record: `outbox/cc-session-2026-12-21-bsd-metadata-contracts-relay.md` in the relay.
+- **R1, R2, R3 (builds), R6 (the `briefs.date` repair), R4, R5, R7:** recorded in the paragraph and not yet started, except R1's probe, which is next. R6 is a D1 write and keeps its own gate: the lab verifier `brief-row-date` reads LANDED, the rows are read again, the count and the exact statement are put to the owner, and the write is made only if the count and shape match.
+- **The A10 card-side change stays held** (the owner's "Hold, run the census during the next slate"); it depends on R1.
+
+Pushes, workflow dispatches and D1 writes each need the owner's own yes. None was made in this part.
