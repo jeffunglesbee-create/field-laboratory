@@ -1,0 +1,4578 @@
+{
+ "generatedAt": "2026-12-21T22:01:36.261Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "from": "2026-12-01",
+ "to": "2026-12-21",
+ "sport": "NBA",
+ "target": 75,
+ "bandWidths": [
+  10,
+  20,
+  30
+ ],
+ "oldRange": [
+  40,
+  60
+ ],
+ "notCovered": [
+  "which prompt wrote a brief: a row carries created_at, source and model but no prompt version, so before and after the R3 deploy is read by day, not by prompt",
+  "the first-pass text: the quality chain retries and rewrites before a text is stored, so this is the length of what is served, not of what the model first said",
+  "whether a text is good: a length is not a judgement, and a text inside a band can still be wrong or thin"
+ ],
+ "coverage": "read 21 day(s) 2026-12-01..2026-12-21 (the day the stored brief is dated); 21 answered 200 and 0 did not; 3052 distinct stored briefs searched (0 id(s) seen twice and read once); 402 of them NBA; stored word_count differs from the text count on 0 of 402 and is missing on 0",
+ "daysNotAnswered": [],
+ "briefsPerDay": {
+  "2026-12-01": 136,
+  "2026-12-02": 91,
+  "2026-12-03": 67,
+  "2026-12-04": 85,
+  "2026-12-05": 258,
+  "2026-12-06": 216,
+  "2026-12-07": 71,
+  "2026-12-08": 139,
+  "2026-12-09": 107,
+  "2026-12-10": 194,
+  "2026-12-11": 113,
+  "2026-12-12": 291,
+  "2026-12-13": 288,
+  "2026-12-14": 73,
+  "2026-12-15": 72,
+  "2026-12-16": 73,
+  "2026-12-17": 85,
+  "2026-12-18": 98,
+  "2026-12-19": 287,
+  "2026-12-20": 233,
+  "2026-12-21": 75
+ },
+ "tally": {
+  "sport": "NBA",
+  "rowsOfSport": 402,
+  "sportsSeen": {
+   "EPL": 191,
+   "NBA": 402,
+   "NHL": 692,
+   "EFL League One": 180,
+   "EFL League Two": 133,
+   "NFL": 140,
+   "none": 68,
+   "MLS": 41,
+   "La Liga": 148,
+   "golf": 4,
+   "Serie A": 123,
+   "Bundesliga": 121,
+   "EFL Championship": 215,
+   "Ligue 1": 78,
+   "FA Cup": 60,
+   "CFB": 119,
+   "PGA Tour": 2,
+   "nhl": 1,
+   "EFL Trophy": 43,
+   "UEFA Champions League": 68,
+   "UEFA Europa League": 90,
+   "UEFA Europa Conference League": 119,
+   "EFL Cup": 12,
+   "mlb": 1,
+   "MLB": 1
+  },
+  "byType": {
+   "game_brief": {
+    "n": 28,
+    "min": 60,
+    "p25": 64,
+    "median": 66,
+    "p75": 68,
+    "max": 86,
+    "mean": 67.4,
+    "inBand": {
+     "10": 19,
+     "20": 28,
+     "30": 28
+    },
+    "inOldRange": 1
+   },
+   "game_live": {
+    "n": 132,
+    "min": 38,
+    "p25": 49,
+    "median": 51,
+    "p75": 58,
+    "max": 200,
+    "mean": 56.8,
+    "inBand": {
+     "10": 20,
+     "20": 32,
+     "30": 128
+    },
+    "inOldRange": 101
+   },
+   "game_recap": {
+    "n": 43,
+    "min": 46,
+    "p25": 49,
+    "median": 50,
+    "p75": 62,
+    "max": 90,
+    "mean": 55.7,
+    "inBand": {
+     "10": 7,
+     "20": 13,
+     "30": 43
+    },
+    "inOldRange": 32
+   },
+   "night_owl": {
+    "n": 70,
+    "min": 84,
+    "p25": 91,
+    "median": 93,
+    "p75": 117,
+    "max": 174,
+    "mean": 103,
+    "inBand": {
+     "10": 1,
+     "20": 44,
+     "30": 52
+    },
+    "inOldRange": 0
+   },
+   "pre_game": {
+    "n": 125,
+    "min": 38,
+    "p25": 45,
+    "median": 48,
+    "p75": 51,
+    "max": 200,
+    "mean": 52.3,
+    "inBand": {
+     "10": 17,
+     "20": 26,
+     "30": 100
+    },
+    "inOldRange": 102
+   },
+   "pre_game_overwritten": {
+    "n": 4,
+    "min": 47,
+    "p25": 47,
+    "median": 53,
+    "p75": 72,
+    "max": 81,
+    "mean": 63.3,
+    "inBand": {
+     "10": 2,
+     "20": 2,
+     "30": 4
+    },
+    "inOldRange": 2
+   }
+  },
+  "perDay": {
+   "2026-12-01": {
+    "game_brief": {
+     "n": 2,
+     "median": 60
+    },
+    "game_live": {
+     "n": 8,
+     "median": 49
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 48
+    },
+    "pre_game": {
+     "n": 7,
+     "median": 50
+    }
+   },
+   "2026-12-02": {
+    "game_brief": {
+     "n": 2,
+     "median": 65
+    },
+    "game_live": {
+     "n": 11,
+     "median": 49
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 49
+    },
+    "pre_game": {
+     "n": 8,
+     "median": 47
+    }
+   },
+   "2026-12-03": {
+    "game_live": {
+     "n": 3,
+     "median": 50
+    },
+    "night_owl": {
+     "n": 9,
+     "median": 95
+    },
+    "pre_game": {
+     "n": 11,
+     "median": 48
+    }
+   },
+   "2026-12-04": {
+    "game_brief": {
+     "n": 2,
+     "median": 64
+    },
+    "game_live": {
+     "n": 2,
+     "median": 49
+    },
+    "game_recap": {
+     "n": 1,
+     "median": 49
+    },
+    "pre_game": {
+     "n": 3,
+     "median": 49
+    }
+   },
+   "2026-12-05": {
+    "game_live": {
+     "n": 2,
+     "median": 49
+    },
+    "pre_game": {
+     "n": 2,
+     "median": 50
+    }
+   },
+   "2026-12-06": {
+    "game_brief": {
+     "n": 3,
+     "median": 65
+    },
+    "game_live": {
+     "n": 7,
+     "median": 50
+    },
+    "game_recap": {
+     "n": 6,
+     "median": 50
+    },
+    "night_owl": {
+     "n": 3,
+     "median": 94
+    },
+    "pre_game": {
+     "n": 6,
+     "median": 44
+    }
+   },
+   "2026-12-07": {
+    "game_brief": {
+     "n": 2,
+     "median": 66
+    },
+    "game_live": {
+     "n": 4,
+     "median": 48
+    },
+    "game_recap": {
+     "n": 1,
+     "median": 47
+    },
+    "night_owl": {
+     "n": 6,
+     "median": 91
+    },
+    "pre_game": {
+     "n": 3,
+     "median": 44
+    }
+   },
+   "2026-12-08": {
+    "game_brief": {
+     "n": 2,
+     "median": 63
+    },
+    "game_live": {
+     "n": 2,
+     "median": 48
+    },
+    "pre_game": {
+     "n": 3,
+     "median": 50
+    },
+    "pre_game_overwritten": {
+     "n": 1,
+     "median": 47
+    }
+   },
+   "2026-12-09": {
+    "game_recap": {
+     "n": 1,
+     "median": 48
+    },
+    "night_owl": {
+     "n": 2,
+     "median": 89
+    },
+    "pre_game": {
+     "n": 2,
+     "median": 47
+    }
+   },
+   "2026-12-10": {
+    "game_brief": {
+     "n": 3,
+     "median": 65
+    },
+    "game_live": {
+     "n": 13,
+     "median": 49
+    },
+    "game_recap": {
+     "n": 4,
+     "median": 49
+    }
+   },
+   "2026-12-11": {
+    "game_brief": {
+     "n": 1,
+     "median": 66
+    },
+    "game_live": {
+     "n": 1,
+     "median": 49
+    },
+    "night_owl": {
+     "n": 10,
+     "median": 91
+    },
+    "pre_game": {
+     "n": 13,
+     "median": 46
+    }
+   },
+   "2026-12-12": {
+    "game_brief": {
+     "n": 2,
+     "median": 74
+    },
+    "game_live": {
+     "n": 8,
+     "median": 59
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 50
+    },
+    "pre_game": {
+     "n": 2,
+     "median": 47
+    }
+   },
+   "2026-12-13": {
+    "game_brief": {
+     "n": 1,
+     "median": 86
+    },
+    "game_live": {
+     "n": 6,
+     "median": 63
+    },
+    "game_recap": {
+     "n": 4,
+     "median": 63
+    },
+    "night_owl": {
+     "n": 9,
+     "median": 125
+    },
+    "pre_game": {
+     "n": 11,
+     "median": 47
+    }
+   },
+   "2026-12-14": {
+    "game_brief": {
+     "n": 2,
+     "median": 66
+    },
+    "game_live": {
+     "n": 11,
+     "median": 68
+    },
+    "game_recap": {
+     "n": 3,
+     "median": 72
+    },
+    "night_owl": {
+     "n": 6,
+     "median": 133
+    },
+    "pre_game": {
+     "n": 2,
+     "median": 59
+    }
+   },
+   "2026-12-15": {
+    "game_brief": {
+     "n": 2,
+     "median": 63
+    },
+    "game_live": {
+     "n": 2,
+     "median": 59
+    },
+    "night_owl": {
+     "n": 4,
+     "median": 129
+    },
+    "pre_game": {
+     "n": 10,
+     "median": 66
+    },
+    "pre_game_overwritten": {
+     "n": 1,
+     "median": 72
+    }
+   },
+   "2026-12-16": {
+    "game_live": {
+     "n": 13,
+     "median": 69
+    },
+    "game_recap": {
+     "n": 4,
+     "median": 66
+    },
+    "pre_game": {
+     "n": 2,
+     "median": 59
+    }
+   },
+   "2026-12-17": {
+    "game_live": {
+     "n": 3,
+     "median": 54
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 64
+    },
+    "night_owl": {
+     "n": 1,
+     "median": 128
+    },
+    "pre_game": {
+     "n": 11,
+     "median": 59
+    },
+    "pre_game_overwritten": {
+     "n": 2,
+     "median": 53
+    }
+   },
+   "2026-12-18": {
+    "game_brief": {
+     "n": 2,
+     "median": 63
+    },
+    "game_live": {
+     "n": 12,
+     "median": 50
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 50
+    },
+    "night_owl": {
+     "n": 2,
+     "median": 124
+    },
+    "pre_game": {
+     "n": 3,
+     "median": 66
+    }
+   },
+   "2026-12-19": {
+    "game_brief": {
+     "n": 2,
+     "median": 63
+    },
+    "game_live": {
+     "n": 4,
+     "median": 50
+    },
+    "game_recap": {
+     "n": 2,
+     "median": 46
+    },
+    "night_owl": {
+     "n": 8,
+     "median": 92
+    },
+    "pre_game": {
+     "n": 13,
+     "median": 42
+    }
+   },
+   "2026-12-20": {
+    "game_live": {
+     "n": 10,
+     "median": 51
+    },
+    "game_recap": {
+     "n": 7,
+     "median": 49
+    },
+    "night_owl": {
+     "n": 3,
+     "median": 92
+    },
+    "pre_game": {
+     "n": 8,
+     "median": 47
+    }
+   },
+   "2026-12-21": {
+    "game_live": {
+     "n": 10,
+     "median": 49
+    },
+    "night_owl": {
+     "n": 7,
+     "median": 90
+    },
+    "pre_game": {
+     "n": 5,
+     "median": 44
+    }
+   }
+  },
+  "storedDiffers": 0,
+  "storedMissing": 0
+ },
+ "rows": [
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-01_e401910068_2026-12-01",
+   "day": "2026-12-01",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-01_e401910068",
+   "source": "backfill",
+   "words": 60,
+   "stored": 60
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-01_e401910069_2026-12-01",
+   "day": "2026-12-01",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-01_e401910069",
+   "source": "backfill",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_live_nba_401910068",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910068",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910069",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910069",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910070",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910070",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910071",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910071",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401910072",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910072",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "game_live_nba_401910073",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910073",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910075",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910075",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910074",
+   "day": "2026-12-01",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910074",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401910068",
+   "day": "2026-12-01",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910068",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401910069",
+   "day": "2026-12-01",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910069",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910064",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910064",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910061",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910061",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910062",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910062",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910063",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910063",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910065",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910065",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910066",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910066",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-11-30_e401910067",
+   "day": "2026-12-01",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910067",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-02_e401910076_2026-12-02",
+   "day": "2026-12-02",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-02_e401910076",
+   "source": "backfill",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-02_e401910077_2026-12-02",
+   "day": "2026-12-02",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-02_e401910077",
+   "source": "backfill",
+   "words": 70,
+   "stored": 70
+  },
+  {
+   "briefId": "game_live_nba_401910076",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910076",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910077",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910077",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910078",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910078",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401910079",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910079",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910080",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910080",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910081",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910081",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910082",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910082",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401910085",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910085",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401910084",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910084",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910088",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910088",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910083",
+   "day": "2026-12-02",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910083",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401910077",
+   "day": "2026-12-02",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910077",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401910076",
+   "day": "2026-12-02",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910076",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910071",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910071",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910074",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910074",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910068",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910068",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910069",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910069",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910070",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910070",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910072",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910072",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910073",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910073",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-01_e401910075",
+   "day": "2026-12-02",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910075",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910086",
+   "day": "2026-12-03",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910086",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910087",
+   "day": "2026-12-03",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910087",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910089",
+   "day": "2026-12-03",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910089",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910077",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910077",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910076",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910076",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910078",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910078",
+   "source": "client",
+   "words": 98,
+   "stored": 98
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910082",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910082",
+   "source": "client",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910080",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910080",
+   "source": "client",
+   "words": 95,
+   "stored": 95
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910085",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910085",
+   "source": "client",
+   "words": 101,
+   "stored": 101
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910081",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910081",
+   "source": "client",
+   "words": 95,
+   "stored": 95
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910079",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910079",
+   "source": "client",
+   "words": 99,
+   "stored": 99
+  },
+  {
+   "briefId": "night_owl_2026-12-03_espn:401910088",
+   "day": "2026-12-03",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910088",
+   "source": "client",
+   "words": 93,
+   "stored": 93
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910076",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910076",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910077",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910077",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910078",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910078",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910079",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910079",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910080",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910080",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910081",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910081",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910082",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910082",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910085",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910085",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910088",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910088",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910083",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910083",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-02_e401910084",
+   "day": "2026-12-03",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910084",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-04_e401909450_2026-12-04",
+   "day": "2026-12-04",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-04_e401909450",
+   "source": "backfill",
+   "words": 68,
+   "stored": 68
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-04_e401909451_2026-12-04",
+   "day": "2026-12-04",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-04_e401909451",
+   "source": "backfill",
+   "words": 64,
+   "stored": 64
+  },
+  {
+   "briefId": "game_live_nba_401909450",
+   "day": "2026-12-04",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401909450",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401909451",
+   "day": "2026-12-04",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401909451",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401909450",
+   "day": "2026-12-04",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401909450",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-03_e401910086",
+   "day": "2026-12-04",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910086",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-03_e401910087",
+   "day": "2026-12-04",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910087",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-03_e401910089",
+   "day": "2026-12-04",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910089",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401909452",
+   "day": "2026-12-05",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401909452",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401909453",
+   "day": "2026-12-05",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401909453",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-04_e401909450",
+   "day": "2026-12-05",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401909450",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-04_e401909451",
+   "day": "2026-12-05",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401909451",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-06_e401937096_2026-12-06",
+   "day": "2026-12-06",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-06_e401937096",
+   "source": "backfill",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-06_e401937097_2026-12-06",
+   "day": "2026-12-06",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-06_e401937097",
+   "source": "backfill",
+   "words": 67,
+   "stored": 67
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-06_e401937098_2026-12-06",
+   "day": "2026-12-06",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-06_e401937098",
+   "source": "backfill",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401937096",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937096",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_live_nba_401937097",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937097",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401937098",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937098",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401937099",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937099",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937100",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937100",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401937101",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937101",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401937102",
+   "day": "2026-12-06",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937102",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401937096",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937096",
+   "source": "completion-trigger",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_recap_nba_401937097",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937097",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401937098",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937098",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401937099",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937099",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_recap_nba_401937101",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937101",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_recap_nba_401937100",
+   "day": "2026-12-06",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937100",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "night_owl_2026-12-06_espn:401909452",
+   "day": "2026-12-06",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401909452",
+   "source": "client",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-06_espn:401909453",
+   "day": "2026-12-06",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401909453",
+   "source": "client",
+   "words": 95,
+   "stored": 95
+  },
+  {
+   "briefId": "night_owl_2026-12-06_espn:401937096",
+   "day": "2026-12-06",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937096",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-05_e401909452",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401909452",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-05_e401909453",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401909453",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937096",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937096",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937097",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937097",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937098",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937098",
+   "source": "cron",
+   "words": 41,
+   "stored": 41
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937099",
+   "day": "2026-12-06",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937099",
+   "source": "cron",
+   "words": 42,
+   "stored": 42
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-07_e401937103_2026-12-07",
+   "day": "2026-12-07",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-07_e401937103",
+   "source": "backfill",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-07_e401937104_2026-12-07",
+   "day": "2026-12-07",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-07_e401937104",
+   "source": "backfill",
+   "words": 67,
+   "stored": 67
+  },
+  {
+   "briefId": "game_live_nba_401937103",
+   "day": "2026-12-07",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937103",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937104",
+   "day": "2026-12-07",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937104",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401937105",
+   "day": "2026-12-07",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937105",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937106",
+   "day": "2026-12-07",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937106",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401937103",
+   "day": "2026-12-07",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937103",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937096",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937096",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937098",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937098",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937099",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937099",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937101",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937101",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937100",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937100",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "night_owl_2026-12-07_espn:401937102",
+   "day": "2026-12-07",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937102",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937100",
+   "day": "2026-12-07",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937100",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937101",
+   "day": "2026-12-07",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937101",
+   "source": "cron",
+   "words": 43,
+   "stored": 43
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-06_e401937102",
+   "day": "2026-12-07",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937102",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-08_e401937079_2026-12-08",
+   "day": "2026-12-08",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-08_e401937079",
+   "source": "backfill",
+   "words": 68,
+   "stored": 68
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-08_e401937080_2026-12-08",
+   "day": "2026-12-08",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-08_e401937080",
+   "source": "backfill",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401937079",
+   "day": "2026-12-08",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937079",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937080",
+   "day": "2026-12-08",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937080",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-07_e401937104",
+   "day": "2026-12-08",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937104",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-07_e401937105",
+   "day": "2026-12-08",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937105",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-07_e401937106",
+   "day": "2026-12-08",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937106",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-07_e401937103",
+   "day": "2026-12-08",
+   "briefType": "pre_game_overwritten",
+   "sport": "NBA",
+   "gameId": "401937103",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_recap_nba_401937079",
+   "day": "2026-12-09",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937079",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "night_owl_2026-12-09_espn:401937079",
+   "day": "2026-12-09",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937079",
+   "source": "client",
+   "words": 89,
+   "stored": 89
+  },
+  {
+   "briefId": "night_owl_2026-12-09_espn:401937080",
+   "day": "2026-12-09",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937080",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-08_e401937079",
+   "day": "2026-12-09",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937079",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-08_e401937080",
+   "day": "2026-12-09",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937080",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-10_e401937107_2026-12-10",
+   "day": "2026-12-10",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-10_e401937107",
+   "source": "backfill",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-10_e401937108_2026-12-10",
+   "day": "2026-12-10",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-10_e401937108",
+   "source": "backfill",
+   "words": 69,
+   "stored": 69
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-10_e401937109_2026-12-10",
+   "day": "2026-12-10",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-10_e401937109",
+   "source": "backfill",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_live_nba_401937107",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937107",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401937108",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937108",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401937109",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937109",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401938680",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401938680",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401937110",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937110",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937111",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937111",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_live_nba_401937112",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937112",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401938765",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401938765",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401937115",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937115",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937113",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937113",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401937116",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937116",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401937114",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937114",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401937117",
+   "day": "2026-12-10",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401937117",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401937109",
+   "day": "2026-12-10",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937109",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401938680",
+   "day": "2026-12-10",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401938680",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401937107",
+   "day": "2026-12-10",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937107",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401937108",
+   "day": "2026-12-10",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401937108",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-11_e401909456_2026-12-11",
+   "day": "2026-12-11",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-11_e401909456",
+   "source": "backfill",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_live_nba_401909456",
+   "day": "2026-12-11",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401909456",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401938680",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401938680",
+   "source": "client",
+   "words": 87,
+   "stored": 87
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937107",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937107",
+   "source": "client",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937109",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937109",
+   "source": "client",
+   "words": 88,
+   "stored": 88
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937108",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937108",
+   "source": "client",
+   "words": 89,
+   "stored": 89
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937113",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937113",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937112",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937112",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937110",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937110",
+   "source": "client",
+   "words": 91,
+   "stored": 91
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937117",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937117",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937115",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937115",
+   "source": "client",
+   "words": 97,
+   "stored": 97
+  },
+  {
+   "briefId": "night_owl_2026-12-11_espn:401937116",
+   "day": "2026-12-11",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401937116",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937107",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937107",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937108",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937108",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937109",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937109",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401938680",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401938680",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937110",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937110",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937111",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937111",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937112",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937112",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401938765",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401938765",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937113",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937113",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937114",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937114",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937115",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937115",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937116",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937116",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-10_e401937117",
+   "day": "2026-12-11",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401937117",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-12_e401910090_2026-12-12",
+   "day": "2026-12-12",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-12_e401910090",
+   "source": "backfill",
+   "words": 86,
+   "stored": 86
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-12_e401910091_2026-12-12",
+   "day": "2026-12-12",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-12_e401910091",
+   "source": "backfill",
+   "words": 74,
+   "stored": 74
+  },
+  {
+   "briefId": "game_live_nba_401910090",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910090",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910091",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910091",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "game_live_nba_401910092",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910092",
+   "source": "cron",
+   "words": 103,
+   "stored": 103
+  },
+  {
+   "briefId": "game_live_nba_401910093",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910093",
+   "source": "cron",
+   "words": 81,
+   "stored": 81
+  },
+  {
+   "briefId": "game_live_nba_401910094",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910094",
+   "source": "cron",
+   "words": 62,
+   "stored": 62
+  },
+  {
+   "briefId": "game_live_nba_401910095",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910095",
+   "source": "cron",
+   "words": 87,
+   "stored": 87
+  },
+  {
+   "briefId": "game_live_nba_401910096",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910096",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910097",
+   "day": "2026-12-12",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910097",
+   "source": "cron",
+   "words": 58,
+   "stored": 58
+  },
+  {
+   "briefId": "game_recap_nba_401910090",
+   "day": "2026-12-12",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910090",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_recap_nba_401910091",
+   "day": "2026-12-12",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910091",
+   "source": "cron",
+   "words": 62,
+   "stored": 62
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-11_e401909456",
+   "day": "2026-12-12",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401909456",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910090",
+   "day": "2026-12-12",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910090",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-13_e401910098_2026-12-13",
+   "day": "2026-12-13",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-13_e401910098",
+   "source": "backfill",
+   "words": 86,
+   "stored": 86
+  },
+  {
+   "briefId": "game_live_nba_401910098",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910098",
+   "source": "cron",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401910099",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910099",
+   "source": "cron",
+   "words": 58,
+   "stored": 58
+  },
+  {
+   "briefId": "game_live_nba_401910100",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910100",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_live_nba_401910101",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910101",
+   "source": "cron",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "game_live_nba_401910102",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910102",
+   "source": "cron",
+   "words": 77,
+   "stored": 77
+  },
+  {
+   "briefId": "game_live_nba_401910103",
+   "day": "2026-12-13",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910103",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401910098",
+   "day": "2026-12-13",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910098",
+   "source": "completion-trigger",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_recap_nba_401910099",
+   "day": "2026-12-13",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910099",
+   "source": "completion-trigger",
+   "words": 58,
+   "stored": 58
+  },
+  {
+   "briefId": "game_recap_nba_401910100",
+   "day": "2026-12-13",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910100",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_recap_nba_401910101",
+   "day": "2026-12-13",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910101",
+   "source": "cron",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910091",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910091",
+   "source": "client",
+   "words": 129,
+   "stored": 129
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910092",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910092",
+   "source": "client",
+   "words": 139,
+   "stored": 139
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910093",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910093",
+   "source": "client",
+   "words": 117,
+   "stored": 117
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910094",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910094",
+   "source": "client",
+   "words": 89,
+   "stored": 89
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910096",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910096",
+   "source": "client",
+   "words": 101,
+   "stored": 101
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910097",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910097",
+   "source": "client",
+   "words": 100,
+   "stored": 100
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910095",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910095",
+   "source": "client",
+   "words": 125,
+   "stored": 125
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910098",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910098",
+   "source": "client",
+   "words": 128,
+   "stored": 128
+  },
+  {
+   "briefId": "night_owl_2026-12-13_espn:401910099",
+   "day": "2026-12-13",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910099",
+   "source": "client",
+   "words": 131,
+   "stored": 131
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910094",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910094",
+   "source": "cron",
+   "words": 70,
+   "stored": 70
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910091",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910091",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910092",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910092",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910093",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910093",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910095",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910095",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910096",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910096",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-12_e401910097",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910097",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910098",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910098",
+   "source": "cron",
+   "words": 67,
+   "stored": 67
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910099",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910099",
+   "source": "cron",
+   "words": 60,
+   "stored": 60
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910100",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910100",
+   "source": "cron",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910101",
+   "day": "2026-12-13",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910101",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-14_e401910104_2026-12-14",
+   "day": "2026-12-14",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-14_e401910104",
+   "source": "backfill",
+   "words": 69,
+   "stored": 69
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-14_e401910105_2026-12-14",
+   "day": "2026-12-14",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-14_e401910105",
+   "source": "backfill",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_live_nba_401910104",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910104",
+   "source": "cron",
+   "words": 84,
+   "stored": 84
+  },
+  {
+   "briefId": "game_live_nba_401910105",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910105",
+   "source": "cron",
+   "words": 55,
+   "stored": 55
+  },
+  {
+   "briefId": "game_live_nba_401910106",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910106",
+   "source": "cron",
+   "words": 79,
+   "stored": 79
+  },
+  {
+   "briefId": "game_live_nba_401910107",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910107",
+   "source": "cron",
+   "words": 74,
+   "stored": 74
+  },
+  {
+   "briefId": "game_live_nba_401910108",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910108",
+   "source": "cron",
+   "words": 200,
+   "stored": 200
+  },
+  {
+   "briefId": "game_live_nba_401910109",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910109",
+   "source": "cron",
+   "words": 68,
+   "stored": 68
+  },
+  {
+   "briefId": "game_live_nba_401910110",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910110",
+   "source": "cron",
+   "words": 54,
+   "stored": 54
+  },
+  {
+   "briefId": "game_live_nba_401910114",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910114",
+   "source": "cron",
+   "words": 67,
+   "stored": 67
+  },
+  {
+   "briefId": "game_live_nba_401910111",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910111",
+   "source": "cron",
+   "words": 62,
+   "stored": 62
+  },
+  {
+   "briefId": "game_live_nba_401910112",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910112",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_live_nba_401910113",
+   "day": "2026-12-14",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910113",
+   "source": "cron",
+   "words": 70,
+   "stored": 70
+  },
+  {
+   "briefId": "game_recap_nba_401910106",
+   "day": "2026-12-14",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910106",
+   "source": "cron",
+   "words": 72,
+   "stored": 72
+  },
+  {
+   "briefId": "game_recap_nba_401910104",
+   "day": "2026-12-14",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910104",
+   "source": "cron",
+   "words": 84,
+   "stored": 84
+  },
+  {
+   "briefId": "game_recap_nba_401910105",
+   "day": "2026-12-14",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910105",
+   "source": "cron",
+   "words": 55,
+   "stored": 55
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910098",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910098",
+   "source": "client",
+   "words": 132,
+   "stored": 132
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910099",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910099",
+   "source": "client",
+   "words": 133,
+   "stored": 133
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910101",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910101",
+   "source": "client",
+   "words": 117,
+   "stored": 117
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910100",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910100",
+   "source": "client",
+   "words": 138,
+   "stored": 138
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910102",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910102",
+   "source": "client",
+   "words": 138,
+   "stored": 138
+  },
+  {
+   "briefId": "night_owl_2026-12-14_espn:401910103",
+   "day": "2026-12-14",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910103",
+   "source": "client",
+   "words": 156,
+   "stored": 156
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910102",
+   "day": "2026-12-14",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910102",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-13_e401910103",
+   "day": "2026-12-14",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910103",
+   "source": "cron",
+   "words": 60,
+   "stored": 60
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-15_e401910115_2026-12-15",
+   "day": "2026-12-15",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-15_e401910115",
+   "source": "backfill",
+   "words": 68,
+   "stored": 68
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-15_e401910116_2026-12-15",
+   "day": "2026-12-15",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-15_e401910116",
+   "source": "backfill",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401910115",
+   "day": "2026-12-15",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910115",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "game_live_nba_401910116",
+   "day": "2026-12-15",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910116",
+   "source": "cron",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-15_espn:401910105",
+   "day": "2026-12-15",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910105",
+   "source": "client",
+   "words": 139,
+   "stored": 139
+  },
+  {
+   "briefId": "night_owl_2026-12-15_espn:401910104",
+   "day": "2026-12-15",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910104",
+   "source": "client",
+   "words": 129,
+   "stored": 129
+  },
+  {
+   "briefId": "night_owl_2026-12-15_espn:401910108",
+   "day": "2026-12-15",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910108",
+   "source": "client",
+   "words": 98,
+   "stored": 98
+  },
+  {
+   "briefId": "night_owl_2026-12-15_espn:401910109",
+   "day": "2026-12-15",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910109",
+   "source": "client",
+   "words": 174,
+   "stored": 174
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910104",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910104",
+   "source": "cron",
+   "words": 41,
+   "stored": 41
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910105",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910105",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910107",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910107",
+   "source": "cron",
+   "words": 74,
+   "stored": 74
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910108",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910108",
+   "source": "cron",
+   "words": 200,
+   "stored": 200
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910109",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910109",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910110",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910110",
+   "source": "cron",
+   "words": 70,
+   "stored": 70
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910111",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910111",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910112",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910112",
+   "source": "cron",
+   "words": 70,
+   "stored": 70
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910113",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910113",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910114",
+   "day": "2026-12-15",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910114",
+   "source": "cron",
+   "words": 80,
+   "stored": 80
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-14_e401910106",
+   "day": "2026-12-15",
+   "briefType": "pre_game_overwritten",
+   "sport": "NBA",
+   "gameId": "401910106",
+   "source": "cron",
+   "words": 72,
+   "stored": 72
+  },
+  {
+   "briefId": "game_live_nba_401910117",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910117",
+   "source": "cron",
+   "words": 54,
+   "stored": 54
+  },
+  {
+   "briefId": "game_live_nba_401910118",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910118",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_live_nba_401910119",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910119",
+   "source": "cron",
+   "words": 73,
+   "stored": 73
+  },
+  {
+   "briefId": "game_live_nba_401910120",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910120",
+   "source": "cron",
+   "words": 38,
+   "stored": 38
+  },
+  {
+   "briefId": "game_live_nba_401910121",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910121",
+   "source": "cron",
+   "words": 114,
+   "stored": 114
+  },
+  {
+   "briefId": "game_live_nba_401910122",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910122",
+   "source": "cron",
+   "words": 80,
+   "stored": 80
+  },
+  {
+   "briefId": "game_live_nba_401910123",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910123",
+   "source": "cron",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401910127",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910127",
+   "source": "cron",
+   "words": 67,
+   "stored": 67
+  },
+  {
+   "briefId": "game_live_nba_401910128",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910128",
+   "source": "cron",
+   "words": 85,
+   "stored": 85
+  },
+  {
+   "briefId": "game_live_nba_401910124",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910124",
+   "source": "cron",
+   "words": 69,
+   "stored": 69
+  },
+  {
+   "briefId": "game_live_nba_401910129",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910129",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_live_nba_401910125",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910125",
+   "source": "cron",
+   "words": 75,
+   "stored": 75
+  },
+  {
+   "briefId": "game_live_nba_401910126",
+   "day": "2026-12-16",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910126",
+   "source": "cron",
+   "words": 74,
+   "stored": 74
+  },
+  {
+   "briefId": "game_recap_nba_401910118",
+   "day": "2026-12-16",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910118",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_recap_nba_401910119",
+   "day": "2026-12-16",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910119",
+   "source": "cron",
+   "words": 73,
+   "stored": 73
+  },
+  {
+   "briefId": "game_recap_nba_401910120",
+   "day": "2026-12-16",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910120",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_recap_nba_401910121",
+   "day": "2026-12-16",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910121",
+   "source": "cron",
+   "words": 81,
+   "stored": 81
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-15_e401910115",
+   "day": "2026-12-16",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910115",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-15_e401910116",
+   "day": "2026-12-16",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910116",
+   "source": "cron",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "game_live_nba_401910130",
+   "day": "2026-12-17",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910130",
+   "source": "cron",
+   "words": 54,
+   "stored": 54
+  },
+  {
+   "briefId": "game_live_nba_401910131",
+   "day": "2026-12-17",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910131",
+   "source": "cron",
+   "words": 69,
+   "stored": 69
+  },
+  {
+   "briefId": "game_live_nba_401910132",
+   "day": "2026-12-17",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910132",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_recap_nba_401910131",
+   "day": "2026-12-17",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910131",
+   "source": "cron",
+   "words": 64,
+   "stored": 64
+  },
+  {
+   "briefId": "game_recap_nba_401910130",
+   "day": "2026-12-17",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910130",
+   "source": "cron",
+   "words": 83,
+   "stored": 83
+  },
+  {
+   "briefId": "night_owl_2026-12-17_espn:401910117",
+   "day": "2026-12-17",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910117",
+   "source": "client",
+   "words": 128,
+   "stored": 128
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910117",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910117",
+   "source": "cron",
+   "words": 54,
+   "stored": 54
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910129",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910129",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910118",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910118",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910122",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910122",
+   "source": "cron",
+   "words": 80,
+   "stored": 80
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910124",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910124",
+   "source": "cron",
+   "words": 69,
+   "stored": 69
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910126",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910126",
+   "source": "cron",
+   "words": 74,
+   "stored": 74
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910128",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910128",
+   "source": "cron",
+   "words": 85,
+   "stored": 85
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910119",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910119",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910123",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910123",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910125",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910125",
+   "source": "cron",
+   "words": 57,
+   "stored": 57
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910127",
+   "day": "2026-12-17",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910127",
+   "source": "cron",
+   "words": 59,
+   "stored": 59
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910120",
+   "day": "2026-12-17",
+   "briefType": "pre_game_overwritten",
+   "sport": "NBA",
+   "gameId": "401910120",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-16_e401910121",
+   "day": "2026-12-17",
+   "briefType": "pre_game_overwritten",
+   "sport": "NBA",
+   "gameId": "401910121",
+   "source": "cron",
+   "words": 81,
+   "stored": 81
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-18_e401910133_2026-12-18",
+   "day": "2026-12-18",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-18_e401910133",
+   "source": "backfill",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-18_e401910135_2026-12-18",
+   "day": "2026-12-18",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-18_e401910135",
+   "source": "backfill",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401910133",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910133",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910135",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910135",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910139",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910139",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910136",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910136",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910137",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910137",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910138",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910138",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910143",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910143",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910134",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910134",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910144",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910144",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910140",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910140",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910141",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910141",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910142",
+   "day": "2026-12-18",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910142",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401910133",
+   "day": "2026-12-18",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910133",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_recap_nba_401910135",
+   "day": "2026-12-18",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910135",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "night_owl_2026-12-18_espn:401910131",
+   "day": "2026-12-18",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910131",
+   "source": "client",
+   "words": 130,
+   "stored": 130
+  },
+  {
+   "briefId": "night_owl_2026-12-18_espn:401910130",
+   "day": "2026-12-18",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910130",
+   "source": "client",
+   "words": 124,
+   "stored": 124
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-17_e401910130",
+   "day": "2026-12-18",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910130",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-17_e401910131",
+   "day": "2026-12-18",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910131",
+   "source": "cron",
+   "words": 65,
+   "stored": 65
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-17_e401910132",
+   "day": "2026-12-18",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910132",
+   "source": "cron",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-19_e401910145_2026-12-19",
+   "day": "2026-12-19",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-19_e401910145",
+   "source": "backfill",
+   "words": 66,
+   "stored": 66
+  },
+  {
+   "briefId": "game_brief_NBA_NBA_2026-12-19_e401910146_2026-12-19",
+   "day": "2026-12-19",
+   "briefType": "game_brief",
+   "sport": "NBA",
+   "gameId": "NBA_2026-12-19_e401910146",
+   "source": "backfill",
+   "words": 63,
+   "stored": 63
+  },
+  {
+   "briefId": "game_live_nba_401910145",
+   "day": "2026-12-19",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910145",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "game_live_nba_401910146",
+   "day": "2026-12-19",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910146",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910147",
+   "day": "2026-12-19",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910147",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910148",
+   "day": "2026-12-19",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910148",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "game_recap_nba_401910145",
+   "day": "2026-12-19",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910145",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_recap_nba_401910146",
+   "day": "2026-12-19",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910146",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910136",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910136",
+   "source": "client",
+   "words": 88,
+   "stored": 88
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910138",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910138",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910133",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910133",
+   "source": "client",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910134",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910134",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910139",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910139",
+   "source": "client",
+   "words": 95,
+   "stored": 95
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910135",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910135",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910137",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910137",
+   "source": "client",
+   "words": 89,
+   "stored": 89
+  },
+  {
+   "briefId": "night_owl_2026-12-19_espn:401910141",
+   "day": "2026-12-19",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910141",
+   "source": "client",
+   "words": 98,
+   "stored": 98
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910133",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910133",
+   "source": "cron",
+   "words": 50,
+   "stored": 50
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910135",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910135",
+   "source": "cron",
+   "words": 42,
+   "stored": 42
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910139",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910139",
+   "source": "cron",
+   "words": 41,
+   "stored": 41
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910136",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910136",
+   "source": "cron",
+   "words": 42,
+   "stored": 42
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910137",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910137",
+   "source": "cron",
+   "words": 39,
+   "stored": 39
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910138",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910138",
+   "source": "cron",
+   "words": 39,
+   "stored": 39
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910134",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910134",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910140",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910140",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910141",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910141",
+   "source": "cron",
+   "words": 38,
+   "stored": 38
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910142",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910142",
+   "source": "cron",
+   "words": 42,
+   "stored": 42
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910143",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910143",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-18_e401910144",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910144",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-19_e401910145",
+   "day": "2026-12-19",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910145",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910149",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910149",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_live_nba_401910150",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910150",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910151",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910151",
+   "source": "cron",
+   "words": 53,
+   "stored": 53
+  },
+  {
+   "briefId": "game_live_nba_401910152",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910152",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910153",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910153",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910154",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910154",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910155",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910155",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910156",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910156",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910157",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910157",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910158",
+   "day": "2026-12-20",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910158",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401910149",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910149",
+   "source": "completion-trigger",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_recap_nba_401910150",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910150",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401910151",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910151",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "game_recap_nba_401910153",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910153",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "game_recap_nba_401910152",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910152",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_recap_nba_401910154",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910154",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_recap_nba_401910155",
+   "day": "2026-12-20",
+   "briefType": "game_recap",
+   "sport": "NBA",
+   "gameId": "401910155",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "night_owl_2026-12-20_espn:401910146",
+   "day": "2026-12-20",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910146",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-20_espn:401910145",
+   "day": "2026-12-20",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910145",
+   "source": "client",
+   "words": 94,
+   "stored": 94
+  },
+  {
+   "briefId": "night_owl_2026-12-20_espn:401910148",
+   "day": "2026-12-20",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910148",
+   "source": "client",
+   "words": 84,
+   "stored": 84
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-19_e401910146",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910146",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-19_e401910147",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910147",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-19_e401910148",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910148",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910149",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910149",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910150",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910150",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910151",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910151",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910152",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910152",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910153",
+   "day": "2026-12-20",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910153",
+   "source": "cron",
+   "words": 45,
+   "stored": 45
+  },
+  {
+   "briefId": "game_live_nba_401910159",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910159",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "game_live_nba_401910160",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910160",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910161",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910161",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910162",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910162",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910163",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910163",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910164",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910164",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "game_live_nba_401910165",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910165",
+   "source": "cron",
+   "words": 51,
+   "stored": 51
+  },
+  {
+   "briefId": "game_live_nba_401910166",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910166",
+   "source": "cron",
+   "words": 49,
+   "stored": 49
+  },
+  {
+   "briefId": "game_live_nba_401910167",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910167",
+   "source": "cron",
+   "words": 48,
+   "stored": 48
+  },
+  {
+   "briefId": "game_live_nba_401910168",
+   "day": "2026-12-21",
+   "briefType": "game_live",
+   "sport": "NBA",
+   "gameId": "401910168",
+   "source": "cron",
+   "words": 52,
+   "stored": 52
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910150",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910150",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910151",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910151",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910149",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910149",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910152",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910152",
+   "source": "client",
+   "words": 89,
+   "stored": 89
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910153",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910153",
+   "source": "client",
+   "words": 90,
+   "stored": 90
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910155",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910155",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "night_owl_2026-12-21_espn:401910154",
+   "day": "2026-12-21",
+   "briefType": "night_owl",
+   "sport": "NBA",
+   "gameId": "espn:401910154",
+   "source": "client",
+   "words": 92,
+   "stored": 92
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910154",
+   "day": "2026-12-21",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910154",
+   "source": "cron",
+   "words": 47,
+   "stored": 47
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910155",
+   "day": "2026-12-21",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910155",
+   "source": "cron",
+   "words": 46,
+   "stored": 46
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910156",
+   "day": "2026-12-21",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910156",
+   "source": "cron",
+   "words": 43,
+   "stored": 43
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910157",
+   "day": "2026-12-21",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910157",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  },
+  {
+   "briefId": "pre_game_NBA_2026-12-20_e401910158",
+   "day": "2026-12-21",
+   "briefType": "pre_game",
+   "sport": "NBA",
+   "gameId": "401910158",
+   "source": "cron",
+   "words": 44,
+   "stored": 44
+  }
+ ]
+}
