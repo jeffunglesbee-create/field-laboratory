@@ -1,0 +1,1611 @@
+{
+ "generatedAt": "2026-12-21T20:52:12.159Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "dates": [
+  "2026-12-18",
+  "2026-12-19"
+ ],
+ "sports": [
+  "nba",
+  "nhl"
+ ],
+ "limit": 100,
+ "coverage": "33 game(s) listed for 2026-12-18, 2026-12-19 (nba, nhl), 33 final, 33 read (FEWER THAN THE 100 ASKED FOR: 33 were final); the GIO answered 33, 0 failed; 33 carry a brief, 0 carry none; 170 figures cited (each once per brief); a figure is FOUND only in one of the four classes SCORE, PERIOD, MARGIN, LEADER. NOT read: any sport but nba, nhl, games not final, the window label beside a figure, whether a found figure is the RIGHT figure.",
+ "listFailures": [],
+ "gioFailures": [],
+ "tally": {
+  "games": 33,
+  "briefs": 33,
+  "figures": 170,
+  "byClass": {
+   "SCORE": 33,
+   "PERIOD": 2,
+   "MARGIN": 18,
+   "LEADER": 1,
+   "VALUE-ONLY": 13,
+   "TOTAL": 0,
+   "ELSEWHERE": 3,
+   "NOT-JUDGED": 18,
+   "ABSENT": 82
+  },
+  "found": 54,
+  "foundShare": 0.3176470588235294,
+  "byBriefType": {
+   "night_owl": {
+    "games": 22,
+    "figures": 137,
+    "found": 46
+   },
+   "game_live": {
+    "games": 4,
+    "figures": 21,
+    "found": 2
+   },
+   "game_recap": {
+    "games": 6,
+    "figures": 8,
+    "found": 6
+   },
+   "pre_game": {
+    "games": 1,
+    "figures": 4,
+    "found": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910133",
+   "state": "final",
+   "label": "OKC @ CHA",
+   "briefType": "night_owl",
+   "words": 94,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "121",
+     "sentence": "Charlotte Hornets 121 points overcame Oklahoma City Thunder 109 points to secure a 12-points margin.",
+     "class": "SCORE",
+     "evidence": "CHA scored 121"
+    },
+    {
+     "kind": "int",
+     "raw": "109",
+     "sentence": "Charlotte Hornets 121 points overcame Oklahoma City Thunder 109 points to secure a 12-points margin.",
+     "class": "SCORE",
+     "evidence": "OKC scored 109"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "Charlotte Hornets 121 points overcame Oklahoma City Thunder 109 points to secure a 12-points margin.",
+     "class": "MARGIN",
+     "evidence": "|121-109| = 12"
+    },
+    {
+     "kind": "decimal",
+     "raw": "107.7",
+     "sentence": "The Hornets exploited the Thunder 107.7 DRTG, which entered the game 7.0 points better than league average, by maximizing field goal percentage and three-point shooting efficiency.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "7.0",
+     "sentence": "The Hornets exploited the Thunder 107.7 DRTG, which entered the game 7.0 points better than league average, by maximizing field goal percentage and three-point shooting efficiency.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910135",
+   "state": "final",
+   "label": "NY @ WSH",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "108",
+     "sentence": "Washington Wizards 108 points defeated New York Knicks 105 points, creating a 3-points margin.",
+     "class": "SCORE",
+     "evidence": "WSH scored 108"
+    },
+    {
+     "kind": "int",
+     "raw": "105",
+     "sentence": "Washington Wizards 108 points defeated New York Knicks 105 points, creating a 3-points margin.",
+     "class": "SCORE",
+     "evidence": "NY scored 105"
+    },
+    {
+     "kind": "small",
+     "raw": "3-points",
+     "sentence": "Washington Wizards 108 points defeated New York Knicks 105 points, creating a 3-points margin.",
+     "class": "MARGIN",
+     "evidence": "|108-105| = 3"
+    },
+    {
+     "kind": "decimal",
+     "raw": "109.9",
+     "sentence": "The Knicks entered the contest with a 109.9 DRTG, an elite defense rating 4.8 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "4.8",
+     "sentence": "The Knicks entered the contest with a 109.9 DRTG, an elite defense rating 4.8 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910139",
+   "state": "final",
+   "label": "GS @ TOR",
+   "briefType": "night_owl",
+   "words": 95,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "115-112",
+     "sentence": "Toronto Raptors shooters secured a 115-112 win by maintaining a 3-points margin over the Golden State Warriors.",
+     "class": "SCORE",
+     "evidence": "final 115-112"
+    },
+    {
+     "kind": "small",
+     "raw": "3-points",
+     "sentence": "Toronto Raptors shooters secured a 115-112 win by maintaining a 3-points margin over the Golden State Warriors.",
+     "class": "MARGIN",
+     "evidence": "|115-112| = 3"
+    },
+    {
+     "kind": "small",
+     "raw": "2 minutes",
+     "sentence": "Klay Thompson shot 0 percent from three-point range in the final 2 minutes, while Pascal Siakam grabbed 2 rebounds to protect the 115-112 lead.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    },
+    {
+     "kind": "small",
+     "raw": "2 rebounds",
+     "sentence": "Klay Thompson shot 0 percent from three-point range in the final 2 minutes, while Pascal Siakam grabbed 2 rebounds to protect the 115-112 lead.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    },
+    {
+     "kind": "int",
+     "raw": "48",
+     "sentence": "Toronto Raptors players shot 48 percent from the field, outperforming the 42 percent field goal percentage posted by Golden State Warriors starters.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "42",
+     "sentence": "Toronto Raptors players shot 48 percent from the field, outperforming the 42 percent field goal percentage posted by Golden State Warriors starters.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This 3-points result shifts the series record to 1-0 in favor of the Toronto Raptors.",
+     "class": "ELSEWHERE",
+     "evidence": "a record or the series summary"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910136",
+   "state": "final",
+   "label": "UTAH @ BOS",
+   "briefType": "night_owl",
+   "words": 88,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "111.3",
+     "sentence": "Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "3.4",
+     "sentence": "Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "144",
+     "sentence": "Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.",
+     "class": "SCORE",
+     "evidence": "BOS scored 144"
+    },
+    {
+     "kind": "int",
+     "raw": "15",
+     "sentence": "Boston Celtics 144 points exploited a 111.3 DRTG, which remains 3.4 points better than league average, to secure a 15-points margin over the Utah Jazz.",
+     "class": "MARGIN",
+     "evidence": "|144-129| = 15"
+    },
+    {
+     "kind": "pair",
+     "raw": "129–144",
+     "sentence": "The Jazz struggled to match Boston’s defensive intensity, failing to overcome the 129–144 final score.",
+     "class": "SCORE",
+     "evidence": "final 144-129"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910137",
+   "state": "final",
+   "label": "ORL @ BKN",
+   "briefType": "night_owl",
+   "words": 89,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "101-97",
+     "sentence": "Orlando Magic players secured a 101-97 win tonight, creating a 4-point margin over the Brooklyn Nets.",
+     "class": "SCORE",
+     "evidence": "final 97-101"
+    },
+    {
+     "kind": "small",
+     "raw": "4-point",
+     "sentence": "Orlando Magic players secured a 101-97 win tonight, creating a 4-point margin over the Brooklyn Nets.",
+     "class": "MARGIN",
+     "evidence": "|97-101| = 4"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This result shifts the Orlando Magic to a 1-0 series record.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "45.0",
+     "sentence": "The Orlando Magic shot 45.0 percent from the field, while the Brooklyn Nets finished with 42.0 percent shooting.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "decimal",
+     "raw": "42.0",
+     "sentence": "The Orlando Magic shot 45.0 percent from the field, while the Brooklyn Nets finished with 42.0 percent shooting.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "33.0",
+     "sentence": "Orlando Magic guards recorded 24 assists, compensating for a 33.0 percent three-point shooting performance.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "24",
+     "sentence": "Orlando Magic guards recorded 24 assists, compensating for a 33.0 percent three-point shooting performance.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a period score and a leader value, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "int",
+     "raw": "44",
+     "sentence": "Brooklyn Nets forwards grabbed 44 rebounds, yet the 4-point margin favored the visitors.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "0-1",
+     "sentence": "This 101-97 outcome leaves the Brooklyn Nets with a 0-1 series record heading into the next matchup.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910138",
+   "state": "final",
+   "label": "CLE @ DET",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "118",
+     "sentence": "Detroit Pistons 118 points eclipsed the Cleveland Cavaliers 109 points to secure a 9-points margin victory.",
+     "class": "SCORE",
+     "evidence": "DET scored 118"
+    },
+    {
+     "kind": "int",
+     "raw": "109",
+     "sentence": "Detroit Pistons 118 points eclipsed the Cleveland Cavaliers 109 points to secure a 9-points margin victory.",
+     "class": "SCORE",
+     "evidence": "CLE scored 109"
+    },
+    {
+     "kind": "small",
+     "raw": "9-points",
+     "sentence": "Detroit Pistons 118 points eclipsed the Cleveland Cavaliers 109 points to secure a 9-points margin victory.",
+     "class": "MARGIN",
+     "evidence": "|118-109| = 9"
+    },
+    {
+     "kind": "decimal",
+     "raw": "110.8",
+     "sentence": "The Cavaliers entered the matchup boasting a 110.8 DRTG, which represents an elite defense 3.9 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "3.9",
+     "sentence": "The Cavaliers entered the matchup boasting a 110.8 DRTG, which represents an elite defense 3.9 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910134",
+   "state": "final",
+   "label": "LAC @ MIA",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "117",
+     "sentence": "Miami Heat 117 points secured an 11-points margin victory over the Los Angeles Clippers 106 points.",
+     "class": "SCORE",
+     "evidence": "MIA scored 117"
+    },
+    {
+     "kind": "int",
+     "raw": "11",
+     "sentence": "Miami Heat 117 points secured an 11-points margin victory over the Los Angeles Clippers 106 points.",
+     "class": "MARGIN",
+     "evidence": "|117-106| = 11"
+    },
+    {
+     "kind": "int",
+     "raw": "106",
+     "sentence": "Miami Heat 117 points secured an 11-points margin victory over the Los Angeles Clippers 106 points.",
+     "class": "SCORE",
+     "evidence": "LAC scored 106"
+    },
+    {
+     "kind": "small",
+     "raw": "11-points",
+     "sentence": "Miami Heat 117 points secured an 11-points margin victory over the Los Angeles Clippers 106 points.",
+     "class": "MARGIN",
+     "evidence": "|117-106| = 11"
+    },
+    {
+     "kind": "decimal",
+     "raw": "111.0",
+     "sentence": "Miami Heat utilized their 111.0 DRTG, which stands 3.7 points better than the league average, to stifle the opposition.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "3.7",
+     "sentence": "Miami Heat utilized their 111.0 DRTG, which stands 3.7 points better than the league average, to stifle the opposition.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "3 points",
+     "sentence": "This performance highlights the defensive consistency of Miami Heat, who leveraged their statistical edge to prevent a close game within 3 points.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910140",
+   "state": "final",
+   "label": "HOU @ MEM",
+   "briefType": "game_live",
+   "words": 50,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "86-66",
+     "sentence": "Houston holds an 86-66 lead over Memphis with 4:59 remaining in the third quarter at FedExForum.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "int",
+     "raw": "21",
+     "sentence": "Alperen Sengun leads the Rockets with 21 points and 6 assists tonight, while Cam Spencer paces the Grizzlies with 22 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Alperen Sengun; the GIO's points value: 25)"
+    },
+    {
+     "kind": "int",
+     "raw": "22",
+     "sentence": "Alperen Sengun leads the Rockets with 21 points and 6 assists tonight, while Cam Spencer paces the Grizzlies with 22 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Cam Spencer and Alperen Sengun; the GIO's points value: 25 or 25)"
+    },
+    {
+     "kind": "small",
+     "raw": "6 assists",
+     "sentence": "Alperen Sengun leads the Rockets with 21 points and 6 assists tonight, while Cam Spencer paces the Grizzlies with 22 points tonight.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that (names Alperen Sengun; the GIO's assists value: 7)"
+    },
+    {
+     "kind": "pair",
+     "raw": "20-7",
+     "sentence": "Houston maintains a 20-7 record this season heading into the fourth quarter.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910141",
+   "state": "final",
+   "label": "PHX @ MIL",
+   "briefType": "night_owl",
+   "words": 98,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "119-113",
+     "sentence": "Phoenix Suns shooters secured a 119-113 road victory tonight, establishing a 6-point margin that shifted the series record to 1-0.",
+     "class": "SCORE",
+     "evidence": "final 113-119"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "Phoenix Suns shooters secured a 119-113 road victory tonight, establishing a 6-point margin that shifted the series record to 1-0.",
+     "class": "ELSEWHERE",
+     "evidence": "a record or the series summary"
+    },
+    {
+     "kind": "small",
+     "raw": "6-point",
+     "sentence": "Phoenix Suns shooters secured a 119-113 road victory tonight, establishing a 6-point margin that shifted the series record to 1-0.",
+     "class": "MARGIN",
+     "evidence": "|113-119| = 6"
+    },
+    {
+     "kind": "int",
+     "raw": "32",
+     "sentence": "Devin Booker led the offensive effort with 32 points, while Kevin Durant contributed 24 points and 7 rebounds to maintain the lead.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a period score, but the sentence does not tie it to that (names Devin Booker; the GIO's points value: 34)"
+    },
+    {
+     "kind": "int",
+     "raw": "24",
+     "sentence": "Devin Booker led the offensive effort with 32 points, while Kevin Durant contributed 24 points and 7 rebounds to maintain the lead.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a period score, but the sentence does not tie it to that (names Devin Booker; the GIO's points value: 34)"
+    },
+    {
+     "kind": "small",
+     "raw": "7 rebounds",
+     "sentence": "Devin Booker led the offensive effort with 32 points, while Kevin Durant contributed 24 points and 7 rebounds to maintain the lead.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that (names Devin Booker; the GIO's rebounds value: none listed)"
+    },
+    {
+     "kind": "decimal",
+     "raw": "42.0",
+     "sentence": "Milwaukee Bucks star Giannis Antetokounmpo recorded 35 points and 12 rebounds, but the team finished with a 42.0 field goal percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "35",
+     "sentence": "Milwaukee Bucks star Giannis Antetokounmpo recorded 35 points and 12 rebounds, but the team finished with a 42.0 field goal percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "Milwaukee Bucks star Giannis Antetokounmpo recorded 35 points and 12 rebounds, but the team finished with a 42.0 field goal percentage.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "decimal",
+     "raw": "40.0",
+     "sentence": "Phoenix Suns players converted 15 three-pointers at a 40.0 percentage rate, outperforming the 32.0 percentage mark from the Milwaukee Bucks.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "32.0",
+     "sentence": "Phoenix Suns players converted 15 three-pointers at a 40.0 percentage rate, outperforming the 32.0 percentage mark from the Milwaukee Bucks.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a period score, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "int",
+     "raw": "15",
+     "sentence": "Phoenix Suns players converted 15 three-pointers at a 40.0 percentage rate, outperforming the 32.0 percentage mark from the Milwaukee Bucks.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910142",
+   "state": "final",
+   "label": "LAL @ MIN",
+   "briefType": "game_live",
+   "words": 49,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "87-85",
+     "sentence": "Austin Reaves leads the Lakers with 27 points tonight as Los Angeles holds an 87-85 lead over the Timberwolves with 4:32 remaining in the third quarter at Target Center.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "int",
+     "raw": "27",
+     "sentence": "Austin Reaves leads the Lakers with 27 points tonight as Los Angeles holds an 87-85 lead over the Timberwolves with 4:32 remaining in the third quarter at Target Center.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "20",
+     "sentence": "Jonathan Kuminga paces Minnesota with 20 points tonight, while Luka Doncic records 8 assists tonight to facilitate the Lakers' offense.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "8 assists",
+     "sentence": "Jonathan Kuminga paces Minnesota with 20 points tonight, while Luka Doncic records 8 assists tonight to facilitate the Lakers' offense.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that (names Luka Doncic; the GIO's assists value: 11)"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910143",
+   "state": "final",
+   "label": "SAC @ NO",
+   "briefType": "game_live",
+   "words": 52,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "84-79",
+     "sentence": "Kings lead 84-79 with 1:33 remaining in the third quarter at Smoothie King Center.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "int",
+     "raw": "22",
+     "sentence": "Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Domantas Sabonis; the GIO's points value: none listed)"
+    },
+    {
+     "kind": "int",
+     "raw": "14",
+     "sentence": "Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Domantas Sabonis; the GIO's rebounds value: 19)"
+    },
+    {
+     "kind": "int",
+     "raw": "17",
+     "sentence": "Domantas Sabonis anchors Sacramento with 22 points and 14 rebounds tonight, while Jalen Green leads New Orleans with 17 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Domantas Sabonis; the GIO's points value: none listed)"
+    },
+    {
+     "kind": "pair",
+     "raw": "31-24",
+     "sentence": "Sacramento holds a 31-24 edge in the first, 28-33 in the second, and 25-22 in the third.",
+     "class": "PERIOD",
+     "evidence": "period 1: 24-31"
+    },
+    {
+     "kind": "pair",
+     "raw": "28-33",
+     "sentence": "Sacramento holds a 31-24 edge in the first, 28-33 in the second, and 25-22 in the third.",
+     "class": "PERIOD",
+     "evidence": "period 2: 33-28"
+    },
+    {
+     "kind": "pair",
+     "raw": "25-22",
+     "sentence": "Sacramento holds a 31-24 edge in the first, 28-33 in the second, and 25-22 in the third.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nba",
+   "id": "espn:401910144",
+   "state": "final",
+   "label": "CHI @ SA",
+   "briefType": "game_live",
+   "words": 52,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "68-67",
+     "sentence": "Spurs lead 68-67 at the Frost Bank Center with 3:57 remaining in the third quarter.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "int",
+     "raw": "16",
+     "sentence": "Dylan Harper leads San Antonio with 16 points tonight, while Isaac Okoro paces Chicago with 14 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "14",
+     "sentence": "Dylan Harper leads San Antonio with 16 points tonight, while Isaac Okoro paces Chicago with 14 points tonight.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "9 rebounds",
+     "sentence": "Victor Wembanyama grabbed 9 rebounds tonight, and Stephon Castle recorded 7 assists tonight.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    },
+    {
+     "kind": "small",
+     "raw": "7 assists",
+     "sentence": "Victor Wembanyama grabbed 9 rebounds tonight, and Stephon Castle recorded 7 assists tonight.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020560",
+   "state": "final",
+   "label": "CHI @ OTT",
+   "briefType": "night_owl",
+   "words": 88,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5–1",
+     "sentence": "Chicago Blackhawks skaters secured a 5–1 victory over the Ottawa Senators tonight, establishing a 4-goal margin that dictates the current series trajectory.",
+     "class": "SCORE",
+     "evidence": "final 1-5"
+    },
+    {
+     "kind": "small",
+     "raw": "4-goal",
+     "sentence": "Chicago Blackhawks skaters secured a 5–1 victory over the Ottawa Senators tonight, establishing a 4-goal margin that dictates the current series trajectory.",
+     "class": "MARGIN",
+     "evidence": "|1-5| = 4"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "Chicago converted on 2 of 5 power play opportunities, while the Ottawa penalty kill unit surrendered 12 shots during those specific man-advantage intervals.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": ".958",
+     "sentence": "Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "24",
+     "sentence": "Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "Ottawa managed only 1 goal on 24 shots, resulting in a .958 save percentage for the Chicago goaltender across 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "58",
+     "sentence": "Chicago maintained territorial pressure by winning 58% of faceoffs, effectively limiting Ottawa to 18 shots throughout the final 40 minutes of play.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "18",
+     "sentence": "Chicago maintained territorial pressure by winning 58% of faceoffs, effectively limiting Ottawa to 18 shots throughout the final 40 minutes of play.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "40",
+     "sentence": "Chicago maintained territorial pressure by winning 58% of faceoffs, effectively limiting Ottawa to 18 shots throughout the final 40 minutes of play.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020561",
+   "state": "final",
+   "label": "NSH @ NYR",
+   "briefType": "night_owl",
+   "words": 99,
+   "figures": [
+    {
+     "kind": "small",
+     "raw": "4-goal",
+     "sentence": "Nashville Predators 5, New York Rangers 1 is a 4-goal margin that resets the tactical expectations for this series.",
+     "class": "MARGIN",
+     "evidence": "|1-5| = 4"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020562",
+   "state": "final",
+   "label": "DET @ PHI",
+   "briefType": "night_owl",
+   "words": 89,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-2",
+     "sentence": "Philadelphia Flyers secured a 5-2 win over the Detroit Red Wings tonight, establishing a 3-goal margin of victory.",
+     "class": "SCORE",
+     "evidence": "final 5-2"
+    },
+    {
+     "kind": "small",
+     "raw": "3-goal",
+     "sentence": "Philadelphia Flyers secured a 5-2 win over the Detroit Red Wings tonight, establishing a 3-goal margin of victory.",
+     "class": "MARGIN",
+     "evidence": "|5-2| = 3"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This result moves Philadelphia to 1-0 in the season series against Detroit.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "pair",
+     "raw": "2-2",
+     "sentence": "The Flyers converted on the power play to break a 2-2 tie, while their penalty kill unit successfully neutralized 3 Detroit man-advantage opportunities.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "pair",
+     "raw": "34-26",
+     "sentence": "Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "decimal",
+     "raw": "92.3",
+     "sentence": "Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "Philadelphia outshot Detroit 34-26, maintaining a 92.3 save percentage throughout the 60 minutes of regulation.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "0-1",
+     "sentence": "The Flyers now hold a 1-0 record in head-to-head play, while Detroit falls to 0-1 in these specific matchups this season.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020563",
+   "state": "final",
+   "label": "SEA @ PIT",
+   "briefType": "night_owl",
+   "words": 94,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-4",
+     "sentence": "Pittsburgh Penguins center Sidney Crosby secured a 5-4 victory over the Seattle Kraken by converting the game-winning goal in the final frame.",
+     "class": "SCORE",
+     "evidence": "final 5-4"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This one-goal margin elevates the Pittsburgh Penguins to a 1-0 record in this series against the Seattle Kraken.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair that equals a period pair, with no period word"
+    },
+    {
+     "kind": "decimal",
+     "raw": ".902",
+     "sentence": "Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "37",
+     "sentence": "Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "41",
+     "sentence": "Pittsburgh Penguins goaltender Tristan Jarry finished the night with a .902 save percentage, stopping 37 of 41 shots faced.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "Seattle Kraken forward Jordan Eberle recorded 2 goals on 5 shots, but the Seattle Kraken penalty kill surrendered 2 goals on 4 power play opportunities.",
+     "class": "LEADER",
+     "evidence": "Jordan Eberle goals 2"
+    },
+    {
+     "kind": "small",
+     "raw": "5 shots",
+     "sentence": "Seattle Kraken forward Jordan Eberle recorded 2 goals on 5 shots, but the Seattle Kraken penalty kill surrendered 2 goals on 4 power play opportunities.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a final score, but the sentence does not tie it to that (names Jordan Eberle; the GIO's shots value: none listed)"
+    },
+    {
+     "kind": "int",
+     "raw": "18",
+     "sentence": "Pittsburgh Penguins defenders blocked 18 shots to protect the lead.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020559",
+   "state": "final",
+   "label": "MTL @ BUF",
+   "briefType": "night_owl",
+   "words": 91,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "24.1",
+     "sentence": "Montreal entered the contest with a 24.1% power play, a figure reflecting a +6.1pts advantage over the playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020564",
+   "state": "final",
+   "label": "ANA @ MIN",
+   "briefType": "night_owl",
+   "words": 87,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "3-2",
+     "sentence": "Minnesota Wild secured a 3-2 victory over the Anaheim Ducks, resulting in a 1-goal margin.",
+     "class": "SCORE",
+     "evidence": "final 3-2"
+    },
+    {
+     "kind": "decimal",
+     "raw": "31.6",
+     "sentence": "The Ducks entered the matchup with a 31.6% power play, marking a +13.6pts increase over the playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "13",
+     "sentence": "The Ducks entered the matchup with a 31.6% power play, marking a +13.6pts increase over the playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "Minnesota maintained defensive structure throughout the 60 minutes to neutralize Anaheim’s special teams.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020565",
+   "state": "final",
+   "label": "CAR @ COL",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "small",
+     "raw": "4 goals",
+     "sentence": "Carolina Hurricanes 4 goals secured a 1-goal margin victory over the Colorado Avalanche tonight.",
+     "class": "SCORE",
+     "evidence": "CAR scored 4"
+    },
+    {
+     "kind": "decimal",
+     "raw": "11.1",
+     "sentence": "The Hurricanes entered the contest with an 11.1% power play percentage, a figure sitting 6.9 points below the current playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "6.9",
+     "sentence": "The Hurricanes entered the contest with an 11.1% power play percentage, a figure sitting 6.9 points below the current playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-18",
+   "sport": "nhl",
+   "id": "nhl:2026020566",
+   "state": "final",
+   "label": "NYI @ VGK",
+   "briefType": "game_recap",
+   "words": 112,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "3-2",
+     "sentence": "The Islanders walked into the desert and reminded everyone that they are perfectly comfortable playing a game of attrition, grinding out a 3-2 victory that felt like a quiet statement of intent.",
+     "class": "SCORE",
+     "evidence": "final 2-3"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nba",
+   "id": "espn:401910145",
+   "state": "final",
+   "label": "POR @ CHA",
+   "briefType": "night_owl",
+   "words": 94,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "119-108",
+     "sentence": "Portland Trail Blazers 119-108 victory over the Charlotte Hornets hinged on an elite defense operating at a 111.1 DRTG, which proved 3.6 points better than the league average.",
+     "class": "SCORE",
+     "evidence": "final 108-119"
+    },
+    {
+     "kind": "decimal",
+     "raw": "111.1",
+     "sentence": "Portland Trail Blazers 119-108 victory over the Charlotte Hornets hinged on an elite defense operating at a 111.1 DRTG, which proved 3.6 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "3.6",
+     "sentence": "Portland Trail Blazers 119-108 victory over the Charlotte Hornets hinged on an elite defense operating at a 111.1 DRTG, which proved 3.6 points better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "11",
+     "sentence": "This 11-point margin solidified the Trail Blazers' tactical advantage throughout the contest.",
+     "class": "MARGIN",
+     "evidence": "|108-119| = 11"
+    },
+    {
+     "kind": "small",
+     "raw": "11-point",
+     "sentence": "This 11-point margin solidified the Trail Blazers' tactical advantage throughout the contest.",
+     "class": "MARGIN",
+     "evidence": "|108-119| = 11"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nba",
+   "id": "espn:401910146",
+   "state": "final",
+   "label": "ORL @ ATL",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "99",
+     "sentence": "Atlanta Hawks 99, Orlando Magic 91 marks an 8-points margin tonight in this basketball matchup.",
+     "class": "SCORE",
+     "evidence": "ATL scored 99"
+    },
+    {
+     "kind": "int",
+     "raw": "91",
+     "sentence": "Atlanta Hawks 99, Orlando Magic 91 marks an 8-points margin tonight in this basketball matchup.",
+     "class": "SCORE",
+     "evidence": "ORL scored 91"
+    },
+    {
+     "kind": "small",
+     "raw": "8-points",
+     "sentence": "Atlanta Hawks 99, Orlando Magic 91 marks an 8-points margin tonight in this basketball matchup.",
+     "class": "MARGIN",
+     "evidence": "|99-91| = 8"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "Atlanta improved their series record to 1-0 following this result.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "42.0",
+     "sentence": "Dejounte Murray contributed to the 8-points margin by limiting Orlando to 42.0 field goal percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "10",
+     "sentence": "Jalen Johnson secured 10 rebounds to help Atlanta maintain the 8-points lead throughout the closing minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "10 rebounds",
+     "sentence": "Jalen Johnson secured 10 rebounds to help Atlanta maintain the 8-points lead throughout the closing minutes.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "30.0",
+     "sentence": "Orlando struggled with 30.0 three-point shooting, failing to close the 8-points gap.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "99-91",
+     "sentence": "This 99-91 outcome shifts the series record to 1-0 for Atlanta.",
+     "class": "SCORE",
+     "evidence": "final 99-91"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nba",
+   "id": "espn:401910147",
+   "state": "final",
+   "label": "CHI @ DAL",
+   "briefType": "pre_game",
+   "words": 49,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "9-5",
+     "sentence": "Cooper Flagg averages 25.8 PPG this season for the Mavericks, who defend their home court tonight after posting a 9-5 record at American Airlines Center this season.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "25.8",
+     "sentence": "Cooper Flagg averages 25.8 PPG this season for the Mavericks, who defend their home court tonight after posting a 9-5 record at American Airlines Center this season.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Cooper Flagg; the GIO's leader value: 48 or 8)"
+    },
+    {
+     "kind": "pair",
+     "raw": "6-6",
+     "sentence": "Norman Powell contributes 20.8 PPG this season for the Bulls, who carry a 6-6 road record into this matchup against the Mavericks.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "20.8",
+     "sentence": "Norman Powell contributes 20.8 PPG this season for the Bulls, who carry a 6-6 road record into this matchup against the Mavericks.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nba",
+   "id": "espn:401910148",
+   "state": "final",
+   "label": "LAL @ DEN",
+   "briefType": "night_owl",
+   "words": 84,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "114–106",
+     "sentence": "Los Angeles Lakers secured a 114–106 victory tonight, establishing an 8-point margin over the Denver Nuggets.",
+     "class": "SCORE",
+     "evidence": "final 106-114"
+    },
+    {
+     "kind": "small",
+     "raw": "8-point",
+     "sentence": "Los Angeles Lakers secured a 114–106 victory tonight, establishing an 8-point margin over the Denver Nuggets.",
+     "class": "MARGIN",
+     "evidence": "|106-114| = 8"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "LeBron James orchestrated the offense with 9 assists, while Anthony Davis anchored the interior by securing 12 rebounds.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "9 assists",
+     "sentence": "LeBron James orchestrated the offense with 9 assists, while Anthony Davis anchored the interior by securing 12 rebounds.",
+     "class": "NOT-JUDGED",
+     "evidence": "a one-digit count matches by accident"
+    },
+    {
+     "kind": "decimal",
+     "raw": "48.5",
+     "sentence": "The Lakers shot 48.5 percent from the field, overcoming a 35.2 percent three-point shooting performance.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "35.2",
+     "sentence": "The Lakers shot 48.5 percent from the field, overcoming a 35.2 percent three-point shooting performance.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "1–0",
+     "sentence": "This result shifts the series record to 1–0 in favor of Los Angeles.",
+     "class": "ELSEWHERE",
+     "evidence": "a record or the series summary"
+    },
+    {
+     "kind": "int",
+     "raw": "48",
+     "sentence": "Denver struggled to contain the Lakers' efficiency, as the 8-point margin reflects the defensive gap throughout the 48 minutes of regulation play.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020567",
+   "state": "final",
+   "label": "BOS @ NJD",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-2",
+     "sentence": "New Jersey secured a 5-2 win over Boston, creating a 3-goal margin that shifts the landscape of this series.",
+     "class": "SCORE",
+     "evidence": "final 5-2"
+    },
+    {
+     "kind": "small",
+     "raw": "3-goal",
+     "sentence": "New Jersey secured a 5-2 win over Boston, creating a 3-goal margin that shifts the landscape of this series.",
+     "class": "MARGIN",
+     "evidence": "|5-2| = 3"
+    },
+    {
+     "kind": "small",
+     "raw": "5-goal",
+     "sentence": "The Devils leveraged a 5-goal performance to overcome the Bruins, who struggled to find an answer for the home side's offensive pressure.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a final score, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "The 2 goals provided by the Bruins were insufficient to match the output from New Jersey, leaving the visitors to reconcile their lack of depth in this 3-goal loss.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a final score and a period score and a leader value, but the sentence does not tie it to that"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020568",
+   "state": "final",
+   "label": "CGY @ FLA",
+   "briefType": "night_owl",
+   "words": 89,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "4-1",
+     "sentence": "Florida Panthers secured a 4-1 win over Calgary Flames tonight, creating a 3-goal margin that dictates the current standings.",
+     "class": "SCORE",
+     "evidence": "final 4-1"
+    },
+    {
+     "kind": "small",
+     "raw": "3-goal",
+     "sentence": "Florida Panthers secured a 4-1 win over Calgary Flames tonight, creating a 3-goal margin that dictates the current standings.",
+     "class": "MARGIN",
+     "evidence": "|4-1| = 3"
+    },
+    {
+     "kind": "decimal",
+     "raw": ".960",
+     "sentence": "Sergei Bobrovsky anchored the victory with a .960 save percentage, limiting Calgary to 1 goal on 25 shots.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "25",
+     "sentence": "Sergei Bobrovsky anchored the victory with a .960 save percentage, limiting Calgary to 1 goal on 25 shots.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "12-8",
+     "sentence": "This result moves Florida to a 12-8-2 record this season.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "pair",
+     "raw": "10-10",
+     "sentence": "Calgary remains at 10-10-3, struggling to find rhythm against a Florida defense that blocked 18 shots throughout the 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "int",
+     "raw": "18",
+     "sentence": "Calgary remains at 10-10-3, struggling to find rhythm against a Florida defense that blocked 18 shots throughout the 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "Calgary remains at 10-10-3, struggling to find rhythm against a Florida defense that blocked 18 shots throughout the 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020569",
+   "state": "final",
+   "label": "UTA @ EDM",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "3-2",
+     "sentence": "Edmonton Oilers secured a 3-2 victory tonight, marking a 1-goal margin against the Utah Mammoth.",
+     "class": "SCORE",
+     "evidence": "final 3-2"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This result shifts the series record to 1-0 in favor of Edmonton.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair that equals a period pair, with no period word"
+    },
+    {
+     "kind": "int",
+     "raw": "32",
+     "sentence": "Edmonton registered 32 shots on goal compared to 28 shots from Utah.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "28",
+     "sentence": "Edmonton registered 32 shots on goal compared to 28 shots from Utah.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "92.9",
+     "sentence": "Edmonton goaltender Stuart Skinner finished with a 92.9 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "90.6",
+     "sentence": "Utah goaltender Connor Ingram stopped 29 of 32 shots for a 90.6 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "29",
+     "sentence": "Utah goaltender Connor Ingram stopped 29 of 32 shots for a 90.6 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "54",
+     "sentence": "Edmonton maintained a 54 percent faceoff win rate throughout the game.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020570",
+   "state": "final",
+   "label": "TBL @ TOR",
+   "briefType": "game_recap",
+   "words": 77,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-1",
+     "sentence": "Victor Hedman and Nikita Kucherov turned Scotiabank Arena into their own personal playground, each netting a pair of goals to dismantle the Maple Leafs in a 5-1 statement win.",
+     "class": "SCORE",
+     "evidence": "final 1-5"
+    },
+    {
+     "kind": "decimal",
+     "raw": "97.1",
+     "sentence": "Dennis Hildeby was the true backbone of the effort, stopping 97.1% of everything Toronto threw his way to keep the home crowd quiet all night.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020571",
+   "state": "final",
+   "label": "STL @ WSH",
+   "briefType": "game_recap",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-2",
+     "sentence": "With this 5-2 result, the Blues look like a team finding their rhythm just as the rest of the league is still trying to figure out who they are.",
+     "class": "SCORE",
+     "evidence": "final 2-5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020572",
+   "state": "final",
+   "label": "LAK @ CBJ",
+   "briefType": "game_recap",
+   "words": 83,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "6-5",
+     "sentence": "Valeri Nichushkin was the conductor of a chaotic symphony at Nationwide Arena, orchestrating four assists to help Columbus outlast Los Angeles in a 6-5 barnburner.",
+     "class": "SCORE",
+     "evidence": "final 6-5"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020573",
+   "state": "final",
+   "label": "MTL @ MIN",
+   "briefType": "game_recap",
+   "words": 82,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "4-3",
+     "sentence": "Fowler’s 93.6% save percentage was the backbone of Montréal’s 4-3 victory at Grand Casino Arena, proving that even a quiet night for the offense can be offset by a goaltender standing on his head.",
+     "class": "SCORE",
+     "evidence": "final 3-4"
+    },
+    {
+     "kind": "decimal",
+     "raw": "93.6",
+     "sentence": "Fowler’s 93.6% save percentage was the backbone of Montréal’s 4-3 victory at Grand Casino Arena, proving that even a quiet night for the offense can be offset by a goaltender standing on his head.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020574",
+   "state": "final",
+   "label": "DAL @ WPG",
+   "briefType": "game_recap",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "4-2",
+     "sentence": "Winnipeg turned the Canada Life Centre into a fortress, leaning on a balanced attack to dismantle Dallas in a 4-2 victory that felt earned from the opening puck drop.",
+     "class": "SCORE",
+     "evidence": "final 4-2"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-19",
+   "sport": "nhl",
+   "id": "nhl:2026020575",
+   "state": "final",
+   "label": "SJS @ VAN",
+   "briefType": "night_owl",
+   "words": 93,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "2-1",
+     "sentence": "San Jose Sharks skaters secured a 2-1 win tonight, maintaining a 1-goal margin against the Vancouver Canucks.",
+     "class": "SCORE",
+     "evidence": "final 1-2"
+    },
+    {
+     "kind": "pair",
+     "raw": "1-0",
+     "sentence": "This result moves the San Jose Sharks to a 1-0 series record.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair that equals a period pair, with no period word"
+    },
+    {
+     "kind": "decimal",
+     "raw": "96.4",
+     "sentence": "San Jose Sharks goaltenders limited Vancouver to 1 goal on 28 shots, yielding a 96.4 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "28",
+     "sentence": "San Jose Sharks goaltenders limited Vancouver to 1 goal on 28 shots, yielding a 96.4 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "25",
+     "sentence": "Vancouver Canucks defenders allowed 2 goals on 25 shots, resulting in an 8-percent power play conversion rate for the opposition.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "Vancouver Canucks defenders allowed 2 goals on 25 shots, resulting in an 8-percent power play conversion rate for the opposition.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a final score, but the sentence does not tie it to that"
+    }
+   ]
+  }
+ ]
+}

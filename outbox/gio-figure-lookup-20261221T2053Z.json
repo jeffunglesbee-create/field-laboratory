@@ -1,0 +1,828 @@
+{
+ "generatedAt": "2026-12-21T20:53:39.461Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "dates": [
+  "2026-12-20"
+ ],
+ "sports": [
+  "nba",
+  "nhl"
+ ],
+ "limit": 20,
+ "coverage": "19 game(s) listed for 2026-12-20 (nba, nhl), 19 final, 19 read (FEWER THAN THE 20 ASKED FOR: 19 were final); the GIO answered 19, 0 failed; 19 carry a brief, 0 carry none; 81 figures cited (each once per brief); a figure is FOUND only in one of the four classes SCORE, PERIOD, MARGIN, LEADER. NOT read: any sport but nba, nhl, games not final, the window label beside a figure, whether a found figure is the RIGHT figure.",
+ "listFailures": [],
+ "gioFailures": [],
+ "tally": {
+  "games": 19,
+  "briefs": 19,
+  "figures": 81,
+  "byClass": {
+   "SCORE": 21,
+   "PERIOD": 0,
+   "MARGIN": 9,
+   "LEADER": 13,
+   "VALUE-ONLY": 2,
+   "TOTAL": 0,
+   "ELSEWHERE": 0,
+   "NOT-JUDGED": 5,
+   "ABSENT": 31
+  },
+  "found": 43,
+  "foundShare": 0.5308641975308642,
+  "byBriefType": {
+   "night_owl": {
+    "games": 11,
+    "figures": 49,
+    "found": 26
+   },
+   "game_recap": {
+    "games": 5,
+    "figures": 21,
+    "found": 17
+   },
+   "pre_game": {
+    "games": 3,
+    "figures": 11,
+    "found": 0
+   }
+  }
+ },
+ "rows": [
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910149",
+   "state": "final",
+   "label": "WSH @ BKN",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "105",
+     "sentence": "Brooklyn Nets 105, Washington Wizards 102 marks a 3-point margin that shifts the season record for the Nets to 1 win and 0 losses against Washington.",
+     "class": "SCORE",
+     "evidence": "BKN scored 105"
+    },
+    {
+     "kind": "int",
+     "raw": "102",
+     "sentence": "Brooklyn Nets 105, Washington Wizards 102 marks a 3-point margin that shifts the season record for the Nets to 1 win and 0 losses against Washington.",
+     "class": "SCORE",
+     "evidence": "WSH scored 102"
+    },
+    {
+     "kind": "small",
+     "raw": "3-point",
+     "sentence": "Brooklyn Nets 105, Washington Wizards 102 marks a 3-point margin that shifts the season record for the Nets to 1 win and 0 losses against Washington.",
+     "class": "MARGIN",
+     "evidence": "|105-102| = 3"
+    },
+    {
+     "kind": "int",
+     "raw": "25",
+     "sentence": "Cam Thomas led the Nets with 25 points, while Kyle Kuzma contributed 24 points for the Wizards.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "24",
+     "sentence": "Cam Thomas led the Nets with 25 points, while Kyle Kuzma contributed 24 points for the Wizards.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "45.0",
+     "sentence": "Brooklyn shot 45.0 percent from the field and 34.0 percent from three-point range to secure the win.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "34.0",
+     "sentence": "Brooklyn shot 45.0 percent from the field and 34.0 percent from three-point range to secure the win.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "22",
+     "sentence": "Washington recorded 22 assists and 41 rebounds throughout the game.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a leader value, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "int",
+     "raw": "41",
+     "sentence": "Washington recorded 22 assists and 41 rebounds throughout the game.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910150",
+   "state": "final",
+   "label": "HOU @ TOR",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "108",
+     "sentence": "Toronto Raptors 108 points secured a 2-points margin victory over the Houston Rockets 106 points.",
+     "class": "SCORE",
+     "evidence": "TOR scored 108"
+    },
+    {
+     "kind": "int",
+     "raw": "106",
+     "sentence": "Toronto Raptors 108 points secured a 2-points margin victory over the Houston Rockets 106 points.",
+     "class": "SCORE",
+     "evidence": "HOU scored 106"
+    },
+    {
+     "kind": "small",
+     "raw": "2-points",
+     "sentence": "Toronto Raptors 108 points secured a 2-points margin victory over the Houston Rockets 106 points.",
+     "class": "MARGIN",
+     "evidence": "|108-106| = 2"
+    },
+    {
+     "kind": "decimal",
+     "raw": "110.3",
+     "sentence": "The Rockets entered the matchup with a 110.3 DRTG, providing an elite defense 4.4pts better than the league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910151",
+   "state": "final",
+   "label": "PHX @ MEM",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "105-96",
+     "sentence": "Phoenix Suns 105-96 victory over Memphis leaves the Grizzlies searching for answers in a 9-point loss.",
+     "class": "SCORE",
+     "evidence": "final 96-105"
+    },
+    {
+     "kind": "small",
+     "raw": "9-point",
+     "sentence": "Phoenix Suns 105-96 victory over Memphis leaves the Grizzlies searching for answers in a 9-point loss.",
+     "class": "MARGIN",
+     "evidence": "|96-105| = 9"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910152",
+   "state": "final",
+   "label": "UTAH @ CLE",
+   "briefType": "game_recap",
+   "words": 51,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "119-115",
+     "sentence": "Donovan Mitchell scored 28 points tonight to lead the Cavaliers to a 119-115 home victory over the Jazz at Rocket Arena.",
+     "class": "SCORE",
+     "evidence": "final 119-115"
+    },
+    {
+     "kind": "int",
+     "raw": "28",
+     "sentence": "Donovan Mitchell scored 28 points tonight to lead the Cavaliers to a 119-115 home victory over the Jazz at Rocket Arena.",
+     "class": "LEADER",
+     "evidence": "Donovan Mitchell points 28"
+    },
+    {
+     "kind": "int",
+     "raw": "24",
+     "sentence": "Ace Bailey paced Utah with 24 points tonight, while Keyonte George recorded 12 assists tonight.",
+     "class": "LEADER",
+     "evidence": "Ace Bailey points 24"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "Ace Bailey paced Utah with 24 points tonight, while Keyonte George recorded 12 assists tonight.",
+     "class": "LEADER",
+     "evidence": "Keyonte George assists 12"
+    },
+    {
+     "kind": "pair",
+     "raw": "8-8",
+     "sentence": "The Cavaliers improved to 8-8 at home this season, dropping the Jazz to 4-11 away.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "pair",
+     "raw": "4-11",
+     "sentence": "The Cavaliers improved to 8-8 at home this season, dropping the Jazz to 4-11 away.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910153",
+   "state": "final",
+   "label": "SAC @ MIA",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "111.0",
+     "sentence": "Miami Heat defensive rotations forced the turning point, leveraging a 111.0 DRTG that remains 3.7pts better than league average to stifle Sacramento.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "119-107",
+     "sentence": "The Heat secured a 12-points margin in the 119-107 final score by limiting Sacramento’s field goal percentage and three-point shooting efficiency.",
+     "class": "SCORE",
+     "evidence": "final 119-107"
+    },
+    {
+     "kind": "int",
+     "raw": "12",
+     "sentence": "The Heat secured a 12-points margin in the 119-107 final score by limiting Sacramento’s field goal percentage and three-point shooting efficiency.",
+     "class": "MARGIN",
+     "evidence": "|119-107| = 12"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910154",
+   "state": "final",
+   "label": "OKC @ ATL",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "107.7",
+     "sentence": "Oklahoma City Thunder 120 points against the Atlanta Hawks 110 points reflects a 10-points margin driven by a 107.7 DRTG, which stands 7.0pts better than league average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "120",
+     "sentence": "Oklahoma City Thunder 120 points against the Atlanta Hawks 110 points reflects a 10-points margin driven by a 107.7 DRTG, which stands 7.0pts better than league average.",
+     "class": "SCORE",
+     "evidence": "OKC scored 120"
+    },
+    {
+     "kind": "int",
+     "raw": "110",
+     "sentence": "Oklahoma City Thunder 120 points against the Atlanta Hawks 110 points reflects a 10-points margin driven by a 107.7 DRTG, which stands 7.0pts better than league average.",
+     "class": "SCORE",
+     "evidence": "ATL scored 110"
+    },
+    {
+     "kind": "int",
+     "raw": "10",
+     "sentence": "Oklahoma City Thunder 120 points against the Atlanta Hawks 110 points reflects a 10-points margin driven by a 107.7 DRTG, which stands 7.0pts better than league average.",
+     "class": "MARGIN",
+     "evidence": "|110-120| = 10"
+    },
+    {
+     "kind": "small",
+     "raw": "10-points",
+     "sentence": "Oklahoma City Thunder 120 points against the Atlanta Hawks 110 points reflects a 10-points margin driven by a 107.7 DRTG, which stands 7.0pts better than league average.",
+     "class": "MARGIN",
+     "evidence": "|110-120| = 10"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910155",
+   "state": "final",
+   "label": "SA @ NO",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "int",
+     "raw": "109",
+     "sentence": "San Antonio Spurs 109 points secured a 13-points margin victory against the New Orleans Pelicans 96 points.",
+     "class": "SCORE",
+     "evidence": "SA scored 109"
+    },
+    {
+     "kind": "int",
+     "raw": "13",
+     "sentence": "San Antonio Spurs 109 points secured a 13-points margin victory against the New Orleans Pelicans 96 points.",
+     "class": "MARGIN",
+     "evidence": "|96-109| = 13"
+    },
+    {
+     "kind": "int",
+     "raw": "96",
+     "sentence": "San Antonio Spurs 109 points secured a 13-points margin victory against the New Orleans Pelicans 96 points.",
+     "class": "SCORE",
+     "evidence": "NO scored 96"
+    },
+    {
+     "kind": "decimal",
+     "raw": "110.2",
+     "sentence": "Spurs 110.2 DRTG reflected their elite defense, performing 4.5 points better than the league average to stifle the Pelicans.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "4.5",
+     "sentence": "Spurs 110.2 DRTG reflected their elite defense, performing 4.5 points better than the league average to stifle the Pelicans.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910156",
+   "state": "final",
+   "label": "DET @ BOS",
+   "briefType": "pre_game",
+   "words": 43,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "27.4",
+     "sentence": "Jayson Tatum leads the Celtics with 27.4 PPG this season, while Duncan Robinson averages 15.4 PPG this season for the Pistons.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Jayson Tatum; the GIO's leader value: 35)"
+    },
+    {
+     "kind": "decimal",
+     "raw": "15.4",
+     "sentence": "Jayson Tatum leads the Celtics with 27.4 PPG this season, while Duncan Robinson averages 15.4 PPG this season for the Pistons.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Jayson Tatum and Mitchell Robinson; the GIO's leader value: 35 or 11)"
+    },
+    {
+     "kind": "pair",
+     "raw": "9-4",
+     "sentence": "The Pistons hold a 9-4 road record this season, while the Celtics maintain a 10-2 home record this season at TD Garden.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "pair",
+     "raw": "10-2",
+     "sentence": "The Pistons hold a 9-4 road record this season, while the Celtics maintain a 10-2 home record this season at TD Garden.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910157",
+   "state": "final",
+   "label": "GS @ MIL",
+   "briefType": "pre_game",
+   "words": 44,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "18.6",
+     "sentence": "Yaxel Lendeborg averages 18.6 PPG this season for the Warriors, while Tyler Herro leads the Bucks with 20.9 PPG this season.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "20.9",
+     "sentence": "Yaxel Lendeborg averages 18.6 PPG this season for the Warriors, while Tyler Herro leads the Bucks with 20.9 PPG this season.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "pair",
+     "raw": "4-11",
+     "sentence": "The Warriors carry a 4-11 road record this season, while the Bucks hold a 4-11 home record this season at the Fiserv Forum.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nba",
+   "id": "espn:401910158",
+   "state": "final",
+   "label": "IND @ LAC",
+   "briefType": "pre_game",
+   "words": 44,
+   "figures": [
+    {
+     "kind": "decimal",
+     "raw": "21.9",
+     "sentence": "Pascal Siakam averages 21.9 PPG this season for the Pacers, while Darius Garland leads the Clippers with 19.6 PPG this season.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Pascal Siakam; the GIO's leader value: 24)"
+    },
+    {
+     "kind": "decimal",
+     "raw": "19.6",
+     "sentence": "Pascal Siakam averages 21.9 PPG this season for the Pacers, while Darius Garland leads the Clippers with 19.6 PPG this season.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Darius Garland and Pascal Siakam; the GIO's leader value: 13 or 24)"
+    },
+    {
+     "kind": "pair",
+     "raw": "5-8",
+     "sentence": "The Pacers hold a 5-8 road record this season, while the Clippers maintain a 4-7 home record this season at the Intuit Dome.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    },
+    {
+     "kind": "pair",
+     "raw": "4-7",
+     "sentence": "The Pacers hold a 5-8 road record this season, while the Clippers maintain a 4-7 home record this season at the Intuit Dome.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020577",
+   "state": "final",
+   "label": "OTT @ CHI",
+   "briefType": "night_owl",
+   "words": 90,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5–2",
+     "sentence": "Ottawa Senators secured a 5–2 win over the Chicago Blackhawks tonight, creating a 3-goal margin that dictates the current series standing.",
+     "class": "SCORE",
+     "evidence": "final 2-5"
+    },
+    {
+     "kind": "small",
+     "raw": "3-goal",
+     "sentence": "Ottawa Senators secured a 5–2 win over the Chicago Blackhawks tonight, creating a 3-goal margin that dictates the current series standing.",
+     "class": "MARGIN",
+     "evidence": "|2-5| = 3"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "Ottawa Senators utilized their special teams to maintain this 3-goal lead throughout the 60 minutes of regulation.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020576",
+   "state": "final",
+   "label": "PHI @ BOS",
+   "briefType": "night_owl",
+   "words": 86,
+   "figures": [
+    {
+     "kind": "small",
+     "raw": "4 goals",
+     "sentence": "Philadelphia Flyers 4 goals defeated the Boston Bruins 1 goal tonight, establishing a 3-goal margin of victory.",
+     "class": "SCORE",
+     "evidence": "PHI scored 4"
+    },
+    {
+     "kind": "small",
+     "raw": "3-goal",
+     "sentence": "Philadelphia Flyers 4 goals defeated the Boston Bruins 1 goal tonight, establishing a 3-goal margin of victory.",
+     "class": "MARGIN",
+     "evidence": "|1-4| = 3"
+    },
+    {
+     "kind": "decimal",
+     "raw": "8.3",
+     "sentence": "The Flyers entered this matchup with an 8.3% power play percentage, a figure sitting -9.7 points below the playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "decimal",
+     "raw": "9.7",
+     "sentence": "The Flyers entered this matchup with an 8.3% power play percentage, a figure sitting -9.7 points below the playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020578",
+   "state": "final",
+   "label": "TBL @ DET",
+   "briefType": "game_recap",
+   "words": 51,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "4-1",
+     "sentence": "Detroit defeated Tampa Bay 4-1 at Little Caesars Arena behind Justin Faulk’s 2 points tonight and Andrew Copp’s 2 assists tonight.",
+     "class": "SCORE",
+     "evidence": "final 4-1"
+    },
+    {
+     "kind": "small",
+     "raw": "2 points",
+     "sentence": "Detroit defeated Tampa Bay 4-1 at Little Caesars Arena behind Justin Faulk’s 2 points tonight and Andrew Copp’s 2 assists tonight.",
+     "class": "LEADER",
+     "evidence": "Justin Faulk points 2"
+    },
+    {
+     "kind": "small",
+     "raw": "2 assists",
+     "sentence": "Detroit defeated Tampa Bay 4-1 at Little Caesars Arena behind Justin Faulk’s 2 points tonight and Andrew Copp’s 2 assists tonight.",
+     "class": "LEADER",
+     "evidence": "Andrew Copp assists 2"
+    },
+    {
+     "kind": "pair",
+     "raw": "7-10",
+     "sentence": "The Red Wings improved to 7-10-3 at home this season, while the Lightning fell to 9-7-2 on the road this season.",
+     "class": "ABSENT",
+     "evidence": "no pair of that value"
+    },
+    {
+     "kind": "pair",
+     "raw": "9-7",
+     "sentence": "The Red Wings improved to 7-10-3 at home this season, while the Lightning fell to 9-7-2 on the road this season.",
+     "class": "NOT-JUDGED",
+     "evidence": "a small pair matches by accident"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020580",
+   "state": "final",
+   "label": "DAL @ WPG",
+   "briefType": "game_recap",
+   "words": 50,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-3",
+     "sentence": "Jamie Benn recorded 2 goals and 3 points tonight to lead the Dallas Stars to a 5-3 victory over the Winnipeg Jets at Canada Life Centre.",
+     "class": "SCORE",
+     "evidence": "final 3-5"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "Jamie Benn recorded 2 goals and 3 points tonight to lead the Dallas Stars to a 5-3 victory over the Winnipeg Jets at Canada Life Centre.",
+     "class": "LEADER",
+     "evidence": "Jamie Benn goals 2"
+    },
+    {
+     "kind": "small",
+     "raw": "3 points",
+     "sentence": "Jamie Benn recorded 2 goals and 3 points tonight to lead the Dallas Stars to a 5-3 victory over the Winnipeg Jets at Canada Life Centre.",
+     "class": "LEADER",
+     "evidence": "Jamie Benn points 3"
+    },
+    {
+     "kind": "small",
+     "raw": "2 assists",
+     "sentence": "Nils Lundkvist added 2 assists tonight, while Adam Lowry contributed 1 goal and 1 point tonight for the Jets in the ESPN+ broadcasted matchup.",
+     "class": "LEADER",
+     "evidence": "Nils Lundkvist assists 2"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020579",
+   "state": "final",
+   "label": "LAK @ BUF",
+   "briefType": "game_recap",
+   "words": 47,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-2",
+     "sentence": "Zach Benson propelled the Sabres to a 5-2 victory over the Kings tonight at KeyBank Center by recording 2 goals and 3 points tonight.",
+     "class": "SCORE",
+     "evidence": "final 5-2"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "Zach Benson propelled the Sabres to a 5-2 victory over the Kings tonight at KeyBank Center by recording 2 goals and 3 points tonight.",
+     "class": "LEADER",
+     "evidence": "Zach Benson goals 2"
+    },
+    {
+     "kind": "small",
+     "raw": "3 points",
+     "sentence": "Zach Benson propelled the Sabres to a 5-2 victory over the Kings tonight at KeyBank Center by recording 2 goals and 3 points tonight.",
+     "class": "LEADER",
+     "evidence": "Zach Benson points 3"
+    },
+    {
+     "kind": "small",
+     "raw": "2 assists",
+     "sentence": "Braden Schneider added 2 assists tonight, while Mats Zuccarello tallied 1 goal and 2 points tonight for Los Angeles in this road matchup.",
+     "class": "LEADER",
+     "evidence": "Braden Schneider assists 2"
+    },
+    {
+     "kind": "small",
+     "raw": "2 points",
+     "sentence": "Braden Schneider added 2 assists tonight, while Mats Zuccarello tallied 1 goal and 2 points tonight for Los Angeles in this road matchup.",
+     "class": "LEADER",
+     "evidence": "Mats Zuccarello points 2"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020581",
+   "state": "final",
+   "label": "NSH @ NJD",
+   "briefType": "night_owl",
+   "words": 99,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "3-2",
+     "sentence": "This result moves the Predators to a 3-2 series record.",
+     "class": "SCORE",
+     "evidence": "final 2-3"
+    },
+    {
+     "kind": "pair",
+     "raw": "2-3",
+     "sentence": "New Jersey now faces a 2-3 series record and must adjust their approach to force a return to their home ice.",
+     "class": "SCORE",
+     "evidence": "final 2-3"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020582",
+   "state": "final",
+   "label": "NYR @ NYI",
+   "briefType": "game_recap",
+   "words": 94,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "4-3",
+     "sentence": "The Islanders leaned on a gritty, collective effort to secure a 4-3 win, proving that home-ice advantage is more than just a marketing slogan when the building is shaking.",
+     "class": "SCORE",
+     "evidence": "final 4-3"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020583",
+   "state": "final",
+   "label": "ANA @ EDM",
+   "briefType": "night_owl",
+   "words": 92,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "3-2",
+     "sentence": "Edmonton Oilers 3-2 victory over the Anaheim Ducks resulted in a 1-goal margin tonight.",
+     "class": "SCORE",
+     "evidence": "final 3-2"
+    },
+    {
+     "kind": "decimal",
+     "raw": "31.6",
+     "sentence": "Anaheim entered the contest with a 31.6% power play, marking a +13.6pts increase over the league playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "13",
+     "sentence": "Anaheim entered the contest with a 31.6% power play, marking a +13.6pts increase over the league playoff average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "60",
+     "sentence": "The Oilers limited high-danger chances while maintaining defensive structure throughout the 60 minutes.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  },
+  {
+   "date": "2026-12-20",
+   "sport": "nhl",
+   "id": "nhl:2026020584",
+   "state": "final",
+   "label": "SEA @ COL",
+   "briefType": "night_owl",
+   "words": 89,
+   "figures": [
+    {
+     "kind": "pair",
+     "raw": "5-4",
+     "sentence": "Colorado Avalanche secured a 5-4 win tonight, creating a 1-goal margin against Seattle Kraken.",
+     "class": "SCORE",
+     "evidence": "final 5-4"
+    },
+    {
+     "kind": "int",
+     "raw": "14",
+     "sentence": "Nathan MacKinnon fueled the offense with 2 goals, pushing his total to 14 points this postseason.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it (names Nathan MacKinnon; the GIO's points value: none listed)"
+    },
+    {
+     "kind": "small",
+     "raw": "2 goals",
+     "sentence": "Nathan MacKinnon fueled the offense with 2 goals, pushing his total to 14 points this postseason.",
+     "class": "LEADER",
+     "evidence": "Nathan MacKinnon goals 2"
+    },
+    {
+     "kind": "decimal",
+     "raw": "1.2",
+     "sentence": "Mikko Rantanen added 1 goal and 2 assists, maintaining his 1.2 points per game average.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "small",
+     "raw": "2 assists",
+     "sentence": "Mikko Rantanen added 1 goal and 2 assists, maintaining his 1.2 points per game average.",
+     "class": "VALUE-ONLY",
+     "evidence": "equals a period score and a leader value, but the sentence does not tie it to that"
+    },
+    {
+     "kind": "decimal",
+     "raw": ".875",
+     "sentence": "Seattle Kraken countered with 32 shots on goal, but Alexandar Georgiev stopped 28 of those attempts for an .875 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "32",
+     "sentence": "Seattle Kraken countered with 32 shots on goal, but Alexandar Georgiev stopped 28 of those attempts for an .875 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    },
+    {
+     "kind": "int",
+     "raw": "28",
+     "sentence": "Seattle Kraken countered with 32 shots on goal, but Alexandar Georgiev stopped 28 of those attempts for an .875 save percentage.",
+     "class": "ABSENT",
+     "evidence": "no GIO value equals it"
+    }
+   ]
+  }
+ ]
+}

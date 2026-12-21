@@ -137,6 +137,13 @@ jobs:
           node scripts/mutate-figure-window-per-day.mjs
           node scripts/check-figure-window-drift.mjs --self-test
 
+      # A4 of the finality CC-CMD (owner ruling R2: the four figure classes P4 found in the GIO): the measurement of how many figures a served brief cites are found in the GIO as a score, a margin, a period
+      # score or a leader value. Read-only; each real run is a new dated file in outbox/ (it will not overwrite one). Only its own logic runs here; the read of the relay is a run someone asks for.
+      - name: The GIO figure lookup can be made to fail
+        run: |
+          node scripts/gio-figure-lookup.mjs --self-test
+          node scripts/mutate-gio-figure-lookup.mjs
+
       # A8 (ii) of the finality CC-CMD: the census that counts the stored briefs which attach "despite" to a poor record after a loss (the owner's case of 2026-12-17). Read-only; each real run is a
       # new dated file in outbox/ (it will not overwrite one). Only its own logic runs here (the detector, its clause, its verbs, the tally, the day filter, the four hand-classified G3 briefs);
       # the read of the relay is a run someone asks for.
