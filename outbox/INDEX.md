@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c959374` | 2026-12-21 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50836481402 |
+| `42276b7` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | A10 stage 1: the stale-scoreline census (786 live briefs, 226 of 469 comparable differ from the card) |
+| `42276b7` | 2026-12-21 | [stale-scoreline-census-20261221T1330Z.json](stale-scoreline-census-20261221T1330Z.json) | A10 stage 1: the stale-scoreline census (786 live briefs, 226 of 469 comparable differ from the card) |
+| `95bdaf8` | 2026-12-21 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 815d5b3 [skip ci] |
 | `8fd62b4` | 2026-12-21 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-21 [skip ci] |
 | `8fd62b4` | 2026-12-21 | [sport-vocabulary-2026-12-21T07-30-07-966Z.json](sport-vocabulary-2026-12-21T07-30-07-966Z.json) | drift-sentinel: ok on 2026-12-21 [skip ci] |
 | `1b13075` | 2026-12-21 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
