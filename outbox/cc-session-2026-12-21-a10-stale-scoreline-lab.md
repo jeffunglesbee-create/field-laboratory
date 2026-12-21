@@ -4,7 +4,7 @@
 
 **Placement.** LAB-FIRST-A: a measurement lives here. Nothing in this commit refuses, retries, rewrites or hides anything, and no stored brief, score or era moves (the owner's A3 direction, "whatever gets us the most information without deleting or overwriting anything", applied to the same kind of ask). Each real run writes a new dated file and will not overwrite one. **What is built is the measurement that sizes the ask (Done i to iii). The card-side drop or flag is not built**; Part 6 says what the count says about it and what it needs from the owner.
 
-HEAD progression: laboratory `815d5b33` (on `main`) to this commit. A push needs the owner's yes, one per push; this doc is written before one.
+HEAD progression: laboratory `815d5b33` (on `main`) to `42276b7e` (the local commit `0105c5fa`, rebased onto `a394b94a` after the origin moved by three records). **Pushed to `main` on 2026-12-21 on the owner's yes** ("Yes" to the push question, then "Yes to all, for all" to the record of it); this doc was written before the push and is corrected in a docs-only commit after it.
 
 ## Part 1: what landed
 
@@ -77,4 +77,6 @@ The 21-row window table the marker lists were built against (every NOW, PERIOD a
 
 Run in this sandbox, before the commit: `node scripts/stale-scoreline-census.mjs --self-test` (234 of 234), `node scripts/mutate-stale-scoreline-census.mjs` (204 of 204 caught), the census itself against the live relay (the record above), `verify.yml` parsed as YAML with the new step found in the `verify` job. After the commit: the pre-commit hook passed ("pre-commit: ok": `check:clean-source`, `check:workflows`, `check:staged-outbox`, `check:staged-verifier`, `check:boundary`, `check:import-purity`, `check:mutation-anchors`, `check:citations`, `check:short-circuit`, `check:setup-script`, `check:browser-gate`, `check:push-lands`, `check:exit-drains`, `check:no-launch-pin`, and the owner-ordered provider guard with 0 hits over 2,962 tracked files), and, run by hand, `check-script-orphans` (3 of 3), `cc-cmd-status-check` (5 of 5), `mutate-copy-check --only stale-scoreline-census` (9 of 9, the new script and its harness both checked), `gate-inventory` (7 of 7) and `outbox-row-check --self-test` (9 of 9). The commit message and the staged diff were scanned for the skip directive and the provider token (no match).
 
-Not run here, and where it runs: the `verify` job on a runner (it is the first run of the new step; the job's step builds `build/Scoreline.js` first, which this sandbox has from 2026-12-18), the full `verify-full` mutation sweep and its confidence gate, and `check:history`. No confidence figure is claimed for the whole repository; the gates named above are the ones that ran. Push: held for the owner's yes.
+**Read on the runner after the push (corrected 2026-12-21):** `verify` run 50836481402 on `42276b7e` concluded `success`, and its step "The stale-scoreline census can be made to fail" concluded `success` (read from the run's jobs, job `verify`); the `guards` run beside it (50836481357) concluded `success`. This was the first run of the new step on a runner; the job builds `build/Scoreline.js` first.
+
+Not run: the full `verify-full` mutation sweep and its confidence gate, and `check:history`. No confidence figure is claimed for the whole repository; the gates named above are the ones that ran.
