@@ -88,6 +88,15 @@ The owner answered a table of eight open asks (R1 to R8, each with its options a
 
 - **R8 (the CONTRACTS entry for the BSD metadata route): written, local, push held.** field-relay-nba `c2ea4efc4` and jubilant-bassoon `b82c5af0`, byte-identical copies. The route was read first for 16 of the 16 events BSD listed for 2026-12-21. Findings that changed the text: `jerseys` is `null` on 2 of 16, `real` is `false` on 5 of 56 kits, a numeric id BSD has no match for answers 200 (not 404), and field-tonight is a third reader (the first draft said two). Record: `outbox/cc-session-2026-12-21-bsd-metadata-contracts-relay.md` in the relay.
 - **R1, R2, R3 (builds), R6 (the `briefs.date` repair), R4, R5, R7:** recorded in the paragraph and not yet started, except R1's probe, which is next. R6 is a D1 write and keeps its own gate: the lab verifier `brief-row-date` reads LANDED, the rows are read again, the count and the exact statement are put to the owner, and the write is made only if the count and shape match.
+- **R1 (the recap for a final NBA game with none): built locally in field-relay-nba, push held** (Part 9).
 - **The A10 card-side change stays held** (the owner's "Hold, run the census during the next slate"); it depends on R1.
 
 Pushes, workflow dispatches and D1 writes each need the owner's own yes. None was made in this part.
+
+## Part 9: R1 built in the relay, and the denominator corrected (2026-12-21)
+
+Ruling R1 asked for the yesterday catch-up to enqueue the recap it omits. It is built in field-relay-nba (local commit, push held): `src/yesterday-recap.js`, one call in the live-hours catch-up, a check, a 31-mutant harness and two workflow steps. The relay's own record, `outbox/cc-session-2026-12-21-yesterday-recap-relay.md`, holds the probe table, the replay and the done condition.
+
+What changed in this repository's text: the R1 basis said "55 of 89 final NBA games". The read of ARCHIVE_DB on 2026-12-21 shows the 89 were archive rows, not games: 55 of 86 distinct games for 2026-12-06 to 2026-12-19, and 58 of 96 for 2026-12-06 to 2026-12-20. None of the 58 has a recap under any id form. The paragraph in `docs/CC-CMD-2026-08-23-finality-dimension.md` now says so, and carries the R1 status.
+
+Coverage: NBA only, one table, 15 days. Other leagues were not counted. The relay build is NBA only for that reason. A push, a deploy and the first night's read all need the owner's yes or the clock; none was made here.
