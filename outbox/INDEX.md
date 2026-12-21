@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `b64ebb7` | 2026-12-21 | [live-checks-by-sport-2026-12-20.json](live-checks-by-sport-2026-12-20.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 50700364771 |
+| `26d38e2` | 2026-12-20 | [nhl-recap-date-check-39-2026-12-20.mjs](nhl-recap-date-check-39-2026-12-20.mjs) | docs: the 39 further NHL recaps and the 5 unjoined rows read; repair set is 95 |
+| `26d38e2` | 2026-12-20 | [nhl-recap-date-check-39-2026-12-20.out.txt](nhl-recap-date-check-39-2026-12-20.out.txt) | docs: the 39 further NHL recaps and the 5 unjoined rows read; repair set is 95 |
 | `f44e2c5` | 2026-12-20 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-20T21:55 [skip ci] |
 | `8c98531` | 2026-12-20 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `94fb4ce` | 2026-12-20 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50674964595 |
