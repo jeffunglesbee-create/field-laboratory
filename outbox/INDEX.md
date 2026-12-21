@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `9579160` | 2026-12-21 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50721731409 |
+| `43455eb` | 2026-12-21 | [cc-session-2026-12-21-a8-record-concession-lab.md](cc-session-2026-12-21-a8-record-concession-lab.md) | feat: census of stored briefs that put "despite" on a poor record after a loss (ask A8 part (ii), owner: "Yes, start A8") |
+| `43455eb` | 2026-12-21 | [record-concession-census-20261221T0249Z.json](record-concession-census-20261221T0249Z.json) | feat: census of stored briefs that put "despite" on a poor record after a loss (ask A8 part (ii), owner: "Yes, start A8") |
 | `b64ebb7` | 2026-12-21 | [live-checks-by-sport-2026-12-20.json](live-checks-by-sport-2026-12-20.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 50700364771 |
 | `26d38e2` | 2026-12-20 | [nhl-recap-date-check-39-2026-12-20.mjs](nhl-recap-date-check-39-2026-12-20.mjs) | docs: the 39 further NHL recaps and the 5 unjoined rows read; repair set is 95 |
 | `26d38e2` | 2026-12-20 | [nhl-recap-date-check-39-2026-12-20.out.txt](nhl-recap-date-check-39-2026-12-20.out.txt) | docs: the 39 further NHL recaps and the 5 unjoined rows read; repair set is 95 |
