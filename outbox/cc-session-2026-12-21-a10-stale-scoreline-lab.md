@@ -100,3 +100,11 @@ Ruling R1 asked for the yesterday catch-up to enqueue the recap it omits. It is 
 What changed in this repository's text: the R1 basis said "55 of 89 final NBA games". The read of ARCHIVE_DB on 2026-12-21 shows the 89 were archive rows, not games: 55 of 86 distinct games for 2026-12-06 to 2026-12-19, and 58 of 96 for 2026-12-06 to 2026-12-20. None of the 58 has a recap under any id form. The paragraph in `docs/CC-CMD-2026-08-23-finality-dimension.md` now says so, and carries the R1 status.
 
 Coverage: NBA only, one table, 15 days. Other leagues were not counted. The relay build is NBA only for that reason. A push, a deploy and the first night's read all need the owner's yes or the clock; none was made here.
+
+## Part 10: R3 built in the relay, and what its gate sweep found (2026-12-21)
+
+Ruling R3 asked for the prompt change and the comparison first, and for the word-count question after. Both are built in field-relay-nba (local commits, push held): the NBA per-game prompt takes "about 75 words" and a structure line for a game in play or over, and a runner compares first-pass texts under the deployed prompt and the new one. The relay's own record, `outbox/cc-session-2026-12-21-a7-nba-brief-structure-relay.md`, holds the probe table, the checks and the done condition. The paragraph in `docs/CC-CMD-2026-08-23-finality-dimension.md` carries the R3 status.
+
+What the sweep taught that belongs here: a check whose population is read with `git grep -l` cannot see a file that is not tracked, so a sweep that lays new files over a worktree untracked passes it and CI does not. The R1 build (Part 9) had passed that way and was red at `check-scope-claims` from its own commit; the next sweep, with both commits real, found it and the relay fixed it in `3f785364c` before any push. Nothing in this repository changes for it.
+
+Coverage: NBA only, the 330 stored per-game prompts the route held on 2026-12-21, of which 17 (9 games) are finished games; no model call has been made. The comparison, a push, a deploy and a dispatch each need the owner's yes. None was made in this part.
