@@ -129,6 +129,14 @@ jobs:
           node scripts/figure-window-census.mjs --self-test
           node scripts/mutate-figure-window-census.mjs
 
+      # A8 (ii) of the finality CC-CMD: the census that counts the stored briefs which attach "despite" to a poor record after a loss (the owner's case of 2026-12-17). Read-only; each real run is a
+      # new dated file in outbox/ (it will not overwrite one). Only its own logic runs here (the detector, its clause, its verbs, the tally, the day filter, the four hand-classified G3 briefs);
+      # the read of the relay is a run someone asks for.
+      - name: The record-concession census can be made to fail
+        run: |
+          node scripts/record-concession-census.mjs --self-test
+          node scripts/mutate-record-concession-census.mjs
+
       # Task 3 of the sport-vocabulary CC-CMD: the daily per-label record of the relay's live-brief checks. Only its own logic runs here (a designed day served by a fake relay: the paging, the shape, the
       # five cross-checks, the per-label table, the record, the gates and the write that never overwrites); the read of the relay is the scheduled run (.github/workflows/live-checks-record.yml).
       - name: The live-checks record can be made to fail
