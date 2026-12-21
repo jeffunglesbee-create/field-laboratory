@@ -1,0 +1,335 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-20",
+ "complete": true,
+ "read_at": "2026-12-21T00:22:16.040Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-20",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 730 of 730 rows for the UTC date 2026-12-20 in 4 page(s); 9 sport label(s); 64 distinct briefs; 723 clean, 7 retried-accepted, 0 refused; 7 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 730,
+  "briefs": 64,
+  "clean": 723,
+  "retried_accepted": 7,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "Bundesliga",
+   "of": 31,
+   "briefs": 3,
+   "clean": 31,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 5,
+    "no-clear-reading": 26
+   }
+  },
+  {
+   "sport": "CFB",
+   "of": 12,
+   "briefs": 3,
+   "clean": 12,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 7,
+    "no-clear-reading": 5
+   }
+  },
+  {
+   "sport": "EFL League Two",
+   "of": 7,
+   "briefs": 1,
+   "clean": 7,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 3,
+    "no-clear-reading": 4
+   }
+  },
+  {
+   "sport": "EPL",
+   "of": 40,
+   "briefs": 4,
+   "clean": 40,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 11,
+    "no-clear-reading": 29
+   }
+  },
+  {
+   "sport": "La Liga",
+   "of": 55,
+   "briefs": 5,
+   "clean": 52,
+   "retried_accepted": 3,
+   "refused": 0,
+   "hits": 3,
+   "hit_rate": 0.0545,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 14,
+    "no-clear-reading": 41
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 174,
+   "briefs": 14,
+   "clean": 172,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0115,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 5,
+    "no-clear-reading": 169
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 199,
+   "briefs": 14,
+   "clean": 197,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0101,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 47,
+    "no-clear-reading": 151,
+    "calls-a-live-game-final": 1
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 159,
+   "briefs": 15,
+   "clean": 159,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 21,
+    "no-clear-reading": 138
+   }
+  },
+  {
+   "sport": "Serie A",
+   "of": 53,
+   "briefs": 5,
+   "clean": 53,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 18,
+    "no-clear-reading": 35
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 197,
+   "recorded_at": "2026-12-20 00:16:10",
+   "date": "2026-12-20",
+   "brief_id": "game_live_nba_401910145",
+   "game_id": "401910145",
+   "sport": "NBA",
+   "job_id": "129c4808-b32c-4020-a6e4-ac6a7c417fc5",
+   "cycle_id": "db489aec-d3ac-4fba-be2a-a23f07923a43",
+   "game_hash": "-7785cb1a",
+   "outcome": "retried-accepted",
+   "first_verdict": "no-clear-reading",
+   "draft_text": "Charlotte holds a 56-49 halftime lead at Spectrum Center behind Coby White’s 14 points tonight. Ja Morant leads Portland with 15 points tonight, while Robert Williams III grabbed 6 rebounds tonight. Charlotte outscored Portland 36-23 in the second quarter tonight to overcome a 20-26 deficit after the first quarter tonight.",
+   "candidate_text": "Charlotte leads 56-49 at halftime at Spectrum Center, fueled by Coby White’s 14 points tonight. Ja Morant’s 15 points tonight keep Portland within striking distance. Charlotte outscored Portland 36-23 in the second quarter tonight, reversing a 20-26 first-quarter deficit. Robert Williams III leads Portland with 6 rebounds tonight.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "to overcome"
+   ]
+  },
+  {
+   "id": 206,
+   "recorded_at": "2026-12-20 00:30:56",
+   "date": "2026-12-20",
+   "brief_id": "game_live_nba_401910145",
+   "game_id": "401910145",
+   "sport": "NBA",
+   "job_id": "61a15624-7e63-4231-902a-88cdfb9db90f",
+   "cycle_id": "8f133a07-fdf6-4c15-85f0-420ac920dd0a",
+   "game_hash": "-2f286ec",
+   "outcome": "retried-accepted",
+   "first_verdict": "no-clear-reading",
+   "draft_text": "Coby White leads the Hornets with 25 points tonight, fueling a 71-65 lead over the Trail Blazers at the Spectrum Center. Ja Morant paces Portland with 18 points tonight. Charlotte maintains its advantage through three quarters, while Portland struggles to overcome the deficit during this 8:01 mark of the third period.",
+   "candidate_text": "Coby White leads the Hornets with 25 points tonight at Spectrum Center, helping Charlotte maintain a 71-65 lead over the Trail Blazers with 8:01 remaining in the third quarter. Ja Morant paces Portland with 18 points tonight, while Deni Avdija records 7 rebounds and 7 assists through the same period.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "overcome the",
+    "to overcome"
+   ]
+  },
+  {
+   "id": 385,
+   "recorded_at": "2026-12-20 11:17:25",
+   "date": "2026-12-20",
+   "brief_id": "game_live_la liga_401882763",
+   "game_id": "401882763",
+   "sport": "La Liga",
+   "job_id": "83f1e337-f857-41d7-b5de-df14b08bdf20",
+   "cycle_id": "7e9b132d-c0d3-4f64-b5cd-bc7a0c657725",
+   "game_hash": "-73172b90:t-560b2933",
+   "outcome": "retried-accepted",
+   "first_verdict": "agrees",
+   "draft_text": "Real Madrid enters Riazor as heavy -525 favorites to overcome Deportivo, who currently sit 12th with 19 points through 16 games this season. Kylian Mbappé leads Real Madrid with 15 goals through 17 games this season, while Pierre-Emerick Aubameyang accounts for 7 goals through 16 games this season for Deportivo.",
+   "candidate_text": "Real Madrid enters Riazor with a +30 goal differential through 17 games this season, significantly outpacing Deportivo’s -4 goal differential through 16 games this season. Kylian Mbappé leads Real Madrid with 15 goals this season, while Pierre-Emerick Aubameyang leads Deportivo with 7 goals this season. ESPN Deportes broadcasts this match.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "to overcome"
+   ]
+  },
+  {
+   "id": 489,
+   "recorded_at": "2026-12-20 13:47:28",
+   "date": "2026-12-20",
+   "brief_id": "game_live_la liga_401882763",
+   "game_id": "401882763",
+   "sport": "La Liga",
+   "job_id": "001d12a6-f45e-4b12-8aab-394e3505a419",
+   "cycle_id": "42a8ce84-1db4-4d1a-a59b-5028ab6834bd",
+   "game_hash": "-73172b90:t-560b2933",
+   "outcome": "retried-accepted",
+   "first_verdict": "no-clear-reading",
+   "draft_text": "Real Madrid enters Riazor as heavy -525 favorites to overcome 12th-place Deportivo. Kylian Mbappé leads Real Madrid with 15 goals this season, while Pierre-Emerick Aubameyang accounts for 7 goals for Deportivo this season. Real Madrid holds a +30 goal differential this season, contrasting with Deportivo’s -4 goal differential this season.",
+   "candidate_text": "Real Madrid enters Riazor with a +30 goal differential this season, significantly outpacing Deportivo’s -4 mark through 16 games. Kylian Mbappé leads Real Madrid with 15 goals this season, while Pierre-Emerick Aubameyang accounts for 7 goals this season for Deportivo. ESPN Deportes broadcasts this matchup between 2nd-place Real Madrid and 12th-place Deportivo.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "to overcome"
+   ]
+  },
+  {
+   "id": 612,
+   "recorded_at": "2026-12-20 16:17:43",
+   "date": "2026-12-20",
+   "brief_id": "game_live_la liga_401882763",
+   "game_id": "401882763",
+   "sport": "La Liga",
+   "job_id": "5a359d82-44c0-4f89-94d3-a6bb23ff9d15",
+   "cycle_id": "06707078-ad0d-4585-b6cb-e3634c642200",
+   "game_hash": "-73172b90:t-3750f172",
+   "outcome": "retried-accepted",
+   "first_verdict": "no-clear-reading",
+   "draft_text": "Real Madrid enters Riazor as a heavy -525 favorite to overcome 13th-place Deportivo. Kylian Mbappé leads Real Madrid with 15 goals this season, while Pierre-Emerick Aubameyang provides 7 goals for Deportivo this season. Real Madrid holds a +30 goal differential this season, compared to Deportivo’s -4 goal differential this season.",
+   "candidate_text": "Real Madrid enters Riazor with a +30 goal differential this season, significantly outpacing Deportivo’s -4 goal differential this season. Kylian Mbappé leads Real Madrid with 15 goals this season, while Pierre-Emerick Aubameyang accounts for 7 goals this season for Deportivo. ESPN Deportes broadcasts this match between the 2nd and 13th place teams.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "to overcome"
+   ]
+  },
+  {
+   "id": 743,
+   "recorded_at": "2026-12-20 19:46:14",
+   "date": "2026-12-20",
+   "brief_id": "game_live_nfl_401873127",
+   "game_id": "401873127",
+   "sport": "NFL",
+   "job_id": "fae58005-f155-44f9-8d7a-c2392759e738",
+   "cycle_id": "05e52b3a-90d3-4ba8-b79e-7a624ea7334e",
+   "game_hash": "-7aa7ffaa",
+   "outcome": "retried-accepted",
+   "first_verdict": "no-clear-reading",
+   "draft_text": "Commanders lead 7-0 at Northwest Stadium as the Falcons face a first-and-five at the Washington 19-yard line. Washington holds a 6-6-1 record this season, while Atlanta enters with a 3-10 record this season. Fox broadcasts this game as the Falcons attempt to overcome their 2-4 road record this season.",
+   "candidate_text": "Commanders lead 7-0 at Northwest Stadium after a first-quarter touchdown in this game. Washington holds a 6-6-1 record this season, while Atlanta enters with a 3-10 record this season. The Falcons currently face a first-and-five situation at the 19-yard line following a penalty on Frankie Luvu tonight.",
+   "first_hits": [
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "overcome the",
+    "to overcome"
+   ]
+  },
+  {
+   "id": 891,
+   "recorded_at": "2026-12-20 23:01:08",
+   "date": "2026-12-20",
+   "brief_id": "game_live_nfl_401873136",
+   "game_id": "401873136",
+   "sport": "NFL",
+   "job_id": "997df01a-dd69-4b22-969d-c06b08405f26",
+   "cycle_id": "b4835a95-5099-4c69-a51a-067d2696c828",
+   "game_hash": "71be3236",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Dallas leads 13-7 at SoFi Stadium with 11:49 remaining in the third quarter. Blake Corum just advanced the ball to the Dallas 13-yard line following a 15-yard gain this game. Dallas maintains a 5-8 record this season, while Los Angeles holds a 7-6 record this season. CBS broadcasts this matchup.",
+   "candidate_text": "Dallas leads 13-7 at SoFi Stadium with 11:49 remaining in the third quarter as the Rams drive inside the 13-yard line. The Cowboys hold a 5-8 record this season, while the Rams enter this matchup with a 7-6 record this season. CBS broadcasts this live NFL contest.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 4,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
