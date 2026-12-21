@@ -12,9 +12,24 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7e7af3e` | 2026-12-21 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50911832500 |
+| `3fe4be9` | 2026-12-21 | [brief-word-count-census-20261221T2201Z.json](brief-word-count-census-20261221T2201Z.json) | finality: A7 enforcement ruled option 2 (record only); the NBA word-count census and its first read (local; push held) |
+| `3fe4be9` | 2026-12-21 | [cc-session-2026-12-21-a7-word-count-census-lab.md](cc-session-2026-12-21-a7-word-count-census-lab.md) | finality: A7 enforcement ruled option 2 (record only); the NBA word-count census and its first read (local; push held) |
+| `03331d4` | 2026-12-21 | [cc-session-2026-12-21-gio-bsd-identity-reread-lab.md](cc-session-2026-12-21-gio-bsd-identity-reread-lab.md) | gio: re-read the relay's identity.bsd lookup_failed, not reproduced in 70 reads (docs only; local, push held) |
 | `ee15996` | 2026-12-21 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-21 [skip ci] |
 | `ee15996` | 2026-12-21 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-21 [skip ci] |
 | `ee15996` | 2026-12-21 | [sport-vocabulary-2026-12-21T20-58-29-128Z.json](sport-vocabulary-2026-12-21T20-58-29-128Z.json) | drift-sentinel: ok on 2026-12-21 [skip ci] |
+| `b069242` | 2026-12-21 | [cc-session-2026-12-21-a4-gio-figure-lookup-lab.md](cc-session-2026-12-21-a4-gio-figure-lookup-lab.md) | finality: A4 GIO figure-lookup measurement and two rehearsal reads (local; push held) |
+| `b069242` | 2026-12-21 | [gio-figure-lookup-20261221T2052Z.json](gio-figure-lookup-20261221T2052Z.json) | finality: A4 GIO figure-lookup measurement and two rehearsal reads (local; push held) |
+| `b069242` | 2026-12-21 | [gio-figure-lookup-20261221T2053Z.json](gio-figure-lookup-20261221T2053Z.json) | finality: A4 GIO figure-lookup measurement and two rehearsal reads (local; push held) |
+| `786c219` | 2026-12-21 | [cc-session-2026-12-21-a3-per-day-and-drift-lab.md](cc-session-2026-12-21-a3-per-day-and-drift-lab.md) | finality: A3 per-day tabulation and the relay/lab drift check (local; push held) |
+| `786c219` | 2026-12-21 | [figure-window-census-20261221T2036Z.json](figure-window-census-20261221T2036Z.json) | finality: A3 per-day tabulation and the relay/lab drift check (local; push held) |
+| `786c219` | 2026-12-21 | [figure-window-per-day-20261221T2043Z.json](figure-window-per-day-20261221T2043Z.json) | finality: A3 per-day tabulation and the relay/lab drift check (local; push held) |
+| `1db0a1d` | 2026-12-21 | [cc-session-2026-12-20-p4-p5-reads-lab.md](cc-session-2026-12-20-p4-p5-reads-lab.md) | finality: P4's four game_live-as-GIO-brief games are the A1 follow-on, not a lookup fault (docs only) |
+| `bbe4397` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | finality: record R3 built in the relay (docs only) |
+| `9c35368` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | finality: record R1 built in the relay and correct the recap denominator (docs only) |
+| `0a09436` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | finality: record the owner's rulings R1 to R8 (docs only) |
+| `adb52b6` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | A10: record the owner's hold and the in-play census plan (docs only) |
 | `d23c643` | 2026-12-21 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | A10: record the push and the runner read (docs only) |
 | `c2ddba5` | 2026-12-21 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-21T16:11 [skip ci] |
 | `fb45be8` | 2026-12-21 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
