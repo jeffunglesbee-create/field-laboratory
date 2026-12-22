@@ -1,0 +1,260 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-21",
+ "complete": true,
+ "read_at": "2026-12-22T15:20:42.390Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-21",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 339 of 339 rows for the UTC date 2026-12-21 in 2 page(s); 6 sport label(s); 36 distinct briefs; 333 clean, 5 retried-accepted, 1 refused; 6 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 339,
+  "briefs": 36,
+  "clean": 333,
+  "retried_accepted": 5,
+  "refused": 1
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 33,
+   "briefs": 2,
+   "clean": 28,
+   "retried_accepted": 4,
+   "refused": 1,
+   "hits": 5,
+   "hit_rate": 0.1515,
+   "refusal_rate": 0.0303,
+   "first_verdicts": {
+    "agrees": 3,
+    "no-clear-reading": 25,
+    "calls-a-live-game-final": 4,
+    "contradicts-itself": 1
+   }
+  },
+  {
+   "sport": "EPL",
+   "of": 14,
+   "briefs": 1,
+   "clean": 14,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 2,
+    "no-clear-reading": 12
+   }
+  },
+  {
+   "sport": "La Liga",
+   "of": 12,
+   "briefs": 1,
+   "clean": 12,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 1,
+    "no-clear-reading": 11
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 162,
+   "briefs": 17,
+   "clean": 162,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 5,
+    "no-clear-reading": 157
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 18,
+   "briefs": 3,
+   "clean": 18,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 3,
+    "no-clear-reading": 15
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 100,
+   "briefs": 12,
+   "clean": 99,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.01,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 15,
+    "no-clear-reading": 84,
+    "calls-a-live-game-final": 1
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 990,
+   "recorded_at": "2026-12-21 01:46:28",
+   "date": "2026-12-21",
+   "brief_id": "game_live_nhl_401892972",
+   "game_id": "401892972",
+   "sport": "NHL",
+   "job_id": "7c7e0fe7-b9c5-4a88-9e09-daa9f8d05c05",
+   "cycle_id": "2077d1af-721f-4d6e-ad74-d25336e44543",
+   "game_hash": "-732b8e86",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Zach Benson powered the Sabres to a 5-2 victory over the Kings tonight at KeyBank Center by recording 2 goals and 3 points this game. Braden Schneider contributed 2 assists this game to support the win. Mats Zuccarello led the Kings with 1 goal and 2 points this game.",
+   "candidate_text": "Zach Benson recorded 3 points tonight to lead Buffalo to a 5-2 lead over Los Angeles at the end of the third period. Benson scored 2 goals tonight, while Braden Schneider added 2 assists tonight. Mats Zuccarello tallied 1 goal and 1 assist tonight for the Kings at KeyBank Center.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1040,
+   "recorded_at": "2026-12-21 10:02:03",
+   "date": "2026-12-21",
+   "brief_id": "game_live_cfb_401874407",
+   "game_id": "401874407",
+   "sport": "CFB",
+   "job_id": "20d4b4c8-bc68-4fdc-9f17-28c32f13d73b",
+   "cycle_id": "ee82dd76-63d3-46fb-8bb3-0a72b506a946",
+   "game_hash": "746712b4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "App State enters the Myrtle Beach Bowl at 7-5 this season, facing an MTSU squad that finished 5-1 at home this season. Malachi Singleton threw 13 touchdowns this season, while Roman Gagliano recorded 24 touchdowns this season. DraftKings lists App State as a 7-point favorite for this ESPN broadcast.",
+   "candidate_text": "App State enters this Myrtle Beach Bowl matchup as a 7-point favorite against Middle Tennessee State at Brooks Stadium. App State holds a 7-5 record this season, while Middle Tennessee State maintains a 5-1 home record this season. ESPN broadcasts this game between two teams with identical 7-5 records this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1120,
+   "recorded_at": "2026-12-21 15:17:16",
+   "date": "2026-12-21",
+   "brief_id": "game_live_cfb_401874407",
+   "game_id": "401874407",
+   "sport": "CFB",
+   "job_id": "9e14b943-d4c6-4819-b3af-ddb596a2a646",
+   "cycle_id": "e923e4c5-b4b6-435b-9c42-612154c94055",
+   "game_hash": "746712b4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "App State enters the Myrtle Beach Bowl as a 7-point favorite against MTSU at Brooks Stadium on ESPN. App State finished the season 7-5 overall, while MTSU posted a 7-5 record this season. Roman Gagliano threw 24 touchdowns this season, while Malachi Singleton recorded 13 passing touchdowns this season.",
+   "candidate_text": "App State and MTSU meet at Brooks Stadium for the Myrtle Beach Bowl with identical 7-5 records this season. App State enters as a 7-point favorite on ESPN. Malachi Singleton threw 13 touchdowns this season, while Roman Gagliano recorded 24 passing touchdowns for MTSU during the same 12-game period.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1125,
+   "recorded_at": "2026-12-21 16:17:08",
+   "date": "2026-12-21",
+   "brief_id": "game_live_cfb_401874407",
+   "game_id": "401874407",
+   "sport": "CFB",
+   "job_id": "cbaae3c4-8323-48c5-95fd-9d9151e4eb4b",
+   "cycle_id": "409d4397-844d-4f1f-89a0-1b46928075b1",
+   "game_hash": "6829c1dc",
+   "outcome": "retried-accepted",
+   "first_verdict": "contradicts-itself",
+   "draft_text": "App State and MTSU face off at Brooks Stadium in the Myrtle Beach Bowl with the game scoreless early in the first quarter. App State finished this season 7-5 overall, while MTSU enters this matchup with a 7-5 record this season. ESPN broadcasts this bowl game live from South Carolina.",
+   "candidate_text": "App State and MTSU remain scoreless early in the first quarter of the Myrtle Beach Bowl at Brooks Stadium. App State enters this game with a 3-3 road record this season, while MTSU holds a 5-1 home record this season. ESPN broadcasts this matchup as the teams battle for bowl victory.",
+   "first_hits": [
+    "contradicts-itself"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1143,
+   "recorded_at": "2026-12-21 16:46:30",
+   "date": "2026-12-21",
+   "brief_id": "game_live_cfb_401874407",
+   "game_id": "401874407",
+   "sport": "CFB",
+   "job_id": "41f0073f-6998-4a0a-9b03-5a061a0a446d",
+   "cycle_id": "fc34e9d6-6c24-4aff-88fc-5ed653bd3a17",
+   "game_hash": "-3f0b74a7",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "App State leads 10-0 early in the second quarter of the Myrtle Beach Bowl at Brooks Stadium. App State finished this season 7-5 overall and 3-3 on the road. MTSU concluded this season 7-5 overall and 5-1 at home. ESPN broadcasts this matchup as the teams navigate the second quarter.",
+   "candidate_text": "App State leads 10-0 early in the second quarter of the Myrtle Beach Bowl at Brooks Stadium. App State finished this season 7-5 overall and 3-3 on the road, while MTSU finished this season 7-5 overall and 5-1 at home. ESPN broadcasts this matchup as the teams navigate the second quarter.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 1163,
+   "recorded_at": "2026-12-21 17:46:57",
+   "date": "2026-12-21",
+   "brief_id": "game_live_cfb_401874408",
+   "game_id": "401874408",
+   "sport": "CFB",
+   "job_id": "d34e7131-aef3-4fc1-bd05-b19986c261e9",
+   "cycle_id": "982896b0-b4f8-4e16-b72b-2e68c02d88fb",
+   "game_hash": "-31bd830b",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Texas St enters the Famous Idaho Potato Bowl as a 13.5-point favorite at Albertsons Stadium. Texas St finished this season 7-5, while W Michigan concluded this season 8-4. Brad Jackson threw 26 touchdowns this season for Texas St, and Jalen Buckley rushed for 14 touchdowns this season for W Michigan.",
+   "candidate_text": "Texas St. enters the Famous Idaho Potato Bowl at Albertsons Stadium with a 6-1 home record this season, while W. Michigan holds a 4-2 road record this season. Texas St. enters as a 13.5-point favorite with a 58.5 over/under. ESPN broadcasts this matchup between the 7-5 Texas St. and 8-4 W. Michigan.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 2,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
