@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a106cbf` | 2026-12-22 | [live-checks-by-sport-2026-12-21.json](live-checks-by-sport-2026-12-21.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51094173231 |
+| `168d588` | 2026-12-22 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-22T14:37 [skip ci] |
 | `824f80b` | 2026-12-22 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-22 [skip ci] |
 | `824f80b` | 2026-12-22 | [sport-vocabulary-2026-12-22T07-41-21-681Z.json](sport-vocabulary-2026-12-22T07-41-21-681Z.json) | drift-sentinel: ok on 2026-12-22 [skip ci] |
 | `4766877` | 2026-12-22 | [cc-session-2026-12-22-rule42-resolutions-lab.md](cc-session-2026-12-22-rule42-resolutions-lab.md) | finality: the seven open decisions resolved under the owner's delegation (Rule 42); records only, local |
