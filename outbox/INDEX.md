@@ -14,6 +14,7 @@ would describe, so listing itself would always be one commit stale.
 | --- | --- | --- | --- |
 | `824f80b` | 2026-12-22 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-22 [skip ci] |
 | `824f80b` | 2026-12-22 | [sport-vocabulary-2026-12-22T07-41-21-681Z.json](sport-vocabulary-2026-12-22T07-41-21-681Z.json) | drift-sentinel: ok on 2026-12-22 [skip ci] |
+| `4766877` | 2026-12-22 | [cc-session-2026-12-22-rule42-resolutions-lab.md](cc-session-2026-12-22-rule42-resolutions-lab.md) | finality: the seven open decisions resolved under the owner's delegation (Rule 42); records only, local |
 | `d84887b` | 2026-12-22 | [cc-session-2026-12-21-a4-gio-figure-lookup-lab.md](cc-session-2026-12-21-a4-gio-figure-lookup-lab.md) | finality: A4 Done read, 20 final games, and the kv_capture recap finding (records only; local, push held) |
 | `d84887b` | 2026-12-22 | [gio-figure-lookup-20261222T0630Z.json](gio-figure-lookup-20261222T0630Z.json) | finality: A4 Done read, 20 final games, and the kv_capture recap finding (records only; local, push held) |
 | `9d5a97c` | 2026-12-22 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | finality: A10 in-play census, both runs read (records only; local, push held) |
