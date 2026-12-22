@@ -1,0 +1,183 @@
+# GIO and gameLine: field contract, migration order, safety-test evidence
+
+Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are built locally; nothing is pushed.
+
+The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should serve the facts the game line holds. ChatGPT's condition: show this before any push.
+
+## 1. Short version
+
+- **No commit waiting to be pushed changes any output or the data model.** The two relay test commits touch no file under `src/`. The third, step 1, does, so pushing it deploys the Worker.
+- **The migration keeps byte-identical:** every game line and its leaders record, the live-update hash, `/v2/games`, and every existing `/v2/gio` value except the two in section 4.
+- **The migration adds** new fields to `/v2/gio`.
+- **One thing cannot be done:** write today's line from GIO's existing fields. GIO mostly reads other ESPN feeds, and they disagree (section 2). The line has to come from the same scoreboard facts, which GIO then serves too.
+
+## 2. What was measured
+
+21 games, 7 league-dates (NBA, NHL, NFL, MLB, EPL, CFB; finished, plus 3 scheduled NBA). The real line function against the live `/v2/gio`. No game in progress was measured. Script and rows: `outbox/gio-line-parity-2026-12-22.mjs` and `.json`.
+
+| fact | result |
+|---|---|
+| score | same, 18 of 18 |
+| venue name | same, 21 of 21 |
+| team name | differs, 19 of 21 (line "76ers", GIO "Philadelphia 76ers") |
+| period scores | NBA, NHL, MLB same (9 of 9). **NFL and CFB: GIO has none (0 of 6)** |
+| first broadcast | differs, 5 of 21 (line "TNT", GIO lists "ERADM, TNT") |
+| market line | same when scheduled (3 of 3). After the game only GIO has it (18) |
+| indoor | NBA, NHL agree. NFL, MLB, CFB: the line has a flag, GIO says null (by ruling) |
+| leaders, NBA final | 18 of 18 of the line's are in GIO |
+| leaders, NBA scheduled | 15 of 18. Toronto points: line RJ Barrett, GIO Scottie Barnes |
+| leaders, NHL final | 15 of 15 |
+| leaders, MLB | **GIO has none**, the line has 18 |
+| leaders, NFL, EPL, CFB | **the line has none**, GIO has 18 |
+
+The state words differ too: ESPN `in` and `post`, GIO `live` and `final`.
+
+Found on the way, not fixed: ESPN puts NFL leaders on the game, not on the team (224 of 241 saved NFL events have no team leaders). The line reads only the team, so the brief writer almost never gets NFL leaders. Fixing it changes the line's text, so it is a separate change.
+
+## 3. Field contract
+
+Every field is defined by the relay (`src/gio-v1.js`), mirrored in the lab, and described in both `CONTRACTS.md` copies. An absent value is null, never 0, "" or false.
+
+### 3a. Facts in the line
+
+| fact | scoreboard path | GIO today | proposed GIO field |
+|---|---|---|---|
+| short name | `team.shortDisplayName` | full name only | `competitors.*.shortName` |
+| rank, 1 to 25 | `curatedRank.current` | missing | `competitors.*.rank` |
+| records | `records[]`: total, home, road, vsconf | missing | `competitors.*.records{total,home,road,conference}` |
+| score | `competitors[].score` | present | unchanged |
+| status words | `status.type.description` | missing | `status.detail` |
+| clock, period | `status.displayClock`, `status.period` | missing | `status.clock`, `status.period` |
+| live situation | `situation` | missing | `situation`, shape by sport |
+| period scores | `linescores` | none for NFL, CFB | fill `competitors.*.linescores` |
+| goals, red cards | `details[]` | missing | `scoring{goals[],redCards[]}` |
+| round, note | `type.text`, `notes[0].headline` | missing | `context.round`, `context.note` |
+| series | `series.summary` | another feed's | `scoreboard.series` |
+| market line | `odds[0]` | another feed's (`market`) | `scoreboard.odds` |
+| indoor | `venue.indoor` | ruled value (surface or roof) | `scoreboard.indoor` |
+| first broadcast | `broadcasts[0].names[0]` | another list (`streams`) | `scoreboard.broadcast` |
+| team leaders, top 3 | `competitors[].leaders` | another feed's (`leaders[]`) | `competitors.*.teamLeaders`, with `window` |
+| probable starter | `probables[0]` | missing | `competitors.*.probable{player,wins,losses,era}` |
+| venue name | `venue.fullName` | present | unchanged |
+
+`situation`: football `{downDistanceText, down, distance, isRedZone, lastPlay}`; baseball `{outs, balls, strikes, onFirst, onSecond, onThird, lastPlay}`; others `{lastPlay}`.
+
+In the saved events, probable starters appear for NHL (goalies) and MLB (pitchers) only, and ranks for CFB only. The NHL goalie sample carries no statistics.
+
+### 3b. Facts GIO holds and the line does not (all unchanged)
+
+| GIO field | source, first present wins | provenance group |
+|---|---|---|
+| `id`, `archiveId`, `espnEventId`, `identity` | slate, archive | identity |
+| `sport`, `league`, `state`, `start` | slate, archive | none |
+| `venue.city`, `venue.state` | summary, NHL, BSD (state: summary) | venue |
+| `broadcast.streams`, `hasOta` | slate, NHL | broadcast |
+| `market` | summary | market |
+| `leaders[]` | summary, NHL | leaders |
+| `context.brief`, `briefType` | archive | brief |
+| `context.injuriesCount` | BSD, summary | injuries |
+| `context.suspensionsCount`, `unavailablePlayers` | BSD | injuries |
+| `context.seasonSeriesSummary` | summary, NHL | series |
+
+### 3c. Absence, attribution, freshness
+
+| state | meaning |
+|---|---|
+| `ok` | a value is present |
+| `empty` (new) | the source was asked and answered "none" (a 0-0 match has no goals) |
+| `unavailable` | the source was asked and did not supply it |
+| `not_attempted` | the source was not asked (this is "unknown") |
+| `not_applicable` | the game's state means none can exist |
+
+- **Stale** is not added. GIO is assembled on each request and not stored, so there is no old record that could be stale.
+- New states go in `provenance.groups` only. field-tonight's decoder rejects an unknown word in `provenance.sources` and would drop the whole record.
+- New groups: `team`, `status`, `situation`, `scoring`, `probables`, `scoreboard`, each `{state, source, fetchedAt}`.
+- **Time is per source, not per fact.** ESPN sends no observation time for a fact (752 of 5,261 saved events sampled: only video highlights carry one). Every fact in a group comes from one response. Whether the relay can learn a cached response's real fetch time is unverified; it gets a probe before it is built.
+- **One source never erases another:** the existing rule (first present value wins; an empty list counts as absent) stays, and each new two-source field gets a check row.
+
+| source | relay cache |
+|---|---|
+| scoreboard, slate read | 15 s |
+| scoreboard, brief cron | no cache setting on the fetch |
+| summary | 30 s live, 300 s otherwise |
+| NHL native | 30 s live, 300 s otherwise |
+| BSD | edge cache (`caches.default`): event and venue 300 s; lineups 3600 s confirmed, 120 s predicted, otherwise not stored |
+| archive | stored rows |
+
+**Fetches.** There is no stored GIO record to reuse. The brief cron keeps the scoreboard fetches it makes now and adds none; it calls the fact reader, not `/v2/gio`. `/v2/gio` needs the raw scoreboard event and would use the slate's URL and cache key; whether that is a cache hit is to be measured. `_espn=off` must switch this read off, as it does the summary.
+
+## 4. What changes in existing fields
+
+1. `competitors.*.linescores`: null becomes numbers for NFL and CFB.
+2. `leaders[]`: the cap of six goes (decision B).
+
+field-tonight's decoder reads only the fields it names, so added fields do not reach it (from reading the decoder, not from running it).
+
+## 5. Migration order
+
+One commit per step. This replaces the order of tasks 1 to 3 in section 8: the line moves first, because tests already hold it.
+
+| step | change | done when |
+|---|---|---|
+| 0 (built) | pin the line | section 6 |
+| 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
+| 2a | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
+| 2b | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
+| 3 | period scores for NFL and CFB | the deployed route serves them for one game of each |
+| 4 | leaders cap | every category in the summary is served |
+| 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
+
+Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
+
+## 6. Safety-test evidence
+
+Run at relay commit `68314c77c`, clean tree:
+
+```
+node scripts/check-game-line-golden.mjs
+  PASS: 65 passed, 0 failed; 32 real events; covered 69 of 73 variants
+  NOT covered (no real event in the fixture): baseball:in, live:red-zone, live:count-and-outs, live:runners
+node scripts/mutate-game-line-golden.mjs
+  PASS: 35 of 35 breaks caught, on a clean control
+  not exercised: red zone mark, outs word, runners word
+node scripts/game-line-test.mjs
+  game-line-test: ALL 6 SPORT-FAMILY & HASH ASSERTIONS PASSED
+node scripts/check-figure-window-record.mjs
+  ok 411 assertions (48 real scoreboard events, NBA and NHL)
+```
+
+Full gate run on the first of the two relay commits: 437 of 445 commands passed first time. Two failures were caused by this work and are fixed in the second commit; the whole run was not repeated after the fix. Four fail the same way on `main`, one passed when run alone, one timed out, and 13 shell lines were left out.
+
+**What this does not show:**
+- Four variants have no real event: in-progress baseball, football red zone, outs and count, runners. The three breaks the golden test cannot see each turn the older synthetic test red. Closing it needs a live capture: an MLB game in progress, and a football drive inside the 20.
+- The tests hold the line function, not the whole brief prompt. Odds notes and the table line are added outside it and are not touched by these steps.
+- Nothing compares old code with new yet, because the new code does not exist. Step 1's done condition does.
+
+## 6b. Step 1 evidence (2026-12-23, relay commit `c24898f47`)
+
+Old and new code, line and leaders record compared:
+
+- 10,524 real events (5,263 fetched again for this, plus the 5,261 saved before): 0 differences.
+- 200,000 damaged copies (values removed, nulled, padded or mistyped): 0 differences; 469 make both versions throw.
+- The comparison can fail: two deliberately broken copies gave 96,261 and 22,398 differences.
+
+Both golden files pass unchanged. The line builder reads the event only through the new reader, and a test fails if it reads it directly.
+
+**Red zone, closed 2026-12-23** (relay commit `b7ac7a825`): a live college football event (Toledo at Georgia Southern, 3rd and 4 at the 20) is now a golden case, its line written by the old code. 33 events cover 70 of 73 variants and 43 of 43 breaks are caught. The three left (in-progress baseball, outs and count, runners) need an MLB game.
+
+**Gate run, 2026-12-23:** every script step of the relay's deploy and guard workflows was run on step 1 (445 commands). No failure was caused by the change: 439 passed first time; 4 need secrets this container lacks and fail the same way on `origin/main`; one long harness was rerun in parts (433 of 433 breaks caught); one check failed only because it read that harness's leftover copies. 13 shell lines in the workflows were not run. 141 tree-reading gates were run again on the newest code commit: 0 failed.
+
+## 7. Where the replies and the measurements differ
+
+- Removing the six cap, or capping at three per team, does not make GIO match the line. They read different feeds.
+- Three per team drops as many categories as today, only split evenly. On 38 games the cap dropped rushing, receiving, sacks and tackles (NFL, CFB) and saves and defensive interventions (EPL, MLS), for the second team listed.
+- No assists category was dropped in those games. That part was not reproduced. WNBA had no game on the date tried.
+- "Reuse the fact an existing GIO record holds" has nothing to reuse: no GIO record is stored.
+
+## 8. Decisions for the owner
+
+Both replies the owner forwarded on 2026-12-22 agree with the recommendation on A and B, and work proceeds on them unless the owner says otherwise. C waits for the owner's own yes.
+
+- **A. Where two feeds disagree** (leaders, market line, indoor, broadcast, series): serve both, named by feed (recommended: the line stays identical), or choose a winner now (changes the line's text).
+- **B. Leaders cap:** keep every category the summary sends (recommended), or three per team.
+- **C. Push:** relay 5 commits, in this order: two tests only (no deploy); step 1 `c24898f47`, which changes `src/` and deploys; then the red-zone test and the gate record on top of it. Lab 3 commits (documents).

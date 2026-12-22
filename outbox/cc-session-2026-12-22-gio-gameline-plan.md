@@ -13,3 +13,11 @@
 **Push:** held for the owner.
 
 **Later the same day:** task 0 built locally in the relay (`7f4ca3c64`), recorded in section 8 and in the relay's `outbox/cc-session-2026-12-22-game-line-golden-relay.md`.
+
+## Field contract (after the owner forwarded two replies)
+
+`docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`. Measured: 21 games on 7 league-dates, the line function against the live `/v2/gio` (`gio-line-parity-2026-12-22.mjs`, rows in the `.json`); the six-leader cap on 38 games (`gio-leader-cap-2026-12-22.mjs`): NFL and CFB lose rushing, receiving, sacks and tackles, EPL and MLS lose saves and defensive interventions, no assists category is lost. Both scripts import or fetch from where they ran; they are records, not gates.
+
+## Step 1 (2026-12-23)
+
+Built and committed locally in the relay (`c24898f47`): the line's facts are read in one place, output unchanged. Record: `field-relay-nba` `outbox/cc-session-2026-12-23-game-facts-step1-relay.md`. The contract's soccer-provider cache row was wrong and is corrected (found by a reply the owner forwarded).

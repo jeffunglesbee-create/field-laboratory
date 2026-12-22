@@ -134,3 +134,7 @@ node field-laboratory/scripts/check-gio-parity.mjs --relay-src field-relay-nba
 **The branch.** `review/gio-journalism-align` is not to be landed as it is; this plan replaces its second block. Nothing was deleted.
 
 **Records:** `outbox/cc-session-2026-12-22-gio-gameline-plan.md`. Each push needs the owner's yes.
+
+## 9. Follow-up 2026-12-22: field contract and order (FILED 2026-12-22; proposal; step 1 of the contract built locally 2026-12-23, not pushed)
+
+The owner forwarded two replies, both saying `/v2/gio` should serve the facts the line holds; that answers open question 1 of section 8. The field contract, the measured differences between the line and the live GIO, the revised order (the line moves first, then GIO serves the same facts) and the test evidence are in `docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`. Two decisions are open there (A: facts two feeds disagree on; B: the six-leader cap). Nothing is pushed until the owner has read it.
