@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `61476ad` | 2026-12-22 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `a11a188` | 2026-12-22 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51148877163 |
 | `760ff5c` | 2026-12-22 | [cc-session-2026-12-22-verify-league-table-anchor.md](cc-session-2026-12-22-verify-league-table-anchor.md) | fix: read the relay's league table where it now is, at the top level |
 | `6ed31c5` | 2026-12-22 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-22 [skip ci] |
