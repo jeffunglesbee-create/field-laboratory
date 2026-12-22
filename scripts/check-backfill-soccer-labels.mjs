@@ -43,10 +43,10 @@ export const NAME = 'scripts/check-backfill-soccer-labels.mjs'
 export const INDEX = 'src/index.js'
 export const BACKFILL = 'scripts/drama-backfill.mjs'
 
-// Where each piece starts and ends. The start occurs once in its file or the run is VOID; the end is the first end marker after it. The cron table is the one indented two spaces: the
-// journalism context-probe handler holds a second table of the same name, indented ten, and must not be found.
+// Where each piece starts and ends. The start occurs once in its file or the run is VOID; the end is the first end marker after it. The cron table is the one at the top level of the
+// file (relay 63e74561f moved it out of handleJournalismCycle): the journalism context-probe handler holds a second table of the same name, indented ten, and must not be found.
 export const PIECES = {
-  leagues: { file: INDEX, name: 'LEAGUES (the cron table)', from: '\n  const LEAGUES = [', to: '\n  ];', keepEnd: true, decl: 'LEAGUES' },
+  leagues: { file: INDEX, name: 'LEAGUES (the cron table)', from: '\nconst LEAGUES = [', to: '\n];', keepEnd: true, decl: 'LEAGUES' },
   labels: { file: INDEX, name: 'SOCCER_LEAGUE_LABELS', from: 'const SOCCER_LEAGUE_LABELS = {', to: '\n};', keepEnd: true, decl: 'SOCCER_LEAGUE_LABELS' },
   classifier: { file: BACKFILL, name: 'classifySport', from: 'function classifySport', to: '// === FIFA rankings (in-memory cache) ===', keepEnd: false, decl: 'classifySport' },
 }
@@ -170,9 +170,9 @@ const row = (sport, label) => `    {sport:'${sport}',    league:'x.1',      labe
 const BASE_ROWS = [row('basketball', 'NBA'), row('soccer', 'EPL'), row('soccer', 'La Liga'), row('soccer', 'Serie A'), row('soccer', 'EFL Cup'), row('soccer', 'UEFA Champions League'), row('football', 'NFL')]
 const BASE_ENTRIES = ["    epl:        'EPL',", "    laliga:     'La Liga',", "    seriea:     'Serie A',", "    eflcup:     'EFL Cup',", "    ucl:        'UEFA Champions League',"]
 const DECOY = ['          const LEAGUES = [', row('soccer', 'Copa del Rey'), '          ];']
-const mkIndex = ({ rows = BASE_ROWS, entries = BASE_ENTRIES, closeLeagues = '  ];', decoy = DECOY, pre = [], post = [] } = {}) => [
+const mkIndex = ({ rows = BASE_ROWS, entries = BASE_ENTRIES, closeLeagues = '];', decoy = DECOY, pre = [], post = [] } = {}) => [
   ...pre, '// head of a Worker', 'const SOMETHING = 1', '// SOCCER_LEAGUE_LABELS is described here', 'const SOCCER_LEAGUE_LABELS = {', ...entries, '};',
-  'async function handleJournalismCycle(env) {', '  const LEAGUES = [', ...rows, closeLeagues, '}', 'function probe() {', ...decoy, '}', ...post,
+  '// the cron table, at the top level of the file', 'const LEAGUES = [', ...rows, closeLeagues, '', 'function probe() {', ...decoy, '}', ...post,
 ].join('\n')
 const mkBackfill = ({ exact = ['epl', 'serie a', 'efl cup'], subs = ['soccer', 'league', 'liga'], empty = 'other', tail = 'other', banner = '// === FIFA rankings (in-memory cache) ===', note = '' } = {}) => [
   '// === Sport classification ===', 'function classifySport(sport) {', `  if (!sport) return '${empty}';`, '  const s = sport.toLowerCase();', "  if (s === 'mlb') return 'mlb';", note,
@@ -243,17 +243,17 @@ const CASES = [
     return r.code === 0 && r.checked === 5 && r.of === 5
   }],
   ['S12', 'a start anchor that occurs twice is VOID and the count is said', () => {
-    const r = run(mkIndex({ post: ['  const LEAGUES = [', '  ];'] }))
+    const r = run(mkIndex({ post: ['const LEAGUES = [', '];'] }))
     return r.code === 2 && /^VOID {2}src\/index\.js: the start of LEAGUES \(the cron table\) .* occurs 2 times, not once/m.test(text(r))
   }],
   ['S13', 'a start anchor that occurs nowhere is VOID, for each of the three pieces, and the piece is named', () => {
-    const a = run(mkIndex().replace('  const LEAGUES = [', '  const LEAGUES2 = ['))
+    const a = run(mkIndex().replace('\nconst LEAGUES = [', '\nconst LEAGUES2 = ['))
     const b = run(mkIndex().replace('const SOCCER_LEAGUE_LABELS = {', 'const SOCCER_LEAGUE_LABELS2 = {'))
     const c = run(mkIndex(), mkBackfill().replace('function classifySport', 'function classify'))
     return a.code === 2 && /the start of LEAGUES \(the cron table\) \(.* occurs 0 times/.test(text(a)) && b.code === 2 && /the start of SOCCER_LEAGUE_LABELS \(.* occurs 0 times/.test(text(b)) && c.code === 2 && /the start of classifySport \(.* occurs 0 times/.test(text(c))
   }],
   ['S14', 'an end anchor that does not follow its start is VOID, for the cron table and for the classifier', () => {
-    const a = run(mkIndex({ closeLeagues: '  ]' }))
+    const a = run(mkIndex({ closeLeagues: ']' }))
     const b = run(mkIndex(), mkBackfill({ banner: '// === something else ===' }))
     return a.code === 2 && /the end of LEAGUES \(the cron table\) .* does not follow its start/.test(text(a)) && b.code === 2 && /the end of classifySport .* does not follow its start/.test(text(b))
   }],
@@ -262,7 +262,7 @@ const CASES = [
     return r.code === 0 && r.checked === 5 && !/Copa del Rey/.test(text(r))
   }],
   ['S16', 'a table ends at the first end marker after its start: a later array with a bad soccer row is not read', () => {
-    const r = run(mkIndex({ post: ['// later', '  const OTHER = [', row('soccer', 'Copa del Rey'), '  ];'] }))
+    const r = run(mkIndex({ post: ['// later', 'const OTHER = [', row('soccer', 'Copa del Rey'), '];'] }))
     return r.code === 0 && r.checked === 5
   }],
   ['S17', 'a table that holds no soccer row, and one that holds no label, are VOID: a check that read nothing does not pass', () => {
@@ -331,7 +331,7 @@ const CASES = [
     return a.status === 2 && /^usage: /m.test(a.stderr) && b.status === 2 && /^usage: /m.test(b.stderr) && c.status === 2 && /^usage: /m.test(c.stderr) && c.stdout === ''
   }],
   ['S30', 'an end marker that stands earlier in the file than a table is not that table\'s end: the table is read from its own start', () => {
-    const r = run(mkIndex({ pre: ['  const EARLIER = [', '  ];', 'const EARLIEST = {', '};', ''] }))
+    const r = run(mkIndex({ pre: ['const EARLIER = [', '];', 'const EARLIEST = {', '};', ''] }))
     return r.code === 0 && r.checked === 5 && r.of === 5
   }],
   ['S31', 'a LEAGUES row that carries no sport is VOID and says so', () => {
