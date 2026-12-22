@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6ed31c5` | 2026-12-22 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-22 [skip ci] |
+| `6ed31c5` | 2026-12-22 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-22 [skip ci] |
+| `6ed31c5` | 2026-12-22 | [sport-vocabulary-2026-12-22T19-02-24-854Z.json](sport-vocabulary-2026-12-22T19-02-24-854Z.json) | drift-sentinel: ok on 2026-12-22 [skip ci] |
 | `bb42bec` | 2026-12-22 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51136982864 |
 | `90024b0` | 2026-12-22 | [cc-session-2026-12-22-gio-leaders-window-lab.md](cc-session-2026-12-22-gio-leaders-window-lab.md) | feat: gio-lib labels each leader figure with its window, as the relay does |
 | `a106cbf` | 2026-12-22 | [live-checks-by-sport-2026-12-21.json](live-checks-by-sport-2026-12-21.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51094173231 |
