@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `212fe5a` — but that is not `main` HEAD
+**FAILURE** on `90024b0` at "Every soccer label the relay writes is one its backfill calls soccer (relay main)" — nothing was skipped behind it — [run 51136982864](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51136982864)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `141d7e1`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `bb42bec` — failing step unknown: the run's steps could not be read — [run 51140556051](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51140556051)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `7e7af3e` — newest deployable `3fe4be9` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `7e7af3e` — behind newest deployable `90024b0` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
