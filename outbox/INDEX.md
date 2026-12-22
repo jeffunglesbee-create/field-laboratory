@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `00d42c4` | 2026-12-22 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-22T01:00 [skip ci] |
+| `ddec26e` | 2026-12-21 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7e7af3e` | 2026-12-21 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50911832500 |
 | `3fe4be9` | 2026-12-21 | [brief-word-count-census-20261221T2201Z.json](brief-word-count-census-20261221T2201Z.json) | finality: A7 enforcement ruled option 2 (record only); the NBA word-count census and its first read (local; push held) |
 | `3fe4be9` | 2026-12-21 | [cc-session-2026-12-21-a7-word-count-census-lab.md](cc-session-2026-12-21-a7-word-count-census-lab.md) | finality: A7 enforcement ruled option 2 (record only); the NBA word-count census and its first read (local; push held) |
