@@ -69,10 +69,33 @@ The 21-row window table the marker lists were built against (every NOW, PERIOD a
 ## Part 6: what this says about the card-side ask, and what is not covered
 
 - **The measurement answers the item's sizing question.** Where a game_live brief reaches the card (a final game with no recap), 72 of 85 comparable briefs say a score the card does not show. Behind a recap the count is 154 and does not reach a viewer. The card-side drop or flag therefore has a reader to protect. A5's "as of" label (`src/BriefAge.fs`) already marks a brief older than the next cron tick; it does not look at the score.
-- **Not measured: an in-play card.** All 714 comparisons are against a final. The F8 case read a card mid-game or at the end; the live-feed path is exercised by the self-test on a real live capture and by 6 feeds read for a day that had not started, and has no committed run against a game in play. A run during a slate would add that, and the script already handles it.
+- **Not measured: an in-play card.** All 714 comparisons are against a final. The F8 case read a card mid-game or at the end; the live-feed path is exercised by the self-test on a real live capture and by 6 feeds read for a day that had not started, and has no committed run against a game in play. A run during a slate would add that, and the script already handles it. (Read 2026-12-22: the two in-play runs below measured it.)
 - **RULED 2026-12-21 (owner: "Hold, run the census during the next slate"): the card-side change is held; the in-play census runs on 2026-12-22 at 01:37Z and 02:29Z and its record is added to the CC-CMD when read. The decision below is kept as it was put.**
 - **Owner decision (the question the ruling answers):** whether the card-side change is a flag (leave the sentence, mark it, as A5 marks age), a drop of that one sentence, or hiding the brief when the card is final and the brief is a mid-game `game_live`. Dropping a sentence changes what a reader sees, not what is stored; the A3 direction was measure and flag only. The build is a lab F# change (`src/Scoreline.fs` already holds the extractor), then a port to `field-tonight`, with its own render check and mutations.
 - **NOT_COVERED (printed by the script and in the record):** a pair the extractor does not read (no cue word, a three-part record, a parenthesised pair); past-tense "led" and "trailed" claims; a score within 55 characters after "record"; a score written without a pair ("up by eight"); a pair whose teams are swapped (read as a match); why a pair differs; a window marker the lists lack (the row names the marker it matched); a sentence cut wrongly by the splitter; any brief that is not `game_live` (A9's and A3's); a card that is not on the page (the census reads the two sources the card reads, not the rendered page).
+
+**In-play census read (2026-12-22, owner: "Hold, run the census during the next slate").** Two read-only runs over the brief day 2026-12-21, one at the early phase of the 15-minute journalism cycle and one at the late phase. Both found in-play cards, so both are evidence.
+
+| | run 1 | run 2 |
+|---|---|---|
+| record | `outbox/stale-scoreline-census-20261222T0137Z.json` | `outbox/stale-scoreline-census-20261222T0229Z.json` |
+| run time | 01:37:34Z | 02:29:39Z |
+| brief days read | 1 of 1 answered 200 | 1 of 1 answered 200 |
+| stored briefs, `game_live`, joined | 78, 18 (18 with text), 18 (0 not) | 78, 18 (18 with text), 18 (0 not) |
+| feeds read | 3 of 3 needed | 3 of 3 needed |
+| `tally.cardStateSeen` | `feed:live` 11, `archive:final` 3 | `feed:live` 11, `feed:final` 1, `archive:final` 3 |
+| `feed-pre` (pre-game card, no score) | 4 | 3 |
+| comparable briefs differing | 11 of 14 (10 on a live card, 1 behind a recap) | 7 of 11 (6 on a card that shows it, 1 behind a recap) |
+| claim rows, all / on a live card | 14 / 11 (all NOW) | 16 / 12 (7 NOW, 5 PERIOD left alone) |
+| live-card rows by brief age 0-5 / 5-10 / 10-15 / over 15 min | 0 / 10 / 0 / 1 | 0 / 0 / 11 / 1 |
+| differing NOW rows on a live card | 10 of 11 (9 of 10 at 5-10 min, 1 of 1 over 15) | 5 of 7 (all at 10-15 min) |
+| differing NOW rows after the hand read | 9 of 10 | 4 of 6 |
+
+- **Which writer produced the briefs.** Relay deploy run 50929108103 ended `success` at 2026-12-22T00:28:56Z (221 of 221 steps; 3 of 3 prompts recorded after it carry "Rules: about 75 words." and the structure line). Every live-card row was updated after that (01:16Z to 01:31Z in run 1, 02:01Z to 02:16Z in run 2), so the deployed code wrote them. The 12-21 daytime census above read briefs of the code before it; do not set the two side by side as one writer. The final-card rows (246 to 328 minutes old in run 1 and in three of run 2's four) predate the deploy and are not in the in-play reading.
+- **Hand read (Rule 100: one command that tried to refute "each differing sentence is a score at a clock moment").** All 23 live-card sentences were printed and read. Two are period-window claims the script classes NOW: run 1 "Memphis holds a 26-24 lead over New Orleans after the first quarter" (card 26-30) and run 2 "Phoenix established its lead by outscoring Minnesota 34-26 in the first quarter" (card 66-71). Neither is a claim about the score at a clock moment; both count as DIFFERS in the printed headline. They are the "a window marker the lists lack" case in NOT_COVERED below, now with two instances, and the script is not changed in this part. The other 21 are as classed: nine NOW differing in run 1 and four in run 2, three NOW matching, and five halftime, through-N or period-list claims left alone in run 2.
+- **What it says.** A brief 6 to 14 minutes old states a score a game in play has moved past in most of its claims, in both phases. The late phase is not higher than the early one: the denominators are 6 to 11, the two runs read different cycles and different games in play, and no rate is claimed. A score moves within a minute in these sports, so a text older than a few minutes is expected to differ; A5's "as of" label (`src/BriefAge.fs`) is the existing answer, and whether it shows on these in-play briefs is not read (the 13:30Z check was on final cards).
+- **Not covered (Rule 91).** One slate day, two runs, 14 and 11 comparable briefs. Brief age is the gap to `updatedAt`, not to the model call. The card is the feed the census reads, not the rendered page. The split of "wrong when written" from "stale now" is not read for these 23 sentences (the prompt's `Game data:` line was not compared; the earlier scratch read of 12-19 and 12-20 found 22 of 36 equal to it). Past-tense "led" and "trailed" claims are not read. No in-play soccer game was on a card.
+- **Decision unchanged.** The card-side change (flag the sentence, drop it, hide the brief, or hold) is still the owner's and still held; it still depends on R1. Nothing was built, pushed or dispatched in this part.
 
 ## Part 7: gates run, and not run
 

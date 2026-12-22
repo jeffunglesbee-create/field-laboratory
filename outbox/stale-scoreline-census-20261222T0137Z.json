@@ -1,0 +1,713 @@
+{
+ "generatedAt": "2026-12-22T01:37:34.561Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "from": "2026-12-21",
+ "to": "2026-12-21",
+ "window": {
+  "classes": [
+   "PERIOD",
+   "EARLIER",
+   "NOW",
+   "RESULT",
+   "UNBOUND"
+  ],
+  "notCovered": [
+   "a pair the extractor does not read: no cue word (\"combined for 108-105\"), a three-part record, a parenthesised pair, a zero-padded pair; the claim count is a floor",
+   "a claim worded in the past tense (\"led 52-48\", \"trailed 3-1\"): Scoreline's cue list has \"leads\", \"leading\", \"trails\", \"trailing\", not \"led\" or \"trailed\", so the extractor does not read it at all (the self-test pins it)",
+   "a score within 55 characters after the word \"record\" (\"a 6-0 record as they battle the Ravens to a 13-13 tie\"): Scoreline drops it, so such a claim is never counted (the self-test pins it)",
+   "a score written without a pair (\"up by eight\", \"a 12-point lead\", \"scored 100 points\"): only the pair is compared",
+   "a pair whose TEAMS are swapped (\"Nashville leads 3-1\" when the card has Nashville on 1): the pair is compared in either order, so such a claim reads as MATCH",
+   "why a pair differs: true when written and stale now, or misreported when written (the prompt's Game data line separates them and is not read here)",
+   "a window marker the lists below do not have: such a claim reads NOW (present tense), RESULT or UNBOUND, and the record names the marker it matched, so a wrong class is visible on the row",
+   "a sentence the splitter cut wrongly (an abbreviation it does not know); the whole-text and per-sentence claim counts are both recorded",
+   "any brief that is not game_live: a pre_game or a game_recap that states a score is A9's (finality) and A3's, not this census's",
+   "a card that is not on the page: the census reads the archive and the live feed, the two sources the card reads, not the rendered page"
+  ]
+ },
+ "coverage": "read 1 day(s) 2026-12-21..2026-12-21 (the day the stored brief is dated); 1 answered 200 and 0 did not; 78 distinct stored briefs dated those days, 18 game_live (18 with text), 18 joined to a game and 0 did not; feeds read 3 of 3 needed; claims: 14 by sentence, 14 by whole text; 11 of 14 comparable game_live briefs carry a scoreline the card does not show (10 of those on a card that shows them)",
+ "daysNotAnswered": [],
+ "feedsNotAnswered": [],
+ "perDay": {
+  "2026-12-21": {
+   "briefs": 78,
+   "games": 85
+  }
+ },
+ "counts": {
+  "briefsDated": 78,
+  "liveBriefs": 18,
+  "liveWithText": 18,
+  "duplicateIds": 0,
+  "joined": 18,
+  "notJoined": 0,
+  "claimsWholeText": 14,
+  "claimsBySentence": 14
+ },
+ "tally": {
+  "headline": {
+   "differs": 11,
+   "ofComparable": 14,
+   "ofServedLiveBriefsWithText": 18,
+   "differsShownOnTheCard": 10,
+   "differsBehindARecap": 1,
+   "comparableShownOnTheCard": 11
+  },
+  "briefVerdict": {
+   "DIFFERS": 11,
+   "CURRENT": 3,
+   "NO-CLAIM": 4
+  },
+  "claimVerdict": {
+   "DIFFERS": 11,
+   "CURRENT": 3
+  },
+  "claimClass": {
+   "NOW": 14
+  },
+  "claimWindowMarker": {
+   "NOW:present-tense": 6,
+   "NOW:clock-remaining": 4,
+   "NOW:during-this": 1,
+   "NOW:midway": 1,
+   "NOW:minute-mark": 2
+  },
+  "noCardScore": {
+   "feed-pre": 4
+  },
+  "cardStateSeen": {
+   "feed:live": 11,
+   "archive:final": 3
+  },
+  "bySport": {
+   "NBA": {
+    "liveBriefs": 10,
+    "comparable": 8,
+    "differs": 8
+   },
+   "NFL": {
+    "liveBriefs": 1,
+    "comparable": 1,
+    "differs": 0
+   },
+   "NHL": {
+    "liveBriefs": 5,
+    "comparable": 3,
+    "differs": 3
+   },
+   "EPL": {
+    "liveBriefs": 1,
+    "comparable": 1,
+    "differs": 0
+   },
+   "La Liga": {
+    "liveBriefs": 1,
+    "comparable": 1,
+    "differs": 0
+   }
+  },
+  "unboundDiffers": 0,
+  "leftAlone": 0
+ },
+ "briefRows": [
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910159",
+   "gameId": "NBA_2026-12-21_e401910159",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 72,
+    "away": 68,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910160",
+   "gameId": "NBA_2026-12-21_e401910160",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 67,
+    "away": 58,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910161",
+   "gameId": "NBA_2026-12-21_e401910161",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 79,
+    "away": 58,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910162",
+   "gameId": "NBA_2026-12-21_e401910162",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 56,
+    "away": 45,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910163",
+   "gameId": "NBA_2026-12-21_e401910163",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 64,
+    "away": 53,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910164",
+   "gameId": "NBA_2026-12-21_e401910164",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 23,
+    "away": 33,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910165",
+   "gameId": "NBA_2026-12-21_e401910165",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 26,
+    "away": 30,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910166",
+   "gameId": "NBA_2026-12-21_e401910166",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 28,
+    "away": 17,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nfl_401873139",
+   "gameId": "NFL_2026-12-21_e401873139",
+   "sport": "NFL",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 0,
+    "away": 7,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "CURRENT"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910167",
+   "gameId": "NBA_2026-12-21_e401910167",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": null,
+   "noCard": "feed-pre",
+   "claims": 0,
+   "verdict": "NO-CLAIM"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892978",
+   "gameId": "NHL_2026-12-21_e401892978",
+   "sport": "NHL",
+   "joined": true,
+   "shown": false,
+   "finalInArchive": true,
+   "card": {
+    "home": 0,
+    "away": 3,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910168",
+   "gameId": "NBA_2026-12-21_e401910168",
+   "sport": "NBA",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": null,
+   "noCard": "feed-pre",
+   "claims": 0,
+   "verdict": "NO-CLAIM"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892979",
+   "gameId": "NHL_2026-12-21_e401892979",
+   "sport": "NHL",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 3,
+    "away": 4,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892982",
+   "gameId": "NHL_2026-12-21_e401892982",
+   "sport": "NHL",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": null,
+   "noCard": "feed-pre",
+   "claims": 0,
+   "verdict": "NO-CLAIM"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892980",
+   "gameId": "NHL_2026-12-21_e401892980",
+   "sport": "NHL",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": {
+    "home": 3,
+    "away": 1,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_epl_401879202",
+   "gameId": "EPL_2026-12-21_e401879202",
+   "sport": "EPL",
+   "joined": true,
+   "shown": false,
+   "finalInArchive": true,
+   "card": {
+    "home": 0,
+    "away": 2,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "CURRENT"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_la liga_401882765",
+   "gameId": "La Liga_2026-12-21_e401882765",
+   "sport": "La Liga",
+   "joined": true,
+   "shown": false,
+   "finalInArchive": true,
+   "card": {
+    "home": 2,
+    "away": 1,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "claims": 1,
+   "verdict": "CURRENT"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892981",
+   "gameId": "NHL_2026-12-21_e401892981",
+   "sport": "NHL",
+   "joined": true,
+   "shown": true,
+   "finalInArchive": false,
+   "card": null,
+   "noCard": "feed-pre",
+   "claims": 0,
+   "verdict": "NO-CLAIM"
+  }
+ ],
+ "claimRows": [
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910159",
+   "gameId": "NBA_2026-12-21_e401910159",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:30:42",
+   "shown": true,
+   "sentence": "Hornets lead 70-65 in the third quarter at Spectrum Center as Grayson Allen fuels the offense.",
+   "claim": "70-65",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 72,
+    "away": 68,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910160",
+   "gameId": "NBA_2026-12-21_e401910160",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:30:48",
+   "shown": true,
+   "sentence": "Sam Merrill leads all scorers with 20 points tonight as the Cavaliers hold a 62-51 lead over the Knicks.",
+   "claim": "62-51",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 67,
+    "away": 58,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910161",
+   "gameId": "NBA_2026-12-21_e401910161",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:30:53",
+   "shown": true,
+   "sentence": "Desmond Bane leads all scorers with 19 points tonight, fueling the 73-52 margin.",
+   "claim": "73-52",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 79,
+    "away": 58,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910162",
+   "gameId": "NBA_2026-12-21_e401910162",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:30:58",
+   "shown": true,
+   "sentence": "Brooklyn holds a 53-39 lead at Barclays Center with 4:52 remaining in the second quarter.",
+   "claim": "53-39",
+   "cls": "NOW",
+   "by": "clock-remaining",
+   "card": {
+    "home": 56,
+    "away": 45,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910163",
+   "gameId": "NBA_2026-12-21_e401910163",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:31:02",
+   "shown": true,
+   "sentence": "Norman Powell leads all players with 22 points tonight as the Bulls trail the Heat 49-61 at the Kaseya Center.",
+   "claim": "49-61",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 64,
+    "away": 53,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910164",
+   "gameId": "NBA_2026-12-21_e401910164",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:31:08",
+   "shown": true,
+   "sentence": "Devin Booker leads all scorers tonight with 6 points, fueling a 28-17 Suns advantage.",
+   "claim": "28-17",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 23,
+    "away": 33,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910165",
+   "gameId": "NBA_2026-12-21_e401910165",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:31:12",
+   "shown": true,
+   "sentence": "Memphis holds a 26-24 lead over New Orleans after the first quarter at the Smoothie King Center.",
+   "claim": "26-24",
+   "cls": "NOW",
+   "by": "present-tense",
+   "card": {
+    "home": 26,
+    "away": 30,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nba_401910166",
+   "gameId": "NBA_2026-12-21_e401910166",
+   "sport": "NBA",
+   "updatedAt": "2026-12-22 01:31:15",
+   "shown": true,
+   "sentence": "Spurs lead the Bucks 22-13 at the Frost Bank Center with 2:18 remaining in the first quarter.",
+   "claim": "22-13",
+   "cls": "NOW",
+   "by": "clock-remaining",
+   "card": {
+    "home": 28,
+    "away": 17,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nfl_401873139",
+   "gameId": "NFL_2026-12-21_e401873139",
+   "sport": "NFL",
+   "updatedAt": "2026-12-22 01:31:19",
+   "shown": true,
+   "sentence": "Patriots lead 7-0 at Arrowhead Stadium during this first quarter on ESPN.",
+   "claim": "7-0",
+   "cls": "NOW",
+   "by": "during-this",
+   "card": {
+    "home": 0,
+    "away": 7,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "MATCH",
+   "verdict": "CURRENT"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892978",
+   "gameId": "NHL_2026-12-21_e401892978",
+   "sport": "NHL",
+   "updatedAt": "2026-12-21 21:01:19",
+   "shown": false,
+   "sentence": "Washington leads 2-0 at Scotiabank Arena with 14:36 remaining in the third period.",
+   "claim": "2-0",
+   "cls": "NOW",
+   "by": "clock-remaining",
+   "card": {
+    "home": 0,
+    "away": 3,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892979",
+   "gameId": "NHL_2026-12-21_e401892979",
+   "sport": "NHL",
+   "updatedAt": "2026-12-22 01:16:34",
+   "shown": true,
+   "sentence": "St. Louis holds a 3-2 lead over Florida at Amerant Bank Arena with 12:36 remaining in the second period.",
+   "claim": "3-2",
+   "cls": "NOW",
+   "by": "clock-remaining",
+   "card": {
+    "home": 3,
+    "away": 4,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_nhl_401892980",
+   "gameId": "NHL_2026-12-21_e401892980",
+   "sport": "NHL",
+   "updatedAt": "2026-12-22 01:31:22",
+   "shown": true,
+   "sentence": "Philadelphia leads 2-1 midway through the second period at Xfinity Mobile Arena on ESPN+.",
+   "claim": "2-1",
+   "cls": "NOW",
+   "by": "midway",
+   "card": {
+    "home": 3,
+    "away": 1,
+    "state": "live",
+    "source": "feed"
+   },
+   "noCard": null,
+   "cmp": "DIFFERS",
+   "verdict": "DIFFERS"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_epl_401879202",
+   "gameId": "EPL_2026-12-21_e401879202",
+   "sport": "EPL",
+   "updatedAt": "2026-12-21 21:31:31",
+   "shown": false,
+   "sentence": "Alysson leads Aston Villa with two goals this match at Stamford Bridge, putting the visitors ahead 2-0 in the 73rd minute.",
+   "claim": "2-0",
+   "cls": "NOW",
+   "by": "minute-mark",
+   "card": {
+    "home": 0,
+    "away": 2,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "cmp": "MATCH",
+   "verdict": "CURRENT"
+  },
+  {
+   "day": "2026-12-21",
+   "briefId": "game_live_la liga_401882765",
+   "gameId": "La Liga_2026-12-21_e401882765",
+   "sport": "La Liga",
+   "updatedAt": "2026-12-21 21:31:34",
+   "shown": false,
+   "sentence": "Athletic leads 2-1 at San Mamés in the 68th minute despite Iñaki Williams receiving a red card in the 44th minute this match.",
+   "claim": "2-1",
+   "cls": "NOW",
+   "by": "minute-mark",
+   "card": {
+    "home": 2,
+    "away": 1,
+    "state": "final",
+    "source": "archive"
+   },
+   "noCard": null,
+   "cmp": "MATCH",
+   "verdict": "CURRENT"
+  }
+ ]
+}
