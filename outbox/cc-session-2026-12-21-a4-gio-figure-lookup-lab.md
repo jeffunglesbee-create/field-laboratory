@@ -59,3 +59,45 @@ So 6 of the 17 are a real figure-against-GIO disagreement, and five of those six
 1. **R2's number was 38% and the strict lookup says 31.8% on the same games, 53.1% on the next night.** Period scores and leader values were 3 of 170 on the first read and 13 of 81 on the second, so whether to carry them in the prompt context is better decided on the 20-game read than on either of these.
 2. **The prompt change is not built.** The Done puts the measurement first; this commit has none.
 3. **Push of this commit** needs its own yes, with the census-results commit after 02:29Z.
+
+## Part 7: the Done read, 2026-12-22 06:30Z
+
+The command of Part 5 was run once (scheduled reminder, owner ruling R2): `node scripts/gio-figure-lookup.mjs --dates=2026-12-21,2026-12-20 --limit=20 --out=outbox`. Record: `outbox/gio-figure-lookup-20261222T0630Z.json`. The A4 commit was pushed on 2026-12-21 (lab merge `212fe5aa`); the "push" lines of Parts 5 and 6 are superseded.
+
+| item | value |
+|---|---|
+| games listed, final | 2026-12-21: 15 of 15 (NBA 10, NHL 5); 2026-12-20: 19 final |
+| games read | 20: all 15 of 12-21, then the first five NBA games the list returned for 12-20 (not a random draw) |
+| GIO answered / failed / carries a brief | 20 / 0 / 20 |
+| figures cited | 87 (each once per brief) |
+| **FOUND** | **22 of 87 (25.3%)**: SCORE 9, PERIOD 5, MARGIN 4, LEADER 4 |
+| not found | VALUE-ONLY 10, ELSEWHERE 3, NOT-JUDGED 6, TOTAL 0, ABSENT 46 |
+| by served brief type (games, figures, found) | night_owl 3, 17, 7; game_brief 5, 8, 4; game_recap 8, 45, 11; game_live 4, 17, 0 |
+| earlier reads | 12-18 and 12-19: 54 of 170 (31.8%); 12-20: 43 of 81 (53.1%) |
+
+**The finding the read surfaced.** Five of the eight served `game_recap` briefs (NBA 401910162 to 401910166 of 2026-12-21) are stored `game_recap_nba_<id>` rows with source `kv_capture`, created 03:15Z to 03:45Z, whose text is identical to the same game's `game_live` row written at 02:45Z to 02:46Z (5 of 5 compared with one command over `GET /context/date/2026-12-21?include=cbb`). The text reads mid-game ("Miami leads 106-98 with 6:53 remaining in the fourth quarter", "Suns lead 83-81 in a tight contest", "78-75 entering the fourth quarter"). They carry 38 of the 87 figures and 6 of the 22 found; the other 15 briefs carry 49 figures and 16 found (32.7%). Source read (`/archive/game` in the relay): the per-game brief held in KV is copied into `briefs`, typed by the game's final state, `ON CONFLICT DO NOTHING`, so the text is whatever the last cycle left in KV. The same context read for 2026-12-20 and 2026-12-19 found no `kv_capture` NBA recap (12-20 recap rows: cron 6, completion-trigger 1; 12-19: cron 2); 2026-12-21 has 8 NBA recap rows (cron 3, `kv_capture` 5) and 9 NHL (cron 7, completion-trigger 1, `kv_capture` 1, not compared). Why 12-21 and not the earlier two days is not read, and no link to the 00:29Z deploy is claimed.
+
+**It reaches R1.** The relay's yesterday catch-up decides whether a recap exists with a `SELECT` on the recap's briefs id (read from `src/yesterday-recap.js`, not run), which a `kv_capture` row satisfies, so it will not enqueue a real recap for the five games. The A1 follow-on's routes (a), (b), (c) and R1 do not name this writer. Owner decision, not taken here: whether `kv_capture` should file mid-game text as a recap at all, and what the catch-up's existence test should read.
+
+**Hand read of the 13 figures that carry a "(names" note** (the 17 of Part 4 were read the same way):
+
+| # | game, brief | figure | GIO value | reading |
+|---|---|---|---|---|
+| 1 | CHI at MIA, recap copy | Powell "36 points" | 40 | differs; mid-game text |
+| 2 | CHI at MIA, recap copy | Giddey "15 assists" | 14 | differs; assists do not fall in a game, so a correction or a wrong figure, not read further |
+| 3 | CHI at MIA, recap copy | Larsson "19 points" | none (rebounds leader only) | nothing to compare |
+| 4 | PHX at MIN, recap copy | Booker "26 points" | 40 | differs; mid-game text; also equals a period score by accident |
+| 5 | PHX at MIN, recap copy | Ball "27 points" | 39 | differs; mid-game text |
+| 6 | MIL at SA, recap copy | Harper "6 assists" | 7 | differs; mid-game text |
+| 7 | MIL at SA, recap copy | Rollins "18 points" | 20 | differs; mid-game text |
+| 8 to 10 | IND at LAL and DEN at LAC, game_live | Doncic "36.4 PPG", Jokic "10.2 RPG" and "8.7 APG" | game leaders only | season averages; outside the four classes |
+| 11, 12 | CAR at VGK, game_live | Aho "47 points this season", Eichel "43" | none listed | season totals; the note names Aho for both |
+| 13 | HOU at TOR, game_brief | "31.3" | n/a | Toronto's net rating, not Sengun's figure |
+
+So 6 differ (five fit a value written in play), 1 has nothing to compare, 6 are not a game value of the named player. None changes the found count.
+
+**The 46 ABSENT, cut by words in the sentence (not hand classes):** 17 are a win-loss record pair, 11 carry season-average or rating wording, 18 are the rest. Records and season averages are outside R2's four classes.
+
+**Not covered (Rule 91).** NBA and NHL only; final games only; the brief the GIO serves, not every stored brief; 14 of the 19 final games of 12-20 were not read; the window label beside a figure; whether a found figure is the right figure; the NHL `kv_capture` row's text.
+
+**For the owner.** (1) Is the period and leader prompt change worth it? My read: no on this evidence. Those two classes are 9 of the 87 figures, and the figures that disagree with the GIO are mid-game text, which a prompt change does not repair; the stored-recap path is the larger lever. (2) The `kv_capture` recap rows above are a decision for the A1 follow-on and R1; nothing was built, pushed or dispatched in this part.
