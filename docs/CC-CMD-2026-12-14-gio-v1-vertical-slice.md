@@ -86,3 +86,49 @@ Owner, 2026-12-16: "We need injuries and suspensions per side. We need suspensio
 **Premise measured (Rule 100):** the orientation premise (`unavailable_players.home` is the event's home team) was UNVERIFIED here. The relay's `scripts/bsd-unavailable-orientation-probe.mjs` measured it on 2026-12-16 (`bsd-unavailable-orientation-probe.yml` run 49884303090, `field-relay-nba` `outbox/bsd-unavailable-orientation-20261216T192627Z.txt`): `VERDICT: HOLDS`, 57 of 57 lineups oriented with the event's home team; of 92 unavailable entries 53 were determined (53 agree, 0 contradict) and 39 were undetermined, so the claim rests on the 53, not the 92. This repository's mirror takes the same premise as the relay.
 
 **Phase 4b item 6 re-read, 2026-12-21: the relay's `identity.bsd: lookup_failed` did not recur (read-only; record `outbox/cc-session-2026-12-21-gio-bsd-identity-reread-lab.md`).** 70 of 70 reads of 14 final games (`epl`, `laliga`, `seriea`, 2026-12-20; 5 reads each) answered `archive_stored`, 0 `lookup_failed`, 0 non-200. Coverage: 14 of the 17 final games listed, 3 of the 14 BSD-covered keys; the `mls` and `ucl` games of the 2026-12-16 failures were not in these slates. The cause stays unfound and the relay is unchanged; this is "not reproduced", not "fixed".
+
+## 8. Follow-up 2026-12-22: `gameLine` worded from GIO (FILED 2026-12-22; nothing built)
+
+**Owner, 2026-12-22, in order:** "The above handoff is to move towards standardization, consolidation and optimization via the GIO project" / "That is, it supercedes previous individual elements" / "gameline and GIO need to work together in some fashion" / "Yes, write the plan into the GIO CC-CMD". The handoff is the relay branch `review/gio-journalism-align`.
+
+**Shape.** GIO holds the facts and `gameLine` words them. One reader turns an ESPN scoreboard event into facts, the line is rendered from those facts, and GIO carries the same facts to `/v2/gio`. No second evidence block beside the line.
+
+**Why it belongs here (BUILD-ON-A).** `docs/CC-CMD-*.md` of this repository, the relay and the client were searched by name for `gameLine`, `buildGameLine` and `game-line.js`. The status lines and game-line mentions of five matches were read (finality dimension; relay soccer table context, v2 final word, debrief pre-game line, golf per-game enqueue); the other matches were not read. None of the five plans this. Three bear on it:
+- `2026-08-23-finality-dimension`: A3 pins the leader line byte for byte (kept by the done conditions below) and the A4 prompt change is closed (no prompt text changes here).
+- relay `2026-12-17-soccer-table-context`: the table line is appended to the line outside `game-line.js`, on both paths. Unchanged.
+- relay `2026-10-11-golf-reaches-the-per-game-enqueue-too` (FILED, not started): its stop conditions say not to make `buildGameLine` golf-aware. This plan adds no golf handling and keeps the refusal of individual sports.
+
+**Premises, as read on 2026-12-22 (sandbox; relay `8405f38f4`).**
+- `buildGameLine` / `buildGameLineParts` have two callers in `src/index.js`. The slate path feeds `gameLines` to the slate brief prompt, its context hash, and the World Cup and finals context blocks (which match team names inside the text). The per-game path feeds the `game-brief` job; its `leaders` feed the figure-window record. `GET /journalism/game-lines` serves stored per-game briefs, not these lines.
+- The byte-for-byte test (`check-figure-window-record.mjs` over `game-line-leaders-golden.json`) holds 48 events, NBA and NHL only (NBA pre 12, post 16; NHL pre 7, in 1, post 12): 2 of the cron's 25 team-sport labels.
+- `gio-v1.js` has no rank, records, status description, situation, goals, red cards, round, note or probables. Its `leaders` come from the ESPN summary or NHL native, not the scoreboard, under long category names, capped at 6.
+- Its win probability reads `awayTeamOdds.moneyLine`; the scoreboard carries `moneyline.away.close.odds`. On the branch's code, 0 of 267 scoreboard events produced one, 70 of them priced.
+- The branch's second block repeats the line: over 262 events, every venue name, 84 of 84 period lines and 84 of 84 market lines were already in it, and only the venue's city was new. Its completion block is empty or repeats the `Series:` line.
+- `check-gio-parity.mjs` compares the union of keys, so a field on one side only fails it. `gio-parity.yml` runs on lab pushes and on dispatch, so a relay-only push is not checked until dispatched.
+
+**Probe block (run from current HEAD before any step).**
+```bash
+grep -a -n -E "buildGameLine(Parts)?\b|\bgameLines\b" field-relay-nba/src/*.js
+grep -n -E "moneyLine|slice\(0, *6\)" field-relay-nba/src/gio-v1.js
+node field-relay-nba/scripts/check-figure-window-record.mjs
+node field-laboratory/scripts/check-gio-parity.mjs --relay-src field-relay-nba
+```
+
+**Tasks, each with its done condition.**
+
+0. **Pin every line variant first.** Relay: real scoreboard events as a fixture and `scripts/check-game-line-golden.mjs`, expected lines written by today's `buildGameLine`, wired into `deploy.yml`. Variants: every cron label with a real event available; pre, in and post; rank and conference record; situation; goal, penalty, own goal, red card; odds; probables; series; note. Done: the check passes and prints `covered N of M`, naming each missing variant; for each covered variant, one mutation of `src/game-line.js` turns it red.
+1. **Fill the gaps in GIO.** Relay `src/game-facts.js`, `scoreboardFacts(ev, league)`: the readers now inside `game-line.js`, moved and not rewritten. `assembleGioV1` serves them as new fields: per competitor `rank`, `records`, `leaders` (top 3, short label), `probable`; and `situation`, `scoring` (goals, red cards), `statusDetail`, `round`, `note`. The existing `leaders[]` does not change. The route fills them where its slate comes from ESPN's scoreboard (basketball, football, MLB and WC soccer adapters today); elsewhere, NHL included, they are null. The step starts by listing which sports that is. Lab `gio-lib.mjs`, both `CONTRACTS.md` and parity move in the same change. Done: `check-gio-v1` and `check-gio-parity` pass; one mutation per new field turns a row red; a live `/v2/gio` read shows each new field non-null on an event that has it, naming any field no event could show.
+2. **Build `gameLine` from the facts.** `renderGameLine(facts, league)` in `game-line.js`. `buildGameLineParts` keeps its signature and `{ line, leaders }` shape, so neither caller changes. `computeLiveGameHash` is untouched. Done: task 0's fixture and the 48-event one are byte-identical; an old-against-new run over one day's scoreboards shows 0 differences and prints how many events and labels it compared.
+3. **Delete the second reader.** The renderer reads facts only. Done: a check fails when the renderer reads `competitions`, `comp.` or `team.`, proven by one injected read.
+4. **Facts only GIO has (injuries, unavailable players) into prompts.** These need per-game fetches. Not part of tasks 0 to 3: it needs the owner's cost ruling and then its own CC-CMD, filed before this section is closed.
+5. **Outbox manifest:** commits, deploy run, the done-condition outputs above, residuals.
+
+**Not touched:** prompt wording, cron frequency, the soccer table line, the slate's odds annotations, the individual-sport refusal, `leaders[]` on `/v2/gio`. No new per-game fetch in tasks 0 to 3: the line's facts are on the event already in hand.
+
+**Open for the owner (neither blocks task 0).**
+1. Serve the new facts on `/v2/gio`, as task 1 says, or keep them inside the relay. Recommended: serve them, since the aim is one source for the app and the prompts.
+2. Task 4: which extra fetches, at what cost.
+
+**The branch.** `review/gio-journalism-align` is not to be landed as it is; this plan replaces its second block. Nothing was deleted.
+
+**Records:** `outbox/cc-session-2026-12-22-gio-gameline-plan.md`. Each push needs the owner's yes.

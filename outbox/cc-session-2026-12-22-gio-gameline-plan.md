@@ -1,0 +1,13 @@
+# CC session 2026-12-22: plan for wording `gameLine` from GIO
+
+**Asked (owner):** "Yes, write the plan into the GIO CC-CMD", after reviewing the relay branch `review/gio-journalism-align`.
+
+**Done:** section 8 of `docs/CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Documentation only; no code, no deploy, no write to any service.
+
+**Verified by reading or running (sandbox, relay `8405f38f4`):** the two callers of the line builder; that `GET /journalism/game-lines` serves stored briefs and not the built lines; the 48-event test's sports and states; the price field GIO reads; that the parity check compares the union of keys and when its workflow runs.
+
+**Review of the branch, 2026-12-22 (measured before this commit):** 443 gate script lines, 437 passed first time, 1 passed on rerun, 4 failed the same way on `main`, 1 timed out at 10 minutes (the college basketball proxy mutation harness), 13 shell lines were left out. The three gates that failed on the first version of the branch pass on this one.
+
+**Not verified:** no game was chosen for being in play; the plan's other CC-CMD matches beyond the five named were not read; which `/v2/gio` sports take their slate from ESPN's scoreboard is left to task 1.
+
+**Push:** held for the owner.
