@@ -12,7 +12,15 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `824f80b` | 2026-12-22 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-22 [skip ci] |
+| `824f80b` | 2026-12-22 | [sport-vocabulary-2026-12-22T07-41-21-681Z.json](sport-vocabulary-2026-12-22T07-41-21-681Z.json) | drift-sentinel: ok on 2026-12-22 [skip ci] |
+| `d84887b` | 2026-12-22 | [cc-session-2026-12-21-a4-gio-figure-lookup-lab.md](cc-session-2026-12-21-a4-gio-figure-lookup-lab.md) | finality: A4 Done read, 20 final games, and the kv_capture recap finding (records only; local, push held) |
+| `d84887b` | 2026-12-22 | [gio-figure-lookup-20261222T0630Z.json](gio-figure-lookup-20261222T0630Z.json) | finality: A4 Done read, 20 final games, and the kv_capture recap finding (records only; local, push held) |
+| `9d5a97c` | 2026-12-22 | [cc-session-2026-12-21-a10-stale-scoreline-lab.md](cc-session-2026-12-21-a10-stale-scoreline-lab.md) | finality: A10 in-play census, both runs read (records only; local, push held) |
+| `9d5a97c` | 2026-12-22 | [stale-scoreline-census-20261222T0137Z.json](stale-scoreline-census-20261222T0137Z.json) | finality: A10 in-play census, both runs read (records only; local, push held) |
+| `9d5a97c` | 2026-12-22 | [stale-scoreline-census-20261222T0229Z.json](stale-scoreline-census-20261222T0229Z.json) | finality: A10 in-play census, both runs read (records only; local, push held) |
 | `00d42c4` | 2026-12-22 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-22T01:00 [skip ci] |
+| `29b7137` | 2026-12-22 | [cc-session-2026-12-22-a7-comparison-read-lab.md](cc-session-2026-12-22-a7-comparison-read-lab.md) | finality: the A7 prompt comparison, dispatched once and read (docs only; local, push held) |
 | `ddec26e` | 2026-12-21 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7e7af3e` | 2026-12-21 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 50911832500 |
 | `3fe4be9` | 2026-12-21 | [brief-word-count-census-20261221T2201Z.json](brief-word-count-census-20261221T2201Z.json) | finality: A7 enforcement ruled option 2 (record only); the NBA word-count census and its first read (local; push held) |
