@@ -95,7 +95,7 @@ export function computeImpliedWinProb(pickcenter) {
   };
 }
 
-function extractLeaders(summaryResp) {
+function extractLeaders(summaryResp, leaderWindow = null) {
   const groups = Array.isArray(summaryResp?.leaders) ? summaryResp.leaders : [];
   const out = [];
   for (const teamGroup of groups) {
@@ -108,6 +108,7 @@ function extractLeaders(summaryResp) {
         player: top.athlete?.displayName || top.athlete?.shortName || null,
         teamAbbr,
         displayValue: top.displayValue ?? null,
+        window: leaderWindow,
       });
     }
   }
@@ -198,7 +199,11 @@ export function assembleGio({
   const bsdName = bsdVenue?.venue?.name;
   const bsdConflict = present(bsdName) && present(venueName.value) && venueName.source !== 'bsd' && fold(venueName.value) !== fold(bsdName)
     ? { [venueName.source]: venueName.value, bsd: bsdName } : null;
-  const leadersPick = firstPresent([['espn_summary', extractLeaders(summaryResp)], ['nhl_native', nat?.leaders]]);
+  const leaderWindow = g.state === 'pre' ? 'season' : (g.state ? 'game' : null);
+  const natLeadersWithWindow = Array.isArray(nat?.leaders)
+    ? nat.leaders.map(l => ({ ...l, window: leaderWindow }))
+    : nat?.leaders;
+  const leadersPick = firstPresent([['espn_summary', extractLeaders(summaryResp, leaderWindow)], ['nhl_native', natLeadersWithWindow]]);
   // Who is unavailable: BSD's list ranks first (the only source with names, reasons and suspensions) and serves only when it holds at least one entry; ESPN's count is the answer when BSD gave none.
   // Same rule as the relay's (2026-12-16).
   const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;
@@ -589,7 +594,7 @@ async function runSelfTest() {
       },
     });
     assert.equal(gio.leaders.length, 6);
-    assert.deepEqual(gio.leaders[0], { category: 'c1', player: 'P1', teamAbbr: 'BOS', displayValue: '1' });
+    assert.deepEqual(gio.leaders[0], { category: 'c1', player: 'P1', teamAbbr: 'BOS', displayValue: '1', window: null });
     assert.equal(gio.leaders[5].teamAbbr, 'BKN');
   });
 

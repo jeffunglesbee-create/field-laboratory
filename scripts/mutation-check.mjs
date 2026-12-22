@@ -22040,8 +22040,8 @@ const MUTATIONS = [
     id: "gio-level-leaders-nhl-dropped",
     file: "scripts/gio-lib.mjs",
     claim: "a game ESPN gave no leaders for takes the NHL's three stars",
-    find: "['espn_summary', extractLeaders(summaryResp)], ['nhl_native', nat?.leaders]",
-    replace: "['espn_summary', extractLeaders(summaryResp)]",
+    find: "['espn_summary', extractLeaders(summaryResp, leaderWindow)], ['nhl_native', natLeadersWithWindow]",
+    replace: "['espn_summary', extractLeaders(summaryResp, leaderWindow)]",
     expect: "node scripts/gio-lib.mjs --self-test",
   },
   {
