@@ -11,3 +11,5 @@
 **Not verified:** no game was chosen for being in play; the plan's other CC-CMD matches beyond the five named were not read; which `/v2/gio` sports take their slate from ESPN's scoreboard is left to task 1.
 
 **Push:** held for the owner.
+
+**Later the same day:** task 0 built locally in the relay (`7f4ca3c64`), recorded in section 8 and in the relay's `outbox/cc-session-2026-12-22-game-line-golden-relay.md`.

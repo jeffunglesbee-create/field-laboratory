@@ -87,7 +87,7 @@ Owner, 2026-12-16: "We need injuries and suspensions per side. We need suspensio
 
 **Phase 4b item 6 re-read, 2026-12-21: the relay's `identity.bsd: lookup_failed` did not recur (read-only; record `outbox/cc-session-2026-12-21-gio-bsd-identity-reread-lab.md`).** 70 of 70 reads of 14 final games (`epl`, `laliga`, `seriea`, 2026-12-20; 5 reads each) answered `archive_stored`, 0 `lookup_failed`, 0 non-200. Coverage: 14 of the 17 final games listed, 3 of the 14 BSD-covered keys; the `mls` and `ucl` games of the 2026-12-16 failures were not in these slates. The cause stays unfound and the relay is unchanged; this is "not reproduced", not "fixed".
 
-## 8. Follow-up 2026-12-22: `gameLine` worded from GIO (FILED 2026-12-22; nothing built)
+## 8. Follow-up 2026-12-22: `gameLine` worded from GIO (FILED 2026-12-22; task 0 built locally, push held; tasks 1 to 5 not built)
 
 **Owner, 2026-12-22, in order:** "The above handoff is to move towards standardization, consolidation and optimization via the GIO project" / "That is, it supercedes previous individual elements" / "gameline and GIO need to work together in some fashion" / "Yes, write the plan into the GIO CC-CMD". The handoff is the relay branch `review/gio-journalism-align`.
 
@@ -124,6 +124,8 @@ node field-laboratory/scripts/check-gio-parity.mjs --relay-src field-relay-nba
 5. **Outbox manifest:** commits, deploy run, the done-condition outputs above, residuals.
 
 **Not touched:** prompt wording, cron frequency, the soccer table line, the slate's odds annotations, the individual-sport refusal, `leaders[]` on `/v2/gio`. No new per-game fetch in tasks 0 to 3: the line's facts are on the event already in hand.
+
+**Task 0 status, 2026-12-22: BUILT LOCALLY, push HELD** (BUILD-ON-A; relay `7f4ca3c64`). 32 real events cover 69 of 73 variants; 35 of 35 breaks caught on a clean control. Missing: `baseball:in`, `live:red-zone`, `live:count-and-outs`, `live:runners`. The relay's older `game-line-test.mjs` (made-up events, not byte for byte, not counted in the premises above) asserts the last three and goes red when each is broken. Read while building: the `else if (noteHeadline)` branch cannot be reached; the rebuild keeps the behaviour, not the branch.
 
 **Open for the owner (neither blocks task 0).**
 1. Serve the new facts on `/v2/gio`, as task 1 says, or keep them inside the relay. Recommended: serve them, since the aim is one source for the app and the prompts.
