@@ -22032,8 +22032,8 @@ const MUTATIONS = [
     id: "gio-level-linescores-nhl-dropped",
     file: "scripts/gio-lib.mjs",
     claim: "a game with no period scores on the slate takes the NHL's",
-    find: "const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;",
-    replace: "const linescoresAway = g.linescores?.away || null;",
+    find: "const linescoresAway = g.linescores?.away || nat?.linescores?.away ||",
+    replace: "const linescoresAway = g.linescores?.away ||",
     expect: "node scripts/gio-lib.mjs --self-test",
   },
   {

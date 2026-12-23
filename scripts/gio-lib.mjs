@@ -60,6 +60,9 @@ export function bsdIdentityOf(sport, { contextOk = true, contextRow = null, brie
 // the two disagree, so a key added, one removed, or a changed family cannot pass unseen.
 export const INDOOR_SURFACE_FAMILIES = Object.freeze(['basketball']);
 export const INDOOR_ROOF_FAMILIES = Object.freeze(['hockey']);
+// The relay's LINESCORE_BOARD_FAMILIES (step 3, 2026-12-23): the sports whose period scores are read off ESPN's scoreboard when neither the slate nor the NHL gave them. This repository's fetch
+// reads no scoreboard, so the rule reaches it only when a caller hands `board` in.
+export const LINESCORE_BOARD_FAMILIES = Object.freeze(['football']);
 export const INDOOR_SPORT_FAMILIES = Object.freeze({ nba: 'basketball', wnba: 'basketball', cbb: 'basketball', nhl: 'hockey' });
 export const indoorFamilyOfSport = (sport) => INDOOR_SPORT_FAMILIES[String(sport).toLowerCase()] ?? null;
 
@@ -158,6 +161,12 @@ function boardLive(facts, sportFamily) {
     broadcast: facts.broadcast,
   };
   return { status: allNull(status) ? null : status, situation, scoring, scoreboard: allNull(scoreboard) ? null : scoreboard };
+}
+
+// One side's period scores off the scoreboard, as numbers, one per period played. An entry that is not a number is null in its place, and a list with no number in it is null.
+function boardLinescores(side) {
+  const lines = (side?.linescores ?? []).map(v => (present(v) && Number.isFinite(Number(v)) ? Number(v) : null));
+  return lines.some(v => v !== null) ? lines : null;
 }
 
 // `teamLeaders` is the scoreboard's own list for that side (at most three), labelled by the game's state as the line labels it; it is not `leaders[]`, which comes from another feed.
@@ -266,9 +275,11 @@ export function assembleGio({
     ...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),
     ...(bsdLineups.dropped ? { dropped: bsdLineups.dropped } : {}),
   } : {};
-  const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;
-  const linescoresHome = g.linescores?.home || nat?.linescores?.home || null;
   const facts = board?.facts ?? null;
+  // The scoreboard is the last source for period scores, for the families above, and never for a game the slate says has not started.
+  const boardLines = LINESCORE_BOARD_FAMILIES.includes(sportFamily) && g.state !== 'pre';
+  const linescoresAway = g.linescores?.away || nat?.linescores?.away || (boardLines ? boardLinescores(facts?.away) : null);
+  const linescoresHome = g.linescores?.home || nat?.linescores?.home || (boardLines ? boardLinescores(facts?.home) : null);
   const awayFacts = boardSide(facts?.away, facts?.state);
   const homeFacts = boardSide(facts?.home, facts?.state);
   const live = boardLive(facts, sportFamily);
@@ -288,7 +299,7 @@ export function assembleGio({
     broadcast: { state: streamPick.value ? 'ok' : 'unavailable', source: streamPick.source, ...(streamPick.source === 'nhl_native' ? { territory: NHL_NATIVE_TERRITORY } : {}) },
     linescores: {
       state: g.state === 'pre' ? 'not_applicable' : (linescoresAway || linescoresHome ? 'ok' : 'unavailable'),
-      source: g.state === 'pre' ? null : (g.linescores?.away || g.linescores?.home ? 'slate' : (linescoresAway || linescoresHome ? 'nhl_native' : null)),
+      source: g.state === 'pre' ? null : (g.linescores?.away || g.linescores?.home ? 'slate' : (nat?.linescores?.away || nat?.linescores?.home ? 'nhl_native' : (linescoresAway || linescoresHome ? 'espn_scoreboard' : null))),
     },
     leaders: { state: leadersPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: leadersPick.source },
     market: { state: pc ? 'ok' : (summaryAttempted ? 'unavailable' : 'not_attempted'), source: pc ? 'espn_summary' : null },

@@ -125,7 +125,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
 | 2a (built, local) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
 | 2b (pushed) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
-| 3 | period scores for NFL and CFB | the deployed route serves them for one game of each |
+| 3 (built, local) | period scores for NFL and CFB | the deployed route serves them for one game of each (section 6e: not yet) |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
 
@@ -197,6 +197,19 @@ Both golden files pass unchanged. The line builder reads the event only through 
 - A goal or a red card carries no team side: the field table did not ask for one.
 - ESPN's soccer pre-game leaders repeat a category ("goals" and "goalsLeaders"); served as sent.
 - College football events carry no `details` list, so goals and red cards read `unavailable` there.
+
+## 6e. Step 3 evidence (2026-12-23, local; relay and laboratory)
+
+Period scores for NFL and CFB come from the scoreboard event the route already reads, when neither the slate nor the NHL gave a list. Before the change the deployed route served `null` for NFL `espn:401873133` and CFB `espn:401874297` (read about 17:50Z).
+
+| check | result |
+|---|---|
+| what GIO serves equals what a second reader finds | 10,524 saved events: 586 football, 480 served, 0 differences; none served for another sport |
+| quarters add up to the final score | 954 of 954 finished football sides |
+| a broken field turns the check red | relay 201 of 201 mutations, laboratory parity 137 of 137 |
+| laboratory parity | 238 of 238 cases |
+| both `CONTRACTS.md` | same text, local |
+| the deployed route serves one game of each | not yet: nothing is pushed |
 
 ## 7. Where the replies and the measurements differ
 

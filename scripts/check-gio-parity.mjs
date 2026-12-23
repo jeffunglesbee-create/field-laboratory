@@ -112,6 +112,7 @@ export const FLOORS = [
   { what: 'a venue conflict between another source and bsd', seen: o => Boolean(o.provenance?.groups?.venue?.conflict?.bsd) },
   { what: 'the reason BSD gave nothing, in the venue group', seen: o => typeof o.provenance?.groups?.venue?.bsd === 'string' },
   { what: 'streams from nhl_native, with their territory', seen: o => o.provenance?.groups?.broadcast?.source === 'nhl_native' && o.provenance.groups.broadcast.territory === 'US' },
+  { what: 'period scores from espn_scoreboard', seen: o => o.provenance?.groups?.linescores?.source === 'espn_scoreboard' },
   { what: 'period scores from nhl_native', seen: o => o.provenance?.groups?.linescores?.source === 'nhl_native' },
   { what: 'leaders from nhl_native', seen: o => o.provenance?.groups?.leaders?.source === 'nhl_native' },
   { what: 'leaders from espn_summary', seen: o => o.provenance?.groups?.leaders?.source === 'espn_summary' },
@@ -421,6 +422,20 @@ export function buildCases(relay) {
     comp.situation = situation
     boardCase(name, event.id, readOf(event))
   }
+  // PERIOD SCORES (step 3): a saved football event with a list on each side, through every family with nothing from the slate; then what wins over the list and what happens to holes (SIMULATED).
+  const lined = teamEvents.find(c => c.label === 'NFL' && c.event.competitions[0].competitors.every(t => t.linescores?.length))
+  assert.ok(lined, 'no saved NFL event carries period scores on both sides')
+  const linesCase = (name, sport, { state = 'final', slate = {}, edit = null } = {}) => {
+    const event = structuredClone(lined.event)
+    if (edit) edit(event.competitions[0].competitors)
+    add('board', name, { slateGame: { id: `espn:${event.id}`, espnEventId: String(event.id), sport, state, away: { name: 'Away' }, home: { name: 'Home' }, ...slate }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, board: readOf(event) })
+  }
+  for (const sport of ['nfl', 'cfb', 'mlb', 'nba', 'nhl', 'epl']) linesCase(`period scores on the scoreboard, a ${sport} game whose slate carries none`, sport)
+  linesCase('period scores listed while the slate says the game has not started', 'nfl', { state: 'pre' })
+  linesCase('the slate carries its own period scores', 'nfl', { slate: { linescores: { away: [1, 2], home: [3, 4] } } })
+  linesCase('entries without a number, and a list with no number in it', 'cfb', { edit: t => { t[0].linescores = [{ displayValue: '7' }, {}, { value: 3 }]; t[1].linescores = [{ displayValue: '' }, { displayValue: 'x' }] } })
+  linesCase('empty lists', 'cfb', { edit: t => { for (const x of t) x.linescores = [] } })
+  linesCase('a list on one side only', 'nfl', { state: 'live', edit: t => { delete t[0].linescores } })
   boardCase('an event of individual athletes: read, and not a game line event', '2', readOf({ id: '2', competitions: [{ competitors: [{ athlete: {} }, { athlete: {} }] }] }))
   boardCase('the scoreboard was not asked', '3', null)
   add('nba', 'no slate game at all', { slateGame: null, slateOk: false, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: false, briefAttempted: false })
@@ -590,7 +605,15 @@ export const MUTATIONS = [
   ['streams-nhl-native-dropped', "['slate', Array.isArray(g.streams) ? g.streams : null], ['nhl_native', nat?.streams]", "['slate', Array.isArray(g.streams) ? g.streams : null]"],
   ['broadcast-territory-dropped', "...(streamPick.source === 'nhl_native' ? { territory: NHL_NATIVE_TERRITORY } : {})", ""],
   ['linescores-pre-is-unavailable', "state: g.state === 'pre' ? 'not_applicable' : (linescoresAway", "state: g.state === 'pre' ? 'unavailable' : (linescoresAway"],
-  ['linescores-nhl-native-dropped', "const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;", "const linescoresAway = g.linescores?.away || null;"],
+  ['linescores-nhl-native-dropped', "const linescoresAway = g.linescores?.away || nat?.linescores?.away ||", "const linescoresAway = g.linescores?.away ||"],
+  // period scores off the scoreboard (step 3)
+  ['board-lines-not-read', "const boardLines = LINESCORE_BOARD_FAMILIES.includes(sportFamily) && g.state !== 'pre';", "const boardLines = false;"],
+  ['board-lines-for-every-sport', "const boardLines = LINESCORE_BOARD_FAMILIES.includes(sportFamily) && g.state !== 'pre';", "const boardLines = g.state !== 'pre';"],
+  ['board-lines-before-the-start', "const boardLines = LINESCORE_BOARD_FAMILIES.includes(sportFamily) && g.state !== 'pre';", "const boardLines = LINESCORE_BOARD_FAMILIES.includes(sportFamily);"],
+  ['board-lines-over-the-slate', "const linescoresHome = g.linescores?.home || nat?.linescores?.home || (boardLines ? boardLinescores(facts?.home) : null);", "const linescoresHome = (boardLines ? boardLinescores(facts?.home) : null) || g.linescores?.home || nat?.linescores?.home || null;"],
+  ['board-lines-named-nhl', "(linescoresAway || linescoresHome ? 'espn_scoreboard' : null)", "(linescoresAway || linescoresHome ? 'nhl_native' : null)"],
+  ['board-lines-hole-read-as-zero', "(present(v) && Number.isFinite(Number(v)) ? Number(v) : null)", "(present(v) && Number.isFinite(Number(v)) ? Number(v) : 0)"],
+  ['board-lines-of-holes-kept', "return lines.some(v => v !== null) ? lines : null;", "return lines.length ? lines : null;"],
   ['leaders-nhl-native-dropped', "['espn_summary', extractLeaders(summaryResp, leaderWindow)], ['nhl_native', natLeadersWithWindow]", "['espn_summary', extractLeaders(summaryResp, leaderWindow)]"],
   ['leaders-window-pre-reads-game', "g.state === 'pre' ? 'season' : (g.state ? 'game' : null)", "g.state ? 'game' : null"],
   ['leaders-window-nhl-native-missing', "? nat.leaders.map(l => ({ ...l, window: leaderWindow }))", "? nat.leaders"],
@@ -704,6 +727,8 @@ export const RELAY_MUTATIONS = [
   ['relay-ignores-the-list-in-sources-bsd', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
   ['relay-reads-a-missing-injuries-list-as-zero', "if (!Array.isArray(summaryResp?.injuries)) return null;", "if (!Array.isArray(summaryResp?.injuries)) return { away: 0, home: 0 };"],
   // the scoreboard facts, decided by the relay (the lab's mirror must follow)
+  ['relay-stops-reading-period-scores', "export const LINESCORE_BOARD_FAMILIES = ['football'];", "export const LINESCORE_BOARD_FAMILIES = [];"],
+  ['relay-reads-period-scores-for-baseball-too', "export const LINESCORE_BOARD_FAMILIES = ['football'];", "export const LINESCORE_BOARD_FAMILIES = ['football', 'baseball'];"],
   ['relay-drops-the-rank', "rank: team?.rank ?? null,", "rank: null,"],
   ['relay-drops-the-records', "    records,\n    probable:", "    records: null,\n    probable:"],
   ['relay-drops-the-probable', "probable: p ? { player: p.player,", "probable: false ? { player: p.player,"],
