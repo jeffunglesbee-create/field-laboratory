@@ -1,0 +1,362 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-22",
+ "complete": true,
+ "read_at": "2026-12-23T15:14:56.277Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-22",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 370 of 370 rows for the UTC date 2026-12-22 in 2 page(s); 6 sport label(s); 37 distinct briefs; 359 clean, 11 retried-accepted, 0 refused; 11 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 370,
+  "briefs": 37,
+  "clean": 359,
+  "retried_accepted": 11,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 41,
+   "briefs": 3,
+   "clean": 32,
+   "retried_accepted": 9,
+   "refused": 0,
+   "hits": 9,
+   "hit_rate": 0.2195,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 4,
+    "no-clear-reading": 28,
+    "calls-a-live-game-final": 8,
+    "contradicts-itself": 1
+   }
+  },
+  {
+   "sport": "EFL League One",
+   "of": 13,
+   "briefs": 1,
+   "clean": 13,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 2,
+    "no-clear-reading": 11
+   }
+  },
+  {
+   "sport": "EFL Trophy",
+   "of": 51,
+   "briefs": 4,
+   "clean": 51,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 12,
+    "no-clear-reading": 39
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 112,
+   "briefs": 13,
+   "clean": 110,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0179,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 13,
+    "no-clear-reading": 97,
+    "calls-a-live-game-final": 1,
+    "contradicts-itself": 1
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 7,
+   "briefs": 1,
+   "clean": 7,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 2,
+    "no-clear-reading": 5
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 146,
+   "briefs": 15,
+   "clean": 146,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 4,
+    "no-clear-reading": 142
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 1349,
+   "recorded_at": "2026-12-22 02:16:08",
+   "date": "2026-12-22",
+   "brief_id": "game_live_nba_401910164",
+   "game_id": "401910164",
+   "sport": "NBA",
+   "job_id": "962998ff-df6c-4e8f-9950-11df62d02db3",
+   "cycle_id": "c7942cdb-9c53-4ed0-bd2a-98eae377bd64",
+   "game_hash": "-364084b5",
+   "outcome": "retried-accepted",
+   "first_verdict": "contradicts-itself",
+   "draft_text": "Phoenix leads Minnesota 65-58 at halftime at Target Center. Devin Booker leads all scorers with 20 points tonight, providing a 7-point cushion for the Suns. The first quarter established the advantage with a 34-26 Phoenix lead, while Minnesota edged the second quarter 32-31. Booker also recorded 4 assists tonight, while Rudy Gobert leads Minnesota with 10 rebounds and 4 assists tonight. The Timberwolves hold a 20-9 record this season, while the Suns hold a 14-14 record this season.",
+   "candidate_text": "Phoenix leads Minnesota 65-58 at halftime in a matchup where the Suns hold a seven-point advantage. Devin Booker leads all scorers tonight with 20 points through the first two quarters. Phoenix established its lead by outscoring Minnesota 34-26 in the first quarter. Booker also contributed 4 assists tonight, while Rudy Gobert recorded 10 rebounds tonight for the Timberwolves. LaMelo Ball leads Minnesota with 17 points tonight. Phoenix holds a 14-14 record this season, while Minnesota holds a 20-9 record this season.",
+   "first_hits": [
+    "contradicts-itself"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1355,
+   "recorded_at": "2026-12-22 02:30:51",
+   "date": "2026-12-22",
+   "brief_id": "game_live_nba_401910159",
+   "game_id": "401910159",
+   "sport": "NBA",
+   "job_id": "26057909-56ec-4620-94fe-c90fe099aadc",
+   "cycle_id": "1ce5cd40-1ac5-4d4b-b1e2-b542b99bbc64",
+   "game_hash": "1d9377bb",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Charlotte defeated Philadelphia 107-96 tonight, overcoming a 19-9 season record for the 76ers. Grayson Allen led all scorers with 22 points tonight in the 11-point victory. The Hornets secured the win by outscoring the 76ers 26-16 during the third quarter. Naz Reid contributed 16 rebounds tonight for Charlotte, while Jaylen Brown recorded 25 points tonight for Philadelphia. The 76ers hold an 8-4 road record this season, while the Hornets maintain a 7-9 home record this season.",
+   "candidate_text": "Charlotte holds a 107-96 lead over Philadelphia at the end of the fourth quarter. Jaylen Brown leads all scorers tonight with 25 points in a contest featuring an 11-point margin. The Hornets established control during the third quarter, outscoring the 76ers 26-16 in that period. LeBron James recorded 9 assists tonight for Philadelphia. Grayson Allen leads Charlotte with 22 points tonight. Philadelphia holds an 8-4 road record this season. The 76ers carry a 19-9 record this season, while the Hornets hold a 9-18 record this season.",
+   "first_hits": [
+    "calls-a-live-game-final",
+    "banned-phrase"
+   ],
+   "final_hits": [],
+   "banned": [
+    "secured the win"
+   ]
+  },
+  {
+   "id": 1394,
+   "recorded_at": "2026-12-22 10:02:06",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874411",
+   "game_id": "401874411",
+   "sport": "CFB",
+   "job_id": "b0db7434-a883-4e1e-bb4e-7b7b404e1335",
+   "cycle_id": "4628983e-bc66-4321-b634-794e37a61160",
+   "game_hash": "3ad4730d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Arizona State meets #22 Washington at the Radiance Technologies Independence Bowl on ESPN with a 9.5-point spread. Arizona State finished this season 6-6, while Washington holds an 8-4 record this season. Quarterback Demond Williams Jr. recorded 2,452 passing yards this season for Washington, while Cutter Boley threw 1,360 yards this season for Arizona State.",
+   "candidate_text": "Arizona State enters the Independence Bowl with a 6-6 record this season to face #22 Washington, which holds an 8-4 record this season. Washington enters as a 9.5-point favorite this season. Reed Harris recorded 1,332 receiving yards this season, while Chris Lawson tallied 1,057 receiving yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1404,
+   "recorded_at": "2026-12-22 11:47:27",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874409",
+   "game_id": "401874409",
+   "sport": "CFB",
+   "job_id": "be66d37c-2521-4c8c-9925-0b844c32acdb",
+   "cycle_id": "8fc63db2-51f4-4ab9-aa72-53be718c32cd",
+   "game_hash": "281de736",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Delaware faces Miami OH at Juan Ramón Loubriel Stadium in the Sanders Grossman Law Puerto Rico Bowl on ESPN. Delaware finished this season 6-6, while Miami OH finished this season 8-4. Nick Minicucci threw 23 touchdowns this season for Delaware, and David McComb threw 7 touchdowns this season for Miami OH.",
+   "candidate_text": "Delaware enters the Sanders Grossman Law Puerto Rico Bowl with a 6-6 record this season to face Miami OH, which holds an 8-4 record this season. Nick Minicucci leads Delaware with 2,795 passing yards this season, while David McComb records 1,121 passing yards for Miami OH this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1438,
+   "recorded_at": "2026-12-22 13:01:52",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874409",
+   "game_id": "401874409",
+   "sport": "CFB",
+   "job_id": "7eb481fe-4916-46cc-8717-2c7b4a56f129",
+   "cycle_id": "10de0316-cc2b-4330-a847-ab99c76c7b1f",
+   "game_hash": "281de736",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Delaware faces Miami OH at Juan Ramón Loubriel Stadium for the Sanders Grossman Law Puerto Rico Bowl on ESPN. Delaware finished this season 6-6, while Miami OH concluded this season 8-4. Nick Minicucci passed for 2,795 yards this season, and David McComb threw for 1,121 yards this season.",
+   "candidate_text": "Delaware enters the Puerto Rico Bowl at Juan Ramón Loubriel Stadium with a 6-6 record this season, while Miami OH holds an 8-4 record this season. Nick Minicucci leads Delaware with 2,795 passing yards this season. Rodney Nelson paces Miami OH with 578 rushing yards this season. ESPN broadcasts the game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1480,
+   "recorded_at": "2026-12-22 15:31:50",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874410",
+   "game_id": "401874410",
+   "sport": "CFB",
+   "job_id": "bf9aeb21-7e51-46c7-985f-24ae0a5a0bec",
+   "cycle_id": "e1a7fd98-0443-407f-97c2-cb99bca8a95c",
+   "game_hash": "-1f06f734",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Georgia Southern enters the Cure Bowl as a 10.5-point favorite against Toledo on ESPN. Toledo finished this season 4-1 on the road, while Georgia Southern posted a 5-2 home record this season. John Alan Richter threw 22 touchdowns this season, matching Max Johnson’s 22 passing touchdowns this season.",
+   "candidate_text": "Georgia Southern enters the StaffDNA Cure Bowl as a 10.5-point favorite against Toledo at the Acrisure Bounce House on ESPN. Toledo holds an 11-2 record this season, while Georgia Southern carries a 9-4 record this season. John Alan Richter leads Toledo with 3,153 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1503,
+   "recorded_at": "2026-12-22 16:47:27",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874410",
+   "game_id": "401874410",
+   "sport": "CFB",
+   "job_id": "6edb6272-e039-4826-bdaa-41dcd3d5dbbb",
+   "cycle_id": "1b81fc27-3ac8-41d8-8f3b-f608291dfdd5",
+   "game_hash": "-1f06f734",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Georgia Southern enters the StaffDNA Cure Bowl as a 10.5-point favorite against Toledo on ESPN. Toledo finished this season 4-1 on the road, while Georgia Southern posted a 5-2 home record this season. John Alan Richter threw 22 touchdowns this season, matching Max Johnson’s 22 touchdown passes this season.",
+   "candidate_text": "Toledo enters the StaffDNA Cure Bowl with an 11-2 record this season, facing Georgia Southern’s 9-4 record this season at the Acrisure Bounce House. ESPN broadcasts this matchup, where DraftKings lists Georgia Southern as a 10.5-point favorite. John Alan Richter leads Toledo with 3,153 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1525,
+   "recorded_at": "2026-12-22 18:02:11",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874410",
+   "game_id": "401874410",
+   "sport": "CFB",
+   "job_id": "021535ce-d4ba-4c53-a0a5-f6118454efc0",
+   "cycle_id": "aa1f8507-cb2c-469d-8c9a-568b5575f5b8",
+   "game_hash": "-1f06f734",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Georgia Southern enters the StaffDNA Cure Bowl as a 10.5-point favorite at the Acrisure Bounce House on ESPN. Toledo finished this season 4-1 on the road, while Georgia Southern posted a 5-2 home record this season. Both teams enter this matchup with identical 7-1 conference records this season.",
+   "candidate_text": "Toledo enters the StaffDNA Cure Bowl with an 11-2 record this season, facing Georgia Southern’s 9-4 record this season. John Alan Richter leads Toledo with 3,153 passing yards this season, while Max Johnson counters with 3,110 passing yards this season. Draft Kings lists Georgia Southern as a 10.5-point favorite tonight on ESPN.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1526,
+   "recorded_at": "2026-12-22 18:02:18",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874411",
+   "game_id": "401874411",
+   "sport": "CFB",
+   "job_id": "7c067849-2216-4713-ad1f-66aacce24740",
+   "cycle_id": "aa1f8507-cb2c-469d-8c9a-568b5575f5b8",
+   "game_hash": "3ad4730d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Arizona State faces No. 22 Washington in the Radiance Technologies Independence Bowl on ESPN. Arizona State finished 6-6 this season, while Washington holds an 8-4 record this season. Washington enters as a 9.5-point favorite with an over/under of 47.5 points this season. Reed Harris recorded 1,332 receiving yards this season.",
+   "candidate_text": "Reed Harris leads Arizona State with 1,332 receiving yards this season, while Chris Lawson records 1,057 receiving yards this season for Washington. Arizona State holds a 6-6 record this season, and Washington carries an 8-4 record this season. ESPN broadcasts this Independence Bowl matchup from Shreveport with Washington favored by 9.5 points.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1547,
+   "recorded_at": "2026-12-22 19:16:26",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874409",
+   "game_id": "401874409",
+   "sport": "CFB",
+   "job_id": "db9e3e79-dc71-439a-b895-aa9eb04b607d",
+   "cycle_id": "c13d8e40-ca6b-45a6-82bd-f57a33fd88ac",
+   "game_hash": "6f10525f",
+   "outcome": "retried-accepted",
+   "first_verdict": "contradicts-itself",
+   "draft_text": "Delaware and Miami OH remain scoreless at Juan Ramón Loubriel Stadium during the first quarter of the Puerto Rico Bowl. Miami OH faces a third-and-17 situation at their own 21-yard line following a false start penalty. Delaware finished this season 6-6, while Miami OH concluded this season 8-4.",
+   "candidate_text": "Miami OH and Delaware remain scoreless at Juan Ramón Loubriel Stadium during the Puerto Rico Bowl. Miami OH enters this matchup with an 8-4 record this season, while Delaware holds a 6-6 record this season. Miami OH faces a 3rd and 17 situation at their own 21-yard line on ESPN.",
+   "first_hits": [
+    "contradicts-itself"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1610,
+   "recorded_at": "2026-12-22 21:31:40",
+   "date": "2026-12-22",
+   "brief_id": "game_live_cfb_401874411",
+   "game_id": "401874411",
+   "sport": "CFB",
+   "job_id": "5328b280-5656-48fe-97fb-f469eb1d76fe",
+   "cycle_id": "22708974-7d45-4872-8a1e-314732aca695",
+   "game_hash": "3ad4730d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Arizona State faces No. 22 Washington in the Radiance Technologies Independence Bowl at Independence Stadium on ESPN. Arizona State finished 6-6 this season, while Washington holds an 8-4 record this season. Sun Devils receiver Reed Harris recorded 1,332 receiving yards this season, matching Huskies receiver Chris Lawson’s 1,057 receiving yards this season.",
+   "candidate_text": "Arizona State enters the Radiance Technologies Independence Bowl with a 6-6 record this season, facing a 22nd-ranked Washington team that holds an 8-4 record this season. ESPN broadcasts the matchup from Independence Stadium. Washington enters as a 9.5-point favorite with a 47.5-point total set for this season's game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 2,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
