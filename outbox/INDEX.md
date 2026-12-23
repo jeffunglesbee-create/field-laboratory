@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0861875` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51384862837 |
+| `a372ce7` | 2026-12-23 | [cc-session-2026-12-23-scochamp-label-lab.md](cc-session-2026-12-23-scochamp-label-lab.md) | fix: name Scottish Championship as left out of the client's backfill list, follow the relay's soccer line |
 | `0ebca4e` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51370177865 |
 | `83d43ff` | 2026-12-23 | [cc-session-2026-12-23-gio-step2b-lab.md](cc-session-2026-12-23-gio-step2b-lab.md) | gio: mirror step 2b (status, situation, goals, cards, team leaders) |
 | `6880140` | 2026-12-23 | [live-checks-by-sport-2026-12-22.json](live-checks-by-sport-2026-12-22.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51366038975 |
