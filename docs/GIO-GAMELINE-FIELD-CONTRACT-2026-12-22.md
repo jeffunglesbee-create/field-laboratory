@@ -1,12 +1,12 @@
 # GIO and gameLine: field contract, migration order, safety-test evidence
 
-Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are built locally; nothing is pushed.
+Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23).
 
 The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should serve the facts the game line holds. ChatGPT's condition: show this before any push.
 
 ## 1. Short version
 
-- **No commit waiting to be pushed changes any output or the data model.** The two relay test commits touch no file under `src/`. The third, step 1, does, so pushing it deploys the Worker.
+- **Steps 0 and 1 change no output and no data model.** Step 1 is deployed (relay `869c44c08`, version `cd475b5e`); all 12 prompts from the first cycle after the upload carry a game line.
 - **The migration keeps byte-identical:** every game line and its leaders record, the live-update hash, `/v2/games`, and every existing `/v2/gio` value except the two in section 4.
 - **The migration adds** new fields to `/v2/gio`.
 - **One thing cannot be done:** write today's line from GIO's existing fields. GIO mostly reads other ESPN feeds, and they disagree (section 2). The line has to come from the same scoreboard facts, which GIO then serves too.
@@ -180,4 +180,4 @@ Both replies the owner forwarded on 2026-12-22 agree with the recommendation on 
 
 - **A. Where two feeds disagree** (leaders, market line, indoor, broadcast, series): serve both, named by feed (recommended: the line stays identical), or choose a winner now (changes the line's text).
 - **B. Leaders cap:** keep every category the summary sends (recommended), or three per team.
-- **C. Push:** relay 5 commits, in this order: two tests only (no deploy); step 1 `c24898f47`, which changes `src/` and deploys; then the red-zone test and the gate record on top of it. Lab 3 commits (documents).
+- **C. Push:** done on the owner's yes, 2026-12-23: relay `869c44c08`, lab `7cf6375a`.

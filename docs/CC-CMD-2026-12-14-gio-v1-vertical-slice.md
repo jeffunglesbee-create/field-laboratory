@@ -87,7 +87,7 @@ Owner, 2026-12-16: "We need injuries and suspensions per side. We need suspensio
 
 **Phase 4b item 6 re-read, 2026-12-21: the relay's `identity.bsd: lookup_failed` did not recur (read-only; record `outbox/cc-session-2026-12-21-gio-bsd-identity-reread-lab.md`).** 70 of 70 reads of 14 final games (`epl`, `laliga`, `seriea`, 2026-12-20; 5 reads each) answered `archive_stored`, 0 `lookup_failed`, 0 non-200. Coverage: 14 of the 17 final games listed, 3 of the 14 BSD-covered keys; the `mls` and `ucl` games of the 2026-12-16 failures were not in these slates. The cause stays unfound and the relay is unchanged; this is "not reproduced", not "fixed".
 
-## 8. Follow-up 2026-12-22: `gameLine` worded from GIO (FILED 2026-12-22; task 0 built locally, push held; tasks 1 to 5 not built)
+## 8. Follow-up 2026-12-22: `gameLine` worded from GIO (FILED 2026-12-22; task 0 pushed 2026-12-23; tasks 1 to 5 as ordered in section 9)
 
 **Owner, 2026-12-22, in order:** "The above handoff is to move towards standardization, consolidation and optimization via the GIO project" / "That is, it supercedes previous individual elements" / "gameline and GIO need to work together in some fashion" / "Yes, write the plan into the GIO CC-CMD". The handoff is the relay branch `review/gio-journalism-align`.
 
@@ -135,6 +135,6 @@ node field-laboratory/scripts/check-gio-parity.mjs --relay-src field-relay-nba
 
 **Records:** `outbox/cc-session-2026-12-22-gio-gameline-plan.md`. Each push needs the owner's yes.
 
-## 9. Follow-up 2026-12-22: field contract and order (FILED 2026-12-22; proposal; step 1 of the contract built locally 2026-12-23, not pushed)
+## 9. Follow-up 2026-12-22: field contract and order (FILED 2026-12-22; proposal; step 1 of the contract pushed and live 2026-12-23)
 
 The owner forwarded two replies, both saying `/v2/gio` should serve the facts the line holds; that answers open question 1 of section 8. The field contract, the measured differences between the line and the live GIO, the revised order (the line moves first, then GIO serves the same facts) and the test evidence are in `docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`. Two decisions are open there (A: facts two feeds disagree on; B: the six-leader cap). Nothing is pushed until the owner has read it.
