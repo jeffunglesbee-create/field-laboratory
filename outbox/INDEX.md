@@ -12,9 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `a6ae23c` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51412475197 |
 | `894910a` | 2026-12-23 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-23 [skip ci] |
 | `894910a` | 2026-12-23 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-23 [skip ci] |
 | `894910a` | 2026-12-23 | [sport-vocabulary-2026-12-23T18-54-18-307Z.json](sport-vocabulary-2026-12-23T18-54-18-307Z.json) | drift-sentinel: ok on 2026-12-23 [skip ci] |
+| `5b104c4` | 2026-12-23 | [cc-session-2026-12-23-gio-step3-lab.md](cc-session-2026-12-23-gio-step3-lab.md) | feat: the lab mirrors /v2/gio period scores for NFL and college football |
 | `603b1c9` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `0861875` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51384862837 |
 | `a372ce7` | 2026-12-23 | [cc-session-2026-12-23-scochamp-label-lab.md](cc-session-2026-12-23-scochamp-label-lab.md) | fix: name Scottish Championship as left out of the client's backfill list, follow the relay's soccer line |
