@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0ebca4e` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51370177865 |
+| `83d43ff` | 2026-12-23 | [cc-session-2026-12-23-gio-step2b-lab.md](cc-session-2026-12-23-gio-step2b-lab.md) | gio: mirror step 2b (status, situation, goals, cards, team leaders) |
+| `6880140` | 2026-12-23 | [live-checks-by-sport-2026-12-22.json](live-checks-by-sport-2026-12-22.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51366038975 |
+| `03a93db` | 2026-12-23 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-23T14:20 [skip ci] |
+| `b9f8023` | 2026-12-23 | [cc-session-2026-12-23-preview-date-lab.md](cc-session-2026-12-23-preview-date-lab.md) | docs: record that the two preview writers now date by the game's Eastern day |
 | `1c724a9` | 2026-12-23 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-23 [skip ci] |
 | `1c724a9` | 2026-12-23 | [sport-vocabulary-2026-12-23T07-29-48-972Z.json](sport-vocabulary-2026-12-23T07-29-48-972Z.json) | drift-sentinel: ok on 2026-12-23 [skip ci] |
 | `32761b3` | 2026-12-23 | [cc-session-2026-12-23-gio-step2a-lab.md](cc-session-2026-12-23-gio-step2a-lab.md) | docs: GIO step 2a is pushed, deployed and read live |

@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `954fc2b` — but that is not `main` HEAD
+**FAILURE** on `20c8dd7` at "The client's drama-backfill list is the relay's labels, each soccer label on it or left out by name (client main against relay main)" — nothing was skipped behind it — [run 51370177865](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51370177865)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **green** on `997e2fe`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `0ebca4e` — failing step unknown: the run's steps could not be read — [run 51372836899](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51372836899)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `65eb6d2` — newest deployable `38d76ca` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `65eb6d2` — behind newest deployable `83d43ff` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
