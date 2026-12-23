@@ -123,10 +123,10 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 |---|---|---|
 | 0 (built) | pin the line | section 6 |
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
-| 2a (built, local) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
-| 2b (pushed) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
+| 2a (deployed) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
+| 2b (deployed; soccer read live, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
 | 2c (scoped) | team on each goal and red card; shootout kicks out of goals | section 6g; not built |
-| 3 (built, local) | period scores for NFL and CFB | the deployed route serves them for one game of each (section 6e: not yet) |
+| 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
 | 6 (scoped, held) | team statistics | section 6f; nothing is built until the owner lifts the hold |
@@ -194,13 +194,22 @@ Both golden files pass unchanged. The line builder reads the event only through 
 | laboratory parity | 227 of 227 cases |
 | both `CONTRACTS.md` | same text, pushed |
 | the ESPN-off verifier passes | self-test and 194 of 194 mutations pass; on the route run locally, the ESPN-off reads carry none of the new fields. Its deployed run is not yet dispatched |
-| one live read per sport shape | pending the deploy; soccer first (Arbroath v Inverness, 19:30 UTC) |
+| one live read per sport shape | soccer done on the deployed route (below); the other sport shapes are not read live |
+
+Live soccer reads, deployed route against ESPN, 2026-12-23 (`scochamp`; all after relay deploy run 51412434805):
+
+| read (UTC) | match and minute | result |
+|---|---|---|
+| 19:34 | Arbroath v Inverness, 4' | in play, 0-0; 8 of 8 compared blocks equal; `situation` reads unavailable because ESPN sends none |
+| 19:45 | the same, 15' | 0-0, no goal or card on either side; leaders, records, odds and venue served |
+| 20:57 | Ayr United v Greenock Morton, 55' | red card G. Gillespie 20', the same player and minute; score and clock the same |
+| 21:11 | Arbroath v Inverness, 85' | Inverness goal, L. Stewart 84', `penalty` true, the same; score 0-1 and clock the same. The Inverness shot leader still read C. Macleod 1; 13 seconds later it read L. Stewart 2, as ESPN did |
 
 - A goal or a red card carries no team side: the field table did not ask for one.
 - ESPN's soccer pre-game leaders repeat a category ("goals" and "goalsLeaders"); served as sent.
 - College football events carry no `details` list, so goals and red cards read `unavailable` there.
 
-## 6e. Step 3 evidence (2026-12-23, local; relay and laboratory)
+## 6e. Step 3 evidence (2026-12-23; relay and laboratory)
 
 Period scores for NFL and CFB come from the scoreboard event the route already reads, when neither the slate nor the NHL gave a list. Before the change the deployed route served `null` for NFL `espn:401873133` and CFB `espn:401874297` (read about 17:50Z).
 
@@ -210,8 +219,8 @@ Period scores for NFL and CFB come from the scoreboard event the route already r
 | quarters add up to the final score | 954 of 954 finished football sides |
 | a broken field turns the check red | relay 201 of 201 mutations, laboratory parity 137 of 137 |
 | laboratory parity | 238 of 238 cases |
-| both `CONTRACTS.md` | same text, local |
-| the deployed route serves one game of each | not yet: nothing is pushed |
+| both `CONTRACTS.md` | same text, pushed |
+| the deployed route serves one game of each | met, 19:34 UTC (deploy run 51412434805): NFL `espn:401873133` and CFB `espn:401874297`, both equal to ESPN, linescores source `espn_scoreboard` |
 
 ## 6f. Team statistics: scoped, held
 
