@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `1c724a9` | 2026-12-23 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-23 [skip ci] |
+| `1c724a9` | 2026-12-23 | [sport-vocabulary-2026-12-23T07-29-48-972Z.json](sport-vocabulary-2026-12-23T07-29-48-972Z.json) | drift-sentinel: ok on 2026-12-23 [skip ci] |
+| `32761b3` | 2026-12-23 | [cc-session-2026-12-23-gio-step2a-lab.md](cc-session-2026-12-23-gio-step2a-lab.md) | docs: GIO step 2a is pushed, deployed and read live |
+| `9b56b55` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `65eb6d2` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51235437761 |
 | `35b85ef` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `38d76ca` | 2026-12-23 | [cc-session-2026-12-23-gio-step2a-lab.md](cc-session-2026-12-23-gio-step2a-lab.md) | gio: mirror the scoreboard facts /v2/gio will serve (step 2a, laboratory half) |
