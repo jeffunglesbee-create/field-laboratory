@@ -1,6 +1,6 @@
 # GIO and gameLine: field contract, migration order, safety-test evidence
 
-Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23). Step 2a is built and committed locally, not pushed (section 6c).
+Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23). Step 2a is pushed, deployed and read live (2026-12-23, section 6c).
 
 The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should serve the facts the game line holds. ChatGPT's condition: show this before any push.
 
@@ -176,8 +176,8 @@ Both golden files pass unchanged. The line builder reads the event only through 
 | what GIO serves equals what the line used | 10,524 saved team events: 0 differences against an independent reader and the line's text; earlier fields unchanged |
 | a broken field turns the check red | relay 175 of 175 mutations, laboratory parity 112 of 112, laboratory GIO table entries 205 of 205 |
 | laboratory parity | 223 of 223 cases |
-| both `CONTRACTS.md` | same text in both, not pushed |
-| the ESPN-off verifier passes | its self-test and 174 of 174 mutations pass; on the route run locally, 16 ordinary and 16 ESPN-off reads over seven leagues pass its two new rules. **The deployed run is open**: it needs the push |
+| both `CONTRACTS.md` | same text in both, pushed 2026-12-23 |
+| the ESPN-off verifier passes | its self-test and 174 of 174 mutations pass; on the route run locally, 16 ordinary and 16 ESPN-off reads over seven leagues pass its two new rules. Deployed run 51241662509 after deploy 51235407209: 47 of 47 checks pass |
 
 - The verifier's same-game check compared competitors whole, so it would have failed on the first ESPN-off read after deploy. It now compares them without the four scoreboard fields.
 - `context.round` is null on every saved event: ESPN's competition `type` carries only an id and an abbreviation.

@@ -18,3 +18,7 @@ Contract: `docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`, step 2a (evidence in
 ## Order of the push
 
 The parity workflow checks out the relay's `main`, so the relay goes first. Pushing the laboratory before it would compare this file with the old relay.
+
+## After the push (2026-12-23)
+
+Pushed in the order below. Relay deploy run 51235407209 succeeded at 03:52 UTC. A direct read of the deployed `/v2/gio` showed the new fields on an NBA game in play, an NFL final, a college football game in play and a Premier League final. The relay's `v2-gio-soccer-live-verify.yml`, run 51241662509: 47 of 47 checks passed (6 covered slates, 3 GIOs of final games, 1 control GIO, 1 switched read). Not read live: a soccer game in play (no covered league plays one until 2026-12-26).
