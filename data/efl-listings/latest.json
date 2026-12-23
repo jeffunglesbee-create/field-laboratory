@@ -1,9 +1,9 @@
 {
- "capturedAt": "2026-12-22T16:17:02.434Z",
+ "capturedAt": "2026-12-23T16:04:19.812Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 64,
+   "declaredTotal": 79,
    "events": [
     {
      "title": "Bolton Wanderers vs. Burnley",
@@ -30,13 +30,6 @@
      "title": "Blackburn Rovers vs. Birmingham City",
      "home": "Blackburn Rovers",
      "away": "Birmingham City",
-     "streamStart": "2026-12-26T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Stoke City vs. Wrexham",
-     "home": "Stoke City",
-     "away": "Wrexham",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
@@ -76,10 +69,31 @@
      "upcoming": true
     },
     {
+     "title": "Stoke City vs. Wrexham",
+     "home": "Stoke City",
+     "away": "Wrexham",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
      "title": "Wrexham vs. Blackburn Rovers",
      "home": "Wrexham",
      "away": "Blackburn Rovers",
-     "streamStart": "2026-12-29T17:20:00.000Z",
+     "streamStart": "2026-12-29T16:30:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Swansea City vs. Queens Park Rangers",
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
+     "streamStart": "2026-12-29T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Burnley vs. Lincoln City",
+     "home": "Burnley",
+     "away": "Lincoln City",
+     "streamStart": "2026-12-29T19:05:00.000Z",
      "upcoming": true
     },
     {
@@ -93,20 +107,6 @@
      "title": "Watford vs. Wolves",
      "home": "Watford",
      "away": "Wolves",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Burnley vs. Lincoln City",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Swansea City vs. Queens Park Rangers",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
      "streamStart": "2026-12-29T19:05:00.000Z",
      "upcoming": true
     },
@@ -144,7 +144,9 @@
      "home": "Sheffield United",
      "away": "Middlesbrough",
      "services": [
-      "Paramount+"
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -167,17 +169,6 @@
      "day": 26,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Wolverhampton Wanderers",
-     "away": "Swansea City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "Blackburn Rovers",
      "away": "Birmingham City",
      "services": [
@@ -191,6 +182,30 @@
      "timeEt": "10:00 AM",
      "home": "Stoke City",
      "away": "Wrexham AFC",
+     "services": [
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 26,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Swansea City",
      "services": [
       "Paramount+"
      ]
@@ -212,33 +227,11 @@
     },
     {
      "month": "December",
-     "day": 26,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Charlton Athletic",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
      "day": 29,
      "year": 2026,
      "timeEt": "01:00 PM",
      "home": "Wrexham AFC",
      "away": "Blackburn Rovers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -259,8 +252,8 @@
      "day": 29,
      "year": 2026,
      "timeEt": "02:45 PM",
-     "home": "Burnley",
-     "away": "Lincoln City",
+     "home": "Watford",
+     "away": "Wolverhampton Wanderers",
      "services": [
       "Paramount+"
      ]
@@ -272,6 +265,17 @@
      "timeEt": "02:45 PM",
      "home": "Swansea City",
      "away": "Queens Park Rangers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "December",
+     "day": 29,
+     "year": 2026,
+     "timeEt": "02:45 PM",
+     "home": "Burnley",
+     "away": "Lincoln City",
      "services": [
       "Paramount+"
      ]
@@ -314,17 +318,6 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Birmingham City",
-     "away": "Portsmouth",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 1,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "West Bromwich Albion",
      "away": "Stoke City",
      "services": [
@@ -347,6 +340,17 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Middlesbrough",
+     "away": "Preston North End",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Bristol City",
      "away": "West Ham United",
      "services": [
@@ -358,8 +362,8 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Middlesbrough",
-     "away": "Preston North End",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
      "services": [
       "Paramount+"
      ]
@@ -391,17 +395,6 @@
      "day": 16,
      "year": 2026,
      "timeEt": "07:30 AM",
-     "home": "Queens Park Rangers",
-     "away": "Birmingham City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "07:30 AM",
      "home": "Wolverhampton Wanderers",
      "away": "Burnley",
      "services": [
@@ -412,9 +405,9 @@
      "month": "January",
      "day": 16,
      "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Lincoln City",
-     "away": "Millwall",
+     "timeEt": "07:30 AM",
+     "home": "Queens Park Rangers",
+     "away": "Birmingham City",
      "services": [
       "Paramount+"
      ]
@@ -446,6 +439,17 @@
      "day": 16,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Sheffield United",
+     "away": "Bristol City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Bolton Wanderers",
      "away": "Southampton",
      "services": [
@@ -457,8 +461,8 @@
      "day": 16,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Sheffield United",
-     "away": "Bristol City",
+     "home": "Lincoln City",
+     "away": "Millwall",
      "services": [
       "Paramount+"
      ]
@@ -506,7 +510,12 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "Al Ahli vs Al Nassr Live Updates: Kickoff time and where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
+      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
+      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
+      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
+      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
      ]
     }
    ]
@@ -588,7 +597,12 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "Al Ahli vs Al Nassr Live Updates: Kickoff time and where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
+      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
+      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
+      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
+      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
      ]
     }
    ]
@@ -674,7 +688,12 @@
       "Home of the Premier League",
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
-      "TRENDING NEWS"
+      "TRENDING NEWS",
+      "Al Ahli vs Al Nassr Live Updates: Game on! (0-0) Where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
+      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
+      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
+      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
+      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
      ]
     }
    ]
@@ -856,204 +875,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-22T15:00:00Z",
-     "stop": "2026-12-22T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T17:00:00Z",
-     "stop": "2026-12-22T17:30:00Z",
-     "title": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T17:30:00Z",
-     "stop": "2026-12-22T18:00:00Z",
-     "title": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T18:00:00Z",
-     "stop": "2026-12-22T20:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T20:00:00Z",
-     "stop": "2026-12-22T21:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T21:00:00Z",
-     "stop": "2026-12-22T22:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T22:00:00Z",
-     "stop": "2026-12-22T23:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-22T23:00:00Z",
-     "stop": "2026-12-23T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T00:00:00Z",
-     "stop": "2026-12-23T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T01:00:00Z",
-     "stop": "2026-12-23T02:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T02:00:00Z",
-     "stop": "2026-12-23T03:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T03:00:00Z",
-     "stop": "2026-12-23T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T04:00:00Z",
-     "stop": "2026-12-23T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T05:00:00Z",
-     "stop": "2026-12-23T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T06:00:00Z",
-     "stop": "2026-12-23T07:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T07:00:00Z",
-     "stop": "2026-12-23T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T08:00:00Z",
-     "stop": "2026-12-23T09:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T09:00:00Z",
-     "stop": "2026-12-23T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T10:00:00Z",
-     "stop": "2026-12-23T11:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T11:00:00Z",
-     "stop": "2026-12-23T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T12:00:00Z",
-     "stop": "2026-12-23T13:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T13:00:00Z",
-     "stop": "2026-12-23T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-23T15:00:00Z",
      "stop": "2026-12-23T17:00:00Z",
@@ -1557,6 +1378,303 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-25T15:00:00Z",
+     "stop": "2026-12-25T16:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T16:00:00Z",
+     "stop": "2026-12-25T17:00:00Z",
+     "title": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T17:00:00Z",
+     "stop": "2026-12-25T18:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T18:00:00Z",
+     "stop": "2026-12-25T19:00:00Z",
+     "title": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T19:00:00Z",
+     "stop": "2026-12-25T20:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T20:00:00Z",
+     "stop": "2026-12-25T21:00:00Z",
+     "title": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T21:00:00Z",
+     "stop": "2026-12-25T21:42:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T21:42:00Z",
+     "stop": "2026-12-25T22:22:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T22:22:00Z",
+     "stop": "2026-12-25T23:00:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T23:00:00Z",
+     "stop": "2026-12-26T00:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T00:00:00Z",
+     "stop": "2026-12-26T00:42:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T00:42:00Z",
+     "stop": "2026-12-26T01:22:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T01:22:00Z",
+     "stop": "2026-12-26T02:00:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T02:00:00Z",
+     "stop": "2026-12-26T03:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T03:00:00Z",
+     "stop": "2026-12-26T03:42:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T03:42:00Z",
+     "stop": "2026-12-26T04:22:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T04:22:00Z",
+     "stop": "2026-12-26T05:00:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T05:00:00Z",
+     "stop": "2026-12-26T06:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T06:00:00Z",
+     "stop": "2026-12-26T06:42:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T06:42:00Z",
+     "stop": "2026-12-26T07:22:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T07:22:00Z",
+     "stop": "2026-12-26T08:00:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T08:00:00Z",
+     "stop": "2026-12-26T09:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T09:00:00Z",
+     "stop": "2026-12-26T09:42:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T09:42:00Z",
+     "stop": "2026-12-26T10:22:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T10:22:00Z",
+     "stop": "2026-12-26T11:00:00Z",
+     "title": "Coast to Coast",
+     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T11:00:00Z",
+     "stop": "2026-12-26T11:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T11:15:00Z",
+     "stop": "2026-12-26T11:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T11:30:00Z",
+     "stop": "2026-12-26T11:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T11:45:00Z",
+     "stop": "2026-12-26T12:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T12:00:00Z",
+     "stop": "2026-12-26T12:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T12:15:00Z",
+     "stop": "2026-12-26T12:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T12:30:00Z",
+     "stop": "2026-12-26T14:30:00Z",
+     "title": "Sky Bet Championship: Sheffield United vs Middlesbrough",
+     "desc": "From Bramall Lane in Sheffield, England, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Sheffield United",
+     "away": "Middlesbrough"
+    },
+    {
+     "start": "2026-12-26T14:30:00Z",
+     "stop": "2026-12-26T15:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1564,8 +1682,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-22T15:00:00.000Z",
-     "stop": "2026-12-22T17:00:00.000Z",
+     "start": "2026-12-23T15:00:00.000Z",
+     "stop": "2026-12-23T17:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1574,8 +1692,8 @@
      "away": null
     },
     {
-     "start": "2026-12-22T17:00:00.000Z",
-     "stop": "2026-12-22T17:30:00.000Z",
+     "start": "2026-12-23T17:00:00.000Z",
+     "stop": "2026-12-23T17:30:00.000Z",
      "title": "Golazo Network Update",
      "episode": "Golazo Network Update",
      "desc": "Catch up on all the latest soccer news.",
@@ -1584,8 +1702,8 @@
      "away": null
     },
     {
-     "start": "2026-12-22T17:30:00.000Z",
-     "stop": "2026-12-22T18:00:00.000Z",
+     "start": "2026-12-23T17:30:00.000Z",
+     "stop": "2026-12-23T18:00:00.000Z",
      "title": "Golazo Network Update",
      "episode": "Golazo Network Update",
      "desc": "Catch up on all the latest soccer news.",
@@ -1594,8 +1712,8 @@
      "away": null
     },
     {
-     "start": "2026-12-22T18:00:00.000Z",
-     "stop": "2026-12-22T20:00:00.000Z",
+     "start": "2026-12-23T18:00:00.000Z",
+     "stop": "2026-12-23T20:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1604,28 +1722,78 @@
      "away": null
     },
     {
-     "start": "2026-12-22T20:00:00.000Z",
-     "stop": "2026-12-22T21:00:00.000Z",
+     "start": "2026-12-23T20:00:00.000Z",
+     "stop": "2026-12-23T21:00:00.000Z",
      "title": "90 in 60",
-     "episode": "EFL Carabao Cup -- Man. City vs. Brighton",
+     "episode": "UEFA Champions League -- Barcelona vs. Man. City",
+     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
+     "competition": "90 in 60",
+     "home": "UEFA Champions League -- Barcelona",
+     "away": "Man. City"
+    },
+    {
+     "start": "2026-12-23T21:00:00.000Z",
+     "stop": "2026-12-23T22:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
      "desc": "Best of the football match in 60 minutes.",
      "competition": "90 in 60",
-     "home": "EFL Carabao Cup -- Man. City",
-     "away": "Brighton"
+     "home": "UEFA Champions League: Arsenal",
+     "away": "Real Madrid"
     },
     {
-     "start": "2026-12-22T21:00:00.000Z",
-     "stop": "2026-12-22T22:00:00.000Z",
+     "start": "2026-12-23T22:00:00.000Z",
+     "stop": "2026-12-23T23:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-23T23:00:00.000Z",
+     "stop": "2026-12-24T00:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-24T00:00:00.000Z",
+     "stop": "2026-12-24T01:00:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-24T01:00:00.000Z",
+     "stop": "2026-12-24T02:00:00.000Z",
      "title": "90 in 60",
-     "episode": "EFL Carabao Cup - Liverpool vs. AFC Bournemouth",
+     "episode": "UEFA Champions League -- Barcelona vs. Man. City",
+     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
+     "competition": "90 in 60",
+     "home": "UEFA Champions League -- Barcelona",
+     "away": "Man. City"
+    },
+    {
+     "start": "2026-12-24T02:00:00.000Z",
+     "stop": "2026-12-24T03:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
      "desc": "Best of the football match in 60 minutes.",
      "competition": "90 in 60",
-     "home": "EFL Carabao Cup - Liverpool",
-     "away": "AFC Bournemouth"
+     "home": "UEFA Champions League: Arsenal",
+     "away": "Real Madrid"
     },
     {
-     "start": "2026-12-22T22:00:00.000Z",
-     "stop": "2026-12-22T23:00:00.000Z",
+     "start": "2026-12-24T03:00:00.000Z",
+     "stop": "2026-12-24T04:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1634,8 +1802,8 @@
      "away": null
     },
     {
-     "start": "2026-12-22T23:00:00.000Z",
-     "stop": "2026-12-23T00:00:00.000Z",
+     "start": "2026-12-24T04:00:00.000Z",
+     "stop": "2026-12-24T05:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1644,58 +1812,8 @@
      "away": null
     },
     {
-     "start": "2026-12-23T00:00:00.000Z",
-     "stop": "2026-12-23T01:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T01:00:00.000Z",
-     "stop": "2026-12-23T02:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "EFL Carabao Cup -- Man. City vs. Brighton",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "EFL Carabao Cup -- Man. City",
-     "away": "Brighton"
-    },
-    {
-     "start": "2026-12-23T02:00:00.000Z",
-     "stop": "2026-12-23T03:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "EFL Carabao Cup - Liverpool vs. AFC Bournemouth",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "EFL Carabao Cup - Liverpool",
-     "away": "AFC Bournemouth"
-    },
-    {
-     "start": "2026-12-23T03:00:00.000Z",
-     "stop": "2026-12-23T04:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T04:00:00.000Z",
-     "stop": "2026-12-23T05:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T05:00:00.000Z",
-     "stop": "2026-12-23T06:00:00.000Z",
+     "start": "2026-12-24T05:00:00.000Z",
+     "stop": "2026-12-24T06:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
