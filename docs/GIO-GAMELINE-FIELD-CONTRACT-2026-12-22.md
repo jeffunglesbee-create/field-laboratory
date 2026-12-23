@@ -1,6 +1,6 @@
 # GIO and gameLine: field contract, migration order, safety-test evidence
 
-Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23).
+Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23). Step 2a is built and committed locally, not pushed (section 6c).
 
 The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should serve the facts the game line holds. ChatGPT's condition: show this before any push.
 
@@ -39,6 +39,8 @@ Found on the way, not fixed: ESPN puts NFL leaders on the game, not on the team 
 Every field is defined by the relay (`src/gio-v1.js`), mirrored in the lab, and described in both `CONTRACTS.md` copies. An absent value is null, never 0, "" or false.
 
 ### 3a. Facts in the line
+
+Step 2a built the short name, rank, records, round, note and probable starter rows (section 6c). The other "missing" or "another feed's" rows are step 2b or 3.
 
 | fact | scoreboard path | GIO today | proposed GIO field |
 |---|---|---|---|
@@ -91,7 +93,7 @@ In the saved events, probable starters appear for NHL (goalies) and MLB (pitcher
 
 - **Stale** is not added. GIO is assembled on each request and not stored, so there is no old record that could be stale.
 - New states go in `provenance.groups` only. field-tonight's decoder rejects an unknown word in `provenance.sources` and would drop the whole record.
-- New groups: `team`, `status`, `situation`, `scoring`, `probables`, `scoreboard`, each `{state, source, fetchedAt}`.
+- New groups: `team`, `status`, `situation`, `scoring`, `probables`, `scoreboard`, each `{state, source, fetchedAt}`. Step 2a serves `team`, `probables` and `scoreboard` as `{state, source}`: `fetchedAt` waits for the probe below.
 - **Time is per source, not per fact.** ESPN sends no observation time for a fact (752 of 5,261 saved events sampled: only video highlights carry one). Every fact in a group comes from one response. Whether the relay can learn a cached response's real fetch time is unverified; it gets a probe before it is built.
 - **One source never erases another:** the existing rule (first present value wins; an empty list counts as absent) stays, and each new two-source field gets a check row.
 
@@ -121,7 +123,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 |---|---|---|
 | 0 (built) | pin the line | section 6 |
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
-| 2a | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
+| 2a (built, local) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
 | 2b | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
 | 3 | period scores for NFL and CFB | the deployed route serves them for one game of each |
 | 4 | leaders cap | every category in the summary is served |
@@ -166,6 +168,20 @@ Both golden files pass unchanged. The line builder reads the event only through 
 **Red zone, closed 2026-12-23** (relay commit `b7ac7a825`): a live college football event (Toledo at Georgia Southern, 3rd and 4 at the 20) is now a golden case, its line written by the old code. 33 events cover 70 of 73 variants and 43 of 43 breaks are caught. The three left (in-progress baseball, outs and count, runners) need an MLB game.
 
 **Gate run, 2026-12-23:** every script step of the relay's deploy and guard workflows was run on step 1 (445 commands). No failure was caused by the change: 439 passed first time; 4 need secrets this container lacks and fail the same way on `origin/main`; one long harness was rerun in parts (433 of 433 breaks caught); one check failed only because it read that harness's leftover copies. 13 shell lines in the workflows were not run. 141 tree-reading gates were run again on the newest code commit: 0 failed.
+
+## 6c. Step 2a evidence (2026-12-23, local; relay and laboratory)
+
+| done condition | result |
+|---|---|
+| what GIO serves equals what the line used | 10,524 saved team events: 0 differences against an independent reader and the line's text; earlier fields unchanged |
+| a broken field turns the check red | relay 175 of 175 mutations, laboratory parity 112 of 112, laboratory GIO table entries 205 of 205 |
+| laboratory parity | 223 of 223 cases |
+| both `CONTRACTS.md` | same text in both, not pushed |
+| the ESPN-off verifier passes | its self-test and 174 of 174 mutations pass; on the route run locally, 16 ordinary and 16 ESPN-off reads over seven leagues pass its two new rules. **The deployed run is open**: it needs the push |
+
+- The verifier's same-game check compared competitors whole, so it would have failed on the first ESPN-off read after deploy. It now compares them without the four scoreboard fields.
+- `context.round` is null on every saved event: ESPN's competition `type` carries only an id and an abbreviation.
+- Not measured: whether the extra scoreboard read hits the cache the slate filled.
 
 ## 7. Where the replies and the measurements differ
 

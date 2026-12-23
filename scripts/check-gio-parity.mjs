@@ -68,7 +68,7 @@ export function labInputOf(inp, assembledAt = AT) {
     slateOk, contextOk: inp.contextOk ?? true, summaryOk: inp.summaryOk ?? summaryResp !== null, assembledAt,
     nativeNhl: inp.nativeNhl ?? null, identity: inp.identity ?? null,
     summaryAttempted: inp.summaryAttempted ?? summaryResp !== null, briefAttempted: inp.briefAttempted ?? (inp.contextRow ?? null) !== null,
-    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null, roof: inp.roof ?? null,
+    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null, roof: inp.roof ?? null, board: inp.board ?? null,
   }
 }
 
@@ -94,7 +94,8 @@ export function compareCases(cases, relayAssemble, labAssemble, { validate = tru
 
 // What the cases MUST have exercised in the relay's own output, or the agreement is measured over less than the contract has. A floor is a value seen at a path; the run fails when
 // one is not seen. These are the contract's enumerations (relay CONTRACTS.md, the GIO section): every group state, every identity status the relay's twin rule and route can emit.
-const GROUPS = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief']
+const GROUPS = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief', 'scoreboard', 'team', 'probables']
+const sidesOfGio = o => [o.competitors?.away, o.competitors?.home]
 export const FLOORS = [
   ...['ok', 'unavailable', 'not_applicable', 'not_attempted'].map(s => ({ what: `a group in state ${s}`, seen: o => GROUPS.some(g => o.provenance?.groups?.[g]?.state === s) })),
   ...['slate', 'archive_twin', 'none', 'ambiguous', 'start_mismatch', 'lookup_failed', 'not_attempted'].map(v => ({ what: `identity.espn ${v}`, seen: o => o.identity?.espn === v })),
@@ -140,6 +141,18 @@ export const FLOORS = [
   { what: 'venue.indoor null for a hockey venue whose roof was never asked (no sources.scoreboard)', seen: o => o.sport === 'nhl' && o.venue?.indoor === null && o.provenance?.sources?.summary === 'ok' && !('scoreboard' in o.provenance.sources) },
   { what: 'venue.indoor null for a soccer venue (no family) whose summary carries a grass flag', seen: o => o.sport === 'epl' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
   { what: 'venue.indoor null for a football venue whose summary carries a grass flag', seen: o => o.sport === 'cfb' && o.venue?.indoor === null && o.provenance?.groups?.venue?.source === 'espn_summary' },
+  // the scoreboard facts (step 2a, 2026-12-23)
+  { what: 'a competitor with a rank', seen: o => sidesOfGio(o).some(c => c?.rank > 0) },
+  { what: 'a competitor with a conference record', seen: o => sidesOfGio(o).some(c => c?.records?.conference) },
+  { what: 'a probable with its figures', seen: o => sidesOfGio(o).some(c => c?.probable?.wins && c.probable.era) },
+  { what: 'a probable on one side only', seen: o => sidesOfGio(o).filter(c => c?.probable).length === 1 },
+  { what: 'a probable with no figures', seen: o => sidesOfGio(o).some(c => c?.probable && c.probable.wins === null) },
+  { what: 'a side with records and no short name', seen: o => sidesOfGio(o).some(c => c?.records && c.shortName === null) },
+  { what: 'a round', seen: o => Boolean(o.context?.round) },
+  { what: 'a note', seen: o => Boolean(o.context?.note) },
+  { what: 'the scoreboard read and carrying no team fact', seen: o => o.provenance?.groups?.scoreboard?.state === 'ok' && o.provenance.groups.team.state === 'unavailable' },
+  { what: 'the scoreboard asked and not read', seen: o => o.provenance?.groups?.scoreboard?.state === 'unavailable' },
+  { what: 'the scoreboard not asked', seen: o => o.provenance?.groups?.scoreboard?.state === 'not_attempted' },
 ]
 export function unmetFloors(outputs, floors = FLOORS) { return floors.filter(f => !outputs.some(x => f.seen(x.relay))).map(f => f.what) }
 
@@ -155,9 +168,10 @@ export async function loadRelay(dir) {
   const [v1, ident, nhl, bsd] = await Promise.all([imp('gio-v1.js'), imp('gio-identity.js'), imp('gio-nhl.js'), imp('gio-bsd.js')])
   const fx = n => JSON.parse(readFileSync(join(root, 'outbox', n), 'utf8'))
   return {
-    root, assemble: v1.assembleGioV1, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES: v1.INDOOR_ROOF_FAMILIES,
+    root, assemble: v1.assembleGioV1, boardOfRead: v1.boardOfRead, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES: v1.INDOOR_ROOF_FAMILIES,
     fixtures: {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
+      gameLine: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'game-line-variants-golden.json'), 'utf8')).cases,
       bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
     },
   }
@@ -344,6 +358,37 @@ export function buildCases(relay) {
   add('nba', 'a not-started game of the slate alone: no period scores can exist', { slateGame: { id: 'espn:1', espnEventId: '1', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game as the relay\'s slate serves it: period scores are empty lists (read live 2026-12-16, an NBA and a CBB pre game)', { slateGame: { id: 'espn:2', espnEventId: '2', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' }, linescores: { away: [], home: [] } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a game of the slate with no ESPN id and no archive: nothing asked', { slateGame: { id: 'g9', sport: 'nba', state: 'final', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: false, briefAttempted: false })
+  // THE SCOREBOARD FACTS (step 2a, 2026-12-23): the relay's saved real events, read by the relay's OWN reader (`boardOfRead`, which calls its scoreboardFacts) and handed to both
+  // assemblers as `board`; then variants built from a real event for what the saved ones do not carry.
+  const boardCase = (name, id, board) => add('board', name, {
+    slateGame: { id: `espn:${id}`, espnEventId: String(id), sport: 'cfb', state: 'pre', away: { name: 'Away' }, home: { name: 'Home' } },
+    contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, board,
+  })
+  const readOf = event => relay.boardOfRead({ asked: true, ok: true, event, reason: null })
+  const teamEvents = F.gameLine.filter(c => (c.event.competitions?.[0]?.competitors || []).filter(t => t.team).length === 2)
+  assert.ok(teamEvents.length >= 30, `the relay's saved game-line events hold ${teamEvents.length} team events, fewer than 30`)
+  teamEvents.forEach((c, i) => boardCase(`saved event ${i} (${c.label}), as the relay reads it`, c.event.id, readOf(c.event)))
+  const withStarter = teamEvents.find(c => c.event.competitions[0].competitors.some(t => t.probables?.[0]?.athlete?.displayName))
+  assert.ok(withStarter, 'no saved event carries a probable starter')
+  const variant = (name, f) => {
+    const event = structuredClone(withStarter.event)
+    f(event.competitions[0], event.competitions[0].competitors)
+    boardCase(name, event.id, readOf(event))
+  }
+  variant('the saved event with a probable, a round, a rank and a conference record added', (comp, teams) => {
+    comp.type = { text: 'Round of 16' }
+    for (const t of teams) { t.curatedRank = { current: 5 }; t.records = [{ type: 'total', summary: '10-1' }, { type: 'vsconf', summary: '6-1' }] }
+  })
+  variant('a probable on one side only', (comp, teams) => { delete teams[0].probables; teams[1].probables = [{ athlete: { displayName: 'P. One' }, statistics: [] }] })
+  variant('a named probable with no figures', (comp, teams) => { for (const t of teams) if (t.probables?.[0]) delete t.probables[0].statistics })
+  variant('records and no short name', (comp, teams) => { for (const t of teams) { delete t.team.shortDisplayName; delete t.team.abbreviation; t.records = [{ type: 'home', summary: '3-1' }, { type: 'road', summary: '1-3' }] } })
+  variant('an event that carries none of it', (comp, teams) => {
+    delete comp.notes; delete comp.type
+    for (const t of teams) { delete t.team.shortDisplayName; delete t.team.abbreviation; delete t.records; delete t.curatedRank; delete t.probables }
+  })
+  boardCase('the scoreboard was asked and not read', '1', relay.boardOfRead({ asked: true, ok: false, event: null, reason: 'http_403' }))
+  boardCase('an event of individual athletes: read, and not a game line event', '2', readOf({ id: '2', competitions: [{ competitors: [{ athlete: {} }, { athlete: {} }] }] }))
+  boardCase('the scoreboard was not asked', '3', null)
   add('nba', 'no slate game at all', { slateGame: null, slateOk: false, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: false, briefAttempted: false })
   return cases
 }
@@ -542,6 +587,21 @@ export const MUTATIONS = [
   ['unavail-source-key-needs-venue', "...(bsdVenue || bsdLineups ? {", "...(bsdVenue ? {"],
   ['espn-id-from-the-slate-not-the-identity', "espnEventId: ident.espnEventId,\n    // How the ESPN id", "espnEventId: g.espnEventId || null,\n    // How the ESPN id"],
   ['leaders-empty-is-null', "leaders: leadersPick.value ?? [],", "leaders: leadersPick.value ?? null,"],
+  // the scoreboard facts (step 2a)
+  ['board-rank-dropped', "rank: team?.rank ?? null,", "rank: null,"],
+  ['board-short-name-empty-kept', "shortName: orNull(team?.shortName ?? null),", "shortName: team?.shortName ?? null,"],
+  ['board-records-all-null-kept', "rec && Object.values(rec).some(v => present(v))", "rec"],
+  ['board-conference-dropped', "conference: orNull(rec.conference) }", "conference: null }"],
+  ['board-home-and-road-swapped', "home: orNull(rec.home), road: orNull(rec.road),", "home: orNull(rec.road), road: orNull(rec.home),"],
+  ['board-probable-dropped', "probable: p ? { player: p.player,", "probable: false ? { player: p.player,"],
+  ['board-probable-empty-kept', "wins: orNull(p.wins),", "wins: p.wins,"],
+  ['board-sides-swapped', "const awayFacts = boardSide(facts?.away);", "const awayFacts = boardSide(facts?.home);"],
+  ['board-round-dropped', "round: facts?.round ?? null,", "round: null,"],
+  ['board-note-dropped', "note: facts?.note ?? null,", "note: null,"],
+  ['board-failed-read-is-not-attempted', "(board?.asked ? 'unavailable' : 'not_attempted')", "'not_attempted'"],
+  ['board-team-group-ignores-records', "|| x.records !== null", ""],
+  ['board-probables-group-needs-both', "Boolean(awayFacts.probable || homeFacts.probable)", "Boolean(awayFacts.probable && homeFacts.probable)"],
+  ['board-source-renamed', "source: has ? 'espn_scoreboard' : null", "source: has ? 'scoreboard' : null"],
   // identity.bsd of a sport key (compareBsdIdentity): the copy of the relay's table, and the rule that reads the archive row
   ['bsd-covered-key-dropped', "'seriea', 'bundesliga', 'ligue1',", "'seriea', 'bundesliga',"],
   ['bsd-uncovered-key-added', "'bundesliga', 'ligue1',\n]);", "'bundesliga', 'ligue1', 'facup',\n]);"],
@@ -592,6 +652,12 @@ export const RELAY_MUTATIONS = [
   ['relay-serves-a-list-for-a-refusal', "const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;", "const bsdUnavail = bsdLineups ? bsdLineups : null;"],
   ['relay-ignores-the-list-in-sources-bsd', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
   ['relay-reads-a-missing-injuries-list-as-zero', "if (!Array.isArray(summaryResp?.injuries)) return null;", "if (!Array.isArray(summaryResp?.injuries)) return { away: 0, home: 0 };"],
+  // the scoreboard facts, decided by the relay (the lab's mirror must follow)
+  ['relay-drops-the-rank', "rank: team?.rank ?? null,", "rank: null,"],
+  ['relay-drops-the-records', "    records,\n    probable:", "    records: null,\n    probable:"],
+  ['relay-drops-the-probable', "probable: p ? { player: p.player,", "probable: false ? { player: p.player,"],
+  ['relay-drops-the-note', "note: facts?.note ?? null,", "note: null,"],
+  ['relay-reads-a-failed-scoreboard-as-not-attempted', "(board?.asked ? 'unavailable' : 'not_attempted')", "'not_attempted'"],
   // identity.bsd, decided by the route (the lab's bsdIdentityOf and BSD_COVERED_SPORTS must follow)
   ['relay-covers-every-sport-with-bsd', "const bsdApplicable = Number.isFinite(v2Leagues?.[sport]?.bsdLeagueId);", "const bsdApplicable = true;"],
   ['relay-reads-any-text-as-a-stored-bsd-id', "/^\\d+$/.test(String(contextRow?.bsd_event_id ?? ''))", "String(contextRow?.bsd_event_id ?? '') !== ''"],
@@ -646,6 +712,7 @@ async function mutate(relayDir) {
       for (const f of readdirSync(join(relay.root, 'src'))) if (f !== 'gio-v1.js') symlinkSync(join(relay.root, 'src', f), join(root, 'src', f))
       writeFileSync(join(root, 'src', 'gio-v1.js'), gioV1.replace(find, () => replace))
       symlinkSync(join(relay.root, 'outbox'), join(root, 'outbox'))
+      symlinkSync(join(relay.root, 'scripts'), join(root, 'scripts'))
       let r
       let b
       let ind
@@ -705,8 +772,9 @@ async function selfTest() {
   row('labInputOf passes every field the relay takes, explicitly', () => {
     const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false, sportFamily: 'hockey', roof: { asked: true, ok: true, indoor: false, reason: null } }
     const out = labInputOf(inp)
-    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'roof', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
+    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'board', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'roof', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
     assert.equal(out.sportFamily, 'hockey'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).sportFamily, null, 'no family given: null, so no indoor')
+    assert.deepEqual(labInputOf({ ...inp, board: { asked: true, facts: null } }).board, { asked: true, facts: null }, 'the scoreboard facts are handed to the lab as given'); assert.equal(out.board, null, 'no scoreboard answer given: null, so the scoreboard was not asked')
     assert.deepEqual(out.roof, { asked: true, ok: true, indoor: false, reason: null }, 'the roof answer is handed to the lab as given'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).roof, null, 'no roof answer given: null, so the scoreboard was not asked')
     assert.equal(out.summaryAttempted, false); assert.equal(out.briefAttempted, true); assert.equal(out.contextOk, false); assert.equal(out.slateOk, false); assert.equal(out.summaryOk, false)
     assert.deepEqual(out.bsdVenue, { venue: null, reason: 'r' })

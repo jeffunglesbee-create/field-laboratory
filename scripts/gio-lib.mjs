@@ -130,6 +130,23 @@ function extractInjuriesCount(summaryResp, awayId, homeId) {
   return { away, home };
 }
 
+// Step 2a (2026-12-23), the relay's rule: the reader passes a probable's figures through as ESPN sent them and gives '' for a short name it did not send; a GIO field that is absent
+// is null. `records` is null when the event carries no record of any kind, `probable` without a named starter.
+const orNull = v => (v === undefined || v === '' ? null : v);
+function boardSide(team) {
+  const rec = team?.records ?? null;
+  const records = rec && Object.values(rec).some(v => present(v))
+    ? { total: orNull(rec.total), home: orNull(rec.home), road: orNull(rec.road), conference: orNull(rec.conference) }
+    : null;
+  const p = team?.probable ?? null;
+  return {
+    shortName: orNull(team?.shortName ?? null),
+    rank: team?.rank ?? null,
+    records,
+    probable: p ? { player: p.player, wins: orNull(p.wins), losses: orNull(p.losses), era: orNull(p.era) } : null,
+  };
+}
+
 export function assembleGio({
   slateGame,
   contextResp = null,
@@ -156,6 +173,9 @@ export function assembleGio({
   // roof: the relay's `fetchEspnRoof` answer ({ asked, ok, indoor, reason }), null when ESPN's scoreboard was not asked. This repository's fetch (fetchAndAssembleGio) does not ask it: the relay's
   // /espn-summary route serves `/summary` paths only, so no public relay route serves a scoreboard to it, and a hockey game assembled there gets `indoor: null` and no `sources.scoreboard`.
   roof = null,
+  // board: the relay's `boardOfRead` answer ({ asked, facts }; `facts` is its scoreboardFacts object), null when ESPN's scoreboard was not asked. Taken as given, as `roof` is: this
+  // repository's fetch cannot read a scoreboard, so an object assembled there has these fields null and their three groups `not_attempted`.
+  board = null,
 }) {
   const g = slateGame || {};
   const nat = nativeNhl;
@@ -217,6 +237,12 @@ export function assembleGio({
   } : {};
   const linescoresAway = g.linescores?.away || nat?.linescores?.away || null;
   const linescoresHome = g.linescores?.home || nat?.linescores?.home || null;
+  const facts = board?.facts ?? null;
+  const awayFacts = boardSide(facts?.away);
+  const homeFacts = boardSide(facts?.home);
+  const teamRead = [awayFacts, homeFacts].some(x => x.shortName !== null || x.rank !== null || x.records !== null);
+  const probablesRead = Boolean(awayFacts.probable || homeFacts.probable);
+  const boardGroup = has => ({ state: has ? 'ok' : (board?.asked ? 'unavailable' : 'not_attempted'), source: has ? 'espn_scoreboard' : null });
   const groups = {
     identity: ['slate', 'archive_twin'].includes(ident.espn)
       ? { state: 'ok', source: ident.espn }
@@ -232,6 +258,9 @@ export function assembleGio({
     injuries: { state: injuriesCount !== null ? 'ok' : (summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted'), source: injuriesPick.source, ...bsdInjuriesNote },
     series: { state: seriesPick.value ? 'ok' : (asked ? 'unavailable' : 'not_attempted'), source: seriesPick.source },
     brief: { state: brief ? 'ok' : (briefAttempted ? 'unavailable' : 'not_attempted'), source: brief ? 'archive' : null },
+    scoreboard: boardGroup(facts !== null),
+    team: boardGroup(teamRead),
+    probables: boardGroup(probablesRead),
   };
 
   const contextSource = !contextOk
@@ -270,12 +299,14 @@ export function assembleGio({
         abbr: g.away?.abbr || null,
         score: g.away?.score ?? ctxGame?.away_score ?? null,
         linescores: linescoresAway,
+        ...awayFacts,
       },
       home: {
         name: g.home?.name || ctxGame?.home || null,
         abbr: g.home?.abbr || null,
         score: g.home?.score ?? ctxGame?.home_score ?? null,
         linescores: linescoresHome,
+        ...homeFacts,
       },
     },
     market: pc ? {
@@ -296,6 +327,8 @@ export function assembleGio({
       suspensionsCount: bsdUnavail?.suspensionsCount ?? null,
       unavailablePlayers: bsdUnavail?.unavailablePlayers ?? null,
       seasonSeriesSummary,
+      round: facts?.round ?? null,
+      note: facts?.note ?? null,
     },
     provenance: {
       assembledAt,
@@ -646,7 +679,7 @@ async function runSelfTest() {
       },
     });
     assert.deepEqual(groupsOf(x), {
-      identity: 'ok:slate', venue: 'ok:espn_summary', broadcast: 'ok:slate', linescores: 'ok:slate', leaders: 'ok:espn_summary', market: 'ok:espn_summary', injuries: 'ok:espn_summary', series: 'ok:espn_summary', brief: 'ok:archive',
+      identity: 'ok:slate', venue: 'ok:espn_summary', broadcast: 'ok:slate', linescores: 'ok:slate', leaders: 'ok:espn_summary', market: 'ok:espn_summary', injuries: 'ok:espn_summary', series: 'ok:espn_summary', brief: 'ok:archive', scoreboard: 'not_attempted', team: 'not_attempted', probables: 'not_attempted',
     });
     assert.equal(x.provenance.groups.venue.citySource, 'espn_summary');
     assert.deepEqual(Object.keys(x.provenance.sources), ['slate', 'context', 'summary'], 'no nhl and no bsd key for a game neither adapter was asked about');
@@ -657,10 +690,10 @@ async function runSelfTest() {
 
   scenario('groups, nothing asked and nothing found: not_attempted where no source was asked, unavailable where one was and gave nothing, not_applicable for the period scores of a game not started; never a zero', () => {
     const bare = assembleGio({ slateGame: { id: 'g', state: 'final' } });
-    assert.deepEqual(groupsOf(bare), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'not_attempted', market: 'not_attempted', injuries: 'not_attempted', series: 'not_attempted', brief: 'not_attempted' });
+    assert.deepEqual(groupsOf(bare), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'not_attempted', market: 'not_attempted', injuries: 'not_attempted', series: 'not_attempted', brief: 'not_attempted', scoreboard: 'not_attempted', team: 'not_attempted', probables: 'not_attempted' });
     assert.deepEqual(bare.provenance.groups.identity, { state: 'not_attempted', source: null, reason: 'not_attempted' });
     const asked = assembleGio({ slateGame: { id: 'g', espnEventId: '1', state: 'final' }, contextResp: { ok: true, resolved: false, game: null, archive: { gameBriefs: [] } }, summaryResp: null, summaryOk: false, summaryAttempted: true, briefAttempted: true });
-    assert.deepEqual(groupsOf(asked), { identity: 'ok:slate', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'unavailable', injuries: 'unavailable', series: 'unavailable', brief: 'unavailable' });
+    assert.deepEqual(groupsOf(asked), { identity: 'ok:slate', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'unavailable', injuries: 'unavailable', series: 'unavailable', brief: 'unavailable', scoreboard: 'not_attempted', team: 'not_attempted', probables: 'not_attempted' });
     assert.equal(asked.market, null); assert.equal(asked.context.injuriesCount, null); assert.deepEqual(asked.leaders, []);
     const pre = assembleGio({ slateGame: { id: 'g', state: 'pre' } });
     assert.deepEqual([pre.provenance.groups.linescores.state, pre.provenance.groups.linescores.source], ['not_applicable', null]);
@@ -670,13 +703,30 @@ async function runSelfTest() {
     }
   });
 
+  scenario('the scoreboard facts: each side\'s short name, rank, records and probable, the round and note, and their three groups; an absent value is null, never "" or 0', () => {
+    const facts = {
+      round: 'Round of 16', note: null,
+      away: { shortName: 'Tar Heels', rank: 22, records: { total: '10-1', home: null, road: null, conference: '6-1' }, probable: null },
+      home: { shortName: '', rank: null, records: { total: null, home: null, road: null, conference: null }, probable: { player: 'P. One', wins: '', losses: undefined, era: '3.10' } },
+    };
+    const x = assembleGio({ slateGame: { id: 'g' }, board: { asked: true, facts } });
+    const { away, home } = x.competitors;
+    assert.deepEqual([away.shortName, away.rank, away.records, away.probable], ['Tar Heels', 22, { total: '10-1', home: null, road: null, conference: '6-1' }, null]);
+    assert.deepEqual([home.shortName, home.rank, home.records, home.probable], [null, null, null, { player: 'P. One', wins: null, losses: null, era: '3.10' }]);
+    assert.deepEqual([x.context.round, x.context.note], ['Round of 16', null]);
+    const three = y => { const g = groupsOf(y); return [g.scoreboard, g.team, g.probables]; };
+    assert.deepEqual(three(x), ['ok:espn_scoreboard', 'ok:espn_scoreboard', 'ok:espn_scoreboard']);
+    assert.deepEqual(three(assembleGio({ slateGame: { id: 'g' }, board: { asked: true, facts: null } })), ['unavailable', 'unavailable', 'unavailable'], 'asked and not read');
+    assert.deepEqual(three(assembleGio({ slateGame: { id: 'g' }, board: { asked: true, facts: { round: null, note: null, away: {}, home: {} } } })), ['ok:espn_scoreboard', 'unavailable', 'unavailable'], 'read, and the event carried nothing');
+  });
+
   scenario('the NHL\'s own documents: venue, city, streams (with their territory), period scores, leaders and the season series fill what ESPN and the slate lack; sources.nhl says whether either document answered', () => {
     const x = assembleGio({ slateGame: { id: 'nhl:1', nhleGameId: 1, sport: 'nhl', state: 'final' }, nativeNhl: nativeNhl() });
     assert.deepEqual([x.venue.name, x.venue.city], ['SAP Center', 'San Jose']);
     assert.deepEqual(x.broadcast.streams, [{ label: 'NBCSCA', market: 'Home', type: null }]);
     assert.deepEqual(x.competitors.away.linescores, [1, 0, 1]); assert.deepEqual(x.competitors.home.linescores, [2, 1, 2]);
     assert.equal(x.leaders[0].player, 'I. Stenberg'); assert.equal(x.context.seasonSeriesSummary, 'SJS leads series 2-0');
-    assert.deepEqual(groupsOf(x), { identity: 'not_attempted', venue: 'ok:nhl_native', broadcast: 'ok:nhl_native', linescores: 'ok:nhl_native', leaders: 'ok:nhl_native', market: 'not_attempted', injuries: 'not_attempted', series: 'ok:nhl_native', brief: 'not_attempted' });
+    assert.deepEqual(groupsOf(x), { identity: 'not_attempted', venue: 'ok:nhl_native', broadcast: 'ok:nhl_native', linescores: 'ok:nhl_native', leaders: 'ok:nhl_native', market: 'not_attempted', injuries: 'not_attempted', series: 'ok:nhl_native', brief: 'not_attempted', scoreboard: 'not_attempted', team: 'not_attempted', probables: 'not_attempted' });
     assert.equal(x.provenance.groups.broadcast.territory, 'US', 'a list of the NHL\'s own says which territory it is for');
     assert.equal(x.provenance.groups.venue.citySource, 'nhl_native');
     assert.equal(x.provenance.sources.nhl, 'ok');
@@ -684,7 +734,7 @@ async function runSelfTest() {
     assert.equal(assembleGio({ slateGame: { id: 'g' }, nativeNhl: nativeNhl({ landingOk: false }) }).provenance.sources.nhl, 'ok');
     assert.equal(assembleGio({ slateGame: { id: 'g' }, nativeNhl: nativeNhl({ landingOk: false, rightRailOk: false, venue: null, streams: [], leaders: [], linescores: null, seasonSeriesSummary: null }) }).provenance.sources.nhl, 'unavailable');
     const down = assembleGio({ slateGame: { id: 'g', state: 'final' }, nativeNhl: nativeNhl({ landingOk: false, rightRailOk: false, venue: null, streams: [], leaders: [], linescores: null, seasonSeriesSummary: null }) });
-    assert.deepEqual(groupsOf(down), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'not_attempted', injuries: 'not_attempted', series: 'unavailable', brief: 'not_attempted' }, 'the adapter was asked, so leaders and series are unavailable, not not_attempted');
+    assert.deepEqual(groupsOf(down), { identity: 'not_attempted', venue: 'unavailable', broadcast: 'unavailable', linescores: 'unavailable', leaders: 'unavailable', market: 'not_attempted', injuries: 'not_attempted', series: 'unavailable', brief: 'not_attempted', scoreboard: 'not_attempted', team: 'not_attempted', probables: 'not_attempted' }, 'the adapter was asked, so leaders and series are unavailable, not not_attempted');
     // a source that has nothing never replaces one that has: the slate's streams and period scores stand over the NHL's
     const slateWins = assembleGio({ slateGame: { id: 'g', state: 'final', streams: [{ label: 'ESPN' }], linescores: { away: [9], home: [8] } }, nativeNhl: nativeNhl() });
     assert.deepEqual(slateWins.broadcast.streams, [{ label: 'ESPN' }]); assert.deepEqual(slateWins.competitors.away.linescores, [9]);
