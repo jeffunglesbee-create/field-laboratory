@@ -125,7 +125,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
 | 2a (deployed) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
 | 2b (deployed; soccer read live, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
-| 2c (scoped) | team on each goal and red card; shootout kicks out of goals | section 6g; not built |
+| 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
@@ -263,9 +263,9 @@ Needs the owner before building: which MLB figures to keep out of 171 (the other
 
 Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).
 
-## 6g. Team on goals and red cards, and shootout kicks: scoped (2026-12-23)
+## 6g. Team on goals and red cards, and shootout kicks: built (2026-12-23)
 
-Owner asked for the scope ("Want me to scope adding the team to goals and red cards?" "Yes"). Nothing here is built.
+Owner asked for the scope ("Want me to scope adding the team to goals and red cards?" "Yes"). The owner then wrote "Yes push all". Built and deployed the same day; the results are under "Built" at the end of this section, and the measurements and proposal below stand as scoped.
 
 ### Measured (ESPN soccer scoreboards, the 19 soccer league keys the slate serves, read 2026-12-23 about 21:00Z)
 
@@ -308,6 +308,20 @@ ESPN lists each scored shootout kick in the same `details` list, with `scoringPl
 Two pages call `/v2/gio`, field-tonight and the client's `prototype.html`, and neither reads `scoring` today, so the added fields break neither. The game line reads the same facts.
 
 Not covered: the BSD path serves no goals or cards; yellow cards are not served; the shootout score itself (`shootoutScore` on the ESPN competitor) is not served and could be added beside item 2.
+
+### Built
+
+Relay `88f14ee2b` (on `main` through `a6a849c4e`), deploy run 51449990874. Both `CONTRACTS.md` copies carry the two fields and the shootout rule. No laboratory code changed: the mirror passes `scoring` through, and the parity check agrees on 239 of 239 cases against the new relay code.
+
+Read on the deployed route after the deploy, each compared with ESPN's own entries or score:
+
+| match | served |
+|---|---|
+| `efltrophy` `espn:401936575` (2-2, shootout) | 4 goals, 2 home and 2 away; 9 before the deploy |
+| `scochamp` `espn:401878500` (Ayr 1-0 Morton) | J. Murphy 83' `home` `AYR`; red card G. Gillespie 20' `away` `MORT` |
+| `scochamp` `espn:401878501` (Arbroath 0-1 Inverness) | L. Stewart 84' `away` `ICT` |
+
+The game line is prompt text and was not read on the deployed Worker; its evidence is the pinned lines (34 events, 49 of 49 breaks caught).
 
 ## 7. Where the replies and the measurements differ
 
