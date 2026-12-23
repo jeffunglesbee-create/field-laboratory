@@ -125,6 +125,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
 | 2a (built, local) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
 | 2b (pushed) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
+| 2c (scoped) | team on each goal and red card; shootout kicks out of goals | section 6g; not built |
 | 3 (built, local) | period scores for NFL and CFB | the deployed route serves them for one game of each (section 6e: not yet) |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
@@ -252,6 +253,52 @@ Time once unheld: today's full local sweep and deploy took about 80 minutes toge
 Needs the owner before building: which MLB figures to keep out of 171 (the other sports fit whole).
 
 Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).
+
+## 6g. Team on goals and red cards, and shootout kicks: scoped (2026-12-23)
+
+Owner asked for the scope ("Want me to scope adding the team to goals and red cards?" "Yes"). Nothing here is built.
+
+### Measured (ESPN soccer scoreboards, the 19 soccer league keys the slate serves, read 2026-12-23 about 21:00Z)
+
+2,725 events from August to 22 December, 2,628 of them finished. ESPN returns at most 100 events for one league and month, so the busiest months are not complete.
+
+| question | result |
+|---|---|
+| goal entries that carry a team (8,354, shootout kicks included) | every one, and it is one of the two competitors |
+| red cards that carry a team (445) | every one |
+| goals counted by that team, shootout kicks set aside, equal the final score | 2,628 of 2,628 matches |
+| own goals: which team the entry names | the team that gets the goal, 243 of 243; the scorer's own team 0 of 243, so nothing is flipped |
+| events with a team abbreviation missing | 0 |
+| events where both teams share an abbreviation | 1 (Europa League `401915555`, Celtic and Celta Vigo, both `CEL`) |
+| matches with shootout kicks | 50 |
+
+### Found: shootout kicks are served as goals
+
+ESPN lists each scored shootout kick in the same `details` list, with `scoringPlay` true and `shootout` true. `scoringFacts` does not read `shootout`, so it counts them as goals.
+
+- Deployed `/v2/gio`, `efltrophy` `espn:401936575` (22 December): score 2-2, `scoring.goals` has 9 entries, 5 of them kicks.
+- `buildGameLine` run on the same event writes eight names after `Goals:`, four of them kicks. That is the line prompts are built from.
+- All 50 shootout matches in the read are affected. The defect was in the line before the GIO served these lists (step 2b moved the reader unchanged).
+
+### Proposed
+
+1. Each goal and red card entry gains `side` (`home` or `away`, the keys of `competitors`) and `teamAbbr` (as `leaders[]` has). `side` is there because an abbreviation alone cannot tell Celtic from Celta Vigo.
+2. An entry with `shootout` true is left out of `goals`. The result stays stated: `context.note` says who advanced on penalties in 49 of the 50 matches; the other (MLS `401933721`) says who won the series.
+3. The game line names the team by its short name after the player, for example `E. Haaland (Man City) 23'`. This changes the prompt text, so the pinned lines change with it (8 `Goals:` and 1 `Red cards:` in the variants fixture).
+
+### What has to change
+
+| place | change |
+|---|---|
+| relay `src/game-facts.js`, `scoringFacts` | the side and abbreviation; skip shootout kicks |
+| relay `src/game-line.js`, `formatSoccerDetails` | the team in the text (item 3) |
+| relay checks | the second reader in the GIO check, a shootout fixture (none is pinned today), one mutation per rule, the game-line fixtures |
+| `CONTRACTS.md`, both copies | replace "NO entry says which team" |
+| laboratory | the GIO mirror and the parity check |
+
+Two pages call `/v2/gio`, field-tonight and the client's `prototype.html`, and neither reads `scoring` today, so the added fields break neither. The game line reads the same facts.
+
+Not covered: the BSD path serves no goals or cards; yellow cards are not served; the shootout score itself (`shootoutScore` on the ESPN competitor) is not served and could be added beside item 2.
 
 ## 7. Where the replies and the measurements differ
 
