@@ -34,6 +34,10 @@ import os from 'node:os'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
+import { EXCLUDED } from './check-client-drama-sports.mjs'
+
+// S26 and S28 run the real command on checkouts built from the check's own declared tables, so a label named in EXCLUDED reaches them. A mutant that ignores EXCLUDED turns them red only while the table holds one.
+const WHEN_EXCLUDED = Object.keys(EXCLUDED).length > 0 ? ['S26', 'S28'] : []
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const FILES = { check: 'check-client-drama-sports.mjs', lib: 'client-drama-sports-lib.mjs', labels: 'check-backfill-soccer-labels.mjs' }
@@ -78,7 +82,7 @@ const M = [
   { id: 'K15', what: 'E3 accepts any label the relay writes in any sport (NBA is on the list and passes)', file: 'check', from: "{ id: 'E3', run: ({ labels, soccer, nonSoccer }) => labels.filter((l) => !soccer.includes(l) &&", to: "{ id: 'E3', run: ({ labels, written, nonSoccer }) => labels.filter((l) => !written.includes(l) &&", red: ['S15'] },
   // E4: every soccer label the relay writes is on the list or left out by name
   { id: 'K16', what: 'E4 never fires (a soccer label left out of the list goes unseen)', file: 'check', from: 'soccer.filter((l) => !labels.includes(l) && !Object.hasOwn(excluded, l)).map(', to: '[].map(', red: ['S03', 'S26', 'S27', 'R-E4'] },
-  { id: 'K17', what: 'E4 ignores EXCLUDED (a label named there is still a violation)', file: 'check', from: 'soccer.filter((l) => !labels.includes(l) && !Object.hasOwn(excluded, l))', to: 'soccer.filter((l) => !labels.includes(l))', red: ['S04', 'S05', 'S06', 'S14'] },
+  { id: 'K17', what: 'E4 ignores EXCLUDED (a label named there is still a violation)', file: 'check', from: 'soccer.filter((l) => !labels.includes(l) && !Object.hasOwn(excluded, l))', to: 'soccer.filter((l) => !labels.includes(l))', red: ['S04', 'S05', 'S06', 'S14', ...WHEN_EXCLUDED] },
   { id: 'K18', what: 'the repair line is printed on every run, a pass too', file: 'check', from: "if (violations.some((v) => v.rule === 'E4')) lines.push(", to: 'if (true) lines.push(', red: ['S01', 'S02'] },
   { id: 'K19', what: 'the repair line is printed for any violation, not only E4', file: 'check', from: "if (violations.some((v) => v.rule === 'E4')) lines.push(", to: 'if (violations.length > 0) lines.push(', red: ['S02'] },
   { id: 'K20', what: 'the repair line is never printed', file: 'check', from: "if (violations.some((v) => v.rule === 'E4')) lines.push(", to: 'if (false) lines.push(', red: ['S03', 'S27'] },

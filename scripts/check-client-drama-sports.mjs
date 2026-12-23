@@ -60,8 +60,10 @@ export const LIMITS = { labels: 40, chars: 64 }
 export const CLIENT_NON_SOCCER = { MLB: 'the client rebuilds MLB finals from the MLB feed in _backfillOneDramaGame, and the relay writes the label (LEAGUES, sport baseball)' }
 
 // Soccer labels the relay writes that the client's list leaves out on purpose: { label: reason }. A label enters the client's list after its events are shown readable on the default
-// slug (the client's own rule); one that is not yet shown readable is named here with that reason and the date it was read. Empty today: the client's 20 labels are MLB and all 19.
-export const EXCLUDED = {}
+// slug (the client's own rule); one that is not yet shown readable is named here with that reason and the date it was read. The client's 20 labels are MLB and 19 soccer labels.
+export const EXCLUDED = {
+  'Scottish Championship': 'the relay serves it on demand only (/v2/games?sport=scochamp) and its cron LEAGUES table does not walk it, so no archive row carries the label: ARCHIVE_DB read 2026-12-23, 0 rows in both game tables. Add it to the client list when a path starts writing those rows',
+}
 
 const evalDecl = (code, name) => new Function(`${code}\nreturn ${name};`)()
 const HEAD = "CLIENT-DRAMA-SPORTS-A: the sports the client's drama backfill asks the relay for are labels the relay writes, and every soccer label the relay writes is asked for or left out by name"

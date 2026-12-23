@@ -97,7 +97,7 @@ MUTATIONS = [
      ["five_competitions"], "60 FA Cup finals are stored 0 again"),
     ("D33 EFL Cup is no longer soccer", "s === 'efl cup' || ", "",
      ["five_competitions"], "81 EFL Cup finals are stored 0 again"),
-    ("D34 EFL Trophy is no longer soccer", "s === 'efl trophy' ||\n", "\n",
+    ("D34 EFL Trophy is no longer soccer", "s === 'efl trophy' || ", "",
      ["five_competitions"], "107 EFL Trophy finals are stored 0 again"),
     ("D35 FA Cup is matched as a substring", "s === 'fa cup'", "s.includes('fa cup')",
      ["five_competitions"], "the women's FA Cup and any name holding it is scored as the men's"),
