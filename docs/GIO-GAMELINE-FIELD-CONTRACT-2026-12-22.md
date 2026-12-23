@@ -1,6 +1,6 @@
 # GIO and gameLine: field contract, migration order, safety-test evidence
 
-Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23). Step 2a is pushed, deployed and read live (2026-12-23, section 6c).
+Proposal, 2026-12-22, updated 2026-12-23. Belongs to section 8 of `CC-CMD-2026-12-14-gio-v1-vertical-slice.md`. Steps 0 and 1 are pushed, and step 1 is live (2026-12-23). Step 2a is pushed, deployed and read live (2026-12-23, section 6c). Step 2b is pushed; its deploy and live read are section 6d.
 
 The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should serve the facts the game line holds. ChatGPT's condition: show this before any push.
 
@@ -124,7 +124,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 0 (built) | pin the line | section 6 |
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
 | 2a (built, local) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
-| 2b | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
+| 2b (pushed) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
 | 3 | period scores for NFL and CFB | the deployed route serves them for one game of each |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
@@ -182,6 +182,21 @@ Both golden files pass unchanged. The line builder reads the event only through 
 - The verifier's same-game check compared competitors whole, so it would have failed on the first ESPN-off read after deploy. It now compares them without the four scoreboard fields.
 - `context.round` is null on every saved event: ESPN's competition `type` carries only an id and an abbreviation.
 - Not measured: whether the extra scoreboard read hits the cache the slate filled.
+
+## 6d. Step 2b evidence (2026-12-23; relay and laboratory)
+
+| done condition | result |
+|---|---|
+| what GIO serves equals what a second reader finds | 10,524 saved team events: 0 differences |
+| a broken field turns the check red | relay 194 of 194 mutations, laboratory parity 128 of 128 |
+| laboratory parity | 227 of 227 cases |
+| both `CONTRACTS.md` | same text, pushed |
+| the ESPN-off verifier passes | self-test and 194 of 194 mutations pass; on the route run locally, the ESPN-off reads carry none of the new fields. Its deployed run is not yet dispatched |
+| one live read per sport shape | pending the deploy; soccer first (Arbroath v Inverness, 19:30 UTC) |
+
+- A goal or a red card carries no team side: the field table did not ask for one.
+- ESPN's soccer pre-game leaders repeat a category ("goals" and "goalsLeaders"); served as sent.
+- College football events carry no `details` list, so goals and red cards read `unavailable` there.
 
 ## 7. Where the replies and the measurements differ
 

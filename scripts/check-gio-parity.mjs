@@ -94,10 +94,10 @@ export function compareCases(cases, relayAssemble, labAssemble, { validate = tru
 
 // What the cases MUST have exercised in the relay's own output, or the agreement is measured over less than the contract has. A floor is a value seen at a path; the run fails when
 // one is not seen. These are the contract's enumerations (relay CONTRACTS.md, the GIO section): every group state, every identity status the relay's twin rule and route can emit.
-const GROUPS = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief', 'scoreboard', 'team', 'probables']
+const GROUPS = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief', 'scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']
 const sidesOfGio = o => [o.competitors?.away, o.competitors?.home]
 export const FLOORS = [
-  ...['ok', 'unavailable', 'not_applicable', 'not_attempted'].map(s => ({ what: `a group in state ${s}`, seen: o => GROUPS.some(g => o.provenance?.groups?.[g]?.state === s) })),
+  ...['ok', 'empty', 'unavailable', 'not_applicable', 'not_attempted'].map(s => ({ what: `a group in state ${s}`, seen: o => GROUPS.some(g => o.provenance?.groups?.[g]?.state === s) })),
   ...['slate', 'archive_twin', 'none', 'ambiguous', 'start_mismatch', 'lookup_failed', 'not_attempted'].map(v => ({ what: `identity.espn ${v}`, seen: o => o.identity?.espn === v })),
   ...['archive_stored', 'none', 'lookup_failed', 'not_attempted', 'not_applicable'].map(v => ({ what: `identity.bsd ${v}`, seen: o => o.identity?.bsd === v })),
   ...['ok', 'unavailable'].map(v => ({ what: `sources.nhl ${v}`, seen: o => o.provenance?.sources?.nhl === v })),
@@ -153,6 +153,21 @@ export const FLOORS = [
   { what: 'the scoreboard read and carrying no team fact', seen: o => o.provenance?.groups?.scoreboard?.state === 'ok' && o.provenance.groups.team.state === 'unavailable' },
   { what: 'the scoreboard asked and not read', seen: o => o.provenance?.groups?.scoreboard?.state === 'unavailable' },
   { what: 'the scoreboard not asked', seen: o => o.provenance?.groups?.scoreboard?.state === 'not_attempted' },
+  // the live facts (step 2b, 2026-12-23)
+  { what: 'a status with its words', seen: o => Boolean(o.status?.detail) },
+  { what: 'a football situation', seen: o => Boolean(o.situation && 'down' in o.situation) },
+  { what: 'a baseball situation', seen: o => Boolean(o.situation && 'outs' in o.situation) },
+  { what: 'a situation with the last play only', seen: o => Boolean(o.situation && Object.keys(o.situation).join() === 'lastPlay') },
+  { what: 'a goal', seen: o => o.scoring?.goals?.length > 0 },
+  { what: 'a red card', seen: o => o.scoring?.redCards?.length > 0 },
+  { what: 'goals and red cards asked and none', seen: o => o.provenance?.groups?.scoring?.state === 'empty' },
+  { what: 'goals before kickoff as not applicable', seen: o => o.provenance?.groups?.scoring?.state === 'not_applicable' },
+  { what: 'a scoreboard series', seen: o => Boolean(o.scoreboard?.series) },
+  { what: 'scoreboard odds', seen: o => Boolean(o.scoreboard?.odds) },
+  { what: 'a scoreboard roof flag', seen: o => typeof o.scoreboard?.indoor === 'boolean' },
+  { what: 'a scoreboard broadcast', seen: o => Boolean(o.scoreboard?.broadcast) },
+  { what: 'a season leader on a side', seen: o => sidesOfGio(o).some(c => c?.teamLeaders?.[0]?.window === 'season') },
+  { what: 'a game leader on a side', seen: o => sidesOfGio(o).some(c => c?.teamLeaders?.[0]?.window === 'game') },
 ]
 export function unmetFloors(outputs, floors = FLOORS) { return floors.filter(f => !outputs.some(x => f.seen(x.relay))).map(f => f.what) }
 
@@ -387,6 +402,25 @@ export function buildCases(relay) {
     for (const t of teams) { delete t.team.shortDisplayName; delete t.team.abbreviation; delete t.records; delete t.curatedRank; delete t.probables }
   })
   boardCase('the scoreboard was asked and not read', '1', relay.boardOfRead({ asked: true, ok: false, event: null, reason: 'http_403' }))
+  // Live variants of a saved event (SIMULATED situations) for the sports whose keys the saved ones do not carry: baseball, and a sport that serves the last play only.
+  for (const sport of ['mlb', 'nba']) {
+    const event = structuredClone(withStarter.event)
+    const comp = event.competitions[0]
+    comp.status = { type: { state: 'in', description: 'In Progress' }, displayClock: '0:00', period: 5 }
+    comp.situation = { outs: 1, balls: 2, strikes: 1, onFirst: true, onSecond: false, onThird: false, lastPlay: { text: 'A play' } }
+    add('board', `a live ${sport} game with a situation`, {
+      slateGame: { id: `espn:${event.id}`, espnEventId: String(event.id), sport, state: 'live', away: { name: 'Away' }, home: { name: 'Home' } },
+      contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, board: readOf(event),
+    })
+  }
+  // A finished game ESPN still sends a situation for, and a live one whose situation holds nothing its sport reads (both SIMULATED): neither is served.
+  for (const [name, state, situation] of [['a finished game that still carries a situation', 'post', { lastPlay: { text: 'A play' } }], ['a live situation with nothing in it', 'in', { lastPlay: { text: ' ' } }]]) {
+    const event = structuredClone(withStarter.event)
+    const comp = event.competitions[0]
+    comp.status = { type: { state, description: 'Words' }, displayClock: '0:00', period: 4 }
+    comp.situation = situation
+    boardCase(name, event.id, readOf(event))
+  }
   boardCase('an event of individual athletes: read, and not a game line event', '2', readOf({ id: '2', competitions: [{ competitors: [{ athlete: {} }, { athlete: {} }] }] }))
   boardCase('the scoreboard was not asked', '3', null)
   add('nba', 'no slate game at all', { slateGame: null, slateOk: false, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: false, briefAttempted: false })
@@ -595,7 +629,24 @@ export const MUTATIONS = [
   ['board-home-and-road-swapped', "home: orNull(rec.home), road: orNull(rec.road),", "home: orNull(rec.road), road: orNull(rec.home),"],
   ['board-probable-dropped', "probable: p ? { player: p.player,", "probable: false ? { player: p.player,"],
   ['board-probable-empty-kept', "wins: orNull(p.wins),", "wins: p.wins,"],
-  ['board-sides-swapped', "const awayFacts = boardSide(facts?.away);", "const awayFacts = boardSide(facts?.home);"],
+  ['board-sides-swapped', "const awayFacts = boardSide(facts?.away, facts?.state);", "const awayFacts = boardSide(facts?.home, facts?.state);"],
+  // the live facts (step 2b)
+  ['live-status-words-dropped', "const status = { detail: facts.status,", "const status = { detail: null,"],
+  ['live-period-served-as-clock', "clock: facts.clock, period: facts.period };", "clock: facts.period, period: facts.clock };"],
+  ['live-situation-kept-after-the-end', "if (facts.state === 'in' && facts.situation) {", "if (facts.situation) {"],
+  ['live-every-sport-gets-football-keys', "(SITUATION_KEYS[sportFamily] ?? ['lastPlay'])", "SITUATION_KEYS.football"],
+  ['live-baseball-keys-dropped', "baseball: ['outs', 'balls', 'strikes', 'onFirst', 'onSecond', 'onThird', 'lastPlay'],", "baseball: ['lastPlay'],"],
+  ['live-situation-of-nothing-kept', "if (!allNull(kept)) situation = kept;", "situation = kept;"],
+  ['live-goals-before-kickoff', "const scoring = facts.state !== 'pre' ? facts.scoring : null;", "const scoring = facts.scoring;"],
+  ['live-empty-reads-ok', "? { state: 'empty', source: 'espn_scoreboard' }", "? { state: 'ok', source: 'espn_scoreboard' }"],
+  ['live-before-kickoff-reads-unavailable', "const scoringGroup = facts?.state === 'pre' ? nothingYet", "const scoringGroup = facts?.state === 'never' ? nothingYet"],
+  ['live-finished-situation-reads-unavailable', "situation: facts?.state && facts.state !== 'in' ? nothingYet : boardGroup(live.situation !== null),", "situation: boardGroup(live.situation !== null),"],
+  ['live-roof-flag-absent-reads-outdoor', "indoor: typeof facts.venue.indoor === 'boolean' ? facts.venue.indoor : null,", "indoor: Boolean(facts.venue.indoor),"],
+  ['live-window-always-game', "const window = state === 'pre' ? 'season' : (state ? 'game' : null);", "const window = state ? 'game' : null;"],
+  ['live-leaders-dropped', "    teamLeaders,\n  };", "    teamLeaders: null,\n  };"],
+  ['live-scoreboard-block-dropped', "scoreboard: live.scoreboard,", "scoreboard: null,"],
+  ['live-goals-dropped', "scoring: live.scoring,", "scoring: null,"],
+  ['live-situation-dropped', "situation: live.situation,", "situation: null,"],
   ['board-round-dropped', "round: facts?.round ?? null,", "round: null,"],
   ['board-note-dropped', "note: facts?.note ?? null,", "note: null,"],
   ['board-failed-read-is-not-attempted', "(board?.asked ? 'unavailable' : 'not_attempted')", "'not_attempted'"],
