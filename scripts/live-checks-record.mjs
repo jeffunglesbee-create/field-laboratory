@@ -81,6 +81,8 @@ export const readDay = async ({ relay = RELAY, date, getJson, page = PAGE }) => 
     rows.push(...r.body.results)
     if (!r.body.hasMore) break
     if (r.body.results.length === 0) throw new Error(`${url} says hasMore with no rows: the paging cannot end`)
+    // A relay that does not advance with the offset answers the same page for ever. An honest page is a slice starting at the rows already read, so with more to come fewer than `total` are read.
+    if (rows.length >= r.body.total) throw new Error(`${url} says hasMore with ${rows.length} rows read of ${r.body.total}: the paging cannot end`)
     offset += r.body.results.length
   }
   return { coverage: first.coverage, by_sport: first.by_sport, total: first.total, covers: first.covers, rows, pages, moved }
@@ -251,6 +253,9 @@ const selfTest = () => {
     ok('readDay: a count served as a string throws', /coverage\.rows is not a count/.test(await t(url => { const r = served()(url); return { ...r, body: { ...r.body, coverage: { ...COV, rows: '9' } } } })))
     ok('readDay: a missing by_sport throws', /by_sport is not an array/.test(await t(url => { const r = served()(url); const { by_sport, ...rest } = r.body; return { ...r, body: rest } })))
     ok('readDay: hasMore with no rows throws (the paging cannot end)', /cannot end/.test(await t(() => ({ status: 200, body: { ...served()('https://r.test/q?date=d&limit=4&offset=0').body, results: [], hasMore: true } }))))
+    // the fake gives up after 10 pages, so that without the guard this row fails quickly and does not loop
+    let asked = 0
+    ok('readDay: a relay that answers the same page whatever the offset is stopped', /cannot end/.test(await t(() => { const first = served()('https://r.test/q?date=d&limit=4&offset=0'); return { ...first, body: { ...first.body, hasMore: ++asked < 10 } } })))
     ok('readDay: a network error throws, naming it', /HTTP 0 \(boom\)/.test(await t(() => ({ status: 0, body: null, error: 'boom' }))))
     eq('shapeProblems: the designed page has none', shapeProblems(served()('https://r.test/q?date=d&limit=4&offset=0').body), [])
     eq('shapeProblems: null is a problem, not a crash', shapeProblems(null).length, 1)

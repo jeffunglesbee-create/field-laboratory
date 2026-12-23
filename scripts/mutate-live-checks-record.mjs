@@ -38,6 +38,7 @@ const M = [
   // the clock
   ['the day is over on its own date', 'date < now.toISOString().slice(0, 10)', 'date <= now.toISOString().slice(0, 10)'],
   ['yesterday is two days back', 'new Date(now.getTime() - 86400000).toISOString().slice(0, 10)', 'new Date(now.getTime() - 172800000).toISOString().slice(0, 10)'],
+  ['the paging goes on when the pages already hold the total', 'if (rows.length >= r.body.total) throw', 'if (false) throw'],
   ['the page URL drops the offset', '&limit=${limit}&offset=${offset}`', '&limit=${limit}`'],
   ['the page URL drops the date', '?date=${date}&limit=${limit}', '?limit=${limit}'],
   ['the page URL asks for a fixed limit', '&limit=${limit}&offset', '&limit=50&offset'],
