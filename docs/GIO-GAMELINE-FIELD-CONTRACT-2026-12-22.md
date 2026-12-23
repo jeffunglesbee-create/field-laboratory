@@ -128,6 +128,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 3 (built, local) | period scores for NFL and CFB | the deployed route serves them for one game of each (section 6e: not yet) |
 | 4 | leaders cap | every category in the summary is served |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
+| 6 (scoped, held) | team statistics | section 6f; nothing is built until the owner lifts the hold |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
 
@@ -210,6 +211,47 @@ Period scores for NFL and CFB come from the scoreboard event the route already r
 | laboratory parity | 238 of 238 cases |
 | both `CONTRACTS.md` | same text, local |
 | the deployed route serves one game of each | not yet: nothing is pushed |
+
+## 6f. Team statistics: scoped, held
+
+Owner, 2026-12-23: "please scope and hold on them". Nothing is built.
+
+Measured about 19:50Z, one game per sport, read from ESPN:
+
+| sport | game | scoreboard stats | summary box score stats | both teams, estimated bytes |
+|---|---|---|---|---|
+| NBA | 401910169, final | 16 | 25 | 1,800 |
+| college basketball | 401921813, final | 15 | 25 | 1,800 |
+| WNBA | 401857158, 2026-08-20 | 16 | 25 | not measured |
+| NFL | 401873133, final | 0 | 25 | 1,700 |
+| college football | 401874297, final | 0 | 15 | 1,000 |
+| NHL | 401892983, final | 6 | 14 | 900 |
+| MLB | 401908045, 2026-10-27 | 8 | 171, in 4 groups | 13,800 |
+| Premier League | 401878739, final | 9 | 28 | 1,800 |
+| MLS | 401937601, final | 9 | 28 | 1,800 |
+| Scottish Championship | 401878501, live | 9 | 27 | 1,700 |
+
+Bytes are counted from the summary names with a 4-character placeholder value, not from a served payload. The live Scottish GIO was 2,679 bytes.
+
+What the measurements settle:
+
+- **Source: the summary.** The scoreboard has nothing for football. The route already reads the summary (cached 30 s while live, 300 s otherwise), so no new upstream call.
+- **A list, not an object.** The NFL box score names `interceptions` twice.
+- **Only once the game has started.** Before the start the summary box score holds season figures (NFL 8 per-game averages, NHL 11, Premier League and Scottish Championship 4). Filled then, they would read as this game's.
+- **No expected goals.** ESPN's soccer lists carry none. BSD has them; adding BSD figures is outside this scope.
+
+Proposed shape, not built:
+
+1. `competitors.away.statistics` and `.home.statistics`: `[{name, value}]`, ESPN's names, order and `displayValue` strings as sent (a value such as made-attempted stays one string); `null` when absent or before the start.
+2. `provenance.groups.statistics`, source `espn_summary`.
+3. One check for every value against a second reader of saved summaries, mutations, the laboratory mirror and parity, both `CONTRACTS.md`, one live read per sport as games allow.
+4. First consumer in the same change: the prototype page. field-tonight already shows soccer figures from BSD and needs no change.
+
+Time once unheld: today's full local sweep and deploy took about 80 minutes together, and the build comes on top.
+
+Needs the owner before building: which MLB figures to keep out of 171 (the other sports fit whole).
+
+Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).
 
 ## 7. Where the replies and the measurements differ
 
