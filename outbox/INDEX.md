@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `0a797c1` | 2026-12-22 | [cc-session-2026-12-22-gio-gameline-plan.md](cc-session-2026-12-22-gio-gameline-plan.md) | docs: field contract between GIO and the game line, with the measured differences |
+| `0a797c1` | 2026-12-22 | [gio-leader-cap-2026-12-22.mjs](gio-leader-cap-2026-12-22.mjs) | docs: field contract between GIO and the game line, with the measured differences |
+| `0a797c1` | 2026-12-22 | [gio-line-parity-2026-12-22.json](gio-line-parity-2026-12-22.json) | docs: field contract between GIO and the game line, with the measured differences |
+| `0a797c1` | 2026-12-22 | [gio-line-parity-2026-12-22.mjs](gio-line-parity-2026-12-22.mjs) | docs: field contract between GIO and the game line, with the measured differences |
+| `3798a36` | 2026-12-22 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-22T23:32 [skip ci] |
+| `f48a9f2` | 2026-12-22 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `a70e11e` | 2026-12-22 | [cc-session-2026-12-22-gio-gameline-plan.md](cc-session-2026-12-22-gio-gameline-plan.md) | docs: record task 0 of the gameLine plan as built locally, push held |
+| `d2dfb71` | 2026-12-22 | [cc-session-2026-12-22-gio-gameline-plan.md](cc-session-2026-12-22-gio-gameline-plan.md) | docs: plan for wording gameLine from GIO (section 8 of the GIO CC-CMD) |
 | `61476ad` | 2026-12-22 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `a11a188` | 2026-12-22 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51148877163 |
 | `760ff5c` | 2026-12-22 | [cc-session-2026-12-22-verify-league-table-anchor.md](cc-session-2026-12-22-verify-league-table-anchor.md) | fix: read the relay's league table where it now is, at the top level |
