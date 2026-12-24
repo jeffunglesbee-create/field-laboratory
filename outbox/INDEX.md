@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `538f4fd` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | fix: the map's colour key holds one line on a phone, and the run log shows home against away |
 | `cea7b5d` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | fix: the map's short and deep line is read from the best separator |
 | `3022208` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | feat: first college zone map, two offenses going into one game |
 | `9640c35` | 2026-12-24 | [live-checks-by-sport-2026-12-23.json](live-checks-by-sport-2026-12-23.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51611448839 |
