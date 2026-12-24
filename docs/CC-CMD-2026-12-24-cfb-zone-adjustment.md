@@ -2,7 +2,7 @@
 
 **Repo:** field-laboratory (LAB-FIRST-A). The run happens on a field-relay-nba runner, because the CollegeFootballData key is that repo's secret.
 **Branch:** main, commit directly.
-**Status:** OPEN. The rule below is fixed; no play outcome had been read when it was written. Shape-only pulls (counts, field types, zone labels; no outcome value) ran before the commit.
+**Status:** DONE 2026-12-24. Verdict **`BUILD-SHRUNK`** (see Result). The rule below is fixed; no play outcome had been read when it was written. Shape-only pulls (counts, field types, zone labels; no outcome value) ran before the commit.
 **Filed by:** CC, on the owner's words (2026-12-24): "Yes, build it in field-laboratory and run the test".
 
 ## Question
@@ -49,3 +49,26 @@ Only the pull step holds the key; this repo's code runs in a later step without 
 ## Not in this document
 
 The map itself (field-tonight), the live layer, player and defender names, and any display of a predicted value.
+
+## Result (2026-12-24)
+
+Run: field-relay-nba `cfb-zone-test.yml` run 51510167825, laboratory commit `fa7c9f26a48d9db08f1a9b4df296c0c415256179`.
+File: `outbox/cfb-zone-result-2026-12-24.json`, sha256 `5210d074619b82f3a5b66263952b2e8497475207127a29a30bf8ccb4f8538f9b` (equals the run's `RESULT-SHA256`). Every integrity field true.
+Test: 43,144 plays, 353 games, weeks 9-15 and the postseason games pulled so far.
+
+EPA squared error per play, lower is better, against the league zone average:
+
+| method | all zones | short pass | deep pass | run |
+|---|---|---|---|---|
+| league average | 1.69717 | 1.71490 | 4.13054 | 1.37876 |
+| raw (mean of offense and defense) | 1.70846 (0.67% worse) | 1.71452 | 4.31267 | 1.37729 |
+| shrunk | 1.69119 (0.35% better) | 1.70878 | 4.12693 | 1.37258 |
+| adjusted | 1.69106 (0.36% better) | 1.70842 | 4.12694 | 1.37260 |
+
+- Shrunk beats raw: difference -0.01727, interval [-0.02212, -0.01246].
+- Opponent adjustment adds nothing measurable over shrinkage: difference -0.00013, interval [-0.00045, 0.00020]. Success rate says the same.
+- Shrunk beats the league average, by very little: difference -0.00598, interval [-0.00805, -0.00392].
+- Raw is worse than the league average overall, and all of that deficit is deep passes. On short passes and runs raw is about level with the average.
+- Tuning chose a zone penalty of 1000 plays (grid 10 to 3000), so a team-zone with n plays keeps roughly n/(n+1000) of its own zone-specific difference: about 1% to 19% at full-season sample sizes.
+
+Not tested: whether where a team throws and runs (shares by zone) is stable from week to week.
