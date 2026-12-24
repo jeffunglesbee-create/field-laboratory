@@ -92,6 +92,6 @@ Verified: Playwright screenshot of full viewer — 3D Ohio State with 22-player 
 
 - [x] ~~Probe CFBD `/teams/fbs` for full 134-team color/venue table~~ done via ESPN (136 teams)
 - [ ] Port to F# module for integration with field-tonight
-- [ ] Add `site/` to .gitignore (generated output)
+- [x] ~~Add `site/` to .gitignore (generated output)~~ done
 - [ ] Directional arrows / movement trails for play animation
 - [ ] Scrimmage line and first-down marker overlays
