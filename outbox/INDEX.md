@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `be23e8f` | 2026-12-24 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-24 [skip ci] |
+| `be23e8f` | 2026-12-24 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
+| `be23e8f` | 2026-12-24 | [sport-vocabulary-2026-12-24T18-35-08-353Z.json](sport-vocabulary-2026-12-24T18-35-08-353Z.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
+| `1885922` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `19344de` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51641559960 |
 | `34f2883` | 2026-12-24 | [cc-session-2026-12-24-cfb-one-game-against-its-map.md](cc-session-2026-12-24-cfb-one-game-against-its-map.md) | feat: compare each bowl game with the zone map frozen before it |
 | `4c0da79` | 2026-12-24 | [cc-session-2026-12-24-field-tonight-gio-block-lab.md](cc-session-2026-12-24-field-tonight-gio-block-lab.md) | docs: the NHL ESPN id fix is deployed; 27 of 27 answer on the live relay |
