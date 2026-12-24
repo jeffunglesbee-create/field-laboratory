@@ -31,10 +31,26 @@ football fields as SVG with per-team customization and x,y player positioning.
 5. **HTML viewer:** `--viewer` mode generates `site/field-viewer.html` with all
    sample fields in a grid (generated output, not committed).
 
-### Sample teams (8 of 134 FBS)
+### Team data: 136 FBS teams from ESPN (probed 2026-12-24)
 
-Ohio State, Michigan, Alabama, Georgia, Boise State, Clemson, Texas, LSU.
-Full 134-team table requires a CFBD `/teams/fbs` probe for colors and venue data.
+Saved to `data/fbs-teams-espn.json`. Source: ESPN standings API (seasons 2024
++ 2025) for FBS team IDs, matched against ESPN teams list for colors.
+
+| conference | count |
+|---|---|
+| SEC | 16 |
+| Big Ten | 18 |
+| Big 12 | 16 |
+| ACC | 17 |
+| Mountain West | 12 |
+| AAC | 14 |
+| Sun Belt | 14 |
+| MAC | 13 |
+| Conference USA | 12 |
+| Pac-12 | 2 |
+| Independents | 2 |
+
+Boise State blue turf handled via `SPECIAL_TURF` map.
 
 ## Verification
 
@@ -74,7 +90,7 @@ Verified: Playwright screenshot of full viewer — 3D Ohio State with 22-player 
 
 ## Open
 
-- [ ] Probe CFBD `/teams/fbs` for full 134-team color/venue table
+- [x] ~~Probe CFBD `/teams/fbs` for full 134-team color/venue table~~ done via ESPN (136 teams)
 - [ ] Port to F# module for integration with field-tonight
 - [ ] Add `site/` to .gitignore (generated output)
 - [ ] Directional arrows / movement trails for play animation

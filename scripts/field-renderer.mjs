@@ -18,57 +18,36 @@ const PADDING = 20; // px around field
 const svgW = TOTAL_LENGTH * SCALE + 2 * PADDING;
 const svgH = FIELD_WIDTH * SCALE + 2 * PADDING;
 
-// Sample FBS teams — enough to prove the renderer. Full table comes from CFBD.
-const TEAMS = {
-  'ohio-state': {
-    school: 'Ohio State', abbreviation: 'OSU',
-    color: '#BB0000', altColor: '#666666',
-    endZoneText: 'OHIO STATE', fieldColor: '#2E7D32',
-    stadium: 'Ohio Stadium', capacity: 102780
-  },
-  'michigan': {
-    school: 'Michigan', abbreviation: 'MICH',
-    color: '#00274C', altColor: '#FFCB05',
-    endZoneText: 'MICHIGAN', fieldColor: '#2E7D32',
-    stadium: 'Michigan Stadium', capacity: 107601
-  },
-  'alabama': {
-    school: 'Alabama', abbreviation: 'ALA',
-    color: '#9E1B32', altColor: '#828A8F',
-    endZoneText: 'ALABAMA', fieldColor: '#2E7D32',
-    stadium: 'Bryant-Denny Stadium', capacity: 100077
-  },
-  'georgia': {
-    school: 'Georgia', abbreviation: 'UGA',
-    color: '#BA0C2F', altColor: '#000000',
-    endZoneText: 'GEORGIA', fieldColor: '#2E7D32',
-    stadium: 'Sanford Stadium', capacity: 92746
-  },
-  'boise-state': {
-    school: 'Boise State', abbreviation: 'BSU',
-    color: '#0033A0', altColor: '#D64309',
-    endZoneText: 'BRONCOS', fieldColor: '#0033A0', // the famous blue turf
-    stadium: 'Albertsons Stadium', capacity: 36387
-  },
-  'clemson': {
-    school: 'Clemson', abbreviation: 'CLEM',
-    color: '#F56600', altColor: '#522D80',
-    endZoneText: 'CLEMSON', fieldColor: '#2E7D32',
-    stadium: 'Memorial Stadium', capacity: 81500
-  },
-  'texas': {
-    school: 'Texas', abbreviation: 'TEX',
-    color: '#BF5700', altColor: '#FFFFFF',
-    endZoneText: 'TEXAS', fieldColor: '#2E7D32',
-    stadium: 'DKR-Texas Memorial Stadium', capacity: 100119
-  },
-  'lsu': {
-    school: 'LSU', abbreviation: 'LSU',
-    color: '#461D7C', altColor: '#FDD023',
-    endZoneText: 'LSU TIGERS', fieldColor: '#2E7D32',
-    stadium: 'Tiger Stadium', capacity: 102321
-  }
-};
+// FBS teams loaded from ESPN probe data (136 teams, probed 2026-12-24)
+import { readFileSync, writeFileSync } from 'fs';
+import { join as pathJoin, dirname as pathDirname } from 'path';
+import { fileURLToPath as pathFileURLToPath } from 'url';
+
+const __dir = pathDirname(pathFileURLToPath(import.meta.url));
+const espnTeams = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'fbs-teams-espn.json'), 'utf8'));
+
+// Special field colors (non-green turf)
+const SPECIAL_TURF = { 'BOIS': '#0033A0' }; // Boise State's blue turf
+
+// Build TEAMS map from ESPN data: key = slugified school name
+const TEAMS = {};
+for (const t of espnTeams) {
+  const key = t.school.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
+  // End zone text: use school name or nickname (uppercase)
+  const ezText = t.school.toUpperCase();
+  const altColor = t.altColor === '#000000' || t.altColor === '#2c2a29' ? '#ffffff' : t.altColor;
+  TEAMS[key] = {
+    school: t.school,
+    abbreviation: t.abbreviation,
+    color: t.color,
+    altColor,
+    endZoneText: ezText,
+    fieldColor: SPECIAL_TURF[t.abbreviation] || '#2E7D32',
+    conference: t.conference,
+    espnId: t.id,
+    logo: t.logo,
+  };
+}
 
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 
@@ -78,7 +57,7 @@ function renderField(teamKey) {
   const endZoneColor = team?.color || '#1B5E20';
   const endZoneTextColor = team?.altColor || '#FFFFFF';
   const endZoneText = team?.endZoneText || '';
-  const title = team ? `${team.school} — ${team.stadium}` : 'NCAA Football Field';
+  const title = team ? `${team.school}` : 'NCAA Football Field';
 
   // Coordinate transform: field yards → SVG px
   const x = (yardFromLeftEZ) => PADDING + yardFromLeftEZ * SCALE;
@@ -191,7 +170,7 @@ function renderField3D(teamKey, options = {}) {
   const endZoneColor = team?.color || '#1B5E20';
   const endZoneTextColor = team?.altColor || '#FFFFFF';
   const endZoneText = team?.endZoneText || '';
-  const title = team ? `${team.school} — ${team.stadium}` : 'NCAA Football Field';
+  const title = team ? `${team.school}` : 'NCAA Football Field';
 
   const W = 1200;
   const H = 700;
@@ -481,7 +460,7 @@ function renderViewer() {
 </head>
 <body>
 <h1>FBS Stadium Field Renderer</h1>
-<p style="color:#888;margin:0 0 20px;">Proof: ${teamKeys.length} sample teams. Full FBS (134 teams) from CFBD API.</p>
+<p style="color:#888;margin:0 0 20px;">${teamKeys.length} FBS teams from ESPN, organized by conference. Colors probed 2026-12-24.</p>
 <div class="grid">
 `;
 
@@ -490,24 +469,27 @@ function renderViewer() {
   const demo3DSvg = addPlayerMarkers3D(demo3D.svg, demoFormation(), demo3D.proj, '#BB0000', '#00274C');
   html += `<div class="card" style="grid-column: 1 / -1;">${demo3DSvg}<div class="meta"><strong>3D Perspective</strong> — Shotgun Spread vs 4-3 Defense at the 25-yard line (Ohio State field)</div></div>\n`;
 
-  // 3D fields for a few teams
-  for (const k of ['michigan', 'boise-state', 'lsu']) {
-    const f3d = renderField3D(k);
-    html += `<div class="card">${f3d.svg}<div class="meta"><strong>${TEAMS[k].school}</strong> — 3D perspective</div></div>\n`;
-  }
-
-  // 2D formation demo
-  const demoField = renderField('ohio-state');
-  const demoPlayers = demoFormation();
-  const demoSvg = addPlayerMarkers(demoField, demoPlayers, '#BB0000', '#00274C');
-  html += `<div class="card" style="grid-column: 1 / -1;">${demoSvg}<div class="meta"><strong>2D Top-Down</strong> — Shotgun Spread vs 4-3 Defense at the 25-yard line (Ohio State field)</div></div>\n`;
-
-  // Neutral field
-  html += `<div class="card">${renderField(null)}<div class="meta"><strong>Standard NCAA Field</strong> — neutral</div></div>\n`;
-
+  // Group by conference
+  const byConf = {};
   for (const key of teamKeys) {
     const t = TEAMS[key];
-    html += `<div class="card">${renderField(key)}<div class="meta"><strong>${t.school}</strong> — ${t.stadium} (${t.capacity.toLocaleString()})</div></div>\n`;
+    const conf = t.conference || 'Other';
+    if (!byConf[conf]) byConf[conf] = [];
+    byConf[conf].push(key);
+  }
+  const confOrder = ['sec', 'big10', 'big12', 'acc', 'mwest', 'American', 'Sun Belt', 'midam', 'usa', 'pac12', 'ind'];
+  const confNames = { sec: 'SEC', big10: 'Big Ten', big12: 'Big 12', acc: 'ACC', mwest: 'Mountain West', American: 'AAC', 'Sun Belt': 'Sun Belt', midam: 'MAC', usa: 'Conference USA', pac12: 'Pac-12', ind: 'Independents' };
+  const sortedConfs = Object.keys(byConf).sort((a, b) => {
+    const ia = confOrder.indexOf(a), ib = confOrder.indexOf(b);
+    return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+  });
+
+  for (const conf of sortedConfs) {
+    html += `<h2 style="grid-column:1/-1;margin:24px 0 8px;font-size:1.1rem;color:#888;border-bottom:1px solid #333;padding-bottom:8px;">${confNames[conf] || conf} (${byConf[conf].length})</h2>\n`;
+    for (const key of byConf[conf]) {
+      const t = TEAMS[key];
+      html += `<div class="card">${renderField(key)}<div class="meta"><strong>${esc(t.school)}</strong> · ${esc(t.conference)}</div></div>\n`;
+    }
   }
 
   html += `</div>\n</body>\n</html>`;
@@ -515,15 +497,10 @@ function renderViewer() {
 }
 
 // --- CLI ---
-import { writeFileSync } from 'fs';
-import { join, dirname } from 'path';
-import { fileURLToPath } from 'url';
-
-const __dirname = dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 
 if (args[0] === '--viewer' || args.length === 0) {
-  const outPath = join(__dirname, '..', 'site', 'field-viewer.html');
+  const outPath = pathJoin(__dir, '..', 'site', 'field-viewer.html');
   const html = renderViewer();
   writeFileSync(outPath, html);
   console.log(`wrote ${outPath} (${(html.length / 1024).toFixed(1)} KB, ${Object.keys(TEAMS).length + 1} fields)`);
