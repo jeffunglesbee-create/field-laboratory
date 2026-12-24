@@ -116,6 +116,7 @@ export const FLOORS = [
   { what: 'period scores from nhl_native', seen: o => o.provenance?.groups?.linescores?.source === 'nhl_native' },
   { what: 'leaders from nhl_native', seen: o => o.provenance?.groups?.leaders?.source === 'nhl_native' },
   { what: 'leaders from espn_summary', seen: o => o.provenance?.groups?.leaders?.source === 'espn_summary' },
+  { what: 'more than six leader categories', seen: o => o.leaders?.length > 6 },
   { what: 'a series from nhl_native', seen: o => o.provenance?.groups?.series?.source === 'nhl_native' },
   { what: 'a series from espn_summary', seen: o => o.provenance?.groups?.series?.source === 'espn_summary' },
   { what: 'a stored brief', seen: o => o.provenance?.groups?.brief?.state === 'ok' },
@@ -188,6 +189,7 @@ export async function loadRelay(dir) {
     fixtures: {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
       gameLine: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'game-line-variants-golden.json'), 'utf8')).cases,
+      leadersUncapped: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'gio-leaders-uncapped.json'), 'utf8')).cases,
       bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
     },
   }
@@ -207,6 +209,15 @@ export function buildCases(relay) {
   // `sportFamily` is what the relay's route would pass for the game's league: the relay's own `sportFamilyOf` over the relay's own V2_LEAGUES entry, so both assemblers get the SAME family and the
   // lab's key table (`indoorFamilyOfSport`) is not what feeds them: that table is held separately, over every key, by compareIndoorFamilies.
   const add = (family, name, input) => cases.push({ family, name: `${family}: ${name}`, input: { ...input, sportFamily: input.sportFamily ?? relay.sportFamilyOf?.(relay.leagues?.[input.slateGame?.sport]) ?? null } })
+
+  // Summaries that list more than six leader categories (2026-12-24): a cap on either side shows as a difference here.
+  for (const c of F.leadersUncapped) {
+    const sport = c.label.startsWith('nfl') ? 'nfl' : 'epl'
+    add(sport === 'nfl' ? 'football' : 'soccer', `${c.label}, event ${c.event}, more than six leader categories`, {
+      slateGame: { id: c.event, sport, state: c.state === 'pre' ? 'pre' : 'final', home: { name: c.summary.leaders[0].team.abbreviation, abbr: c.summary.leaders[0].team.abbreviation, score: null }, away: { name: c.summary.leaders[1].team.abbreviation, abbr: c.summary.leaders[1].team.abbreviation, score: null } }, contextRow: null, briefRow: null, summaryResp: c.summary, summaryOk: true,
+      identity: { espn: 'slate', espnEventId: c.event, nhleGameId: null, bsd: 'not_applicable', bsdEventId: null }, summaryAttempted: true, briefAttempted: false,
+    })
+  }
 
   // NHL: every captured game, the slate game as the relay's adaptNhle builds one (the NHL's own id, no ESPN id), through the identity rule over the real archive rows.
   for (const g of F.nhlNative.games) {

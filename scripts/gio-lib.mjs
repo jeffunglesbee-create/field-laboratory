@@ -115,7 +115,7 @@ function extractLeaders(summaryResp, leaderWindow = null) {
       });
     }
   }
-  return out.slice(0, 6);
+  return out;
 }
 
 // Same rule as the relay's (2026-12-15): a summary with no `injuries` list says nothing about injuries, so null; a list that is present and has no entry for a team is 0 for that team.
@@ -672,7 +672,7 @@ async function runSelfTest() {
     assert.equal(computeImpliedWinProb(null), null);
   });
 
-  scenario('leaders: at most six, an empty category is skipped, each carries its team', () => {
+  scenario('leaders: every category is kept, an empty category is skipped, each carries its team', () => {
     const cat = (n) => ({ name: `c${n}`, leaders: [{ athlete: { displayName: `P${n}` }, displayValue: String(n) }] });
     const gio = assembleGio({
       slateGame: { id: 'g' },
@@ -683,9 +683,9 @@ async function runSelfTest() {
         ],
       },
     });
-    assert.equal(gio.leaders.length, 6);
+    assert.equal(gio.leaders.length, 8);
     assert.deepEqual(gio.leaders[0], { category: 'c1', player: 'P1', teamAbbr: 'BOS', displayValue: '1', window: null });
-    assert.equal(gio.leaders[5].teamAbbr, 'BKN');
+    assert.equal(gio.leaders[7].teamAbbr, 'BKN');
   });
 
   scenario('injuries: each team\'s list counts toward its own side', () => {

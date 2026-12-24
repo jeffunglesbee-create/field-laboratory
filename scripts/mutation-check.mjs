@@ -21436,11 +21436,11 @@ const MUTATIONS = [
     expect: "node scripts/gio-lib.mjs --self-test",
   },
   {
-    id: "gio-leaders-cap-lifted",
+    id: "gio-leaders-capped",
     file: "scripts/gio-lib.mjs",
-    claim: "at most six leaders are kept",
-    find: "return out.slice(0, 6);",
-    replace: "return out;",
+    claim: "every leader category is kept, with no cap",
+    find: "  return out;\n}\n\n// Same rule as the relay's (2026-12-15)",
+    replace: "  return out.slice(0, 6);\n}\n\n// Same rule as the relay's (2026-12-15)",
     expect: "node scripts/gio-lib.mjs --self-test",
   },
   {
