@@ -19,3 +19,5 @@ CC-CMD: `docs/CC-CMD-2026-12-24-cfb-zone-adjustment.md` (rule fixed before any p
 - `verify` run 51510049063 failed at `check:mutate-copy`: `scripts/mutate-cfb-zone.mjs` did not follow the contract every `mutate-*` script here follows (positive control line, `N of N mutations caught`, `UNMUTATED` on a copy that is red or never ran). I had not read that check before writing the script.
 - Fixed: copies of the three files run with `--self-test`; 15 of 15 mutations caught; `node scripts/mutate-copy-check.mjs --only cfb-zone` 9 of 9. `scripts/cfb-zone-lib.mjs` is unchanged, so the result of relay run 51510167825 stands.
 - The 53 steps after the failed one had not run. 50 with commands were run here: 49 passed; `Render check against the LIVE slate` failed on `no page or console errors` in a sandbox whose proxy refuses `api.open-meteo.com` and `statsapi.mlb.com`. The runner's `verify` is the reading for it.
+
+`verify` run 51513289094 on the fix commit f86b6009: success. `cfb-zone-check` 51513289070 and `guards` 51513289005: success.
