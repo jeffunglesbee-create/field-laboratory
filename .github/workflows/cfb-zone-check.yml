@@ -13,6 +13,10 @@ on:
       - 'scripts/cfb-share-*.mjs'
       - 'scripts/check-cfb-share.mjs'
       - 'scripts/mutate-cfb-share.mjs'
+      - 'scripts/cfb-map-*.mjs'
+      - 'scripts/check-cfb-map.mjs'
+      - 'scripts/mutate-cfb-map.mjs'
+      - 'outbox/cfb-share-result-2026-12-24.json'
       - '.github/workflows/cfb-zone-check.yml'
 
 permissions:
@@ -47,3 +51,11 @@ jobs:
         run: |
           node scripts/cfb-share-run.mjs --self-test > cfb-share-self-test.out
           grep -E '^(VERDICT|INTEGRITY)' cfb-share-self-test.out
+      - name: The map checks hold on synthetic data
+        run: node scripts/check-cfb-map.mjs
+      - name: Every deliberate break of the map turns its checks red
+        run: node scripts/mutate-cfb-map.mjs
+      - name: The map runner path works end to end on synthetic data
+        run: |
+          node scripts/cfb-map-run.mjs --self-test > cfb-map-self-test.out
+          grep -E '^(GAME|DATA|MAP-SHA256)' cfb-map-self-test.out
