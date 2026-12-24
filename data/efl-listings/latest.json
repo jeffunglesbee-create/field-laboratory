@@ -1,17 +1,10 @@
 {
- "capturedAt": "2026-12-23T16:04:19.812Z",
+ "capturedAt": "2026-12-24T15:58:45.287Z",
  "sources": {
   "paramount": {
    "ok": true,
    "declaredTotal": 79,
    "events": [
-    {
-     "title": "Bolton Wanderers vs. Burnley",
-     "home": "Bolton Wanderers",
-     "away": "Burnley",
-     "streamStart": "2026-12-26T11:50:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Sheffield United vs. Middlesbrough",
      "home": "Sheffield United",
@@ -20,9 +13,16 @@
      "upcoming": true
     },
     {
-     "title": "The Golazo Show",
-     "home": null,
-     "away": null,
+     "title": "Bolton Wanderers vs. Burnley",
+     "home": "Bolton Wanderers",
+     "away": "Burnley",
+     "streamStart": "2026-12-26T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stoke City vs. Wrexham",
+     "home": "Stoke City",
+     "away": "Wrexham",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
@@ -30,6 +30,27 @@
      "title": "Blackburn Rovers vs. Birmingham City",
      "home": "Blackburn Rovers",
      "away": "Birmingham City",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "West Ham United vs. Norwich City",
+     "home": "West Ham United",
+     "away": "Norwich City",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Peterborough United vs. Wycombe Wanderers",
+     "home": "Peterborough United",
+     "away": "Wycombe Wanderers",
+     "streamStart": "2026-12-26T14:00:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Wolves vs. Swansea City",
+     "home": "Wolves",
+     "away": "Swansea City",
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
@@ -48,30 +69,9 @@
      "upcoming": true
     },
     {
-     "title": "Peterborough United vs. Wycombe Wanderers",
-     "home": "Peterborough United",
-     "away": "Wycombe Wanderers",
-     "streamStart": "2026-12-26T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "West Ham United vs. Norwich City",
-     "home": "West Ham United",
-     "away": "Norwich City",
-     "streamStart": "2026-12-26T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wolves vs. Swansea City",
-     "home": "Wolves",
-     "away": "Swansea City",
-     "streamStart": "2026-12-26T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Stoke City vs. Wrexham",
-     "home": "Stoke City",
-     "away": "Wrexham",
+     "title": "The Golazo Show",
+     "home": null,
+     "away": null,
      "streamStart": "2026-12-26T14:00:00.000Z",
      "upcoming": true
     },
@@ -80,20 +80,6 @@
      "home": "Wrexham",
      "away": "Blackburn Rovers",
      "streamStart": "2026-12-29T16:30:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Swansea City vs. Queens Park Rangers",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Burnley vs. Lincoln City",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "streamStart": "2026-12-29T19:05:00.000Z",
      "upcoming": true
     },
     {
@@ -107,6 +93,20 @@
      "title": "Watford vs. Wolves",
      "home": "Watford",
      "away": "Wolves",
+     "streamStart": "2026-12-29T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Swansea City vs. Queens Park Rangers",
+     "home": "Swansea City",
+     "away": "Queens Park Rangers",
+     "streamStart": "2026-12-29T19:05:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Burnley vs. Lincoln City",
+     "home": "Burnley",
+     "away": "Lincoln City",
      "streamStart": "2026-12-29T19:05:00.000Z",
      "upcoming": true
     },
@@ -511,11 +511,8 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Al Ahli vs Al Nassr Live Updates: Kickoff time and where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
-      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
-      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
-      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
-      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
+      "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
+      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
     }
    ]
@@ -598,11 +595,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Al Ahli vs Al Nassr Live Updates: Kickoff time and where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
-      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
-      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
-      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
-      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
+      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
     }
    ]
@@ -689,11 +682,8 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Al Ahli vs Al Nassr Live Updates: Game on! (0-0) Where to watch Cristiano Ronaldo in 2026 Saudi Super Cup final",
-      "Cristiano Ronaldo’s Portugal exit leaves unfamiliar reality as Bernardo Silva reveals the one thing he still finds strange without him",
-      "Cristiano Ronaldo’s Al-Nassr future addressed as club president reveals who will decide his fate",
-      "How to watch Al Nassr vs Al Ahli match in the USA: Live stream and TV for 2026-27 Saudi Super Cup",
-      "Cristiano Ronaldo could stay at Al-Nassr for one special reason despite contract uncertainty, Fabrizio Romano reveals"
+      "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
+      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
     }
    ]
@@ -875,294 +865,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-23T15:00:00Z",
-     "stop": "2026-12-23T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T17:00:00Z",
-     "stop": "2026-12-23T17:30:00Z",
-     "title": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T17:30:00Z",
-     "stop": "2026-12-23T18:00:00Z",
-     "title": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T18:00:00Z",
-     "stop": "2026-12-23T20:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T20:00:00Z",
-     "stop": "2026-12-23T21:00:00Z",
-     "title": "90 in 60",
-     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T21:00:00Z",
-     "stop": "2026-12-23T22:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T22:00:00Z",
-     "stop": "2026-12-23T23:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-23T23:00:00Z",
-     "stop": "2026-12-24T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T00:00:00Z",
-     "stop": "2026-12-24T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T01:00:00Z",
-     "stop": "2026-12-24T02:00:00Z",
-     "title": "90 in 60",
-     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T02:00:00Z",
-     "stop": "2026-12-24T03:00:00Z",
-     "title": "90 in 60",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T03:00:00Z",
-     "stop": "2026-12-24T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T04:00:00Z",
-     "stop": "2026-12-24T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T05:00:00Z",
-     "stop": "2026-12-24T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T06:00:00Z",
-     "stop": "2026-12-24T06:15:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T06:15:00Z",
-     "stop": "2026-12-24T06:30:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T06:30:00Z",
-     "stop": "2026-12-24T06:45:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T06:45:00Z",
-     "stop": "2026-12-24T07:00:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T07:00:00Z",
-     "stop": "2026-12-24T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T08:00:00Z",
-     "stop": "2026-12-24T08:15:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T08:15:00Z",
-     "stop": "2026-12-24T08:30:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T08:30:00Z",
-     "stop": "2026-12-24T08:45:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T08:45:00Z",
-     "stop": "2026-12-24T09:00:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T09:00:00Z",
-     "stop": "2026-12-24T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T10:00:00Z",
-     "stop": "2026-12-24T10:15:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T10:15:00Z",
-     "stop": "2026-12-24T10:30:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T10:30:00Z",
-     "stop": "2026-12-24T10:45:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T10:45:00Z",
-     "stop": "2026-12-24T11:00:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T11:00:00Z",
-     "stop": "2026-12-24T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T12:00:00Z",
-     "stop": "2026-12-24T13:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T13:00:00Z",
-     "stop": "2026-12-24T14:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T14:00:00Z",
-     "stop": "2026-12-24T15:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-24T15:00:00Z",
      "stop": "2026-12-24T16:00:00Z",
@@ -1675,6 +1377,249 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-26T15:00:00Z",
+     "stop": "2026-12-26T17:00:00Z",
+     "title": "EFL Championship - The Golazo Show",
+     "desc": "Whip-around program featuring every goal from EFL Championship matches played simultaneously.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T17:00:00Z",
+     "stop": "2026-12-26T18:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T18:00:00Z",
+     "stop": "2026-12-26T18:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T18:15:00Z",
+     "stop": "2026-12-26T18:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T18:30:00Z",
+     "stop": "2026-12-26T18:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T18:45:00Z",
+     "stop": "2026-12-26T19:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T19:00:00Z",
+     "stop": "2026-12-26T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T20:00:00Z",
+     "stop": "2026-12-26T22:00:00Z",
+     "title": "Sky Bet Championship: Stoke City vs Wrexham",
+     "desc": "From bet365 Stadium in Stoke-on-Trent, England, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Stoke City",
+     "away": "Wrexham"
+    },
+    {
+     "start": "2026-12-26T22:00:00Z",
+     "stop": "2026-12-26T23:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T23:30:00Z",
+     "stop": "2026-12-27T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T01:00:00Z",
+     "stop": "2026-12-27T03:00:00Z",
+     "title": "Sky Bet Championship: Stoke City vs Wrexham",
+     "desc": "From bet365 Stadium in Stoke-on-Trent, England, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Stoke City",
+     "away": "Wrexham"
+    },
+    {
+     "start": "2026-12-27T03:00:00Z",
+     "stop": "2026-12-27T04:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T04:30:00Z",
+     "stop": "2026-12-27T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T06:00:00Z",
+     "stop": "2026-12-27T06:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T06:15:00Z",
+     "stop": "2026-12-27T06:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T06:30:00Z",
+     "stop": "2026-12-27T06:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T06:45:00Z",
+     "stop": "2026-12-27T07:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T07:00:00Z",
+     "stop": "2026-12-27T08:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T08:30:00Z",
+     "stop": "2026-12-27T08:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T08:45:00Z",
+     "stop": "2026-12-27T09:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T09:00:00Z",
+     "stop": "2026-12-27T09:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T09:15:00Z",
+     "stop": "2026-12-27T09:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T09:30:00Z",
+     "stop": "2026-12-27T11:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T11:00:00Z",
+     "stop": "2026-12-27T11:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T11:15:00Z",
+     "stop": "2026-12-27T11:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T11:30:00Z",
+     "stop": "2026-12-27T13:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T13:00:00Z",
+     "stop": "2026-12-27T15:00:00Z",
+     "title": "Sky Bet Championship: Stoke City vs Wrexham",
+     "desc": "From bet365 Stadium in Stoke-on-Trent, England, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Stoke City",
+     "away": "Wrexham"
     }
    ]
   },
@@ -1682,141 +1627,141 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-23T15:00:00.000Z",
-     "stop": "2026-12-23T17:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "start": "2026-12-24T15:00:00.000Z",
+     "stop": "2026-12-24T16:00:00.000Z",
+     "title": "Best of Morning Footy 2026",
+     "episode": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-23T17:00:00.000Z",
-     "stop": "2026-12-23T17:30:00.000Z",
-     "title": "Golazo Network Update",
-     "episode": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
+     "start": "2026-12-24T16:00:00.000Z",
+     "stop": "2026-12-24T17:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-23T17:30:00.000Z",
-     "stop": "2026-12-23T18:00:00.000Z",
-     "title": "Golazo Network Update",
-     "episode": "Golazo Network Update",
-     "desc": "Catch up on all the latest soccer news.",
+     "start": "2026-12-24T17:00:00.000Z",
+     "stop": "2026-12-24T18:00:00.000Z",
+     "title": "Best of Morning Footy 2026",
+     "episode": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-23T18:00:00.000Z",
-     "stop": "2026-12-23T20:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "start": "2026-12-24T18:00:00.000Z",
+     "stop": "2026-12-24T19:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-23T20:00:00.000Z",
-     "stop": "2026-12-23T21:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "UEFA Champions League -- Barcelona vs. Man. City",
-     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
-     "competition": "90 in 60",
-     "home": "UEFA Champions League -- Barcelona",
-     "away": "Man. City"
-    },
-    {
-     "start": "2026-12-23T21:00:00.000Z",
-     "stop": "2026-12-23T22:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "UEFA Champions League: Arsenal",
-     "away": "Real Madrid"
-    },
-    {
-     "start": "2026-12-23T22:00:00.000Z",
-     "stop": "2026-12-23T23:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-24T19:00:00.000Z",
+     "stop": "2026-12-24T20:00:00.000Z",
+     "title": "Best of Morning Footy 2026",
+     "episode": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-23T23:00:00.000Z",
-     "stop": "2026-12-24T00:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-24T20:00:00.000Z",
+     "stop": "2026-12-24T21:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T00:00:00.000Z",
-     "stop": "2026-12-24T01:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-24T21:00:00.000Z",
+     "stop": "2026-12-24T22:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 1 Goals",
+     "episode": "UEFA Champions League - Matchday 1 Goals",
+     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T01:00:00.000Z",
-     "stop": "2026-12-24T02:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "UEFA Champions League -- Barcelona vs. Man. City",
-     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
-     "competition": "90 in 60",
-     "home": "UEFA Champions League -- Barcelona",
-     "away": "Man. City"
-    },
-    {
-     "start": "2026-12-24T02:00:00.000Z",
-     "stop": "2026-12-24T03:00:00.000Z",
-     "title": "90 in 60",
-     "episode": "UEFA Champions League: Arsenal vs. Real Madrid",
-     "desc": "Best of the football match in 60 minutes.",
-     "competition": "90 in 60",
-     "home": "UEFA Champions League: Arsenal",
-     "away": "Real Madrid"
-    },
-    {
-     "start": "2026-12-24T03:00:00.000Z",
-     "stop": "2026-12-24T04:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-24T22:00:00.000Z",
+     "stop": "2026-12-24T23:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 2 Goals",
+     "episode": "UEFA Champions League - Matchday 2 Goals",
+     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T04:00:00.000Z",
-     "stop": "2026-12-24T05:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-24T23:00:00.000Z",
+     "stop": "2026-12-25T00:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 3 Goals",
+     "episode": "UEFA Champions League - Matchday 3 Goals",
+     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T05:00:00.000Z",
-     "stop": "2026-12-24T06:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-25T00:00:00.000Z",
+     "stop": "2026-12-25T01:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 4 Goals",
+     "episode": "UEFA Champions League - Matchday 4 Goals",
+     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T01:00:00.000Z",
+     "stop": "2026-12-25T02:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 5 Goals",
+     "episode": "UEFA Champions League - Matchday 5 Goals",
+     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T02:00:00.000Z",
+     "stop": "2026-12-25T03:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "episode": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T03:00:00.000Z",
+     "stop": "2026-12-25T04:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 1 Goals",
+     "episode": "UEFA Champions League - Matchday 1 Goals",
+     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T04:00:00.000Z",
+     "stop": "2026-12-25T05:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 2 Goals",
+     "episode": "UEFA Champions League - Matchday 2 Goals",
+     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
