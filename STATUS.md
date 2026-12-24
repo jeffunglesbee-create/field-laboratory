@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `f325eaa` — but that is not `main` HEAD
+**FAILURE** on `fa7c9f2` at "The mutate scripts break a copy, never the tracked tree" — 22 of 125 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 51510049063](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51510049063)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `c72cbe0`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `2524415` — failing step unknown: the run's steps could not be read — [run 51511878780](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51511878780)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `c72cbe0` — newest deployable `347f42e` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `c72cbe0` — behind newest deployable `fa7c9f2` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

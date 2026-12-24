@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `2524415` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51510049063 |
+| `0edae77` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-adjustment.md](cc-session-2026-12-24-cfb-zone-adjustment.md) | docs: zone test result, build the shrunk numbers, opponent adjustment adds nothing |
+| `0edae77` | 2026-12-24 | [cfb-zone-result-2026-12-24.json](cfb-zone-result-2026-12-24.json) | docs: zone test result, build the shrunk numbers, opponent adjustment adds nothing |
+| `fa7c9f2` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-adjustment.md](cc-session-2026-12-24-cfb-zone-adjustment.md) | feat: college zone numbers, adjusted for opponents, with the test written before the data |
+| `2ab5f2e` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `c72cbe0` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51505413512 |
 | `21201da` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `77524b3` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | docs: note the half-time line fix in the GIO steps record |
