@@ -9,3 +9,7 @@ The mirror's cap of six is gone; its scenario and mutation now hold the opposite
 ## Step 6 (hold lifted by the owner 2026-12-24)
 
 The mirror gained the relay's team-figure reader, one scenario and 10 breaks (all caught). The object checker now holds `statistics`: its shape, its group and the one reason it may give. Parity: 283 of 283. The plan document records the build in sections 6f and 6h.
+
+## Step 5
+
+The client page reads the newer facts (its record: `jubilant-bassoon` `outbox/cc-session-2026-12-24-gio-steps456-client.md`). The plan document now says one page calls `/v2/gio`, not two: field-tonight has only a decoder, used by its test suite.

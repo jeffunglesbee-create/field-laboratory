@@ -128,7 +128,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 (built 2026-12-24, not pushed) | leaders cap | every category in the summary is served; section 6h |
-| 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
+| 5 (prototype built 2026-12-24, not pushed; field-tonight open) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
 | 6 (built 2026-12-24, not pushed) | team statistics | section 6f; the hold was lifted 2026-12-24 |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
@@ -321,7 +321,7 @@ ESPN lists each scored shootout kick in the same `details` list, with `scoringPl
 | `CONTRACTS.md`, both copies | replace "NO entry says which team" |
 | laboratory | the GIO mirror and the parity check |
 
-Two pages call `/v2/gio`, field-tonight and the client's `prototype.html`, and neither reads `scoring` today, so the added fields break neither. The game line reads the same facts.
+One page calls `/v2/gio`: the client's `prototype.html`. field-tonight has a decoder (`src/Gio.fs`) that only its test suite uses, so no screen there is affected. (This paragraph said two pages until 2026-12-24.) `prototype.html` did not read `scoring` then, so the added fields broke nothing. The game line reads the same facts.
 
 Not covered: the BSD path serves no goals or cards; yellow cards are not served; the shootout score itself (`shootoutScore` on the ESPN competitor) is not served and could be added beside item 2.
 
@@ -348,6 +348,19 @@ The cap of six on `leaders[]` is gone. ESPN's summaries list 6 categories in all
 | two real captures with more than six categories | red before, pass after |
 | relay: every deliberate break | 208 of 208 caught at this step |
 | laboratory parity | 241 of 241 cases; a capped copy of the mirror fails 2 |
+
+## 6i. Step 5 evidence (2026-12-24; client, local)
+
+The prototype page's Game Intelligence block shows the newer facts: occasion, status, period scores, situation and last play, goals and red cards with their team, probable starters, records and rank, and the box score. Its own "Records:" line, built from ESPN's summary, is gone. "Stat Leaders" was not moved: `leaders[]` carries raw category names.
+
+| check | result |
+|---|---|
+| page rows, the new ones red on the old page | 50 of 50 pass |
+| every deliberate break of the page | 42 of 42 caught |
+| the page against the deployed relay, two games in play (about 01:11Z) | 8 of 8 rows each |
+| the page as the site serves it | not yet: nothing is pushed |
+
+**field-tonight:** no screen there calls `/v2/gio`, so there is nothing to switch. Building one is a new piece of work and the owner has not asked for it.
 
 ## 7. Where the replies and the measurements differ
 
