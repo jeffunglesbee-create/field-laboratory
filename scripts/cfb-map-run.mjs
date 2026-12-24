@@ -47,6 +47,16 @@ for (const type of ['pass', 'run']) {
   console.log(`LEAGUE ${type} ${map.league[type].map((v, i) => `${map.zones[type][i].replace(' ', '-')}=${pct(v)}`).join(' ')}`)
   for (const t of map.teams) console.log(`TEAM ${t.name} ${type} plays=${t[type].plays} ${t[type].share.map((v, i) => `${map.zones[type][i].replace(' ', '-')}=${pct(v)}`).join(' ')}`)
 }
+// a look at the headline numbers, in the log only: each team's counted run directions at home and away from its own stadium's stat crew
+if (!SELF) {
+  const host = new Map(input.games.map(g => [g.id, g.homeTeam]))
+  for (const name of names) {
+    const runs = input.rushing.filter(r => r.offense === name && r.isSack !== true && r.isKneel !== true && typeof r.rushDirection === 'string')
+    for (const [where, rows] of [['home', runs.filter(r => host.get(r.gameId) === name)], ['away', runs.filter(r => host.get(r.gameId) !== name)]]) {
+      console.log(`COUNTED ${name} ${where} runs=${rows.length} ${['left', 'middle', 'right'].map(z => `${z}=${pct(rows.filter(r => r.rushDirection === z).length / rows.length)}`).join(' ')}`)
+    }
+  }
+}
 console.log(`MAP-SHA256 ${createHash('sha256').update(out).digest('hex')}`)
 const b64 = Buffer.from(out).toString('base64')
 for (let i = 0; i < b64.length; i += 400) console.log(`MAP-B64 ${b64.slice(i, i + 400)}`)

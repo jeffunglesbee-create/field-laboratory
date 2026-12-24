@@ -80,7 +80,8 @@ h2{font-size:17px;margin:0}
 h2 span{font-weight:400;color:var(--ink2)}
 .sub{color:var(--ink2);margin:0 0 16px}
 .key{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 16px;color:var(--ink2);font-size:13px}
-.ramp{display:inline-block;width:160px;height:10px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--less) var(--reach),var(--mid)),var(--mid),color-mix(in srgb,var(--more) var(--reach),var(--mid)))}
+.scale{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.ramp{display:inline-block;width:110px;height:10px;border-radius:4px;background:linear-gradient(90deg,color-mix(in srgb,var(--less) var(--reach),var(--mid)),var(--mid),color-mix(in srgb,var(--more) var(--reach),var(--mid)))}
 .teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .team{background:var(--card);border-radius:10px;padding:16px}
 .stand{margin:6px 0 12px;min-height:2.9em}
@@ -113,7 +114,7 @@ ul{color:var(--ink2);font-size:13px;padding-left:18px;margin-top:16px}
 <main>
 <h1>${esc(title)}</h1>
 <p class="sub">${esc(game.name ?? '')}${game.name ? ' · ' : ''}${esc(when)} ET · share of each team's passes and of its runs, this season</p>
-<div class="key"><span>Compared with the college average, in points:</span><span>${FULL_AT}+ less often</span><span class="ramp" aria-hidden="true"></span><span>${FULL_AT}+ more often</span></div>
+<div class="key"><span>Compared with the college average, in points:</span><span class="scale"><span>${FULL_AT}+ less often</span><span class="ramp" aria-hidden="true"></span><span>${FULL_AT}+ more often</span></span></div>
 <div class="teams">
 ${map.teams.map(t => panel(map, t)).join('\n')}
 </div>
