@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d41e4e5` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4828ce1` | 2026-12-24 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-24 [skip ci] |
 | `4828ce1` | 2026-12-24 | [sport-vocabulary-2026-12-24T07-35-50-492Z.json](sport-vocabulary-2026-12-24T07-35-50-492Z.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
 | `27db695` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-adjustment.md](cc-session-2026-12-24-cfb-zone-adjustment.md) | docs: record the green runs for the zone work |
