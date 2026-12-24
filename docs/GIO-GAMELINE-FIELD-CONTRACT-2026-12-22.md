@@ -127,9 +127,9 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 2b (deployed; soccer read live, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
 | 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
-| 4 | leaders cap | every category in the summary is served |
+| 4 (built 2026-12-24, not pushed) | leaders cap | every category in the summary is served; section 6h |
 | 5 | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay |
-| 6 (scoped, held) | team statistics | section 6f; nothing is built until the owner lifts the hold |
+| 6 (built 2026-12-24, not pushed) | team statistics | section 6f; the hold was lifted 2026-12-24 |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
 
@@ -224,9 +224,9 @@ Period scores for NFL and CFB come from the scoreboard event the route already r
 | both `CONTRACTS.md` | same text, pushed |
 | the deployed route serves one game of each | met, 19:34 UTC (deploy run 51412434805): NFL `espn:401873133` and CFB `espn:401874297`, both equal to ESPN, linescores source `espn_scoreboard` |
 
-## 6f. Team statistics: scoped, held
+## 6f. Team statistics: scoped, held, then built
 
-Owner, 2026-12-23: "please scope and hold on them". Nothing is built.
+Owner, 2026-12-23: "please scope and hold on them". Lifted by the owner 2026-12-24 ("Yes to all, for all"). Built locally, not pushed; see "Built" at the end of this section.
 
 Measured about 19:50Z, one game per sport, read from ESPN:
 
@@ -252,16 +252,30 @@ What the measurements settle:
 - **Only once the game has started.** Before the start the summary box score holds season figures (NFL 8 per-game averages, NHL 11, Premier League and Scottish Championship 4). Filled then, they would read as this game's.
 - **No expected goals.** ESPN's soccer lists carry none. BSD has them; adding BSD figures is outside this scope.
 
-Proposed shape, not built:
+Proposed shape (what was built differs as noted under "Built"):
 
 1. `competitors.away.statistics` and `.home.statistics`: `[{name, value}]`, ESPN's names, order and `displayValue` strings as sent (a value such as made-attempted stays one string); `null` when absent or before the start.
 2. `provenance.groups.statistics`, source `espn_summary`.
 3. One check for every value against a second reader of saved summaries, mutations, the laboratory mirror and parity, both `CONTRACTS.md`, one live read per sport as games allow.
 4. First consumer in the same change: the prototype page. field-tonight already shows soccer figures from BSD and needs no change.
 
-Time once unheld: today's full local sweep and deploy took about 80 minutes together, and the build comes on top.
+Still open for the owner: which MLB figures to serve out of 171. Until then baseball is not served and the group says why.
 
-Needs the owner before building: which MLB figures to keep out of 171 (the other sports fit whole).
+### Built (2026-12-24, local)
+
+1. `competitors.*.statistics`: `[{name, label, value}]`. `label` was added to the proposed shape, because the page shows ESPN's label and would otherwise show the raw name. A figure with an empty value is left out (none seen in 1,684 saved figures).
+2. Served when the summary's own status says in play or completed. Scheduled and postponed games give `null` and `not_applicable`. An abandoned or suspended match has not been sampled; it is treated the same way.
+3. Baseball: `null`, `unavailable`, `reason: grouped_figures_not_served`.
+4. The prototype page's "Team Box Score" table, which it built itself from ESPN's summary, now reads these lists. It shows the same choice of figures. Before the start it now shows no table; it used to show season figures (streak, points per game, last ten) under that heading.
+
+| check | result |
+|---|---|
+| relay: served lists equal a second reading of 4 real captures (NBA, NFL, college football, Premier League) | pass; red before the change |
+| relay: every deliberate break of the GIO check | 215 of 215 caught |
+| laboratory parity, including each box score with one value emptied | 283 of 283 cases equal |
+| laboratory: mirror self-test, checker self-test, 10 new breaks | pass, pass, all caught |
+| prototype page rows, red on the old page | 36 of 36 pass, 28 of 28 breaks caught |
+| the deployed route serves them | not yet: nothing is pushed |
 
 Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).
 
@@ -324,6 +338,16 @@ Read on the deployed route after the deploy, each compared with ESPN's own entri
 | `scochamp` `espn:401878501` (Arbroath 0-1 Inverness) | L. Stewart 84' `away` `ICT` |
 
 The game line is prompt text and was not read on the deployed Worker; its evidence is the pinned lines (34 events, 49 of 49 breaks caught).
+
+## 6h. Step 4 evidence (2026-12-24; relay and laboratory, local)
+
+The cap of six on `leaders[]` is gone. ESPN's summaries list 6 categories in all for basketball and hockey, 8 to 10 for football and 4 to 10 for soccer (sampled 2026-12-24; no category repeated within a team).
+
+| check | result |
+|---|---|
+| two real captures with more than six categories | red before, pass after |
+| relay: every deliberate break | 208 of 208 caught at this step |
+| laboratory parity | 241 of 241 cases; a capped copy of the mirror fails 2 |
 
 ## 7. Where the replies and the measurements differ
 

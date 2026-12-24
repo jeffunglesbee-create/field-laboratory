@@ -117,6 +117,9 @@ export const FLOORS = [
   { what: 'leaders from nhl_native', seen: o => o.provenance?.groups?.leaders?.source === 'nhl_native' },
   { what: 'leaders from espn_summary', seen: o => o.provenance?.groups?.leaders?.source === 'espn_summary' },
   { what: 'more than six leader categories', seen: o => o.leaders?.length > 6 },
+  { what: 'team figures on both sides', seen: o => o.competitors?.away?.statistics?.length > 0 && o.competitors?.home?.statistics?.length > 0 },
+  { what: 'team figures not applicable before the start', seen: o => o.provenance?.groups?.statistics?.state === 'not_applicable' },
+  { what: 'baseball figures not served, and said so', seen: o => o.provenance?.groups?.statistics?.reason === 'grouped_figures_not_served' },
   { what: 'a series from nhl_native', seen: o => o.provenance?.groups?.series?.source === 'nhl_native' },
   { what: 'a series from espn_summary', seen: o => o.provenance?.groups?.series?.source === 'espn_summary' },
   { what: 'a stored brief', seen: o => o.provenance?.groups?.brief?.state === 'ok' },
@@ -190,6 +193,7 @@ export async function loadRelay(dir) {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
       gameLine: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'game-line-variants-golden.json'), 'utf8')).cases,
       leadersUncapped: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'gio-leaders-uncapped.json'), 'utf8')).cases,
+      teamStatistics: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'gio-team-statistics.json'), 'utf8')).cases,
       bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
     },
   }
@@ -217,6 +221,21 @@ export function buildCases(relay) {
       slateGame: { id: c.event, sport, state: c.state === 'pre' ? 'pre' : 'final', home: { name: c.summary.leaders[0].team.abbreviation, abbr: c.summary.leaders[0].team.abbreviation, score: null }, away: { name: c.summary.leaders[1].team.abbreviation, abbr: c.summary.leaders[1].team.abbreviation, score: null } }, contextRow: null, briefRow: null, summaryResp: c.summary, summaryOk: true,
       identity: { espn: 'slate', espnEventId: c.event, nhleGameId: null, bsd: 'not_applicable', bsdEventId: null }, summaryAttempted: true, briefAttempted: false,
     })
+  }
+
+  // Box scores (step 6, 2026-12-24): each captured one, plus one with a value emptied, under the slate states the two sides gate on.
+  for (const c of F.teamStatistics) {
+    const family = c.league.split('/')[0]
+    const emptied = structuredClone(c.summary)
+    if (emptied.boxscore.teams[0]?.statistics?.[0]) emptied.boxscore.teams[0].statistics[0].displayValue = ''
+    for (const [variant, summaryResp] of [['as sent', c.summary], ['one value emptied', emptied]]) {
+      for (const state of ['pre', 'in', 'final']) {
+        add(family === 'basketball' ? 'nba' : family === 'soccer' ? 'soccer' : 'football', `${c.label}, event ${c.event}, box score ${variant}, slate ${state}`, {
+          slateGame: { id: c.event, sport: c.league.split('/')[1], state, home: { name: 'Home', abbr: 'HOM', score: null }, away: { name: 'Away', abbr: 'AWY', score: null } }, contextRow: null, briefRow: null,
+          summaryResp, summaryOk: true, identity: { espn: 'slate', espnEventId: c.event, nhleGameId: null, bsd: 'not_applicable', bsdEventId: null }, summaryAttempted: true, briefAttempted: false,
+        })
+      }
+    }
   }
 
   // NHL: every captured game, the slate game as the relay's adaptNhle builds one (the NHL's own id, no ESPN id), through the identity rule over the real archive rows.

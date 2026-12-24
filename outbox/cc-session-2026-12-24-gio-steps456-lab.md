@@ -5,3 +5,7 @@ The plan is `docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`. The relay's record
 ## Step 4
 
 The mirror's cap of six is gone; its scenario and mutation now hold the opposite. The parity check gained two games that list more than six and a floor for it: 241 of 241 agree, and a capped copy of the mirror fails 2 cases.
+
+## Step 6 (hold lifted by the owner 2026-12-24)
+
+The mirror gained the relay's team-figure reader, one scenario and 10 breaks (all caught). The object checker now holds `statistics`: its shape, its group and the one reason it may give. Parity: 283 of 283. The plan document records the build in sections 6f and 6h.

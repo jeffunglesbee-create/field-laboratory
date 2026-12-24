@@ -34,6 +34,8 @@ const IDENTITY_BSD = ['archive_stored', 'none', 'lookup_failed', 'not_attempted'
 export const GROUP_NAMES = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief']
 // Step 2a (2026-12-23): the scoreboard's groups. Required only of a producer known to be current (requireGroups), checked whenever present, as the unavailable-players keys are.
 export const BOARD_GROUP_NAMES = ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']
+// Step 6 (2026-12-24): each side's box score. Required only of a producer known to be current, checked whenever present.
+export const STATISTICS_GROUP_NAMES = ['statistics']
 // A group's source names where the value came from; the one that is an upstream with its own state in provenance.sources must have answered.
 const SOURCE_STATE = { espn_summary: s => s.summary, nhl_native: s => s.nhl, bsd: s => s.bsd }
 const idOrNull = v => v === null || typeof v === 'string'
@@ -66,6 +68,7 @@ export function checkGio(gio, eventId, { requireGroups = false } = {}) {
   checkGroups(gio, fails, requireGroups)
   checkUnavailable(gio, fails, requireGroups)
   checkBoard(gio, fails, requireGroups)
+  checkStatistics(gio, fails, requireGroups)
   return fails
 }
 
@@ -127,6 +130,7 @@ const HAS = {
   status: g => (g.status ?? null) !== null,
   situation: g => (g.situation ?? null) !== null,
   scoring: g => (g.scoring ?? null) !== null,
+  statistics: g => ['away', 'home'].some(x => (g.competitors?.[x]?.statistics ?? null) !== null),
 }
 // The `scoreboard` group is the read itself: ok with no round and no note is ordinary, and a read that is not ok leaves every field it feeds null.
 const fromBoard = g => Boolean(g.context?.round ?? g.context?.note) || HAS.team(g) || HAS.probables(g) || HAS.status(g) || HAS.situation(g) || HAS.scoring(g) || (g.scoreboard ?? null) !== null
@@ -137,7 +141,7 @@ function checkGroups(gio, fails, require) {
   if (groups === undefined) { if (require) fails.push('provenance.groups is missing'); return }
   if (!groups || typeof groups !== 'object') { fails.push('provenance.groups is not an object'); return }
   const src = gio.provenance?.sources ?? {}
-  for (const name of [...GROUP_NAMES, ...BOARD_GROUP_NAMES.filter(n => require || groups[n] !== undefined)]) {
+  for (const name of [...GROUP_NAMES, ...BOARD_GROUP_NAMES.filter(n => require || groups[n] !== undefined), ...STATISTICS_GROUP_NAMES.filter(n => require || groups[n] !== undefined)]) {
     const g = groups[name]
     if (!g || typeof g !== 'object') { fails.push(`provenance.groups.${name} is missing`); continue }
     if (!GROUP_STATES.includes(g.state)) { fails.push(`provenance.groups.${name}.state is ${JSON.stringify(g.state)}, not one of ${GROUP_STATES.join(' | ')}`); continue }
@@ -167,6 +171,22 @@ function checkGroups(gio, fails, require) {
     if (g.state === 'ok' && upstream && upstream(src) !== 'ok') fails.push(`provenance.groups.${name} is sourced from ${g.source} and provenance.sources says that source is ${JSON.stringify(upstream(src))}`)
     if (g.state === 'ok' && g.source === 'archive' && src.context === 'unavailable') fails.push(`provenance.groups.${name} is sourced from the archive and provenance.sources.context is unavailable`)
   }
+}
+
+// Team figures (relay CONTRACTS.md, "Team figures", 2026-12-24): per side null, or a list of {name, label, value} with at least one entry. The only reason a group gives is baseball's.
+function checkStatistics(gio, fails, require) {
+  for (const side of SIDES) {
+    const c = gio.competitors?.[side] ?? {}
+    if (!('statistics' in c)) { if (require) fails.push(`competitors.${side}.statistics is missing`); continue }
+    const list = c.statistics
+    if (list === null) continue
+    if (!Array.isArray(list) || list.length === 0) { fails.push(`competitors.${side}.statistics is not null or a list with an entry`); continue }
+    list.forEach((e, i) => {
+      if (!exactly(e, ['name', 'label', 'value']) || typeof e.name !== 'string' || !e.name || !textOrNull(e.label) || typeof e.value !== 'string' || !e.value) fails.push(`competitors.${side}.statistics[${i}] is not {name, label, value}`)
+    })
+  }
+  const group = gio.provenance?.groups?.statistics
+  if (group && 'reason' in group && !(group.state === 'unavailable' && group.reason === 'grouped_figures_not_served')) fails.push(`provenance.groups.statistics carries a reason (${JSON.stringify(group.reason)}) that does not go with ${group.state}`)
 }
 
 // Who is unavailable (relay CONTRACTS.md, "Who is unavailable", 2026-12-16): per-side counts of injured and suspended players and the named list BSD gave, served together or not at all. The counts are
@@ -289,8 +309,8 @@ function selfTest() {
     espnEventId: '401892930',
     identity: { espn: 'archive_twin', bsd: 'not_applicable', providerIds: { espn: '401892930', nhle: '2026020535', bsd: null } },
     competitors: {
-      away: { name: 'San Jose Sharks', linescores: [1, 0, 1], shortName: 'Sharks', rank: null, records: { total: '10-20-1', home: '5-9-0', road: '5-11-1', conference: null }, probable: null, teamLeaders: null },
-      home: { name: 'Montréal Canadiens', linescores: [2, 1, 2], shortName: 'Canadiens', rank: null, records: null, probable: null, teamLeaders: null },
+      away: { name: 'San Jose Sharks', linescores: [1, 0, 1], statistics: [{ name: 'goals', label: 'Goals', value: '2' }], shortName: 'Sharks', rank: null, records: { total: '10-20-1', home: '5-9-0', road: '5-11-1', conference: null }, probable: null, teamLeaders: null },
+      home: { name: 'Montréal Canadiens', linescores: [2, 1, 2], statistics: [{ name: 'goals', label: null, value: '5' }], shortName: 'Canadiens', rank: null, records: null, probable: null, teamLeaders: null },
     },
     status: { detail: 'Final', clock: '0:00', period: 3 },
     situation: null,
@@ -309,6 +329,7 @@ function selfTest() {
         broadcast: { state: 'ok', source: 'nhl_native', territory: 'US' },
         linescores: { state: 'ok', source: 'nhl_native' },
         leaders: { state: 'ok', source: 'espn_summary' },
+        statistics: { state: 'ok', source: 'espn_summary' },
         market: { state: 'ok', source: 'espn_summary' },
         injuries: { state: 'ok', source: 'espn_summary' },
         series: { state: 'ok', source: 'espn_summary' },
@@ -377,6 +398,15 @@ function selfTest() {
     ['a scoreboard group not ok with its facts beside it', g => { notOk(g, 'scoreboard') }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
     ['a scoreboard group not ok with only a note beside it', g => { noBoard(g, 'unavailable'); g.context.note = 'Cup Final' }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
     // The needle names the ENUMERATION rule ("not one of ..."): `identity.espn is` alone also matches the rule for an id carried beside a status that found none, and the case then passed with the enumeration rule deleted (mutation gio-check-identity-espn-unchecked survived).
+    ['a statistics group ok with no figures', g => { g.competitors.away.statistics = null; g.competitors.home.statistics = null }, 'provenance.groups.statistics is ok and there is no statistics value'],
+    ['figures beside a statistics group that is not ok', g => { notOk(g, 'statistics') }, 'provenance.groups.statistics is unavailable and there is a statistics value'],
+    ['figures that are an object and not a list', g => { g.competitors.away.statistics = { goals: '2' } }, 'competitors.away.statistics is not null or a list'],
+    ['an empty list of figures', g => { g.competitors.home.statistics = [] }, 'competitors.home.statistics is not null or a list'],
+    ['a figure with no name', g => { g.competitors.away.statistics[0].name = '' }, 'competitors.away.statistics[0] is not {name, label, value}'],
+    ['a figure whose value is a number', g => { g.competitors.home.statistics[0].value = 5 }, 'competitors.home.statistics[0] is not {name, label, value}'],
+    ['a figure with an empty value', g => { g.competitors.home.statistics[0].value = '' }, 'competitors.home.statistics[0] is not {name, label, value}'],
+    ['a figure carrying a key of its own', g => { g.competitors.away.statistics[0].rank = 1 }, 'competitors.away.statistics[0] is not {name, label, value}'],
+    ['a reason on a statistics group that is ok', g => { g.provenance.groups.statistics.reason = 'grouped_figures_not_served' }, 'carries a reason'],
     ['identity.espn outside the enumeration', g => { g.identity.espn = 'wat' }, 'not one of slate | archive_twin'],
     ['identity.bsd outside the enumeration', g => { g.identity.bsd = 'wat' }, 'not one of archive_stored'],
     ['no providerIds', g => { delete g.identity.providerIds }, 'identity.providerIds is missing'],
@@ -449,6 +479,7 @@ function selfTest() {
       for (const k of ['leaders', 'series']) g.provenance.groups[k].source = 'nhl_native'
       notOk(g, 'market', { state: 'not_attempted' }); g.market = null
       notOk(g, 'injuries', { state: 'not_attempted' }); g.context.injuriesCount = null
+      notOk(g, 'statistics', { state: 'not_attempted' }); g.competitors.away.statistics = null; g.competitors.home.statistics = null
     }, undefined],
     ['a BSD refusal: sources.bsd unavailable and the venue group carrying the reason', g => {
       g.provenance.sources.bsd = 'unavailable'; g.provenance.groups.venue.bsd = 'kickoff_mismatch'; g.identity.bsd = 'archive_stored'; g.identity.providerIds.bsd = '642951'
@@ -501,7 +532,9 @@ function selfTest() {
     if (!missing.some(m => m.includes(`context.${k} is missing`))) { console.error(`check-gio-live self-test FAIL: with requireGroups, a missing context.${k} was not caught by name (got: ${missing.join('; ') || 'nothing'})`); process.exit(1) }
   }
   // A producer known to be current serves the three scoreboard groups too: one missing is named under requireGroups.
-  for (const k of ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']) {
+  { const g = goodNew(); delete g.competitors.away.statistics
+    if (!checkGio(g, '401892930', { requireGroups: true }).some(m => m.includes('competitors.away.statistics is missing'))) { console.error('check-gio-live self-test FAIL: with requireGroups, missing team figures were not caught by name'); process.exit(1) } }
+  for (const k of ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring', 'statistics']) {
     const g = goodNew(); delete g.provenance.groups[k]
     if (!checkGio(g, '401892930', { requireGroups: true }).some(m => m.includes(`provenance.groups.${k} is missing`))) { console.error(`check-gio-live self-test FAIL: with requireGroups, a missing ${k} group was not caught by name`); process.exit(1) }
   }
