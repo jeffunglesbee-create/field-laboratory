@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `66a296c` | 2026-12-23 | [cc-session-2026-12-23-gio-live-read-lab.md](cc-session-2026-12-23-gio-live-read-lab.md) | docs: record the live reads of the GIO migration |
+| `d0d3ff9` | 2026-12-23 | [cc-session-2026-12-23-team-side-scope-lab.md](cc-session-2026-12-23-team-side-scope-lab.md) | docs: scope the team on goals and red cards, and shootout kicks served as goals |
+| `6cc9d0a` | 2026-12-23 | [cc-session-2026-12-23-team-stats-scope-lab.md](cc-session-2026-12-23-team-stats-scope-lab.md) | docs: team statistics for the GIO, scoped and held |
+| `b1330cd` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `63d1624` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51418667048 |
 | `24cff80` | 2026-12-23 | [cc-session-2026-12-23-live-checks-paging-lab.md](cc-session-2026-12-23-live-checks-paging-lab.md) | fix: the live-checks record stops a paging that does not advance |
 | `a6ae23c` | 2026-12-23 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51412475197 |
