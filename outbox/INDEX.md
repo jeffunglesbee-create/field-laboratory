@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `f6ee37c` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | feat: the map for Wyoming against Tulane, from a runner's numbers |
+| `f6ee37c` | 2026-12-24 | [cfb-map-2026-12-24-wyoming-tulane.html](cfb-map-2026-12-24-wyoming-tulane.html) | feat: the map for Wyoming against Tulane, from a runner's numbers |
+| `f6ee37c` | 2026-12-24 | [cfb-map-2026-12-24-wyoming-tulane.json](cfb-map-2026-12-24-wyoming-tulane.json) | feat: the map for Wyoming against Tulane, from a runner's numbers |
 | `538f4fd` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | fix: the map's colour key holds one line on a phone, and the run log shows home against away |
 | `cea7b5d` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | fix: the map's short and deep line is read from the best separator |
 | `3022208` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | feat: first college zone map, two offenses going into one game |
