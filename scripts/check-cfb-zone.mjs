@@ -2,14 +2,9 @@
 // The checks of scripts/cfb-zone-lib.mjs (docs/CC-CMD-2026-12-24-cfb-zone-adjustment.md). SYNTHETIC DATA ONLY, so no real number exists before the pre-registered run.
 // scripts/mutate-cfb-zone.mjs breaks the model on purpose, one defect at a time, and requires this file to go red for each.
 //
-//   node scripts/check-cfb-zone.mjs        (CFB_ZONE_LIB=<path> checks a COPY of the model; the mutation harness uses it)
-import path from 'node:path'
-import { pathToFileURL, fileURLToPath } from 'node:url'
+//   node scripts/check-cfb-zone.mjs        (scripts/mutate-cfb-zone.mjs runs a COPY of the three files with --self-test, the form scripts/mutate-copy-check.mjs requires)
+import * as M from './cfb-zone-lib.mjs'
 import { season } from './cfb-zone-synthetic.mjs'
-
-const HERE = path.dirname(fileURLToPath(import.meta.url))
-const FILE = process.env.CFB_ZONE_LIB ? process.env.CFB_ZONE_LIB : path.join(HERE, 'cfb-zone-lib.mjs')
-const M = await import(pathToFileURL(FILE).href)
 
 let n = 0, bad = 0
 const check = (name, ok, detail = '') => { n++; if (!ok) { bad++; console.log(`FAIL  ${name}${detail ? `\n      -> ${detail}` : ''}`) } }

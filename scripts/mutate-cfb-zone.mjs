@@ -1,7 +1,10 @@
 #!/usr/bin/env node
-// Rule 90 for scripts/check-cfb-zone.mjs: each defect below goes into a COPY of scripts/cfb-zone-lib.mjs, and the checks must go red on every one.
-// An anchor that is missing or not unique is a harness error, never a pass. The unmutated copy must be green first.
-import { readFileSync, writeFileSync, mkdtempSync, rmSync } from 'node:fs'
+// Rule 90 for scripts/check-cfb-zone.mjs: each defect below goes into a COPY of scripts/cfb-zone-lib.mjs, beside copies of the checks, and the checks must go red on every one.
+// A catch needs a non-zero exit AND a FAIL line: a crash with no FAIL line is not a catch. An anchor that is missing or not unique is a harness error, never a pass.
+// scripts/mutate-copy-check.mjs runs this as it runs every scripts/mutate-*: the temporary directory is its real path, the control requires the tally line, and the copy is removed on every way out.
+//
+//   node scripts/mutate-cfb-zone.mjs
+import { readFileSync, writeFileSync, copyFileSync, mkdtempSync, rmSync, realpathSync } from 'node:fs'
 import { spawnSync } from 'node:child_process'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -28,23 +31,29 @@ const MUTANTS = [
   ['the season total counts sacks', 'teams.has(x.offense) && x.isSack !== true && x.isKneel !== true', 'teams.has(x.offense) && x.isKneel !== true'],
 ]
 
-const dir = mkdtempSync(path.join(tmpdir(), 'mutate-cfb-zone-'))
+const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'mutate-cfb-zone-')))
+process.on('exit', () => rmSync(dir, { recursive: true, force: true }))
+for (const signal of ['SIGINT', 'SIGTERM']) process.on(signal, () => process.exit(130))
+for (const name of ['check-cfb-zone.mjs', 'cfb-zone-synthetic.mjs']) copyFileSync(path.join(HERE, name), path.join(dir, name))
 const checkWith = text => {
-  const file = path.join(dir, 'lib.mjs')
-  writeFileSync(file, text)
-  return spawnSync(process.execPath, [path.join(HERE, 'check-cfb-zone.mjs')], { env: { ...process.env, CFB_ZONE_LIB: file }, encoding: 'utf8', timeout: 300000 })
+  writeFileSync(path.join(dir, 'cfb-zone-lib.mjs'), text)
+  return spawnSync(process.execPath, [path.join(dir, 'check-cfb-zone.mjs'), '--self-test'], { encoding: 'utf8', timeout: 300000 })
 }
 
-let caught = 0, errors = 0
+// POSITIVE CONTROL: exit 0 is also what a copy that never ran gives, so the tally line of a finished run is required.
 const control = checkWith(source)
-if (control.status !== 0) { console.log(`CONTROL RED: the unmutated copy fails\n${control.stdout}${control.stderr}`); errors++ } else {
-  for (const [name, find, put] of MUTANTS) {
-    const hits = source.split(find).length - 1
-    if (hits !== 1) { console.log(`HARNESS ERROR  ${name}: anchor found ${hits} times`); errors++; continue }
-    const result = checkWith(source.replace(find, () => put))
-    if (result.status !== 0) { caught++; console.log(`CAUGHT      ${name}`) } else console.log(`NOT CAUGHT  ${name}`)
-  }
+if (control.status !== 0 || !/^cfb-zone: ([1-9]\d*)\/\1 checks held$/m.test(control.stdout)) {
+  console.log(`FAIL: the UNMUTATED copy is red, or its checks never ran (exit ${control.status})\n${control.stdout}${control.stderr}`)
+  process.exit(1)
 }
-rmSync(dir, { recursive: true, force: true })
-console.log(`coverage: ${caught} of ${MUTANTS.length} defects caught, ${errors} harness errors`)
+console.log('positive control: the unmutated copy passes')
+
+let caught = 0, errors = 0
+for (const [name, find, put] of MUTANTS) {
+  const hits = source.split(find).length - 1
+  if (hits !== 1) { console.log(`HARNESS ERROR  ${name}: anchor found ${hits} times`); errors++; continue }
+  const result = checkWith(source.replace(find, () => put))
+  if (result.status !== 0 && /^FAIL /m.test(result.stdout)) { caught++; console.log(`CAUGHT      ${name}`) } else console.log(`NOT CAUGHT  ${name} (exit ${result.status})`)
+}
+console.log(`\n${caught} of ${MUTANTS.length} mutations caught, ${errors} harness errors`)
 process.exitCode = caught === MUTANTS.length && errors === 0 ? 0 : 1
