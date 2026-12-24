@@ -209,6 +209,8 @@ Live soccer reads, deployed route against ESPN, 2026-12-23 (`scochamp`; all afte
 - ESPN's soccer pre-game leaders repeat a category ("goals" and "goalsLeaders"); served as sent.
 - College football events carry no `details` list, so goals and red cards read `unavailable` there.
 
+Later live reads (2026-12-24, about 00:12Z), deployed route against ESPN's scoreboard: two NBA games in the first quarter (`401910172`, `401910173`) and one college football game at halftime (`401874413`). Team leaders, last play and the football period scores (10, 21 and 0, 0) equal ESPN's. One first NBA score read was 3 behind ESPN and five re-reads about 25 s apart matched; the cause was not established. NHL, NFL, college basketball, WNBA and MLB are still not read live.
+
 ## 6e. Step 3 evidence (2026-12-23; relay and laboratory)
 
 Period scores for NFL and CFB come from the scoreboard event the route already reads, when neither the slate nor the NHL gave a list. Before the change the deployed route served `null` for NFL `espn:401873133` and CFB `espn:401874297` (read about 17:50Z).
