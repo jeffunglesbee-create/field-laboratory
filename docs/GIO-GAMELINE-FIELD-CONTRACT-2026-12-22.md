@@ -32,7 +32,7 @@ The owner forwarded two replies (ChatGPT, Gemini). Both say `/v2/gio` should ser
 
 The state words differ too: ESPN `in` and `post`, GIO `live` and `final`.
 
-Found on the way, not fixed: ESPN puts NFL leaders on the game, not on the team (224 of 241 saved NFL events have no team leaders). The line reads only the team, so the brief writer almost never gets NFL leaders. Fixing it changes the line's text, so it is a separate change.
+Found on the way, not fixed: ESPN puts NFL leaders on the game, not on the team (224 of 241 saved NFL events have no team leaders). The line reads only the team, so the brief writer almost never gets NFL leaders. Fixing it changes the line's text, so it is a separate change. Fixed in the relay on 2026-12-24 (owner: "#1, yes fix"): a side with no list of its own takes the categories of `competitions[0].leaders` whose player is on its team. ESPN names one player per category, so a side that leads none still has none (7 of 17 finals sampled).
 
 ## 3. Field contract
 
@@ -58,7 +58,7 @@ Step 2a built the short name, rank, records, round, note and probable starter ro
 | market line | `odds[0]` | another feed's (`market`) | `scoreboard.odds` |
 | indoor | `venue.indoor` | ruled value (surface or roof) | `scoreboard.indoor` |
 | first broadcast | `broadcasts[0].names[0]` | another list (`streams`) | `scoreboard.broadcast` |
-| team leaders, top 3 | `competitors[].leaders` | another feed's (`leaders[]`) | `competitors.*.teamLeaders`, with `window` |
+| team leaders, top 3 | `competitors[].leaders`; football once play starts: `competitions[0].leaders` by team id | another feed's (`leaders[]`) | `competitors.*.teamLeaders`, with `window` |
 | probable starter | `probables[0]` | missing | `competitors.*.probable{player,wins,losses,era}` |
 | venue name | `venue.fullName` | present | unchanged |
 
@@ -283,7 +283,7 @@ Still open for the owner: which MLB figures to serve out of 171. Until then base
 | laboratory parity, including each box score with one value emptied | 283 of 283 cases equal |
 | laboratory: mirror self-test, checker self-test, 10 new breaks | pass, pass, all caught |
 | prototype page rows, red on the old page | 36 of 36 pass, 28 of 28 breaks caught |
-| the deployed route serves them | not yet: nothing is pushed |
+| the deployed route serves them | yes: relay run 51505321885 |
 
 Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).
 

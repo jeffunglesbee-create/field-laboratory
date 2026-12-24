@@ -187,6 +187,7 @@ function boardLinescores(side) {
 }
 
 // `teamLeaders` is the scoreboard's own list for that side (at most three), labelled by the game's state as the line labels it; it is not `leaders[]`, which comes from another feed.
+// For football once play starts the scoreboard lists leaders on the game; the relay's reader gives each side the categories its own player leads.
 function boardSide(team, state = null) {
   const rec = team?.records ?? null;
   const records = rec && Object.values(rec).some(v => present(v))
