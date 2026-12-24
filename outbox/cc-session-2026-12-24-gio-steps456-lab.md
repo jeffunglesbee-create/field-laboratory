@@ -13,3 +13,7 @@ The mirror gained the relay's team-figure reader, one scenario and 10 breaks (al
 ## Step 5
 
 The client page reads the newer facts (its record: `jubilant-bassoon` `outbox/cc-session-2026-12-24-gio-steps456-client.md`). The plan document now says one page calls `/v2/gio`, not two: field-tonight has only a decoder, used by its test suite.
+
+## Half-time line
+
+The relay game line no longer prints down and distance at half time (relay `671f9d9d0`, its own commit; record in the relay session doc). `/v2/gio` still serves the situation as sent, so the mirror here is unchanged.
