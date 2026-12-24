@@ -83,3 +83,23 @@ The flag decides nothing. How much of the venue's effect on run direction is rec
 
 **What a map should take from this (a reading, not part of the rule):** on runs the venue alone predicts better than the team's own share (1.37% against 0.96%), so a team's recorded run direction depends partly on where its games were played.
 The team-and-venue fit predicts better than the team's share alone (0.55386 against 0.55826; no interval was computed for that pair). A run map should show the team's share with the venue taken out.
+
+## One game against its map (added 2026-12-24, before either game was played)
+
+Owner, "Yes" to: compare where each team actually threw and ran against the two maps (Wyoming at Tulane, San Diego State at UNLV) once the play data is posted.
+
+**What one game can show** (seeded simulation on the frozen maps, 30 passes or 35 runs a team): if a map were exactly right, the game would still sit closer to it than to the
+college average only 56 to 62% of the time for seven of the eight team and play-type pairs, and 75% for Wyoming's runs. So this is a description of two games. It gives no verdict on the maps,
+and the maps' method is not changed because of it.
+
+**Rule** (`compareGame` and `ACTUAL_RULE` in `scripts/cfb-actual-lib.mjs` are the same thing as code):
+- The map is the committed file as shown on the site. Nothing in it is refitted.
+- The plays are the game's rows, with the map's zones and exclusions: sacks and kneels out, a play with no zone counted and left out.
+- Per team and play type: the game's share in each zone, beside the map and the college average.
+- Score: the mean over plays of `brier(map) - brier(average)` (the share test's own `brier`). Negative means the game sat closer to the map.
+- Beside each score: how often it would be negative at that many plays if the map were right, and if the average were right.
+- A completed game only. A team and type with fewer than 10 zoned plays gets counts and no score.
+- Runs are also scored with the game stadium's recording effect added to both the map and the average, because the map has that effect taken out and the game's scorer does not.
+  The effect is the share test's team-and-venue fit on games that started before this one; a stadium with no such play gets no second score.
+
+**Done:** one run prints both games as COMPARED; the result file is committed to `outbox/` with its sha256; the owner is told what each team did beside its map and what that does not show.

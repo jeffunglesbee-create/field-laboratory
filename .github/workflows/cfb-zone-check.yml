@@ -16,6 +16,10 @@ on:
       - 'scripts/cfb-map-*.mjs'
       - 'scripts/check-cfb-map.mjs'
       - 'scripts/mutate-cfb-map.mjs'
+      - 'scripts/cfb-actual-*.mjs'
+      - 'scripts/check-cfb-actual.mjs'
+      - 'scripts/mutate-cfb-actual.mjs'
+      - 'outbox/cfb-map-2026-12-24-*.json'
       - 'outbox/cfb-share-result-2026-12-24.json'
       - '.github/workflows/cfb-zone-check.yml'
 
@@ -59,3 +63,11 @@ jobs:
         run: |
           node scripts/cfb-map-run.mjs --self-test > cfb-map-self-test.out
           grep -E '^(GAME|DATA|MAP-SHA256)' cfb-map-self-test.out
+      - name: The one-game comparison's checks
+        run: node scripts/check-cfb-actual.mjs
+      - name: Every deliberate break of the comparison turns its checks red
+        run: node scripts/mutate-cfb-actual.mjs
+      - name: The comparison's runner path works end to end on synthetic data
+        run: |
+          node scripts/cfb-actual-run.mjs --self-test > cfb-actual-self-test.out
+          grep -E '^(GAME|ACTUAL-SHA256)' cfb-actual-self-test.out
