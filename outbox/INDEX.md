@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `4828ce1` | 2026-12-24 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-24 [skip ci] |
+| `4828ce1` | 2026-12-24 | [sport-vocabulary-2026-12-24T07-35-50-492Z.json](sport-vocabulary-2026-12-24T07-35-50-492Z.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
+| `27db695` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-adjustment.md](cc-session-2026-12-24-cfb-zone-adjustment.md) | docs: record the green runs for the zone work |
+| `f4751ac` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `5410ad7` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51513289094 |
 | `f86b600` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-adjustment.md](cc-session-2026-12-24-cfb-zone-adjustment.md) | fix: the zone mutation script follows the repo's copy-and-control contract |
 | `d606dbf` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | docs: record the GIO steps 4 to 6 deploy and what was read after it |
