@@ -128,7 +128,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 (deployed 2026-12-24) | leaders cap | every category in the summary is served; section 6h |
-| 5 (prototype deployed 2026-12-24; field-tonight built 2026-12-24, not pushed) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
+| 5 (prototype and field-tonight deployed 2026-12-24; hockey on field-tonight needs the relay fix of section 6i) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
 | 6 (deployed 2026-12-24) | team statistics | section 6f; the hold was lifted 2026-12-24 |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
@@ -363,7 +363,9 @@ The prototype page's Game Intelligence block shows the newer facts: occasion, st
 
 **field-tonight:** no screen there called `/v2/gio`, so there was nothing to switch.
 
-**field-tonight, later on 2026-12-24 (owner: option 1; built and committed there as `f3a56d6`, not pushed, so not deployed).** The Dossier has one new block read from `/v2/gio`, with only what the page lacked: down and distance or outs and the last play for a game in play, team figures, and injury counts (not for the NFL). Soccer is never asked. Its decoder now keeps a record whose `id`, `sport`, `league` or `state` is null. Confidence gate there 15 of 15; no deployed page has been read.
+**field-tonight, later on 2026-12-24 (owner: option 1; commit `f3a56d6`, pushed and deployed: the live `version.txt` read equal to it).** The Dossier has one new block read from `/v2/gio`, with only what the page lacked: down and distance or outs and the last play for a game in play, team figures, and injury counts (not for the NFL). Soccer is never asked. Its decoder now keeps a record whose `id`, `sport`, `league` or `state` is null. Confidence gate there 15 of 15; the deployed page has not been rendered.
+
+**Found after that deploy:** the page asks with ESPN's event id, and for the NHL the relay answered 404 (4 of 4 games of 2026-12-22; the five other sports asked answered 200). The relay finds an NHL game by that id through its archive twin once relay commit `ea4afc3c8` is deployed; until then every NHL Dossier shows "unavailable". Read on live data: 27 of 27 ids of 2026-12-20 to 12-22 find their game.
 
 ## 7. Where the replies and the measurements differ
 
