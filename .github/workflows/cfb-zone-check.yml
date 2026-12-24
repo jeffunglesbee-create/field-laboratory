@@ -1,4 +1,4 @@
-# The checks of the college zone model (docs/CC-CMD-2026-12-24-cfb-zone-adjustment.md): the checks, the deliberate breaks, and the runner on synthetic data.
+# The checks of the college zone models (docs/CC-CMD-2026-12-24-cfb-zone-adjustment.md and -shares.md): the checks, the deliberate breaks, and the runners on synthetic data.
 # No secret, no network, nothing written. The run on real plays is field-relay-nba's cfb-zone-test.yml, where the vendor key is.
 name: cfb-zone-check
 
@@ -10,6 +10,9 @@ on:
       - 'scripts/cfb-zone-*.mjs'
       - 'scripts/check-cfb-zone.mjs'
       - 'scripts/mutate-cfb-zone.mjs'
+      - 'scripts/cfb-share-*.mjs'
+      - 'scripts/check-cfb-share.mjs'
+      - 'scripts/mutate-cfb-share.mjs'
       - '.github/workflows/cfb-zone-check.yml'
 
 permissions:
@@ -36,3 +39,11 @@ jobs:
         run: |
           node scripts/cfb-zone-run.mjs --self-test > cfb-zone-self-test.out
           grep -E '^(VERDICT|INTEGRITY)' cfb-zone-self-test.out
+      - name: The share checks hold on synthetic data
+        run: node scripts/check-cfb-share.mjs
+      - name: Every deliberate break of the share model turns its checks red
+        run: node scripts/mutate-cfb-share.mjs
+      - name: The share runner path works end to end on synthetic data
+        run: |
+          node scripts/cfb-share-run.mjs --self-test > cfb-share-self-test.out
+          grep -E '^(VERDICT|INTEGRITY)' cfb-share-self-test.out
