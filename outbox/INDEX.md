@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6de2b7f` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51603041507 |
+| `6c52341` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-shares.md](cc-session-2026-12-24-cfb-zone-shares.md) | docs: result of the zone share test, passes and runs both hold |
+| `6c52341` | 2026-12-24 | [cfb-share-result-2026-12-24.json](cfb-share-result-2026-12-24.json) | docs: result of the zone share test, passes and runs both hold |
+| `7639607` | 2026-12-24 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-24T14:21 [skip ci] |
+| `12b2e1e` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-shares.md](cc-session-2026-12-24-cfb-zone-shares.md) | feat: where college teams throw and run, with the test written before the data |
 | `d41e4e5` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `4828ce1` | 2026-12-24 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-24 [skip ci] |
 | `4828ce1` | 2026-12-24 | [sport-vocabulary-2026-12-24T07-35-50-492Z.json](sport-vocabulary-2026-12-24T07-35-50-492Z.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
