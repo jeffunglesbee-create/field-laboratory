@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `cea7b5d` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | fix: the map's short and deep line is read from the best separator |
+| `3022208` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | feat: first college zone map, two offenses going into one game |
+| `9640c35` | 2026-12-24 | [live-checks-by-sport-2026-12-23.json](live-checks-by-sport-2026-12-23.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51611448839 |
+| `0ef0cf8` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `6de2b7f` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51603041507 |
 | `6c52341` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-shares.md](cc-session-2026-12-24-cfb-zone-shares.md) | docs: result of the zone share test, passes and runs both hold |
 | `6c52341` | 2026-12-24 | [cfb-share-result-2026-12-24.json](cfb-share-result-2026-12-24.json) | docs: result of the zone share test, passes and runs both hold |
