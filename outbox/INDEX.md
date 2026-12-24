@@ -12,10 +12,16 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `19344de` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51641559960 |
+| `34f2883` | 2026-12-24 | [cc-session-2026-12-24-cfb-one-game-against-its-map.md](cc-session-2026-12-24-cfb-one-game-against-its-map.md) | feat: compare each bowl game with the zone map frozen before it |
+| `4c0da79` | 2026-12-24 | [cc-session-2026-12-24-field-tonight-gio-block-lab.md](cc-session-2026-12-24-field-tonight-gio-block-lab.md) | docs: the NHL ESPN id fix is deployed; 27 of 27 answer on the live relay |
+| `0212127` | 2026-12-24 | [cc-session-2026-12-24-field-tonight-gio-block-lab.md](cc-session-2026-12-24-field-tonight-gio-block-lab.md) | docs: field-tonight's GIO block is deployed, and hockey answered 404 until the relay fix |
+| `c464551` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3042266` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51616000647 |
 | `14bc7f5` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | docs: the map for San Diego State against UNLV, from a runner's numbers |
 | `14bc7f5` | 2026-12-24 | [cfb-map-2026-12-24-san-diego-state-unlv.html](cfb-map-2026-12-24-san-diego-state-unlv.html) | docs: the map for San Diego State against UNLV, from a runner's numbers |
 | `14bc7f5` | 2026-12-24 | [cfb-map-2026-12-24-san-diego-state-unlv.json](cfb-map-2026-12-24-san-diego-state-unlv.json) | docs: the map for San Diego State against UNLV, from a runner's numbers |
+| `345587b` | 2026-12-24 | [cc-session-2026-12-24-field-tonight-gio-block-lab.md](cc-session-2026-12-24-field-tonight-gio-block-lab.md) | docs: record field-tonight's Dossier block from GIO (built there as f3a56d6, not pushed) |
 | `f6ee37c` | 2026-12-24 | [cc-session-2026-12-24-cfb-zone-map.md](cc-session-2026-12-24-cfb-zone-map.md) | feat: the map for Wyoming against Tulane, from a runner's numbers |
 | `f6ee37c` | 2026-12-24 | [cfb-map-2026-12-24-wyoming-tulane.html](cfb-map-2026-12-24-wyoming-tulane.html) | feat: the map for Wyoming against Tulane, from a runner's numbers |
 | `f6ee37c` | 2026-12-24 | [cfb-map-2026-12-24-wyoming-tulane.json](cfb-map-2026-12-24-wyoming-tulane.json) | feat: the map for Wyoming against Tulane, from a runner's numbers |
