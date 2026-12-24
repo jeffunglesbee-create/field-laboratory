@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c72cbe0` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51505413512 |
+| `21201da` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `77524b3` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | docs: note the half-time line fix in the GIO steps record |
+| `c19e09f` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | docs: GIO step 5 evidence; one page calls /v2/gio, not two |
+| `347f42e` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | feat: the GIO mirror serves team figures, and the checker holds their shape |
+| `127e720` | 2026-12-24 | [cc-session-2026-12-24-gio-steps456-lab.md](cc-session-2026-12-24-gio-steps456-lab.md) | feat: the GIO mirror keeps every leader category, and parity holds it |
 | `39665f1` | 2026-12-24 | [cc-session-2026-12-24-live-shapes-lab.md](cc-session-2026-12-24-live-shapes-lab.md) | docs: record the live reads of NBA and college football through /v2/gio |
 | `857a72e` | 2026-12-23 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-23T23:30 [skip ci] |
 | `9d447ce` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
