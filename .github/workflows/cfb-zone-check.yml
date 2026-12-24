@@ -1,0 +1,38 @@
+# The checks of the college zone model (docs/CC-CMD-2026-12-24-cfb-zone-adjustment.md): the checks, the deliberate breaks, and the runner on synthetic data.
+# No secret, no network, nothing written. The run on real plays is field-relay-nba's cfb-zone-test.yml, where the vendor key is.
+name: cfb-zone-check
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/cfb-zone-*.mjs'
+      - 'scripts/check-cfb-zone.mjs'
+      - 'scripts/mutate-cfb-zone.mjs'
+      - '.github/workflows/cfb-zone-check.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cfb-zone-check-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: The checks hold on synthetic data
+        run: node scripts/check-cfb-zone.mjs
+      - name: Every deliberate break of the model turns the checks red
+        run: node scripts/mutate-cfb-zone.mjs
+      - name: The runner path works end to end on synthetic data
+        run: |
+          node scripts/cfb-zone-run.mjs --self-test > cfb-zone-self-test.out
+          grep -E '^(VERDICT|INTEGRITY)' cfb-zone-self-test.out
