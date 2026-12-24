@@ -1,0 +1,271 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-23",
+ "complete": true,
+ "read_at": "2026-12-24T15:08:31.816Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-23",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 321 of 321 rows for the UTC date 2026-12-23 in 2 page(s); 3 sport label(s); 35 distinct briefs; 312 clean, 9 retried-accepted, 0 refused; 9 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 321,
+  "briefs": 35,
+  "clean": 312,
+  "retried_accepted": 9,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 60,
+   "briefs": 6,
+   "clean": 51,
+   "retried_accepted": 9,
+   "refused": 0,
+   "hits": 9,
+   "hit_rate": 0.15,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 6,
+    "no-clear-reading": 45,
+    "calls-a-live-game-final": 9
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 186,
+   "briefs": 18,
+   "clean": 186,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 5,
+    "no-clear-reading": 181
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 75,
+   "briefs": 11,
+   "clean": 75,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 10,
+    "no-clear-reading": 65
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 1685,
+   "recorded_at": "2026-12-23 01:16:22",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401874411",
+   "game_id": "401874411",
+   "sport": "CFB",
+   "job_id": "492ae664-452a-4723-ba4d-4bfa3497b37b",
+   "cycle_id": "a0f6818f-a8ea-4f1f-acea-6dbbdf586935",
+   "game_hash": "3ad4730d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Arizona State and Washington meet at Independence Stadium for the Radiance Technologies Independence Bowl on ESPN. Arizona State finished this season 6-6, while Washington enters at 8-4. Washington holds a 9.5-point spread advantage. Demond Williams Jr. threw for 2452 yards this season, while Cutter Boley recorded 1360 passing yards this season.",
+   "candidate_text": "Arizona State enters the Independence Bowl with a 6-6 record this season to face #22 Washington, which holds an 8-4 record this season. DraftKings lists Washington as a 9.5-point favorite with a 46.5-point total. Reed Harris recorded 1,332 receiving yards this season, while Chris Lawson totaled 1,057 receiving yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1757,
+   "recorded_at": "2026-12-23 10:02:03",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "891dbacf-0526-43c1-b3f0-5e417b819e2c",
+   "cycle_id": "cc4dfdc7-2e52-4f99-82fb-1d2f02786872",
+   "game_hash": "7fd967a4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oregon State enters the Poinsettia Bowl at Snapdragon Stadium as 1.5-point favorites over Stanford. Braden Atkinson leads Oregon State with 3,169 passing yards this season, while Davis Warren holds 3,009 passing yards for Stanford this season. Both teams finished the regular season with 7-5 records. The CW broadcasts this matchup.",
+   "candidate_text": "Jesse Legree enters the Poinsettia Bowl with 1,541 receiving yards this season, leading an Oregon State offense that faces Stanford at Snapdragon Stadium. Stanford holds a 7-5 record this season, while Oregon State carries a 7-5 record this season. DraftKings lists Oregon State as a 1.5-point favorite with a 64.5-point total.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1774,
+   "recorded_at": "2026-12-23 11:16:31",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "0a2d3533-7683-4286-bb23-90048af6fb59",
+   "cycle_id": "59f5fc93-8921-4f82-b738-fcb4afd380cc",
+   "game_hash": "7fd967a4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oregon State enters the Poinsettia Bowl at Snapdragon Stadium as 1.5-point favorites over Stanford. Both teams finished 7-5 this season. Braden Atkinson leads Oregon State with 3,169 passing yards this season, while Davis Warren recorded 3,009 passing yards for Stanford this season. The CW broadcasts this matchup between the conference rivals.",
+   "candidate_text": "Jesse Legree’s 1,541 receiving yards this season lead all players in the Poinsettia Bowl matchup between Stanford and Oregon State. Stanford enters with a 7-5 record this season, while Oregon State holds a 7-5 record this season. The CW broadcasts this game from Snapdragon Stadium with a 64.5-point total.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1850,
+   "recorded_at": "2026-12-23 16:46:43",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401874413",
+   "game_id": "401874413",
+   "sport": "CFB",
+   "job_id": "78715a13-f9bb-4471-82e6-06728af316d9",
+   "cycle_id": "d48330c4-2a28-4d60-a358-d9e41a4f934c",
+   "game_hash": "-1174b871",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Air Force enters the Lockheed Martin Armed Forces Bowl as a 10-point favorite over UTSA on ESPN. UTSA finished this season with an 11-2 record, while Air Force posted a 9-3 record this season. Owen McCown threw 18 touchdowns this season, and Evan Medders rushed for 10 touchdowns this season.",
+   "candidate_text": "UTSA enters the Lockheed Martin Armed Forces Bowl with an 11-2 record this season, while Air Force holds a 9-3 record this season. DraftKings lists Air Force as a 10-point favorite for this ESPN broadcast. Owen McCown leads UTSA with 2,735 passing yards this season, opposing Evan Medders' 798 rushing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1851,
+   "recorded_at": "2026-12-23 16:46:49",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "6034e075-2c4b-4229-82d0-1bd498684bf7",
+   "cycle_id": "d48330c4-2a28-4d60-a358-d9e41a4f934c",
+   "game_hash": "7fd967a4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oregon State enters the Poinsettia Bowl at Snapdragon Stadium as 1.5-point favorites over Stanford. Both teams finished the season with 7-5 records. Braden Atkinson leads Oregon State with 3,169 passing yards this season, while Micah Ford carries the Stanford offense with 1,142 rushing yards this season. The CW broadcasts this matchup.",
+   "candidate_text": "Jesse Legree’s 1,541 receiving yards this season lead all players in the Poinsettia Bowl matchup between Stanford and Oregon State. Stanford enters with a 7-5 record this season, while Oregon State holds a 7-5 record this season. The CW broadcasts this game from Snapdragon Stadium with a 64.5-point total.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1908,
+   "recorded_at": "2026-12-23 20:31:23",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401874413",
+   "game_id": "401874413",
+   "sport": "CFB",
+   "job_id": "db1ab1d8-7871-4175-8ef9-3c7cf6fe2036",
+   "cycle_id": "88d4be57-641e-4ce0-aef0-b3f0ee3c0f0a",
+   "game_hash": "-1174b871",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UTSA enters the Lockheed Martin Armed Forces Bowl with an 11-2 record this season, facing an Air Force squad that finished 9-3 this season. Air Force enters as a 9.5-point favorite on ESPN. Owen McCown leads UTSA with 2,735 passing yards this season, while Evan Medders leads Air Force with 798 rushing yards this season.",
+   "candidate_text": "UTSA enters the Lockheed Martin Armed Forces Bowl with an 11-2 record this season, while Air Force holds a 9-3 record this season. Owen McCown leads UTSA with 2,735 passing yards this season. Evan Medders accounts for 798 rushing yards this season for Air Force. ESPN broadcasts this matchup at Amon G. Carter Stadium.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1910,
+   "recorded_at": "2026-12-23 20:31:27",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "a9a1e574-7542-4340-ba34-1056c33e04af",
+   "cycle_id": "88d4be57-641e-4ce0-aef0-b3f0ee3c0f0a",
+   "game_hash": "7fd967a4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oregon State enters the Poinsettia Bowl at Snapdragon Stadium as 1.5-point favorites over Stanford. Both teams finished the season with 7-5 records. Braden Atkinson leads Oregon State with 3,169 passing yards this season, while Davis Warren recorded 3,009 passing yards for Stanford this season. The CW broadcasts this matchup.",
+   "candidate_text": "Jesse Legree enters the Poinsettia Bowl with 1541 receiving yards this season, leading an Oregon State offense that faces Stanford at Snapdragon Stadium. Stanford holds a 2-4 road record this season, while Oregon State maintains a 4-2 home record this season. DraftKings lists Oregon State as a 1.5-point favorite tonight.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1934,
+   "recorded_at": "2026-12-23 22:16:22",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401874412",
+   "game_id": "401874412",
+   "sport": "CFB",
+   "job_id": "0af94de9-9ea8-4a18-bfa8-dd065bef0f14",
+   "cycle_id": "88aadc31-7024-4180-9f9f-6737b94c3e56",
+   "game_hash": "-44475768",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Louisiana leads Jax State 31-25 in the final seconds of the AWM New Orleans Bowl at the Caesars Superdome. Louisiana finished this season with a 9-3 record, while Jax State concludes this season with a 10-3 record. Jax State remains undefeated at home this season with a 6-0 record.",
+   "candidate_text": "Jax State holds a 6-0 home record this season, while Louisiana maintains a 3-3 road record this season. Louisiana leads 31-25 in the fourth quarter of the AWM New Orleans Bowl on ESPN. Jax State failed to convert on fourth down with 0:16 remaining at the Louisiana 24-yard line.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 1949,
+   "recorded_at": "2026-12-23 23:01:26",
+   "date": "2026-12-23",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "64758c40-c7fd-4b88-982c-945f7b28066d",
+   "cycle_id": "78c7c3ab-49ae-4f48-8bdc-7b35b74d858c",
+   "game_hash": "7fd967a4",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oregon State receiver Jesse Legree recorded 1,541 receiving yards this season, leading an offense that faces Stanford in the Poinsettia Bowl at Snapdragon Stadium. Stanford finished this season with a 7-5 record and 2-4 road mark. Oregon State enters this matchup with a 7-5 season record and 4-2 home record.",
+   "candidate_text": "Oregon State enters the Poinsettia Bowl at Snapdragon Stadium as a 1.5-point favorite this season. Stanford holds a 7-5 record this season, while Oregon State also holds a 7-5 record this season. Braden Atkinson threw 25 touchdowns this season, and Davis Warren threw 19 touchdowns this season for their respective teams.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 2,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
