@@ -55,3 +55,19 @@ export function teamMap ({ passing, rushing, games }, names, penalties, game = f
     penalties,
   }
 }
+
+/**
+ * The yards in the air that best separate the feed's short passes from its deep ones, and the share of passes with a distance that it holds for.
+ * Some rows carry impossible distances, so a smallest or largest value would mislead.
+ */
+export function depthLine (passing) {
+  const rows = passing.filter(r => typeof r.airYards === 'number' && typeof r.passLocation === 'string')
+  if (rows.length === 0) return null
+  let best = null
+  for (let yards = 1; yards <= 40; yards++) {
+    let ok = 0
+    for (const r of rows) if ((r.airYards >= yards) === r.passLocation.startsWith('deep')) ok++
+    if (best === null || ok > best.ok) best = { yards, ok }
+  }
+  return { yards: best.yards, holds: best.ok / rows.length, counted: rows.length }
+}

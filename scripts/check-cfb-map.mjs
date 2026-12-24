@@ -3,7 +3,7 @@
 // scripts/mutate-cfb-map.mjs breaks both on purpose, one defect at a time, and requires this file to go red for each.
 //
 //   node scripts/check-cfb-map.mjs        (scripts/mutate-cfb-map.mjs runs a COPY with --self-test, the form scripts/mutate-copy-check.mjs requires)
-import { teamMap, findGame } from './cfb-map-lib.mjs'
+import { teamMap, findGame, depthLine } from './cfb-map-lib.mjs'
 import { page, FULL_AT } from './cfb-map-page.mjs'
 import { season } from './cfb-share-synthetic.mjs'
 
@@ -82,7 +82,12 @@ const flat = { ...shown, teams: shown.teams.map(t => ({ ...t, pass: { ...t.pass,
 check('a team at the average has no colour and no standout', !/--s:[1-9]/.test(page(flat)) && page(flat).includes('Within a point of the college average everywhere.'))
 const far = { ...shown, teams: shown.teams.map(t => ({ ...t, pass: { ...t.pass, share: [1, 0, 0, 0, 0, 0] } })) }
 check('colour stops at full strength', FULL_AT === 8 && page(far).includes('--s:100%') && !/--s:1[0-9]{3}%|--s:[2-9][0-9]{2}%/.test(page(far)))
-check('a depth line from the data replaces the unstated one', page({ ...shown, depth: { shortMax: 14, deepMin: 15 } }).includes('up to 14 yards in the air') && html.includes('where it draws the line is not stated'))
+const threw = (airYards, depth) => ({ airYards, passLocation: `${depth} left` })
+const thrown = [...Array.from({ length: 800 }, (_, i) => threw(i % 20, 'short')), ...Array.from({ length: 200 }, (_, i) => threw(20 + (i % 15), 'deep')), threw(-75, 'deep'), threw(27, 'short'), { airYards: null, passLocation: 'short left' }]
+const line = depthLine(thrown)
+check('the short and deep line is the best separator, not an extreme', line.yards === 20 && line.counted === 1002 && near(line.holds, 1000 / 1002, 1e-12), JSON.stringify(line))
+check('no recorded distance means no line', depthLine([{ passLocation: 'deep left' }]) === null)
+check('a line that holds is stated, and one that does not is not', page({ ...shown, depth: line }).includes('deep from 20 yards in the air (true of 99.8%') && page({ ...shown, depth: { yards: 20, holds: 0.9 } }).includes('where it draws the line is not stated') && html.includes('where it draws the line is not stated'))
 
 console.log(`cfb-map: ${n - bad}/${n} checks held`)
 process.exitCode = bad === 0 ? 0 : 1

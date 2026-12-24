@@ -8,7 +8,7 @@
 // The map file is printed as base64 with its sha256, so a committed copy can be checked against the run's log.
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
-import { teamMap } from './cfb-map-lib.mjs'
+import { teamMap, depthLine } from './cfb-map-lib.mjs'
 import { season } from './cfb-share-synthetic.mjs'
 
 const arg = name => { const i = process.argv.indexOf(name); return i < 0 ? null : process.argv[i + 1] }
@@ -33,16 +33,8 @@ if (SELF) {
 }
 if (names.length !== 2) { console.log('FAIL TEAMS must name two teams, separated by a comma'); process.exit(2) }
 
-// field names only, and the depth of the pass zones if the feed carries one: the map's legend states nothing the rows do not
-const keys = Object.keys(input.passing[0])
-console.log(`KEYS passing ${keys.join(',')}`)
-const air = keys.find(k => /air.?yards/i.test(k))
-let depth = null
-if (air) {
-  const of = prefix => input.passing.filter(r => typeof r.passLocation === 'string' && r.passLocation.startsWith(prefix) && typeof r[air] === 'number').map(r => r[air])
-  const short = of('short'), deep = of('deep')
-  if (short.length && deep.length) depth = { field: air, shortMax: short.reduce((a, b) => Math.max(a, b)), deepMin: deep.reduce((a, b) => Math.min(a, b)), shortCounted: short.length, deepCounted: deep.length }
-}
+// what the legend may say about short and deep is read from the rows
+const depth = depthLine(input.passing)
 console.log(`DEPTH ${JSON.stringify(depth)}`)
 
 const map = teamMap(input, names, penalties)

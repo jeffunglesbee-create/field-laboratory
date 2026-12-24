@@ -58,7 +58,9 @@ function table (map) {
 export function page (map) {
   const { game } = map
   const when = new Date(game.start).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
-  const depth = map.depth ? `A short pass travels up to ${map.depth.shortMax} yards in the air in this data, a deep pass ${map.depth.deepMin} or more.` : 'The feed marks each pass short or deep; where it draws the line is not stated.'
+  const depth = map.depth && map.depth.holds >= 0.99
+    ? `In this data a pass is deep from ${map.depth.yards} yards in the air (true of ${(100 * map.depth.holds).toFixed(1)}% of passes with a recorded distance).`
+    : 'The feed marks each pass short or deep; where it draws the line is not stated.'
   const title = `${game.away} vs ${game.home}: where each offense goes`
   return `<!DOCTYPE html>
 <html lang="en">

@@ -29,7 +29,10 @@ const MUTANTS = [
   [PAGE, 'colour never saturates', 'Math.min(1, Math.abs(diff) / FULL_AT)', 'Math.abs(diff) / FULL_AT'],
   [PAGE, 'a zone is not drawn', "row('Deep<br>pass', 'pass', [3, 4, 5])", "row('Deep<br>pass', 'pass', [3, 4])"],
   [PAGE, 'the credit is dropped', '<li>Data provided by CollegeFootballData.com.</li>', ''],
-  [PAGE, 'the depth line is never read from the data', 'const depth = map.depth ?', 'const depth = false ?'],
+  [PAGE, 'the depth line is never read from the data', 'const depth = map.depth && map.depth.holds >= 0.99', 'const depth = false'],
+  [PAGE, 'a line that does not hold is stated anyway', 'map.depth.holds >= 0.99', 'map.depth.holds >= 0'],
+  [LIB, 'the line takes the worst separator', 'ok > best.ok', 'ok < best.ok'],
+  [LIB, 'rows with no distance are counted', "typeof r.airYards === 'number' && ", ''],
 ]
 
 const dir = realpathSync(mkdtempSync(path.join(tmpdir(), 'mutate-cfb-map-')))
