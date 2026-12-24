@@ -68,6 +68,7 @@ export function page (map) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title>
+<meta name="claude:search" content="A college football zone map for one game. It shows where each of the two offenses has passed and run this season, as shares by depth and direction against the college average, drawn as two field grids with a table of all numbers.">
 <style>
 :root{color-scheme:light;--page:#f9f9f9;--card:#ffffff;--ink:#191919;--ink2:#5c5c5c;--mid:#efefef;--less:#257de0;--more:#ec4647;--line:#c2c2c2;--reach:45%}
 @media (prefers-color-scheme:dark){:root:where(:not([data-theme="light"])){color-scheme:dark;--page:#0b0b0b;--card:#191919;--ink:#efefef;--ink2:#a6a6a6;--mid:#333333;--less:#338ced;--more:#eb6263;--line:#474747;--reach:55%}}
