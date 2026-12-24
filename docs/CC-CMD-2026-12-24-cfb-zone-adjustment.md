@@ -71,4 +71,4 @@ EPA squared error per play, lower is better, against the league zone average:
 - Raw is worse than the league average overall, and all of that deficit is deep passes. On short passes and runs raw is about level with the average.
 - Tuning chose a zone penalty of 1000 plays (grid 10 to 3000), so a team-zone with n plays keeps roughly n/(n+1000) of its own zone-specific difference: about 1% to 19% at full-season sample sizes.
 
-Not tested: whether where a team throws and runs (shares by zone) is stable from week to week.
+Not tested: whether where a team throws and runs (shares by zone) is stable from week to week. Tested afterwards, as its own rule: `docs/CC-CMD-2026-12-24-cfb-zone-shares.md`.

@@ -2,7 +2,7 @@
 
 **Repo:** field-laboratory (LAB-FIRST-A). The run happens on a field-relay-nba runner, because the CollegeFootballData key is that repo's secret.
 **Branch:** main, commit directly.
-**Status:** OPEN. The rule below is fixed; no zone share had been computed for this test when it was written. A shape-only pull (counts, venue id type) ran before the commit.
+**Status:** DONE 2026-12-24. Verdicts: passes **`SHOW-SHRUNK`**, runs **`SHOW-SHRUNK`** (see Result). The rule below is fixed; no zone share had been computed for this test when it was written. A shape-only pull (counts, venue id type) ran before the commit.
 **Filed by:** CC, on the owner's words (2026-12-24): "Test week by week on zone shares".
 
 ## Question
@@ -54,3 +54,32 @@ Only the pull step holds the key.
 ## Not in this document
 
 The map itself (field-tonight), the pass/run mix, down-and-distance or score situation, player and defender names, and any display of a predicted value.
+
+## Result (2026-12-24)
+
+Run: field-relay-nba `cfb-zone-test.yml` run 51603288774 (`test = share`), laboratory commit `12b2e1e8051a7e3f4e2fa5b669e772735a2599bd`.
+File: `outbox/cfb-share-result-2026-12-24.json`, sha256 `e44827f1bea6b0d1c4979ad0fd524c1914e772b92a01e5a7cfb2b6d81ed521dd` (equals the run's `RESULT-SHA256`). Every integrity field true.
+Test: weeks 9-15 and the postseason games pulled so far, 354 games, 20,221 passes and 23,251 runs.
+
+Squared error per play, lower is better (gain against the league share):
+
+| prediction | passes | runs |
+|---|---|---|
+| league share | 0.73295 | 0.56370 |
+| team's raw share | 0.73357 (-0.08%) | 0.55907 (0.82%) |
+| team's share, shrunk | 0.73155 (0.19%) | 0.55826 (0.96%) |
+| venue alone | 0.73258 (0.05%) | 0.55598 (1.37%) |
+| team and venue | 0.73160 (0.18%) | 0.55386 (1.75%) |
+| team, defense and venue | 0.73154 (0.19%) | 0.55353 (1.80%) |
+
+- Both tendencies hold: shrunk beats the league share, and still adds once the venue is in.
+- Raw pass shares do not beat the league share (interval [-0.00066, 0.00194]). Raw run shares do, and shrunk beats raw for both.
+- The best prediction keeps about 54% of a team's difference from the league on passes (at 353 plays) and about 80% on runs (at 399 plays).
+- The defense adds something measurable and negligible: -0.00007 on passes, -0.00033 on runs.
+- Half to half (before week 9 against after), offense: pass zones 0.24 to 0.55, run directions 0.47 to 0.60. Defense: pass zones 0.02 to 0.22, run directions 0.31 to 0.47.
+
+**A limit of this rule, found on reading the result:** "venue beats league" was described above as showing that crews differ. It does not show that. A venue carries its home team's offense and defense as well as its stat crew.
+The flag decides nothing. How much of the venue's effect on run direction is record-keeping was not measured; that needs venue against offense plus defense, which this test did not fit.
+
+**What a map should take from this (a reading, not part of the rule):** on runs the venue alone predicts better than the team's own share (1.37% against 0.96%), so a team's recorded run direction depends partly on where its games were played.
+The team-and-venue fit predicts better than the team's share alone (0.55386 against 0.55826; no interval was computed for that pair). A run map should show the team's share with the venue taken out.

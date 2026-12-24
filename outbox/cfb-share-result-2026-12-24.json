@@ -1,0 +1,326 @@
+{
+ "meta": {
+  "labSha": "12b2e1e8051a7e3f4e2fa5b669e772735a2599bd",
+  "ranAt": "2026-12-24T14:21:00.978Z",
+  "node": "v22.24.0",
+  "seconds": 5,
+  "synthetic": false
+ },
+ "rule": {
+  "season": 2026,
+  "tuneOrders": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "testFrom": 9,
+  "postseasonOffset": 100,
+  "lambda": [
+   3,
+   10,
+   30,
+   100,
+   300,
+   1000,
+   3000
+  ],
+  "draws": 5000,
+  "seed": 20261224,
+  "minTestPlays": 5000,
+  "halfMinPlays": 50
+ },
+ "plays": 106671,
+ "teams": 238,
+ "venues": {
+  "pass": 158,
+  "run": 158
+ },
+ "noVenue": 0,
+ "dropped": {
+  "duplicate": 0,
+  "noZone": 2344,
+  "sackOrKneel": 4357
+ },
+ "zonedShare": {
+  "passing": 0.9628629173306386,
+  "rushing": 0.9924770227774207
+ },
+ "pipeline": {
+  "passing": {
+   "rows": 51458,
+   "season": 51339,
+   "gap": 0.002317925943240032
+  },
+  "rushing": {
+   "rows": 57557,
+   "season": 57423,
+   "gap": 0.002333559723455758
+  }
+ },
+ "zones": {
+  "pass": [
+   "short left",
+   "short middle",
+   "short right",
+   "deep left",
+   "deep middle",
+   "deep right"
+  ],
+  "run": [
+   "run left",
+   "run middle",
+   "run right"
+  ]
+ },
+ "pass": {
+  "tuneWeeks": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "testWeeks": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   101
+  ],
+  "chosen": {
+   "own": [
+    300
+   ],
+   "venue": [
+    300
+   ],
+   "ownVenue": [
+    300,
+    300
+   ],
+   "full": [
+    300,
+    3000,
+    300
+   ]
+  },
+  "n": 20221,
+  "games": 354,
+  "score": {
+   "league": 0.7329495313165769,
+   "raw": 0.7335669909052117,
+   "own": 0.7315475909651444,
+   "venue": 0.732582510975249,
+   "ownVenue": 0.7316025327490272,
+   "full": 0.7315353169466524
+  },
+  "skill": {
+   "league": 0,
+   "raw": -0.0008424312483366059,
+   "own": 0.0019127379055884353,
+   "venue": 0.0005007443563933567,
+   "ownVenue": 0.0018377780597391702,
+   "full": 0.001929483967858192
+  },
+  "comparisons": {
+   "ownVsLeague": {
+    "mean": -0.0014019403514430992,
+    "lo": -0.002019836466324345,
+    "hi": -0.0007908077038230939
+   },
+   "ownVsRaw": {
+    "mean": -0.0020193999400673537,
+    "lo": -0.0027513903947513647,
+    "hi": -0.001315848223632102
+   },
+   "rawVsLeague": {
+    "mean": 0.0006174595886242553,
+    "lo": -0.0006629323192551826,
+    "hi": 0.001937878597991843
+   },
+   "venueVsLeague": {
+    "mean": -0.00036702034137708856,
+    "lo": -0.0008932349111141527,
+    "hi": 0.0001427022243591886
+   },
+   "ownVenueVsVenue": {
+    "mean": -0.0009799782261995422,
+    "lo": -0.001487208685010802,
+    "hi": -0.000474242887893186
+   },
+   "fullVsOwnVenue": {
+    "mean": -0.00006721580238082433,
+    "lo": -0.00012475411655794332,
+    "hi": -0.000007645730936744596
+   }
+  },
+  "unconverged": 0,
+  "kept": {
+   "medianPlays": 353,
+   "share": 0.5405819295558959
+  },
+  "halves": {
+   "offense": {
+    "teams": 137,
+    "r": [
+     0.3234027634918202,
+     0.3776611041522961,
+     0.2825452081991326,
+     0.23892902913255384,
+     0.5482607861513303,
+     0.3931005906265136
+    ]
+   },
+   "defense": {
+    "teams": 138,
+    "r": [
+     0.01828194175044963,
+     0.2009105766787828,
+     0.05348178007341422,
+     0.05291523294442264,
+     0.2195509291883908,
+     0.17048068717350637
+    ]
+   }
+  },
+  "decision": {
+   "verdict": "SHOW-SHRUNK",
+   "tendencyHoldsUp": true,
+   "survivesCrewControl": true,
+   "shrinkageBeatsRaw": true,
+   "rawBeatsLeague": false,
+   "crewEffect": false,
+   "defenseAdds": true
+  }
+ },
+ "run": {
+  "tuneWeeks": [
+   5,
+   6,
+   7,
+   8
+  ],
+  "testWeeks": [
+   9,
+   10,
+   11,
+   12,
+   13,
+   14,
+   15,
+   101
+  ],
+  "chosen": {
+   "own": [
+    100
+   ],
+   "venue": [
+    100
+   ],
+   "ownVenue": [
+    100,
+    100
+   ],
+   "full": [
+    100,
+    1000,
+    100
+   ]
+  },
+  "n": 23251,
+  "games": 354,
+  "score": {
+   "league": 0.5636971398954304,
+   "raw": 0.5590667924977268,
+   "own": 0.5582616734475497,
+   "venue": 0.5559750035324321,
+   "ownVenue": 0.5538603091575142,
+   "full": 0.5535309783076331
+  },
+  "skill": {
+   "league": 0,
+   "raw": 0.008214246747043075,
+   "own": 0.009642529761440533,
+   "venue": 0.013699087358205797,
+   "ownVenue": 0.017450559958031686,
+   "full": 0.018034793629932433
+  },
+  "comparisons": {
+   "ownVsLeague": {
+    "mean": -0.005435466447945175,
+    "lo": -0.007453605001541199,
+    "hi": -0.003402405901446213
+   },
+   "ownVsRaw": {
+    "mean": -0.000805119050190796,
+    "lo": -0.0013891689320625808,
+    "hi": -0.00021313146938943946
+   },
+   "rawVsLeague": {
+    "mean": -0.004630347397754379,
+    "lo": -0.007198391004727764,
+    "hi": -0.0020518490763375436
+   },
+   "venueVsLeague": {
+    "mean": -0.007722136363044638,
+    "lo": -0.0101199833612243,
+    "hi": -0.005378843133282291
+   },
+   "ownVenueVsVenue": {
+    "mean": -0.0021146943749071226,
+    "lo": -0.003350196943919272,
+    "hi": -0.0008697655242391291
+   },
+   "fullVsOwnVenue": {
+    "mean": -0.00032933084988639853,
+    "lo": -0.000588896682665657,
+    "hi": -0.00008148325904267896
+   }
+  },
+  "unconverged": 0,
+  "kept": {
+   "medianPlays": 399,
+   "share": 0.7995991983967936
+  },
+  "halves": {
+   "offense": {
+    "teams": 138,
+    "r": [
+     0.5364041949143981,
+     0.601107248485424,
+     0.4696312950167975
+    ]
+   },
+   "defense": {
+    "teams": 138,
+    "r": [
+     0.3346428080923333,
+     0.4693016944760715,
+     0.3137625974536964
+    ]
+   }
+  },
+  "decision": {
+   "verdict": "SHOW-SHRUNK",
+   "tendencyHoldsUp": true,
+   "survivesCrewControl": true,
+   "shrinkageBeatsRaw": true,
+   "rawBeatsLeague": true,
+   "crewEffect": true,
+   "defenseAdds": true
+  }
+ },
+ "integrity": {
+  "passingWithin1pct": true,
+  "rushingWithin1pct": true,
+  "noDuplicatePlays": true,
+  "passesCarryAZone": true,
+  "runsCarryAZone": true,
+  "venueKnown": true,
+  "everyFitConverged": true,
+  "enoughTestPlays": true
+ }
+}
