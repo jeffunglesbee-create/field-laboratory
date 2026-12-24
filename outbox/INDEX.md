@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `39665f1` | 2026-12-24 | [cc-session-2026-12-24-live-shapes-lab.md](cc-session-2026-12-24-live-shapes-lab.md) | docs: record the live reads of NBA and college football through /v2/gio |
+| `857a72e` | 2026-12-23 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-23T23:30 [skip ci] |
+| `9d447ce` | 2026-12-23 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `4bd3e1c` | 2026-12-23 | [cc-session-2026-12-23-team-side-built-lab.md](cc-session-2026-12-23-team-side-built-lab.md) | docs: team on goals and red cards is deployed and read |
 | `66a296c` | 2026-12-23 | [cc-session-2026-12-23-gio-live-read-lab.md](cc-session-2026-12-23-gio-live-read-lab.md) | docs: record the live reads of the GIO migration |
 | `d0d3ff9` | 2026-12-23 | [cc-session-2026-12-23-team-side-scope-lab.md](cc-session-2026-12-23-team-side-scope-lab.md) | docs: scope the team on goals and red cards, and shootout kicks served as goals |
 | `6cc9d0a` | 2026-12-23 | [cc-session-2026-12-23-team-stats-scope-lab.md](cc-session-2026-12-23-team-stats-scope-lab.md) | docs: team statistics for the GIO, scoped and held |
