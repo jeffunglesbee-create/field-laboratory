@@ -25,86 +25,146 @@ import { fileURLToPath as pathFileURLToPath } from 'url';
 
 const __dir = pathDirname(pathFileURLToPath(import.meta.url));
 const espnTeams = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'fbs-teams-espn.json'), 'utf8'));
+const stadiumLore = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'fbs-stadium-lore.json'), 'utf8'));
 
-// Special field colors (non-green turf)
-const SPECIAL_TURF = { 'BOIS': '#0033A0' }; // Boise State's blue turf
+const SPECIAL_TURF = { 'BOIS': '#0033A0' };
 
-// Build TEAMS map from ESPN data: key = slugified school name
 const TEAMS = {};
 for (const t of espnTeams) {
   const key = t.school.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '');
-  // End zone text: use school name or nickname (uppercase)
-  const ezText = t.school.toUpperCase();
   const altColor = t.altColor === '#000000' || t.altColor === '#2c2a29' ? '#ffffff' : t.altColor;
+  const lore = stadiumLore[key] || {};
   TEAMS[key] = {
     school: t.school,
     abbreviation: t.abbreviation,
     color: t.color,
     altColor,
-    endZoneText: ezText,
+    endZoneText: t.school.toUpperCase(),
+    endZoneLeft: lore.ez?.[0] || t.school.toUpperCase(),
+    endZoneRight: lore.ez?.[1] || t.school.toUpperCase(),
+    endZoneStyle: lore.ezStyle || 'solid',
     fieldColor: SPECIAL_TURF[t.abbreviation] || '#2E7D32',
     conference: t.conference,
     espnId: t.id,
     logo: t.logo,
+    stadium: lore.stadium || null,
+    stadiumAka: lore.aka || null,
+    capacity: lore.capacity || null,
+    bowlShape: lore.bowl || 'standard',
+    fieldBorder: lore.border || null,
+    midfieldDesign: lore.midfield || null,
+    backdrop: lore.backdrop || null,
+    lore: lore.lore || null,
   };
 }
 
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+
+function renderCheckerboard2D(add, x, y, x0, y0, ezW, ezH, color1, color2, uid) {
+  const rows = 5, cols = Math.round(ezH / (ezW / rows));
+  const cw = ezW / rows, ch = ezH / cols;
+  add(`<defs><pattern id="ck-${uid}" width="${(cw * 2).toFixed(1)}" height="${(ch * 2).toFixed(1)}" patternUnits="userSpaceOnUse" patternTransform="translate(${x(x0).toFixed(1)},${y(y0).toFixed(1)})">`);
+  add(`<rect width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${color1}"/>`);
+  add(`<rect x="${cw.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${color2}"/>`);
+  add(`<rect y="${ch.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${color2}"/>`);
+  add(`<rect x="${cw.toFixed(1)}" y="${ch.toFixed(1)}" width="${cw.toFixed(1)}" height="${ch.toFixed(1)}" fill="${color1}"/>`);
+  add(`</pattern></defs>`);
+  return `url(#ck-${uid})`;
+}
+
+function renderMidfield2D(add, team, midX, midY) {
+  const design = team.midfieldDesign;
+  const c = team.color, ac = team.altColor;
+  if (design === 'paw') {
+    add(`<ellipse cx="${midX}" cy="${midY}" rx="28" ry="22" fill="${c}" fill-opacity="0.35"/>`);
+    const toes = [[-12, -18], [-4, -22], [4, -22], [12, -18]];
+    for (const [dx, dy] of toes) add(`<circle cx="${midX + dx}" cy="${midY + dy}" r="6" fill="${c}" fill-opacity="0.4"/>`);
+  } else if (design === 'power-T') {
+    add(`<rect x="${midX - 22}" y="${midY - 10}" width="44" height="8" rx="1" fill="${c}" fill-opacity="0.4"/>`);
+    add(`<rect x="${midX - 6}" y="${midY - 10}" width="12" height="28" rx="1" fill="${c}" fill-opacity="0.4"/>`);
+  } else if (design === 'longhorn') {
+    add(`<path d="M${midX},${midY + 15} Q${midX - 8},${midY - 5} ${midX - 25},${midY - 20} Q${midX - 20},${midY - 10} ${midX},${midY - 5} Q${midX + 20},${midY - 10} ${midX + 25},${midY - 20} Q${midX + 8},${midY - 5} ${midX},${midY + 15}Z" fill="${c}" fill-opacity="0.35"/>`);
+  } else if (design === 'spear') {
+    add(`<line x1="${midX - 35}" y1="${midY}" x2="${midX + 35}" y2="${midY}" stroke="${c}" stroke-width="3" stroke-opacity="0.5"/>`);
+    add(`<polygon points="${midX + 35},${midY} ${midX + 25},${midY - 8} ${midX + 25},${midY + 8}" fill="${c}" fill-opacity="0.5"/>`);
+  } else if (design === 'tiger-eye') {
+    add(`<ellipse cx="${midX}" cy="${midY}" rx="30" ry="16" fill="${c}" fill-opacity="0.3" stroke="${ac}" stroke-width="1.5"/>`);
+    add(`<ellipse cx="${midX}" cy="${midY}" rx="10" ry="14" fill="#000" fill-opacity="0.5"/>`);
+    add(`<circle cx="${midX}" cy="${midY}" r="5" fill="${ac}" fill-opacity="0.4"/>`);
+  } else {
+    add(`<circle cx="${midX}" cy="${midY}" r="30" fill="${c}" fill-opacity="0.3" stroke="${ac}" stroke-width="2"/>`);
+    add(`<text x="${midX}" y="${midY}" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="${ac}">${esc(team.abbreviation)}</text>`);
+  }
+}
 
 function renderField(teamKey) {
   const team = teamKey ? TEAMS[teamKey] : null;
   const fieldColor = team?.fieldColor || '#2E7D32';
   const endZoneColor = team?.color || '#1B5E20';
   const endZoneTextColor = team?.altColor || '#FFFFFF';
-  const endZoneText = team?.endZoneText || '';
-  const title = team ? `${team.school}` : 'NCAA Football Field';
+  const ezLeft = team?.endZoneLeft || team?.endZoneText || '';
+  const ezRight = team?.endZoneRight || team?.endZoneText || '';
+  const stadiumLabel = team?.stadium ? (team.stadiumAka ? `${team.stadium} — ${team.stadiumAka}` : team.stadium) : null;
+  const title = team ? `${team.school}${stadiumLabel ? ` · ${stadiumLabel}` : ''}${team.capacity ? ` (${team.capacity.toLocaleString()})` : ''}` : 'NCAA Football Field';
 
-  // Coordinate transform: field yards → SVG px
   const x = (yardFromLeftEZ) => PADDING + yardFromLeftEZ * SCALE;
   const y = (yardFromBottom) => PADDING + (FIELD_WIDTH - yardFromBottom) * SCALE;
 
   let lines = [];
   const add = (s) => lines.push(s);
+  const uid = teamKey || 'neutral';
 
   add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${svgW} ${svgH}" width="${svgW}" height="${svgH}">`);
   add(`<title>${esc(title)}</title>`);
   add(`<defs>`);
-  add(`  <pattern id="grass" width="4" height="4" patternUnits="userSpaceOnUse">`);
+  add(`  <pattern id="grass-${uid}" width="4" height="4" patternUnits="userSpaceOnUse">`);
   add(`    <rect width="4" height="4" fill="${fieldColor}"/>`);
   add(`    <line x1="0" y1="2" x2="4" y2="2" stroke="${fieldColor}" stroke-opacity="0.15" stroke-width="0.5"/>`);
   add(`  </pattern>`);
   add(`</defs>`);
 
-  // Background
   add(`<rect width="${svgW}" height="${svgH}" fill="#1a1a1a"/>`);
+  add(`<rect x="${x(END_ZONE)}" y="${y(FIELD_WIDTH)}" width="${FIELD_LENGTH * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="url(#grass-${uid})" stroke="#fff" stroke-width="2"/>`);
 
-  // Playing field (green)
-  add(`<rect x="${x(END_ZONE)}" y="${y(FIELD_WIDTH)}" width="${FIELD_LENGTH * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="url(#grass)" stroke="#fff" stroke-width="2"/>`);
+  // End zones — checkerboard or solid
+  if (team?.endZoneStyle === 'checkerboard') {
+    const ckFill = renderCheckerboard2D(add, x, y, 0, FIELD_WIDTH, END_ZONE * SCALE, FIELD_WIDTH * SCALE, endZoneColor, endZoneTextColor, uid + '-l');
+    add(`<rect x="${x(0)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${ckFill}" stroke="#fff" stroke-width="2"/>`);
+    const ckFillR = renderCheckerboard2D(add, x, y, END_ZONE + FIELD_LENGTH, FIELD_WIDTH, END_ZONE * SCALE, FIELD_WIDTH * SCALE, endZoneColor, endZoneTextColor, uid + '-r');
+    add(`<rect x="${x(END_ZONE + FIELD_LENGTH)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${ckFillR}" stroke="#fff" stroke-width="2"/>`);
+  } else {
+    add(`<rect x="${x(0)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${endZoneColor}" stroke="#fff" stroke-width="2"/>`);
+    add(`<rect x="${x(END_ZONE + FIELD_LENGTH)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${endZoneColor}" stroke="#fff" stroke-width="2"/>`);
+  }
 
-  // End zones
-  add(`<rect x="${x(0)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${endZoneColor}" stroke="#fff" stroke-width="2"/>`);
-  add(`<rect x="${x(END_ZONE + FIELD_LENGTH)}" y="${y(FIELD_WIDTH)}" width="${END_ZONE * SCALE}" height="${FIELD_WIDTH * SCALE}" fill="${endZoneColor}" stroke="#fff" stroke-width="2"/>`);
+  // Hedges border (Georgia)
+  if (team?.fieldBorder === 'hedges') {
+    const hW = 4;
+    const fx0 = x(END_ZONE), fy0 = y(FIELD_WIDTH), fw = FIELD_LENGTH * SCALE, fh = FIELD_WIDTH * SCALE;
+    add(`<rect x="${fx0 - hW}" y="${fy0 - hW}" width="${fw + hW * 2}" height="${fh + hW * 2}" rx="2" fill="none" stroke="#2d5a1e" stroke-width="${hW * 2}" stroke-opacity="0.7"/>`);
+    for (let i = 0; i < fw + fh * 2; i += 6) {
+      const px = fx0 - hW + Math.min(i, fw), py = fy0 - hW + (i > fw ? Math.min(i - fw, fh) : 0);
+      add(`<circle cx="${px + Math.random() * 3}" cy="${py + Math.random() * 3}" r="${1.5 + Math.random()}" fill="#3a7a28" fill-opacity="${0.3 + Math.random() * 0.3}"/>`);
+    }
+  }
 
-  // End zone text (rotated, auto-scaled to fit)
-  if (endZoneText) {
-    const availLen = FIELD_WIDTH * SCALE - 40; // px along the text run (field width minus margins)
-    const availDepth = END_ZONE * SCALE - 12; // px for text height (end zone depth)
-    // Impact/bold chars are ~0.7× fontSize wide; letter-spacing adds ~3px per gap
-    const gaps = endZoneText.length - 1;
-    const maxByLength = (availLen - gaps * 3) / (endZoneText.length * 0.7);
+  // End zone text — split left/right
+  function renderEZText(text, cx, midFieldY, rotation) {
+    if (!text) return;
+    const availLen = FIELD_WIDTH * SCALE - 40;
+    const availDepth = END_ZONE * SCALE - 12;
+    const gaps = text.length - 1;
+    const maxByLength = (availLen - gaps * 3) / (text.length * 0.7);
     const maxByDepth = availDepth * 0.78;
     const ezFontSize = Math.min(maxByLength, maxByDepth, 55);
-    const ls = Math.max(1, Math.min(6, (availLen - endZoneText.length * ezFontSize * 0.7) / gaps)).toFixed(0);
-
-    const leftCx = x(END_ZONE / 2);
-    const midFieldY = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
+    const ls = gaps > 0 ? Math.max(1, Math.min(6, (availLen - text.length * ezFontSize * 0.7) / gaps)).toFixed(0) : '0';
     const textStyle = `font-family="Impact,'Arial Black',sans-serif" font-weight="900" font-size="${ezFontSize.toFixed(1)}" fill="${endZoneTextColor}" letter-spacing="${ls}" stroke="${endZoneColor}" stroke-width="0.3" paint-order="stroke"`;
-
-    add(`<text x="${leftCx}" y="${midFieldY}" text-anchor="middle" dominant-baseline="central" transform="rotate(-90,${leftCx},${midFieldY})" ${textStyle}>${esc(endZoneText)}</text>`);
-
-    const rightCx = x(END_ZONE + FIELD_LENGTH + END_ZONE / 2);
-    add(`<text x="${rightCx}" y="${midFieldY}" text-anchor="middle" dominant-baseline="central" transform="rotate(90,${rightCx},${midFieldY})" ${textStyle}>${esc(endZoneText)}</text>`);
+    add(`<text x="${cx}" y="${midFieldY}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rotation},${cx},${midFieldY})" ${textStyle}>${esc(text)}</text>`);
   }
+  const leftCx = x(END_ZONE / 2);
+  const midFieldY = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
+  renderEZText(ezLeft, leftCx, midFieldY, -90);
+  renderEZText(ezRight, x(END_ZONE + FIELD_LENGTH + END_ZONE / 2), midFieldY, 90);
 
   // Yard lines (every 5 yards) and numbers (every 10)
   for (let yd = 0; yd <= FIELD_LENGTH; yd += 5) {
@@ -146,16 +206,18 @@ function renderField(teamKey) {
   add(`<line x1="${x(END_ZONE)}" y1="${y(FIELD_WIDTH)}" x2="${x(END_ZONE)}" y2="${y(0)}" stroke="#fff" stroke-width="3"/>`);
   add(`<line x1="${x(END_ZONE + FIELD_LENGTH)}" y1="${y(FIELD_WIDTH)}" x2="${x(END_ZONE + FIELD_LENGTH)}" y2="${y(0)}" stroke="#fff" stroke-width="3"/>`);
 
-  // Midfield marker
+  // Midfield marker — use lore-specific design or default
   const midX = x(END_ZONE + 50);
-  const midY = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
+  const midY2d = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
   if (team) {
-    add(`<circle cx="${midX}" cy="${midY}" r="30" fill="${team.color}" fill-opacity="0.3" stroke="${team.altColor}" stroke-width="2"/>`);
-    add(`<text x="${midX}" y="${midY}" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,Arial,sans-serif" font-weight="900" font-size="20" fill="${team.altColor}">${esc(team.abbreviation)}</text>`);
+    renderMidfield2D(add, team, midX, midY2d);
   }
 
-  // Title
+  // Title with stadium info
   add(`<text x="${svgW / 2}" y="${PADDING - 5}" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#999">${esc(title)}</text>`);
+  if (team?.lore) {
+    add(`<text x="${svgW / 2}" y="${svgH - 5}" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#666" font-style="italic">${esc(team.lore)}</text>`);
+  }
 
   add(`</svg>`);
   return lines.join('\n');
@@ -169,8 +231,10 @@ function renderField3D(teamKey, options = {}) {
   const fieldColor = team?.fieldColor || '#2E7D32';
   const endZoneColor = team?.color || '#1B5E20';
   const endZoneTextColor = team?.altColor || '#FFFFFF';
-  const endZoneText = team?.endZoneText || '';
-  const title = team ? `${team.school}` : 'NCAA Football Field';
+  const ezLeft = team?.endZoneLeft || team?.endZoneText || '';
+  const ezRight = team?.endZoneRight || team?.endZoneText || '';
+  const stadiumLabel = team?.stadium ? (team.stadiumAka ? `${team.stadium} — ${team.stadiumAka}` : team.stadium) : null;
+  const title = team ? `${team.school}${stadiumLabel ? ` · ${stadiumLabel}` : ''}` : 'NCAA Football Field';
 
   const W = 1200;
   const H = 700;
@@ -209,11 +273,51 @@ function renderField3D(teamKey, options = {}) {
   add(`  </filter>`);
   add(`</defs>`);
 
-  // Sky/stadium background gradient
+  // Sky/stadium background
   add(`<rect width="${W}" height="${H}" fill="#0a0e14"/>`);
-  // Stadium bowl silhouette (curved arc behind the field)
-  add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 80}" ry="80" fill="#16191f"/>`);
-  add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 40}" ry="50" fill="#1c2028"/>`);
+
+  // Bowl shape variations
+  const bowl = team?.bowlShape || 'standard';
+  if (bowl === 'horseshoe') {
+    // Open south end (near/bottom) — U shape
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 80}" ry="80" fill="#16191f"/>`);
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 40}" ry="50" fill="#1c2028"/>`);
+    // Side stands extending toward viewer but open at near end
+    const nearL = proj(0, 0), nearR = proj(0, FIELD_WIDTH);
+    add(`<polygon points="${nearL.x - 50},${nearL.y + 60} ${nearL.x - 30},${nearL.y - 20} ${nearL.x - 20},${nearL.y + 60}" fill="#16191f"/>`);
+    add(`<polygon points="${nearR.x + 50},${nearR.y + 60} ${nearR.x + 30},${nearR.y - 20} ${nearR.x + 20},${nearR.y + 60}" fill="#16191f"/>`);
+  } else if (bowl === 'hill') {
+    // Clemson's hill — slope behind the near end zone
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 80}" ry="80" fill="#16191f"/>`);
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 40}" ry="50" fill="#1c2028"/>`);
+    // Hill at near end (grass-colored slope)
+    const hillL = proj(0, -5), hillR = proj(0, FIELD_WIDTH + 5);
+    add(`<polygon points="${hillL.x - 30},${NEAR_Y + 80} ${hillL.x},${NEAR_Y + 10} ${(hillL.x + hillR.x) / 2},${NEAR_Y - 15} ${hillR.x},${NEAR_Y + 10} ${hillR.x + 30},${NEAR_Y + 80}" fill="#1a3a12"/>`);
+    // Howard's Rock marker
+    add(`<rect x="${(hillL.x + hillR.x) / 2 - 8}" y="${NEAR_Y - 20}" width="16" height="12" rx="3" fill="#8B7355" stroke="#666" stroke-width="1"/>`);
+    add(`<text x="${(hillL.x + hillR.x) / 2}" y="${NEAR_Y - 11}" text-anchor="middle" font-size="5" fill="#ddd">ROCK</text>`);
+  } else {
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 80}" ry="80" fill="#16191f"/>`);
+    add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 40}" ry="50" fill="#1c2028"/>`);
+  }
+
+  // Backdrop features
+  if (team?.backdrop === 'touchdown-jesus') {
+    // Notre Dame — building silhouette with figure beyond the far end zone
+    const bx = CX, by = FAR_Y - 70;
+    add(`<rect x="${bx - 25}" y="${by - 40}" width="50" height="50" fill="#1a1e24" stroke="#2a2e34" stroke-width="1"/>`);
+    add(`<line x1="${bx}" y1="${by - 40}" x2="${bx}" y2="${by - 60}" stroke="#2a2e34" stroke-width="2"/>`);
+    add(`<line x1="${bx - 15}" y1="${by - 30}" x2="${bx + 15}" y2="${by - 30}" stroke="#3a3e44" stroke-width="2"/>`);
+    add(`<text x="${bx}" y="${by + 15}" text-anchor="middle" font-size="6" fill="#444">Touchdown Jesus</text>`);
+  } else if (team?.backdrop === 'coliseum-torch') {
+    // USC — peristyle columns and torch
+    const bx = CX, by = FAR_Y - 60;
+    for (let i = -3; i <= 3; i++) {
+      add(`<rect x="${bx + i * 12 - 2}" y="${by - 30}" width="4" height="30" fill="#2a2e34"/>`);
+    }
+    add(`<rect x="${bx - 40}" y="${by - 32}" width="80" height="4" fill="#2a2e34"/>`);
+    add(`<polygon points="${bx},${by - 50} ${bx - 5},${by - 36} ${bx + 5},${by - 36}" fill="#FF6600" fill-opacity="0.5"/>`);
+  }
 
   // Helper: polygon from four field corners
   function fieldQuad(x0, y0, x1, y1, fill, opacity = 1) {
@@ -222,7 +326,22 @@ function renderField3D(teamKey, options = {}) {
   }
 
   // Left end zone
-  fieldQuad(0, 0, END_ZONE, FIELD_WIDTH, endZoneColor);
+  if (team?.endZoneStyle === 'checkerboard') {
+    const rows = 5, cols = 10;
+    const dw = END_ZONE / rows, dh = FIELD_WIDTH / cols;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const fill = (r + c) % 2 === 0 ? endZoneColor : endZoneTextColor;
+      fieldQuad(r * dw, c * dh, (r + 1) * dw, (c + 1) * dh, fill);
+    }
+    // Right end zone checkerboard
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      const fill = (r + c) % 2 === 0 ? endZoneColor : endZoneTextColor;
+      fieldQuad(END_ZONE + FIELD_LENGTH + r * dw, c * dh, END_ZONE + FIELD_LENGTH + (r + 1) * dw, (c + 1) * dh, fill);
+    }
+  } else {
+    fieldQuad(0, 0, END_ZONE, FIELD_WIDTH, endZoneColor);
+    fieldQuad(END_ZONE + FIELD_LENGTH, 0, TOTAL_LENGTH, FIELD_WIDTH, endZoneColor);
+  }
   // Playing field — render as stripes for mowing pattern
   for (let yd = 0; yd < FIELD_LENGTH; yd += 5) {
     const shade = (yd / 5) % 2 === 0 ? 0 : 0.06;
@@ -233,8 +352,10 @@ function renderField3D(teamKey, options = {}) {
       add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="#000" opacity="${shade}"/>`);
     }
   }
-  // Right end zone
-  fieldQuad(END_ZONE + FIELD_LENGTH, 0, TOTAL_LENGTH, FIELD_WIDTH, endZoneColor);
+  // Right end zone (only if not already drawn by checkerboard)
+  if (team?.endZoneStyle !== 'checkerboard') {
+    // already drawn above
+  }
 
   // Depth fog overlay
   const fogA = proj(0, 0), fogB = proj(TOTAL_LENGTH, 0), fogC = proj(TOTAL_LENGTH, FIELD_WIDTH), fogD = proj(0, FIELD_WIDTH);
@@ -284,27 +405,55 @@ function renderField3D(teamKey, options = {}) {
     }
   }
 
-  // End zone text (perspective-distorted)
-  if (endZoneText) {
-    // Left end zone
+  // End zone text — split left/right
+  if (ezLeft) {
     const lMid = proj(END_ZONE / 2, FIELD_WIDTH / 2);
     const lScale = 1 - (END_ZONE / 2 / TOTAL_LENGTH) * 0.3;
     const lFontSize = Math.min(28 * lScale, 28);
-    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${lFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.9" letter-spacing="3">${esc(endZoneText)}</text>`);
-
-    // Right end zone
+    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${lFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.9" letter-spacing="3">${esc(ezLeft)}</text>`);
+  }
+  if (ezRight) {
     const rMid = proj(END_ZONE + FIELD_LENGTH + END_ZONE / 2, FIELD_WIDTH / 2);
     const rScale = 1 - ((END_ZONE + FIELD_LENGTH + END_ZONE / 2) / TOTAL_LENGTH) * 0.3;
     const rFontSize = Math.min(18 * rScale, 18);
-    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${rFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.7" letter-spacing="2">${esc(endZoneText)}</text>`);
+    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${rFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.7" letter-spacing="2">${esc(ezRight)}</text>`);
   }
 
-  // Midfield marker
+  // Hedges border (Georgia)
+  if (team?.fieldBorder === 'hedges') {
+    const corners = [[END_ZONE, 0], [END_ZONE + FIELD_LENGTH, 0], [END_ZONE + FIELD_LENGTH, FIELD_WIDTH], [END_ZONE, FIELD_WIDTH]];
+    const pts = corners.map(([fx, fy]) => proj(fx, fy));
+    add(`<polygon points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#2d5a1e" stroke-width="6" stroke-opacity="0.6"/>`);
+    add(`<polygon points="${pts.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#3a8a28" stroke-width="3" stroke-opacity="0.4" stroke-dasharray="3,2"/>`);
+  }
+
+  // Midfield marker — lore-specific design
   const midP = proj(END_ZONE + 50, FIELD_WIDTH / 2);
   const midScale = 1 - ((END_ZONE + 50) / TOTAL_LENGTH) * 0.3;
   if (team) {
-    add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="${team.color}" fill-opacity="0.3" stroke="${team.altColor}" stroke-width="1.5"/>`);
-    add(`<text x="${midP.x}" y="${midP.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-weight="900" font-size="${(14 * midScale).toFixed(1)}" fill="${team.altColor}">${esc(team.abbreviation)}</text>`);
+    const design = team.midfieldDesign;
+    const mx = midP.x, my = midP.y, s = midScale;
+    if (design === 'paw') {
+      add(`<ellipse cx="${mx}" cy="${my}" rx="${20 * s}" ry="${14 * s}" fill="${team.color}" fill-opacity="0.35"/>`);
+      const toes = [[-10, -12], [-3.5, -15], [3.5, -15], [10, -12]];
+      for (const [dx, dy] of toes) add(`<circle cx="${mx + dx * s}" cy="${my + dy * s}" r="${5 * s}" fill="${team.color}" fill-opacity="0.4"/>`);
+    } else if (design === 'power-T') {
+      add(`<rect x="${mx - 18 * s}" y="${my - 8 * s}" width="${36 * s}" height="${6 * s}" rx="1" fill="${team.color}" fill-opacity="0.4"/>`);
+      add(`<rect x="${mx - 5 * s}" y="${my - 8 * s}" width="${10 * s}" height="${22 * s}" rx="1" fill="${team.color}" fill-opacity="0.4"/>`);
+    } else if (design === 'longhorn') {
+      const lx = mx, ly = my;
+      add(`<path d="M${lx},${ly + 10 * s} Q${lx - 6 * s},${ly - 4 * s} ${lx - 20 * s},${ly - 15 * s} Q${lx - 15 * s},${ly - 7 * s} ${lx},${ly - 3 * s} Q${lx + 15 * s},${ly - 7 * s} ${lx + 20 * s},${ly - 15 * s} Q${lx + 6 * s},${ly - 4 * s} ${lx},${ly + 10 * s}Z" fill="${team.color}" fill-opacity="0.35"/>`);
+    } else if (design === 'spear') {
+      add(`<line x1="${mx - 25 * s}" y1="${my}" x2="${mx + 25 * s}" y2="${my}" stroke="${team.color}" stroke-width="${2 * s}" stroke-opacity="0.5"/>`);
+      add(`<polygon points="${mx + 25 * s},${my} ${mx + 18 * s},${my - 6 * s} ${mx + 18 * s},${my + 6 * s}" fill="${team.color}" fill-opacity="0.5"/>`);
+    } else if (design === 'tiger-eye') {
+      add(`<ellipse cx="${mx}" cy="${my}" rx="${22 * s}" ry="${12 * s}" fill="${team.color}" fill-opacity="0.3" stroke="${team.altColor}" stroke-width="1"/>`);
+      add(`<ellipse cx="${mx}" cy="${my}" rx="${8 * s}" ry="${10 * s}" fill="#000" fill-opacity="0.4"/>`);
+      add(`<circle cx="${mx}" cy="${my}" r="${4 * s}" fill="${team.altColor}" fill-opacity="0.4"/>`);
+    } else {
+      add(`<ellipse cx="${mx}" cy="${my}" rx="${22 * s}" ry="${15 * s}" fill="${team.color}" fill-opacity="0.3" stroke="${team.altColor}" stroke-width="1.5"/>`);
+      add(`<text x="${mx}" y="${my}" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-weight="900" font-size="${(14 * s).toFixed(1)}" fill="${team.altColor}">${esc(team.abbreviation)}</text>`);
+    }
   }
 
   // --- Goal posts ---
@@ -338,8 +487,14 @@ function renderField3D(teamKey, options = {}) {
   goalPost(0, 'left');       // behind left end zone
   goalPost(TOTAL_LENGTH, 'right'); // behind right end zone
 
-  // Title
-  add(`<text x="${CX}" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#aaa">${esc(title)}</text>`);
+  // Title + lore
+  add(`<text x="${CX}" y="26" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#aaa">${esc(title)}</text>`);
+  if (team?.capacity) {
+    add(`<text x="${CX}" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#666">${team.capacity.toLocaleString()} capacity</text>`);
+  }
+  if (team?.lore) {
+    add(`<text x="${CX}" y="${H - 8}" text-anchor="middle" font-family="system-ui,sans-serif" font-size="9" fill="#555" font-style="italic">${esc(team.lore)}</text>`);
+  }
 
   add(`</svg>`);
   return { svg: lines.join('\n'), proj };
@@ -439,6 +594,252 @@ function demoFormation() {
   ];
 }
 
+// --- Play animation ---
+function lerp(a, b, t) { return a + (b - a) * t; }
+
+function interpolateWaypoints(waypoints, frame) {
+  if (frame <= waypoints[0].f) return { x: waypoints[0].x, y: waypoints[0].y };
+  const last = waypoints[waypoints.length - 1];
+  if (frame >= last.f) return { x: last.x, y: last.y };
+  for (let i = 0; i < waypoints.length - 1; i++) {
+    if (frame >= waypoints[i].f && frame <= waypoints[i + 1].f) {
+      const t = (frame - waypoints[i].f) / (waypoints[i + 1].f - waypoints[i].f);
+      return { x: lerp(waypoints[i].x, waypoints[i + 1].x, t), y: lerp(waypoints[i].y, waypoints[i + 1].y, t) };
+    }
+  }
+  return { x: waypoints[0].x, y: waypoints[0].y };
+}
+
+function demoPlay() {
+  const LOS = 25;
+  const TOTAL_FRAMES = 35;
+  const defs = [
+    // Offense — shotgun spread, 11 personnel
+    { number: 50, team: 'home', label: 'C', waypoints: [
+      { f: 0, x: LOS, y: 26.67 }, { f: 4, x: LOS, y: 26.67 }, { f: 10, x: LOS + 1, y: 26.67 }, { f: 35, x: LOS + 1.5, y: 26.67 }
+    ]},
+    { number: 72, team: 'home', label: 'LG', waypoints: [
+      { f: 0, x: LOS, y: 23.5 }, { f: 4, x: LOS, y: 23.5 }, { f: 10, x: LOS + 1, y: 23 }, { f: 35, x: LOS + 1.5, y: 22.5 }
+    ]},
+    { number: 76, team: 'home', label: 'RG', waypoints: [
+      { f: 0, x: LOS, y: 29.8 }, { f: 4, x: LOS, y: 29.8 }, { f: 10, x: LOS + 1, y: 30.2 }, { f: 35, x: LOS + 1.5, y: 30.5 }
+    ]},
+    { number: 74, team: 'home', label: 'LT', waypoints: [
+      { f: 0, x: LOS, y: 20.3 }, { f: 4, x: LOS, y: 20.3 }, { f: 10, x: LOS + 0.5, y: 19.5 }, { f: 35, x: LOS + 1, y: 18.8 }
+    ]},
+    { number: 78, team: 'home', label: 'RT', waypoints: [
+      { f: 0, x: LOS, y: 32.9 }, { f: 4, x: LOS, y: 32.9 }, { f: 10, x: LOS + 0.5, y: 33.5 }, { f: 35, x: LOS + 1, y: 34.2 }
+    ]},
+    // QB — drops back, sets, throws frame 18, drifts up
+    { number: 7, team: 'home', label: 'QB', waypoints: [
+      { f: 0, x: LOS - 5, y: 26.67 }, { f: 3, x: LOS - 5, y: 26.67 }, { f: 5, x: LOS - 6, y: 26.67 },
+      { f: 9, x: LOS - 8, y: 27 }, { f: 14, x: LOS - 8, y: 27 }, { f: 18, x: LOS - 7, y: 27 },
+      { f: 24, x: LOS - 5, y: 27 }, { f: 35, x: LOS - 3, y: 27 }
+    ]},
+    // RB — chip block, release to flat
+    { number: 22, team: 'home', label: 'RB', waypoints: [
+      { f: 0, x: LOS - 6, y: 30 }, { f: 4, x: LOS - 5, y: 29 }, { f: 9, x: LOS - 4, y: 28 },
+      { f: 16, x: LOS - 2, y: 32 }, { f: 24, x: LOS, y: 36 }, { f: 35, x: LOS + 3, y: 39 }
+    ]},
+    // WR1 — SLANT route (target receiver)
+    { number: 1, team: 'home', label: 'WR', waypoints: [
+      { f: 0, x: LOS, y: 7 }, { f: 3, x: LOS, y: 7 }, { f: 6, x: LOS + 3, y: 10 },
+      { f: 10, x: LOS + 6, y: 15 }, { f: 14, x: LOS + 9, y: 20 }, { f: 18, x: LOS + 11, y: 23 },
+      { f: 22, x: LOS + 13, y: 25 }, { f: 27, x: LOS + 18, y: 26 }, { f: 32, x: LOS + 22, y: 27 },
+      { f: 35, x: LOS + 22, y: 27 }
+    ]},
+    // WR4 — go route (decoy)
+    { number: 4, team: 'home', label: 'WR', waypoints: [
+      { f: 0, x: LOS, y: 46 }, { f: 3, x: LOS, y: 46 }, { f: 10, x: LOS + 7, y: 46 },
+      { f: 20, x: LOS + 17, y: 46 }, { f: 35, x: LOS + 30, y: 45 }
+    ]},
+    // Slot — 5-yard out route
+    { number: 11, team: 'home', label: 'SL', waypoints: [
+      { f: 0, x: LOS + 1, y: 15 }, { f: 3, x: LOS + 1, y: 15 }, { f: 7, x: LOS + 4, y: 14 },
+      { f: 12, x: LOS + 7, y: 12 }, { f: 17, x: LOS + 8, y: 7 }, { f: 35, x: LOS + 9, y: 5 }
+    ]},
+    // TE — blocks
+    { number: 85, team: 'home', label: 'TE', waypoints: [
+      { f: 0, x: LOS, y: 36 }, { f: 4, x: LOS, y: 36 }, { f: 10, x: LOS + 1, y: 36 }, { f: 35, x: LOS + 2, y: 36 }
+    ]},
+    // Defense — 4-3
+    { number: 91, team: 'away', label: 'DE', waypoints: [
+      { f: 0, x: LOS + 1, y: 22 }, { f: 4, x: LOS + 1, y: 22 }, { f: 10, x: LOS, y: 21 },
+      { f: 18, x: LOS - 3, y: 20 }, { f: 28, x: LOS - 5, y: 23 }, { f: 35, x: LOS - 5, y: 24 }
+    ]},
+    { number: 97, team: 'away', label: 'DT', waypoints: [
+      { f: 0, x: LOS + 1, y: 25 }, { f: 4, x: LOS + 1, y: 25 }, { f: 10, x: LOS, y: 25 },
+      { f: 18, x: LOS - 3, y: 25.5 }, { f: 35, x: LOS - 5, y: 26 }
+    ]},
+    { number: 93, team: 'away', label: 'DT', waypoints: [
+      { f: 0, x: LOS + 1, y: 28 }, { f: 4, x: LOS + 1, y: 28.5 }, { f: 10, x: LOS, y: 28.5 },
+      { f: 18, x: LOS - 3, y: 28 }, { f: 35, x: LOS - 5, y: 27 }
+    ]},
+    { number: 95, team: 'away', label: 'DE', waypoints: [
+      { f: 0, x: LOS + 1, y: 31 }, { f: 4, x: LOS + 1, y: 31 }, { f: 10, x: LOS, y: 32 },
+      { f: 18, x: LOS - 3, y: 33 }, { f: 28, x: LOS - 5, y: 30 }, { f: 35, x: LOS - 5, y: 29 }
+    ]},
+    // OLB left — drops, then breaks on slant
+    { number: 52, team: 'away', label: 'OLB', waypoints: [
+      { f: 0, x: LOS + 4, y: 20 }, { f: 4, x: LOS + 4, y: 20 }, { f: 10, x: LOS + 6, y: 17 },
+      { f: 18, x: LOS + 8, y: 16 }, { f: 24, x: LOS + 12, y: 20 }, { f: 30, x: LOS + 18, y: 24 },
+      { f: 35, x: LOS + 21, y: 26 }
+    ]},
+    // MLB — reads QB, pursues, makes tackle
+    { number: 54, team: 'away', label: 'MLB', waypoints: [
+      { f: 0, x: LOS + 3, y: 26.67 }, { f: 4, x: LOS + 3, y: 26.67 }, { f: 10, x: LOS + 5, y: 26 },
+      { f: 16, x: LOS + 8, y: 25 }, { f: 22, x: LOS + 12, y: 25 }, { f: 28, x: LOS + 18, y: 26.5 },
+      { f: 35, x: LOS + 22, y: 27 }
+    ]},
+    // OLB right
+    { number: 56, team: 'away', label: 'OLB', waypoints: [
+      { f: 0, x: LOS + 4, y: 33 }, { f: 4, x: LOS + 4, y: 33 }, { f: 10, x: LOS + 6, y: 34 },
+      { f: 18, x: LOS + 8, y: 35 }, { f: 28, x: LOS + 12, y: 32 }, { f: 35, x: LOS + 15, y: 30 }
+    ]},
+    // CB left — covering WR1 slant, trails
+    { number: 24, team: 'away', label: 'CB', waypoints: [
+      { f: 0, x: LOS + 7, y: 8 }, { f: 4, x: LOS + 7, y: 8 }, { f: 8, x: LOS + 8, y: 11 },
+      { f: 14, x: LOS + 10, y: 17 }, { f: 20, x: LOS + 13, y: 22 }, { f: 26, x: LOS + 17, y: 24 },
+      { f: 32, x: LOS + 21, y: 26 }, { f: 35, x: LOS + 22, y: 27 }
+    ]},
+    // CB right — covers WR4 deep
+    { number: 21, team: 'away', label: 'CB', waypoints: [
+      { f: 0, x: LOS + 7, y: 44 }, { f: 4, x: LOS + 7, y: 44 }, { f: 10, x: LOS + 10, y: 44.5 },
+      { f: 20, x: LOS + 19, y: 45 }, { f: 35, x: LOS + 32, y: 44 }
+    ]},
+    // SS — reads slant, comes down
+    { number: 3, team: 'away', label: 'SS', waypoints: [
+      { f: 0, x: LOS + 12, y: 20 }, { f: 4, x: LOS + 12, y: 20 }, { f: 12, x: LOS + 11, y: 22 },
+      { f: 20, x: LOS + 13, y: 24 }, { f: 28, x: LOS + 19, y: 26 }, { f: 35, x: LOS + 22, y: 27 }
+    ]},
+    // FS — deep read
+    { number: 8, team: 'away', label: 'FS', waypoints: [
+      { f: 0, x: LOS + 15, y: 26.67 }, { f: 4, x: LOS + 15, y: 26.67 }, { f: 12, x: LOS + 14, y: 28 },
+      { f: 20, x: LOS + 14, y: 30 }, { f: 28, x: LOS + 18, y: 29 }, { f: 35, x: LOS + 21, y: 28 }
+    ]},
+  ];
+  const frames = [];
+  for (let f = 0; f <= TOTAL_FRAMES; f++) {
+    frames.push(defs.map(p => {
+      const pos = interpolateWaypoints(p.waypoints, f);
+      return { x: pos.x, y: pos.y, number: p.number, team: p.team, label: p.label };
+    }));
+  }
+  return { name: 'Slant to WR1', description: 'Shotgun spread, 11 personnel. QB reads mike, throws slant to split end. Catch at the 35, 7-yard gain.', frames, fps: 10, los: LOS };
+}
+
+function renderPlayAnimation(teamKey, play) {
+  const field3D = renderField3D(teamKey);
+  const homeColor = TEAMS[teamKey]?.color || '#BB0000';
+  const awayColor = '#00274C';
+  let baseSvg = field3D.svg.replace('</svg>', '');
+  const losA = field3D.proj(END_ZONE + play.los, 0);
+  const losB = field3D.proj(END_ZONE + play.los, FIELD_WIDTH);
+  baseSvg += `\n<line x1="${losA.x.toFixed(1)}" y1="${losA.y.toFixed(1)}" x2="${losB.x.toFixed(1)}" y2="${losB.y.toFixed(1)}" stroke="#FFD700" stroke-width="3" stroke-opacity="0.5" stroke-dasharray="8,4"/>`;
+  baseSvg += '\n<g id="trails"></g>\n<g id="ball-trail"></g>\n<g id="players"></g>\n</svg>';
+
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Play Animation — ${esc(play.name)}</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+h2{font-size:1.1rem;margin:0 0 2px}
+.info{font-size:.8rem;color:#888;margin:0 0 12px}
+#field svg{width:100%;height:auto;display:block;border-radius:8px}
+.ctrl{display:flex;align-items:center;gap:10px;padding:12px 0;flex-wrap:wrap}
+.ctrl button{background:#222;color:#ddd;border:1px solid #444;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:13px;min-width:36px}
+.ctrl button:hover{background:#333}
+.ctrl button.on{background:#2563eb;border-color:#3b82f6;color:#fff}
+.tl{flex:1;min-width:200px;height:8px;background:#222;border-radius:4px;cursor:pointer;position:relative;overflow:hidden}
+.tl-fill{height:100%;background:#2563eb;border-radius:4px;transition:width .05s}
+.fl{font-size:12px;color:#777;min-width:80px;text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:16px;font-size:12px;color:#888;margin-top:4px}
+.leg span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:-1px}
+.leg .h::before{background:${homeColor}}
+.leg .a::before{background:${awayColor}}
+.leg .b::before{background:#fff}
+.event{font-size:12px;color:#FFD700;min-height:18px;margin-top:4px}
+</style></head><body>
+<div class="wrap">
+<h2>${esc(play.name)}</h2>
+<p class="info">${esc(play.description)}</p>
+<div id="field">${baseSvg}</div>
+<div class="ctrl">
+<button id="bp">&#9664;&#9664;</button>
+<button id="bpp" class="on">&#9654; Play</button>
+<button id="bn">&#9654;&#9654;</button>
+<div class="tl" id="tl"><div class="tl-fill" id="tf"></div></div>
+<span class="fl" id="fl">0 / ${play.frames.length - 1}</span>
+<button id="bs">1&times;</button>
+<button id="bt" class="on">Trails</button>
+</div>
+<div class="leg"><span class="h">Offense</span><span class="a">Defense</span><span class="b">Ball</span></div>
+<div class="event" id="ev"></div>
+</div>
+<script>
+const D=${JSON.stringify({frames:play.frames,fps:play.fps,los:play.los})};
+const P={NW:1000,FW:520,NY:620,FY:120,CX:600,TL:120,FWy:${FIELD_WIDTH.toFixed(4)}};
+const HC='${homeColor}',AC='${awayColor}',EZ=10;
+const EVENTS={0:'Pre-snap',4:'Snap',9:'QB sets',14:'Reading defense',18:'Ball released',22:'Catch! WR1 turns upfield',30:'Tackle by MLB #54'};
+function proj(fx,fy){const t=fx/P.TL,sy=P.NY+(P.FY-P.NY)*t,lw=P.NW+(P.FW-P.NW)*t;return{x:P.CX-lw/2+lw*(fy/P.FWy),y:sy}}
+const ns='http://www.w3.org/2000/svg';
+const tG=document.getElementById('trails'),btG=document.getElementById('ball-trail'),pG=document.getElementById('players');
+let fr=0,playing=true,showT=true,sIdx=2;
+const spds=[.25,.5,1,2,4];
+function el(tag,attrs){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e}
+function clr(g){while(g.firstChild)g.removeChild(g.firstChild)}
+function ballPos(f){
+  if(f<18){const q=D.frames[f][5];return proj(EZ+q.x,q.y)}
+  if(f<22){const q=D.frames[18][5],w=D.frames[22][7];const t=(f-18)/4;return proj(EZ+q.x+(w.x-q.x)*t,q.y+(w.y-q.y)*t)}
+  const w=D.frames[f][7];return proj(EZ+w.x,w.y)
+}
+function render(){
+  clr(tG);clr(btG);clr(pG);
+  const cur=D.frames[fr],n=cur.length;
+  if(showT&&fr>0){
+    for(let i=0;i<n;i++){
+      const pts=[];
+      for(let f=0;f<=fr;f++){const p=D.frames[f][i];const s=proj(EZ+p.x,p.y);pts.push(s.x.toFixed(1)+','+s.y.toFixed(1))}
+      if(pts.length>1)tG.appendChild(el('polyline',{points:pts.join(' '),fill:'none',stroke:cur[i].team==='home'?HC:AC,'stroke-width':2,'stroke-opacity':.3,'stroke-linecap':'round','stroke-linejoin':'round'}));
+      for(let g=Math.max(0,fr-5);g<fr;g++){
+        const p=D.frames[g][i],s=proj(EZ+p.x,p.y),d=1-(EZ+p.x)/P.TL*.3,r=3.5*d;
+        tG.appendChild(el('circle',{cx:s.x.toFixed(1),cy:(s.y-r*.6).toFixed(1),r:r.toFixed(1),fill:cur[i].team==='home'?HC:AC,opacity:(.1+((fr-g)/6)*.08).toFixed(2)}))
+      }
+    }
+    const bpts=[];
+    for(let f=0;f<=fr;f++){const b=ballPos(f);bpts.push(b.x.toFixed(1)+','+b.y.toFixed(1))}
+    if(bpts.length>1)btG.appendChild(el('polyline',{points:bpts.join(' '),fill:'none',stroke:'#fff','stroke-width':1.5,'stroke-opacity':.25,'stroke-linecap':'round','stroke-dasharray':'4,3'}));
+  }
+  const idx=cur.map((p,i)=>({...p,i})).sort((a,b)=>proj(EZ+a.x,a.y).y-proj(EZ+b.x,b.y).y);
+  for(const p of idx){
+    const s=proj(EZ+p.x,p.y),d=1-(EZ+p.x)/P.TL*.3,r=7*d,c=p.team==='home'?HC:AC;
+    pG.appendChild(el('ellipse',{cx:(s.x+2).toFixed(1),cy:(s.y+r*.4).toFixed(1),rx:(r*1.1).toFixed(1),ry:(r*.4).toFixed(1),fill:'#000',opacity:.4}));
+    pG.appendChild(el('circle',{cx:s.x.toFixed(1),cy:(s.y-r*.6).toFixed(1),r:r.toFixed(1),fill:c,stroke:'#fff','stroke-width':(1.2*d).toFixed(1)}));
+    if(p.number!=null){const t=document.createElementNS(ns,'text');t.setAttribute('x',s.x.toFixed(1));t.setAttribute('y',(s.y-r*.6).toFixed(1));t.setAttribute('text-anchor','middle');t.setAttribute('dominant-baseline','central');t.setAttribute('font-family','Arial,sans-serif');t.setAttribute('font-weight','bold');t.setAttribute('font-size',(7*d).toFixed(1));t.setAttribute('fill','#fff');t.textContent=p.number;pG.appendChild(t)}
+  }
+  const bp=ballPos(fr),bd=1-(fr<18?D.frames[fr][5].x:D.frames[fr][7].x+EZ)/P.TL*.3;
+  const inAir=fr>=18&&fr<22;
+  pG.appendChild(el('circle',{cx:bp.x.toFixed(1),cy:(bp.y-(inAir?20:4)*bd).toFixed(1),r:(inAir?5:3.5).toFixed(1),fill:'#8B4513',stroke:'#fff','stroke-width':inAir?'1.5':'1',opacity:1}));
+  if(inAir){const lc=el('line',{x1:(bp.x-3).toFixed(1),y1:(bp.y-20*bd).toFixed(1),x2:(bp.x+3).toFixed(1),y2:(bp.y-20*bd).toFixed(1),stroke:'#fff','stroke-width':'1.5'});pG.appendChild(lc)}
+  document.getElementById('fl').textContent=fr+' / '+(D.frames.length-1);
+  document.getElementById('tf').style.width=(fr/(D.frames.length-1)*100)+'%';
+  let ev='';for(const[f,t]of Object.entries(EVENTS)){if(fr>=+f)ev=t}
+  document.getElementById('ev').textContent=ev;
+}
+document.getElementById('bpp').addEventListener('click',function(){playing=!playing;this.classList.toggle('on',playing);this.innerHTML=playing?'&#9646;&#9646; Pause':'&#9654; Play'});
+document.getElementById('bp').addEventListener('click',()=>{fr=Math.max(0,fr-1);render()});
+document.getElementById('bn').addEventListener('click',()=>{fr=Math.min(D.frames.length-1,fr+1);render()});
+document.getElementById('bs').addEventListener('click',function(){sIdx=(sIdx+1)%spds.length;this.textContent=spds[sIdx]+'\\u00d7'});
+document.getElementById('bt').addEventListener('click',function(){showT=!showT;this.classList.toggle('on',showT);render()});
+document.getElementById('tl').addEventListener('click',function(e){const r=this.getBoundingClientRect();fr=Math.round((e.clientX-r.left)/r.width*(D.frames.length-1));fr=Math.max(0,Math.min(D.frames.length-1,fr));render()});
+let lt=0;
+(function tick(ts){if(playing&&ts-lt>1000/(D.fps*spds[sIdx])){lt=ts;fr++;if(fr>=D.frames.length)fr=0;render()}requestAnimationFrame(tick)})(0);
+render();
+</script></body></html>`;
+}
+
 // --- Viewer HTML ---
 function renderViewer() {
   const teamKeys = Object.keys(TEAMS);
@@ -488,7 +889,7 @@ function renderViewer() {
     html += `<h2 style="grid-column:1/-1;margin:24px 0 8px;font-size:1.1rem;color:#888;border-bottom:1px solid #333;padding-bottom:8px;">${confNames[conf] || conf} (${byConf[conf].length})</h2>\n`;
     for (const key of byConf[conf]) {
       const t = TEAMS[key];
-      html += `<div class="card">${renderField(key)}<div class="meta"><strong>${esc(t.school)}</strong> · ${esc(t.conference)}</div></div>\n`;
+      html += `<div class="card" data-team="${key}">${renderField(key)}<div class="meta"><strong>${esc(t.school)}</strong> · ${esc(t.conference)}${t.stadium ? ` · ${esc(t.stadium)}` : ''}${t.stadiumAka ? ` (${esc(t.stadiumAka)})` : ''}</div></div>\n`;
     }
   }
 
@@ -499,7 +900,17 @@ function renderViewer() {
 // --- CLI ---
 const args = process.argv.slice(2);
 
-if (args[0] === '--viewer' || args.length === 0) {
+if (args[0] === '--play') {
+  const { mkdirSync } = await import('fs');
+  const outDir = pathJoin(__dir, '..', 'site');
+  try { mkdirSync(outDir, { recursive: true }); } catch {}
+  const play = demoPlay();
+  const teamKey = args[1] || 'ohio-state';
+  const html = renderPlayAnimation(teamKey, play);
+  const outPath = pathJoin(outDir, 'field-play.html');
+  writeFileSync(outPath, html);
+  console.log(`wrote ${outPath} (${(html.length / 1024).toFixed(1)} KB, ${play.frames.length} frames @ ${play.fps} fps)`);
+} else if (args[0] === '--viewer' || args.length === 0) {
   const outPath = pathJoin(__dir, '..', 'site', 'field-viewer.html');
   const html = renderViewer();
   writeFileSync(outPath, html);

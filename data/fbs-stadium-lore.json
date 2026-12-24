@@ -1,0 +1,204 @@
+{
+  "ohio-state": {
+    "stadium": "Ohio Stadium",
+    "aka": "The Horseshoe",
+    "capacity": 102780,
+    "ez": ["OHIO STATE", "BUCKEYES"],
+    "bowl": "horseshoe",
+    "midfield": "block-O",
+    "lore": "Open south end since 1922. Script Ohio. Dotting the i."
+  },
+  "michigan": {
+    "stadium": "Michigan Stadium",
+    "aka": "The Big House",
+    "capacity": 107601,
+    "ez": ["MICHIGAN", "WOLVERINES"],
+    "midfield": "block-M",
+    "lore": "Largest stadium in the US. Opened 1927."
+  },
+  "alabama": {
+    "stadium": "Bryant-Denny Stadium",
+    "capacity": 100077,
+    "ez": ["ALABAMA", "ROLL TIDE"],
+    "midfield": "script-A",
+    "lore": "Walk of Champions. Denny Chimes tower."
+  },
+  "georgia": {
+    "stadium": "Sanford Stadium",
+    "aka": "Between the Hedges",
+    "capacity": 92746,
+    "ez": ["GEORGIA", "DAWGS"],
+    "border": "hedges",
+    "midfield": "block-G",
+    "lore": "Privet hedges since 1929. Uga the bulldog mascot."
+  },
+  "tennessee": {
+    "stadium": "Neyland Stadium",
+    "capacity": 102455,
+    "ez": ["TENNESSEE", "VOLS"],
+    "ezStyle": "checkerboard",
+    "midfield": "power-T",
+    "lore": "Checkerboard end zones since 1989. 3rd largest stadium."
+  },
+  "lsu": {
+    "stadium": "Tiger Stadium",
+    "aka": "Death Valley",
+    "capacity": 102321,
+    "ez": ["FIGHTING", "TIGERS"],
+    "midfield": "tiger-eye",
+    "lore": "Mike the Tiger. Earthquake game 1988. Saturday Night in Death Valley."
+  },
+  "clemson": {
+    "stadium": "Memorial Stadium",
+    "aka": "Death Valley",
+    "capacity": 81500,
+    "ez": ["CLEMSON", "TIGERS"],
+    "bowl": "hill",
+    "midfield": "paw",
+    "lore": "Howard's Rock atop the hill. Players rub it and run down."
+  },
+  "texas": {
+    "stadium": "Darrell K Royal Memorial Stadium",
+    "capacity": 100119,
+    "ez": ["TEXAS", "LONGHORNS"],
+    "midfield": "longhorn",
+    "lore": "Bevo the longhorn. Hook 'em Horns. Eyes of Texas."
+  },
+  "notre-dame": {
+    "stadium": "Notre Dame Stadium",
+    "capacity": 77622,
+    "ez": ["NOTRE DAME", "IRISH"],
+    "backdrop": "touchdown-jesus",
+    "midfield": "interlocking-ND",
+    "lore": "Touchdown Jesus mural visible beyond the north end zone."
+  },
+  "penn-state": {
+    "stadium": "Beaver Stadium",
+    "capacity": 106572,
+    "ez": ["PENN STATE", "NITTANY LIONS"],
+    "lore": "White Out games. 2nd largest stadium. Nittany Lion shrine."
+  },
+  "florida": {
+    "stadium": "Ben Hill Griffin Stadium",
+    "aka": "The Swamp",
+    "capacity": 88548,
+    "ez": ["FLORIDA", "GATORS"],
+    "midfield": "gator",
+    "lore": "The Swamp. Mr. Two Bits. Gator Chomp."
+  },
+  "auburn": {
+    "stadium": "Jordan-Hare Stadium",
+    "capacity": 87451,
+    "ez": ["AUBURN", "WAR EAGLE"],
+    "lore": "Eagle flight before kickoff. Toomer's Corner oaks."
+  },
+  "texas-a-m": {
+    "stadium": "Kyle Field",
+    "capacity": 102733,
+    "ez": ["TEXAS A&M", "AGGIES"],
+    "lore": "12th Man tradition since 1922. Midnight Yell. Corps of Cadets."
+  },
+  "oklahoma": {
+    "stadium": "Gaylord Family Oklahoma Memorial Stadium",
+    "capacity": 80126,
+    "ez": ["OKLAHOMA", "SOONERS"],
+    "midfield": "interlocking-OU",
+    "lore": "Sooner Schooner. Boomer and Sooner."
+  },
+  "nebraska": {
+    "stadium": "Memorial Stadium",
+    "aka": "Sea of Red",
+    "capacity": 85458,
+    "ez": ["NEBRASKA", "HUSKERS"],
+    "lore": "Sea of Red. Tunnel Walk. 400+ consecutive sellouts."
+  },
+  "wisconsin": {
+    "stadium": "Camp Randall Stadium",
+    "capacity": 80321,
+    "ez": ["WISCONSIN", "BADGERS"],
+    "midfield": "motion-W",
+    "lore": "Jump Around between 3rd and 4th quarters."
+  },
+  "iowa": {
+    "stadium": "Kinnick Stadium",
+    "capacity": 69250,
+    "ez": ["IOWA", "HAWKEYES"],
+    "lore": "The Wave to children's hospital. Swarm. ANF (America Needs Farmers)."
+  },
+  "florida-st": {
+    "stadium": "Doak Campbell Stadium",
+    "capacity": 79560,
+    "ez": ["FLORIDA", "STATE"],
+    "midfield": "spear",
+    "lore": "Osceola plants the spear at midfield. War Chant."
+  },
+  "oregon": {
+    "stadium": "Autzen Stadium",
+    "capacity": 54000,
+    "ez": ["OREGON", "DUCKS"],
+    "midfield": "block-O",
+    "lore": "Nike founder's school. Loudest per-seat in Pac-12."
+  },
+  "usc": {
+    "stadium": "Los Angeles Memorial Coliseum",
+    "capacity": 77500,
+    "ez": ["USC", "TROJANS"],
+    "backdrop": "coliseum-torch",
+    "lore": "1932 and 1984 Olympics. The peristyle end. Traveler."
+  },
+  "michigan-st": {
+    "stadium": "Spartan Stadium",
+    "capacity": 75005,
+    "ez": ["MICHIGAN", "STATE"],
+    "midfield": "spartan-helmet",
+    "lore": "Sparty statue. Spartan Stadium opened 1923."
+  },
+  "virginia-tech": {
+    "stadium": "Lane Stadium",
+    "capacity": 65632,
+    "ez": ["VIRGINIA", "TECH"],
+    "lore": "Enter Sandman. Hokie Bird."
+  },
+  "boise-st": {
+    "stadium": "Albertsons Stadium",
+    "capacity": 36387,
+    "ez": ["BOISE", "STATE"],
+    "lore": "Blue turf since 1986. The Smurf Turf."
+  },
+  "south-carolina": {
+    "stadium": "Williams-Brice Stadium",
+    "capacity": 77559,
+    "ez": ["SOUTH", "CAROLINA"],
+    "lore": "2001: A Space Odyssey entrance. Cocky."
+  },
+  "ole-miss": {
+    "stadium": "Vaught-Hemingway Stadium",
+    "capacity": 64038,
+    "ez": ["OLE MISS", "REBELS"],
+    "lore": "The Grove. Walk of Champions."
+  },
+  "arkansas": {
+    "stadium": "Donald W. Reynolds Razorback Stadium",
+    "capacity": 76412,
+    "ez": ["ARKANSAS", "RAZORBACKS"],
+    "lore": "Calling the Hogs. Woo Pig Sooie."
+  },
+  "mississippi-st": {
+    "stadium": "Davis Wade Stadium",
+    "capacity": 61337,
+    "ez": ["MISSISSIPPI", "STATE"],
+    "lore": "Cowbells. Bully the bulldog."
+  },
+  "washington": {
+    "stadium": "Alaska Airlines Field at Husky Stadium",
+    "capacity": 70083,
+    "ez": ["WASHINGTON", "HUSKIES"],
+    "lore": "Overlooking Lake Washington. Sailgate."
+  },
+  "colorado": {
+    "stadium": "Folsom Field",
+    "capacity": 50183,
+    "ez": ["COLORADO", "BUFFALOES"],
+    "lore": "Ralphie the buffalo runs the field before games. Flatirons backdrop."
+  }
+}

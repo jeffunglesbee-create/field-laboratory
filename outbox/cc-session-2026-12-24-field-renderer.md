@@ -88,10 +88,58 @@ camera angle. Features:
 Verified: Playwright screenshot of full viewer — 3D Ohio State with 22-player formation,
 3D Michigan, 3D Boise State (blue turf in perspective), 3D LSU.
 
+## Commit 5: Play animation + stadium lore layer
+
+### Play animation
+
+`renderPlayAnimation(teamKey, play)` — generates a self-contained HTML page with
+embedded JavaScript animation.
+
+- **Waypoint interpolation:** `lerp()` and `interpolateWaypoints()` map player
+  keyframe positions to per-frame coordinates. Each player defined by `[frame, x, y]`
+  waypoints; the engine lerps between them.
+- **Demo play:** `demoPlay()` — 36-frame slant route, shotgun spread vs 4-3, 22
+  players, LOS at 25. Events: pre-snap → snap → QB sets → reading → ball released →
+  catch → tackle.
+- **Trail rendering:** client-side SVG polylines from frame history, ghost dots at
+  recent positions (last 5 frames, fading opacity).
+- **Ball trajectory:** in-air parabolic arc between throw and catch frames (frames
+  18-22), larger ball with lace line detail. Ground ball is smaller, tracks carrier.
+- **Playback controls:** play/pause, step forward/back, timeline scrub, speed control
+  (0.25×-4×), trail toggle. Event labels update with current frame.
+- **CLI:** `--play [team]` generates `site/field-play.html` (default: Ohio State).
+
+### Stadium lore layer (`data/fbs-stadium-lore.json`)
+
+29 FBS programs with render-impacting tradition data:
+
+| Feature | Teams | Rendering |
+|---|---|---|
+| Checkerboard end zones | Tennessee | 5×10 alternating grid in both 2D and 3D perspective |
+| Split end zone text | All 29 lore teams | "TENNESSEE"/"VOLS", "GEORGIA"/"DAWGS", etc. |
+| Hedges border | Georgia | Dark green outline around field perimeter |
+| Horseshoe bowl | Ohio State | U-shaped bowl with extending side stands |
+| Hill + Howard's Rock | Clemson | Grass slope below near end zone with rock marker |
+| Tiger paw midfield | Clemson | 4 toe circles + pad ellipse |
+| Power T midfield | Tennessee | Block T geometric shape |
+| Longhorn midfield | Texas | Horn silhouette path |
+| Spear midfield | Florida St | Line + arrowhead |
+| Tiger eye midfield | LSU | Concentric ellipses with pupil |
+| Touchdown Jesus backdrop | Notre Dame | Building silhouette with cross arms behind far bowl |
+| Coliseum torch backdrop | USC | Peristyle columns with flame |
+| Stadium name + capacity | All 29 | Title bar: "Ohio Stadium — The Horseshoe (102,780)" |
+| Lore text | All 29 | Footer: "Checkerboard end zones since 1989" |
+
+Verified: Playwright screenshots of Tennessee (checkerboard in 2D and 3D),
+Georgia (hedges in 2D and 3D), Clemson (hill + paw in 3D), Ohio State
+(horseshoe bowl in 3D), Texas (longhorn midfield), Notre Dame (Touchdown Jesus
+backdrop), all rendering correctly.
+
 ## Open
 
 - [x] ~~Probe CFBD `/teams/fbs` for full 134-team color/venue table~~ done via ESPN (136 teams)
 - [ ] Port to F# module for integration with field-tonight
 - [x] ~~Add `site/` to .gitignore (generated output)~~ done
-- [ ] Directional arrows / movement trails for play animation
-- [ ] Scrimmage line and first-down marker overlays
+- [x] ~~Directional arrows / movement trails for play animation~~ done
+- [x] ~~Scrimmage line and first-down marker overlays~~ LOS marker done (yellow dashed line)
+- [ ] Real play data integration (from tracking data source)
