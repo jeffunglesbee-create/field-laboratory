@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-24T15:58:45.287Z",
+ "capturedAt": "2026-12-24T17:23:25.290Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -511,6 +511,7 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
+      "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
       "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
       "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
@@ -595,6 +596,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo denied Ivan Toney in the Super Cup final, but the Al Ahli striker has a new honor to celebrate",
+      "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
+      "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
       "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
     }
@@ -682,6 +686,8 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo denied Ivan Toney in the Super Cup final, but the Al Ahli striker has a new honor to celebrate",
+      "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
       "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
       "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
      ]
@@ -1627,26 +1633,6 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-24T15:00:00.000Z",
-     "stop": "2026-12-24T16:00:00.000Z",
-     "title": "Best of Morning Footy 2026",
-     "episode": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T16:00:00.000Z",
-     "stop": "2026-12-24T17:00:00.000Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "episode": "You Don't Know Where I'm From, Dawg",
-     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
      "start": "2026-12-24T17:00:00.000Z",
      "stop": "2026-12-24T18:00:00.000Z",
      "title": "Best of Morning Footy 2026",
@@ -1762,6 +1748,26 @@
      "title": "UEFA Champions League - Matchday 2 Goals",
      "episode": "UEFA Champions League - Matchday 2 Goals",
      "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T05:00:00.000Z",
+     "stop": "2026-12-25T06:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 3 Goals",
+     "episode": "UEFA Champions League - Matchday 3 Goals",
+     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-25T06:00:00.000Z",
+     "stop": "2026-12-25T07:00:00.000Z",
+     "title": "UEFA Champions League - Matchday 4 Goals",
+     "episode": "UEFA Champions League - Matchday 4 Goals",
+     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
