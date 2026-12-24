@@ -124,8 +124,8 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 0 (built) | pin the line | section 6 |
 | 1 (built) | `scoreboardFacts(ev)` in new `src/game-facts.js`; the line is written from it. No `/v2/gio` change | met on 2026-12-23, section 6b |
 | 2a (deployed) | `/v2/gio` serves records, rank, short name, round, note, probables | for every saved event, what GIO serves equals what the line used; a broken field turns the check red; lab parity green; both `CONTRACTS.md` updated; the ESPN-off verifier passes |
-| 2b (deployed; soccer read live, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
-| 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
+| 2b (deployed; soccer, NBA and college football read live, ESPN-off verifier passed, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
+| 2c (deployed) | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 (deployed 2026-12-24) | leaders cap | every category in the summary is served; section 6h |
 | 5 (prototype and field-tonight deployed 2026-12-24; the hockey fault found after it is fixed, section 6i) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
@@ -193,7 +193,7 @@ Both golden files pass unchanged. The line builder reads the event only through 
 | a broken field turns the check red | relay 194 of 194 mutations, laboratory parity 128 of 128 |
 | laboratory parity | 227 of 227 cases |
 | both `CONTRACTS.md` | same text, pushed |
-| the ESPN-off verifier passes | self-test and 194 of 194 mutations pass; on the route run locally, the ESPN-off reads carry none of the new fields. Its deployed run is not yet dispatched |
+| the ESPN-off verifier passes | self-test and 194 of 194 mutations pass; on the route run locally, the ESPN-off reads carry none of the new fields. Deployed route, 2026-12-24: passed 49 of 49 (relay run 51672804131), after two failed runs (below) |
 | one live read per sport shape | soccer done on the deployed route (below); the other sport shapes are not read live |
 
 Live soccer reads, deployed route against ESPN, 2026-12-23 (`scochamp`; all after relay deploy run 51412434805):
@@ -210,6 +210,14 @@ Live soccer reads, deployed route against ESPN, 2026-12-23 (`scochamp`; all afte
 - College football events carry no `details` list, so goals and red cards read `unavailable` there.
 
 Later live reads (2026-12-24, about 00:12Z), deployed route against ESPN's scoreboard: two NBA games in the first quarter (`401910172`, `401910173`) and one college football game at halftime (`401874413`). Team leaders, last play and the football period scores (10, 21 and 0, 0) equal ESPN's. One first NBA score read was 3 behind ESPN and five re-reads about 25 s apart matched; the cause was not established. NHL, NFL, college basketball, WNBA and MLB are still not read live.
+
+The deployed ESPN-off verifier, 2026-12-24 (coverage of the passing run: 15 covered slates, 2 final games, 1 control game, 1 read with ESPN left out, 3 refusals):
+
+| relay run | result | cause |
+|---|---|---|
+| 51651771825 | no game read | it stopped after 8 slate reads, inside two days with no game in its leagues |
+| 51655526005 | 46 of 49 | it predated the team statistics of step 6, which are null with ESPN left out; BSD also did not return the venue once |
+| 51672804131 | 49 of 49 | both fixed or, for BSD, answered: the venue city came from BSD |
 
 ## 6e. Step 3 evidence (2026-12-23; relay and laboratory)
 
