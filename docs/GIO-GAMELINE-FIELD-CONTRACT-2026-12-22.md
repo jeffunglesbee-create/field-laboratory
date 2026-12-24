@@ -128,7 +128,7 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
 | 4 (deployed 2026-12-24) | leaders cap | every category in the summary is served; section 6h |
-| 5 (prototype deployed 2026-12-24; field-tonight open) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
+| 5 (prototype deployed 2026-12-24; field-tonight built 2026-12-24, not pushed) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
 | 6 (deployed 2026-12-24) | team statistics | section 6f; the hold was lifted 2026-12-24 |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
@@ -321,7 +321,7 @@ ESPN lists each scored shootout kick in the same `details` list, with `scoringPl
 | `CONTRACTS.md`, both copies | replace "NO entry says which team" |
 | laboratory | the GIO mirror and the parity check |
 
-One page calls `/v2/gio`: the client's `prototype.html`. field-tonight has a decoder (`src/Gio.fs`) that only its test suite uses, so no screen there is affected. (This paragraph said two pages until 2026-12-24.) `prototype.html` did not read `scoring` then, so the added fields broke nothing. The game line reads the same facts.
+One page calls `/v2/gio`: the client's `prototype.html`. field-tonight had a decoder (`src/Gio.fs`) that only its test suite used, so no screen there was affected (section 6i says what changed later). (This paragraph said two pages until 2026-12-24.) `prototype.html` did not read `scoring` then, so the added fields broke nothing. The game line reads the same facts.
 
 Not covered: the BSD path serves no goals or cards; yellow cards are not served; the shootout score itself (`shootoutScore` on the ESPN competitor) is not served and could be added beside item 2.
 
@@ -361,7 +361,9 @@ The prototype page's Game Intelligence block shows the newer facts: occasion, st
 | the page as the site serves it (app deploy run 51512684361) | byte for byte the repository's; two live games showed the rows |
 | deployed relay against ESPN, 14 games (04:50Z) | figures identical 14 of 14; leader entries equal 14 of 14 |
 
-**field-tonight:** no screen there calls `/v2/gio`, so there is nothing to switch. Building one is a new piece of work and the owner has not asked for it.
+**field-tonight:** no screen there called `/v2/gio`, so there was nothing to switch.
+
+**field-tonight, later on 2026-12-24 (owner: option 1; built and committed there as `f3a56d6`, not pushed, so not deployed).** The Dossier has one new block read from `/v2/gio`, with only what the page lacked: down and distance or outs and the last play for a game in play, team figures, and injury counts (not for the NFL). Soccer is never asked. Its decoder now keeps a record whose `id`, `sport`, `league` or `state` is null. Confidence gate there 15 of 15; no deployed page has been read.
 
 ## 7. Where the replies and the measurements differ
 
