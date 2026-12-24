@@ -17,3 +17,7 @@ The client page reads the newer facts (its record: `jubilant-bassoon` `outbox/cc
 ## Half-time line
 
 The relay game line no longer prints down and distance at half time (relay `671f9d9d0`, its own commit; record in the relay session doc). `/v2/gio` still serves the situation as sent, so the mirror here is unchanged.
+
+## Deployed
+
+Relay run 51505321885 and app run 51512684361 succeeded on 2026-12-24; laboratory verify, guards and gio-parity passed on `f325eaa4`. The deployed reads are in the plan document, section 6i, and in the relay and client session docs.

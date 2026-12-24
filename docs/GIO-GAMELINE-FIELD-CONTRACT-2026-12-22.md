@@ -127,9 +127,9 @@ One commit per step. This replaces the order of tasks 1 to 3 in section 8: the l
 | 2b (deployed; soccer read live, section 6d) | `/v2/gio` serves status, situation, goals, red cards, `scoreboard.*`, team leaders | the same, plus one live read per sport shape as games allow |
 | 2c | team on each goal and red card; shootout kicks out of goals | section 6g; deployed, served values read |
 | 3 (deployed) | period scores for NFL and CFB | met on 2026-12-23, section 6e |
-| 4 (built 2026-12-24, not pushed) | leaders cap | every category in the summary is served; section 6h |
-| 5 (prototype built 2026-12-24, not pushed; field-tonight open) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
-| 6 (built 2026-12-24, not pushed) | team statistics | section 6f; the hold was lifted 2026-12-24 |
+| 4 (deployed 2026-12-24) | leaders cap | every category in the summary is served; section 6h |
+| 5 (prototype deployed 2026-12-24; field-tonight open) | consumers, one at a time: prototype page, field-tonight | each reads a new field only after it is live on the relay; section 6i |
+| 6 (deployed 2026-12-24) | team statistics | section 6f; the hold was lifted 2026-12-24 |
 
 Not in scope: injuries in prompts (one more fetch per game, so it needs a cost ruling).
 
@@ -226,7 +226,7 @@ Period scores for NFL and CFB come from the scoreboard event the route already r
 
 ## 6f. Team statistics: scoped, held, then built
 
-Owner, 2026-12-23: "please scope and hold on them". Lifted by the owner 2026-12-24 ("Yes to all, for all"). Built locally, not pushed; see "Built" at the end of this section.
+Owner, 2026-12-23: "please scope and hold on them". Lifted by the owner 2026-12-24 ("Yes to all, for all"). Built and deployed 2026-12-24; see "Built" at the end of this section.
 
 Measured about 19:50Z, one game per sport, read from ESPN:
 
@@ -261,7 +261,7 @@ Proposed shape (what was built differs as noted under "Built"):
 
 Still open for the owner: which MLB figures to serve out of 171. Until then baseball is not served and the group says why.
 
-### Built (2026-12-24, local)
+### Built (2026-12-24; deployed the same day, relay run 51505321885)
 
 1. `competitors.*.statistics`: `[{name, label, value}]`. `label` was added to the proposed shape, because the page shows ESPN's label and would otherwise show the raw name. A figure with an empty value is left out (none seen in 1,684 saved figures).
 2. Served when the summary's own status says in play or completed. Scheduled and postponed games give `null` and `not_applicable`. An abandoned or suspended match has not been sampled; it is treated the same way.
@@ -339,7 +339,7 @@ Read on the deployed route after the deploy, each compared with ESPN's own entri
 
 The game line is prompt text and was not read on the deployed Worker; its evidence is the pinned lines (34 events, 49 of 49 breaks caught).
 
-## 6h. Step 4 evidence (2026-12-24; relay and laboratory, local)
+## 6h. Step 4 evidence (2026-12-24; relay and laboratory)
 
 The cap of six on `leaders[]` is gone. ESPN's summaries list 6 categories in all for basketball and hockey, 8 to 10 for football and 4 to 10 for soccer (sampled 2026-12-24; no category repeated within a team).
 
@@ -349,7 +349,7 @@ The cap of six on `leaders[]` is gone. ESPN's summaries list 6 categories in all
 | relay: every deliberate break | 208 of 208 caught at this step |
 | laboratory parity | 241 of 241 cases; a capped copy of the mirror fails 2 |
 
-## 6i. Step 5 evidence (2026-12-24; client, local)
+## 6i. Step 5 evidence (2026-12-24; client)
 
 The prototype page's Game Intelligence block shows the newer facts: occasion, status, period scores, situation and last play, goals and red cards with their team, probable starters, records and rank, and the box score. Its own "Records:" line, built from ESPN's summary, is gone. "Stat Leaders" was not moved: `leaders[]` carries raw category names.
 
@@ -358,7 +358,8 @@ The prototype page's Game Intelligence block shows the newer facts: occasion, st
 | page rows, the new ones red on the old page | 50 of 50 pass |
 | every deliberate break of the page | 42 of 42 caught |
 | the page against the deployed relay, two games in play (about 01:11Z) | 8 of 8 rows each |
-| the page as the site serves it | not yet: nothing is pushed |
+| the page as the site serves it (app deploy run 51512684361) | byte for byte the repository's; two live games showed the rows |
+| deployed relay against ESPN, 14 games (04:50Z) | figures identical 14 of 14; leader entries equal 14 of 14 |
 
 **field-tonight:** no screen there calls `/v2/gio`, so there is nothing to switch. Building one is a new piece of work and the owner has not asked for it.
 
