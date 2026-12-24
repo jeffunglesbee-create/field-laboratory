@@ -182,6 +182,223 @@ function renderField(teamKey) {
   return lines.join('\n');
 }
 
+// --- 3D perspective field ---
+// Renders the field from an elevated camera angle with goal posts, depth shading,
+// and 3D player markers (ellipsoid shadows + raised dots).
+function renderField3D(teamKey, options = {}) {
+  const team = teamKey ? TEAMS[teamKey] : null;
+  const fieldColor = team?.fieldColor || '#2E7D32';
+  const endZoneColor = team?.color || '#1B5E20';
+  const endZoneTextColor = team?.altColor || '#FFFFFF';
+  const endZoneText = team?.endZoneText || '';
+  const title = team ? `${team.school} — ${team.stadium}` : 'NCAA Football Field';
+
+  const W = 1200;
+  const H = 700;
+  const NEAR_W = 1000;   // width of the near (bottom) edge
+  const FAR_W = 520;     // width of the far (top) edge — creates perspective
+  const NEAR_Y = 620;    // y of the near edge
+  const FAR_Y = 120;     // y of the far edge
+  const CX = W / 2;      // center x
+
+  // Project field coords (fx: 0-120 along length, fy: 0-53.33 across width) → screen
+  function proj(fx, fy) {
+    const t = fx / TOTAL_LENGTH; // 0 at left end zone, 1 at right
+    const screenY = NEAR_Y + (FAR_Y - NEAR_Y) * t;
+    const lineW = NEAR_W + (FAR_W - NEAR_W) * t;
+    const frac = fy / FIELD_WIDTH; // 0=left sideline, 1=right sideline
+    const screenX = CX - lineW / 2 + lineW * frac;
+    return { x: screenX, y: screenY };
+  }
+
+  let lines = [];
+  const add = s => lines.push(s);
+
+  add(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}">`);
+  add(`<title>${esc(title)}</title>`);
+  add(`<defs>`);
+  // Depth gradient — field gets slightly darker toward far end
+  add(`  <linearGradient id="g3d-depth" x1="0" y1="1" x2="0" y2="0">`);
+  add(`    <stop offset="0%" stop-color="${fieldColor}" stop-opacity="1"/>`);
+  add(`    <stop offset="100%" stop-color="#000" stop-opacity="0.35"/>`);
+  add(`  </linearGradient>`);
+  // Shadow filter for player markers
+  add(`  <filter id="f3d-shadow" x="-50%" y="-50%" width="200%" height="200%">`);
+  add(`    <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur"/>`);
+  add(`    <feOffset in="blur" dx="2" dy="4" result="off"/>`);
+  add(`    <feMerge><feMergeNode in="off"/><feMergeNode in="SourceGraphic"/></feMerge>`);
+  add(`  </filter>`);
+  add(`</defs>`);
+
+  // Sky/stadium background gradient
+  add(`<rect width="${W}" height="${H}" fill="#0a0e14"/>`);
+  // Stadium bowl silhouette (curved arc behind the field)
+  add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 80}" ry="80" fill="#16191f"/>`);
+  add(`<ellipse cx="${CX}" cy="${FAR_Y - 10}" rx="${FAR_W / 2 + 40}" ry="50" fill="#1c2028"/>`);
+
+  // Helper: polygon from four field corners
+  function fieldQuad(x0, y0, x1, y1, fill, opacity = 1) {
+    const a = proj(x0, y0), b = proj(x1, y0), c = proj(x1, y1), d = proj(x0, y1);
+    add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="${fill}" opacity="${opacity}"/>`);
+  }
+
+  // Left end zone
+  fieldQuad(0, 0, END_ZONE, FIELD_WIDTH, endZoneColor);
+  // Playing field — render as stripes for mowing pattern
+  for (let yd = 0; yd < FIELD_LENGTH; yd += 5) {
+    const shade = (yd / 5) % 2 === 0 ? 0 : 0.06;
+    const fx0 = END_ZONE + yd;
+    const a = proj(fx0, 0), b = proj(fx0 + 5, 0), c = proj(fx0 + 5, FIELD_WIDTH), d = proj(fx0, FIELD_WIDTH);
+    add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="${fieldColor}"/>`);
+    if (shade > 0) {
+      add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="#000" opacity="${shade}"/>`);
+    }
+  }
+  // Right end zone
+  fieldQuad(END_ZONE + FIELD_LENGTH, 0, TOTAL_LENGTH, FIELD_WIDTH, endZoneColor);
+
+  // Depth fog overlay
+  const fogA = proj(0, 0), fogB = proj(TOTAL_LENGTH, 0), fogC = proj(TOTAL_LENGTH, FIELD_WIDTH), fogD = proj(0, FIELD_WIDTH);
+  add(`<polygon points="${fogA.x},${fogA.y} ${fogB.x},${fogB.y} ${fogC.x},${fogC.y} ${fogD.x},${fogD.y}" fill="url(#g3d-depth)"/>`);
+
+  // Field outline
+  const ol = [proj(0, 0), proj(TOTAL_LENGTH, 0), proj(TOTAL_LENGTH, FIELD_WIDTH), proj(0, FIELD_WIDTH)];
+  add(`<polygon points="${ol.map(p => p.x + ',' + p.y).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0.7"/>`);
+
+  // Yard lines
+  for (let yd = 0; yd <= FIELD_LENGTH; yd += 5) {
+    const fx = END_ZONE + yd;
+    const a = proj(fx, 0), b = proj(fx, FIELD_WIDTH);
+    const major = yd % 10 === 0;
+    add(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fff" stroke-width="${major ? 1.5 : 0.7}" stroke-opacity="${major ? 0.8 : 0.4}"/>`);
+
+    if (major && yd > 0 && yd < FIELD_LENGTH) {
+      const num = yd <= 50 ? yd : 100 - yd;
+      // Number near left sideline
+      const np = proj(fx, 4);
+      const scale = 1 - (fx / TOTAL_LENGTH) * 0.3;
+      add(`<text x="${np.x}" y="${np.y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="${(14 * scale).toFixed(1)}" fill="#fff" fill-opacity="0.7">${num}</text>`);
+      // Number near right sideline
+      const np2 = proj(fx, FIELD_WIDTH - 4);
+      add(`<text x="${np2.x}" y="${np2.y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="${(14 * scale).toFixed(1)}" fill="#fff" fill-opacity="0.7">${num}</text>`);
+    }
+  }
+
+  // Goal line emphasis
+  const gl1a = proj(END_ZONE, 0), gl1b = proj(END_ZONE, FIELD_WIDTH);
+  add(`<line x1="${gl1a.x}" y1="${gl1a.y}" x2="${gl1b.x}" y2="${gl1b.y}" stroke="#fff" stroke-width="2.5"/>`);
+  const gl2a = proj(END_ZONE + FIELD_LENGTH, 0), gl2b = proj(END_ZONE + FIELD_LENGTH, FIELD_WIDTH);
+  add(`<line x1="${gl2a.x}" y1="${gl2a.y}" x2="${gl2b.x}" y2="${gl2b.y}" stroke="#fff" stroke-width="2.5"/>`);
+
+  // Hash marks
+  for (let yd = 1; yd < FIELD_LENGTH; yd++) {
+    if (yd % 5 === 0) continue;
+    const fx = END_ZONE + yd;
+    const scale = 1 - (fx / TOTAL_LENGTH) * 0.3;
+    const hLen = 1.2 * scale;
+    for (const hy of [HASH_FROM_SIDELINE, FIELD_WIDTH - HASH_FROM_SIDELINE]) {
+      const a = proj(fx, hy - hLen / FIELD_WIDTH * FIELD_WIDTH);
+      const b = proj(fx, hy + hLen / FIELD_WIDTH * FIELD_WIDTH);
+      // Approximate: shift y slightly
+      const hp = proj(fx, hy);
+      add(`<line x1="${hp.x - 1.5 * scale}" y1="${hp.y}" x2="${hp.x + 1.5 * scale}" y2="${hp.y}" stroke="#fff" stroke-width="0.8" stroke-opacity="0.5"/>`);
+    }
+  }
+
+  // End zone text (perspective-distorted)
+  if (endZoneText) {
+    // Left end zone
+    const lMid = proj(END_ZONE / 2, FIELD_WIDTH / 2);
+    const lScale = 1 - (END_ZONE / 2 / TOTAL_LENGTH) * 0.3;
+    const lFontSize = Math.min(28 * lScale, 28);
+    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${lFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.9" letter-spacing="3">${esc(endZoneText)}</text>`);
+
+    // Right end zone
+    const rMid = proj(END_ZONE + FIELD_LENGTH + END_ZONE / 2, FIELD_WIDTH / 2);
+    const rScale = 1 - ((END_ZONE + FIELD_LENGTH + END_ZONE / 2) / TOTAL_LENGTH) * 0.3;
+    const rFontSize = Math.min(18 * rScale, 18);
+    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${rFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.7" letter-spacing="2">${esc(endZoneText)}</text>`);
+  }
+
+  // Midfield marker
+  const midP = proj(END_ZONE + 50, FIELD_WIDTH / 2);
+  const midScale = 1 - ((END_ZONE + 50) / TOTAL_LENGTH) * 0.3;
+  if (team) {
+    add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="${team.color}" fill-opacity="0.3" stroke="${team.altColor}" stroke-width="1.5"/>`);
+    add(`<text x="${midP.x}" y="${midP.y}" text-anchor="middle" dominant-baseline="central" font-family="Arial Black,sans-serif" font-weight="900" font-size="${(14 * midScale).toFixed(1)}" fill="${team.altColor}">${esc(team.abbreviation)}</text>`);
+  }
+
+  // --- Goal posts ---
+  function goalPost(fxBase, side) {
+    const postW = 18.5 / 3; // 18'6" = 6.17 yards between uprights
+    const crossbarH = 10 / 3; // 10 feet = 3.33 yards (height above ground)
+    const uprightH = 20 / 3; // ~20 feet above crossbar
+
+    const baseL = proj(fxBase, FIELD_WIDTH / 2 - postW / 2);
+    const baseR = proj(fxBase, FIELD_WIDTH / 2 + postW / 2);
+    const baseC = proj(fxBase, FIELD_WIDTH / 2);
+
+    // The goal posts rise UP from the field — in screen coords, that's negative Y
+    const riseScale = 1 - (fxBase / TOTAL_LENGTH) * 0.3;
+    const crossY = baseC.y - crossbarH * SCALE * riseScale * 0.6;
+    const topY = crossY - uprightH * SCALE * riseScale * 0.4;
+
+    const postColor = '#FFD700';
+    const postWidth = Math.max(1.5, 2.5 * riseScale);
+
+    // Support post (center, from ground to crossbar)
+    add(`<line x1="${baseC.x}" y1="${baseC.y}" x2="${baseC.x}" y2="${crossY}" stroke="${postColor}" stroke-width="${postWidth}" stroke-opacity="0.85"/>`);
+    // Crossbar
+    add(`<line x1="${baseL.x}" y1="${crossY}" x2="${baseR.x}" y2="${crossY}" stroke="${postColor}" stroke-width="${postWidth}" stroke-opacity="0.85"/>`);
+    // Left upright
+    add(`<line x1="${baseL.x}" y1="${crossY}" x2="${baseL.x}" y2="${topY}" stroke="${postColor}" stroke-width="${postWidth * 0.7}" stroke-opacity="0.8"/>`);
+    // Right upright
+    add(`<line x1="${baseR.x}" y1="${crossY}" x2="${baseR.x}" y2="${topY}" stroke="${postColor}" stroke-width="${postWidth * 0.7}" stroke-opacity="0.8"/>`);
+  }
+
+  goalPost(0, 'left');       // behind left end zone
+  goalPost(TOTAL_LENGTH, 'right'); // behind right end zone
+
+  // Title
+  add(`<text x="${CX}" y="30" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" fill="#aaa">${esc(title)}</text>`);
+
+  add(`</svg>`);
+  return { svg: lines.join('\n'), proj };
+}
+
+// Add 3D player markers to a 3D field
+function addPlayerMarkers3D(svgString, players, projFn, homeColor = '#BB0000', awayColor = '#00274C') {
+  const insertBefore = '</svg>';
+  let markers = [];
+
+  // Sort by depth (furthest first) so near players overlap far ones
+  const sorted = [...players].sort((a, b) => {
+    const pa = projFn(END_ZONE + a.x, a.y);
+    const pb = projFn(END_ZONE + b.x, b.y);
+    return pa.y - pb.y; // smaller y = farther = render first
+  });
+
+  for (const p of sorted) {
+    const sp = projFn(END_ZONE + p.x, p.y);
+    const depth = 1 - ((END_ZONE + p.x) / TOTAL_LENGTH) * 0.3;
+    const r = 7 * depth;
+    const color = p.team === 'home' ? homeColor : awayColor;
+
+    // Ground shadow (ellipse)
+    markers.push(`<ellipse cx="${sp.x + 2}" cy="${sp.y + r * 0.4}" rx="${r * 1.1}" ry="${r * 0.4}" fill="#000" opacity="0.4"/>`);
+    // Player dot (raised above shadow)
+    markers.push(`<circle cx="${sp.x}" cy="${sp.y - r * 0.6}" r="${r}" fill="${color}" stroke="#fff" stroke-width="${1.2 * depth}" filter="url(#f3d-shadow)"/>`);
+    if (p.number != null) {
+      markers.push(`<text x="${sp.x}" y="${sp.y - r * 0.6}" text-anchor="middle" dominant-baseline="central" font-family="Arial,sans-serif" font-weight="bold" font-size="${(7 * depth).toFixed(1)}" fill="#fff">${p.number}</text>`);
+    }
+    if (p.label) {
+      markers.push(`<text x="${sp.x}" y="${sp.y - r * 1.8}" text-anchor="middle" font-family="Arial,sans-serif" font-size="${(6 * depth).toFixed(1)}" fill="#ccc" fill-opacity="0.8">${esc(p.label)}</text>`);
+    }
+  }
+
+  return svgString.replace(insertBefore, markers.join('\n') + '\n' + insertBefore);
+}
+
 // --- Player markers ---
 // Accepts an SVG string and an array of player positions, returns SVG with markers added.
 // Each player: { x: yards from left goal line (0-100), y: yards from bottom sideline (0-53.33),
@@ -268,11 +485,22 @@ function renderViewer() {
 <div class="grid">
 `;
 
-  // Formation demo first
+  // 3D formation demo (full width, top)
+  const demo3D = renderField3D('ohio-state');
+  const demo3DSvg = addPlayerMarkers3D(demo3D.svg, demoFormation(), demo3D.proj, '#BB0000', '#00274C');
+  html += `<div class="card" style="grid-column: 1 / -1;">${demo3DSvg}<div class="meta"><strong>3D Perspective</strong> — Shotgun Spread vs 4-3 Defense at the 25-yard line (Ohio State field)</div></div>\n`;
+
+  // 3D fields for a few teams
+  for (const k of ['michigan', 'boise-state', 'lsu']) {
+    const f3d = renderField3D(k);
+    html += `<div class="card">${f3d.svg}<div class="meta"><strong>${TEAMS[k].school}</strong> — 3D perspective</div></div>\n`;
+  }
+
+  // 2D formation demo
   const demoField = renderField('ohio-state');
   const demoPlayers = demoFormation();
   const demoSvg = addPlayerMarkers(demoField, demoPlayers, '#BB0000', '#00274C');
-  html += `<div class="card" style="grid-column: 1 / -1;">${demoSvg}<div class="meta"><strong>Formation Demo</strong> — Shotgun Spread vs 4-3 Defense at the 25-yard line (Ohio State field)</div></div>\n`;
+  html += `<div class="card" style="grid-column: 1 / -1;">${demoSvg}<div class="meta"><strong>2D Top-Down</strong> — Shotgun Spread vs 4-3 Defense at the 25-yard line (Ohio State field)</div></div>\n`;
 
   // Neutral field
   html += `<div class="card">${renderField(null)}<div class="meta"><strong>Standard NCAA Field</strong> — neutral</div></div>\n`;

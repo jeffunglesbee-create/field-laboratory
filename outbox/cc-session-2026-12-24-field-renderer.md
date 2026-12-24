@@ -55,6 +55,23 @@ format that:
 - The Layer 2 formation-template model would estimate
 - DIY CV pipelines would extract
 
+## Commit 2: 3D perspective renderer
+
+`renderField3D(teamKey)` — renders a perspective-projected field from an elevated
+camera angle. Features:
+
+- **Perspective projection:** near edge 1000px, far edge 520px, broadcast-camera tilt
+- **Mowing stripes:** alternating 5-yard bands with subtle shading
+- **Stadium bowl:** dark elliptical silhouettes behind far end zone
+- **Depth fog:** linear gradient darkening toward the far end
+- **Goal posts:** golden uprights with crossbar at both ends, scaled by depth
+- **3D player markers:** `addPlayerMarkers3D()` with ground shadow ellipses, depth-sorted
+  rendering (far players drawn first), raised dots with drop-shadow filter
+- **Depth-scaled text:** yard numbers and end zone text shrink with distance
+
+Verified: Playwright screenshot of full viewer — 3D Ohio State with 22-player formation,
+3D Michigan, 3D Boise State (blue turf in perspective), 3D LSU.
+
 ## Open
 
 - [ ] Probe CFBD `/teams/fbs` for full 134-team color/venue table
