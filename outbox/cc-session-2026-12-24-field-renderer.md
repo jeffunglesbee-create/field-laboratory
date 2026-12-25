@@ -158,3 +158,4 @@ backdrop), all rendering correctly.
   - Drive trail visualization: green/red line segments on the 3D field showing play-by-play progression within a drive, with numbered dots at each play's start
   - Scoring timeline bar: horizontal strip below WP chart with colored dots at each scoring play (10 total), hover tooltips showing team/type/score, clickable to jump, running score display tracks position
   - Bowl game banner: gold gradient text banner for postseason games (season.type=3), shows bowl name from `header.gameNote`, venue from `gameInfo.venue.fullName`, attendance. Regular season games show no banner.
+  - Bowl split end zones: postseason games render one combined field with away team's end zone (near/bottom) and home team's end zone (far/top), each in that team's colors and text. No field flip on possession change — the split field stays fixed. `renderBowlField3D(awayKey, homeKey)` handles this. Regular season games keep the two-field flip mechanism.

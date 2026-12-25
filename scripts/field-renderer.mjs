@@ -505,6 +505,149 @@ function renderField3D(teamKey, options = {}) {
   return { svg: lines.join('\n'), proj };
 }
 
+function renderBowlField3D(awayKey, homeKey, bowlName, venue) {
+  const away = awayKey ? TEAMS[awayKey] : null;
+  const home = homeKey ? TEAMS[homeKey] : null;
+  const fieldColor = '#2E7D32';
+  const title = bowlName || 'Bowl Game';
+
+  const W = 1200, H = 700;
+  const NEAR_W = 1000, FAR_W = 520, NEAR_Y = 620, FAR_Y = 120, CX = W / 2;
+
+  function proj(fx, fy) {
+    const t = fx / TOTAL_LENGTH;
+    const screenY = NEAR_Y + (FAR_Y - NEAR_Y) * t;
+    const lineW = NEAR_W + (FAR_W - NEAR_W) * t;
+    return { x: CX - lineW / 2 + lineW * (fy / FIELD_WIDTH), y: screenY };
+  }
+
+  let lines = [];
+  const add = s => lines.push(s);
+
+  add(`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`);
+  add(`<defs><linearGradient id="g3d-depth" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.3"/></linearGradient></defs>`);
+
+  // Stadium bowl — neutral dark
+  const bowlPts = [proj(-8, -6), proj(TOTAL_LENGTH + 8, -6), proj(TOTAL_LENGTH + 8, FIELD_WIDTH + 6), proj(-8, FIELD_WIDTH + 6)];
+  add(`<polygon points="${bowlPts.map(p => `${p.x},${p.y}`).join(' ')}" fill="#1a1a1a" stroke="#333" stroke-width="1"/>`);
+  // Stands gradient
+  add(`<ellipse cx="${CX}" cy="${FAR_Y - 50}" rx="${FAR_W * 0.7}" ry="30" fill="#222" fill-opacity="0.5"/>`);
+  // Goal post behind far end zone
+  const gpFar = proj(TOTAL_LENGTH, FIELD_WIDTH / 2);
+  const gpScale = 1 - 1 * 0.3;
+  add(`<line x1="${gpFar.x}" y1="${gpFar.y}" x2="${gpFar.x}" y2="${gpFar.y - 40 * gpScale}" stroke="#FFD700" stroke-width="${2 * gpScale}" stroke-opacity="0.85"/>`);
+  const gpL = proj(TOTAL_LENGTH, FIELD_WIDTH / 2 - 3), gpR = proj(TOTAL_LENGTH, FIELD_WIDTH / 2 + 3);
+  add(`<line x1="${gpL.x}" y1="${gpFar.y - 20 * gpScale}" x2="${gpR.x}" y2="${gpFar.y - 20 * gpScale}" stroke="#FFD700" stroke-width="${2 * gpScale}" stroke-opacity="0.85"/>`);
+  add(`<line x1="${gpL.x}" y1="${gpFar.y - 20 * gpScale}" x2="${gpL.x}" y2="${gpFar.y - 40 * gpScale}" stroke="#FFD700" stroke-width="${1.4 * gpScale}" stroke-opacity="0.8"/>`);
+  add(`<line x1="${gpR.x}" y1="${gpFar.y - 20 * gpScale}" x2="${gpR.x}" y2="${gpFar.y - 40 * gpScale}" stroke="#FFD700" stroke-width="${1.4 * gpScale}" stroke-opacity="0.8"/>`);
+
+  function fieldQuad(x0, y0, x1, y1, fill, opacity = 1) {
+    const a = proj(x0, y0), b = proj(x1, y0), c = proj(x1, y1), d = proj(x0, y1);
+    add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="${fill}" opacity="${opacity}"/>`);
+  }
+
+  // Near end zone (bottom) = AWAY team
+  const awayEzColor = away?.color || '#1B5E20';
+  const awayEzText = away?.altColor || '#fff';
+  const awayEzLeft = away?.endZoneLeft || away?.endZoneText || away?.abbreviation || '';
+  if (away?.endZoneStyle === 'checkerboard') {
+    const rows = 5, cols = 10, dw = END_ZONE / rows, dh = FIELD_WIDTH / cols;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      fieldQuad(r * dw, c * dh, (r + 1) * dw, (c + 1) * dh, (r + c) % 2 === 0 ? awayEzColor : awayEzText);
+    }
+  } else {
+    fieldQuad(0, 0, END_ZONE, FIELD_WIDTH, awayEzColor);
+  }
+
+  // Far end zone (top) = HOME team
+  const homeEzColor = home?.color || '#1B5E20';
+  const homeEzText = home?.altColor || '#fff';
+  const homeEzRight = home?.endZoneRight || home?.endZoneText || home?.abbreviation || '';
+  if (home?.endZoneStyle === 'checkerboard') {
+    const rows = 5, cols = 10, dw = END_ZONE / rows, dh = FIELD_WIDTH / cols;
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
+      fieldQuad(END_ZONE + FIELD_LENGTH + r * dw, c * dh, END_ZONE + FIELD_LENGTH + (r + 1) * dw, (c + 1) * dh, (r + c) % 2 === 0 ? homeEzColor : homeEzText);
+    }
+  } else {
+    fieldQuad(END_ZONE + FIELD_LENGTH, 0, TOTAL_LENGTH, FIELD_WIDTH, homeEzColor);
+  }
+
+  // Playing field — standard mowing stripes, no team color
+  for (let yd = 0; yd < FIELD_LENGTH; yd += 5) {
+    const shade = (yd / 5) % 2 === 0 ? 0 : 0.06;
+    const fx0 = END_ZONE + yd;
+    const a = proj(fx0, 0), b = proj(fx0 + 5, 0), c = proj(fx0 + 5, FIELD_WIDTH), d = proj(fx0, FIELD_WIDTH);
+    add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="${fieldColor}"/>`);
+    if (shade > 0) add(`<polygon points="${a.x},${a.y} ${b.x},${b.y} ${c.x},${c.y} ${d.x},${d.y}" fill="#000" opacity="${shade}"/>`);
+  }
+
+  // Depth fog
+  const fogA = proj(0, 0), fogB = proj(TOTAL_LENGTH, 0), fogC = proj(TOTAL_LENGTH, FIELD_WIDTH), fogD = proj(0, FIELD_WIDTH);
+  add(`<polygon points="${fogA.x},${fogA.y} ${fogB.x},${fogB.y} ${fogC.x},${fogC.y} ${fogD.x},${fogD.y}" fill="url(#g3d-depth)"/>`);
+
+  // Field outline
+  const ol = [proj(0, 0), proj(TOTAL_LENGTH, 0), proj(TOTAL_LENGTH, FIELD_WIDTH), proj(0, FIELD_WIDTH)];
+  add(`<polygon points="${ol.map(p => `${p.x},${p.y}`).join(' ')}" fill="none" stroke="#fff" stroke-width="2" stroke-opacity="0.7"/>`);
+
+  // Yard lines
+  for (let yd = 0; yd <= FIELD_LENGTH; yd += 5) {
+    const fx = END_ZONE + yd;
+    const a = proj(fx, 0), b = proj(fx, FIELD_WIDTH);
+    const major = yd % 10 === 0;
+    add(`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="#fff" stroke-width="${major ? 1.5 : 0.7}" stroke-opacity="${major ? 0.8 : 0.4}"/>`);
+    if (major && yd > 0 && yd < FIELD_LENGTH) {
+      const num = yd <= 50 ? yd : 100 - yd;
+      const np = proj(fx, 4), scale = 1 - (fx / TOTAL_LENGTH) * 0.3;
+      add(`<text x="${np.x}" y="${np.y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="${(14 * scale).toFixed(1)}" fill="#fff" fill-opacity="0.7">${num}</text>`);
+      const np2 = proj(fx, FIELD_WIDTH - 4);
+      add(`<text x="${np2.x}" y="${np2.y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="bold" font-size="${(14 * scale).toFixed(1)}" fill="#fff" fill-opacity="0.7">${num}</text>`);
+    }
+  }
+
+  // Hash marks
+  for (let yd = 1; yd < FIELD_LENGTH; yd++) {
+    if (yd % 5 === 0) continue;
+    const fx = END_ZONE + yd, scale = 1 - (fx / TOTAL_LENGTH) * 0.3;
+    for (const hy of [HASH_FROM_SIDELINE, FIELD_WIDTH - HASH_FROM_SIDELINE]) {
+      const hp = proj(fx, hy);
+      add(`<line x1="${hp.x - 1.5 * scale}" y1="${hp.y}" x2="${hp.x + 1.5 * scale}" y2="${hp.y}" stroke="#fff" stroke-width="0.8" stroke-opacity="0.5"/>`);
+    }
+  }
+
+  // End zone text — AWAY near, HOME far
+  const awayCheck = away?.endZoneStyle === 'checkerboard';
+  const homeCheck = home?.endZoneStyle === 'checkerboard';
+  if (awayEzLeft) {
+    const lMid = proj(END_ZONE / 2, FIELD_WIDTH / 2), lScale = 1 - (END_ZONE / 2 / TOTAL_LENGTH) * 0.3;
+    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${Math.min(28 * lScale, 28).toFixed(1)}" fill="${awayEzText}" fill-opacity="0.9" letter-spacing="3" ${awayCheck ? 'stroke="#000" stroke-width="2" paint-order="stroke"' : ''}>${esc(awayEzLeft)}</text>`);
+  }
+  if (homeEzRight) {
+    const rMid = proj(END_ZONE + FIELD_LENGTH + END_ZONE / 2, FIELD_WIDTH / 2);
+    const rScale = 1 - ((END_ZONE + FIELD_LENGTH + END_ZONE / 2) / TOTAL_LENGTH) * 0.3;
+    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${Math.min(18 * rScale, 18).toFixed(1)}" fill="${homeEzText}" fill-opacity="0.7" letter-spacing="2" ${homeCheck ? 'stroke="#000" stroke-width="2" paint-order="stroke"' : ''}>${esc(homeEzRight)}</text>`);
+  }
+
+  // Midfield — bowl logo area (generic ellipse with bowl name abbreviation)
+  const midP = proj(END_ZONE + 50, FIELD_WIDTH / 2);
+  const midScale = 1 - ((END_ZONE + 50) / TOTAL_LENGTH) * 0.3;
+  add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-width="1" stroke-opacity="0.3"/>`);
+
+  // Goal post behind near end zone
+  const gpNear = proj(0, FIELD_WIDTH / 2);
+  add(`<line x1="${gpNear.x}" y1="${gpNear.y}" x2="${gpNear.x}" y2="${gpNear.y - 50}" stroke="#FFD700" stroke-width="2.5" stroke-opacity="0.85"/>`);
+  const gpNL = proj(0, FIELD_WIDTH / 2 - 3), gpNR = proj(0, FIELD_WIDTH / 2 + 3);
+  add(`<line x1="${gpNL.x}" y1="${gpNear.y - 25}" x2="${gpNR.x}" y2="${gpNear.y - 25}" stroke="#FFD700" stroke-width="2.5" stroke-opacity="0.85"/>`);
+  add(`<line x1="${gpNL.x}" y1="${gpNear.y - 25}" x2="${gpNL.x}" y2="${gpNear.y - 50}" stroke="#FFD700" stroke-width="1.7" stroke-opacity="0.8"/>`);
+  add(`<line x1="${gpNR.x}" y1="${gpNear.y - 25}" x2="${gpNR.x}" y2="${gpNear.y - 50}" stroke="#FFD700" stroke-width="1.7" stroke-opacity="0.8"/>`);
+
+  // Title
+  add(`<text x="${CX}" y="26" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#aaa">${esc(title)}</text>`);
+  if (venue) add(`<text x="${CX}" y="42" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#666">${esc(venue)}</text>`);
+
+  add(`</svg>`);
+  return { svg: lines.join('\n'), proj };
+}
+
 // Add 3D player markers to a 3D field
 function addPlayerMarkers3D(svgString, players, projFn, homeColor = '#BB0000', awayColor = '#00274C') {
   const insertBefore = '</svg>';
@@ -1018,8 +1161,10 @@ function renderGamePage(game) {
   const homeColor = '#' + (homeTeam.color || 'BB0000');
   const awayColor = '#' + (awayTeam.color || '00274C');
 
-  const homeField3D = renderField3D(game.homeTeamKey);
-  const awayField3D = renderField3D(game.awayTeamKey);
+  const isBowl = game.isPostseason;
+  const bowlField3D = isBowl ? renderBowlField3D(game.awayTeamKey, game.homeTeamKey, game.bowlName, game.venue) : null;
+  const homeField3D = isBowl ? null : renderField3D(game.homeTeamKey);
+  const awayField3D = isBowl ? null : renderField3D(game.awayTeamKey);
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -1099,8 +1244,10 @@ ${game.bowlName ? `<div class="bowl-banner"><div class="bowl-name">${esc(game.bo
 <div class="poss-tag" id="possTag"></div>
 
 <div id="field">
-  <div id="fieldHome" style="display:block">${homeField3D.svg}</div>
-  <div id="fieldAway" style="display:none">${awayField3D.svg}</div>
+${isBowl
+  ? `<div id="fieldBowl">${bowlField3D.svg}</div>`
+  : `<div id="fieldHome" style="display:block">${homeField3D.svg}</div>
+  <div id="fieldAway" style="display:none">${awayField3D.svg}</div>`}
   <svg class="overlay" id="overlay" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid meet"></svg>
 </div>
 
@@ -1142,7 +1289,8 @@ const GAME=${JSON.stringify({
   homeColor, awayColor,
   homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr,
   wpTimeline: game.wpTimeline,
-  scoringPlays: game.scoringPlays
+  scoringPlays: game.scoringPlays,
+  isBowl: !!game.isPostseason
 })};
 const P={NW:1000,FW:520,NY:620,FY:120,CX:600,TL:120,FWy:${FIELD_WIDTH.toFixed(4)}};
 const EZ=10;
@@ -1162,8 +1310,8 @@ const ptext=document.getElementById('ptext');
 const pyards=document.getElementById('pyards');
 const drivesEl=document.getElementById('drives');
 const possTag=document.getElementById('possTag');
-const fieldHome=document.getElementById('fieldHome');
-const fieldAway=document.getElementById('fieldAway');
+const fieldHome=GAME.isBowl?null:document.getElementById('fieldHome');
+const fieldAway=GAME.isBowl?null:document.getElementById('fieldAway');
 const wpHomeEl=document.getElementById('wpHome');
 const wpAwayEl=document.getElementById('wpAway');
 const wpMarker=document.getElementById('wpMarker');
@@ -1390,9 +1538,9 @@ function render(){
   const dr=GAME.drives[curDrive];
   if(!dr)return;
 
-  // Field flip on possession change
+  // Field flip on possession change (regular season only — bowl has one split field)
   const isHome=dr.isHome;
-  if(isHome!==lastPossHome){
+  if(!GAME.isBowl&&isHome!==lastPossHome){
     fieldHome.style.display=isHome?'block':'none';
     fieldAway.style.display=isHome?'none':'block';
     lastPossHome=isHome;
