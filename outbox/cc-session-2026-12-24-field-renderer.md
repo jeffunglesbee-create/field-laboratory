@@ -142,4 +142,5 @@ backdrop), all rendering correctly.
 - [x] ~~Add `site/` to .gitignore (generated output)~~ done
 - [x] ~~Directional arrows / movement trails for play animation~~ done
 - [x] ~~Scrimmage line and first-down marker overlays~~ LOS marker done (yellow dashed line)
+- [x] ~~Fix end zone text centering (was offset to bottom edge of field)~~ done
 - [ ] Real play data integration (from tracking data source)

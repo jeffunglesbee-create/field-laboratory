@@ -162,9 +162,9 @@ function renderField(teamKey) {
     add(`<text x="${cx}" y="${midFieldY}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rotation},${cx},${midFieldY})" ${textStyle}>${esc(text)}</text>`);
   }
   const leftCx = x(END_ZONE / 2);
-  const midFieldY = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
-  renderEZText(ezLeft, leftCx, midFieldY, -90);
-  renderEZText(ezRight, x(END_ZONE + FIELD_LENGTH + END_ZONE / 2), midFieldY, 90);
+  const fieldCenterY = y(FIELD_WIDTH / 2);
+  renderEZText(ezLeft, leftCx, fieldCenterY, -90);
+  renderEZText(ezRight, x(END_ZONE + FIELD_LENGTH + END_ZONE / 2), fieldCenterY, 90);
 
   // Yard lines (every 5 yards) and numbers (every 10)
   for (let yd = 0; yd <= FIELD_LENGTH; yd += 5) {
@@ -208,7 +208,7 @@ function renderField(teamKey) {
 
   // Midfield marker — use lore-specific design or default
   const midX = x(END_ZONE + 50);
-  const midY2d = y(FIELD_WIDTH / 2) + FIELD_WIDTH * SCALE / 2;
+  const midY2d = y(FIELD_WIDTH / 2);
   if (team) {
     renderMidfield2D(add, team, midX, midY2d);
   }
