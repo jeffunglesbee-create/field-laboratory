@@ -578,10 +578,10 @@ function renderBowlMidfield3D(add, design, cx, cy, scale, color, altColor) {
     add(`<path d="M${cx - 6 * s},${cy - 6 * s} L${cx - 6 * s},${cy - 12 * s} Q${cx},${cy - 15 * s} ${cx + 6 * s},${cy - 12 * s} L${cx + 6 * s},${cy - 6 * s}" fill="${color}" fill-opacity="0.4"/>`);
     add(`<rect x="${cx - 2 * s}" y="${cy + 2 * s}" width="${4 * s}" height="${8 * s}" fill="${altColor}" fill-opacity="0.3"/>`);
   } else if (design === 'gator') {
-    add(`<ellipse cx="${cx}" cy="${cy}" rx="${18 * s}" ry="${8 * s}" fill="${color}" fill-opacity="0.35"/>`);
-    add(`<ellipse cx="${cx + 8 * s}" cy="${cy - 4 * s}" rx="${6 * s}" ry="${4 * s}" fill="${color}" fill-opacity="0.4"/>`);
-    add(`<circle cx="${cx + 11 * s}" cy="${cy - 5 * s}" r="${1.5 * s}" fill="${altColor}" fill-opacity="0.6"/>`);
-    add(`<line x1="${cx + 14 * s}" y1="${cy - 2 * s}" x2="${cx + 20 * s}" y2="${cy}" stroke="${color}" stroke-width="${2 * s}" stroke-opacity="0.3"/>`);
+    add(`<ellipse cx="${cx}" cy="${cy}" rx="${18 * s}" ry="${8 * s}" fill="${color}" fill-opacity="0.6" stroke="#003300" stroke-width="${1.5 * s}" stroke-opacity="0.5"/>`);
+    add(`<ellipse cx="${cx + 8 * s}" cy="${cy - 4 * s}" rx="${6 * s}" ry="${4 * s}" fill="${color}" fill-opacity="0.65" stroke="#003300" stroke-width="${1 * s}" stroke-opacity="0.4"/>`);
+    add(`<circle cx="${cx + 11 * s}" cy="${cy - 5 * s}" r="${1.5 * s}" fill="${altColor}" fill-opacity="0.8"/>`);
+    add(`<line x1="${cx + 14 * s}" y1="${cy - 2 * s}" x2="${cx + 20 * s}" y2="${cy}" stroke="${color}" stroke-width="${2.5 * s}" stroke-opacity="0.5"/>`);
   } else if (design === 'music-note') {
     add(`<ellipse cx="${cx - 4 * s}" cy="${cy + 6 * s}" rx="${5 * s}" ry="${3.5 * s}" fill="${altColor}" fill-opacity="0.45" transform="rotate(-20,${cx - 4 * s},${cy + 6 * s})"/>`);
     add(`<line x1="${cx + 1 * s}" y1="${cy + 5 * s}" x2="${cx + 1 * s}" y2="${cy - 14 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.45"/>`);
@@ -800,7 +800,7 @@ function renderBowlField3D(awayKey, homeKey, bowlName, venue) {
   const midP = proj(END_ZONE + 50, FIELD_WIDTH / 2);
   const midScale = 1 - ((END_ZONE + 50) / TOTAL_LENGTH) * 0.3;
   if (bowl && bowl.midfield) {
-    renderBowlMidfield3D(add, bowl.midfield, midP.x, midP.y, midScale, bowl.color, bowl.altColor);
+    renderBowlMidfield3D(add, bowl.midfield, midP.x, midP.y, midScale * 3.5, bowl.color, bowl.altColor);
   } else {
     add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-width="1" stroke-opacity="0.3"/>`);
   }
