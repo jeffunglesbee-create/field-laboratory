@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **FAILURE** on `54ffcdc` at "A finished game shows the brief written after it finished" — 1 of 18 steps did not run behind it — [run 51824568989](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51824568989)
+`live-check` (post-deploy, against the deployed page): **running** on `c1d2a23`
 
 ## Is it published?
 
