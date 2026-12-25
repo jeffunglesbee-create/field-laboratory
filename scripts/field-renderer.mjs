@@ -902,10 +902,355 @@ function renderViewer() {
   return html;
 }
 
+// --- ESPN Game Data ---
+async function fetchGame(gameId) {
+  const res = await fetch(`https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=${gameId}`);
+  if (!res.ok) throw new Error(`ESPN ${res.status}: ${res.statusText}`);
+  const d = await res.json();
+  const comp = d.header?.competitions?.[0];
+  if (!comp) throw new Error('no competition data');
+  const competitors = comp.competitors || [];
+  const home = competitors.find(c => c.homeAway === 'home');
+  const away = competitors.find(c => c.homeAway === 'away');
+  if (!home || !away) throw new Error('missing team data');
+
+  const slugify = s => s.toLowerCase().replace(/&/g, '').replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '').replace(/^-+/, '');
+  const homeKey = slugify(home.team.abbreviation.length <= 4 ? (home.team.shortDisplayName || home.team.displayName) : home.team.displayName);
+  const awayKey = slugify(away.team.abbreviation.length <= 4 ? (away.team.shortDisplayName || away.team.displayName) : away.team.displayName);
+
+  const findTeamKey = (espnTeam) => {
+    const slug = slugify(espnTeam.team.shortDisplayName || espnTeam.team.displayName);
+    if (TEAMS[slug]) return slug;
+    const bySchool = slugify(espnTeam.team.displayName.replace(/ (Bulldogs|Tigers|Wildcats|Eagles|Bears|Panthers|Cardinals|Hawks|Owls|Cougars|Aggies|Wolves|Rams|Knights|Trojans|Mustangs|Falcons|Huskies|Hurricanes|Cavaliers|Hokies|Spartans|Buckeyes|Wolverines|Badgers|Hawkeyes|Jayhawks|Cyclones|Longhorns|Sooners|Cowboys|Mountaineers|Razorbacks|Commodores|Volunteers|Crimson Tide|Gators|Seminoles|Yellow Jackets|Blue Devils|Tar Heels|Wolfpack|Orange|Demon Deacons|Nittany Lions|Scarlet Knights|Boilermakers|Golden Gophers|Illini|Hoosiers|Terrapins|Bruins|Ducks|Beavers|Sun Devils|Utes|Buffaloes|Huskies)$/, ''));
+    if (TEAMS[bySchool]) return bySchool;
+    for (const [k, v] of Object.entries(TEAMS)) {
+      if (v.abbreviation === espnTeam.team.abbreviation) return k;
+    }
+    return slug;
+  };
+
+  const homeTeamKey = findTeamKey(home);
+  const awayTeamKey = findTeamKey(away);
+
+  const drives = (d.drives?.previous || []).map(dr => {
+    const teamAbbr = dr.team?.abbreviation;
+    const isHome = teamAbbr === home.team.abbreviation;
+    const plays = (dr.plays || []).filter(p =>
+      p.type?.text !== 'Kickoff' && p.type?.text !== 'End Period' &&
+      p.type?.text !== 'End of Half' && p.type?.text !== 'Kickoff Return (Offense)'
+    ).map(p => ({
+      down: p.start?.down,
+      distance: p.start?.distance,
+      yardLine: p.start?.yardsToEndzone,
+      endYardLine: p.end?.yardsToEndzone,
+      type: p.type?.text || '',
+      yards: p.statYardage || 0,
+      text: p.text || '',
+      scoring: !!p.scoringPlay,
+      penalty: !!p.isPenalty,
+      downDistText: p.end?.downDistanceText || ''
+    }));
+    return {
+      team: teamAbbr,
+      isHome,
+      teamKey: isHome ? homeTeamKey : awayTeamKey,
+      result: dr.result || '',
+      resultText: dr.displayResult || dr.result || '',
+      yards: dr.yards || 0,
+      startText: dr.start?.text || '',
+      plays
+    };
+  }).filter(dr => dr.plays.length > 0);
+
+  return {
+    id: gameId,
+    title: `${away.team.abbreviation} ${comp.status?.type?.shortDetail || ''} ${home.team.abbreviation}`,
+    shortName: comp.status?.type?.shortDetail ? `${away.team.abbreviation} at ${home.team.abbreviation}` : (d.header?.gameNote || ''),
+    homeTeamKey, awayTeamKey,
+    homeAbbr: home.team.abbreviation,
+    awayAbbr: away.team.abbreviation,
+    homeScore: parseInt(home.score || '0'),
+    awayScore: parseInt(away.score || '0'),
+    status: comp.status?.type?.description || '',
+    drives
+  };
+}
+
+function renderGamePage(game) {
+  const homeTeam = TEAMS[game.homeTeamKey] || {};
+  const awayTeam = TEAMS[game.awayTeamKey] || {};
+  const homeColor = '#' + (homeTeam.color || 'BB0000');
+  const awayColor = '#' + (awayTeam.color || '00274C');
+
+  const field3D = renderField3D(game.homeTeamKey);
+  let baseSvg = field3D.svg;
+
+  return `<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>${esc(game.title)}</title>
+<style>
+*{box-sizing:border-box}
+body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
+.wrap{max-width:1200px;margin:0 auto;padding:16px}
+.header{display:flex;align-items:center;justify-content:center;gap:24px;margin-bottom:16px}
+.team{text-align:center;min-width:120px}
+.team .abbr{font-size:1.6rem;font-weight:900;letter-spacing:1px}
+.team .name{font-size:.75rem;color:#888}
+.score{font-size:2.2rem;font-weight:900;font-variant-numeric:tabular-nums;min-width:40px;text-align:center}
+.vs{font-size:.8rem;color:#555;text-transform:uppercase}
+.status{text-align:center;font-size:.75rem;color:#888;margin-bottom:16px}
+#field{position:relative}
+#field svg{width:100%;height:auto;display:block;border-radius:8px}
+.overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.drive-nav{display:flex;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
+.drive-nav button{background:#222;color:#ddd;border:1px solid #444;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:13px}
+.drive-nav button:hover{background:#333}
+.drive-nav button.on{background:#2563eb;border-color:#3b82f6;color:#fff}
+.drive-nav button:disabled{opacity:.3;cursor:default}
+.play-tl{flex:1;min-width:200px;height:8px;background:#222;border-radius:4px;cursor:pointer;position:relative;overflow:hidden}
+.play-tl-fill{height:100%;border-radius:4px;transition:width .3s}
+.play-info{font-size:.8rem;color:#ccc;min-width:100px;text-align:right;font-variant-numeric:tabular-nums}
+.play-detail{margin-top:8px;padding:10px 14px;background:#111;border-radius:6px;border-left:3px solid #333;min-height:60px}
+.play-detail .dd{font-size:1rem;font-weight:700;margin-bottom:2px}
+.play-detail .pt{font-size:.85rem;color:#aaa}
+.play-detail .yards{font-size:.85rem;font-weight:600;margin-top:2px}
+.play-detail .yards.pos{color:#4ade80}
+.play-detail .yards.neg{color:#f87171}
+.play-detail .yards.zero{color:#888}
+.drive-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.drive-chip{padding:4px 10px;border-radius:12px;font-size:.7rem;cursor:pointer;border:1px solid #333;background:#1a1a1a;transition:all .15s}
+.drive-chip:hover{border-color:#555}
+.drive-chip.active{border-color:#3b82f6;background:#1e3a5f}
+.drive-chip.td{border-left:3px solid #4ade80}
+.drive-chip.fg{border-left:3px solid #fbbf24}
+.drive-chip.punt{border-left:3px solid #888}
+.drive-chip.to{border-left:3px solid #f87171}
+</style></head><body>
+<div class="wrap">
+
+<div class="header">
+  <div class="team"><div class="abbr" style="color:${awayColor}">${esc(game.awayAbbr)}</div><div class="name">${esc(awayTeam.school || game.awayAbbr)}</div></div>
+  <div class="score" style="color:${awayColor}">${game.awayScore}</div>
+  <div class="vs">at</div>
+  <div class="score" style="color:${homeColor}">${game.homeScore}</div>
+  <div class="team"><div class="abbr" style="color:${homeColor}">${esc(game.homeAbbr)}</div><div class="name">${esc(homeTeam.school || game.homeAbbr)}</div></div>
+</div>
+<div class="status">${esc(game.status)}</div>
+
+<div id="field">${baseSvg}
+  <svg class="overlay" id="overlay" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid meet"></svg>
+</div>
+
+<div class="drive-nav">
+  <button id="bp" title="Previous play">&#9664;</button>
+  <button id="bplay" class="on" title="Auto-advance">&#9654; Auto</button>
+  <button id="bn" title="Next play">&#9654;</button>
+  <div class="play-tl" id="ptl"><div class="play-tl-fill" id="ptf"></div></div>
+  <div class="play-info" id="pinfo">-</div>
+</div>
+<div class="play-detail" id="pdetail">
+  <div class="dd" id="pdd">Select a drive</div>
+  <div class="pt" id="ptext"></div>
+  <div class="yards" id="pyards"></div>
+</div>
+<div class="drive-summary" id="drives"></div>
+</div>
+
+<script>
+const GAME=${JSON.stringify({
+  drives: game.drives,
+  homeColor, awayColor,
+  homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr
+})};
+const P={NW:1000,FW:520,NY:620,FY:120,CX:600,TL:120,FWy:${FIELD_WIDTH.toFixed(4)}};
+const EZ=10;
+const ns='http://www.w3.org/2000/svg';
+
+function proj(fx,fy){
+  const t=fx/P.TL,sy=P.NY+(P.FY-P.NY)*t,lw=P.NW+(P.FW-P.NW)*t;
+  return{x:P.CX-lw/2+lw*(fy/P.FWy),y:sy};
+}
+function el(tag,attrs){const e=document.createElementNS(ns,tag);for(const[k,v]of Object.entries(attrs))e.setAttribute(k,String(v));return e}
+
+const ov=document.getElementById('overlay');
+const ptf=document.getElementById('ptf');
+const pinfo=document.getElementById('pinfo');
+const pdd=document.getElementById('pdd');
+const ptext=document.getElementById('ptext');
+const pyards=document.getElementById('pyards');
+const drivesEl=document.getElementById('drives');
+
+let curDrive=0,curPlay=0,autoPlay=true,autoTimer=null;
+
+function chipClass(result){
+  const r=result.toUpperCase();
+  if(r==='TD'||r==='TOUCHDOWN')return 'td';
+  if(r==='FG'||r==='FIELD GOAL')return 'fg';
+  if(r==='PUNT')return 'punt';
+  if(r.includes('INT')||r.includes('FUMBLE')||r==='DOWNS'||r==='TURNOVER')return 'to';
+  return '';
+}
+
+// Build drive chips
+GAME.drives.forEach((dr,i)=>{
+  const chip=document.createElement('div');
+  chip.className='drive-chip '+chipClass(dr.result);
+  chip.textContent=(i+1)+'. '+dr.team+' '+dr.result+(dr.yards?' ('+dr.yards+'yd)':'');
+  chip.onclick=()=>{curDrive=i;curPlay=0;render();};
+  drivesEl.appendChild(chip);
+});
+
+function drawLOS(yardLine,color,label){
+  if(!yardLine||yardLine<=0||yardLine>100)return;
+  const fieldX=EZ+(100-yardLine);
+  const a=proj(fieldX,0),b=proj(fieldX,P.FWy);
+  ov.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':3,'stroke-opacity':.7}));
+  if(label){
+    const mid=proj(fieldX,P.FWy+2);
+    const txt=document.createElementNS(ns,'text');
+    txt.setAttribute('x',mid.x);txt.setAttribute('y',mid.y+14);
+    txt.setAttribute('text-anchor','middle');txt.setAttribute('font-size','10');
+    txt.setAttribute('fill',color);txt.setAttribute('font-family','system-ui,sans-serif');
+    txt.textContent=label;ov.appendChild(txt);
+  }
+}
+
+function drawBall(yardLine,yHash){
+  if(!yardLine||yardLine<=0)return;
+  const fieldX=EZ+(100-yardLine);
+  const fieldY=yHash||P.FWy/2;
+  const p=proj(fieldX,fieldY);
+  const sc=1-(fieldX/P.TL)*.3;
+  const r=6*sc;
+  ov.appendChild(el('ellipse',{cx:p.x,cy:p.y-r*.5,rx:r*1.3,ry:r*.7,fill:'#8B4513',stroke:'#fff','stroke-width':1.5}));
+  ov.appendChild(el('line',{x1:p.x-r*.6,y1:p.y-r*.5,x2:p.x+r*.6,y2:p.y-r*.5,stroke:'#fff','stroke-width':.8,'stroke-opacity':.7}));
+}
+
+function drawFirstDown(yardLine){
+  if(!yardLine||yardLine<=0||yardLine>100)return;
+  const fieldX=EZ+(100-yardLine);
+  const a=proj(fieldX,0),b=proj(fieldX,P.FWy);
+  ov.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#fbbf24','stroke-width':2.5,'stroke-opacity':.6,'stroke-dasharray':'6,4'}));
+}
+
+function drawGainArrow(fromYard,toYard,color){
+  if(!fromYard||!toYard||fromYard===toYard)return;
+  const fx=EZ+(100-fromYard),tx=EZ+(100-toYard);
+  const midY=P.FWy/2;
+  const a=proj(fx,midY),b=proj(tx,midY);
+  ov.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:color,'stroke-width':4,'stroke-opacity':.5,'stroke-linecap':'round'}));
+  const angle=Math.atan2(b.y-a.y,b.x-a.x);
+  const hl=8;
+  const p1x=b.x-hl*Math.cos(angle-Math.PI/6),p1y=b.y-hl*Math.sin(angle-Math.PI/6);
+  const p2x=b.x-hl*Math.cos(angle+Math.PI/6),p2y=b.y-hl*Math.sin(angle+Math.PI/6);
+  ov.appendChild(el('polygon',{points:b.x+','+b.y+' '+p1x+','+p1y+' '+p2x+','+p2y,fill:color,'fill-opacity':.6}));
+}
+
+function render(){
+  while(ov.firstChild)ov.removeChild(ov.firstChild);
+  const dr=GAME.drives[curDrive];
+  if(!dr)return;
+
+  // Update drive chips
+  document.querySelectorAll('.drive-chip').forEach((c,i)=>{
+    c.classList.toggle('active',i===curDrive);
+  });
+
+  const play=dr.plays[curPlay];
+  const teamColor=dr.isHome?GAME.homeColor:GAME.awayColor;
+
+  // Draw LOS
+  if(play){
+    drawLOS(play.yardLine,'#2563eb','LOS');
+    // First down line
+    if(play.down<=3&&play.distance){
+      const fdLine=play.yardLine-play.distance;
+      if(fdLine>0)drawFirstDown(fdLine);
+    }
+    // Gain arrow
+    if(play.endYardLine&&play.endYardLine!==play.yardLine){
+      drawGainArrow(play.yardLine,play.endYardLine,play.yards>=0?'#4ade80':'#f87171');
+    }
+    // Ball
+    drawBall(play.endYardLine||play.yardLine);
+  }
+
+  // Timeline
+  const pct=dr.plays.length>1?(curPlay/(dr.plays.length-1))*100:100;
+  ptf.style.width=pct+'%';
+  ptf.style.background=teamColor;
+  pinfo.textContent='Play '+(curPlay+1)+' / '+dr.plays.length+' · Drive '+(curDrive+1)+'/'+GAME.drives.length;
+
+  // Detail
+  const pdetail=document.getElementById('pdetail');
+  pdetail.style.borderLeftColor=teamColor;
+  if(play){
+    const ddStr=play.down?ordinal(play.down)+' & '+(play.distance||'Goal'):'';
+    pdd.textContent=ddStr+(play.yardLine?' at the '+play.yardLine:'');
+    ptext.textContent=play.text.substring(0,120);
+    const yStr=play.yards>0?'+'+play.yards+' yards':play.yards<0?play.yards+' yards':'0 yards';
+    pyards.textContent=play.type+(play.yards!==0?' · '+yStr:'');
+    pyards.className='yards '+(play.yards>0?'pos':play.yards<0?'neg':'zero');
+    if(play.scoring)pyards.textContent+=' \\u{1F3C8}';
+  }
+}
+
+function ordinal(n){return n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th'}
+
+function advance(){
+  const dr=GAME.drives[curDrive];
+  if(!dr)return;
+  if(curPlay<dr.plays.length-1){curPlay++;render();}
+  else if(curDrive<GAME.drives.length-1){curDrive++;curPlay=0;render();}
+  else{stopAuto();}
+}
+function rewind(){
+  if(curPlay>0){curPlay--;render();}
+  else if(curDrive>0){curDrive--;curPlay=GAME.drives[curDrive].plays.length-1;render();}
+}
+
+function startAuto(){autoPlay=true;document.getElementById('bplay').classList.add('on');document.getElementById('bplay').innerHTML='&#9646;&#9646; Pause';autoTimer=setInterval(advance,2000);}
+function stopAuto(){autoPlay=false;document.getElementById('bplay').classList.remove('on');document.getElementById('bplay').innerHTML='&#9654; Auto';clearInterval(autoTimer);}
+
+document.getElementById('bp').onclick=()=>{stopAuto();rewind();};
+document.getElementById('bn').onclick=()=>{stopAuto();advance();};
+document.getElementById('bplay').onclick=()=>{if(autoPlay)stopAuto();else startAuto();};
+
+document.getElementById('ptl').onclick=(e)=>{
+  const dr=GAME.drives[curDrive];if(!dr)return;
+  stopAuto();
+  const rect=e.currentTarget.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  curPlay=Math.round(pct*(dr.plays.length-1));
+  render();
+};
+
+render();
+startAuto();
+<\/script>
+</body></html>`;
+}
+
 // --- CLI ---
 const args = process.argv.slice(2);
 
-if (args[0] === '--play') {
+if (args[0] === '--game') {
+  const { mkdirSync } = await import('fs');
+  const outDir = pathJoin(__dir, '..', 'site');
+  try { mkdirSync(outDir, { recursive: true }); } catch {}
+  const gameId = args[1];
+  if (!gameId) { console.error('usage: --game <espn-game-id>'); process.exit(1); }
+  console.log(`fetching ESPN game ${gameId}...`);
+  const game = await fetchGame(gameId);
+  console.log(`${game.awayAbbr} at ${game.homeAbbr} — ${game.status}`);
+  console.log(`home: ${game.homeTeamKey} (${TEAMS[game.homeTeamKey] ? 'found' : 'NOT FOUND'})`);
+  console.log(`away: ${game.awayTeamKey} (${TEAMS[game.awayTeamKey] ? 'found' : 'NOT FOUND'})`);
+  console.log(`drives: ${game.drives.length}, total plays: ${game.drives.reduce((s,d)=>s+d.plays.length,0)}`);
+  const html = renderGamePage(game);
+  const outPath = pathJoin(outDir, 'field-game.html');
+  writeFileSync(outPath, html);
+  console.log(`wrote ${outPath} (${(html.length / 1024).toFixed(1)} KB)`);
+} else if (args[0] === '--play') {
   const { mkdirSync } = await import('fs');
   const outDir = pathJoin(__dir, '..', 'site');
   try { mkdirSync(outDir, { recursive: true }); } catch {}

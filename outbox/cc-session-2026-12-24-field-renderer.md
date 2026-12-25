@@ -146,4 +146,9 @@ backdrop), all rendering correctly.
 - [x] ~~Dark outline on checkerboard end zone text for visibility~~ done
 - [x] ~~Expand stadium lore from 29 to 75 programs~~ done (fixed texas-am, iowa-state, app-state key mismatches)
 - [x] ~~Complete stadium lore for all 136 FBS programs~~ done (136/136 matched, 0 orphans)
-- [ ] Real play data integration (from tracking data source)
+- [x] ~~Real play data integration~~ done (ESPN play-by-play via `--game <id>`)
+  - `fetchGame()` pulls drives/plays from ESPN summary API
+  - `renderGamePage()` generates interactive page: 3D field, LOS/first-down lines, gain arrows, ball marker, drive chips, play detail panel
+  - Auto-advance with play/pause, prev/next, timeline scrub
+  - Drive chips color-coded: green=TD, yellow=FG, gray=punt, red=turnover
+  - Verified with 401874415 (WYO 34 at TULN 26): 20 drives, 153 plays, both teams resolved from lore
