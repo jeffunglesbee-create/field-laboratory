@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `54ffcdc` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51822715436 |
+| `61e9386` | 2026-12-25 | [cc-session-2026-12-25-gio-fetch-time-lab.md](cc-session-2026-12-25-gio-fetch-time-lab.md) | feat: the GIO mirror says when its live-read field groups were fetched |
+| `3f30412` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `6a74f02` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51806730936 |
 | `f29869d` | 2026-12-25 | [cc-session-2026-12-25-gio-leftovers-lab.md](cc-session-2026-12-25-gio-leftovers-lab.md) | fix: the parity check's self-test and break run take the BSD incidents input |
 | `f865b1e` | 2026-12-25 | [live-checks-by-sport-2026-12-24.json](live-checks-by-sport-2026-12-24.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51805564516 |
