@@ -677,7 +677,7 @@ export const MUTATIONS = [
   ['identity-unattempted-reads-unavailable', "state: ident.espn === 'not_attempted' ? 'not_attempted' : 'unavailable'", "state: 'unavailable'"],
   ['identity-bsd-id-dropped', "bsd: ident.bsdEventId ?? null } },", "bsd: null } },"],
   ['sources-nhl-needs-both-documents', "nat.landingOk || nat.rightRailOk ? 'ok' : 'unavailable'", "nat.landingOk && nat.rightRailOk ? 'ok' : 'unavailable'"],
-  ['sources-bsd-always-ok', "...(bsdVenue || bsdLineups ? { bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable' } : {})", "...(bsdVenue || bsdLineups ? { bsd: 'ok' } : {})"],
+  ['sources-bsd-always-ok', "...(bsdVenue || bsdLineups || bsdIncidents ? { bsd: bsdVenue?.venue || bsdUnavail || bsdScored ? 'ok' : 'unavailable' } : {})", "...(bsdVenue || bsdLineups || bsdIncidents ? { bsd: 'ok' } : {})"],
   // who is unavailable (the lab's mirror of the relay's rule)
   ['unavail-espn-ranked-first', "[['bsd', bsdUnavail?.injuriesCount], ['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)]]", "[['espn_summary', extractInjuriesCount(summaryResp, awayId, homeId)], ['bsd', bsdUnavail?.injuriesCount]]"],
   ['unavail-bsd-count-dropped', "[['bsd', bsdUnavail?.injuriesCount], ['espn_summary'", "[['espn_summary'"],
@@ -691,8 +691,8 @@ export const MUTATIONS = [
   ['unavail-dropped-not-carried', "...(bsdLineups.dropped ? { dropped: bsdLineups.dropped } : {}),", ""],
   ['unavail-asked-is-not-attempted', "(summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted')", "(summaryAttempted ? 'unavailable' : 'not_attempted')"],
   ['unavail-refusal-serves-a-list', "const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;", "const bsdUnavail = bsdLineups ? bsdLineups : null;"],
-  ['unavail-source-ignores-the-list', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
-  ['unavail-source-key-needs-venue', "...(bsdVenue || bsdLineups ? {", "...(bsdVenue ? {"],
+  ['unavail-source-ignores-the-list', "bsd: bsdVenue?.venue || bsdUnavail || bsdScored ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue || bsdScored ? 'ok' : 'unavailable'"],
+  ['unavail-source-key-needs-venue', "...(bsdVenue || bsdLineups || bsdIncidents ? {", "...(bsdVenue || bsdIncidents ? {"],
   ['espn-id-from-the-slate-not-the-identity', "espnEventId: ident.espnEventId,\n    // How the ESPN id", "espnEventId: g.espnEventId || null,\n    // How the ESPN id"],
   ['leaders-empty-is-null', "leaders: leadersPick.value ?? [],", "leaders: leadersPick.value ?? null,"],
   // the scoreboard facts (step 2a)
@@ -713,13 +713,13 @@ export const MUTATIONS = [
   ['live-situation-of-nothing-kept', "if (!allNull(kept)) situation = kept;", "situation = kept;"],
   ['live-goals-before-kickoff', "const scoring = facts.state !== 'pre' ? facts.scoring : null;", "const scoring = facts.scoring;"],
   ['live-empty-reads-ok', "? { state: 'empty', source: 'espn_scoreboard' }", "? { state: 'ok', source: 'espn_scoreboard' }"],
-  ['live-before-kickoff-reads-unavailable', "const scoringGroup = facts?.state === 'pre' ? nothingYet", "const scoringGroup = facts?.state === 'never' ? nothingYet"],
+  ['live-before-kickoff-reads-unavailable', ": facts?.state === 'pre' ? nothingYet", ": facts?.state === 'never' ? nothingYet"],
   ['live-finished-situation-reads-unavailable', "situation: facts?.state && facts.state !== 'in' ? nothingYet : boardGroup(live.situation !== null),", "situation: boardGroup(live.situation !== null),"],
   ['live-roof-flag-absent-reads-outdoor', "indoor: typeof facts.venue.indoor === 'boolean' ? facts.venue.indoor : null,", "indoor: Boolean(facts.venue.indoor),"],
   ['live-window-always-game', "const window = state === 'pre' ? 'season' : (state ? 'game' : null);", "const window = state ? 'game' : null;"],
-  ['live-leaders-dropped', "    teamLeaders,\n  };", "    teamLeaders: null,\n  };"],
+  ['live-leaders-dropped', "    teamLeaders,\n    shootoutScore", "    teamLeaders: null,\n    shootoutScore"],
   ['live-scoreboard-block-dropped', "scoreboard: live.scoreboard,", "scoreboard: null,"],
-  ['live-goals-dropped', "scoring: live.scoring,", "scoring: null,"],
+  ['live-goals-dropped', "\n    scoring,\n", "\n    scoring: null,\n"],
   ['live-situation-dropped', "situation: live.situation,", "situation: null,"],
   ['board-round-dropped', "round: facts?.round ?? null,", "round: null,"],
   ['board-note-dropped', "note: facts?.note ?? null,", "note: null,"],
@@ -775,7 +775,7 @@ export const RELAY_MUTATIONS = [
   ['relay-notes-uncounted-always', "...(bsdLineups.uncounted ? { uncounted: bsdLineups.uncounted } : {}),", "...{ uncounted: bsdLineups.uncounted },"],
   ['relay-reads-a-refusal-as-not-attempted', "(summaryAttempted || bsdLineups ? 'unavailable' : 'not_attempted')", "(summaryAttempted ? 'unavailable' : 'not_attempted')"],
   ['relay-serves-a-list-for-a-refusal', "const bsdUnavail = bsdLineups && bsdLineups.unavailablePlayers ? bsdLineups : null;", "const bsdUnavail = bsdLineups ? bsdLineups : null;"],
-  ['relay-ignores-the-list-in-sources-bsd', "bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue ? 'ok' : 'unavailable'"],
+  ['relay-ignores-the-list-in-sources-bsd', "bsd: bsdVenue?.venue || bsdUnavail || bsdScored ? 'ok' : 'unavailable'", "bsd: bsdVenue?.venue || bsdScored ? 'ok' : 'unavailable'"],
   ['relay-reads-a-missing-injuries-list-as-zero', "if (!Array.isArray(summaryResp?.injuries)) return null;", "if (!Array.isArray(summaryResp?.injuries)) return { away: 0, home: 0 };"],
   // the scoreboard facts, decided by the relay (the lab's mirror must follow)
   ['relay-stops-reading-period-scores', "export const LINESCORE_BOARD_FAMILIES = ['football'];", "export const LINESCORE_BOARD_FAMILIES = [];"],
@@ -899,7 +899,7 @@ async function selfTest() {
   row('labInputOf passes every field the relay takes, explicitly', () => {
     const inp = { slateGame: { id: 'g' }, contextRow: { id: 'X' }, summaryResp: { a: 1 }, nativeNhl: { n: 1 }, identity: { espn: 'slate' }, bsdVenue: { venue: null, reason: 'r' }, summaryAttempted: false, briefAttempted: true, contextOk: false, slateOk: false, summaryOk: false, sportFamily: 'hockey', roof: { asked: true, ok: true, indoor: false, reason: null } }
     const out = labInputOf(inp)
-    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'board', 'briefAttempted', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'roof', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
+    assert.deepEqual(Object.keys(out).sort(), ['assembledAt', 'board', 'briefAttempted', 'bsdIncidents', 'bsdLineups', 'bsdVenue', 'contextOk', 'contextResp', 'identity', 'nativeNhl', 'roof', 'slateGame', 'slateOk', 'sportFamily', 'summaryAttempted', 'summaryOk', 'summaryResp'])
     assert.equal(out.sportFamily, 'hockey'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).sportFamily, null, 'no family given: null, so no indoor')
     assert.deepEqual(labInputOf({ ...inp, board: { asked: true, facts: null } }).board, { asked: true, facts: null }, 'the scoreboard facts are handed to the lab as given'); assert.equal(out.board, null, 'no scoreboard answer given: null, so the scoreboard was not asked')
     assert.deepEqual(out.roof, { asked: true, ok: true, indoor: false, reason: null }, 'the roof answer is handed to the lab as given'); assert.equal(labInputOf({ slateGame: { id: 'g' } }).roof, null, 'no roof answer given: null, so the scoreboard was not asked')
@@ -907,6 +907,8 @@ async function selfTest() {
     assert.deepEqual(out.bsdVenue, { venue: null, reason: 'r' })
     assert.deepEqual(labInputOf({ ...inp, bsdLineups: { reason: 'no_entries' } }).bsdLineups, { reason: 'no_entries' }, 'the lineups answer is handed to the lab as given')
     assert.equal(out.bsdLineups, null, 'no lineups answer given: null, so the group says BSD was not asked')
+    assert.deepEqual(labInputOf({ ...inp, bsdIncidents: { scoring: null } }).bsdIncidents, { scoring: null }, 'the incidents answer is handed to the lab as given')
+    assert.equal(out.bsdIncidents, null, 'no incidents answer given: null, so BSD was not asked for goals')
     const dflt = labInputOf({ slateGame: { id: 'g' }, summaryResp: {} })
     assert.deepEqual([dflt.summaryOk, dflt.summaryAttempted, dflt.briefAttempted, dflt.slateOk, dflt.contextOk], [true, true, false, true, true], 'the relay\'s own defaults, written out')
   })

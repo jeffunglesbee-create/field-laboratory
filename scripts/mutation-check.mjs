@@ -23037,6 +23037,14 @@ const MUTATIONS = [
     expect: "node scripts/check-gio-parity.mjs --self-test",
   },
   {
+    id: "gio-parity-incidents-input-dropped",
+    file: "scripts/check-gio-parity.mjs",
+    claim: "the BSD incidents answer reaches the laboratory's assembler, or a parity case over it compares nothing",
+    find: "bsdIncidents: inp.bsdIncidents ?? null, sportFamily",
+    replace: "bsdIncidents: null, sportFamily",
+    expect: "node scripts/check-gio-parity.mjs --self-test",
+  },
+  {
     id: "gio-parity-bsd-route-status-ignored",
     file: "scripts/check-gio-parity.mjs",
     claim: "a route that answers anything but 200 is a failed comparison, not an empty answer read as agreement",

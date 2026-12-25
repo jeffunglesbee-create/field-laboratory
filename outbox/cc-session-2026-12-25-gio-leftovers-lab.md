@@ -38,3 +38,14 @@ The parity check failed first: the object rules counted BSD's goals as a scorebo
 
 - The brief writer's new wording: the deployed `/quality/prompt-records?site=cron-game` held 441 prompts (12-23 to 12-25), 11 with a `Goals:` or `Red cards:` line, all written before the team-naming change went out. No prompt written after it has had a goal line, so the new wording is unread in production.
 - Whether the GIO's extra scoreboard read is served from the edge cache the slate fills: not measured. The fetch-time probe (leftover 1) is what measures it.
+
+## After the push: `gio-parity` failed (run 51802295336)
+
+I had run the parity check's default mode only. CI also runs `--self-test` and `--mutate`, and both were broken by this change:
+
+- `--self-test`: the row listing every input handed to the laboratory's assembler did not have `bsdIncidents`. Added, with two assertions and a `mutation-check.mjs` entry (caught).
+- `--mutate`: 7 of its 137 breaks no longer found their target line. Re-pointed; 137 of 137 turn the parity red.
+
+Also run after the fix, all passing: `--self-test`, the default mode (308 of 308), `mutation-check.mjs --anchors` (0 stale), and the breadth-sweep, probe and figure-lookup self-tests and mutants.
+
+Also seen on the push: `live-check` run 51802566966 failed because it ran off a scheduled deploy that had skipped while `verify` was still running. The deploy after `verify` (51804003003) published the commit and the next `live-check` (51804178070) passed.
