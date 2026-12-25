@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `d6926bf` | 2026-12-25 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-25 [skip ci] |
+| `d6926bf` | 2026-12-25 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-25 [skip ci] |
+| `d6926bf` | 2026-12-25 | [sport-vocabulary-2026-12-25T18-36-22-186Z.json](sport-vocabulary-2026-12-25T18-36-22-186Z.json) | drift-sentinel: ok on 2026-12-25 [skip ci] |
+| `580b474` | 2026-12-25 | [cc-session-2026-12-25-gio-fetch-time-lab.md](cc-session-2026-12-25-gio-fetch-time-lab.md) | docs: record the fetch-time push runs and the host behind the 429s at step 16 |
+| `a36f290` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `54ffcdc` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51822715436 |
 | `61e9386` | 2026-12-25 | [cc-session-2026-12-25-gio-fetch-time-lab.md](cc-session-2026-12-25-gio-fetch-time-lab.md) | feat: the GIO mirror says when its live-read field groups were fetched |
 | `3f30412` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
