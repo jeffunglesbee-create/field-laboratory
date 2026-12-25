@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `68144c9` | 2026-12-24 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-24T23:15 [skip ci] |
+| `d603a50` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `d0a479f` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51682128583 |
+| `5c3f1f3` | 2026-12-24 | [cc-session-2026-12-24-nfl-team-leaders-lab.md](cc-session-2026-12-24-nfl-team-leaders-lab.md) | docs: record that football team leaders now come from the game's list once play starts |
+| `273279d` | 2026-12-24 | [cc-session-2026-12-24-gio-2b-espn-off-lab.md](cc-session-2026-12-24-gio-2b-espn-off-lab.md) | docs: GIO step 2b, the deployed ESPN-off verifier passed 49 of 49 |
+| `f1f375e` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `be23e8f` | 2026-12-24 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-24 [skip ci] |
 | `be23e8f` | 2026-12-24 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
 | `be23e8f` | 2026-12-24 | [sport-vocabulary-2026-12-24T18-35-08-353Z.json](sport-vocabulary-2026-12-24T18-35-08-353Z.json) | drift-sentinel: ok on 2026-12-24 [skip ci] |
