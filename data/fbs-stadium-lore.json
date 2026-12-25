@@ -92,7 +92,7 @@
     "ez": ["AUBURN", "WAR EAGLE"],
     "lore": "Eagle flight before kickoff. Toomer's Corner oaks."
   },
-  "texas-a-m": {
+  "texas-am": {
     "stadium": "Kyle Field",
     "capacity": 102733,
     "ez": ["TEXAS A&M", "AGGIES"],
@@ -200,5 +200,287 @@
     "capacity": 50183,
     "ez": ["COLORADO", "BUFFALOES"],
     "lore": "Ralphie the buffalo runs the field before games. Flatirons backdrop."
+  },
+  "kentucky": {
+    "stadium": "Kroger Field",
+    "capacity": 61000,
+    "ez": ["KENTUCKY", "WILDCATS"],
+    "lore": "Blue and white. Wildcat marching band. Cat Walk."
+  },
+  "missouri": {
+    "stadium": "Faurot Field at Memorial Stadium",
+    "capacity": 62621,
+    "ez": ["MISSOURI", "TIGERS"],
+    "midfield": "tiger-paw",
+    "lore": "Columns from original campus building. Rock M on the bluff. Truman the Tiger."
+  },
+  "vanderbilt": {
+    "stadium": "FirstBank Stadium",
+    "capacity": 40350,
+    "ez": ["VANDERBILT", "COMMODORES"],
+    "lore": "Smallest SEC stadium. Mr. C. Anchor Down."
+  },
+  "illinois": {
+    "stadium": "Memorial Stadium",
+    "capacity": 60670,
+    "ez": ["ILLINOIS", "FIGHTING ILLINI"],
+    "lore": "200 columns honor war dead. Opened 1923."
+  },
+  "indiana": {
+    "stadium": "Memorial Stadium",
+    "capacity": 52929,
+    "ez": ["INDIANA", "HOOSIERS"],
+    "lore": "Limestone facade. Old Oaken Bucket rivalry."
+  },
+  "maryland": {
+    "stadium": "SECU Stadium",
+    "capacity": 51802,
+    "ez": ["MARYLAND", "TERRAPINS"],
+    "lore": "Testudo the terrapin. Maryland flag unis."
+  },
+  "minnesota": {
+    "stadium": "Huntington Bank Stadium",
+    "capacity": 50805,
+    "ez": ["MINNESOTA", "GOPHERS"],
+    "lore": "Row the Boat. Goldy Gopher. Minneapolis skyline backdrop."
+  },
+  "northwestern": {
+    "stadium": "Martin Stadium",
+    "aka": "Temporary home during Ryan Field rebuild",
+    "capacity": 12000,
+    "ez": ["NORTHWESTERN", "WILDCATS"],
+    "lore": "Ryan Field (capacity 47,130) under total rebuild through 2026."
+  },
+  "purdue": {
+    "stadium": "Ross-Ade Stadium",
+    "capacity": 57236,
+    "ez": ["PURDUE", "BOILERMAKERS"],
+    "lore": "Boilermaker Special train. World's Largest Drum. Breakfast Club tradition."
+  },
+  "rutgers": {
+    "stadium": "SHI Stadium",
+    "capacity": 52454,
+    "ez": ["RUTGERS", "SCARLET KNIGHTS"],
+    "lore": "Birthplace of college football (1869). The Scarlet Knight."
+  },
+  "ucla": {
+    "stadium": "Rose Bowl",
+    "capacity": 88565,
+    "ez": ["UCLA", "BRUINS"],
+    "lore": "The Granddaddy of Them All. San Gabriel Mountains. 1994 World Cup final."
+  },
+  "arizona": {
+    "stadium": "Arizona Stadium",
+    "capacity": 50782,
+    "ez": ["ARIZONA", "WILDCATS"],
+    "lore": "Bear Down. Wilbur and Wilma. Tucson desert setting."
+  },
+  "arizona-st": {
+    "stadium": "Mountain America Stadium",
+    "aka": "Sun Devil Stadium",
+    "capacity": 53599,
+    "ez": ["ARIZONA", "STATE"],
+    "lore": "Built into Tempe Butte. 1996 Super Bowl site. Sparky."
+  },
+  "baylor": {
+    "stadium": "McLane Stadium",
+    "capacity": 45140,
+    "ez": ["BAYLOR", "BEARS"],
+    "lore": "On the Brazos River. Sailgating. Opened 2014."
+  },
+  "byu": {
+    "stadium": "LaVell Edwards Stadium",
+    "capacity": 63470,
+    "ez": ["BYU", "COUGARS"],
+    "lore": "Wasatch Mountains backdrop. Cougar Tail pastry tradition. Rise and Shout."
+  },
+  "cincinnati": {
+    "stadium": "Nippert Stadium",
+    "capacity": 40000,
+    "ez": ["CINCINNATI", "BEARCATS"],
+    "lore": "Oldest playing field in college football (1901). Downtown campus."
+  },
+  "iowa-state": {
+    "stadium": "Jack Trice Stadium",
+    "capacity": 61500,
+    "ez": ["IOWA STATE", "CYCLONES"],
+    "lore": "Named for first Black athlete to die from game injuries. Cy the Cardinal."
+  },
+  "kansas": {
+    "stadium": "David Booth Kansas Memorial Stadium",
+    "capacity": 47233,
+    "ez": ["KANSAS", "JAYHAWKS"],
+    "lore": "The Hill overlooking the field. Rock Chalk chant."
+  },
+  "kansas-st": {
+    "stadium": "Bill Snyder Family Stadium",
+    "capacity": 50000,
+    "ez": ["K-STATE", "WILDCATS"],
+    "lore": "Greatest turnaround in college football. Willie the Wildcat."
+  },
+  "oklahoma-st": {
+    "stadium": "Boone Pickens Stadium",
+    "capacity": 55509,
+    "ez": ["OKLAHOMA", "STATE"],
+    "lore": "Paddle People. Bullet the horse. Spirit Rider."
+  },
+  "tcu": {
+    "stadium": "Amon G. Carter Stadium",
+    "capacity": 45000,
+    "ez": ["TCU", "HORNED FROGS"],
+    "lore": "SuperFrog. Fort Worth skyline views. Go Frogs."
+  },
+  "texas-tech": {
+    "stadium": "Jones AT&T Stadium",
+    "capacity": 60862,
+    "ez": ["TEXAS", "TECH"],
+    "lore": "Tortillas thrown on field. Raider Red. Guns Up."
+  },
+  "ucf": {
+    "stadium": "FBC Mortgage Stadium",
+    "aka": "The Bounce House",
+    "capacity": 44206,
+    "ez": ["UCF", "KNIGHTS"],
+    "lore": "Upper deck bounces during big plays. Charge On. Knightro."
+  },
+  "utah": {
+    "stadium": "Rice-Eccles Stadium",
+    "capacity": 51444,
+    "ez": ["UTAH", "UTES"],
+    "lore": "2002 Winter Olympics ceremonies. MUSS student section. Swoop."
+  },
+  "west-virginia": {
+    "stadium": "Milan Puskar Stadium",
+    "capacity": 60000,
+    "ez": ["WEST VIRGINIA", "MOUNTAINEERS"],
+    "lore": "Country Roads singalong. The Mountaineer fires his rifle."
+  },
+  "miami": {
+    "stadium": "Hard Rock Stadium",
+    "capacity": 64767,
+    "ez": ["MIAMI", "HURRICANES"],
+    "lore": "Turnover Chain. Sebastian the Ibis. Smoke entrance."
+  },
+  "pitt": {
+    "stadium": "Acrisure Stadium",
+    "capacity": 68400,
+    "ez": ["PITT", "PANTHERS"],
+    "lore": "Shared with Steelers. Sweet Caroline. Roc the Panther."
+  },
+  "louisville": {
+    "stadium": "L&N Federal Credit Union Stadium",
+    "capacity": 65000,
+    "ez": ["LOUISVILLE", "CARDINALS"],
+    "lore": "Downtown Louisville. Cards March. Louie the Cardinal."
+  },
+  "north-carolina": {
+    "stadium": "Kenan Stadium",
+    "capacity": 50500,
+    "ez": ["NORTH", "CAROLINA"],
+    "lore": "Blue sky above, pine trees surrounding. Rameses the ram."
+  },
+  "nc-state": {
+    "stadium": "Carter-Finley Stadium",
+    "capacity": 57583,
+    "ez": ["NC STATE", "WOLFPACK"],
+    "lore": "Wolfpack Walk. Mr. and Mrs. Wuf. Red terrace."
+  },
+  "duke": {
+    "stadium": "Wallace Wade Stadium",
+    "capacity": 40004,
+    "ez": ["DUKE", "BLUE DEVILS"],
+    "lore": "1942 Rose Bowl played here after Pearl Harbor. Blue Devil."
+  },
+  "georgia-tech": {
+    "stadium": "Bobby Dodd Stadium",
+    "capacity": 55000,
+    "ez": ["GEORGIA", "TECH"],
+    "lore": "Oldest on-campus stadium in Division I (1913). Ramblin' Wreck."
+  },
+  "syracuse": {
+    "stadium": "JMA Wireless Dome",
+    "aka": "The Dome",
+    "capacity": 49262,
+    "ez": ["SYRACUSE", "ORANGE"],
+    "lore": "Inflatable dome since 1980. Otto the Orange. 44 retired numbers."
+  },
+  "california": {
+    "stadium": "California Memorial Stadium",
+    "capacity": 63186,
+    "ez": ["CALIFORNIA", "GOLDEN BEARS"],
+    "lore": "Built on the Hayward Fault. The Play (1982). Oski Bear."
+  },
+  "stanford": {
+    "stadium": "Stanford Stadium",
+    "capacity": 50424,
+    "ez": ["STANFORD", "CARDINAL"],
+    "lore": "El Palo Alto. The Stanford Tree. Leland Stanford Jr. University."
+  },
+  "virginia": {
+    "stadium": "Scott Stadium",
+    "capacity": 61500,
+    "ez": ["VIRGINIA", "CAVALIERS"],
+    "lore": "Blue Ridge Mountains backdrop. The Good Old Song. CavMan."
+  },
+  "wake-forest": {
+    "stadium": "Allegacy Federal Credit Union Stadium",
+    "capacity": 31500,
+    "ez": ["WAKE FOREST", "DEMON DEACONS"],
+    "lore": "Smallest ACC stadium. The Deacon. Wait Chapel nearby."
+  },
+  "oregon-st": {
+    "stadium": "Reser Stadium",
+    "capacity": 43363,
+    "ez": ["OREGON", "STATE"],
+    "lore": "Benny the Beaver. West side under renovation."
+  },
+  "washington-st": {
+    "stadium": "Gesa Field at Martin Stadium",
+    "capacity": 32952,
+    "ez": ["WASHINGTON", "STATE"],
+    "lore": "Palouse landscape. Butch T. Cougar. College GameDay flag streak."
+  },
+  "army": {
+    "stadium": "Michie Stadium",
+    "capacity": 38000,
+    "ez": ["ARMY", "BLACK KNIGHTS"],
+    "lore": "West Point overlooking the Hudson River. Parachute team. Cadet march-on."
+  },
+  "navy": {
+    "stadium": "Navy-Marine Corps Memorial Stadium",
+    "capacity": 34000,
+    "ez": ["NAVY", "MIDSHIPMEN"],
+    "lore": "Bill the Goat. Brigade of Midshipmen march-on. Annapolis."
+  },
+  "air-force": {
+    "stadium": "Falcon Stadium",
+    "capacity": 46692,
+    "ez": ["AIR FORCE", "FALCONS"],
+    "lore": "Cadet Chapel spires visible. Falcon mascots. 7,258 ft elevation."
+  },
+  "app-state": {
+    "stadium": "Kidd Brewer Stadium",
+    "aka": "The Rock",
+    "capacity": 30000,
+    "ez": ["APP", "STATE"],
+    "lore": "Blue Ridge Mountains. The upset over Michigan in 2007."
+  },
+  "memphis": {
+    "stadium": "Simmons Bank Liberty Stadium",
+    "capacity": 58325,
+    "ez": ["MEMPHIS", "TIGERS"],
+    "lore": "Tom the Tiger. Liberty Bowl since 1965. Beale Street nearby."
+  },
+  "tulane": {
+    "stadium": "Yulman Stadium",
+    "capacity": 30000,
+    "ez": ["TULANE", "GREEN WAVE"],
+    "lore": "On campus since 2014. Angry Wave logo. New Orleans."
+  },
+  "uconn": {
+    "stadium": "Pratt & Whitney Stadium at Rentschler Field",
+    "capacity": 40000,
+    "ez": ["UCONN", "HUSKIES"],
+    "lore": "Jonathan the Husky. East Hartford. FBS independent."
   }
 }
