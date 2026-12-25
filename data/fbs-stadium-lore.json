@@ -482,5 +482,375 @@
     "capacity": 40000,
     "ez": ["UCONN", "HUSKIES"],
     "lore": "Jonathan the Husky. East Hartford. FBS independent."
+  },
+  "houston": {
+    "stadium": "TDECU Stadium",
+    "capacity": 40000,
+    "ez": ["HOUSTON", "COUGARS"],
+    "lore": "Shasta the cougar. Third Ward campus. Opened 2014."
+  },
+  "smu": {
+    "stadium": "Gerald J. Ford Stadium",
+    "capacity": 32000,
+    "ez": ["SMU", "MUSTANGS"],
+    "lore": "Peruna the mustang. Hilltop campus in Dallas. Boulevard tailgate."
+  },
+  "boston-college": {
+    "stadium": "Alumni Stadium",
+    "capacity": 44500,
+    "ez": ["BOSTON", "COLLEGE"],
+    "lore": "Chestnut Hill campus. Baldwin the Eagle. Flutie's Hail Mary (1984)."
+  },
+  "akron": {
+    "stadium": "InfoCision Stadium",
+    "capacity": 30000,
+    "ez": ["AKRON", "ZIPS"],
+    "lore": "Zippy the kangaroo. Downtown Akron campus."
+  },
+  "ball-state": {
+    "stadium": "Scheumann Stadium",
+    "capacity": 22500,
+    "ez": ["BALL STATE", "CARDINALS"],
+    "lore": "David Letterman's alma mater. Charlie Cardinal. Muncie, Indiana."
+  },
+  "bowling-green": {
+    "stadium": "Doyt Perry Stadium",
+    "capacity": 23724,
+    "ez": ["BOWLING", "GREEN"],
+    "lore": "Freddie and Frieda Falcon. Northwest Ohio. Ay Ziggy Zoomba."
+  },
+  "buffalo": {
+    "stadium": "UB Stadium",
+    "capacity": 30000,
+    "ez": ["BUFFALO", "BULLS"],
+    "lore": "Victor E. Bull. North campus in Amherst."
+  },
+  "c-michigan": {
+    "stadium": "Kelly/Shorts Stadium",
+    "capacity": 30199,
+    "ez": ["CENTRAL", "MICHIGAN"],
+    "lore": "Fire Up Chips. Mount Pleasant. Chippewa heritage."
+  },
+  "e-michigan": {
+    "stadium": "Rynearson Stadium",
+    "capacity": 30200,
+    "ez": ["EASTERN", "MICHIGAN"],
+    "lore": "Swoop the eagle. Ypsilanti water tower. Gray field turf."
+  },
+  "kent-state": {
+    "stadium": "Dix Stadium",
+    "capacity": 25319,
+    "ez": ["KENT STATE", "GOLDEN FLASHES"],
+    "lore": "Flash the golden eagle. Northeast Ohio."
+  },
+  "miami-oh": {
+    "stadium": "Yager Stadium",
+    "capacity": 24286,
+    "ez": ["MIAMI", "REDHAWKS"],
+    "lore": "Cradle of Coaches: Schembechler, Parseghian, Ara. Oxford, Ohio."
+  },
+  "n-illinois": {
+    "stadium": "Huskie Stadium",
+    "capacity": 24000,
+    "ez": ["NORTHERN", "ILLINOIS"],
+    "lore": "Mission the husky. DeKalb. 2013 Orange Bowl run."
+  },
+  "ohio": {
+    "stadium": "Peden Stadium",
+    "capacity": 24000,
+    "ez": ["OHIO", "BOBCATS"],
+    "lore": "Rufus the Bobcat. Athens campus on the Hocking River."
+  },
+  "toledo": {
+    "stadium": "Glass Bowl",
+    "capacity": 26038,
+    "ez": ["TOLEDO", "ROCKETS"],
+    "lore": "Glass Bowl since 1937. Rocky the Rocket. Glass City."
+  },
+  "umass": {
+    "stadium": "Warren McGuirk Alumni Stadium",
+    "capacity": 17000,
+    "ez": ["UMASS", "MINUTEMEN"],
+    "lore": "Sam the Minuteman. Amherst campus. Returned to MAC in 2025."
+  },
+  "w-michigan": {
+    "stadium": "Waldo Stadium",
+    "capacity": 30200,
+    "ez": ["WESTERN", "MICHIGAN"],
+    "lore": "Buster Bronco. Kalamazoo. Row the Boat origin (P.J. Fleck)."
+  },
+  "arkansas-st": {
+    "stadium": "Centennial Bank Stadium",
+    "capacity": 30382,
+    "ez": ["ARKANSAS", "STATE"],
+    "lore": "Red Wolves since 2008. Jonesboro. Howl."
+  },
+  "coastal": {
+    "stadium": "Brooks Stadium",
+    "capacity": 21000,
+    "ez": ["COASTAL", "CHANTICLEERS"],
+    "lore": "Chauncey the Chanticleer. Conway, SC. Teal turf."
+  },
+  "ga-southern": {
+    "stadium": "Paulson Stadium",
+    "capacity": 25000,
+    "ez": ["GEORGIA", "SOUTHERN"],
+    "lore": "Freedom the eagle. Statesboro. Six FCS national titles."
+  },
+  "georgia-st": {
+    "stadium": "Center Parc Stadium",
+    "capacity": 24333,
+    "ez": ["GEORGIA", "STATE"],
+    "lore": "Former home of the Atlanta Braves. Downtown Atlanta. Pounce."
+  },
+  "james-madison": {
+    "stadium": "Bridgeforth Stadium",
+    "capacity": 25000,
+    "ez": ["JAMES", "MADISON"],
+    "lore": "Duke Dog. Harrisonburg, VA. 2024 FBS transition."
+  },
+  "louisiana": {
+    "stadium": "Cajun Field",
+    "capacity": 41426,
+    "ez": ["LOUISIANA", "RAGIN' CAJUNS"],
+    "lore": "Ragin' Cajuns. Lafayette. Cayenne the pepper mascot."
+  },
+  "marshall": {
+    "stadium": "Joan C. Edwards Stadium",
+    "capacity": 38019,
+    "ez": ["MARSHALL", "THUNDERING HERD"],
+    "lore": "We Are Marshall. 1970 plane crash memorial. The Herd."
+  },
+  "old-dominion": {
+    "stadium": "S.B. Ballard Stadium",
+    "capacity": 21946,
+    "ez": ["OLD", "DOMINION"],
+    "lore": "Big Blue the lion. Norfolk, VA. Monarchs."
+  },
+  "south-alabama": {
+    "stadium": "Hancock Whitney Stadium",
+    "capacity": 25000,
+    "ez": ["SOUTH", "ALABAMA"],
+    "lore": "South the jaguar. Mobile. Newest Sun Belt member (2012 FBS)."
+  },
+  "southern-miss": {
+    "stadium": "M.M. Roberts Stadium",
+    "aka": "The Rock",
+    "capacity": 36000,
+    "ez": ["SOUTHERN", "MISS"],
+    "lore": "Seymour d'Campus the eagle. Hattiesburg. Brett Favre's school."
+  },
+  "texas-st": {
+    "stadium": "UFCU Stadium",
+    "capacity": 30000,
+    "ez": ["TEXAS", "STATE"],
+    "lore": "Boko the Bobcat. San Marcos. Springs-fed river campus."
+  },
+  "troy": {
+    "stadium": "Veterans Memorial Stadium",
+    "capacity": 30000,
+    "ez": ["TROY", "TROJANS"],
+    "lore": "T-Roy the Trojan. Southeast Alabama. 2024 Sun Belt champs."
+  },
+  "ul-monroe": {
+    "stadium": "Malone Stadium",
+    "capacity": 30427,
+    "ez": ["UL", "MONROE"],
+    "lore": "Ace the Warhawk. Monroe, LA. Beat Alabama in 2007."
+  },
+  "charlotte": {
+    "stadium": "Jerry Richardson Stadium",
+    "capacity": 15314,
+    "ez": ["CHARLOTTE", "49ERS"],
+    "lore": "Norm the Niner. UNCC campus. Youngest FBS program (2015)."
+  },
+  "east-carolina": {
+    "stadium": "Dowdy-Ficklen Stadium",
+    "capacity": 50000,
+    "ez": ["EAST", "CAROLINA"],
+    "lore": "PeeDee the Pirate. Greenville, NC. Purple and gold."
+  },
+  "fau": {
+    "stadium": "FAU Stadium",
+    "capacity": 30000,
+    "ez": ["FAU", "OWLS"],
+    "lore": "Owlsley the owl. Boca Raton. Lane Kiffin era."
+  },
+  "north-texas": {
+    "stadium": "DATCU Stadium",
+    "aka": "Apogee Stadium",
+    "capacity": 30850,
+    "ez": ["NORTH TEXAS", "MEAN GREEN"],
+    "lore": "Scrappy the eagle. Denton. First LEED Platinum stadium."
+  },
+  "rice": {
+    "stadium": "Rice Stadium",
+    "capacity": 47000,
+    "ez": ["RICE", "OWLS"],
+    "lore": "JFK's moon speech delivered here (1962). Sammy the Owl."
+  },
+  "south-florida": {
+    "stadium": "Raymond James Stadium",
+    "capacity": 65890,
+    "ez": ["SOUTH FLORIDA", "BULLS"],
+    "lore": "Shared with Buccaneers. Rocky the Bull. Tampa."
+  },
+  "temple": {
+    "stadium": "Lincoln Financial Field",
+    "capacity": 69176,
+    "ez": ["TEMPLE", "OWLS"],
+    "lore": "Shared with Eagles. Hooter the Owl. North Philadelphia."
+  },
+  "tulsa": {
+    "stadium": "H.A. Chapman Stadium",
+    "aka": "Skelly Stadium",
+    "capacity": 30000,
+    "ez": ["TULSA", "GOLDEN HURRICANE"],
+    "lore": "Captain Cane. Oil capital heritage. Golden Hurricane singular."
+  },
+  "uab": {
+    "stadium": "Protective Stadium",
+    "capacity": 47100,
+    "ez": ["UAB", "BLAZERS"],
+    "lore": "Blaze the dragon. Downtown Birmingham. Program shut down 2014, returned 2017."
+  },
+  "utsa": {
+    "stadium": "Alamodome",
+    "capacity": 64000,
+    "ez": ["UTSA", "ROADRUNNERS"],
+    "lore": "Rowdy the Roadrunner. San Antonio. Meep Meep."
+  },
+  "colorado-st": {
+    "stadium": "Canvas Stadium",
+    "capacity": 36500,
+    "ez": ["COLORADO", "STATE"],
+    "lore": "CAM the Ram. Fort Collins. Rocky Mountain backdrop."
+  },
+  "fresno-st": {
+    "stadium": "Valley Children's Stadium",
+    "aka": "Bulldog Stadium",
+    "capacity": 40727,
+    "ez": ["FRESNO", "STATE"],
+    "lore": "Victor E. Bulldog. Red Wave. Central Valley."
+  },
+  "hawai-i": {
+    "stadium": "Clarence T.C. Ching Athletics Complex",
+    "capacity": 9000,
+    "ez": ["HAWAI'I", "RAINBOW WARRIORS"],
+    "lore": "On-campus facility since 2024. Aloha Stadium demolished. Diamond Head views."
+  },
+  "nevada": {
+    "stadium": "Mackay Stadium",
+    "capacity": 30000,
+    "ez": ["NEVADA", "WOLF PACK"],
+    "lore": "Alphie the wolf. Reno. Two words: Wolf Pack."
+  },
+  "new-mexico": {
+    "stadium": "University Stadium",
+    "capacity": 39224,
+    "ez": ["NEW MEXICO", "LOBOS"],
+    "lore": "Louie the Lobo. Albuquerque. Sandia Mountains sunset backdrop."
+  },
+  "san-diego-st": {
+    "stadium": "Snapdragon Stadium",
+    "capacity": 35000,
+    "ez": ["SAN DIEGO", "STATE"],
+    "lore": "The Aztec Warrior. Mission Valley. Opened 2022."
+  },
+  "san-jos-st": {
+    "stadium": "CEFCU Stadium",
+    "capacity": 30456,
+    "ez": ["SAN JOSE", "STATE"],
+    "lore": "Sammy the Spartan. Silicon Valley campus. Oldest public university in CA."
+  },
+  "unlv": {
+    "stadium": "Allegiant Stadium",
+    "capacity": 65000,
+    "ez": ["UNLV", "REBELS"],
+    "lore": "Shared with Raiders. Hey Reb. Las Vegas Strip views."
+  },
+  "utah-state": {
+    "stadium": "Maverik Stadium",
+    "capacity": 25513,
+    "ez": ["UTAH STATE", "AGGIES"],
+    "lore": "Big Blue the bull. Logan. Cache Valley at 4,500 ft."
+  },
+  "wyoming": {
+    "stadium": "War Memorial Stadium",
+    "capacity": 29181,
+    "ez": ["WYOMING", "COWBOYS"],
+    "lore": "Cowboy Joe the pony. Laramie at 7,220 ft. Highest altitude FBS stadium."
+  },
+  "delaware": {
+    "stadium": "Delaware Stadium",
+    "capacity": 22000,
+    "ez": ["DELAWARE", "BLUE HENS"],
+    "lore": "YoUDee the Blue Hen. Newark. FBS transition 2025."
+  },
+  "fiu": {
+    "stadium": "Pitbull Stadium",
+    "capacity": 20000,
+    "ez": ["FIU", "PANTHERS"],
+    "lore": "Roary the Panther. Miami. Mr. Worldwide naming rights."
+  },
+  "jax-state": {
+    "stadium": "Burgess-Snow Field at JSU Stadium",
+    "capacity": 24000,
+    "ez": ["JAX STATE", "GAMECOCKS"],
+    "lore": "Cocky the Gamecock. Jacksonville, AL. 2024 FBS transition."
+  },
+  "kennesaw-st": {
+    "stadium": "Fifth Third Bank Stadium",
+    "capacity": 10200,
+    "ez": ["KENNESAW", "STATE"],
+    "lore": "Scrappy the Owl. Kennesaw, GA. 2024 FBS transition."
+  },
+  "liberty": {
+    "stadium": "Williams Stadium",
+    "capacity": 25000,
+    "ez": ["LIBERTY", "FLAMES"],
+    "lore": "Sparky the Bulldog. Lynchburg, VA. FBS independent since 2018."
+  },
+  "louisiana-tech": {
+    "stadium": "Joe Aillet Stadium",
+    "capacity": 28000,
+    "ez": ["LOUISIANA", "TECH"],
+    "lore": "Champ the Bulldog. Ruston, LA. Terry Bradshaw's school."
+  },
+  "missouri-st": {
+    "stadium": "Plaster Stadium",
+    "capacity": 16300,
+    "ez": ["MISSOURI", "STATE"],
+    "lore": "Boomer the Bear. Springfield, MO. 2025 FBS transition."
+  },
+  "mtsu": {
+    "stadium": "Floyd Stadium",
+    "capacity": 30788,
+    "ez": ["MIDDLE", "TENNESSEE"],
+    "lore": "Lightning the horse. Murfreesboro. Blue Raiders."
+  },
+  "new-mexico-st": {
+    "stadium": "Aggie Memorial Stadium",
+    "capacity": 30343,
+    "ez": ["NEW MEXICO", "STATE"],
+    "lore": "Pistol Pete. Las Cruces. Organ Mountains backdrop."
+  },
+  "sam-houston": {
+    "stadium": "Bowers Stadium",
+    "capacity": 14000,
+    "ez": ["SAM HOUSTON", "BEARKATS"],
+    "lore": "Sammy Bearkat. Huntsville, TX. 2023 FBS transition."
+  },
+  "utep": {
+    "stadium": "Sun Bowl",
+    "capacity": 51500,
+    "ez": ["UTEP", "MINERS"],
+    "lore": "Paydirt Pete. El Paso. Bhutanese-inspired campus architecture."
+  },
+  "western-ky": {
+    "stadium": "Houchens Industries-L.T. Smith Stadium",
+    "capacity": 22113,
+    "ez": ["WESTERN", "KENTUCKY"],
+    "lore": "Big Red the blob. Bowling Green, KY. Hilltoppers."
   }
 }

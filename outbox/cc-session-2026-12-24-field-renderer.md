@@ -145,4 +145,5 @@ backdrop), all rendering correctly.
 - [x] ~~Fix end zone text centering (was offset to bottom edge of field)~~ done
 - [x] ~~Dark outline on checkerboard end zone text for visibility~~ done
 - [x] ~~Expand stadium lore from 29 to 75 programs~~ done (fixed texas-am, iowa-state, app-state key mismatches)
+- [x] ~~Complete stadium lore for all 136 FBS programs~~ done (136/136 matched, 0 orphans)
 - [ ] Real play data integration (from tracking data source)
