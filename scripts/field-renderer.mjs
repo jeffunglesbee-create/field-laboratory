@@ -158,7 +158,10 @@ function renderField(teamKey) {
     const maxByDepth = availDepth * 0.78;
     const ezFontSize = Math.min(maxByLength, maxByDepth, 55);
     const ls = gaps > 0 ? Math.max(1, Math.min(6, (availLen - text.length * ezFontSize * 0.7) / gaps)).toFixed(0) : '0';
-    const textStyle = `font-family="Impact,'Arial Black',sans-serif" font-weight="900" font-size="${ezFontSize.toFixed(1)}" fill="${endZoneTextColor}" letter-spacing="${ls}" stroke="${endZoneColor}" stroke-width="0.3" paint-order="stroke"`;
+    const isCheckerboard = team?.endZoneStyle === 'checkerboard';
+    const strokeColor = isCheckerboard ? '#000' : endZoneColor;
+    const strokeW = isCheckerboard ? 2.5 : 0.3;
+    const textStyle = `font-family="Impact,'Arial Black',sans-serif" font-weight="900" font-size="${ezFontSize.toFixed(1)}" fill="${endZoneTextColor}" letter-spacing="${ls}" stroke="${strokeColor}" stroke-width="${strokeW}" paint-order="stroke"`;
     add(`<text x="${cx}" y="${midFieldY}" text-anchor="middle" dominant-baseline="central" transform="rotate(${rotation},${cx},${midFieldY})" ${textStyle}>${esc(text)}</text>`);
   }
   const leftCx = x(END_ZONE / 2);
@@ -406,17 +409,19 @@ function renderField3D(teamKey, options = {}) {
   }
 
   // End zone text — split left/right
+  const isCheckerboard3D = team?.endZoneStyle === 'checkerboard';
+  const ezStroke3D = isCheckerboard3D ? 'stroke="#000" stroke-width="2" paint-order="stroke"' : '';
   if (ezLeft) {
     const lMid = proj(END_ZONE / 2, FIELD_WIDTH / 2);
     const lScale = 1 - (END_ZONE / 2 / TOTAL_LENGTH) * 0.3;
     const lFontSize = Math.min(28 * lScale, 28);
-    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${lFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.9" letter-spacing="3">${esc(ezLeft)}</text>`);
+    add(`<text x="${lMid.x}" y="${lMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${lFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.9" letter-spacing="3" ${ezStroke3D}>${esc(ezLeft)}</text>`);
   }
   if (ezRight) {
     const rMid = proj(END_ZONE + FIELD_LENGTH + END_ZONE / 2, FIELD_WIDTH / 2);
     const rScale = 1 - ((END_ZONE + FIELD_LENGTH + END_ZONE / 2) / TOTAL_LENGTH) * 0.3;
     const rFontSize = Math.min(18 * rScale, 18);
-    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${rFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.7" letter-spacing="2">${esc(ezRight)}</text>`);
+    add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${rFontSize.toFixed(1)}" fill="${endZoneTextColor}" fill-opacity="0.7" letter-spacing="2" ${ezStroke3D}>${esc(ezRight)}</text>`);
   }
 
   // Hedges border (Georgia)
