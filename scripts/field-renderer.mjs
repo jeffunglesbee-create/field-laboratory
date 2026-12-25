@@ -935,10 +935,12 @@ async function fetchGame(gameId) {
   const drives = (d.drives?.previous || []).map(dr => {
     const teamAbbr = dr.team?.abbreviation;
     const isHome = teamAbbr === home.team.abbreviation;
+    const wpMap = new Map((d.winprobability || []).map(w => [w.playId, w.homeWinPercentage]));
     const plays = (dr.plays || []).filter(p =>
       p.type?.text !== 'Kickoff' && p.type?.text !== 'End Period' &&
       p.type?.text !== 'End of Half' && p.type?.text !== 'Kickoff Return (Offense)'
     ).map(p => ({
+      id: p.id,
       down: p.start?.down,
       distance: p.start?.distance,
       yardLine: p.start?.yardsToEndzone,
@@ -948,7 +950,8 @@ async function fetchGame(gameId) {
       text: p.text || '',
       scoring: !!p.scoringPlay,
       penalty: !!p.isPenalty,
-      downDistText: p.end?.downDistanceText || ''
+      downDistText: p.end?.downDistanceText || '',
+      homeWP: wpMap.get(p.id)
     }));
     return {
       team: teamAbbr,
@@ -962,6 +965,11 @@ async function fetchGame(gameId) {
     };
   }).filter(dr => dr.plays.length > 0);
 
+  const wpTimeline = (d.winprobability || []).map(w => ({
+    playId: w.playId,
+    homeWP: w.homeWinPercentage
+  }));
+
   return {
     id: gameId,
     title: `${away.team.abbreviation} ${comp.status?.type?.shortDetail || ''} ${home.team.abbreviation}`,
@@ -972,7 +980,8 @@ async function fetchGame(gameId) {
     homeScore: parseInt(home.score || '0'),
     awayScore: parseInt(away.score || '0'),
     status: comp.status?.type?.description || '',
-    drives
+    drives,
+    wpTimeline
   };
 }
 
@@ -982,8 +991,8 @@ function renderGamePage(game) {
   const homeColor = '#' + (homeTeam.color || 'BB0000');
   const awayColor = '#' + (awayTeam.color || '00274C');
 
-  const field3D = renderField3D(game.homeTeamKey);
-  let baseSvg = field3D.svg;
+  const homeField3D = renderField3D(game.homeTeamKey);
+  const awayField3D = renderField3D(game.awayTeamKey);
 
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
@@ -1002,6 +1011,7 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
 #field{position:relative}
 #field svg{width:100%;height:auto;display:block;border-radius:8px}
 .overlay{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.poss-tag{text-align:center;font-size:.7rem;font-weight:700;letter-spacing:1px;padding:4px 0;margin-bottom:2px;border-radius:4px;transition:all .3s}
 .drive-nav{display:flex;align-items:center;gap:8px;padding:12px 0;flex-wrap:wrap}
 .drive-nav button{background:#222;color:#ddd;border:1px solid #444;padding:6px 14px;border-radius:4px;cursor:pointer;font-size:13px}
 .drive-nav button:hover{background:#333}
@@ -1017,6 +1027,13 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
 .play-detail .yards.pos{color:#4ade80}
 .play-detail .yards.neg{color:#f87171}
 .play-detail .yards.zero{color:#888}
+.wp-wrap{margin-top:16px;background:#111;border-radius:8px;padding:12px 16px}
+.wp-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.wp-label{font-size:.7rem;color:#888;text-transform:uppercase;letter-spacing:.5px}
+.wp-pct{font-size:.85rem;font-weight:700;font-variant-numeric:tabular-nums}
+.wp-chart{position:relative;height:80px;cursor:crosshair}
+.wp-chart canvas{width:100%;height:100%;display:block;border-radius:4px}
+.wp-marker{position:absolute;top:0;width:2px;height:100%;background:#fff;opacity:.6;pointer-events:none;transition:left .15s}
 .drive-summary{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .drive-chip{padding:4px 10px;border-radius:12px;font-size:.7rem;cursor:pointer;border:1px solid #333;background:#1a1a1a;transition:all .15s}
 .drive-chip:hover{border-color:#555}
@@ -1025,6 +1042,8 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
 .drive-chip.fg{border-left:3px solid #fbbf24}
 .drive-chip.punt{border-left:3px solid #888}
 .drive-chip.to{border-left:3px solid #f87171}
+.kbd{display:flex;gap:16px;justify-content:center;font-size:.65rem;color:#555;margin-top:10px}
+.kbd kbd{background:#1a1a1a;border:1px solid #333;border-radius:3px;padding:1px 6px;font-family:inherit}
 </style></head><body>
 <div class="wrap">
 
@@ -1036,15 +1055,18 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
   <div class="team"><div class="abbr" style="color:${homeColor}">${esc(game.homeAbbr)}</div><div class="name">${esc(homeTeam.school || game.homeAbbr)}</div></div>
 </div>
 <div class="status">${esc(game.status)}</div>
+<div class="poss-tag" id="possTag"></div>
 
-<div id="field">${baseSvg}
+<div id="field">
+  <div id="fieldHome" style="display:block">${homeField3D.svg}</div>
+  <div id="fieldAway" style="display:none">${awayField3D.svg}</div>
   <svg class="overlay" id="overlay" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid meet"></svg>
 </div>
 
 <div class="drive-nav">
-  <button id="bp" title="Previous play">&#9664;</button>
-  <button id="bplay" class="on" title="Auto-advance">&#9654; Auto</button>
-  <button id="bn" title="Next play">&#9654;</button>
+  <button id="bp" title="Previous play (&#8592;)">&#9664;</button>
+  <button id="bplay" class="on" title="Play/Pause (Space)">&#9654; Auto</button>
+  <button id="bn" title="Next play (&#8594;)">&#9654;</button>
   <div class="play-tl" id="ptl"><div class="play-tl-fill" id="ptf"></div></div>
   <div class="play-info" id="pinfo">-</div>
 </div>
@@ -1053,14 +1075,26 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
   <div class="pt" id="ptext"></div>
   <div class="yards" id="pyards"></div>
 </div>
+
+<div class="wp-wrap" id="wpWrap">
+  <div class="wp-header">
+    <div><span class="wp-pct" id="wpAway" style="color:${awayColor}">50%</span> <span class="wp-label">${esc(game.awayAbbr)}</span></div>
+    <div class="wp-label">Win Probability</div>
+    <div><span class="wp-label">${esc(game.homeAbbr)}</span> <span class="wp-pct" id="wpHome" style="color:${homeColor}">50%</span></div>
+  </div>
+  <div class="wp-chart" id="wpChart"><canvas id="wpCanvas"></canvas><div class="wp-marker" id="wpMarker"></div></div>
+</div>
+
 <div class="drive-summary" id="drives"></div>
+<div class="kbd"><span><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> prev/next play</span><span><kbd>Space</kbd> play/pause</span><span><kbd>&#8593;</kbd> <kbd>&#8595;</kbd> prev/next drive</span></div>
 </div>
 
 <script>
 const GAME=${JSON.stringify({
   drives: game.drives,
   homeColor, awayColor,
-  homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr
+  homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr,
+  wpTimeline: game.wpTimeline
 })};
 const P={NW:1000,FW:520,NY:620,FY:120,CX:600,TL:120,FWy:${FIELD_WIDTH.toFixed(4)}};
 const EZ=10;
@@ -1079,8 +1113,82 @@ const pdd=document.getElementById('pdd');
 const ptext=document.getElementById('ptext');
 const pyards=document.getElementById('pyards');
 const drivesEl=document.getElementById('drives');
+const possTag=document.getElementById('possTag');
+const fieldHome=document.getElementById('fieldHome');
+const fieldAway=document.getElementById('fieldAway');
+const wpHomeEl=document.getElementById('wpHome');
+const wpAwayEl=document.getElementById('wpAway');
+const wpMarker=document.getElementById('wpMarker');
 
 let curDrive=0,curPlay=0,autoPlay=true,autoTimer=null;
+let lastPossHome=true;
+
+// WP chart
+const wpCanvas=document.getElementById('wpCanvas');
+const wpCtx=wpCanvas.getContext('2d');
+const WP=GAME.wpTimeline||[];
+const wpPlayIdIndex=new Map();
+WP.forEach((w,i)=>wpPlayIdIndex.set(w.playId,i));
+
+function drawWPChart(highlightIdx){
+  const dpr=window.devicePixelRatio||1;
+  const rect=wpCanvas.getBoundingClientRect();
+  wpCanvas.width=rect.width*dpr;wpCanvas.height=rect.height*dpr;
+  const W=wpCanvas.width,H=wpCanvas.height;
+  wpCtx.scale(dpr,dpr);
+  const w=rect.width,h=rect.height;
+  wpCtx.clearRect(0,0,w,h);
+
+  // 50% line
+  wpCtx.strokeStyle='#333';wpCtx.lineWidth=1;wpCtx.setLineDash([4,4]);
+  wpCtx.beginPath();wpCtx.moveTo(0,h/2);wpCtx.lineTo(w,h/2);wpCtx.stroke();
+  wpCtx.setLineDash([]);
+
+  if(!WP.length)return;
+
+  // Fill areas
+  wpCtx.beginPath();
+  wpCtx.moveTo(0,h);
+  for(let i=0;i<WP.length;i++){
+    const x=(i/(WP.length-1))*w;
+    const y=(1-WP[i].homeWP)*h;
+    if(i===0)wpCtx.lineTo(x,y);else wpCtx.lineTo(x,y);
+  }
+  wpCtx.lineTo(w,h);wpCtx.closePath();
+  wpCtx.fillStyle=GAME.homeColor+'30';wpCtx.fill();
+
+  wpCtx.beginPath();
+  wpCtx.moveTo(0,0);
+  for(let i=0;i<WP.length;i++){
+    const x=(i/(WP.length-1))*w;
+    const y=(1-WP[i].homeWP)*h;
+    wpCtx.lineTo(x,y);
+  }
+  wpCtx.lineTo(w,0);wpCtx.closePath();
+  wpCtx.fillStyle=GAME.awayColor+'30';wpCtx.fill();
+
+  // Line
+  wpCtx.beginPath();
+  wpCtx.strokeStyle='#eee';wpCtx.lineWidth=1.5;
+  for(let i=0;i<WP.length;i++){
+    const x=(i/(WP.length-1))*w;
+    const y=(1-WP[i].homeWP)*h;
+    if(i===0)wpCtx.moveTo(x,y);else wpCtx.lineTo(x,y);
+  }
+  wpCtx.stroke();
+
+  // Highlight dot
+  if(highlightIdx>=0&&highlightIdx<WP.length){
+    const x=(highlightIdx/(WP.length-1))*w;
+    const y=(1-WP[highlightIdx].homeWP)*h;
+    wpCtx.beginPath();wpCtx.arc(x,y,4,0,Math.PI*2);
+    wpCtx.fillStyle='#fff';wpCtx.fill();
+    wpMarker.style.left=((highlightIdx/(WP.length-1))*100)+'%';
+    wpMarker.style.display='block';
+  } else {
+    wpMarker.style.display='none';
+  }
+}
 
 function chipClass(result){
   const r=result.toUpperCase();
@@ -1091,7 +1199,6 @@ function chipClass(result){
   return '';
 }
 
-// Build drive chips
 GAME.drives.forEach((dr,i)=>{
   const chip=document.createElement('div');
   chip.className='drive-chip '+chipClass(dr.result);
@@ -1151,37 +1258,44 @@ function render(){
   const dr=GAME.drives[curDrive];
   if(!dr)return;
 
-  // Update drive chips
+  // Field flip on possession change
+  const isHome=dr.isHome;
+  if(isHome!==lastPossHome){
+    fieldHome.style.display=isHome?'block':'none';
+    fieldAway.style.display=isHome?'none':'block';
+    lastPossHome=isHome;
+  }
+
+  // Possession tag
+  const teamColor=isHome?GAME.homeColor:GAME.awayColor;
+  possTag.textContent=dr.team+' ball · '+dr.resultText;
+  possTag.style.background=teamColor+'22';
+  possTag.style.color=teamColor;
+  possTag.style.borderBottom='2px solid '+teamColor;
+
   document.querySelectorAll('.drive-chip').forEach((c,i)=>{
     c.classList.toggle('active',i===curDrive);
   });
 
   const play=dr.plays[curPlay];
-  const teamColor=dr.isHome?GAME.homeColor:GAME.awayColor;
 
-  // Draw LOS
   if(play){
     drawLOS(play.yardLine,'#2563eb','LOS');
-    // First down line
     if(play.down<=3&&play.distance){
       const fdLine=play.yardLine-play.distance;
       if(fdLine>0)drawFirstDown(fdLine);
     }
-    // Gain arrow
     if(play.endYardLine&&play.endYardLine!==play.yardLine){
       drawGainArrow(play.yardLine,play.endYardLine,play.yards>=0?'#4ade80':'#f87171');
     }
-    // Ball
     drawBall(play.endYardLine||play.yardLine);
   }
 
-  // Timeline
   const pct=dr.plays.length>1?(curPlay/(dr.plays.length-1))*100:100;
   ptf.style.width=pct+'%';
   ptf.style.background=teamColor;
   pinfo.textContent='Play '+(curPlay+1)+' / '+dr.plays.length+' · Drive '+(curDrive+1)+'/'+GAME.drives.length;
 
-  // Detail
   const pdetail=document.getElementById('pdetail');
   pdetail.style.borderLeftColor=teamColor;
   if(play){
@@ -1192,6 +1306,15 @@ function render(){
     pyards.textContent=play.type+(play.yards!==0?' · '+yStr:'');
     pyards.className='yards '+(play.yards>0?'pos':play.yards<0?'neg':'zero');
     if(play.scoring)pyards.textContent+=' \\u{1F3C8}';
+
+    // WP update
+    const wpIdx=play.id?wpPlayIdIndex.get(play.id):-1;
+    if(wpIdx>=0&&wpIdx<WP.length){
+      const hw=WP[wpIdx].homeWP;
+      wpHomeEl.textContent=Math.round(hw*100)+'%';
+      wpAwayEl.textContent=Math.round((1-hw)*100)+'%';
+      drawWPChart(wpIdx);
+    }
   }
 }
 
@@ -1207,6 +1330,12 @@ function advance(){
 function rewind(){
   if(curPlay>0){curPlay--;render();}
   else if(curDrive>0){curDrive--;curPlay=GAME.drives[curDrive].plays.length-1;render();}
+}
+function nextDrive(){
+  if(curDrive<GAME.drives.length-1){curDrive++;curPlay=0;render();}
+}
+function prevDrive(){
+  if(curDrive>0){curDrive--;curPlay=0;render();}
 }
 
 function startAuto(){autoPlay=true;document.getElementById('bplay').classList.add('on');document.getElementById('bplay').innerHTML='&#9646;&#9646; Pause';autoTimer=setInterval(advance,2000);}
@@ -1225,7 +1354,36 @@ document.getElementById('ptl').onclick=(e)=>{
   render();
 };
 
+// WP chart click — jump to that play
+document.getElementById('wpChart').onclick=(e)=>{
+  if(!WP.length)return;
+  stopAuto();
+  const rect=e.currentTarget.getBoundingClientRect();
+  const pct=(e.clientX-rect.left)/rect.width;
+  const targetIdx=Math.round(pct*(WP.length-1));
+  const targetId=WP[targetIdx]?.playId;
+  if(!targetId)return;
+  for(let d=0;d<GAME.drives.length;d++){
+    for(let p=0;p<GAME.drives[d].plays.length;p++){
+      if(GAME.drives[d].plays[p].id===targetId){curDrive=d;curPlay=p;render();return;}
+    }
+  }
+};
+
+// Keyboard shortcuts
+document.addEventListener('keydown',(e)=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA')return;
+  switch(e.key){
+    case 'ArrowRight':e.preventDefault();stopAuto();advance();break;
+    case 'ArrowLeft':e.preventDefault();stopAuto();rewind();break;
+    case 'ArrowUp':e.preventDefault();stopAuto();prevDrive();break;
+    case 'ArrowDown':e.preventDefault();stopAuto();nextDrive();break;
+    case ' ':e.preventDefault();if(autoPlay)stopAuto();else startAuto();break;
+  }
+});
+
 render();
+drawWPChart(-1);
 startAuto();
 <\/script>
 </body></html>`;

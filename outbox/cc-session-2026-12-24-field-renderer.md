@@ -152,3 +152,6 @@ backdrop), all rendering correctly.
   - Auto-advance with play/pause, prev/next, timeline scrub
   - Drive chips color-coded: green=TD, yellow=FG, gray=punt, red=turnover
   - Verified with 401874415 (WYO 34 at TULN 26): 20 drives, 153 plays, both teams resolved from lore
+  - Keyboard shortcuts: arrow left/right (prev/next play), up/down (prev/next drive), space (play/pause)
+  - Field flip on possession change: away team's 3D field when away has ball, home team's field when home has ball
+  - Win probability overlay: ESPN WP data (168 entries matched 167/168 plays), filled area chart with marker dot, clickable to jump to any play
