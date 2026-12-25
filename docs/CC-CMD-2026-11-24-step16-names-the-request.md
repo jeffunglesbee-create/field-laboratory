@@ -78,3 +78,5 @@ Each error prints twice in a log, so the counts read double. Run on a synthetic 
 ## Results
 
 2026-11-26: six live-check runs reached step 16 and all passed; no real-host 429 seen, so the question of which host answers a 429 is still open. Only the stub check's 127.0.0.1 429s appear in logs. Record: `outbox/step16-host-read-2026-11-26.md`.
+
+2026-12-25: the event the residual waited on happened. live-check run 51824568989 (head `54ffcdc0`, 17:49Z) failed at step 16, and its error lines name the host: `api.open-meteo.com` answered 429 to the weather requests (read from job log 160219058136 with the command above; the other 429 lines with a URL are the stub check's 127.0.0.1). The step "A finished game shows the brief written after it finished" failed in the same job with 429 lines that carry no URL: the change here names the request in `schedule-live-check.mjs` only. Why Open-Meteo refused that runner, and for how long, was not read. Nothing about either check was changed.

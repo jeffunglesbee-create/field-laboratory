@@ -39,6 +39,20 @@ Leftover 4's cache question: the runner probe read the same ESPN scoreboard twic
 
 ## Not done
 
-- Nothing is pushed or deployed. The relay goes first (ATOMIC-A).
+- Nothing was pushed or deployed when this was written. See "After the push".
 - The full breaking suite was not run.
 - The brief writer's new wording is still unread in production.
+
+## After the push
+
+Pushed as `09e077fd`, after relay deploy 51817273704 passed (226 of 226 steps, `verify` 19 of 19).
+
+| laboratory run | result |
+|---|---|
+| `gio-parity` 51822715447 | success |
+| `guards` 51822715379 | success |
+| `verify` 51822715436 | success |
+| `deploy` 51824401159 (head `54ffcdc0`, which contains the push) | success |
+| `live-check` 51824568989 | failure: two page checks logged 429 errors; the ones that name a host name `api.open-meteo.com` |
+
+The push changed no file of the page (`scripts/` and `outbox/` only). The 429 reading is recorded in `docs/CC-CMD-2026-11-24-step16-names-the-request.md`.
