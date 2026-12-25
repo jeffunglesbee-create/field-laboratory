@@ -1846,10 +1846,217 @@ startAuto();
 </body></html>`;
 }
 
+// --- Dashboard ---
+async function fetchScoreboard(dateStr) {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&dates=${dateStr || '2026'}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`ESPN ${res.status}`);
+  return res.json();
+}
+
+function renderCardHtml(g) {
+  const isBowl = g.isPostseason;
+  const field = isBowl
+    ? renderBowlField3D(g.awayTeamKey, g.homeTeamKey, g.bowlName, g.venue)
+    : renderField3D(g.homeTeamKey);
+
+  const homeTeam = TEAMS[g.homeTeamKey] || {};
+  const awayTeam = TEAMS[g.awayTeamKey] || {};
+  const homeColor = homeTeam.color ? '#' + homeTeam.color : '#BB0000';
+  const awayColor = awayTeam.color ? '#' + awayTeam.color : '#00274C';
+
+  let wpSvg = '';
+  if (g.wpTimeline && g.wpTimeline.length > 1) {
+    const W = 240, H = 40;
+    const pts = g.wpTimeline.map((w, i) => {
+      const x = (i / (g.wpTimeline.length - 1)) * W;
+      const y = H - w.homeWP * H;
+      return { x, y, wp: w.homeWP };
+    });
+    const fillPts = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+    const lastWP = pts[pts.length - 1].wp;
+    const winColor = lastWP >= 0.5 ? homeColor : awayColor;
+    wpSvg = `<svg viewBox="0 0 ${W} ${H}" width="100%" height="40" style="display:block;margin-top:4px">
+      <line x1="0" y1="${H/2}" x2="${W}" y2="${H/2}" stroke="rgba(255,255,255,0.15)" stroke-dasharray="3 3"/>
+      <polygon points="0,${H} ${fillPts} ${W},${H}" fill="${winColor}" fill-opacity="0.15"/>
+      <polyline points="${fillPts}" fill="none" stroke="${winColor}" stroke-width="2" stroke-opacity="0.7"/>
+      <circle cx="${pts[pts.length-1].x.toFixed(1)}" cy="${pts[pts.length-1].y.toFixed(1)}" r="3" fill="${winColor}"/>
+    </svg>`;
+  }
+
+  const bowlLabel = g.bowlName || '';
+  const shortBowl = bowlLabel
+    .replace(/College Football Playoff (Quarterfinal|Semifinal|National Championship[^)]*) at the /, 'CFP: ')
+    .replace(/Presented by AT&T/, '')
+    .replace(/Pres\. by Prudential/, '');
+  const isFinal = g.status === 'Final';
+  const isScheduled = g.status === 'Scheduled';
+  const statusText = isFinal ? 'FINAL' : isScheduled ? g.shortDateStr || 'TBD' : g.status;
+
+  return `<div class="card" data-game-id="${g.id}">
+    <div class="card-field">${field.svg}</div>
+    <div class="card-overlay">
+      <div class="card-bowl">${esc(shortBowl)}</div>
+      <div class="card-score">
+        <span class="team-abbr" style="color:${awayColor}">${esc(g.awayAbbr)}</span>
+        <span class="score">${g.awayScore}</span>
+        <span class="status-badge">${statusText}</span>
+        <span class="score">${g.homeScore}</span>
+        <span class="team-abbr" style="color:${homeColor}">${esc(g.homeAbbr)}</span>
+      </div>
+      ${wpSvg ? `<div class="card-wp">${wpSvg}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+function classifyPlayoffRound(bowlName) {
+  if (!bowlName) return 'other';
+  if (bowlName.includes('First Round')) return 'first';
+  if (bowlName.includes('Quarterfinal')) return 'quarter';
+  if (bowlName.includes('Semifinal')) return 'semi';
+  if (bowlName.includes('National Championship')) return 'final';
+  return 'other';
+}
+
+function renderDashboardPage(games, mode, dateLabel) {
+  const isPlayoff = mode === 'playoff';
+  const title = isPlayoff ? 'College Football Playoff' : `Bowl Games \u2014 ${dateLabel}`;
+
+  let content;
+  if (isPlayoff) {
+    const rounds = { first: [], quarter: [], semi: [], final: [] };
+    for (const g of games) {
+      const round = classifyPlayoffRound(g.bowlName);
+      if (rounds[round]) rounds[round].push(g);
+    }
+    const roundLabels = { first: 'First Round', quarter: 'Quarterfinals', semi: 'Semifinals', final: 'National Championship' };
+    const roundGridCols = { first: 4, quarter: 4, semi: 2, final: 1 };
+    content = Object.entries(rounds)
+      .filter(([, gs]) => gs.length > 0)
+      .map(([key, gs]) => {
+        const cols = roundGridCols[key];
+        const cards = gs.map(g => renderCardHtml(g)).join('\n');
+        const maxW = key === 'final' ? 'max-width:420px;margin:0 auto' : key === 'semi' ? 'max-width:900px;margin:0 auto' : '';
+        return `<div class="round-section">
+          <h2 class="round-label">${roundLabels[key]}</h2>
+          <div class="round-grid" style="grid-template-columns:repeat(${Math.min(cols, gs.length)},1fr);${maxW}">${cards}</div>
+        </div>`;
+      }).join('\n');
+  } else {
+    content = `<div class="grid-day">${games.map(g => renderCardHtml(g)).join('\n')}</div>`;
+  }
+
+  return `<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>FIELD \u2014 ${esc(title)}</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#111;color:#eee;font-family:system-ui,-apple-system,sans-serif;padding:16px}
+h1{text-align:center;font-size:1.4em;margin-bottom:24px;color:#ccc;font-weight:400;letter-spacing:1px}
+.grid-day{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px;max-width:1600px;margin:0 auto}
+.round-section{max-width:1600px;margin:0 auto 32px}
+.round-label{font-size:.85em;color:#888;letter-spacing:2px;text-transform:uppercase;text-align:center;margin-bottom:12px;font-weight:400}
+.round-grid{display:grid;gap:16px;max-width:1600px;margin:0 auto}
+@media(max-width:900px){.round-grid{grid-template-columns:repeat(2,1fr)!important}}
+@media(max-width:500px){.round-grid,.grid-day{grid-template-columns:1fr!important}}
+.card{background:#1a1a1a;border-radius:12px;overflow:hidden;border:1px solid #333;cursor:pointer;transition:transform .15s,border-color .15s}
+.card:hover{transform:translateY(-2px);border-color:#555}
+.card-field{position:relative}
+.card-field svg{display:block;width:100%;height:auto}
+.card-overlay{padding:8px 12px 10px}
+.card-bowl{font-size:.7em;color:#999;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-score{display:flex;align-items:center;justify-content:center;gap:6px;font-size:1em}
+.team-abbr{font-weight:700;min-width:36px;text-align:center}
+.score{font-size:1.5em;font-weight:900;min-width:28px;text-align:center}
+.status-badge{font-size:.55em;text-transform:uppercase;color:#888;letter-spacing:1px;padding:2px 5px;border:1px solid #444;border-radius:4px}
+.card-wp{margin-top:4px}
+.detail-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:100;display:none;overflow-y:auto}
+.detail-overlay.active{display:block}
+.detail-close{position:fixed;top:16px;right:16px;z-index:101;background:#333;color:#eee;border:none;border-radius:50%;width:36px;height:36px;font-size:1.2em;cursor:pointer}
+.detail-close:hover{background:#555}
+.detail-frame{max-width:1200px;margin:0 auto;padding:60px 16px 16px}
+.detail-frame iframe{width:100%;height:85vh;border:none;border-radius:8px}
+</style></head><body>
+<h1>${esc(title)}</h1>
+${content}
+<div class="detail-overlay" id="detailOverlay">
+  <button class="detail-close" id="detailClose">&times;</button>
+  <div class="detail-frame"><iframe id="detailFrame" sandbox="allow-scripts"></iframe></div>
+</div>
+<script>
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', () => {
+    const id = card.dataset.gameId;
+    document.getElementById('detailFrame').srcdoc = '<html><body style="background:#111;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:system-ui"><div>Loading game ' + id + '...</div></body></html>';
+    document.getElementById('detailOverlay').classList.add('active');
+  });
+});
+document.getElementById('detailClose').addEventListener('click', () => {
+  document.getElementById('detailOverlay').classList.remove('active');
+  document.getElementById('detailFrame').srcdoc = '';
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.getElementById('detailOverlay').classList.remove('active');
+    document.getElementById('detailFrame').srcdoc = '';
+  }
+});
+</script>
+</body></html>`;
+}
+
 // --- CLI ---
 const args = process.argv.slice(2);
 
-if (args[0] === '--game') {
+if (args[0] === '--dashboard') {
+  const { mkdirSync } = await import('fs');
+  const outDir = pathJoin(__dir, '..', 'site');
+  try { mkdirSync(outDir, { recursive: true }); } catch {}
+  const mode = args[1] || 'day';
+  const dateArg = args[2] || null;
+
+  console.log(`fetching scoreboard...`);
+  const sb = await fetchScoreboard(dateArg ? dateArg.replace(/-/g, '') : '2026');
+  const events = sb.events || [];
+
+  let filtered;
+  let dateLabel;
+
+  if (mode === 'playoff') {
+    filtered = events.filter(e => {
+      const note = e.competitions?.[0]?.notes?.[0]?.headline || '';
+      return note.includes('College Football Playoff');
+    });
+    dateLabel = 'College Football Playoff';
+  } else {
+    const targetDate = dateArg || new Date().toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+    filtered = events.filter(e => {
+      if (!e.date) return false;
+      const etDay = new Date(e.date).toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+      return etDay === targetDate;
+    });
+    dateLabel = targetDate;
+  }
+
+  console.log(`${filtered.length} games for ${mode === 'playoff' ? 'playoff' : dateLabel}`);
+
+  const games = [];
+  for (const e of filtered) {
+    try {
+      const g = await fetchGame(e.id);
+      games.push(g);
+      console.log(`  ${g.awayAbbr} ${g.awayScore} - ${g.homeAbbr} ${g.homeScore} (${g.bowlName || 'regular'})`);
+    } catch (err) {
+      console.error(`  skipped ${e.id}: ${err.message}`);
+    }
+  }
+
+  const html = renderDashboardPage(games, mode, dateLabel);
+  const outPath = pathJoin(outDir, `field-dashboard.html`);
+  writeFileSync(outPath, html);
+  console.log(`wrote ${outPath} (${(html.length / 1024).toFixed(1)} KB, ${games.length} games)`);
+
+} else if (args[0] === '--game') {
   const { mkdirSync } = await import('fs');
   const outDir = pathJoin(__dir, '..', 'site');
   try { mkdirSync(outDir, { recursive: true }); } catch {}
