@@ -26,6 +26,7 @@ import { fileURLToPath as pathFileURLToPath } from 'url';
 const __dir = pathDirname(pathFileURLToPath(import.meta.url));
 const espnTeams = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'fbs-teams-espn.json'), 'utf8'));
 const stadiumLore = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'fbs-stadium-lore.json'), 'utf8'));
+const bowlLore = JSON.parse(readFileSync(pathJoin(__dir, '..', 'data', 'bowl-game-lore.json'), 'utf8'));
 
 const SPECIAL_TURF = { 'BOIS': '#0033A0' };
 
@@ -505,10 +506,178 @@ function renderField3D(teamKey, options = {}) {
   return { svg: lines.join('\n'), proj };
 }
 
+function lookupBowlLore(bowlName) {
+  if (!bowlName) return null;
+  const slug = bowlName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, '').replace(/^-+/, '');
+  if (bowlLore[slug]) return bowlLore[slug];
+  // longest-key-first substring match (more specific keys win)
+  const byLen = Object.entries(bowlLore).sort((a, b) => b[0].length - a[0].length);
+  for (const [key] of byLen) { if (slug.includes(key)) return bowlLore[key]; }
+  return null;
+}
+
+function renderBowlMidfield3D(add, design, cx, cy, scale, color, altColor) {
+  const s = scale;
+  if (design === 'rose') {
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 - 90) * Math.PI / 180;
+      const px = cx + Math.cos(a) * 14 * s, py = cy + Math.sin(a) * 10 * s;
+      add(`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${10 * s}" ry="${7 * s}" fill="${color}" fill-opacity="0.5" transform="rotate(${i * 72},${px.toFixed(1)},${py.toFixed(1)})"/>`);
+    }
+    add(`<circle cx="${cx}" cy="${cy}" r="${5 * s}" fill="${altColor}" fill-opacity="0.4"/>`);
+  } else if (design === 'fleur') {
+    add(`<path d="M${cx},${cy - 16 * s} Q${cx - 6 * s},${cy - 8 * s} ${cx - 12 * s},${cy - 14 * s} Q${cx - 8 * s},${cy - 4 * s} ${cx - 14 * s},${cy + 2 * s} Q${cx - 6 * s},${cy} ${cx},${cy + 8 * s} Q${cx + 6 * s},${cy} ${cx + 14 * s},${cy + 2 * s} Q${cx + 8 * s},${cy - 4 * s} ${cx + 12 * s},${cy - 14 * s} Q${cx + 6 * s},${cy - 8 * s} ${cx},${cy - 16 * s}Z" fill="${color}" fill-opacity="0.45"/>`);
+  } else if (design === 'orange') {
+    add(`<circle cx="${cx}" cy="${cy}" r="${14 * s}" fill="${color}" fill-opacity="0.45"/>`);
+    add(`<ellipse cx="${cx}" cy="${cy}" rx="${14 * s}" ry="${10 * s}" fill="${color}" fill-opacity="0.15"/>`);
+    add(`<line x1="${cx}" y1="${cy - 14 * s}" x2="${cx + 3 * s}" y2="${cy - 18 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.6"/>`);
+  } else if (design === 'star' || design === 'lone-star') {
+    const pts = [];
+    for (let i = 0; i < 5; i++) {
+      const aOuter = (i * 72 - 90) * Math.PI / 180;
+      const aInner = ((i * 72) + 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + Math.cos(aOuter) * 18 * s).toFixed(1)},${(cy + Math.sin(aOuter) * 13 * s).toFixed(1)}`);
+      pts.push(`${(cx + Math.cos(aInner) * 8 * s).toFixed(1)},${(cy + Math.sin(aInner) * 6 * s).toFixed(1)}`);
+    }
+    add(`<polygon points="${pts.join(' ')}" fill="${color}" fill-opacity="0.45" stroke="${altColor}" stroke-width="${1 * s}" stroke-opacity="0.3"/>`);
+  } else if (design === 'peach') {
+    add(`<ellipse cx="${cx}" cy="${cy + 2 * s}" rx="${12 * s}" ry="${14 * s}" fill="${color}" fill-opacity="0.45"/>`);
+    add(`<line x1="${cx}" y1="${cy - 12 * s}" x2="${cx + 4 * s}" y2="${cy - 17 * s}" stroke="#2E7D32" stroke-width="${2 * s}" stroke-opacity="0.5"/>`);
+    add(`<ellipse cx="${cx + 4 * s}" cy="${cy - 17 * s}" rx="${4 * s}" ry="${2.5 * s}" fill="#2E7D32" fill-opacity="0.4"/>`);
+  } else if (design === 'fiesta') {
+    for (let i = 0; i < 8; i++) {
+      const a = (i * 45) * Math.PI / 180;
+      const px = cx + Math.cos(a) * 15 * s, py = cy + Math.sin(a) * 10 * s;
+      const c = i % 2 === 0 ? color : altColor;
+      add(`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${4 * s}" fill="${c}" fill-opacity="0.5"/>`);
+    }
+    add(`<circle cx="${cx}" cy="${cy}" r="${6 * s}" fill="${color}" fill-opacity="0.3"/>`);
+  } else if (design === 'sun') {
+    add(`<circle cx="${cx}" cy="${cy}" r="${10 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    for (let i = 0; i < 12; i++) {
+      const a = (i * 30) * Math.PI / 180;
+      const x1 = cx + Math.cos(a) * 12 * s, y1 = cy + Math.sin(a) * 8 * s;
+      const x2 = cx + Math.cos(a) * 20 * s, y2 = cy + Math.sin(a) * 14 * s;
+      add(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${1.5 * s}" stroke-opacity="0.35"/>`);
+    }
+  } else if (design === 'zia') {
+    add(`<circle cx="${cx}" cy="${cy}" r="${8 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    for (let i = 0; i < 4; i++) {
+      const a = (i * 90) * Math.PI / 180;
+      for (let j = 1; j <= 3; j++) {
+        const r = 8 * s + j * 4 * s;
+        const px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r * 0.7;
+        add(`<line x1="${(cx + Math.cos(a) * (r - 4 * s)).toFixed(1)}" y1="${(cy + Math.sin(a) * (r - 4 * s) * 0.7).toFixed(1)}" x2="${px.toFixed(1)}" y2="${py.toFixed(1)}" stroke="${color}" stroke-width="${2.5 * s}" stroke-opacity="0.4"/>`);
+      }
+    }
+  } else if (design === 'bell') {
+    add(`<path d="M${cx - 10 * s},${cy + 5 * s} Q${cx - 10 * s},${cy - 12 * s} ${cx},${cy - 14 * s} Q${cx + 10 * s},${cy - 12 * s} ${cx + 10 * s},${cy + 5 * s} L${cx + 13 * s},${cy + 8 * s} L${cx - 13 * s},${cy + 8 * s}Z" fill="${color}" fill-opacity="0.4" stroke="${altColor}" stroke-width="${1 * s}" stroke-opacity="0.3"/>`);
+    add(`<circle cx="${cx}" cy="${cy + 5 * s}" r="${2 * s}" fill="${altColor}" fill-opacity="0.5"/>`);
+  } else if (design === 'alamo') {
+    add(`<rect x="${cx - 14 * s}" y="${cy - 6 * s}" width="${28 * s}" height="${16 * s}" rx="${1 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<path d="M${cx - 6 * s},${cy - 6 * s} L${cx - 6 * s},${cy - 12 * s} Q${cx},${cy - 15 * s} ${cx + 6 * s},${cy - 12 * s} L${cx + 6 * s},${cy - 6 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    add(`<rect x="${cx - 2 * s}" y="${cy + 2 * s}" width="${4 * s}" height="${8 * s}" fill="${altColor}" fill-opacity="0.3"/>`);
+  } else if (design === 'gator') {
+    add(`<ellipse cx="${cx}" cy="${cy}" rx="${18 * s}" ry="${8 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<ellipse cx="${cx + 8 * s}" cy="${cy - 4 * s}" rx="${6 * s}" ry="${4 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    add(`<circle cx="${cx + 11 * s}" cy="${cy - 5 * s}" r="${1.5 * s}" fill="${altColor}" fill-opacity="0.6"/>`);
+    add(`<line x1="${cx + 14 * s}" y1="${cy - 2 * s}" x2="${cx + 20 * s}" y2="${cy}" stroke="${color}" stroke-width="${2 * s}" stroke-opacity="0.3"/>`);
+  } else if (design === 'music-note') {
+    add(`<ellipse cx="${cx - 4 * s}" cy="${cy + 6 * s}" rx="${5 * s}" ry="${3.5 * s}" fill="${altColor}" fill-opacity="0.45" transform="rotate(-20,${cx - 4 * s},${cy + 6 * s})"/>`);
+    add(`<line x1="${cx + 1 * s}" y1="${cy + 5 * s}" x2="${cx + 1 * s}" y2="${cy - 14 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.45"/>`);
+    add(`<path d="M${cx + 1 * s},${cy - 14 * s} Q${cx + 10 * s},${cy - 10 * s} ${cx + 6 * s},${cy - 6 * s}" stroke="${altColor}" stroke-width="${2 * s}" fill="none" stroke-opacity="0.4"/>`);
+  } else if (design === 'dice') {
+    add(`<rect x="${cx - 10 * s}" y="${cy - 7 * s}" width="${20 * s}" height="${14 * s}" rx="${2 * s}" fill="${altColor}" fill-opacity="0.15" stroke="${color}" stroke-width="${1.5 * s}" stroke-opacity="0.4"/>`);
+    for (const [dx, dy] of [[-5, -3], [0, 0], [5, 3], [-5, 3], [5, -3]]) {
+      add(`<circle cx="${(cx + dx * s).toFixed(1)}" cy="${(cy + dy * s).toFixed(1)}" r="${1.8 * s}" fill="${color}" fill-opacity="0.5"/>`);
+    }
+  } else if (design === 'pop-tart') {
+    add(`<rect x="${cx - 12 * s}" y="${cy - 9 * s}" width="${24 * s}" height="${18 * s}" rx="${3 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<rect x="${cx - 8 * s}" y="${cy - 5 * s}" width="${16 * s}" height="${10 * s}" rx="${1 * s}" fill="${altColor}" fill-opacity="0.3"/>`);
+    for (const [dx, dy] of [[-3, -1], [3, 1], [0, -3], [-4, 2], [5, -2]]) {
+      add(`<circle cx="${(cx + dx * s).toFixed(1)}" cy="${(cy + dy * s).toFixed(1)}" r="${1.2 * s}" fill="${color}" fill-opacity="0.6"/>`);
+    }
+  } else if (design === 'pinstripes') {
+    for (let i = -3; i <= 3; i++) {
+      const x = cx + i * 4 * s;
+      add(`<line x1="${x}" y1="${cy - 12 * s}" x2="${x}" y2="${cy + 12 * s}" stroke="${color}" stroke-width="${1 * s}" stroke-opacity="0.3"/>`);
+    }
+    add(`<text x="${cx}" y="${cy + 2 * s}" text-anchor="middle" font-family="serif" font-weight="bold" font-size="${(16 * s).toFixed(1)}" fill="${color}" fill-opacity="0.5">NY</text>`);
+  } else if (design === 'diamond') {
+    add(`<polygon points="${cx},${cy - 14 * s} ${cx + 14 * s},${cy} ${cx},${cy + 14 * s} ${cx - 14 * s},${cy}" fill="none" stroke="${color}" stroke-width="${2 * s}" stroke-opacity="0.4"/>`);
+    add(`<rect x="${cx - 2 * s}" y="${cy + 5 * s}" width="${4 * s}" height="${4 * s}" fill="${color}" fill-opacity="0.3"/>`);
+  } else if (design === 'hibiscus') {
+    for (let i = 0; i < 5; i++) {
+      const a = (i * 72 - 90) * Math.PI / 180;
+      const px = cx + Math.cos(a) * 10 * s, py = cy + Math.sin(a) * 7 * s;
+      add(`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${8 * s}" ry="${5 * s}" fill="${color}" fill-opacity="0.4" transform="rotate(${i * 72},${px.toFixed(1)},${py.toFixed(1)})"/>`);
+    }
+    add(`<circle cx="${cx}" cy="${cy}" r="${4 * s}" fill="${altColor}" fill-opacity="0.5"/>`);
+  } else if (design === 'cactus') {
+    add(`<rect x="${cx - 3 * s}" y="${cy - 14 * s}" width="${6 * s}" height="${28 * s}" rx="${3 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    add(`<rect x="${cx - 12 * s}" y="${cy - 6 * s}" width="${9 * s}" height="${5 * s}" rx="${2.5 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<rect x="${cx - 12 * s}" y="${cy - 10 * s}" width="${5 * s}" height="${9 * s}" rx="${2.5 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<rect x="${cx + 3 * s}" y="${cy - 2 * s}" width="${9 * s}" height="${5 * s}" rx="${2.5 * s}" fill="${color}" fill-opacity="0.35"/>`);
+    add(`<rect x="${cx + 7 * s}" y="${cy - 8 * s}" width="${5 * s}" height="${11 * s}" rx="${2.5 * s}" fill="${color}" fill-opacity="0.35"/>`);
+  } else if (design === 'pirate') {
+    add(`<circle cx="${cx}" cy="${cy - 4 * s}" r="${10 * s}" fill="#fff" fill-opacity="0.15"/>`);
+    add(`<circle cx="${cx - 4 * s}" cy="${cy - 6 * s}" r="${2 * s}" fill="${altColor}" fill-opacity="0.5"/>`);
+    add(`<circle cx="${cx + 4 * s}" cy="${cy - 6 * s}" r="${2 * s}" fill="${altColor}" fill-opacity="0.5"/>`);
+    add(`<line x1="${cx - 14 * s}" y1="${cy + 4 * s}" x2="${cx + 14 * s}" y2="${cy + 4 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.4"/>`);
+    add(`<line x1="${cx - 10 * s}" y1="${cy - 2 * s}" x2="${cx + 10 * s}" y2="${cy + 10 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.3"/>`);
+    add(`<line x1="${cx + 10 * s}" y1="${cy - 2 * s}" x2="${cx - 10 * s}" y2="${cy + 10 * s}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.3"/>`);
+  } else if (design === 'military-star') {
+    const pts = [];
+    for (let i = 0; i < 5; i++) {
+      const aOuter = (i * 72 - 90) * Math.PI / 180;
+      const aInner = ((i * 72) + 36 - 90) * Math.PI / 180;
+      pts.push(`${(cx + Math.cos(aOuter) * 16 * s).toFixed(1)},${(cy + Math.sin(aOuter) * 11 * s).toFixed(1)}`);
+      pts.push(`${(cx + Math.cos(aInner) * 7 * s).toFixed(1)},${(cy + Math.sin(aInner) * 5 * s).toFixed(1)}`);
+    }
+    add(`<polygon points="${pts.join(' ')}" fill="${color}" fill-opacity="0.4"/>`);
+    add(`<circle cx="${cx}" cy="${cy}" r="${18 * s}" fill="none" stroke="${color}" stroke-width="${1.5 * s}" stroke-opacity="0.3"/>`);
+  } else if (design === 'shield') {
+    add(`<path d="M${cx},${cy - 14 * s} L${cx + 12 * s},${cy - 8 * s} L${cx + 12 * s},${cy + 4 * s} Q${cx + 10 * s},${cy + 12 * s} ${cx},${cy + 14 * s} Q${cx - 10 * s},${cy + 12 * s} ${cx - 12 * s},${cy + 4 * s} L${cx - 12 * s},${cy - 8 * s}Z" fill="${color}" fill-opacity="0.35" stroke="${altColor}" stroke-width="${1.5 * s}" stroke-opacity="0.3"/>`);
+  } else if (design === 'heart') {
+    add(`<path d="M${cx},${cy + 10 * s} Q${cx - 16 * s},${cy - 4 * s} ${cx - 8 * s},${cy - 12 * s} Q${cx},${cy - 8 * s} ${cx},${cy - 4 * s} Q${cx},${cy - 8 * s} ${cx + 8 * s},${cy - 12 * s} Q${cx + 16 * s},${cy - 4 * s} ${cx},${cy + 10 * s}Z" fill="${color}" fill-opacity="0.4"/>`);
+  } else if (design === 'mayo-jar') {
+    add(`<rect x="${cx - 8 * s}" y="${cy - 10 * s}" width="${16 * s}" height="${20 * s}" rx="${3 * s}" fill="${altColor}" fill-opacity="0.15" stroke="${color}" stroke-width="${1.5 * s}" stroke-opacity="0.4"/>`);
+    add(`<rect x="${cx - 5 * s}" y="${cy - 13 * s}" width="${10 * s}" height="${5 * s}" rx="${1 * s}" fill="${color}" fill-opacity="0.3"/>`);
+    add(`<text x="${cx}" y="${cy + 3 * s}" text-anchor="middle" font-family="serif" font-weight="bold" font-size="${(8 * s).toFixed(1)}" fill="${color}" fill-opacity="0.5">MAYO</text>`);
+  } else if (design === 'potato') {
+    add(`<ellipse cx="${cx}" cy="${cy}" rx="${16 * s}" ry="${10 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    for (const [dx, dy] of [[-6, -3], [4, 2], [-2, 4], [8, -1], [-8, 1]]) {
+      add(`<circle cx="${(cx + dx * s).toFixed(1)}" cy="${(cy + dy * s).toFixed(1)}" r="${1 * s}" fill="${altColor}" fill-opacity="0.3"/>`);
+    }
+  } else if (design === 'palm-tree') {
+    add(`<rect x="${cx - 2 * s}" y="${cy - 2 * s}" width="${4 * s}" height="${16 * s}" rx="${2 * s}" fill="${color}" fill-opacity="0.3"/>`);
+    for (const [angle, len] of [[-60, 14], [-30, 16], [0, 12], [30, 16], [60, 14]]) {
+      const a = (angle - 90) * Math.PI / 180;
+      add(`<line x1="${cx}" y1="${cy - 2 * s}" x2="${(cx + Math.cos(a) * len * s).toFixed(1)}" y2="${(cy - 2 * s + Math.sin(a) * len * s * 0.7).toFixed(1)}" stroke="${altColor}" stroke-width="${2 * s}" stroke-opacity="0.4" stroke-linecap="round"/>`);
+    }
+  } else if (design === 'citrus') {
+    add(`<circle cx="${cx}" cy="${cy}" r="${13 * s}" fill="${color}" fill-opacity="0.4"/>`);
+    for (let i = 0; i < 8; i++) {
+      const a = (i * 45) * Math.PI / 180;
+      add(`<line x1="${cx}" y1="${cy}" x2="${(cx + Math.cos(a) * 11 * s).toFixed(1)}" y2="${(cy + Math.sin(a) * 8 * s).toFixed(1)}" stroke="${altColor}" stroke-width="${1.5 * s}" stroke-opacity="0.3"/>`);
+    }
+  } else if (design === 'poinsettia') {
+    for (let i = 0; i < 6; i++) {
+      const a = (i * 60 - 90) * Math.PI / 180;
+      const px = cx + Math.cos(a) * 12 * s, py = cy + Math.sin(a) * 8 * s;
+      add(`<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${7 * s}" ry="${4 * s}" fill="${color}" fill-opacity="0.4" transform="rotate(${i * 60},${px.toFixed(1)},${py.toFixed(1)})"/>`);
+    }
+    add(`<circle cx="${cx}" cy="${cy}" r="${4 * s}" fill="${altColor}" fill-opacity="0.4"/>`);
+  } else {
+    add(`<ellipse cx="${cx}" cy="${cy}" rx="${22 * s}" ry="${15 * s}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-width="1" stroke-opacity="0.3"/>`);
+  }
+}
+
 function renderBowlField3D(awayKey, homeKey, bowlName, venue) {
   const away = awayKey ? TEAMS[awayKey] : null;
   const home = homeKey ? TEAMS[homeKey] : null;
   const fieldColor = '#2E7D32';
+  const bowl = lookupBowlLore(bowlName);
   const title = bowlName || 'Bowl Game';
 
   const W = 1200, H = 700;
@@ -627,10 +796,14 @@ function renderBowlField3D(awayKey, homeKey, bowlName, venue) {
     add(`<text x="${rMid.x}" y="${rMid.y}" text-anchor="middle" dominant-baseline="central" font-family="Impact,sans-serif" font-weight="900" font-size="${Math.min(18 * rScale, 18).toFixed(1)}" fill="${homeEzText}" fill-opacity="0.7" letter-spacing="2" ${homeCheck ? 'stroke="#000" stroke-width="2" paint-order="stroke"' : ''}>${esc(homeEzRight)}</text>`);
   }
 
-  // Midfield — bowl logo area (generic ellipse with bowl name abbreviation)
+  // Midfield — bowl-specific logo
   const midP = proj(END_ZONE + 50, FIELD_WIDTH / 2);
   const midScale = 1 - ((END_ZONE + 50) / TOTAL_LENGTH) * 0.3;
-  add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-width="1" stroke-opacity="0.3"/>`);
+  if (bowl && bowl.midfield) {
+    renderBowlMidfield3D(add, bowl.midfield, midP.x, midP.y, midScale, bowl.color, bowl.altColor);
+  } else {
+    add(`<ellipse cx="${midP.x}" cy="${midP.y}" rx="${22 * midScale}" ry="${15 * midScale}" fill="#fff" fill-opacity="0.08" stroke="#fff" stroke-width="1" stroke-opacity="0.3"/>`);
+  }
 
   // Goal post behind near end zone
   const gpNear = proj(0, FIELD_WIDTH / 2);

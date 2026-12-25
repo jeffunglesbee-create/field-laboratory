@@ -1,0 +1,322 @@
+{
+  "rose-bowl": {
+    "name": "Rose Bowl",
+    "midfield": "rose",
+    "color": "#C41E3A",
+    "altColor": "#2E7D32",
+    "venue": "Rose Bowl",
+    "city": "Pasadena, CA"
+  },
+  "sugar-bowl": {
+    "name": "Sugar Bowl",
+    "midfield": "fleur",
+    "color": "#1D6F42",
+    "altColor": "#C9B037",
+    "venue": "Caesars Superdome",
+    "city": "New Orleans, LA"
+  },
+  "orange-bowl": {
+    "name": "Orange Bowl",
+    "midfield": "orange",
+    "color": "#FF6600",
+    "altColor": "#003DA5",
+    "venue": "Hard Rock Stadium",
+    "city": "Miami Gardens, FL"
+  },
+  "cotton-bowl": {
+    "name": "Cotton Bowl Classic",
+    "midfield": "star",
+    "color": "#002868",
+    "altColor": "#BF0A30",
+    "venue": "AT&T Stadium",
+    "city": "Arlington, TX"
+  },
+  "peach-bowl": {
+    "name": "Peach Bowl",
+    "midfield": "peach",
+    "color": "#FF6B35",
+    "altColor": "#2E7D32",
+    "venue": "Mercedes-Benz Stadium",
+    "city": "Atlanta, GA"
+  },
+  "fiesta-bowl": {
+    "name": "Fiesta Bowl",
+    "midfield": "fiesta",
+    "color": "#E4002B",
+    "altColor": "#FFB81C",
+    "venue": "State Farm Stadium",
+    "city": "Glendale, AZ"
+  },
+  "alamo-bowl": {
+    "name": "Alamo Bowl",
+    "midfield": "alamo",
+    "color": "#8B4513",
+    "altColor": "#DAA520",
+    "venue": "Alamodome",
+    "city": "San Antonio, TX"
+  },
+  "citrus-bowl": {
+    "name": "Citrus Bowl",
+    "midfield": "citrus",
+    "color": "#FF8C00",
+    "altColor": "#228B22",
+    "venue": "Camping World Stadium",
+    "city": "Orlando, FL"
+  },
+  "las-vegas-bowl": {
+    "name": "Las Vegas Bowl",
+    "midfield": "dice",
+    "color": "#B8860B",
+    "altColor": "#000000",
+    "venue": "Allegiant Stadium",
+    "city": "Las Vegas, NV"
+  },
+  "gator-bowl": {
+    "name": "Gator Bowl",
+    "midfield": "gator",
+    "color": "#006400",
+    "altColor": "#228B22",
+    "venue": "EverBank Stadium",
+    "city": "Jacksonville, FL"
+  },
+  "music-city-bowl": {
+    "name": "Music City Bowl",
+    "midfield": "music-note",
+    "color": "#1C1C1C",
+    "altColor": "#C9B037",
+    "venue": "Nissan Stadium",
+    "city": "Nashville, TN"
+  },
+  "sun-bowl": {
+    "name": "Sun Bowl",
+    "midfield": "sun",
+    "color": "#FFD700",
+    "altColor": "#FF4500",
+    "venue": "Sun Bowl",
+    "city": "El Paso, TX"
+  },
+  "holiday-bowl": {
+    "name": "Holiday Bowl",
+    "midfield": "star",
+    "color": "#C41E3A",
+    "altColor": "#006400",
+    "venue": "Snapdragon Stadium",
+    "city": "San Diego, CA"
+  },
+  "liberty-bowl": {
+    "name": "Liberty Bowl",
+    "midfield": "bell",
+    "color": "#002868",
+    "altColor": "#BF0A30",
+    "venue": "Simmons Bank Liberty Stadium",
+    "city": "Memphis, TN"
+  },
+  "pop-tarts-bowl": {
+    "name": "Pop-Tarts Bowl",
+    "midfield": "pop-tart",
+    "color": "#FF69B4",
+    "altColor": "#FFD700",
+    "venue": "Camping World Stadium",
+    "city": "Orlando, FL"
+  },
+  "pinstripe-bowl": {
+    "name": "Pinstripe Bowl",
+    "midfield": "pinstripes",
+    "color": "#003087",
+    "altColor": "#FFFFFF",
+    "venue": "Yankee Stadium",
+    "city": "Bronx, NY"
+  },
+  "fenway-bowl": {
+    "name": "Fenway Bowl",
+    "midfield": "diamond",
+    "color": "#BD3039",
+    "altColor": "#0C2340",
+    "venue": "Fenway Park",
+    "city": "Boston, MA"
+  },
+  "dukes-mayo-bowl": {
+    "name": "Duke's Mayo Bowl",
+    "midfield": "mayo-jar",
+    "color": "#FFD700",
+    "altColor": "#003DA5",
+    "venue": "Bank of America Stadium",
+    "city": "Charlotte, NC"
+  },
+  "potato-bowl": {
+    "name": "Famous Idaho Potato Bowl",
+    "midfield": "potato",
+    "color": "#8B4513",
+    "altColor": "#DAA520",
+    "venue": "Albertsons Stadium",
+    "city": "Boise, ID"
+  },
+  "hawai-i-bowl": {
+    "name": "Hawaiʻi Bowl",
+    "midfield": "hibiscus",
+    "color": "#FF1493",
+    "altColor": "#00CED1",
+    "venue": "Clarence T.C. Ching Athletics Complex",
+    "city": "Honolulu, HI"
+  },
+  "hawaii-bowl": {
+    "name": "Hawaiʻi Bowl",
+    "midfield": "hibiscus",
+    "color": "#FF1493",
+    "altColor": "#00CED1",
+    "venue": "Clarence T.C. Ching Athletics Complex",
+    "city": "Honolulu, HI"
+  },
+  "new-mexico-bowl": {
+    "name": "New Mexico Bowl",
+    "midfield": "zia",
+    "color": "#CC0000",
+    "altColor": "#FFD700",
+    "venue": "University Stadium",
+    "city": "Albuquerque, NM"
+  },
+  "military-bowl": {
+    "name": "Military Bowl",
+    "midfield": "military-star",
+    "color": "#4B5320",
+    "altColor": "#C9B037",
+    "venue": "Navy-Marine Corps Memorial Stadium",
+    "city": "Annapolis, MD"
+  },
+  "armed-forces-bowl": {
+    "name": "Armed Forces Bowl",
+    "midfield": "military-star",
+    "color": "#003366",
+    "altColor": "#C9B037",
+    "venue": "Amon G. Carter Stadium",
+    "city": "Fort Worth, TX"
+  },
+  "gasparilla-bowl": {
+    "name": "Gasparilla Bowl",
+    "midfield": "pirate",
+    "color": "#1C1C1C",
+    "altColor": "#C41E3A",
+    "venue": "Raymond James Stadium",
+    "city": "Tampa, FL"
+  },
+  "texas-bowl": {
+    "name": "Texas Bowl",
+    "midfield": "lone-star",
+    "color": "#002868",
+    "altColor": "#BF0A30",
+    "venue": "Reliant Stadium",
+    "city": "Houston, TX"
+  },
+  "independence-bowl": {
+    "name": "Independence Bowl",
+    "midfield": "star",
+    "color": "#002868",
+    "altColor": "#BF0A30",
+    "venue": "Independence Stadium",
+    "city": "Shreveport, LA"
+  },
+  "cactus-bowl": {
+    "name": "Cactus Bowl",
+    "midfield": "cactus",
+    "color": "#2E7D32",
+    "altColor": "#DAA520",
+    "venue": "Mountain America Stadium",
+    "city": "Tempe, AZ"
+  },
+  "birmingham-bowl": {
+    "name": "Birmingham Bowl",
+    "midfield": "star",
+    "color": "#1C1C1C",
+    "altColor": "#C9B037",
+    "venue": "Protective Stadium",
+    "city": "Birmingham, AL"
+  },
+  "myrtle-beach-bowl": {
+    "name": "Myrtle Beach Bowl",
+    "midfield": "palm-tree",
+    "color": "#00CED1",
+    "altColor": "#FFD700",
+    "venue": "Brooks Stadium",
+    "city": "Conway, SC"
+  },
+  "celebration-bowl": {
+    "name": "Celebration Bowl",
+    "midfield": "star",
+    "color": "#C41E3A",
+    "altColor": "#C9B037",
+    "venue": "Mercedes-Benz Stadium",
+    "city": "Atlanta, GA"
+  },
+  "reliquest-bowl": {
+    "name": "ReliaQuest Bowl",
+    "midfield": "shield",
+    "color": "#003DA5",
+    "altColor": "#FF6600",
+    "venue": "Raymond James Stadium",
+    "city": "Tampa, FL"
+  },
+  "first-responder-bowl": {
+    "name": "First Responder Bowl",
+    "midfield": "shield",
+    "color": "#C41E3A",
+    "altColor": "#003DA5",
+    "venue": "Gerald J. Ford Stadium",
+    "city": "Dallas, TX"
+  },
+  "cure-bowl": {
+    "name": "Cure Bowl",
+    "midfield": "heart",
+    "color": "#FF69B4",
+    "altColor": "#FFFFFF",
+    "venue": "Acrisure Bounce House",
+    "city": "Orlando, FL"
+  },
+  "boca-raton-bowl": {
+    "name": "Boca Raton Bowl",
+    "midfield": "palm-tree",
+    "color": "#00CED1",
+    "altColor": "#FFD700",
+    "venue": "Flagler Credit Union Stadium",
+    "city": "Boca Raton, FL"
+  },
+  "arizona-bowl": {
+    "name": "Arizona Bowl",
+    "midfield": "cactus",
+    "color": "#CC0000",
+    "altColor": "#FFD700",
+    "venue": "Casino Del Sol Stadium",
+    "city": "Tucson, AZ"
+  },
+  "new-orleans-bowl": {
+    "name": "New Orleans Bowl",
+    "midfield": "fleur",
+    "color": "#1D6F42",
+    "altColor": "#C9B037",
+    "venue": "Caesars Superdome",
+    "city": "New Orleans, LA"
+  },
+  "poinsettia-bowl": {
+    "name": "Poinsettia Bowl",
+    "midfield": "poinsettia",
+    "color": "#C41E3A",
+    "altColor": "#2E7D32",
+    "venue": "Snapdragon Stadium",
+    "city": "San Diego, CA"
+  },
+  "frisco-bowl": {
+    "name": "Frisco Bowl",
+    "midfield": "star",
+    "color": "#003DA5",
+    "altColor": "#C9B037",
+    "venue": "Ford Center At The Star",
+    "city": "Frisco, TX"
+  },
+  "frisco-football-classic": {
+    "name": "Frisco Football Classic",
+    "midfield": "star",
+    "color": "#003DA5",
+    "altColor": "#C9B037",
+    "venue": "Ford Center At The Star",
+    "city": "Frisco, TX"
+  }
+}
