@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6a74f02` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51806730936 |
+| `f29869d` | 2026-12-25 | [cc-session-2026-12-25-gio-leftovers-lab.md](cc-session-2026-12-25-gio-leftovers-lab.md) | fix: the parity check's self-test and break run take the BSD incidents input |
+| `f865b1e` | 2026-12-25 | [live-checks-by-sport-2026-12-24.json](live-checks-by-sport-2026-12-24.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51805564516 |
+| `f8941b4` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `c7461f9` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51802295360 |
 | `f3db682` | 2026-12-25 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-25T14:17 [skip ci] |
 | `4287cfa` | 2026-12-25 | [cc-session-2026-12-24-cfb-one-game-against-its-map.md](cc-session-2026-12-24-cfb-one-game-against-its-map.md) | docs: the two bowl games against their zone maps (runner 51793593424) |
