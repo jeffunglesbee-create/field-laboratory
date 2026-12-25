@@ -951,7 +951,9 @@ async function fetchGame(gameId) {
       scoring: !!p.scoringPlay,
       penalty: !!p.isPenalty,
       downDistText: p.end?.downDistanceText || '',
-      homeWP: wpMap.get(p.id)
+      homeWP: wpMap.get(p.id),
+      awayScore: p.awayScore,
+      homeScore: p.homeScore
     }));
     return {
       team: teamAbbr,
@@ -970,6 +972,19 @@ async function fetchGame(gameId) {
     homeWP: w.homeWinPercentage
   }));
 
+  const scoringPlays = (d.scoringPlays || []).map(sp => ({
+    id: sp.id,
+    team: sp.team?.abbreviation || '',
+    isHome: sp.team?.id === home.id,
+    type: sp.scoringType?.abbreviation || sp.type?.text || '',
+    typeFull: sp.type?.text || '',
+    text: sp.text || '',
+    awayScore: sp.awayScore,
+    homeScore: sp.homeScore,
+    period: sp.period?.number || 0,
+    clock: sp.clock?.displayValue || ''
+  }));
+
   return {
     id: gameId,
     title: `${away.team.abbreviation} ${comp.status?.type?.shortDetail || ''} ${home.team.abbreviation}`,
@@ -981,7 +996,8 @@ async function fetchGame(gameId) {
     awayScore: parseInt(away.score || '0'),
     status: comp.status?.type?.description || '',
     drives,
-    wpTimeline
+    wpTimeline,
+    scoringPlays
   };
 }
 
@@ -1042,6 +1058,15 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
 .drive-chip.fg{border-left:3px solid #fbbf24}
 .drive-chip.punt{border-left:3px solid #888}
 .drive-chip.to{border-left:3px solid #f87171}
+.score-tl{margin-top:12px;background:#111;border-radius:8px;padding:10px 16px}
+.score-tl-label{font-size:.7rem;color:#888;text-transform:uppercase;letter-spacing:.5px;margin-bottom:6px}
+.score-tl-bar{position:relative;height:32px;background:#1a1a1a;border-radius:4px;overflow:visible}
+.score-marker{position:absolute;top:0;height:100%;display:flex;align-items:center;cursor:pointer;z-index:1}
+.score-marker .dot{width:10px;height:10px;border-radius:50%;border:2px solid #0a0e14;position:relative;z-index:2}
+.score-marker .tip{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);background:#222;border:1px solid #444;border-radius:4px;padding:3px 8px;font-size:.65rem;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:10;color:#ddd}
+.score-marker:hover .tip{opacity:1}
+.score-tl-score{display:flex;justify-content:space-between;margin-top:4px;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}
+.score-tl-now{position:absolute;top:0;width:2px;height:100%;background:#fff;opacity:.4;pointer-events:none;transition:left .15s}
 .kbd{display:flex;gap:16px;justify-content:center;font-size:.65rem;color:#555;margin-top:10px}
 .kbd kbd{background:#1a1a1a;border:1px solid #333;border-radius:3px;padding:1px 6px;font-family:inherit}
 </style></head><body>
@@ -1085,6 +1110,12 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
   <div class="wp-chart" id="wpChart"><canvas id="wpCanvas"></canvas><div class="wp-marker" id="wpMarker"></div></div>
 </div>
 
+<div class="score-tl" id="scoreTl">
+  <div class="score-tl-label">Scoring Timeline</div>
+  <div class="score-tl-bar" id="scoreTlBar"><div class="score-tl-now" id="scoreTlNow"></div></div>
+  <div class="score-tl-score"><span id="scoreAwayTl" style="color:${awayColor}">${esc(game.awayAbbr)} 0</span><span id="scoreHomeTl" style="color:${homeColor}">${esc(game.homeAbbr)} 0</span></div>
+</div>
+
 <div class="drive-summary" id="drives"></div>
 <div class="kbd"><span><kbd>&#8592;</kbd> <kbd>&#8594;</kbd> prev/next play</span><span><kbd>Space</kbd> play/pause</span><span><kbd>&#8593;</kbd> <kbd>&#8595;</kbd> prev/next drive</span></div>
 </div>
@@ -1094,7 +1125,8 @@ const GAME=${JSON.stringify({
   drives: game.drives,
   homeColor, awayColor,
   homeAbbr: game.homeAbbr, awayAbbr: game.awayAbbr,
-  wpTimeline: game.wpTimeline
+  wpTimeline: game.wpTimeline,
+  scoringPlays: game.scoringPlays
 })};
 const P={NW:1000,FW:520,NY:620,FY:120,CX:600,TL:120,FWy:${FIELD_WIDTH.toFixed(4)}};
 const EZ=10;
@@ -1129,6 +1161,58 @@ const wpCtx=wpCanvas.getContext('2d');
 const WP=GAME.wpTimeline||[];
 const wpPlayIdIndex=new Map();
 WP.forEach((w,i)=>wpPlayIdIndex.set(w.playId,i));
+
+// Scoring timeline markers
+const scoreTlBar=document.getElementById('scoreTlBar');
+const scoreTlNow=document.getElementById('scoreTlNow');
+const scoreAwayTl=document.getElementById('scoreAwayTl');
+const scoreHomeTl=document.getElementById('scoreHomeTl');
+
+// Map all plays flat to get total count for positioning
+const allPlays=[];GAME.drives.forEach((dr,di)=>dr.plays.forEach((p,pi)=>allPlays.push({...p,driveIdx:di,playIdx:pi})));
+const totalPlays=allPlays.length;
+
+// Build scoring play id -> flat index map
+const flatPlayIdIndex=new Map();allPlays.forEach((p,i)=>flatPlayIdIndex.set(p.id,i));
+
+(GAME.scoringPlays||[]).forEach(sp=>{
+  const flatIdx=flatPlayIdIndex.get(sp.id);
+  if(flatIdx===undefined)return;
+  const pct=(flatIdx/(totalPlays-1))*100;
+  const mk=document.createElement('div');
+  mk.className='score-marker';
+  mk.style.left=pct+'%';
+  const dot=document.createElement('div');
+  dot.className='dot';
+  dot.style.background=sp.isHome?GAME.homeColor:GAME.awayColor;
+  const tip=document.createElement('div');
+  tip.className='tip';
+  const abbr=sp.type==='Rushing Touchdown'||sp.type==='Passing Touchdown'?'TD':sp.type==='Field Goal Good'?'FG':sp.type==='Safety'?'SAF':sp.type==='Fumble Recovery (Opponent)'?'FR TD':sp.type;
+  tip.textContent=sp.team+' '+abbr+' ('+sp.awayScore+'-'+sp.homeScore+')';
+  mk.appendChild(dot);mk.appendChild(tip);
+  mk.onclick=()=>{
+    const ap=allPlays[flatIdx];
+    if(ap){curDrive=ap.driveIdx;curPlay=ap.playIdx;render();}
+  };
+  scoreTlBar.appendChild(mk);
+});
+
+function updateScoreTimeline(){
+  const dr=GAME.drives[curDrive];if(!dr)return;
+  const play=dr.plays[curPlay];
+  // Find flat index of current play
+  let flat=0;for(let d=0;d<curDrive;d++)flat+=GAME.drives[d].plays.length;flat+=curPlay;
+  const pct=totalPlays>1?(flat/(totalPlays-1))*100:0;
+  scoreTlNow.style.left=pct+'%';
+  // Find latest scoring play at or before current flat index
+  let latestAway=0,latestHome=0;
+  for(const sp of (GAME.scoringPlays||[])){
+    const fi=flatPlayIdIndex.get(sp.id);
+    if(fi!==undefined&&fi<=flat){latestAway=sp.awayScore;latestHome=sp.homeScore;}
+  }
+  scoreAwayTl.textContent=GAME.awayAbbr+' '+latestAway;
+  scoreHomeTl.textContent=GAME.homeAbbr+' '+latestHome;
+}
 
 function drawWPChart(highlightIdx){
   const dpr=window.devicePixelRatio||1;
@@ -1240,6 +1324,38 @@ function drawFirstDown(yardLine){
   ov.appendChild(el('line',{x1:a.x,y1:a.y,x2:b.x,y2:b.y,stroke:'#fbbf24','stroke-width':2.5,'stroke-opacity':.6,'stroke-dasharray':'6,4'}));
 }
 
+function drawDriveTrail(plays,upToIdx,teamColor){
+  const midY=P.FWy/2;
+  for(let i=0;i<=upToIdx&&i<plays.length;i++){
+    const p=plays[i];
+    if(!p.yardLine||p.yardLine<=0)continue;
+    const fromX=EZ+(100-p.yardLine);
+    const endYard=p.endYardLine||p.yardLine;
+    const toX=EZ+(100-endYard);
+    const fromP=proj(fromX,midY);
+    const toP=proj(toX,midY);
+    const isCurrent=i===upToIdx;
+    const opacity=isCurrent?0.7:0.3;
+    const segColor=p.yards>0?'#4ade80':p.yards<0?'#f87171':'#888';
+    // Segment line
+    if(fromX!==toX){
+      ov.appendChild(el('line',{x1:fromP.x,y1:fromP.y,x2:toP.x,y2:toP.y,stroke:segColor,'stroke-width':isCurrent?4:2.5,'stroke-opacity':opacity,'stroke-linecap':'round'}));
+    }
+    // Play number dot at start
+    const sc=1-(fromX/P.TL)*.3;
+    const r=isCurrent?5*sc:3*sc;
+    ov.appendChild(el('circle',{cx:fromP.x,cy:fromP.y,r:r,fill:isCurrent?teamColor:segColor,'fill-opacity':opacity+0.1,stroke:'#000','stroke-width':0.5,'stroke-opacity':0.3}));
+    // Play number label for current play
+    if(isCurrent&&i>0){
+      const txt=document.createElementNS(ns,'text');
+      txt.setAttribute('x',fromP.x);txt.setAttribute('y',fromP.y-r-3);
+      txt.setAttribute('text-anchor','middle');txt.setAttribute('font-size','8');
+      txt.setAttribute('fill','#999');txt.setAttribute('font-family','system-ui,sans-serif');
+      txt.textContent='P'+(i+1);ov.appendChild(txt);
+    }
+  }
+}
+
 function drawGainArrow(fromYard,toYard,color){
   if(!fromYard||!toYard||fromYard===toYard)return;
   const fx=EZ+(100-fromYard),tx=EZ+(100-toYard);
@@ -1279,6 +1395,9 @@ function render(){
 
   const play=dr.plays[curPlay];
 
+  // Drive trail
+  drawDriveTrail(dr.plays,curPlay,teamColor);
+
   if(play){
     drawLOS(play.yardLine,'#2563eb','LOS');
     if(play.down<=3&&play.distance){
@@ -1316,6 +1435,7 @@ function render(){
       drawWPChart(wpIdx);
     }
   }
+  updateScoreTimeline();
 }
 
 function ordinal(n){return n===1?'1st':n===2?'2nd':n===3?'3rd':n+'th'}

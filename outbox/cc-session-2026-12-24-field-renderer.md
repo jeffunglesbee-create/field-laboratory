@@ -155,3 +155,5 @@ backdrop), all rendering correctly.
   - Keyboard shortcuts: arrow left/right (prev/next play), up/down (prev/next drive), space (play/pause)
   - Field flip on possession change: away team's 3D field when away has ball, home team's field when home has ball
   - Win probability overlay: ESPN WP data (168 entries matched 167/168 plays), filled area chart with marker dot, clickable to jump to any play
+  - Drive trail visualization: green/red line segments on the 3D field showing play-by-play progression within a drive, with numbered dots at each play's start
+  - Scoring timeline bar: horizontal strip below WP chart with colored dots at each scoring play (10 total), hover tooltips showing team/type/score, clickable to jump, running score display tracks position
