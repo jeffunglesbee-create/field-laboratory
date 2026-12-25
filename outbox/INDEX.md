@@ -12,9 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `f3db682` | 2026-12-25 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-25T14:17 [skip ci] |
 | `4287cfa` | 2026-12-25 | [cc-session-2026-12-24-cfb-one-game-against-its-map.md](cc-session-2026-12-24-cfb-one-game-against-its-map.md) | docs: the two bowl games against their zone maps (runner 51793593424) |
 | `4287cfa` | 2026-12-25 | [cfb-actual-2026-12-24.json](cfb-actual-2026-12-24.json) | docs: the two bowl games against their zone maps (runner 51793593424) |
 | `8d14a30` | 2026-12-25 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-25 [skip ci] |
+| `0b489dd` | 2026-12-25 | [cc-session-2026-12-25-gio-leftovers-lab.md](cc-session-2026-12-25-gio-leftovers-lab.md) | feat: GIO mirror and object rules take leader labels, yellow cards, shootout totals and BSD goals |
 | `1ef7ebb` | 2026-12-25 | [cc-session-2026-12-24-mlb-team-statistics-lab.md](cc-session-2026-12-24-mlb-team-statistics-lab.md) | docs: the full breaking suite passed for the baseball figures change |
 | `3c910cc` | 2026-12-25 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 9fdce84 [skip ci] |
 | `215cb9e` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
