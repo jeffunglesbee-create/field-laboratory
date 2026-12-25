@@ -1952,9 +1952,10 @@ function classifyPlayoffRound(bowlName) {
   return 'other';
 }
 
-function renderDashboardPage(games, mode, dateLabel) {
+function renderDashboardPage(games, mode, dateLabel, gamePages) {
   const isPlayoff = mode === 'playoff';
   const title = isPlayoff ? 'College Football Playoff' : `Bowl Games \u2014 ${dateLabel}`;
+  gamePages = gamePages || {};
 
   let content;
   if (isPlayoff) {
@@ -2013,6 +2014,10 @@ h1{text-align:center;font-size:1.4em;margin-bottom:24px;color:#ccc;font-weight:4
 </style></head><body>
 <h1>${esc(title)}</h1>
 ${content}
+${Object.entries(gamePages).map(([id, html]) => {
+  const encoded = Buffer.from(html).toString('base64');
+  return `<script type="text/x-replay" data-replay-id="${id}">${encoded}</script>`;
+}).join('\n')}
 <div class="detail-overlay" id="detailOverlay">
   <button class="detail-close" id="detailClose">&times;</button>
   <div class="detail-frame"><iframe id="detailFrame" sandbox="allow-scripts"></iframe></div>
@@ -2021,7 +2026,13 @@ ${content}
 document.querySelectorAll('.card').forEach(card => {
   card.addEventListener('click', () => {
     const id = card.dataset.gameId;
-    document.getElementById('detailFrame').srcdoc = '<html><body style="background:#111;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:system-ui"><div>Loading game ' + id + '...</div></body></html>';
+    const tpl = document.querySelector('script[data-replay-id="' + id + '"]');
+    if (tpl) {
+      const bytes = Uint8Array.from(atob(tpl.textContent), c => c.charCodeAt(0));
+      document.getElementById('detailFrame').srcdoc = new TextDecoder().decode(bytes);
+    } else {
+      document.getElementById('detailFrame').srcdoc = '<html><body style="background:#111;color:#fff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:system-ui"><div>No replay data for game ' + id + '</div></body></html>';
+    }
     document.getElementById('detailOverlay').classList.add('active');
   });
 });
@@ -2085,7 +2096,16 @@ if (args[0] === '--dashboard') {
     }
   }
 
-  const html = renderDashboardPage(games, mode, dateLabel);
+  const gamePages = {};
+  for (const g of games) {
+    if (g.drives && g.drives.length > 0) {
+      console.log(`  building replay for ${g.awayAbbr} vs ${g.homeAbbr}...`);
+      gamePages[g.id] = renderGamePage(g);
+    }
+  }
+  console.log(`${Object.keys(gamePages).length} replays embedded`);
+
+  const html = renderDashboardPage(games, mode, dateLabel, gamePages);
   const outPath = pathJoin(outDir, `field-dashboard.html`);
   writeFileSync(outPath, html);
   console.log(`wrote ${outPath} (${(html.length / 1024).toFixed(1)} KB, ${games.length} games)`);
