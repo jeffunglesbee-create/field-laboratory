@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c7461f9` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51802295360 |
 | `f3db682` | 2026-12-25 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-25T14:17 [skip ci] |
 | `4287cfa` | 2026-12-25 | [cc-session-2026-12-24-cfb-one-game-against-its-map.md](cc-session-2026-12-24-cfb-one-game-against-its-map.md) | docs: the two bowl games against their zone maps (runner 51793593424) |
 | `4287cfa` | 2026-12-25 | [cfb-actual-2026-12-24.json](cfb-actual-2026-12-24.json) | docs: the two bowl games against their zone maps (runner 51793593424) |
