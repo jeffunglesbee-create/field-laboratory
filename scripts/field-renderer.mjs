@@ -985,16 +985,27 @@ async function fetchGame(gameId) {
     clock: sp.clock?.displayValue || ''
   }));
 
+  const bowlName = d.header?.gameNote || null;
+  const seasonType = d.header?.season?.type; // 2=regular, 3=postseason
+  const venue = d.gameInfo?.venue?.fullName || null;
+  const attendance = d.gameInfo?.attendance || null;
+
   return {
     id: gameId,
     title: `${away.team.abbreviation} ${comp.status?.type?.shortDetail || ''} ${home.team.abbreviation}`,
-    shortName: comp.status?.type?.shortDetail ? `${away.team.abbreviation} at ${home.team.abbreviation}` : (d.header?.gameNote || ''),
+    shortName: comp.status?.type?.shortDetail ? `${away.team.abbreviation} at ${home.team.abbreviation}` : (bowlName || ''),
     homeTeamKey, awayTeamKey,
     homeAbbr: home.team.abbreviation,
     awayAbbr: away.team.abbreviation,
     homeScore: parseInt(home.score || '0'),
     awayScore: parseInt(away.score || '0'),
+    homeName: home.team.displayName || home.team.abbreviation,
+    awayName: away.team.displayName || away.team.abbreviation,
     status: comp.status?.type?.description || '',
+    bowlName,
+    isPostseason: seasonType === 3,
+    venue,
+    attendance,
     drives,
     wpTimeline,
     scoringPlays
@@ -1067,10 +1078,15 @@ body{background:#0a0e14;color:#eee;margin:0;font-family:system-ui,sans-serif}
 .score-marker:hover .tip{opacity:1}
 .score-tl-score{display:flex;justify-content:space-between;margin-top:4px;font-size:.75rem;font-weight:700;font-variant-numeric:tabular-nums}
 .score-tl-now{position:absolute;top:0;width:2px;height:100%;background:#fff;opacity:.4;pointer-events:none;transition:left .15s}
+.bowl-banner{text-align:center;margin-bottom:12px;padding:8px 16px;background:linear-gradient(135deg,#1a1a2e,#16213e);border:1px solid #334;border-radius:8px}
+.bowl-name{font-size:1.1rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;background:linear-gradient(90deg,#fbbf24,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.bowl-venue{font-size:.7rem;color:#888;margin-top:2px}
 .kbd{display:flex;gap:16px;justify-content:center;font-size:.65rem;color:#555;margin-top:10px}
 .kbd kbd{background:#1a1a1a;border:1px solid #333;border-radius:3px;padding:1px 6px;font-family:inherit}
 </style></head><body>
 <div class="wrap">
+
+${game.bowlName ? `<div class="bowl-banner"><div class="bowl-name">${esc(game.bowlName)}</div>${game.venue ? `<div class="bowl-venue">${esc(game.venue)}${game.attendance ? ' · ' + game.attendance.toLocaleString() + ' in attendance' : ''}</div>` : ''}</div>` : ''}
 
 <div class="header">
   <div class="team"><div class="abbr" style="color:${awayColor}">${esc(game.awayAbbr)}</div><div class="name">${esc(awayTeam.school || game.awayAbbr)}</div></div>

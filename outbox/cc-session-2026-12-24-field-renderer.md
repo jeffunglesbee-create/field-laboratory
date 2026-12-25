@@ -157,3 +157,4 @@ backdrop), all rendering correctly.
   - Win probability overlay: ESPN WP data (168 entries matched 167/168 plays), filled area chart with marker dot, clickable to jump to any play
   - Drive trail visualization: green/red line segments on the 3D field showing play-by-play progression within a drive, with numbered dots at each play's start
   - Scoring timeline bar: horizontal strip below WP chart with colored dots at each scoring play (10 total), hover tooltips showing team/type/score, clickable to jump, running score display tracks position
+  - Bowl game banner: gold gradient text banner for postseason games (season.type=3), shows bowl name from `header.gameNote`, venue from `gameInfo.venue.fullName`, attendance. Regular season games show no banner.
