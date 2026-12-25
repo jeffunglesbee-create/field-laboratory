@@ -23045,6 +23045,14 @@ const MUTATIONS = [
     expect: "node scripts/check-gio-parity.mjs --self-test",
   },
   {
+    id: "gio-live-fetch-time-rule-dropped",
+    file: "scripts/check-gio-live.mjs",
+    claim: "a group that names a source with no readable fetch time, or a time with no source, is refused",
+    find: "!(g.source === null ? g.fetchedAt === null : ISO_TIME.test(g.fetchedAt))",
+    replace: "false",
+    expect: "node scripts/check-gio-live.mjs --self-test",
+  },
+  {
     id: "gio-parity-bsd-route-status-ignored",
     file: "scripts/check-gio-parity.mjs",
     claim: "a route that answers anything but 200 is a failed comparison, not an empty answer read as agreement",
@@ -23330,8 +23338,8 @@ const MUTATIONS = [
     id: "gio-lib-bsd-unread-reads-not-attempted",
     file: "scripts/gio-lib.mjs",
     claim: "BSD asked and unreadable is unavailable",
-    find: "live.scoring === null && bsdIncidents ? { state: 'unavailable', source: null }",
-    replace: "false ? { state: 'unavailable', source: null }",
+    find: "live.scoring === null && bsdIncidents ? { state: 'unavailable', source: null, fetchedAt: null }",
+    replace: "false ? { state: 'unavailable', source: null, fetchedAt: null }",
     expect: "node scripts/gio-lib.mjs --self-test",
   },
   {

@@ -347,14 +347,16 @@ export function assembleGio({
   const shootoutOf = (read, side) => read.shootoutScore ?? bsdScored?.shootout?.[side] ?? null;
   const teamRead = [awayFacts, homeFacts].some(x => x.shortName !== null || x.rank !== null || x.records !== null);
   const probablesRead = Boolean(awayFacts.probable || homeFacts.probable);
-  const boardGroup = has => ({ state: has ? 'ok' : (board?.asked ? 'unavailable' : 'not_attempted'), source: has ? 'espn_scoreboard' : null });
+  // These groups also say when their source's answer left its origin (the relay's fetchedAtOf): null where a group names no source, or where the time could not be read.
+  const boardFetchedAt = board?.fetchedAt ?? null;
+  const boardGroup = has => ({ state: has ? 'ok' : (board?.asked ? 'unavailable' : 'not_attempted'), source: has ? 'espn_scoreboard' : null, fetchedAt: has ? boardFetchedAt : null });
   // Two further states, for groups only: `not_applicable` (the game's state means none can exist) and `empty` (the source was asked and answered "none": a 0-0 match).
-  const nothingYet = { state: 'not_applicable', source: null };
+  const nothingYet = { state: 'not_applicable', source: null, fetchedAt: null };
   const noEvents = x => !x.goals.length && !x.redCards.length && !x.yellowCards.length;
-  const scoringGroup = bsdScored ? { state: noEvents(bsdScored.scoring) ? 'empty' : 'ok', source: 'bsd' }
+  const scoringGroup = bsdScored ? { state: noEvents(bsdScored.scoring) ? 'empty' : 'ok', source: 'bsd', fetchedAt: bsdScored.fetchedAt ?? null }
     : facts?.state === 'pre' ? nothingYet
-    : live.scoring && noEvents(live.scoring) ? { state: 'empty', source: 'espn_scoreboard' }
-    : live.scoring === null && bsdIncidents ? { state: 'unavailable', source: null }
+    : live.scoring && noEvents(live.scoring) ? { state: 'empty', source: 'espn_scoreboard', fetchedAt: boardFetchedAt }
+    : live.scoring === null && bsdIncidents ? { state: 'unavailable', source: null, fetchedAt: null }
     : boardGroup(live.scoring !== null);
   const groups = {
     identity: ['slate', 'archive_twin'].includes(ident.espn)
@@ -753,15 +755,15 @@ async function runSelfTest() {
     const ask = (over, state = 'final') => assembleGio({ slateGame: { id: 'g', state }, board: { asked: true, facts: null }, ...over });
     const got = ask({ bsdIncidents: bsd({ ...none, goals: [goal] }, { away: 4, home: 5 }) });
     assert.deepEqual(got.scoring, { ...none, goals: [goal] });
-    assert.deepEqual(got.provenance.groups.scoring, { state: 'ok', source: 'bsd' });
+    assert.deepEqual(got.provenance.groups.scoring, { state: 'ok', source: 'bsd', fetchedAt: null });
     assert.deepEqual([got.competitors.away.shootoutScore, got.competitors.home.shootoutScore], [4, 5]);
     assert.equal(got.provenance.sources.bsd, 'ok');
-    assert.deepEqual(ask({ bsdIncidents: bsd(none) }).provenance.groups.scoring, { state: 'empty', source: 'bsd' });
-    assert.deepEqual(ask({ bsdIncidents: bsd({ ...none, yellowCards: [goal] }) }).provenance.groups.scoring, { state: 'ok', source: 'bsd' });
+    assert.deepEqual(ask({ bsdIncidents: bsd(none) }).provenance.groups.scoring, { state: 'empty', source: 'bsd', fetchedAt: null });
+    assert.deepEqual(ask({ bsdIncidents: bsd({ ...none, yellowCards: [goal] }) }).provenance.groups.scoring, { state: 'ok', source: 'bsd', fetchedAt: null });
     // BSD gave nothing readable: the group says so and the source did not answer, whether or not the scoreboard was asked
     const blank = ask({ bsdIncidents: bsd(null) });
-    assert.deepEqual([blank.scoring, blank.provenance.groups.scoring, blank.provenance.sources.bsd], [null, { state: 'unavailable', source: null }, 'unavailable']);
-    assert.deepEqual(ask({ bsdIncidents: bsd(null), board: null }).provenance.groups.scoring, { state: 'unavailable', source: null });
+    assert.deepEqual([blank.scoring, blank.provenance.groups.scoring, blank.provenance.sources.bsd], [null, { state: 'unavailable', source: null, fetchedAt: null }, 'unavailable']);
+    assert.deepEqual(ask({ bsdIncidents: bsd(null), board: null }).provenance.groups.scoring, { state: 'unavailable', source: null, fetchedAt: null });
     // a match not started takes nothing
     const early = ask({ bsdIncidents: bsd({ ...none, goals: [goal] }, { away: 1, home: 0 }) }, 'pre');
     assert.deepEqual([early.scoring, early.competitors.away.shootoutScore], [null, null]);
@@ -770,7 +772,7 @@ async function runSelfTest() {
     const facts = { state: 'post', status: 'FT', clock: null, period: 2, situation: null, scoring: { ...none, goals: [goal] }, series: null, odds: null, venue: { indoor: null }, broadcast: null, away: side(3), home: side(2) };
     const own = assembleGio({ slateGame: { id: 'g', state: 'final' }, sportFamily: 'soccer', board: { asked: true, facts }, bsdIncidents: bsd({ ...none, goals: [goal, goal] }, { away: 9, home: 9 }) });
     assert.equal(own.scoring.goals.length, 1);
-    assert.deepEqual(own.provenance.groups.scoring, { state: 'ok', source: 'espn_scoreboard' });
+    assert.deepEqual(own.provenance.groups.scoring, { state: 'ok', source: 'espn_scoreboard', fetchedAt: null });
     assert.deepEqual([own.competitors.away.shootoutScore, own.competitors.home.shootoutScore], [3, 2]);
   });
   scenario('leaders: every category is kept, an empty category is skipped, each carries its team', () => {

@@ -34,6 +34,8 @@ const IDENTITY_BSD = ['archive_stored', 'none', 'lookup_failed', 'not_attempted'
 export const GROUP_NAMES = ['identity', 'venue', 'broadcast', 'linescores', 'leaders', 'market', 'injuries', 'series', 'brief']
 // Step 2a (2026-12-23): the scoreboard's groups. Required only of a producer known to be current (requireGroups), checked whenever present, as the unavailable-players keys are.
 export const BOARD_GROUP_NAMES = ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']
+// Fetch times (2026-12-25): those groups carry `fetchedAt`, an ISO time exactly where the group names a source.
+const ISO_TIME = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/
 // Step 6 (2026-12-24): each side's box score. Required only of a producer known to be current, checked whenever present.
 export const STATISTICS_GROUP_NAMES = ['statistics']
 // A group's source names where the value came from; the one that is an upstream with its own state in provenance.sources must have answered.
@@ -154,6 +156,10 @@ function checkGroups(gio, fails, require) {
     if (g.state === 'empty' && name !== 'scoring') { fails.push(`provenance.groups.${name} is empty, a word only the scoring group can say`); continue }
     if (carries && !(typeof g.source === 'string' && g.source)) fails.push(`provenance.groups.${name} is ${g.state} and names no source`)
     if (!carries && g.source !== null) fails.push(`provenance.groups.${name} is ${g.state} and names a source (${JSON.stringify(g.source)})`)
+    // Required of a current producer, checked whenever the key is there.
+    if (BOARD_GROUP_NAMES.includes(name) && (require || 'fetchedAt' in g) && !(g.source === null ? g.fetchedAt === null : ISO_TIME.test(g.fetchedAt))) {
+      fails.push(`provenance.groups.${name}.fetchedAt is ${JSON.stringify(g.fetchedAt)} beside the source ${JSON.stringify(g.source)}`)
+    }
     if (name === 'identity') {
       if (g.state !== 'ok' && !(typeof g.reason === 'string' && g.reason)) fails.push(`provenance.groups.identity is ${g.state} and gives no reason`)
       continue
@@ -261,6 +267,7 @@ function checkUnavailable(gio, fails, require) {
 }
 
 function selfTest() {
+  const FETCHED = '2026-12-25T14:59:50.000Z'
   const good = () => ({
     schema: 'field.gio.v1',
     espnEventId: '401910098',
@@ -345,12 +352,12 @@ function selfTest() {
         injuries: { state: 'ok', source: 'espn_summary' },
         series: { state: 'ok', source: 'espn_summary' },
         brief: { state: 'ok', source: 'archive' },
-        scoreboard: { state: 'ok', source: 'espn_scoreboard' },
-        team: { state: 'ok', source: 'espn_scoreboard' },
-        probables: { state: 'unavailable', source: null },
-        status: { state: 'ok', source: 'espn_scoreboard' },
-        situation: { state: 'not_applicable', source: null },
-        scoring: { state: 'unavailable', source: null },
+        scoreboard: { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED },
+        team: { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED },
+        probables: { state: 'unavailable', source: null, fetchedAt: null },
+        status: { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED },
+        situation: { state: 'not_applicable', source: null, fetchedAt: null },
+        scoring: { state: 'unavailable', source: null, fetchedAt: null },
       },
     },
   })
@@ -359,14 +366,14 @@ function selfTest() {
     for (const c of [g.competitors.away, g.competitors.home]) Object.assign(c, { shortName: null, rank: null, records: null, probable: null, teamLeaders: null })
     Object.assign(g.context, { round: null, note: null })
     Object.assign(g, { status: null, situation: null, scoring: null, scoreboard: null })
-    for (const n of ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']) g.provenance.groups[n] = { state, source: null }
+    for (const n of ['scoreboard', 'team', 'probables', 'status', 'situation', 'scoring']) g.provenance.groups[n] = { state, source: null, fetchedAt: null }
   }
-  const starter = (g, probable) => { g.competitors.home.probable = probable; g.provenance.groups.probables = { state: 'ok', source: 'espn_scoreboard' } }
-  const notOk = (g, name, over = {}) => { g.provenance.groups[name] = { state: 'unavailable', source: null, ...over } }
+  const starter = (g, probable) => { g.competitors.home.probable = probable; g.provenance.groups.probables = { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED } }
+  const notOk = (g, name, over = {}) => { g.provenance.groups[name] = { state: 'unavailable', source: null, fetchedAt: null, ...over } }
   // goals and red cards of a soccer match: `entries` goals, the group saying `state`
   const goals = (g, entries, state = entries ? 'ok' : 'empty', source = 'espn_scoreboard') => {
     g.scoring = { goals: Array.from({ length: entries }, () => ({ player: 'P', clock: "12'", penalty: false, ownGoal: false })), redCards: [] }
-    g.provenance.groups.scoring = { state, source }
+    g.provenance.groups.scoring = { state, source, fetchedAt: source === null ? null : FETCHED }
   }
   // The object of a soccer game whose injuries came from BSD's lineups document: one away player out, one home player out, one home player suspended, the lineup predicted. Each case changes ONE thing.
   const withBsd = g => {
@@ -391,8 +398,11 @@ function selfTest() {
     ['a probable figure that is an empty text', g => starter(g, { player: 'P', wins: '', losses: null, era: null }), 'competitors.home.probable is'],
     ['no context.note key', g => { delete g.context.note }, 'context.note is'],
     ['a round that is an empty text', g => { g.context.round = '' }, 'context.round is'],
+    ['a group naming a source with no fetch time', g => { g.provenance.groups.scoreboard.fetchedAt = null }, 'provenance.groups.scoreboard.fetchedAt is null beside the source'],
+    ['a group naming no source with a fetch time', g => { g.provenance.groups.probables.fetchedAt = FETCHED }, 'provenance.groups.probables.fetchedAt is "2026-12-25T14:59:50.000Z" beside the source null'],
+    ['a fetch time that is not ISO', g => { g.provenance.groups.team.fetchedAt = 'today' }, 'provenance.groups.team.fetchedAt is "today" beside the source'],
     ['a team group ok with no team fact beside it', g => { for (const c of [g.competitors.away, g.competitors.home]) Object.assign(c, { shortName: null, records: null }) }, 'provenance.groups.team is ok and there is no team value'],
-    ['a probables group ok with no probable beside it', g => { g.provenance.groups.probables = { state: 'ok', source: 'espn_scoreboard' } }, 'provenance.groups.probables is ok and there is no probables value'],
+    ['a probables group ok with no probable beside it', g => { g.provenance.groups.probables = { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED } }, 'provenance.groups.probables is ok and there is no probables value'],
     ['a team group not ok with team facts beside it', g => { notOk(g, 'team') }, 'provenance.groups.team is unavailable and there is a team value'],
     // the live facts (step 2b)
     ['a status group ok with no status', g => { g.status = null }, 'provenance.groups.status is ok and there is no status value'],
@@ -400,7 +410,7 @@ function selfTest() {
     ['goals beside a group that is not ok', g => { goals(g, 1, 'unavailable', null) }, 'provenance.groups.scoring is unavailable and there is a scoring value'],
     ['a scoring group ok with no goal and no card', g => goals(g, 0, 'ok'), 'there is no goal and no card: that is empty'],
     ['a scoring group empty with a goal', g => goals(g, 1, 'empty'), 'provenance.groups.scoring is empty and there is a goal or a card'],
-    ['a scoring group empty with nothing beside it', g => { g.provenance.groups.scoring = { state: 'empty', source: 'espn_scoreboard' } }, 'provenance.groups.scoring is empty and there is no scoring value'],
+    ['a scoring group empty with nothing beside it', g => { g.provenance.groups.scoring = { state: 'empty', source: 'espn_scoreboard', fetchedAt: FETCHED } }, 'provenance.groups.scoring is empty and there is no scoring value'],
     ['a scoring group empty that names no source', g => goals(g, 0, 'empty', null), 'provenance.groups.scoring is empty and names no source'],
     ['empty said by a group that is not scoring', g => { g.provenance.groups.status.state = 'empty' }, 'a word only the scoring group can say'],
     ['goals from the scoreboard beside a scoreboard that was not read', g => { noBoard(g, 'unavailable'); goals(g, 1) }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
@@ -495,7 +505,7 @@ function selfTest() {
       noBoard(g, 'unavailable'); goals(g, 1, 'ok', 'bsd'); g.competitors.away.shootoutScore = 4; g.competitors.home.shootoutScore = 5
       g.identity.bsd = 'archive_stored'; g.identity.providerIds.bsd = '642951'; g.provenance.sources.bsd = 'ok'
     }, undefined],
-    ['a game in play with a situation', g => { g.situation = { lastPlay: 'A play' }; g.provenance.groups.situation = { state: 'ok', source: 'espn_scoreboard' } }, undefined],
+    ['a game in play with a situation', g => { g.situation = { lastPlay: 'A play' }; g.provenance.groups.situation = { state: 'ok', source: 'espn_scoreboard', fetchedAt: FETCHED } }, undefined],
     ['a ranked side and a named probable with no figures', g => { g.competitors.away.rank = 1; starter(g, { player: 'P', wins: null, losses: null, era: null }) }, undefined],
     ['no ESPN id found: identity none, the identity group unavailable with its reason, NHL documents carrying the venue and streams', g => {
       g.identity = { espn: 'none', bsd: 'not_applicable', providerIds: { espn: null, nhle: '2026020535', bsd: null } }; g.espnEventId = null

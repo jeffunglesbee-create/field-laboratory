@@ -174,6 +174,10 @@ export const FLOORS = [
   { what: 'a scoreboard broadcast', seen: o => Boolean(o.scoreboard?.broadcast) },
   { what: 'a season leader on a side', seen: o => sidesOfGio(o).some(c => c?.teamLeaders?.[0]?.window === 'season') },
   { what: 'a game leader on a side', seen: o => sidesOfGio(o).some(c => c?.teamLeaders?.[0]?.window === 'game') },
+  // fetch times (2026-12-25)
+  { what: 'a scoreboard group with its fetch time', seen: o => Boolean(o.provenance?.groups?.scoreboard?.fetchedAt) },
+  { what: 'BSD goals with their fetch time', seen: o => o.provenance?.groups?.scoring?.source === 'bsd' && Boolean(o.provenance.groups.scoring.fetchedAt) },
+  { what: 'a goalless scoreboard answer with its fetch time', seen: o => o.provenance?.groups?.scoring?.state === 'empty' && o.provenance.groups.scoring.source === 'espn_scoreboard' && Boolean(o.provenance.groups.scoring.fetchedAt) },
 ]
 export function unmetFloors(outputs, floors = FLOORS) { return floors.filter(f => !outputs.some(x => f.seen(x.relay))).map(f => f.what) }
 
@@ -413,7 +417,8 @@ export function buildCases(relay) {
   // silent about scoring, or answering; and a shootout ESPN's event carries (REAL event).
   {
     const bodies = F.bsdIncidents.bodies
-    const inc = (kind, over = {}) => relay.extractBsdScoring({ body: { ...bodies[String(F.bsdIncidents.picked[kind])], ...over }, bsdEventId: F.bsdIncidents.picked[kind], awayAbbr: 'AWY', homeAbbr: 'HOM' })
+    // As fetchBsdIncidents hands it on: the reader's answer and the time BSD's answer left BSD.
+    const inc = (kind, over = {}) => ({ ...relay.extractBsdScoring({ body: { ...bodies[String(F.bsdIncidents.picked[kind])], ...over }, bsdEventId: F.bsdIncidents.picked[kind], awayAbbr: 'AWY', homeAbbr: 'HOM' }), fetchedAt: '2026-12-15T14:59:40.000Z' })
     const none = relay.extractBsdScoring({ body: null, bsdEventId: '1' })
     const bare = { id: 'espn:1', espnEventId: '1', sport: 'epl', away: { name: 'Away', abbr: 'AWY' }, home: { name: 'Home', abbr: 'HOM' } }
     const soc = (name, slate, over) => add('board', name, { slateGame: { ...bare, state: 'final', ...slate }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, ...over })
@@ -421,7 +426,7 @@ export function buildCases(relay) {
     soc('BSD was asked for incidents and gave none', {}, { bsdIncidents: none })
     soc('BSD gave a match with nothing in it', {}, { bsdIncidents: inc('penalty', { incidents: [] }) })
     soc('BSD incidents handed to a match the slate has not started', { state: 'pre' }, { bsdIncidents: inc('penalty') })
-    const pens = relay.boardOfRead({ asked: true, ok: true, event: F.shootout.event, reason: null })
+    const pens = relay.boardOfRead({ asked: true, ok: true, event: F.shootout.event, reason: null, fetchedAt: '2026-12-15T14:59:50.000Z' })
     soc("ESPN's scoreboard on a match decided on penalties (REAL event)", { id: `espn:${F.shootout.event.id}`, espnEventId: String(F.shootout.event.id) }, { board: pens })
     soc("ESPN's scoreboard answering wins over BSD's incidents", { id: `espn:${F.shootout.event.id}`, espnEventId: String(F.shootout.event.id) }, { board: pens, bsdIncidents: inc('ownGoal') })
   }
@@ -431,7 +436,7 @@ export function buildCases(relay) {
     slateGame: { id: `espn:${id}`, espnEventId: String(id), sport: 'cfb', state: 'pre', away: { name: 'Away' }, home: { name: 'Home' } },
     contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, board,
   })
-  const readOf = event => relay.boardOfRead({ asked: true, ok: true, event, reason: null })
+  const readOf = event => relay.boardOfRead({ asked: true, ok: true, event, reason: null, fetchedAt: '2026-12-15T14:59:50.000Z' })
   const teamEvents = F.gameLine.filter(c => (c.event.competitions?.[0]?.competitors || []).filter(t => t.team).length === 2)
   assert.ok(teamEvents.length >= 30, `the relay's saved game-line events hold ${teamEvents.length} team events, fewer than 30`)
   teamEvents.forEach((c, i) => boardCase(`saved event ${i} (${c.label}), as the relay reads it`, c.event.id, readOf(c.event)))
@@ -712,7 +717,12 @@ export const MUTATIONS = [
   ['live-baseball-keys-dropped', "baseball: ['outs', 'balls', 'strikes', 'onFirst', 'onSecond', 'onThird', 'lastPlay'],", "baseball: ['lastPlay'],"],
   ['live-situation-of-nothing-kept', "if (!allNull(kept)) situation = kept;", "situation = kept;"],
   ['live-goals-before-kickoff', "const scoring = facts.state !== 'pre' ? facts.scoring : null;", "const scoring = facts.scoring;"],
-  ['live-empty-reads-ok', "? { state: 'empty', source: 'espn_scoreboard' }", "? { state: 'ok', source: 'espn_scoreboard' }"],
+  ['live-empty-reads-ok', "? { state: 'empty', source: 'espn_scoreboard', fetchedAt: boardFetchedAt }", "? { state: 'ok', source: 'espn_scoreboard', fetchedAt: boardFetchedAt }"],
+  // fetch times
+  ['fetch-time-dropped', "fetchedAt: has ? boardFetchedAt : null });", "fetchedAt: null });"],
+  ['fetch-time-on-a-group-with-no-source', "fetchedAt: has ? boardFetchedAt : null });", "fetchedAt: boardFetchedAt });"],
+  ['fetch-time-bsd-dropped', "source: 'bsd', fetchedAt: bsdScored.fetchedAt ?? null }", "source: 'bsd', fetchedAt: null }"],
+  ['fetch-time-goalless-dropped', "{ state: 'empty', source: 'espn_scoreboard', fetchedAt: boardFetchedAt }", "{ state: 'empty', source: 'espn_scoreboard', fetchedAt: null }"],
   ['live-before-kickoff-reads-unavailable', ": facts?.state === 'pre' ? nothingYet", ": facts?.state === 'never' ? nothingYet"],
   ['live-finished-situation-reads-unavailable', "situation: facts?.state && facts.state !== 'in' ? nothingYet : boardGroup(live.situation !== null),", "situation: boardGroup(live.situation !== null),"],
   ['live-roof-flag-absent-reads-outdoor', "indoor: typeof facts.venue.indoor === 'boolean' ? facts.venue.indoor : null,", "indoor: Boolean(facts.venue.indoor),"],
