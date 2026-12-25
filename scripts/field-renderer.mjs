@@ -1864,8 +1864,30 @@ function renderCardHtml(g) {
 
   const homeTeam = TEAMS[g.homeTeamKey] || {};
   const awayTeam = TEAMS[g.awayTeamKey] || {};
-  const homeColor = homeTeam.color || '#BB0000';
-  const awayColor = awayTeam.color || '#00274C';
+  const brightenForCard = (primary, alt) => {
+    const lum = (c) => {
+      if (!c) return 0;
+      const h = c.replace('#', '');
+      const r = parseInt(h.substring(0,2),16), g = parseInt(h.substring(2,4),16), b = parseInt(h.substring(4,6),16);
+      return 0.299*r + 0.587*g + 0.114*b;
+    };
+    const lighten = (c, factor) => {
+      const h = c.replace('#', '');
+      const r = Math.min(255, Math.round(parseInt(h.substring(0,2),16) * factor));
+      const g = Math.min(255, Math.round(parseInt(h.substring(2,4),16) * factor));
+      const b = Math.min(255, Math.round(parseInt(h.substring(4,6),16) * factor));
+      return '#' + [r,g,b].map(v => v.toString(16).padStart(2,'0')).join('');
+    };
+    if (lum(primary) >= 90) return primary;
+    if (lum(alt) >= 90) return alt;
+    const best = lum(primary) >= lum(alt) ? primary : alt;
+    if (!best) return '#BB0000';
+    const target = 120;
+    const cur = lum(best);
+    return cur < 20 ? '#cccccc' : lighten(best, target / cur);
+  };
+  const homeColor = brightenForCard(homeTeam.color, homeTeam.altColor);
+  const awayColor = brightenForCard(awayTeam.color, awayTeam.altColor);
 
   let wpSvg = '';
   if (g.wpTimeline && g.wpTimeline.length > 1) {
@@ -1890,8 +1912,11 @@ function renderCardHtml(g) {
   let shortBowl;
   if (bowlLabel.includes('First Round')) {
     const seeds = (g.awaySeed && g.homeSeed) ? `#${g.awaySeed} vs #${g.homeSeed}` : '';
-    const site = g.venue ? g.venue.replace(/ Stadium| Field| Center| Coliseum| Arena/i, '') : '';
-    shortBowl = `CFP FIRST ROUND${seeds ? ' \u2014 ' + seeds : ''}${site ? ' \u2014 ' + site : ''}`;
+    const site = g.venue ? g.venue
+      .replace(/ Stadium| Field| Center| Coliseum| Arena| Memorial/gi, '')
+      .replace(/^(DKR-Texas|LaVell Edwards|Neyland|Hard Rock|Ross-Ade|Beaver|Michigan|Ohio|Tiger|Bryant-Denny|Sanford|Darrell K Royal).*$/i, '$1')
+      .trim() : '';
+    shortBowl = `CFP R1${seeds ? ' \u2014 ' + seeds : ''}${site ? ' \u2014 ' + site : ''}`;
   } else {
     shortBowl = bowlLabel
       .replace(/College Football Playoff (Quarterfinal|Semifinal|National Championship[^)]*) at the /, 'CFP: ')
