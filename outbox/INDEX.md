@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `121f12d` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51709898855 |
+| `3df774c` | 2026-12-25 | [cc-session-2026-12-24-mlb-team-statistics-lab.md](cc-session-2026-12-24-mlb-team-statistics-lab.md) | gio: the lab serves baseball team figures, basics first and advanced marked |
+| `3ef388f` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `68144c9` | 2026-12-24 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-24T23:15 [skip ci] |
 | `d603a50` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `d0a479f` | 2026-12-24 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51682128583 |
