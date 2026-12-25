@@ -1,12 +1,10 @@
 {
-  "at": "2026-12-21T14:58:24.492Z",
+  "at": "2026-12-25T03:44:59.318Z",
   "scope": "full",
   "ran": 124,
-  "from_mutations": 2727,
+  "from_mutations": 2765,
   "failing": 0,
-  "notApplicable": [
-    "node scripts/run-row.mjs \"this session wrote its outbox\""
-  ],
+  "notApplicable": [],
   "results": [
     {
       "cmd": "node scripts/pickem-check.mjs",
@@ -154,8 +152,7 @@
     },
     {
       "cmd": "node scripts/run-row.mjs \"this session wrote its outbox\"",
-      "passed": false,
-      "notApplicable": true
+      "passed": true
     },
     {
       "cmd": "node scripts/run-row.mjs \"source changes arrive with an outbox entry\"",
@@ -510,26 +507,26 @@
     "of": 18,
     "mode": "watch",
     "wallMs": [
-      2247660,
-      2185948,
-      1785930,
-      2189331,
-      2535801,
-      1924075,
-      2395460,
-      2017687,
-      2315991,
-      2343267,
-      2629952,
-      2258137,
-      2441190,
-      2332087,
-      2542842,
-      2490082,
-      2187521,
-      2620704
+      2083743,
+      2547238,
+      2071363,
+      2206144,
+      2551754,
+      2486302,
+      2597969,
+      2409475,
+      2242385,
+      2024622,
+      2643911,
+      2300042,
+      2260896,
+      1797385,
+      2606786,
+      2236082,
+      2517608,
+      2309553
     ],
-    "longestMs": 2629952,
-    "sumMs": 41443665
+    "longestMs": 2643911,
+    "sumMs": 41893258
   }
 }
