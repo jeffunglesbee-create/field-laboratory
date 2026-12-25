@@ -133,7 +133,11 @@ const HAS = {
   statistics: g => ['away', 'home'].some(x => (g.competitors?.[x]?.statistics ?? null) !== null),
 }
 // The `scoreboard` group is the read itself: ok with no round and no note is ordinary, and a read that is not ok leaves every field it feeds null.
-const fromBoard = g => Boolean(g.context?.round ?? g.context?.note) || HAS.team(g) || HAS.probables(g) || HAS.status(g) || HAS.situation(g) || HAS.scoring(g) || (g.scoreboard ?? null) !== null
+// Goals, cards and a shootout's totals have a second source: BSD's incidents can give them when the scoreboard gave none, and the scoring group then says `bsd`.
+const scoredElsewhere = g => g.provenance?.groups?.scoring?.source === 'bsd'
+const hasShootout = g => ['away', 'home'].some(x => (g.competitors?.[x]?.shootoutScore ?? null) !== null)
+const fromBoard = g => Boolean(g.context?.round ?? g.context?.note) || HAS.team(g) || HAS.probables(g) || HAS.status(g) || HAS.situation(g) || (g.scoreboard ?? null) !== null
+  || (!scoredElsewhere(g) && (HAS.scoring(g) || hasShootout(g)))
   || ['away', 'home'].some(x => (g.competitors?.[x]?.teamLeaders ?? null) !== null)
 
 function checkGroups(gio, fails, require) {
@@ -161,14 +165,14 @@ function checkGroups(gio, fails, require) {
       if (!carries && has) fails.push(`provenance.groups.${name} is ${g.state} and there is a ${name} value beside it`)
     }
     if (name === 'scoring' && carries && gio.scoring) {
-      const entries = (gio.scoring.goals?.length ?? 0) + (gio.scoring.redCards?.length ?? 0)
-      if (g.state === 'ok' && entries === 0) fails.push('provenance.groups.scoring is ok and there is no goal and no red card: that is empty')
-      if (g.state === 'empty' && entries !== 0) fails.push('provenance.groups.scoring is empty and there is a goal or a red card')
+      const entries = (gio.scoring.goals?.length ?? 0) + (gio.scoring.redCards?.length ?? 0) + (gio.scoring.yellowCards?.length ?? 0)
+      if (g.state === 'ok' && entries === 0) fails.push('provenance.groups.scoring is ok and there is no goal and no card: that is empty')
+      if (g.state === 'empty' && entries !== 0) fails.push('provenance.groups.scoring is empty and there is a goal or a card')
     }
     // a value zero is a value: injuries that no source sent are null, never {away: 0, home: 0}
     if (name === 'injuries' && g.state !== 'ok' && gio.context?.injuriesCount != null) fails.push(`provenance.groups.injuries is ${g.state} but context.injuriesCount is ${JSON.stringify(gio.context.injuriesCount)}, not null`)
     const upstream = SOURCE_STATE[g.source]
-    if (g.state === 'ok' && upstream && upstream(src) !== 'ok') fails.push(`provenance.groups.${name} is sourced from ${g.source} and provenance.sources says that source is ${JSON.stringify(upstream(src))}`)
+    if (carries && upstream && upstream(src) !== 'ok') fails.push(`provenance.groups.${name} is sourced from ${g.source} and provenance.sources says that source is ${JSON.stringify(upstream(src))}`)
     if (g.state === 'ok' && g.source === 'archive' && src.context === 'unavailable') fails.push(`provenance.groups.${name} is sourced from the archive and provenance.sources.context is unavailable`)
   }
 }
@@ -394,11 +398,16 @@ function selfTest() {
     ['a status group ok with no status', g => { g.status = null }, 'provenance.groups.status is ok and there is no status value'],
     ['a situation beside a group that is not ok', g => { g.situation = { lastPlay: 'A play' } }, 'provenance.groups.situation is not_applicable and there is a situation value'],
     ['goals beside a group that is not ok', g => { goals(g, 1, 'unavailable', null) }, 'provenance.groups.scoring is unavailable and there is a scoring value'],
-    ['a scoring group ok with no goal and no card', g => goals(g, 0, 'ok'), 'there is no goal and no red card: that is empty'],
-    ['a scoring group empty with a goal', g => goals(g, 1, 'empty'), 'provenance.groups.scoring is empty and there is a goal or a red card'],
+    ['a scoring group ok with no goal and no card', g => goals(g, 0, 'ok'), 'there is no goal and no card: that is empty'],
+    ['a scoring group empty with a goal', g => goals(g, 1, 'empty'), 'provenance.groups.scoring is empty and there is a goal or a card'],
     ['a scoring group empty with nothing beside it', g => { g.provenance.groups.scoring = { state: 'empty', source: 'espn_scoreboard' } }, 'provenance.groups.scoring is empty and there is no scoring value'],
     ['a scoring group empty that names no source', g => goals(g, 0, 'empty', null), 'provenance.groups.scoring is empty and names no source'],
     ['empty said by a group that is not scoring', g => { g.provenance.groups.status.state = 'empty' }, 'a word only the scoring group can say'],
+    ['goals from the scoreboard beside a scoreboard that was not read', g => { noBoard(g, 'unavailable'); goals(g, 1) }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
+    ['a shootout total beside a scoreboard that was not read and no BSD scoring', g => { noBoard(g, 'unavailable'); g.competitors.home.shootoutScore = 5 }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
+    ['goals said to be BSD\'s while sources.bsd says it did not answer', g => { goals(g, 1, 'ok', 'bsd'); g.provenance.sources.bsd = 'unavailable' }, 'provenance.groups.scoring is sourced from bsd and provenance.sources says'],
+    ['an empty scoring group said to be BSD\'s while sources.bsd says it did not answer', g => { goals(g, 0, 'empty', 'bsd'); g.provenance.sources.bsd = 'unavailable' }, 'provenance.groups.scoring is sourced from bsd and provenance.sources says'],
+    ['a yellow card read as empty', g => { goals(g, 0); g.scoring.yellowCards = [{ player: 'P' }] }, 'provenance.groups.scoring is empty and there is a goal or a card'],
     ['a scoreboard group not ok with only a status beside it', g => { noBoard(g, 'unavailable'); g.status = { detail: 'Final', clock: null, period: null } }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
     ['a scoreboard group not ok with only side leaders beside it', g => { noBoard(g, 'unavailable'); g.competitors.home.teamLeaders = [{ category: 'Goals', player: 'P', displayValue: '4', window: 'season' }] }, 'provenance.groups.scoreboard is unavailable and there is a scoreboard value'],
     ['a probable beside a probables group that is not ok', g => { g.competitors.home.probable = { player: 'P', wins: '1', losses: '0', era: '2.00' } }, 'provenance.groups.probables is unavailable and there is a probables value'],
@@ -481,6 +490,11 @@ function selfTest() {
     ['the scoreboard was asked and not read: its three groups unavailable and every field null', g => noBoard(g, 'unavailable'), undefined],
     ['a match with no goal yet: the scoring group empty, two empty lists beside it', g => goals(g, 0), undefined],
     ['a match with a goal', g => goals(g, 1), undefined],
+    ['a match with a yellow card and nothing else: the group ok', g => { goals(g, 0, 'ok'); g.scoring.yellowCards = [{ player: 'P' }] }, undefined],
+    ['the scoreboard not read, the goals and the shootout from BSD', g => {
+      noBoard(g, 'unavailable'); goals(g, 1, 'ok', 'bsd'); g.competitors.away.shootoutScore = 4; g.competitors.home.shootoutScore = 5
+      g.identity.bsd = 'archive_stored'; g.identity.providerIds.bsd = '642951'; g.provenance.sources.bsd = 'ok'
+    }, undefined],
     ['a game in play with a situation', g => { g.situation = { lastPlay: 'A play' }; g.provenance.groups.situation = { state: 'ok', source: 'espn_scoreboard' } }, undefined],
     ['a ranked side and a named probable with no figures', g => { g.competitors.away.rank = 1; starter(g, { player: 'P', wins: null, losses: null, era: null }) }, undefined],
     ['no ESPN id found: identity none, the identity group unavailable with its reason, NHL documents carrying the venue and streams', g => {

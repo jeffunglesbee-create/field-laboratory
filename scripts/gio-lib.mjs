@@ -160,6 +160,7 @@ function extractLeaders(summaryResp, leaderWindow = null) {
       if (!top) continue;
       out.push({
         category: cat.name || cat.displayName || 'stat',
+        label: cat.shortDisplayName || cat.displayName || null,
         player: top.athlete?.displayName || top.athlete?.shortName || null,
         teamAbbr,
         displayValue: top.displayValue ?? null,
@@ -237,6 +238,7 @@ function boardSide(team, state = null) {
     records,
     probable: p ? { player: p.player, wins: orNull(p.wins), losses: orNull(p.losses), era: orNull(p.era) } : null,
     teamLeaders,
+    shootoutScore: team?.shootoutScore ?? null,
   };
 }
 
@@ -260,6 +262,8 @@ export function assembleGio({
   // bsdLineups: the BSD adapter's answer about who is unavailable (relay src/gio-bsd.js extractBsdUnavailable / fetchBsdLineups), null when it was not asked. This repository cannot reach BSD, so
   // like bsdVenue it is taken as given, in the shape the relay's adapter returns.
   bsdLineups = null,
+  // bsdIncidents: the BSD adapter's goals, cards and shootout (relay src/gio-bsd.js fetchBsdIncidents), null when it was not asked. Taken as given, like the two above.
+  bsdIncidents = null,
   // sportFamily: the relay's `sportFamilyOf(the league's V2_LEAGUES entry)`. Only INDOOR_SURFACE_FAMILIES (from the surface) and INDOOR_ROOF_FAMILIES (from `roof`) get an `indoor`; a caller that
   // passes nothing gets null for it.
   sportFamily = null,
@@ -337,13 +341,20 @@ export function assembleGio({
   const awayFacts = boardSide(facts?.away, facts?.state);
   const homeFacts = boardSide(facts?.home, facts?.state);
   const live = boardLive(facts, sportFamily);
+  // Goals and cards: ESPN's scoreboard, and BSD's incidents where ESPN supplied none, for a match under way or over. A shootout's score follows the same order.
+  const bsdScored = !live.scoring && g.state !== 'pre' && bsdIncidents?.scoring ? bsdIncidents : null;
+  const scoring = live.scoring ?? bsdScored?.scoring ?? null;
+  const shootoutOf = (read, side) => read.shootoutScore ?? bsdScored?.shootout?.[side] ?? null;
   const teamRead = [awayFacts, homeFacts].some(x => x.shortName !== null || x.rank !== null || x.records !== null);
   const probablesRead = Boolean(awayFacts.probable || homeFacts.probable);
   const boardGroup = has => ({ state: has ? 'ok' : (board?.asked ? 'unavailable' : 'not_attempted'), source: has ? 'espn_scoreboard' : null });
   // Two further states, for groups only: `not_applicable` (the game's state means none can exist) and `empty` (the source was asked and answered "none": a 0-0 match).
   const nothingYet = { state: 'not_applicable', source: null };
-  const scoringGroup = facts?.state === 'pre' ? nothingYet
-    : live.scoring && !live.scoring.goals.length && !live.scoring.redCards.length ? { state: 'empty', source: 'espn_scoreboard' }
+  const noEvents = x => !x.goals.length && !x.redCards.length && !x.yellowCards.length;
+  const scoringGroup = bsdScored ? { state: noEvents(bsdScored.scoring) ? 'empty' : 'ok', source: 'bsd' }
+    : facts?.state === 'pre' ? nothingYet
+    : live.scoring && noEvents(live.scoring) ? { state: 'empty', source: 'espn_scoreboard' }
+    : live.scoring === null && bsdIncidents ? { state: 'unavailable', source: null }
     : boardGroup(live.scoring !== null);
   const groups = {
     identity: ['slate', 'archive_twin'].includes(ident.espn)
@@ -411,6 +422,7 @@ export function assembleGio({
         linescores: linescoresAway,
         statistics: teamStats.sides.away,
         ...awayFacts,
+        shootoutScore: shootoutOf(awayFacts, 'away'),
       },
       home: {
         name: g.home?.name || ctxGame?.home || null,
@@ -419,12 +431,13 @@ export function assembleGio({
         linescores: linescoresHome,
         statistics: teamStats.sides.home,
         ...homeFacts,
+        shootoutScore: shootoutOf(homeFacts, 'home'),
       },
     },
     // The live facts of ESPN's scoreboard, each null when the scoreboard was not read or carried none (`provenance.groups` says which).
     status: live.status,
     situation: live.situation,
-    scoring: live.scoring,
+    scoring,
     // `scoreboard.*` sits beside the other feeds' values (`market`, `context.seasonSeriesSummary`, `venue.indoor`, `broadcast.streams`), which it does not replace: two feeds, both named.
     scoreboard: live.scoreboard,
     market: pc ? {
@@ -459,7 +472,7 @@ export function assembleGio({
         // Present only for a game whose roof flag was asked of ESPN's scoreboard (hockey with an ESPN id): ok when the scoreboard named the event and its venue carried the flag, unavailable otherwise.
         ...(roof?.asked ? { scoreboard: roof.ok && typeof roof.indoor === 'boolean' ? 'ok' : 'unavailable' } : {}),
         // Present only for a game BSD was asked about: ok when any BSD document supplied a value that was used.
-        ...(bsdVenue || bsdLineups ? { bsd: bsdVenue?.venue || bsdUnavail ? 'ok' : 'unavailable' } : {}),
+        ...(bsdVenue || bsdLineups || bsdIncidents ? { bsd: bsdVenue?.venue || bsdUnavail || bsdScored ? 'ok' : 'unavailable' } : {}),
       },
       groups,
     },
@@ -733,8 +746,37 @@ async function runSelfTest() {
     assert.equal(computeImpliedWinProb(null), null);
   });
 
+  scenario('goals, cards and a shootout: BSD stands in only when the scoreboard gave none, for a match under way or over', () => {
+    const goal = { player: 'G', clock: "12'", penalty: false, ownGoal: false, teamAbbr: 'HOM' };
+    const none = { goals: [], redCards: [], yellowCards: [] };
+    const bsd = (scoring, shootout = null) => ({ asked: true, scoring, shootout });
+    const ask = (over, state = 'final') => assembleGio({ slateGame: { id: 'g', state }, board: { asked: true, facts: null }, ...over });
+    const got = ask({ bsdIncidents: bsd({ ...none, goals: [goal] }, { away: 4, home: 5 }) });
+    assert.deepEqual(got.scoring, { ...none, goals: [goal] });
+    assert.deepEqual(got.provenance.groups.scoring, { state: 'ok', source: 'bsd' });
+    assert.deepEqual([got.competitors.away.shootoutScore, got.competitors.home.shootoutScore], [4, 5]);
+    assert.equal(got.provenance.sources.bsd, 'ok');
+    assert.deepEqual(ask({ bsdIncidents: bsd(none) }).provenance.groups.scoring, { state: 'empty', source: 'bsd' });
+    assert.deepEqual(ask({ bsdIncidents: bsd({ ...none, yellowCards: [goal] }) }).provenance.groups.scoring, { state: 'ok', source: 'bsd' });
+    // BSD gave nothing readable: the group says so and the source did not answer, whether or not the scoreboard was asked
+    const blank = ask({ bsdIncidents: bsd(null) });
+    assert.deepEqual([blank.scoring, blank.provenance.groups.scoring, blank.provenance.sources.bsd], [null, { state: 'unavailable', source: null }, 'unavailable']);
+    assert.deepEqual(ask({ bsdIncidents: bsd(null), board: null }).provenance.groups.scoring, { state: 'unavailable', source: null });
+    // a match not started takes nothing
+    const early = ask({ bsdIncidents: bsd({ ...none, goals: [goal] }, { away: 1, home: 0 }) }, 'pre');
+    assert.deepEqual([early.scoring, early.competitors.away.shootoutScore], [null, null]);
+    // the scoreboard's own goals and shootout are served, not BSD's
+    const side = n => ({ shootoutScore: n });
+    const facts = { state: 'post', status: 'FT', clock: null, period: 2, situation: null, scoring: { ...none, goals: [goal] }, series: null, odds: null, venue: { indoor: null }, broadcast: null, away: side(3), home: side(2) };
+    const own = assembleGio({ slateGame: { id: 'g', state: 'final' }, sportFamily: 'soccer', board: { asked: true, facts }, bsdIncidents: bsd({ ...none, goals: [goal, goal] }, { away: 9, home: 9 }) });
+    assert.equal(own.scoring.goals.length, 1);
+    assert.deepEqual(own.provenance.groups.scoring, { state: 'ok', source: 'espn_scoreboard' });
+    assert.deepEqual([own.competitors.away.shootoutScore, own.competitors.home.shootoutScore], [3, 2]);
+  });
   scenario('leaders: every category is kept, an empty category is skipped, each carries its team', () => {
-    const cat = (n) => ({ name: `c${n}`, leaders: [{ athlete: { displayName: `P${n}` }, displayValue: String(n) }] });
+    // c2 has both of ESPN's display names, c3 only the long one, the rest neither: the label is the short one, then the long one, then none
+    const words = { 2: { shortDisplayName: 'Two', displayName: 'Category Two' }, 3: { displayName: 'Category Three' } };
+    const cat = (n) => ({ name: `c${n}`, ...words[n], leaders: [{ athlete: { displayName: `P${n}` }, displayValue: String(n) }] });
     const gio = assembleGio({
       slateGame: { id: 'g' },
       summaryResp: {
@@ -745,7 +787,8 @@ async function runSelfTest() {
       },
     });
     assert.equal(gio.leaders.length, 8);
-    assert.deepEqual(gio.leaders[0], { category: 'c1', player: 'P1', teamAbbr: 'BOS', displayValue: '1', window: null });
+    assert.deepEqual(gio.leaders[0], { category: 'c1', label: null, player: 'P1', teamAbbr: 'BOS', displayValue: '1', window: null });
+    assert.deepEqual([gio.leaders[1].label, gio.leaders[2].label], ['Two', 'Category Three']);
     assert.equal(gio.leaders[7].teamAbbr, 'BKN');
   });
 

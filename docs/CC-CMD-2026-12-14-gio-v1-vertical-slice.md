@@ -138,3 +138,12 @@ node field-laboratory/scripts/check-gio-parity.mjs --relay-src field-relay-nba
 ## 9. Follow-up 2026-12-22: field contract and order (FILED 2026-12-22; proposal; step 1 of the contract pushed and live 2026-12-23)
 
 The owner forwarded two replies, both saying `/v2/gio` should serve the facts the line holds; that answers open question 1 of section 8. The field contract, the measured differences between the line and the live GIO, the revised order (the line moves first, then GIO serves the same facts) and the test evidence are in `docs/GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md`. Two decisions are open there (A: facts two feeds disagree on; B: the six-leader cap). Nothing is pushed until the owner has read it.
+
+## 10. Follow-up 2026-12-25: four leftovers (owner: "1-4 please"; 2 and 3 built locally, 1 waiting on a probe, 4 half answered)
+
+1. Fetch time on the provenance groups (`GIO-GAMELINE-FIELD-CONTRACT-2026-12-22.md` section 3c): needs the probe of whether a cached read reports its real fetch time.
+2. The app page's "Stat Leaders" read from the relay, with `leaders[].label`: built.
+3. Yellow cards, shootout totals, and BSD goals and cards when ESPN's scoreboard gives none: built.
+4. The brief writer's new wording (no production prompt with a goal line since the change) and whether the extra scoreboard read is cached (not measured).
+
+Record: `outbox/cc-session-2026-12-25-gio-leftovers-lab.md`. Each push needs the owner's yes.

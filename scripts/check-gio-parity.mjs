@@ -68,7 +68,7 @@ export function labInputOf(inp, assembledAt = AT) {
     slateOk, contextOk: inp.contextOk ?? true, summaryOk: inp.summaryOk ?? summaryResp !== null, assembledAt,
     nativeNhl: inp.nativeNhl ?? null, identity: inp.identity ?? null,
     summaryAttempted: inp.summaryAttempted ?? summaryResp !== null, briefAttempted: inp.briefAttempted ?? (inp.contextRow ?? null) !== null,
-    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, sportFamily: inp.sportFamily ?? null, roof: inp.roof ?? null, board: inp.board ?? null,
+    bsdVenue: inp.bsdVenue ?? null, bsdLineups: inp.bsdLineups ?? null, bsdIncidents: inp.bsdIncidents ?? null, sportFamily: inp.sportFamily ?? null, roof: inp.roof ?? null, board: inp.board ?? null,
   }
 }
 
@@ -189,13 +189,13 @@ export async function loadRelay(dir) {
   const [v1, ident, nhl, bsd] = await Promise.all([imp('gio-v1.js'), imp('gio-identity.js'), imp('gio-nhl.js'), imp('gio-bsd.js')])
   const fx = n => JSON.parse(readFileSync(join(root, 'outbox', n), 'utf8'))
   return {
-    root, assemble: v1.assembleGioV1, boardOfRead: v1.boardOfRead, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES: v1.INDOOR_ROOF_FAMILIES,
+    root, assemble: v1.assembleGioV1, boardOfRead: v1.boardOfRead, route: v1.handleV2GioRoute, leagues: leaguesOf(readFileSync(join(src, 'index.js'), 'utf8')), fold: ident.fold, resolveNhlTwins: ident.resolveNhlTwins, extractNhlNative: nhl.extractNhlNative, extractBsdScoring: bsd.extractBsdScoring, extractBsdVenue: bsd.extractBsdVenue, extractBsdUnavailable: bsd.extractBsdUnavailable, sportFamilyOf: v1.sportFamilyOf, INDOOR_SURFACE_FAMILIES: v1.INDOOR_SURFACE_FAMILIES, INDOOR_ROOF_FAMILIES: v1.INDOOR_ROOF_FAMILIES,
     fixtures: {
       nhlNative: fx('fixture-nhl-gio-native-20261215T181654Z.json'), espnNhl: fx('fixture-espn-nhl-summary-20261215T181945Z.json'), archiveNhl: fx('fixture-archive-nhl-rows-2026-12-14-15.json'),
       gameLine: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'game-line-variants-golden.json'), 'utf8')).cases,
       leadersUncapped: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'gio-leaders-uncapped.json'), 'utf8')).cases,
       teamStatistics: JSON.parse(readFileSync(join(root, 'scripts', 'fixtures', 'gio-team-statistics.json'), 'utf8')).cases,
-      bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
+      bsd: fx('fixture-bsd-gio-20261215T221456Z.json'), bsdLineups: fx('fixture-bsd-lineups-captures-2026-10-11.json'), bsdIncidents: fx('fixture-bsd-incidents-captures-2026-12-25.json'), shootout: fx('fixture-espn-shootout-2026-12-25.json'), archiveSoccer: fx('fixture-archive-soccer-rows-2026-12-13-15.json'),
     },
   }
 }
@@ -409,6 +409,22 @@ export function buildCases(relay) {
   add('nba', 'a not-started game of the slate alone: no period scores can exist', { slateGame: { id: 'espn:1', espnEventId: '1', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a not-started game as the relay\'s slate serves it: period scores are empty lists (read live 2026-12-16, an NBA and a CBB pre game)', { slateGame: { id: 'espn:2', espnEventId: '2', sport: 'nba', state: 'pre', away: { name: 'A' }, home: { name: 'B' }, linescores: { away: [], home: [] } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true })
   add('nba', 'a game of the slate with no ESPN id and no archive: nothing asked', { slateGame: { id: 'g9', sport: 'nba', state: 'final', away: { name: 'A' }, home: { name: 'B' } }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: false, briefAttempted: false })
+  // GOALS, CARDS AND THE SHOOTOUT (2026-12-25): BSD's real incidents, read by the relay's OWN reader, handed to both assemblers beside the scoreboard being absent, refused,
+  // silent about scoring, or answering; and a shootout ESPN's event carries (REAL event).
+  {
+    const bodies = F.bsdIncidents.bodies
+    const inc = (kind, over = {}) => relay.extractBsdScoring({ body: { ...bodies[String(F.bsdIncidents.picked[kind])], ...over }, bsdEventId: F.bsdIncidents.picked[kind], awayAbbr: 'AWY', homeAbbr: 'HOM' })
+    const none = relay.extractBsdScoring({ body: null, bsdEventId: '1' })
+    const bare = { id: 'espn:1', espnEventId: '1', sport: 'epl', away: { name: 'Away', abbr: 'AWY' }, home: { name: 'Home', abbr: 'HOM' } }
+    const soc = (name, slate, over) => add('board', name, { slateGame: { ...bare, state: 'final', ...slate }, contextRow: null, briefRow: null, summaryResp: null, summaryOk: false, identity: null, summaryAttempted: true, briefAttempted: true, ...over })
+    for (const kind of Object.keys(F.bsdIncidents.picked)) soc(`BSD's incidents, ${kind}, the scoreboard not read`, {}, { bsdIncidents: inc(kind) })
+    soc('BSD was asked for incidents and gave none', {}, { bsdIncidents: none })
+    soc('BSD gave a match with nothing in it', {}, { bsdIncidents: inc('penalty', { incidents: [] }) })
+    soc('BSD incidents handed to a match the slate has not started', { state: 'pre' }, { bsdIncidents: inc('penalty') })
+    const pens = relay.boardOfRead({ asked: true, ok: true, event: F.shootout.event, reason: null })
+    soc("ESPN's scoreboard on a match decided on penalties (REAL event)", { id: `espn:${F.shootout.event.id}`, espnEventId: String(F.shootout.event.id) }, { board: pens })
+    soc("ESPN's scoreboard answering wins over BSD's incidents", { id: `espn:${F.shootout.event.id}`, espnEventId: String(F.shootout.event.id) }, { board: pens, bsdIncidents: inc('ownGoal') })
+  }
   // THE SCOREBOARD FACTS (step 2a, 2026-12-23): the relay's saved real events, read by the relay's OWN reader (`boardOfRead`, which calls its scoreboardFacts) and handed to both
   // assemblers as `board`; then variants built from a real event for what the saved ones do not carry.
   const boardCase = (name, id, board) => add('board', name, {
