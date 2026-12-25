@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-24T17:23:25.290Z",
+ "capturedAt": "2026-12-25T16:03:37.358Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -159,7 +159,6 @@
      "services": [
       "CBS Sports Network",
       "Paramount+",
-      "Fubo",
       "DirecTV Stream",
       "Hulu + Live TV"
      ]
@@ -220,7 +219,6 @@
      "services": [
       "CBS Sports Network",
       "Paramount+",
-      "Fubo",
       "DirecTV Stream",
       "Hulu + Live TV"
      ]
@@ -288,7 +286,10 @@
      "home": "Birmingham City",
      "away": "Cardiff City",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -310,7 +311,10 @@
      "home": "Millwall",
      "away": "Wolverhampton Wanderers",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -340,10 +344,13 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Middlesbrough",
-     "away": "Preston North End",
+     "home": "Bristol City",
+     "away": "West Ham United",
      "services": [
-      "Paramount+"
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
      ]
     },
     {
@@ -351,8 +358,8 @@
      "day": 1,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Bristol City",
-     "away": "West Ham United",
+     "home": "Middlesbrough",
+     "away": "Preston North End",
      "services": [
       "Paramount+"
      ]
@@ -395,6 +402,17 @@
      "day": 16,
      "year": 2026,
      "timeEt": "07:30 AM",
+     "home": "Queens Park Rangers",
+     "away": "Birmingham City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "07:30 AM",
      "home": "Wolverhampton Wanderers",
      "away": "Burnley",
      "services": [
@@ -405,9 +423,9 @@
      "month": "January",
      "day": 16,
      "year": 2026,
-     "timeEt": "07:30 AM",
-     "home": "Queens Park Rangers",
-     "away": "Birmingham City",
+     "timeEt": "10:00 AM",
+     "home": "Bolton Wanderers",
+     "away": "Southampton",
      "services": [
       "Paramount+"
      ]
@@ -439,30 +457,19 @@
      "day": 16,
      "year": 2026,
      "timeEt": "10:00 AM",
-     "home": "Sheffield United",
-     "away": "Bristol City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Bolton Wanderers",
-     "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
      "home": "Lincoln City",
      "away": "Millwall",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Sheffield United",
+     "away": "Bristol City",
      "services": [
       "Paramount+"
      ]
@@ -511,9 +518,40 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
+      "Cristiano Ronaldo’s absence already felt in Portugal as new call-ups regret not sharing the pitch with him",
+      "Cristiano Ronaldo vs Lionel Messi’s titles in 2026: Who finishes the year with more trophies?",
+      "Lionel Messi’s 50-goal season still stands apart as Raphinha targets iconic record before admitting one major difference",
+      "Cristiano Ronaldo drops nine places as Lionel Messi remains among The Guardian’s top 10 and Christian Pulisic extends unwanted streak",
+      "Cristiano Ronaldo’s perfect penalty run in finals continues at Al Nassr: How does Lionel Messi compare?",
+      "Lionel Messi’s Inter Miami get MLS date change for Chicago Fire game due to Concacaf Champions Cup schedule",
+      "Cristiano Ronaldo’s international retirement left stain on his career as ex-Portugal coach names Lionel Messi in surprising comparison",
+      "Cristiano Ronaldo denied Ivan Toney in the Super Cup final, but the Al Ahli striker has a new honor to celebrate",
       "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
       "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
-      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "How to watch Ajax vs Galatasaray in the USA: Live Stream and TV for 2025/2026 UEFA Champions League",
+      "Ajax will host Galatasaray in Matchday 4 of the 2025/2026 UEFA Champions League group stage. Check out the kickoff times and where to watch the clash on TV or via live stream in the United States.",
+      "How to watch Inter vs Bayern in the USA: Live Stream and TV for 2024/2025 UEFA Champions League",
+      "Inter take on Bayern in the second leg of the 2024/2025 UEFA Champions League quarterfinal. Check here for kickoff times and details on how to watch the match live on TV or stream it online in the USA.",
+      "Inside CBS Sports’ Champions League evolution with Pete Radovich",
+      "From the frustration of dealing with both FOX and Turner's disappointing coverage of the UEFA Champions League in the past, watching CBS Sports continues to be a breath of fresh air. Not only for soccer diehards like myself but for a new generation of futbolistas who devour the broadcasts of UCL Today and The Golazo […]",
+      "Milan and USMNT star Christian Pulisic documentary: Trailer, what we know, who will appear, what to expect, release date",
+      "Paramount+ has announced an exciting new addition to its soccer documentary collection with \"PULISIC\", a multi-part series chronicling the life and career of Christian Pulisic, one of the most prominent figures in American soccer.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -596,10 +634,36 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo’s absence already felt in Portugal as new call-ups regret not sharing the pitch with him",
+      "Cristiano Ronaldo vs Lionel Messi’s titles in 2026: Who finishes the year with more trophies?",
+      "Lionel Messi’s 50-goal season still stands apart as Raphinha targets iconic record before admitting one major difference",
+      "Cristiano Ronaldo drops nine places as Lionel Messi remains among The Guardian’s top 10 and Christian Pulisic extends unwanted streak",
+      "Cristiano Ronaldo’s perfect penalty run in finals continues at Al Nassr: How does Lionel Messi compare?",
+      "Lionel Messi’s Inter Miami get MLS date change for Chicago Fire game due to Concacaf Champions Cup schedule",
+      "Cristiano Ronaldo’s international retirement left stain on his career as ex-Portugal coach names Lionel Messi in surprising comparison",
       "Cristiano Ronaldo denied Ivan Toney in the Super Cup final, but the Al Ahli striker has a new honor to celebrate",
       "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
       "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
-      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "The Brazilian captain has emerged as one of Europe's deadliest forwards, putting himself in contention to challenge a historic achievement while remaining fully aware of the gap between his accomplishments and those of his predecessor.",
+      "Lionel Messi still commands a throne among the world's top ten. Yet, elsewhere on the list, the landscape is unforgiving: Cristiano Ronaldo has endured a steep fall from the summit, while Christian Pulisic is left standing outside the gates once more, dealt another bitter snub.",
+      "Cristiano Ronaldo has scored all four penalties he has taken in regular play in finals, a record that invites a comparison with Lionel Messi’s numbers from the spot.",
+      "Inter Miami see their visit to Chicago Fire moved to March 21 because of the Concacaf Champions Cup, in a match that will bring Lionel Messi face to face with a former teammate.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -686,10 +750,36 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Not only Cristiano Ronaldo: Ange Postecoglou reportedly plans major Al Nassr rotation for ACL Elite clash",
+      "Cristiano Ronaldo’s absence already felt in Portugal as new call-ups regret not sharing the pitch with him",
+      "Cristiano Ronaldo vs Lionel Messi’s titles in 2026: Who finishes the year with more trophies?",
+      "Lionel Messi’s 50-goal season still stands apart as Raphinha targets iconic record before admitting one major difference",
+      "Cristiano Ronaldo drops nine places as Lionel Messi remains among The Guardian’s top 10 and Christian Pulisic extends unwanted streak",
+      "Cristiano Ronaldo’s perfect penalty run in finals continues at Al Nassr: How does Lionel Messi compare?",
+      "Lionel Messi’s Inter Miami get MLS date change for Chicago Fire game due to Concacaf Champions Cup schedule",
+      "Cristiano Ronaldo’s international retirement left stain on his career as ex-Portugal coach names Lionel Messi in surprising comparison",
       "Cristiano Ronaldo denied Ivan Toney in the Super Cup final, but the Al Ahli striker has a new honor to celebrate",
       "Cristiano Ronaldo conquers Saudi Arabia as one major trophy remains on his Al-Nassr wishlist",
-      "Cristiano Ronaldo’s 1,000-goal chase could pause as Ange Postecoglou reportedly makes decision for Al Wasl match",
-      "Cristiano Ronaldo shows class with heartwarming gesture towards Ivan Toney and Merih Demiral after sweet revenge on Al-Ahli duo"
+      "STREAMING OFFERS",
+      "Includes: 80+ Sports Channels Available",
+      "Includes: La Liga",
+      "Includes: Champions League & Serie A",
+      "Includes: Premier League",
+      "Includes: every MLS game and Leagues Cup",
+      "EDITORS’ PICKS",
+      "The Brazilian captain has emerged as one of Europe's deadliest forwards, putting himself in contention to challenge a historic achievement while remaining fully aware of the gap between his accomplishments and those of his predecessor.",
+      "Lionel Messi still commands a throne among the world's top ten. Yet, elsewhere on the list, the landscape is unforgiving: Cristiano Ronaldo has endured a steep fall from the summit, while Christian Pulisic is left standing outside the gates once more, dealt another bitter snub.",
+      "Cristiano Ronaldo has scored all four penalties he has taken in regular play in finals, a record that invites a comparison with Lionel Messi’s numbers from the spot.",
+      "Inter Miami see their visit to Chicago Fire moved to March 21 because of the Concacaf Champions Cup, in a match that will bring Lionel Messi face to face with a former teammate.",
+      "About World Soccer Talk",
+      "Meet the Team",
+      "Privacy",
+      "Terms & Conditions",
+      "Editorial Policy",
+      "Ad Choices",
+      "Contact Us",
+      "World Soccer Talk © 2025. Made in Florida.",
+      "World Soccer Talk, like Futbol Sites, is a company owned by Better Collective. All rights reserved. World Soccer Talk is reader-supported and may earn a commission through our partner links."
      ]
     }
    ]
@@ -865,228 +955,96 @@
      "away": "West Ham United",
      "time": "3:15 pm",
      "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Millwall",
+     "away": "Wolverhampton",
+     "time": "7:30 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "West Bromwich Albion",
+     "away": "Stoke City",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Middlesbrough",
+     "away": "Preston North End",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Southampton",
+     "away": "Cardiff City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Swansea City",
+     "away": "Charlton Athletic",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Watford",
+     "away": "Queens Park",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Derby County",
+     "away": "Blackburn Rovers",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "time": "10:00 am",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Norwich City",
+     "away": "Lincoln City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Burnley",
+     "away": "Sheffield United",
+     "time": "12:30 pm",
+     "tv": "Paramount+"
     }
    ]
   },
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-24T15:00:00Z",
-     "stop": "2026-12-24T16:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T16:00:00Z",
-     "stop": "2026-12-24T17:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T17:00:00Z",
-     "stop": "2026-12-24T18:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T18:00:00Z",
-     "stop": "2026-12-24T19:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T19:00:00Z",
-     "stop": "2026-12-24T20:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T20:00:00Z",
-     "stop": "2026-12-24T21:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T21:00:00Z",
-     "stop": "2026-12-24T22:00:00Z",
-     "title": "UEFA Champions League - Matchday 1 Goals",
-     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T22:00:00Z",
-     "stop": "2026-12-24T23:00:00Z",
-     "title": "UEFA Champions League - Matchday 2 Goals",
-     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-24T23:00:00Z",
-     "stop": "2026-12-25T00:00:00Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T00:00:00Z",
-     "stop": "2026-12-25T01:00:00Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T01:00:00Z",
-     "stop": "2026-12-25T02:00:00Z",
-     "title": "UEFA Champions League - Matchday 5 Goals",
-     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T02:00:00Z",
-     "stop": "2026-12-25T03:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T03:00:00Z",
-     "stop": "2026-12-25T04:00:00Z",
-     "title": "UEFA Champions League - Matchday 1 Goals",
-     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T04:00:00Z",
-     "stop": "2026-12-25T05:00:00Z",
-     "title": "UEFA Champions League - Matchday 2 Goals",
-     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T05:00:00Z",
-     "stop": "2026-12-25T06:00:00Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T06:00:00Z",
-     "stop": "2026-12-25T07:00:00Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T07:00:00Z",
-     "stop": "2026-12-25T08:00:00Z",
-     "title": "UEFA Champions League - Matchday 5 Goals",
-     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T08:00:00Z",
-     "stop": "2026-12-25T09:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T09:00:00Z",
-     "stop": "2026-12-25T10:00:00Z",
-     "title": "UEFA Champions League - Matchday 1 Goals",
-     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T10:00:00Z",
-     "stop": "2026-12-25T11:00:00Z",
-     "title": "UEFA Champions League - Matchday 2 Goals",
-     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T11:00:00Z",
-     "stop": "2026-12-25T12:00:00Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T12:00:00Z",
-     "stop": "2026-12-25T13:00:00Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T13:00:00Z",
-     "stop": "2026-12-25T14:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-25T14:00:00Z",
-     "stop": "2026-12-25T15:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-25T15:00:00Z",
      "stop": "2026-12-25T16:00:00Z",
@@ -1626,6 +1584,231 @@
      "competition": "Sky Bet Championship",
      "home": "Stoke City",
      "away": "Wrexham"
+    },
+    {
+     "start": "2026-12-27T15:00:00Z",
+     "stop": "2026-12-27T15:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T15:15:00Z",
+     "stop": "2026-12-27T15:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T15:30:00Z",
+     "stop": "2026-12-27T15:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T15:45:00Z",
+     "stop": "2026-12-27T16:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T16:00:00Z",
+     "stop": "2026-12-27T17:00:00Z",
+     "title": "UEFA Champions League - Matchday 1 Goals",
+     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T17:00:00Z",
+     "stop": "2026-12-27T18:00:00Z",
+     "title": "UEFA Champions League - Matchday 2 Goals",
+     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T18:00:00Z",
+     "stop": "2026-12-27T19:00:00Z",
+     "title": "UEFA Champions League - Matchday 3 Goals",
+     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T19:00:00Z",
+     "stop": "2026-12-27T20:00:00Z",
+     "title": "UEFA Champions League - Matchday 4 Goals",
+     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T20:00:00Z",
+     "stop": "2026-12-27T21:00:00Z",
+     "title": "UEFA Champions League - Matchday 5 Goals",
+     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T21:00:00Z",
+     "stop": "2026-12-27T22:00:00Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T22:00:00Z",
+     "stop": "2026-12-27T23:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T23:00:00Z",
+     "stop": "2026-12-28T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T00:00:00Z",
+     "stop": "2026-12-28T00:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T00:30:00Z",
+     "stop": "2026-12-28T03:00:00Z",
+     "title": "MASL Soccer: Empire Strykers at San Diego Sockers",
+     "desc": "From Frontwave Arena in Oceanside, Calif.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T03:00:00Z",
+     "stop": "2026-12-28T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T04:00:00Z",
+     "stop": "2026-12-28T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T05:00:00Z",
+     "stop": "2026-12-28T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T06:00:00Z",
+     "stop": "2026-12-28T07:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T07:00:00Z",
+     "stop": "2026-12-28T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T08:00:00Z",
+     "stop": "2026-12-28T09:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T09:00:00Z",
+     "stop": "2026-12-28T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T10:00:00Z",
+     "stop": "2026-12-28T11:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T11:00:00Z",
+     "stop": "2026-12-28T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T12:00:00Z",
+     "stop": "2026-12-28T13:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-28T13:00:00Z",
+     "stop": "2026-12-28T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1633,8 +1816,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-24T17:00:00.000Z",
-     "stop": "2026-12-24T18:00:00.000Z",
+     "start": "2026-12-25T16:00:00.000Z",
+     "stop": "2026-12-25T17:00:00.000Z",
      "title": "Best of Morning Footy 2026",
      "episode": "Best of Morning Footy 2026",
      "desc": "The best moments of Morning Footy in 2026.",
@@ -1643,8 +1826,8 @@
      "away": null
     },
     {
-     "start": "2026-12-24T18:00:00.000Z",
-     "stop": "2026-12-24T19:00:00.000Z",
+     "start": "2026-12-25T17:00:00.000Z",
+     "stop": "2026-12-25T18:00:00.000Z",
      "title": "You Don't Know Where I'm From, Dawg",
      "episode": "You Don't Know Where I'm From, Dawg",
      "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
@@ -1653,8 +1836,8 @@
      "away": null
     },
     {
-     "start": "2026-12-24T19:00:00.000Z",
-     "stop": "2026-12-24T20:00:00.000Z",
+     "start": "2026-12-25T18:00:00.000Z",
+     "stop": "2026-12-25T19:00:00.000Z",
      "title": "Best of Morning Footy 2026",
      "episode": "Best of Morning Footy 2026",
      "desc": "The best moments of Morning Footy in 2026.",
@@ -1663,8 +1846,8 @@
      "away": null
     },
     {
-     "start": "2026-12-24T20:00:00.000Z",
-     "stop": "2026-12-24T21:00:00.000Z",
+     "start": "2026-12-25T19:00:00.000Z",
+     "stop": "2026-12-25T20:00:00.000Z",
      "title": "You Don't Know Where I'm From, Dawg",
      "episode": "You Don't Know Where I'm From, Dawg",
      "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
@@ -1673,101 +1856,131 @@
      "away": null
     },
     {
-     "start": "2026-12-24T21:00:00.000Z",
-     "stop": "2026-12-24T22:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 1 Goals",
-     "episode": "UEFA Champions League - Matchday 1 Goals",
-     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
+     "start": "2026-12-25T20:00:00.000Z",
+     "stop": "2026-12-25T21:00:00.000Z",
+     "title": "Best of Morning Footy 2026",
+     "episode": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T22:00:00.000Z",
-     "stop": "2026-12-24T23:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 2 Goals",
-     "episode": "UEFA Champions League - Matchday 2 Goals",
-     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
+     "start": "2026-12-25T21:00:00.000Z",
+     "stop": "2026-12-25T21:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-24T23:00:00.000Z",
-     "stop": "2026-12-25T00:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "episode": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
+     "start": "2026-12-25T21:42:00.000Z",
+     "stop": "2026-12-25T22:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T00:00:00.000Z",
-     "stop": "2026-12-25T01:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "episode": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
+     "start": "2026-12-25T22:22:00.000Z",
+     "stop": "2026-12-25T23:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T01:00:00.000Z",
-     "stop": "2026-12-25T02:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 5 Goals",
-     "episode": "UEFA Champions League - Matchday 5 Goals",
-     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
+     "start": "2026-12-25T23:00:00.000Z",
+     "stop": "2026-12-26T00:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T02:00:00.000Z",
-     "stop": "2026-12-25T03:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "episode": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "start": "2026-12-26T00:00:00.000Z",
+     "stop": "2026-12-26T00:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T03:00:00.000Z",
-     "stop": "2026-12-25T04:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 1 Goals",
-     "episode": "UEFA Champions League - Matchday 1 Goals",
-     "desc": "All the goals from Matchday 1 in the UEFA Champions League.",
+     "start": "2026-12-26T00:42:00.000Z",
+     "stop": "2026-12-26T01:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T04:00:00.000Z",
-     "stop": "2026-12-25T05:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 2 Goals",
-     "episode": "UEFA Champions League - Matchday 2 Goals",
-     "desc": "All the goals from Matchday 2 in the UEFA Champions League.",
+     "start": "2026-12-26T01:22:00.000Z",
+     "stop": "2026-12-26T02:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T05:00:00.000Z",
-     "stop": "2026-12-25T06:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "episode": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
+     "start": "2026-12-26T02:00:00.000Z",
+     "stop": "2026-12-26T03:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-25T06:00:00.000Z",
-     "stop": "2026-12-25T07:00:00.000Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "episode": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
+     "start": "2026-12-26T03:00:00.000Z",
+     "stop": "2026-12-26T03:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T03:42:00.000Z",
+     "stop": "2026-12-26T04:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T04:22:00.000Z",
+     "stop": "2026-12-26T05:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-26T05:00:00.000Z",
+     "stop": "2026-12-26T06:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
