@@ -40,3 +40,8 @@ One of the new entries, `gio-statistics-baseball-marked`, first named a target t
 The first of these ran before the one-line table fix; the quick rows ran after it.
 
 The full breaking suite was left out: it takes hours in one process here. Its entries against `scripts/mutation-check.mjs` itself test that tool's logic, and this change edits only its table. The full suite is split across runners by `verify-full`, weekly on Mondays at 06:00 UTC and on request.
+
+## After the push, 2026-12-25
+
+The full suite then passed on CI: `verify-full` run 51709903209, 19 of 19 jobs, 02:31Z to 03:45Z, and CI recorded the gate for `9fdce842` at 530 of 530 in `docs/confidence-log.jsonl`. The relay change is deployed and was read on one final; the table is in field-relay-nba `outbox/cc-session-2026-12-24-mlb-team-statistics.md`.
+
