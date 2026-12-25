@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `1ef7ebb` | 2026-12-25 | [cc-session-2026-12-24-mlb-team-statistics-lab.md](cc-session-2026-12-24-mlb-team-statistics-lab.md) | docs: the full breaking suite passed for the baseball figures change |
+| `3c910cc` | 2026-12-25 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 9fdce84 [skip ci] |
+| `215cb9e` | 2026-12-25 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `121f12d` | 2026-12-25 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51709898855 |
 | `3df774c` | 2026-12-25 | [cc-session-2026-12-24-mlb-team-statistics-lab.md](cc-session-2026-12-24-mlb-team-statistics-lab.md) | gio: the lab serves baseball team figures, basics first and advanced marked |
 | `3ef388f` | 2026-12-24 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
