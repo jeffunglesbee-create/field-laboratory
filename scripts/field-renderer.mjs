@@ -1324,7 +1324,9 @@ async function fetchGame(gameId) {
     attendance,
     drives,
     wpTimeline,
-    scoringPlays
+    scoringPlays,
+    homeSeed: home.rank || null,
+    awaySeed: away.rank || null
   };
 }
 
@@ -1862,8 +1864,8 @@ function renderCardHtml(g) {
 
   const homeTeam = TEAMS[g.homeTeamKey] || {};
   const awayTeam = TEAMS[g.awayTeamKey] || {};
-  const homeColor = homeTeam.color ? '#' + homeTeam.color : '#BB0000';
-  const awayColor = awayTeam.color ? '#' + awayTeam.color : '#00274C';
+  const homeColor = homeTeam.color || '#BB0000';
+  const awayColor = awayTeam.color || '#00274C';
 
   let wpSvg = '';
   if (g.wpTimeline && g.wpTimeline.length > 1) {
@@ -1885,10 +1887,17 @@ function renderCardHtml(g) {
   }
 
   const bowlLabel = g.bowlName || '';
-  const shortBowl = bowlLabel
-    .replace(/College Football Playoff (Quarterfinal|Semifinal|National Championship[^)]*) at the /, 'CFP: ')
-    .replace(/Presented by AT&T/, '')
-    .replace(/Pres\. by Prudential/, '');
+  let shortBowl;
+  if (bowlLabel.includes('First Round')) {
+    const seeds = (g.awaySeed && g.homeSeed) ? `#${g.awaySeed} vs #${g.homeSeed}` : '';
+    const site = g.venue ? g.venue.replace(/ Stadium| Field| Center| Coliseum| Arena/i, '') : '';
+    shortBowl = `CFP FIRST ROUND${seeds ? ' \u2014 ' + seeds : ''}${site ? ' \u2014 ' + site : ''}`;
+  } else {
+    shortBowl = bowlLabel
+      .replace(/College Football Playoff (Quarterfinal|Semifinal|National Championship[^)]*) at the /, 'CFP: ')
+      .replace(/Presented by AT&T/, '')
+      .replace(/Pres\. by Prudential/, '');
+  }
   const isFinal = g.status === 'Final';
   const isScheduled = g.status === 'Scheduled';
   const statusText = isFinal ? 'FINAL' : isScheduled ? g.shortDateStr || 'TBD' : g.status;
