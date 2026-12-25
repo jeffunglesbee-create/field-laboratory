@@ -267,13 +267,13 @@ Proposed shape (what was built differs as noted under "Built"):
 3. One check for every value against a second reader of saved summaries, mutations, the laboratory mirror and parity, both `CONTRACTS.md`, one live read per sport as games allow.
 4. First consumer in the same change: the prototype page. field-tonight already shows soccer figures from BSD and needs no change.
 
-Still open for the owner: which MLB figures to serve out of 171. Until then baseball is not served and the group says why.
+MLB was held out of that first build for the owner to choose among 171. Ruled 2026-12-24: "Basics first, advanced metrics available but hidden at first". What was built from that is under "Baseball", below.
 
 ### Built (2026-12-24; deployed the same day, relay run 51505321885)
 
 1. `competitors.*.statistics`: `[{name, label, value}]`. `label` was added to the proposed shape, because the page shows ESPN's label and would otherwise show the raw name. A figure with an empty value is left out (none seen in 1,684 saved figures).
 2. Served when the summary's own status says in play or completed. Scheduled and postponed games give `null` and `not_applicable`. An abandoned or suspended match has not been sampled; it is treated the same way.
-3. Baseball: `null`, `unavailable`, `reason: grouped_figures_not_served`.
+3. Baseball, as first deployed: `null`, `unavailable`, `reason: grouped_figures_not_served` (replaced by "Baseball", below).
 4. The prototype page's "Team Box Score" table, which it built itself from ESPN's summary, now reads these lists. It shows the same choice of figures. Before the start it now shows no table; it used to show season figures (streak, points per game, last ten) under that heading.
 
 | check | result |
@@ -283,6 +283,15 @@ Still open for the owner: which MLB figures to serve out of 171. Until then base
 | laboratory parity, including each box score with one value emptied | 283 of 283 cases equal |
 | laboratory: mirror self-test, checker self-test, 10 new breaks | pass, pass, all caught |
 | prototype page rows, red on the old page | 36 of 36 pass, 28 of 28 breaks caught |
+
+### Baseball (built locally 2026-12-24; not deployed)
+
+1. Each figure also carries `group` (batting, pitching, fielding) and `advanced`. A name repeats across groups, so a consumer keys on group and name.
+2. 21 basic figures, then 38 advanced. The rest of ESPN's 171 are not served.
+3. Probe: 40 finished games of 2026, 80 team box scores. Many entries are the same in every game (`gamesPlayed`, ratings, WAR) or are ESPN's 0 for a ratio with nothing to divide by.
+4. Three figures are not served because a second reading did not match: ground balls plus fly balls against at-bats less strikeouts (57 of 80), `runsCreated` against the basic formula (53 of 80), pitching balls in play average (26 of 80).
+5. No MLB game in play has been read. It is the off-season.
+6. Consumers: the prototype page and the field-tonight Dossier show the basic figures, with the advanced ones closed until asked.
 | the deployed route serves them | yes: relay run 51505321885 |
 
 Related, outside this scope: `/v2/games` sends shots on target as a fixed 0 with `hasStats` false for soccer read from ESPN, and `/soccer/xg` already serves some of the same ESPN match figures for MLS (`CC-CMD-2026-06-30-soccer-stats-dual-source.md` in the relay's client).

@@ -99,7 +99,41 @@ export function computeImpliedWinProb(pickcenter) {
 }
 
 // Same rule as the relay's (step 6, 2026-12-24): the summary's box score per side, only once the summary says the game is in play or completed; before the start the same list holds season figures. Baseball's
-// grouped list is not served and the group says so. An empty value is left out.
+// grouped list serves the named figures only, basics first and then the advanced ones marked so, each with its group; a ratio with nothing to divide by is left out. An empty value is left out.
+const BASEBALL_BASIC = {
+  batting: ['atBats', 'runs', 'hits', 'doubles', 'triples', 'homeRuns', 'RBIs', 'walks', 'strikeouts', 'stolenBases', 'runnersLeftOnBase'],
+  pitching: ['innings', 'hits', 'runs', 'earnedRuns', 'walks', 'strikeouts', 'homeRuns', 'pitches', 'strikes'],
+  fielding: ['errors'],
+};
+const BASEBALL_ADVANCED = {
+  batting: ['avg', 'onBasePct', 'slugAvg', 'OPS', 'isolatedPower', 'secondaryAvg', 'totalBases', 'extraBaseHits', 'plateAppearances', 'pitchesPerPlateAppearance', 'walkToStrikeoutRatio', 'hitByPitch', 'intentionalWalks', 'sacFlies', 'sacHits', 'GIDPs', 'caughtStealing'],
+  pitching: ['ERA', 'WHIP', 'strikeoutsPerNineInnings', 'strikeoutToWalkRatio', 'opponentAvg', 'opponentOnBasePct', 'opponentSlugAvg', 'opponentOPS', 'battersFaced', 'pitchesPerInning', 'inheritedRunners', 'inheritedRunnersScored', 'wildPitches', 'battersHit', 'holds', 'saves', 'blownSaves'],
+  fielding: ['assists', 'putouts', 'doublePlays', 'passedBalls'],
+};
+// ESPN sends 0 for a ratio with nothing to divide by (no walks, no innings yet), which is not a measurement. Each ratio names the figure of its group that must be above zero.
+const BASEBALL_DIVISOR = {
+  batting: { avg: 'atBats', slugAvg: 'atBats', isolatedPower: 'atBats', secondaryAvg: 'atBats', OPS: 'atBats', onBasePct: 'plateAppearances', pitchesPerPlateAppearance: 'plateAppearances', walkToStrikeoutRatio: 'strikeouts' },
+  pitching: { ERA: 'thirdInnings', WHIP: 'thirdInnings', strikeoutsPerNineInnings: 'thirdInnings', pitchesPerInning: 'thirdInnings', strikeoutToWalkRatio: 'walks', opponentAvg: 'atBats', opponentSlugAvg: 'atBats', opponentOPS: 'atBats', opponentOnBasePct: 'battersFaced' },
+};
+const sentValue = s => typeof s?.name === 'string' && typeof s?.displayValue === 'string' && s.displayValue !== '';
+
+function baseballFigures(sent) {
+  const picked = [];
+  for (const [tier, advanced] of [[BASEBALL_BASIC, false], [BASEBALL_ADVANCED, true]]) {
+    for (const [group, names] of Object.entries(tier)) {
+      const figures = sent.find(g => g?.name === group)?.stats || [];
+      const figure = name => figures.find(s => s?.name === name);
+      for (const name of names) {
+        const s = figure(name);
+        const divisor = BASEBALL_DIVISOR[group]?.[name];
+        if (!sentValue(s) || (divisor && !(Number(figure(divisor)?.displayValue) > 0))) continue;
+        picked.push({ name, label: s.displayName || null, value: s.displayValue, group, advanced });
+      }
+    }
+  }
+  return picked;
+}
+
 function extractTeamStatistics(summaryResp) {
   const type = summaryResp?.header?.competitions?.[0]?.status?.type;
   const started = type?.state === 'in' || (type?.state === 'post' && type?.completed === true);
@@ -108,8 +142,9 @@ function extractTeamStatistics(summaryResp) {
   for (const t of started ? (summaryResp?.boxscore?.teams || []) : []) {
     if (t?.homeAway !== 'away' && t?.homeAway !== 'home') continue;
     const sent = Array.isArray(t.statistics) ? t.statistics : [];
-    if (sent.some(x => Array.isArray(x?.stats))) { grouped = true; continue; }
-    const out = sent.filter(x => typeof x?.name === 'string' && typeof x?.displayValue === 'string' && x.displayValue !== '').map(x => ({ name: x.name, label: x.label || null, value: x.displayValue }));
+    const isGrouped = sent.some(x => Array.isArray(x?.stats));
+    if (isGrouped) grouped = true;
+    const out = isGrouped ? baseballFigures(sent) : sent.filter(sentValue).map(x => ({ name: x.name, label: x.label || null, value: x.displayValue }));
     if (out.length) sides[t.homeAway] = out;
   }
   return { sides, grouped, notStarted: Boolean(type) && !started };
@@ -790,7 +825,7 @@ async function runSelfTest() {
     }
   });
 
-  scenario('team figures: served only for a game the summary says is in play or completed; a grouped list is not served and says so; an empty value is left out', () => {
+  scenario('team figures: served only for a game the summary says is in play or completed; a grouped list serves the named baseball figures, marked; an empty value is left out', () => {
     const sent = [{ name: 'a', label: 'A', displayValue: '1' }, { name: 'b', label: 'B', displayValue: '' }, { name: 'c', label: 'C' }];
     const of = (type, statistics = sent) => assembleGio({
       slateGame: { id: 'g', state: 'final' }, summaryAttempted: true,
@@ -806,9 +841,21 @@ async function runSelfTest() {
       assert.deepEqual([x.competitors.away.statistics, x.competitors.home.statistics], [null, null], JSON.stringify(type));
       assert.deepEqual(x.provenance.groups.statistics, { state: 'not_applicable', source: null });
     }
-    const grouped = of({ state: 'post', completed: true }, [{ name: 'batting', stats: [{ name: 'atBats', displayValue: '30' }] }]);
-    assert.equal(grouped.competitors.away.statistics, null);
-    assert.deepEqual(grouped.provenance.groups.statistics, { state: 'unavailable', source: null, reason: 'grouped_figures_not_served' });
+    const g = (name, figures) => ({ name, stats: Object.entries(figures).map(([n, displayValue]) => ({ name: n, displayName: n.toUpperCase(), displayValue })) });
+    const baseball = of({ state: 'post', completed: true }, [
+      g('batting', { gamesPlayed: '1', atBats: '30', runs: '', avg: '.200', walkToStrikeoutRatio: '0.0', strikeouts: '0' }),
+      g('pitching', { thirdInnings: '0', innings: '0.0', ERA: '0.00', saves: '0' }),
+      g('other', { atBats: '9' }),
+    ]);
+    const figure = (name, value, group, advanced) => ({ name, label: name.toUpperCase(), value, group, advanced });
+    assert.deepEqual(baseball.competitors.away.statistics, [
+      figure('atBats', '30', 'batting', false), figure('strikeouts', '0', 'batting', false), figure('innings', '0.0', 'pitching', false),
+      figure('avg', '.200', 'batting', true), figure('saves', '0', 'pitching', true),
+    ]);
+    assert.deepEqual(baseball.provenance.groups.statistics, { state: 'ok', source: 'espn_summary' });
+    const none = of({ state: 'post', completed: true }, [g('other', { atBats: '30' })]);
+    assert.equal(none.competitors.away.statistics, null);
+    assert.deepEqual(none.provenance.groups.statistics, { state: 'unavailable', source: null, reason: 'grouped_figures_not_served' });
   });
 
   scenario('the scoreboard facts: each side\'s short name, rank, records and probable, the round and note, and their three groups; an absent value is null, never "" or 0', () => {

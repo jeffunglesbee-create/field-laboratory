@@ -173,7 +173,9 @@ function checkGroups(gio, fails, require) {
   }
 }
 
-// Team figures (relay CONTRACTS.md, "Team figures", 2026-12-24): per side null, or a list of {name, label, value} with at least one entry. The only reason a group gives is baseball's.
+// Team figures (relay CONTRACTS.md, "Team figures", 2026-12-24): per side null, or a list of {name, label, value} with at least one entry. Baseball's entries also carry {group, advanced}, the basics
+// first. The only reason a group gives is baseball's.
+const BASEBALL_GROUPS = ['batting', 'pitching', 'fielding']
 function checkStatistics(gio, fails, require) {
   for (const side of SIDES) {
     const c = gio.competitors?.[side] ?? {}
@@ -182,7 +184,12 @@ function checkStatistics(gio, fails, require) {
     if (list === null) continue
     if (!Array.isArray(list) || list.length === 0) { fails.push(`competitors.${side}.statistics is not null or a list with an entry`); continue }
     list.forEach((e, i) => {
-      if (!exactly(e, ['name', 'label', 'value']) || typeof e.name !== 'string' || !e.name || !textOrNull(e.label) || typeof e.value !== 'string' || !e.value) fails.push(`competitors.${side}.statistics[${i}] is not {name, label, value}`)
+      const grouped = 'group' in (e ?? {}) || 'advanced' in (e ?? {})
+      const keys = grouped ? ['name', 'label', 'value', 'group', 'advanced'] : ['name', 'label', 'value']
+      if (!exactly(e, keys) || typeof e.name !== 'string' || !e.name || !textOrNull(e.label) || typeof e.value !== 'string' || !e.value) fails.push(`competitors.${side}.statistics[${i}] is not {name, label, value}`)
+      else if (grouped && (!BASEBALL_GROUPS.includes(e.group) || typeof e.advanced !== 'boolean')) fails.push(`competitors.${side}.statistics[${i}] has a group or an advanced mark that is not baseball's`)
+      else if (i > 0 && grouped !== ('group' in (list[0] ?? {}))) fails.push(`competitors.${side}.statistics mixes grouped and flat figures`)
+      else if (grouped && !e.advanced && list[i - 1]?.advanced === true) fails.push(`competitors.${side}.statistics[${i}] is a basic figure after an advanced one`)
     })
   }
   const group = gio.provenance?.groups?.statistics
@@ -406,6 +413,11 @@ function selfTest() {
     ['a figure whose value is a number', g => { g.competitors.home.statistics[0].value = 5 }, 'competitors.home.statistics[0] is not {name, label, value}'],
     ['a figure with an empty value', g => { g.competitors.home.statistics[0].value = '' }, 'competitors.home.statistics[0] is not {name, label, value}'],
     ['a figure carrying a key of its own', g => { g.competitors.away.statistics[0].rank = 1 }, 'competitors.away.statistics[0] is not {name, label, value}'],
+    ['a grouped figure with no advanced mark', g => { g.competitors.away.statistics[0].group = 'batting' }, 'competitors.away.statistics[0] is not {name, label, value}'],
+    ['a group that is not one of baseball\'s', g => { Object.assign(g.competitors.away.statistics[0], { group: 'records', advanced: false }) }, "has a group or an advanced mark that is not baseball's"],
+    ['an advanced mark that is not a boolean', g => { Object.assign(g.competitors.away.statistics[0], { group: 'batting', advanced: 'yes' }) }, "has a group or an advanced mark that is not baseball's"],
+    ['a flat figure among grouped ones', g => { const s = g.competitors.away.statistics; Object.assign(s[0], { group: 'batting', advanced: false }); s.push({ name: 'x', label: null, value: '1' }) }, 'mixes grouped and flat figures'],
+    ['a basic figure after an advanced one', g => { const e = { name: 'x', label: null, value: '1', group: 'batting' }; g.competitors.away.statistics = [{ ...e, advanced: true }, { ...e, advanced: false }] }, 'is a basic figure after an advanced one'],
     ['a reason on a statistics group that is ok', g => { g.provenance.groups.statistics.reason = 'grouped_figures_not_served' }, 'carries a reason'],
     ['identity.espn outside the enumeration', g => { g.identity.espn = 'wat' }, 'not one of slate | archive_twin'],
     ['identity.bsd outside the enumeration', g => { g.identity.bsd = 'wat' }, 'not one of archive_stored'],

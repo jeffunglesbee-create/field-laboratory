@@ -119,7 +119,8 @@ export const FLOORS = [
   { what: 'more than six leader categories', seen: o => o.leaders?.length > 6 },
   { what: 'team figures on both sides', seen: o => o.competitors?.away?.statistics?.length > 0 && o.competitors?.home?.statistics?.length > 0 },
   { what: 'team figures not applicable before the start', seen: o => o.provenance?.groups?.statistics?.state === 'not_applicable' },
-  { what: 'baseball figures not served, and said so', seen: o => o.provenance?.groups?.statistics?.reason === 'grouped_figures_not_served' },
+  { what: 'baseball figures served with their group, basic and advanced', seen: o => o.competitors?.away?.statistics?.some(e => e.group && e.advanced) && o.competitors.away.statistics.some(e => e.group && !e.advanced) },
+  { what: 'a grouped box score with none of the baseball figures, and said so', seen: o => o.provenance?.groups?.statistics?.reason === 'grouped_figures_not_served' },
   { what: 'a series from nhl_native', seen: o => o.provenance?.groups?.series?.source === 'nhl_native' },
   { what: 'a series from espn_summary', seen: o => o.provenance?.groups?.series?.source === 'espn_summary' },
   { what: 'a stored brief', seen: o => o.provenance?.groups?.brief?.state === 'ok' },
@@ -228,7 +229,11 @@ export function buildCases(relay) {
     const family = c.league.split('/')[0]
     const emptied = structuredClone(c.summary)
     if (emptied.boxscore.teams[0]?.statistics?.[0]) emptied.boxscore.teams[0].statistics[0].displayValue = ''
-    for (const [variant, summaryResp] of [['as sent', c.summary], ['one value emptied', emptied]]) {
+    // A grouped box score is also run with its groups renamed: none of baseball's figures, so none is served and the group says so.
+    const renamed = structuredClone(c.summary)
+    for (const t of renamed.boxscore.teams) for (const g of t.statistics) if (Array.isArray(g.stats)) g.name = `other-${g.name}`
+    const variants = [['as sent', c.summary], ['one value emptied', emptied], ...(c.league === 'baseball/mlb' ? [['groups renamed', renamed]] : [])]
+    for (const [variant, summaryResp] of variants) {
       for (const state of ['pre', 'in', 'final']) {
         add(family === 'basketball' ? 'nba' : family === 'soccer' ? 'soccer' : 'football', `${c.label}, event ${c.event}, box score ${variant}, slate ${state}`, {
           slateGame: { id: c.event, sport: c.league.split('/')[1], state, home: { name: 'Home', abbr: 'HOM', score: null }, away: { name: 'Away', abbr: 'AWY', score: null } }, contextRow: null, briefRow: null,
