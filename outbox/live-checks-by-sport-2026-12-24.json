@@ -1,0 +1,461 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-24",
+ "complete": true,
+ "read_at": "2026-12-25T15:15:58.762Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-24",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 170 of 170 rows for the UTC date 2026-12-24 in 1 page(s); 3 sport label(s); 21 distinct briefs; 152 clean, 13 retried-accepted, 5 refused; 18 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 170,
+  "briefs": 21,
+  "clean": 152,
+  "retried_accepted": 13,
+  "refused": 5
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 44,
+   "briefs": 5,
+   "clean": 27,
+   "retried_accepted": 12,
+   "refused": 5,
+   "hits": 17,
+   "hit_rate": 0.3864,
+   "refusal_rate": 0.1136,
+   "first_verdicts": {
+    "agrees": 4,
+    "no-clear-reading": 23,
+    "calls-a-live-game-final": 17
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 116,
+   "briefs": 15,
+   "clean": 115,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.0086,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 29,
+    "no-clear-reading": 86,
+    "calls-a-live-game-final": 1
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 10,
+   "briefs": 1,
+   "clean": 10,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "no-clear-reading": 10
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 1985,
+   "recorded_at": "2026-12-24 00:46:20",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401915245",
+   "game_id": "401915245",
+   "sport": "CFB",
+   "job_id": "773a7756-e0d5-43c3-9be8-37b83b89d70c",
+   "cycle_id": "4f1ec19e-3c92-49de-ba66-db2685a86a4a",
+   "game_hash": "361a14e9",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Stanford leads 7-0 early in the first quarter of the Poinsettia Bowl at Snapdragon Stadium. Stanford finished this season with a 7-5 record and a 2-4 road mark. Oregon State enters this postseason matchup with a 7-5 season record and a 4-2 home record. The CW broadcasts this game.",
+   "candidate_text": "Stanford leads 7-0 early in the first quarter of the Poinsettia Bowl at Snapdragon Stadium. Stanford enters this postseason with a 7-5 record this season, while Oregon State holds a 7-5 record this season. Stanford maintains a 2-4 road record this season, compared to Oregon State's 4-2 home record this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2002,
+   "recorded_at": "2026-12-24 01:16:08",
+   "date": "2026-12-24",
+   "brief_id": "game_live_nba_401910178",
+   "game_id": "401910178",
+   "sport": "NBA",
+   "job_id": "1411bd9d-5c9a-4a12-9edf-44bd1f2211d9",
+   "cycle_id": "bf4d56f6-ba20-4a5a-8235-5f8d678656a2",
+   "game_hash": "1c158db1",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Mikal Bridges leads the Knicks with 13 points tonight, trailing the Jazz 43-36 with a 7-point margin. The opening quarter decided the current lead, as Utah outscored New York 30-23 before playing to a 13-13 draw in the second period. Josh Hart contributes 5 rebounds tonight. Cam Thomas paces the Jazz with 11 points tonight. Utah holds a 7-23 season record, while New York maintains a 15-14 season record.",
+   "candidate_text": "Mikal Bridges leads all scorers tonight with 13 points, helping the Knicks maintain a 43-36 lead over the Jazz. The first quarter proved most influential, as New York outscored Utah 30-23 before a 13-13 stalemate in the second period. Cam Thomas paces the Jazz with 11 points tonight, while Josh Hart contributes 5 rebounds tonight for New York. The Jazz hold a 7-23 record this season, while the Knicks carry a 15-14 record this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2088,
+   "recorded_at": "2026-12-24 10:01:23",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "ba887be9-9834-4d6d-b14c-e1e203e05485",
+   "cycle_id": "a7309205-bf5b-4c64-86c2-e81759939c6e",
+   "game_hash": "-5dbde3ef",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane at University Stadium. Wyoming finished this season with a 7-5 record, while Tulane posted a 6-6 record this season. Tyler Hughes led Wyoming with 1,238 passing yards this season, and Trace Johnson threw for 1,527 yards this season.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming finished this season 7-5, while Tulane concluded this season 6-6. Tyler Hughes leads Wyoming with 1238 passing yards this season, and Trace Johnson paces Tulane with 1527 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2089,
+   "recorded_at": "2026-12-24 10:01:29",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "42d75f30-2d38-42bd-b7be-7f9edb7e86c5",
+   "cycle_id": "a7309205-bf5b-4c64-86c2-e81759939c6e",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite against San Diego State on ESPN. UNLV finished this season with a 6-2 conference record, while San Diego State posted a 5-2 conference record this season. Jackson Arnold recorded 2,370 passing yards this season compared to Stone Saunders’ 1,206 yards this season.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV holds an 8-4 record this season, while San Diego State enters with a 6-7 record this season. Jackson Arnold leads UNLV with 2,370 passing yards this season, compared to Stone Saunders' 1,206 yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2091,
+   "recorded_at": "2026-12-24 12:31:40",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "447c1d01-fe0c-4a2c-8d2e-ef22a84f5312",
+   "cycle_id": "78c7f3ec-dcab-410d-b832-8ada13942134",
+   "game_hash": "-5dbde3ef",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite over Tulane on ESPN. Wyoming finished this season with a 7-5 record, while Tulane completed this season with a 6-6 record. Wyoming quarterback Tyler Hughes recorded 1,238 passing yards this season, while Tulane quarterback Trace Johnson recorded 1,527 passing yards this season.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane at University Stadium. Wyoming finished this season with a 7-5 record, while Tulane posted a 6-6 record this season. Tyler Hughes leads Wyoming with 1,238 passing yards this season, while Trace Johnson leads Tulane with 1,527 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2095,
+   "recorded_at": "2026-12-24 13:46:19",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "a01d3d61-8a8b-4d1e-849b-15557b9fdea4",
+   "cycle_id": "f06aadba-77a6-4f6e-97c0-17154d75aa81",
+   "game_hash": "-3e279ae",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV finished this season with an 8-4 record, while San Diego State concluded this season with a 6-7 record. Jackson Arnold threw 20 touchdowns this season, compared to Stone Saunders’ 4 touchdowns this season.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV finished this season 8-4, while San Diego State finished 6-7. Jackson Arnold recorded 2,370 passing yards this season for UNLV, compared to Stone Saunders’ 1,206 passing yards for San Diego State this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2096,
+   "recorded_at": "2026-12-24 14:16:13",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "c60f8205-7c18-4439-a4ae-1149af5d8719",
+   "cycle_id": "5a21f026-0212-4146-9071-f3a436e35fa4",
+   "game_hash": "-5dbde3ef",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite over Tulane on ESPN. Wyoming finished this season with a 7-5 record, while Tulane finished this season 6-6. Tyler Hughes led Wyoming with 1,238 passing yards this season, while Trace Johnson recorded 1,527 passing yards for Tulane this season.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming holds a 6-2 conference record this season, while Tulane maintains a 4-4 conference record this season. Wyoming quarterback Tyler Hughes recorded 1238 passing yards this season, compared to Tulane quarterback Trace Johnson’s 1527 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2097,
+   "recorded_at": "2026-12-24 14:16:20",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "0d9cb7b2-3389-4ffc-acbd-1a74cf7b82d8",
+   "cycle_id": "5a21f026-0212-4146-9071-f3a436e35fa4",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV finished this season 8-4, while San Diego State concluded this season 6-7. Jackson Arnold threw 20 touchdowns this season for UNLV, and Stone Saunders recorded 4 passing touchdowns this season for San Diego State.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV holds an 8-4 record this season, while San Diego State maintains a 6-7 record this season. Jackson Arnold leads UNLV with 2,370 passing yards this season, while Stone Saunders records 1,206 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2099,
+   "recorded_at": "2026-12-24 15:31:27",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "82c8ea14-0afe-4e07-bb73-4169066e3a24",
+   "cycle_id": "0be6f238-825c-4317-bc14-84b7beb7b3f5",
+   "game_hash": "-5dbde3ef",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming finished this season 7-5 overall and 3-3 on the road. Tulane concluded this season 6-6 overall and 4-2 at home. Tyler Hughes leads Wyoming with 1,238 passing yards this season.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite over Tulane. Wyoming finished this season 7-5 overall with a 3-3 road record, while Tulane finished this season 6-6 overall with a 4-2 home record. ESPN broadcasts this matchup from University Stadium in New Mexico with a 46.5 total.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2100,
+   "recorded_at": "2026-12-24 15:31:34",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "d05c6451-1366-49aa-a157-660fa1b07fef",
+   "cycle_id": "0be6f238-825c-4317-bc14-84b7beb7b3f5",
+   "game_hash": "-3e279ae",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl at the Clarence T.C. Ching Athletics Complex as a 3-point favorite over San Diego State. UNLV finished this season with an 8-4 record and a 4-2 home record. San Diego State finished this season with a 6-7 record and a 1-6 road record.",
+   "candidate_text": "UNLV enters this Sheraton Hawaiʻi Bowl matchup as a 3-point favorite over San Diego State. UNLV finished this season with an 8-4 record, while San Diego State concluded its campaign at 6-7. Jackson Arnold threw 20 touchdowns this season for UNLV, compared to Stone Saunders’ 4 touchdowns this season for San Diego State.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2101,
+   "recorded_at": "2026-12-24 15:46:17",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "f126b9a2-9553-40df-8237-0bb67835f956",
+   "cycle_id": "df90fcec-241d-4007-b283-50aec9a307cf",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite on ESPN. Jackson Arnold recorded 2,370 passing yards this season for UNLV, while Stone Saunders threw for 1,206 yards this season for San Diego State. UNLV finished 4-2 at home this season, compared to San Diego State’s 1-6 road record this season.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 3-point favorite over San Diego State on ESPN. UNLV holds an 8-4 record this season, while San Diego State enters with a 6-7 record this season. Jackson Arnold leads UNLV with 2,370 passing yards this season, compared to Stone Saunders’ 1,206 yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2103,
+   "recorded_at": "2026-12-24 17:31:30",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "60ae1e1d-e6e6-4485-9a89-01ccc1e3a9d1",
+   "cycle_id": "6f88ed19-d976-4dd0-8fb7-375868744e67",
+   "game_hash": "-5dbde3ef",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming finished this season with a 7-5 record, while Tulane posted a 6-6 record this season. Tyler Hughes leads Wyoming with 1238 passing yards this season, while Trace Johnson recorded 1527 passing yards this season for Tulane.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane. Wyoming finished this season with a 7-5 record, while Tulane holds a 6-6 record this season. Tyler Hughes leads Wyoming with 1238 passing yards this season, while Trace Johnson leads Tulane with 1527 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2107,
+   "recorded_at": "2026-12-24 18:46:12",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "56c71398-bb9d-4cd6-8d68-6562d6480afd",
+   "cycle_id": "f87804a1-e8e6-4e02-ad42-bae1517305de",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 4.5-point favorite over San Diego State. UNLV finished this season with an 8-4 record and a 4-2 home mark. San Diego State posted a 6-7 record this season and a 1-6 road record. ESPN broadcasts this matchup from the Clarence T.C. Ching Athletics Complex.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 4.5-point favorite this season with an 8-4 record. Jackson Arnold leads the Rebels with 2,370 passing yards this season, while San Diego State counters with Javion Kinnard, who rushed for 930 yards this season. ESPN broadcasts this matchup from the Clarence T.C. Ching Athletics Complex.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2109,
+   "recorded_at": "2026-12-24 19:16:14",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "bfa3d5fa-8cde-4d03-af50-071b45e93f2b",
+   "cycle_id": "415d0fac-e842-436b-af90-462ab4f76fd1",
+   "game_hash": "-5dbde3ef",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming finished this season with a 7-5 record, while Tulane posted a 6-6 record this season. Tyler Hughes leads Wyoming with 1238 passing yards this season, while Trace Johnson leads Tulane with 1527 passing yards this season.",
+   "candidate_text": "Wyoming enters the Isleta New Mexico Bowl as a 1.5-point favorite against Tulane on ESPN. Wyoming finished this season 7-5 overall and 6-2 in conference play. Tulane recorded a 6-6 season record and a 4-4 conference mark. Tyler Hughes leads Wyoming with 1238 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2111,
+   "recorded_at": "2026-12-24 20:01:08",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "d699e5e1-e962-49e0-be8e-3a5341ffb14d",
+   "cycle_id": "239e4620-58d5-4f5a-9a6a-a22904eb2291",
+   "game_hash": "-19a75847",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming and Tulane are tied 7-7 early in the first quarter of the Isleta New Mexico Bowl on ESPN. Wyoming finished the season with a 7-5 record, while Tulane enters this matchup with a 6-6 record this season. Both teams seek a postseason victory at University Stadium tonight.",
+   "candidate_text": "Wyoming and Tulane are tied 7-7 in the first quarter of the Isleta New Mexico Bowl at University Stadium. Wyoming enters this bowl game with a 7-5 record this season, while Tulane holds a 6-6 record this season. ESPN broadcasts this matchup live as both teams trade early scoring drives.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2112,
+   "recorded_at": "2026-12-24 20:01:12",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "2b4caa98-32ff-45ca-b0fe-7eea550f11da",
+   "cycle_id": "239e4620-58d5-4f5a-9a6a-a22904eb2291",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 5.5-point favorite against San Diego State. UNLV finished this season with an 8-4 record, while San Diego State concluded this season at 6-7. Jackson Arnold threw 20 touchdowns this season, compared to Stone Saunders’ 4 touchdown passes recorded during this season.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl with an 8-4 record this season, favored by 5.5 points against 6-7 San Diego State. Jackson Arnold leads UNLV with 2,370 passing yards this season, while Javion Kinnard paces San Diego State with 930 rushing yards this season. ESPN broadcasts the game tonight.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2120,
+   "recorded_at": "2026-12-24 22:16:10",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874415",
+   "game_id": "401874415",
+   "sport": "CFB",
+   "job_id": "11ec8236-47c4-4310-b94d-54a2f5c26c4d",
+   "cycle_id": "f1309f40-c907-4971-b0e1-9a4b0dbfa8ab",
+   "game_hash": "67ac4f3a",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Wyoming holds a 34-18 lead over Tulane in the fourth quarter of the Isleta New Mexico Bowl on ESPN. Wyoming finished the season 7-5, while Tulane finished 6-6. Wyoming maintains a 3-3 road record this season, compared to Tulane’s 4-2 home record this season. Play resumes at the 25-yard line.",
+   "candidate_text": "Wyoming holds a 34-18 lead over Tulane in the Isleta New Mexico Bowl with 13:19 remaining in the fourth quarter. Wyoming carries a 7-5 record this season into this matchup at University Stadium. Tulane enters this contest with a 6-6 record this season and a 4-2 record at home this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2121,
+   "recorded_at": "2026-12-24 22:31:22",
+   "date": "2026-12-24",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "6715b467-299a-43f8-b5c4-297e439a0c94",
+   "cycle_id": "5661aad1-a6df-4d82-bc0e-b50063d4254a",
+   "game_hash": "-3e279ae",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 6.5-point favorite against San Diego State on ESPN. UNLV finished this season with an 8-4 record and a 4-2 home record. San Diego State posted a 6-7 record this season and a 1-6 road record. Jackson Arnold threw 20 touchdowns this season.",
+   "candidate_text": "UNLV enters the Sheraton Hawaiʻi Bowl as a 6.5-point favorite this season with an 8-4 record. Jackson Arnold leads the Rebels with 2,370 passing yards this season, while Javion Kinnard paces San Diego State with 930 rushing yards this season. ESPN broadcasts this matchup from the Clarence T.C. Ching Athletics Complex.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 1,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
