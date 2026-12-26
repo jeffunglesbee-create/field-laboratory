@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `4e03427` — failing step unknown: the run's steps could not be read — [run 51982905714](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51982905714)
+`live-check` (post-deploy, against the deployed page): **running** on `333bee6`
 
 ## Is it published?
 
