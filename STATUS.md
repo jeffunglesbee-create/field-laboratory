@@ -23,6 +23,6 @@ which is history by nature. Edits here will be overwritten._
 
 ## Drift sentinel
 
-`ok` on 2026-12-26 — 0 games, 0 malformed (302 runs logged)
+`malformed` on 2026-12-26 — 69 games, 3 malformed (303 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
