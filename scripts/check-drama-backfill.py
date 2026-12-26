@@ -102,6 +102,43 @@ def hoops(*states, column=None):
 
 
 BASKETBALL_OK = hoops((1, "12:00", 0, 0), (4, "1:00", 1, 1))
+
+
+HEADER = {"competitions": [{"competitors": [{"homeAway": "home", "team": {"id": "10"}}, {"homeAway": "away", "team": {"id": "20"}}]}]}
+
+
+def ice(*states, column=None):
+    """An ESPN hockey summary. A state is (period, ELAPSED clock text, strength, home goals so far, away goals so far);
+    a goal is a scoring play. `column` overwrites ESPN's running score on the last play, as after a shootout."""
+    plays, seen = [], (0, 0)
+    for q, c, strength, h, a in states:
+        period = {"number": q, "displayValue": {4: "OT", 5: "SO", 6: "2OT"}.get(q, str(q))}
+        play = {"period": period, "clock": {"displayValue": c}, "strength": {"text": strength}, "homeScore": h, "awayScore": a}
+        if (h, a) != seen:
+            play.update(scoringPlay=True, scoreValue=(h - seen[0]) + (a - seen[1]), team={"id": "10" if h != seen[0] else "20"})
+            seen = (h, a)
+        plays.append(play)
+    if column:
+        plays[-1]["homeScore"], plays[-1]["awayScore"] = column
+    return {"header": HEADER, "plays": plays}
+
+
+def gridiron(*states, column=None):
+    """An ESPN football summary: the plays sit in drives, two here, and the scoring plays are also listed apart. A state
+    is (period, clock text, home points, away points, down, yards to the end zone). `column` maps a play's number to the
+    running score ESPN wrongly prints on it."""
+    plays, scoring, seen = [], [], (0, 0)
+    for i, (q, c, h, a, down, yte) in enumerate(states):
+        if (h, a) != seen:
+            scoring.append({"id": f"p{i}", "homeScore": h, "awayScore": a})
+            seen = (h, a)
+        ch, ca = (column or {}).get(i, (h, a))
+        plays.append({"id": f"p{i}", "period": {"number": q}, "clock": {"displayValue": c}, "homeScore": ch, "awayScore": ca,
+                      "start": {"down": down, "yardsToEndzone": yte}})
+    half = len(plays) // 2
+    return {"header": HEADER, "scoringPlays": scoring, "drives": {"previous": [{"plays": plays[:half]}, {"plays": plays[half:]}]}}
+
+
 DROP = object()  # answer by closing the connection
 # Every answer from a Cloudflare Worker carries cf-ray, whose last segment is the data centre that served it;
 # the relay's ESPN pass-through also stamps X-RELAY-Error: espn-summary-<status> on a non-OK answer
@@ -164,7 +201,7 @@ class Relay:
                     row["drama_peak"], row["drama_arc"] = doc.get("drama_peak"), doc.get("drama_arc")
                 self.writes.append((gid, doc.get("drama_peak"), doc.get("drama_arc"), "stored"))
                 return 200, {"ok": True, "id": gid, "changes": 1}, "application/json"
-            m = re.match(r"^/espn-summary/sports/([a-z]+)/([a-z0-9.]+)/summary$", path)
+            m = re.match(r"^/espn-summary/sports/([a-z]+)/([a-z0-9.-]+)/summary$", path)
             if method == "GET" and m:
                 ev = (query.get("event") or [""])[0]
                 self.espn_hits[ev] = self.espn_hits.get(ev, 0) + 1
@@ -381,7 +418,7 @@ def all_deferred(t, script):
 
 @scenario
 def kept_behaviour(t, script):
-    nhl, empty = game(1, "NHL", event=4401), game(2, "MLB", event=4402)
+    nhl, empty = game(1, "CFL", event=4401), game(2, "MLB", event=4402)
     r = Relay([nhl, empty], espn={"4402": EMPTY})
     code, log = run_script(script, r)
     t.ok("unsupported sport: stored 0 without asking ESPN", [w[1:] for w in r.stored(nhl["id"])] == [(0, None, "stored")] and "4401" not in r.espn_hits, str(r.writes))
@@ -436,7 +473,7 @@ def five_competitions(t, script):
     t.ok("five competitions: exit 0, nothing deferred", code == 0 and "0 deferred" in log, f"exit {code}: {log[-300:]}")
     t.ok("five competitions: no route the stand-in (and so the relay) does not serve was asked for", not r.unknown, str(r.unknown))
     # exact names, not a new substring: a name that merely contains one of them stays unsupported (0 without asking ESPN)
-    others = [game(i + 10, sp, event=4650 + i) for i, sp in enumerate(("Serie B", "Women's FA Cup", "EFL Cup Women", "NHL"))]
+    others = [game(i + 10, sp, event=4650 + i) for i, sp in enumerate(("Serie B", "Women's FA Cup", "EFL Cup Women", "CFL", "UFL"))]
     r = Relay(others)
     code, log = run_script(script, r)
     for g in others:
@@ -562,7 +599,7 @@ def soccer_retry_window(t, script):
     code, log = run_script(script, r, today="2027-02-28")
     t.ok("the same row on 02-28 (7 days old): scored for real", scored(r, s["id"]) and code == 0, f"exit {code}: {log[-300:]}")
     # other sports are not bound, and a soccer row with no event id still stores its 0
-    mlb, nhl = game(1, "MLB", event=5501, date=d30), game(2, "NHL", event=5502, date=d30)
+    mlb, nhl = game(1, "MLB", event=5501, date=d30), game(2, "CFL", event=5502, date=d30)
     noev = game(3, "Serie A", event=5503, date=d30)
     noev["espn_event_id"] = None
     r = Relay([mlb, nhl, noev])
@@ -689,6 +726,116 @@ def basketball(t, script):
     r = Relay([g], espn={"4304": 404})
     code, log = run_script(script, r)
     t.ok("NBA event ESPN does not have (404): the 0 mark, once", reading(r, g["id"]) == (0, None) and "[absent]" in log, f"{r.writes}: {log[-300:]}")
+
+
+# Each reading is the app's formula for that state. In hockey the play clock is time ELAPSED, so 15:01 in the third is
+# 4:59 left (the late bonus) and 2:00 is 18 minutes left (not). A power-play goal ends the power play; a short-handed one
+# does not.
+ICE = ice((1, "0:00", "Even Strength", 0, 0), (1, "5:00", "Power Play", 1, 0), (2, "3:00", "Power Play", 1, 0),
+          (3, "2:00", "Even Strength", 1, 0), (3, "15:00", "Even Strength", 1, 0), (3, "15:01", "Even Strength", 1, 0),
+          (3, "19:10", "Shorthanded", 1, 1), (4, "1:00", "Even Strength", 2, 1))
+ICE_ARC = [52, 43, 58, 51, 51, 61, 88, 68]
+GRID_STATES = ((1, "15:00", 0, 0, 0, 65), (1, "10:00", 0, 0, 1, 21), (1, "9:00", 0, 0, 1, 20), (1, "8:00", 0, 0, 0, 15),
+                (1, "1:00", 0, 0, 4, 50), (2, "2:00", 0, 0, 1, 60), (2, "1:59", 0, 0, 1, 60), (4, "8:00", 7, 0, 4, 40),
+                (4, "5:00", 7, 3, 1, 60), (4, "4:00", 7, 4, 1, 60), (4, "1:59", 7, 7, 1, 60), (4, "0:34", 7, 7, 1, 60),
+                (5, "0:00", 7, 7, 1, 25), (5, "0:00", 15, 7, 0, 3), (5, "0:00", 23, 7, 0, 3))
+GRID = gridiron(*GRID_STATES)
+GRID_ARC = [52, 52, 57, 52, 57, 52, 57, 43, 35, 51, 70, 70, 72, 31, 23]
+
+
+def refusals(t, script, tag, sport, summary, score, first):
+    """What a reader must not do: store a value from a reading that disagrees, or from a read that failed."""
+    wrong = (score[0] + 1, score[1])
+    g = game(1, sport, event=first, score=wrong)
+    r = Relay([g], espn={str(first): summary})
+    code, log = run_script(script, r)
+    t.ok(f"{tag} whose plays rebuild another score: nothing written, deferred", not r.writes and "[disagree]" in log and f"rebuild {score[0]}-{score[1]}" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    old = game(2, sport, event=first + 1, date="2026-10-20", score=wrong)
+    r = Relay([old], espn={str(first + 1): summary})
+    code, log = run_script(script, r)
+    t.ok(f"an old {tag} whose plays disagree: nothing written, the run is green, the line names it",
+         not r.writes and code == 0 and any("[unbuildable]" in ln and str(first + 1) in ln for ln in log.splitlines()), f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(3, sport, event=first + 2)
+    r = Relay([g], espn={str(first + 2): 403})
+    code, log = run_script(script, r)
+    t.ok(f"{tag} read refused (403): nothing written, the row stays NULL", not r.writes and "[deferred]" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(4, sport, event=first + 3)
+    r = Relay([g], espn={str(first + 3): 404})
+    code, log = run_script(script, r)
+    t.ok(f"{tag} event ESPN does not have (404): the 0 mark, once", reading(r, g["id"]) == (0, None) and "[absent]" in log, f"{r.writes}: {log[-300:]}")
+
+
+@scenario
+def hockey(t, script):
+    g = game(1, "NHL", event=4701, score=(2, 1))
+    r = Relay([g], espn={"4701": ICE})
+    code, log = run_script(script, r)
+    got = reading(r, g["id"])
+    t.ok("NHL final: each play's reading, on time LEFT in the period and with the power play", got == (88, ICE_ARC) and code == 0, f"{got} exit {code}: {log[-300:]}")
+    t.ok("NHL final: asked under the hockey summary", r.slugs.get("4701") == "nhl", str(r.slugs))
+    g = game(2, "NHL", event=4702, score=(2, 0))
+    r = Relay([g], espn={"4702": ice((1, "1:00", "Even Strength", 1, 0), (1, "2:00", "Even Strength", 2, 0), (1, "3:00", "Power Play", 2, 0))})
+    code, log = run_script(script, r)
+    t.ok("a power play with a two-goal lead adds nothing", reading(r, g["id"]) == (43, [43, 43, 43]), f"{r.writes}: {log[-300:]}")
+    # after a shootout ESPN's running column holds the shootout tally; the scoring plays still add up to the final
+    g = game(3, "NHL", event=4703, score=(3, 2))
+    REGULATION = ((1, "1:00", "Even Strength", 1, 0), (2, "1:00", "Even Strength", 1, 1), (2, "2:00", "Even Strength", 2, 1), (3, "1:00", "Even Strength", 2, 2))
+    # some summaries list only the deciding attempt, others every one that scored; either way it is one goal to the winner,
+    # and the game reads as level until it is over
+    for what, attempts in (("only the deciding attempt listed", ((5, "0:00", "Even Strength", 3, 2),)),
+                           ("every scored attempt listed", ((5, "0:00", "Even Strength", 3, 2), (5, "0:00", "Even Strength", 3, 3), (5, "0:00", "Even Strength", 4, 3)))):
+        so = ice(*REGULATION, *attempts, (5, "0:00", "Even Strength", *attempts[-1][3:]), column=(1, 0))
+        r = Relay([g], espn={"4703": so})
+        code, log = run_script(script, r)
+        arc = [43, 52, 43, 60] + [77] * len(attempts) + [68]
+        t.ok(f"NHL shootout, {what}: one goal to the winner, exit 0", reading(r, g["id"]) == (77, arc) and code == 0, f"{r.writes} exit {code}: {log[-300:]}")
+    away = game(8, "NHL", event=4705, score=(2, 3))
+    r = Relay([away], espn={"4705": ice(*REGULATION, (5, "0:00", "Even Strength", 2, 3), (5, "0:00", "Even Strength", 2, 3))})
+    code, log = run_script(script, r)
+    t.ok("NHL shootout won by the visitors: one goal to them", reading(r, away["id"]) == (77, [43, 52, 43, 60, 77, 68]) and code == 0, f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(7, "NHL", event=4704, score=(3, 2))
+    r = Relay([g], espn={"4704": ice(*REGULATION, (6, "8:00", "Even Strength", 3, 2), (6, "8:00", "Even Strength", 3, 2))})
+    code, log = run_script(script, r)
+    t.ok("a second-overtime goal (not a shootout) counts as a goal when it is scored", reading(r, g["id"]) == (68, [43, 52, 43, 60, 68, 68]) and code == 0, f"{r.writes} exit {code}: {log[-300:]}")
+    refusals(t, script, "NHL game", "NHL", ICE, (2, 1), 4710)
+    g = game(5, "NHL", event=4720, score=(2, 1))
+    r = Relay([g], espn={"4720": {"plays": ICE["plays"]}})
+    code, log = run_script(script, r)
+    t.ok("NHL summary with no home team: nothing written, deferred", not r.writes and "no home team" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    # a second copy of a game held under the league's own 10-digit id: ESPN has no such event, so none is asked for
+    g = game(6, "NHL", event=2026020569)
+    r = Relay([g])
+    code, log = run_script(script, r)
+    t.ok("NHL row under a league id: the 0 mark without asking ESPN, exit 0", reading(r, g["id"]) == (0, None) and not r.espn_hits and code == 0, f"{r.writes} {r.espn_hits} exit {code}: {log[-300:]}")
+
+
+@scenario
+def football(t, script):
+    for sport, league in (("NFL", "nfl"), ("CFB", "college-football")):
+        g = game(1, sport, event=4801, score=(23, 7))
+        r = Relay([g], espn={"4801": GRID})
+        code, log = run_script(script, r)
+        got = reading(r, g["id"])
+        t.ok(f"{sport} final: each play's reading, from every drive", got == (72, GRID_ARC) and code == 0, f"{got} exit {code}: {log[-300:]}")
+        t.ok(f"{sport} final: asked under its own league", r.slugs.get("4801") == league, str(r.slugs))
+        refusals(t, script, f"{sport} game", sport, GRID, (23, 7), 4810)
+    # stray running scores: one play after a score, one in mid-drive, and the last play of the game
+    g = game(8, "CFB", event=4825, score=(23, 7))
+    r = Relay([g], espn={"4825": gridiron(*GRID_STATES, column={8: (7, 7), 10: (6, 3), 14: (16, 7)})})
+    code, log = run_script(script, r)
+    t.ok("stray running scores are not read: the scoring plays give each play its score", reading(r, g["id"]) == (72, GRID_ARC) and code == 0, f"{r.writes} exit {code}: {log[-300:]}")
+    # a scoring play that is not among the drives' plays: where the score changed is unknown, though the final would agree
+    lost = gridiron(*GRID_STATES)
+    lost["scoringPlays"][1]["id"] = "not-in-the-drives"
+    g = game(10, "CFB", event=4831, score=(23, 7))
+    r = Relay([g], espn={"4831": lost})
+    code, log = run_script(script, r)
+    t.ok("a scoring play missing from the drives: nothing written, deferred",
+         not r.writes and "[disagree]" in log and "not in the drives" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(9, "CFB", event=4830)
+    r = Relay([g], espn={"4830": {"header": HEADER}})
+    code, log = run_script(script, r)
+    t.ok("a game with no play-by-play: stored 0 as no-states", reading(r, g["id"]) == (0, None) and "[no-states]" in log and code == 0, f"{r.writes}: {log[-300:]}")
 
 
 RESET_SCRIPT = [DEFAULT_RESET]

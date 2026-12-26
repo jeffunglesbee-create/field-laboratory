@@ -123,8 +123,8 @@ async function main() {
   const classifySport = loadRelayClassifier(readFileSync(RELAY_SRC, 'utf8'));
 
   // The classifier is the relay's own text; three names pin that it is the function this probe thinks it is.
-  const canary = { 'Serie A': classifySport('Serie A'), MLB: classifySport('MLB'), NHL: classifySport('NHL'), 'FIFA World Cup': classifySport('FIFA World Cup') };
-  if (canary['Serie A'] !== 'soccer' || canary.MLB !== 'mlb' || canary.NHL !== 'other' || canary['FIFA World Cup'] !== 'soccer') {
+  const canary = { 'Serie A': classifySport('Serie A'), MLB: classifySport('MLB'), CFL: classifySport('CFL'), 'FIFA World Cup': classifySport('FIFA World Cup') };
+  if (canary['Serie A'] !== 'soccer' || canary.MLB !== 'mlb' || canary.CFL !== 'other' || canary['FIFA World Cup'] !== 'soccer') {
     throw new Error(`the relay's classifySport does not answer as expected: ${fmt(canary)}`);
   }
 
