@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-26T15:23:32.473Z",
+ "capturedAt": "2026-12-26T16:33:12.258Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -578,16 +578,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo still an idol for Portugal squad as Diogo Costa reacts to possible return",
+      "Hull City vs Liverpool: Projected lineups for the 2026-27 Premier League match",
       "Newcastle vs Manchester City: Projected lineups for the 2026-27 Premier League match",
       "Tottenham vs Bournemouth: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Newcastle vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
-      "Hull City vs Liverpool: Projected lineups for the 2026-27 Premier League match",
       "How to watch Hull City vs Liverpool match in the USA: Live stream and TV for 2026-27 Premier League",
       "How to watch Tottenham vs Bournemouth match in the USA: Live stream and TV for 2026-27 Premier League",
       "Eden Hazard believes he was not far from Cristiano Ronaldo at his peak, but admits Lionel Messi is another story",
       "Lionel Messi’s best games of 2026: Top performances with Argentina and Inter Miami",
       "Records broken by Lionel Messi in 2026: His year with Inter Miami and Argentina",
-      "Not only Cristiano Ronaldo: Ange Postecoglou reportedly plans major Al Nassr rotation for ACL Elite clash",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -694,16 +694,16 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo still an idol for Portugal squad as Diogo Costa reacts to possible return",
+      "Hull City vs Liverpool: Projected lineups for the 2026-27 Premier League match",
       "Newcastle vs Manchester City: Projected lineups for the 2026-27 Premier League match",
       "Tottenham vs Bournemouth: Confirmed lineups for the 2026-27 Premier League match",
       "How to watch Newcastle vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
-      "Hull City vs Liverpool: Projected lineups for the 2026-27 Premier League match",
       "How to watch Hull City vs Liverpool match in the USA: Live stream and TV for 2026-27 Premier League",
       "How to watch Tottenham vs Bournemouth match in the USA: Live stream and TV for 2026-27 Premier League",
       "Eden Hazard believes he was not far from Cristiano Ronaldo at his peak, but admits Lionel Messi is another story",
       "Lionel Messi’s best games of 2026: Top performances with Argentina and Inter Miami",
       "Records broken by Lionel Messi in 2026: His year with Inter Miami and Argentina",
-      "Not only Cristiano Ronaldo: Ange Postecoglou reportedly plans major Al Nassr rotation for ACL Elite clash",
       "STREAMING OFFERS",
       "Includes: 80+ Sports Channels Available",
       "Includes: La Liga",
@@ -757,21 +757,21 @@
      "date": "Saturday, December 26, 2026",
      "home": "Wolverhampton",
      "away": "Swansea City",
-     "time": "WLV 0 - 0 SWA - 17'",
+     "time": "WLV 1 - 0 SWA - 71'",
      "tv": "Paramount+"
     },
     {
      "date": "Saturday, December 26, 2026",
      "home": "Charlton Athletic",
      "away": "Southampton",
-     "time": "CHA 0 - 0 SOU - 16'",
+     "time": "CHA 2 - 1 SOU - 67'",
      "tv": "Paramount+"
     },
     {
      "date": "Saturday, December 26, 2026",
      "home": "Stoke City",
      "away": "Wrexham",
-     "time": "STK 0 - 0 WRE - 17'",
+     "time": "STK 1 - 2 WRE - 69'",
      "tv": "Paramount+"
     },
     {
@@ -785,7 +785,7 @@
      "date": "Saturday, December 26, 2026",
      "home": "Blackburn Rovers",
      "away": "Birmingham City",
-     "time": "BLA 0 - 0 BIR - 16'",
+     "time": "BLA 0 - 1 BIR - 70'",
      "tv": "Paramount+"
     },
     {
@@ -813,7 +813,7 @@
      "date": "Saturday, December 26, 2026",
      "home": "West Ham United",
      "away": "Norwich City",
-     "time": "WHU 0 - 0 NOR - 15'",
+     "time": "WHU 1 - 1 NOR - 66'",
      "tv": "Paramount+"
     },
     {
@@ -989,42 +989,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-26T12:00:00Z",
-     "stop": "2026-12-26T12:15:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-26T12:15:00Z",
-     "stop": "2026-12-26T12:30:00Z",
-     "title": "EFL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-26T12:30:00Z",
-     "stop": "2026-12-26T14:30:00Z",
-     "title": "Sky Bet Championship: Sheffield United vs Middlesbrough",
-     "desc": "From Bramall Lane in Sheffield, England, United Kingdom.",
-     "competition": "Sky Bet Championship",
-     "home": "Sheffield United",
-     "away": "Middlesbrough"
-    },
-    {
-     "start": "2026-12-26T14:30:00Z",
-     "stop": "2026-12-26T15:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-26T15:00:00Z",
      "stop": "2026-12-26T17:00:00Z",
@@ -1246,15 +1210,6 @@
      "stop": "2026-12-27T11:30:00Z",
      "title": "EFL Extended Highlights",
      "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-27T11:30:00Z",
-     "stop": "2026-12-27T13:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
      "competition": null,
      "home": null,
      "away": null
@@ -1816,6 +1771,51 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2026-12-29T12:00:00Z",
+     "stop": "2026-12-29T12:15:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-29T12:15:00Z",
+     "stop": "2026-12-29T12:30:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-29T12:30:00Z",
+     "stop": "2026-12-29T12:45:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-29T12:45:00Z",
+     "stop": "2026-12-29T13:00:00Z",
+     "title": "EFL Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-29T13:00:00Z",
+     "stop": "2026-12-29T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1935,6 +1935,16 @@
     {
      "start": "2026-12-27T03:00:00.000Z",
      "stop": "2026-12-27T04:30:00.000Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "episode": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-27T04:30:00.000Z",
+     "stop": "2026-12-27T06:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
