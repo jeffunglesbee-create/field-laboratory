@@ -454,3 +454,14 @@ check that uses the pair says so (`scripts/forecast-render-check.mjs`).
 - `context-2026-10-10.json` — captured 2026-10-28 from `https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-10` by `scripts/capture-render-fixture.mjs`. 125 rows, 13 sports: Bundesliga, CFB, CFL, EPL, La Liga, Ligue 1, MLB, MLS, NBA, NHL, PGA Tour, Serie A, golf. Unedited — a hand-modified fixture is an invented one.
 
 - `context-2026-11-21.json` — captured 2026-11-22 from `https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-11-21` by `scripts/capture-render-fixture.mjs`. 113 rows, 10 sports: Bundesliga, CFB, EPL, La Liga, Ligue 1, MLS, NBA, NHL, Serie A, golf. Unedited — a hand-modified fixture is an invented one.
+
+## `bsd-player-528-season.json`
+
+```
+GET https://field-relay-nba.jeffunglesbee.workers.dev/bsd/events/{event}/lineups
+GET https://field-relay-nba.jeffunglesbee.workers.dev/bsd/events/{event}/incidents
+```
+
+The 24 Aston Villa matches the relay's archive holds from 2026-08-23 to 2026-12-21, read on 2026-12-26. Each body is
+kept as a string, byte for byte; the wrapper adds the FIELD day, the BSD event id and the time of the read. The suite
+follows BSD player 528 through them.

@@ -42,6 +42,7 @@
     <Compile Include="Journalism.fs" />
     <Compile Include="Intelligence.fs" />
     <Compile Include="DismissalSwing.fs" />
+    <Compile Include="Change.fs" />
     <Compile Include="Corpus.fs" />
     <Compile Include="Scoreline.fs" />
     <!-- When a live brief is from (A5 of the finality CC-CMD): a pure rule over the relay's `updated_at`, with the clock
@@ -82,6 +83,7 @@
     <Compile Include="LiveSources.fs" />
     <Compile Include="Pick.fs" />
     <Compile Include="Lineups.fs" />
+    <Compile Include="PlayerRun.fs" />
     <!-- The lineup drawing, above Scoreboard.fs: a soccer card opens its game's
          lineup through LineupsView.loadEvent
          (docs/CC-CMD-2026-10-27-lineups-on-game-cards.md). It depends on

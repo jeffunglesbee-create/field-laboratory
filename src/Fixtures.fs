@@ -46,7 +46,8 @@ let paths =
       "data/bsd-flow-finished-incidents.json"
       "data/bsd-flow-inplay-stats.json"
       "data/bsd-flow-inplay-incidents.json"
-      "data/standings-eng1-2026-11-08.json" ]
+      "data/standings-eng1-2026-11-08.json"
+      "data/bsd-player-528-season.json" ]
 
 /// Hand this module a file's bytes.
 let load (path: string) (text: string) = loaded <- Map.add path text loaded
@@ -321,3 +322,7 @@ let bsdFlowFinishedStatsXgNull () : string =
         while j < stats.Length && (System.Char.IsDigit stats.[j] || stats.[j] = '.' || stats.[j] = '-') do j <- j + 1
         if j = valueStart then stats
         else stats.Substring(0, valueStart) + "null" + stats.Substring(j)
+
+/// J. Gomes's (BSD player 528) 24 matches from 2026-08-23: for each, the relay's lineups and incidents bodies as
+/// strings, with the time they were read. `data/PROVENANCE.md` has the routes.
+let playerSeason () : string = read "data/bsd-player-528-season.json"

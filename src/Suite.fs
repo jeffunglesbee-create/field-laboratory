@@ -6698,6 +6698,174 @@ let private dismissalSwing () : Verify.Sealed list =
           other
           villa ]
 
+// --- one player's run of matches (src/PlayerRun.fs, src/Change.fs) ------------
+
+let private playerRun () : Verify.Sealed list =
+    let matches =
+        let one: Thoth.Json.Decoder<string * int * string * string * string> =
+            Thoth.Json.Decode.object (fun get ->
+                get.Required.Field "day" Thoth.Json.Decode.string,
+                get.Required.Field "event" Thoth.Json.Decode.int,
+                get.Required.Field "readAt" Thoth.Json.Decode.string,
+                get.Required.Field "lineups" Thoth.Json.Decode.string,
+                get.Required.Field "incidents" Thoth.Json.Decode.string)
+
+        match
+            Thoth.Json.Decode.fromString
+                (Thoth.Json.Decode.field "matches" (Thoth.Json.Decode.list one))
+                (Fixtures.playerSeason ())
+        with
+        | Ok ms -> ms
+        | Error e -> failwith e
+
+    let gomes =
+        Option.get (
+            Intelligence.subject Intelligence.Player "J. Gomes" Intelligence.ByProviderId { Provider = "bsd"; Id = "528" } []
+        )
+
+    let villa =
+        Option.get (
+            Intelligence.subject Intelligence.Team "Aston Villa" Intelligence.ByProviderId { Provider = "espn"; Id = "362" } []
+        )
+
+    /// Read every match, after `alter` has had its say about one day's two bodies.
+    let readWith (alter: string -> string * string -> string * string) =
+        matches
+        |> List.map (fun (day, event, readAt, lineups, incidents) ->
+            let lineups, incidents = alter day (lineups, incidents)
+
+            let told: Intelligence.SourceRef =
+                { Provider = "bsd"
+                  From = sprintf "/bsd/events/%d" event
+                  Field = "lineups, incidents"
+                  FetchedAt = readAt }
+
+            PlayerRun.lineOf day 528 lineups incidents told)
+
+    let asRead = readWith (fun _ b -> b)
+
+    let inputOf (lines: Result<PlayerRun.MatchLine, string> list) : PlayerRun.RunInput =
+        { Player = gomes; Team = villa; Lines = lines }
+
+    let lines = asRead |> List.choose (function Ok l -> Some l | Error _ -> None)
+
+    let on (day: string) (ls: PlayerRun.MatchLine list) = ls |> List.find (fun l -> l.Day = day)
+
+    let claimAndLimits (o: Intelligence.Outcome) =
+        match o with
+        | Intelligence.Found f ->
+            let e = Intelligence.evidenceOf f
+
+            (match e.Claim with
+             | Intelligence.Measured s -> s
+             | _ -> "not measured"),
+            e.Limits
+        | other -> sprintf "%A" other, []
+
+    let paragraph =
+        "J. Gomes has been booked in 8 of their 19 appearances for Aston Villa since 23 August. They started 14 of them and came on in 5. They were sent off in 2 of them. They scored 2 goals. They did not play in 5 of the 24 matches, 3 of those suspended after a red card. Over their last 5 appearances neither the minutes nor the bookings moved enough to report."
+
+    let noFullTime =
+        readWith (fun day (l, i) -> (l, (if day = "2026-12-21" then i.Replace("\"FT\"", "\"2H\"") else i)))
+
+    let unconfirmed =
+        readWith (fun day (l, i) -> ((if day = "2026-12-21" then l.Replace("\"confirmed\"", "\"predicted\"") else l), i))
+
+    let ownGoals =
+        readWith (fun day (l, i) -> (l, i.Replace("\"regular\"", "\"ownGoal\"")))
+
+    /// Ten observations, the first five at `was` and the last five at `now`.
+    let moved (count: int) (was: float) (now: float) =
+        let seen: Intelligence.SourceRef =
+            { Provider = "bsd"; From = "/bsd/events/1"; Field = "incidents"; FetchedAt = "2026-12-26T00:00:00Z" }
+
+        Change.shift
+            PlayerRun.minutesRule
+            { Scope =
+                { About = gomes, [ villa ]
+                  Measure = "minutes per appearance"
+                  Window = Intelligence.Named(Journalism.LastNGames 5) }
+              Series =
+                [ for i in 0 .. count - 1 ->
+                    ({ At = float i
+                       Value = (if i < count - 5 then was else now)
+                       Seen = seen }
+                    : Intelligence.Observation) ]
+              Pivot = float (count - 5) }
+
+    [ Verify.check "the relay's bytes for a player's 24 matches become the paragraph about their season"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) -> PlayerRun.story (inputOf l) = Some paragraph)
+          asRead
+          (List.truncate 23 asRead)
+
+      Verify.check "a match is counted as a start, a substitute's appearance, unused or missed"
+          (fun (ls: PlayerRun.MatchLine list) ->
+              (on "2026-12-21" ls).Part = PlayerRun.Started
+              && (on "2026-12-13" ls).Part = PlayerRun.CameOn 7
+              && (on "2026-11-21" ls).Part = PlayerRun.Unused
+              && (on "2026-08-31" ls).Part = PlayerRun.Absent(Some "red_card_suspension")
+              && (on "2026-09-16" ls).Part = PlayerRun.Absent None)
+          lines
+          (lines |> List.map (fun l -> { l with Part = PlayerRun.Started }))
+
+      Verify.check "minutes run to the substitution or the dismissal, from the start or from coming on"
+          (fun (ls: PlayerRun.MatchLine list) ->
+              PlayerRun.minutes (on "2026-12-21" ls) = 55
+              && PlayerRun.minutes (on "2026-12-13" ls) = 83
+              && PlayerRun.minutes (on "2026-12-05" ls) = 60
+              && PlayerRun.minutes (on "2026-08-23" ls) = 40
+              && PlayerRun.minutes (on "2026-11-21" ls) = 0)
+          lines
+          (lines |> List.map (fun l -> { l with Left = None }))
+
+      Verify.check "a record without the full-time whistle is left out and said to be left out, not counted as missed"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) ->
+              let claim, limits = claimAndLimits (PlayerRun.run (inputOf l))
+
+              claim = "J. Gomes has been booked in 7 of their 18 appearances for Aston Villa since 23 August"
+              && limits |> List.contains "1 more could not be read and are left out.")
+          noFullTime
+          asRead
+
+      Verify.check "a sheet that is not confirmed is not counted"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) -> (List.last l) = Error "its lineups are not confirmed")
+          unconfirmed
+          asRead
+
+      Verify.check "an own goal is not a goal the player scored"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) ->
+              l |> List.sumBy (function Ok m -> m.Goals | Error _ -> 0) = 0)
+          ownGoals
+          asRead
+
+      Verify.check "fewer than five appearances conclude nothing"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) -> PlayerRun.run (inputOf l) = Intelligence.Insufficient(2, 5))
+          (List.truncate 6 asRead)
+          asRead
+
+      Verify.check "matches that cannot be read at all are unavailable, not a season of none"
+          (fun (l: Result<PlayerRun.MatchLine, string> list) ->
+              PlayerRun.run (inputOf l) = Intelligence.Unavailable "none of these matches could be read")
+          [ Error "its match events did not decode" ]
+          asRead
+
+      Verify.check "a fall in minutes larger than the rule's move is reported, as a measurement"
+          (fun (o: Intelligence.Outcome) ->
+              fst (claimAndLimits o) = "J. Gomes's minutes per appearance went from 90 minutes to 60 minutes over the last 5")
+          (moved 10 90.0 60.0)
+          (moved 10 90.0 75.0)
+
+      Verify.check "a smaller difference is not reported"
+          (fun (o: Intelligence.Outcome) ->
+              o = Intelligence.NothingNotable "minutes per appearance: 90 minutes before, 71 minutes since")
+          (moved 10 90.0 71.0)
+          (moved 10 90.0 60.0)
+
+      Verify.check "three either side cannot say that nothing moved"
+          (fun (o: Intelligence.Outcome) -> o = Intelligence.Insufficient(3, 5))
+          (moved 8 90.0 88.0)
+          (moved 10 90.0 88.0) ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
       "Season forecasts", seasonForecast ()
@@ -6727,6 +6895,7 @@ let groups () : (string * Verify.Sealed list) list =
       "Second Wind", secondWind ()
       "BDB scout", bdbScout ()
       "Dismissal swing", dismissalSwing ()
+      "Player run", playerRun ()
       "Brief age", briefAge ()
       "Intelligence", intelligence () ]
 

@@ -62,3 +62,22 @@ minutes either side that are read.
 that was behind (chasing), the next changes after the card (ruled out only when at least five shots before them already
 showed the move), and, when the record holds neither, chance, marked untested.
 
+
+## The second analysis: one player's run of matches (`src/PlayerRun.fs`, `src/Change.fs`, 2026-12-26)
+
+**Change detection** (`Change.shift`). **Input:** `ChangeInput`: a series of observations and the pivot. **Output:**
+`Found`, measured, when the two averages differ by the rule's `Move` or more; `NothingNotable` with both figures when
+they do not; `Insufficient` when either side holds fewer observations than the method needs. It says nothing about why.
+
+**A player's run** (`PlayerRun.run`). **Input:** the player, the team and one line per match, each line read from that
+match's lineups and incidents (`PlayerRun.lineOf`). A match whose sheet is not confirmed, whose events do not decode or
+whose record does not reach full time is left out and counted in the limits, never as a match missed. **Output:** a
+measured finding (appearances, starts, bookings, dismissals, goals, matches missed with the provider's suspensions),
+from five appearances up.
+
+**What changed lately** (`minutesChange`, `bookingsChange`, `lately`): the last five appearances beside the earlier
+ones, for minutes (move: 20) and the share of appearances with a card (move: 30 points). `story` is the run's paragraph
+followed by that sentence.
+
+**Identity, as it stands:** the player is a BSD id alone (528). No second provider's athlete id is joined to it, and the
+team's ESPN id is on the archive's rows only from 2026-12-02; earlier rows name the team.

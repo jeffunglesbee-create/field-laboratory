@@ -137,7 +137,9 @@ let allStandings = [ Standing.Confirmed; Standing.Predicted ]
 // ---------------------------------------------------------------------------
 
 type Player =
-    { Name: PlayerName
+    { /// The provider's id for the player: what joins one match's sheet to another's.
+      Id: int option
+      Name: PlayerName
       /// BSD's single-letter code — "G", "D", "M", "F". Optional because the
       /// payload may omit it, and a row with no position is still a real player.
       Position: string option
@@ -161,7 +163,8 @@ type SideSheet =
 /// its prompt. 7 of 7 across both captures carry a non-null one ("Broken Toe",
 /// "Shoulder Injury", one suspension).
 type Unavailable =
-    { Who: PlayerName
+    { Id: int option
+      Who: PlayerName
       Status: string option
       Reason: string option }
 
@@ -508,7 +511,8 @@ let private playerDecoder : Decoder<Player option> =
         | None -> None
         | Some n ->
             Some
-                { Name = n
+                { Id = get.Optional.Field "id" Decode.int
+                  Name = n
                   Position = get.Optional.Field "position" Decode.string
                   Shirt = get.Optional.Field "jersey_number" Decode.int
                   Score =
@@ -541,7 +545,8 @@ let private unavailableDecoder : Decoder<Unavailable option> =
         | None -> None
         | Some n ->
             Some
-                { Who = n
+                { Id = get.Optional.Field "id" Decode.int
+                  Who = n
                   Status = get.Optional.Field "status" Decode.string
                   Reason = get.Optional.Field "reason" Decode.string })
 
