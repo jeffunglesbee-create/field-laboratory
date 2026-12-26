@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `dd04b1f` at "Render check against the LIVE slate" — 1 of 125 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 51998340495](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51998340495)
+**green** on `dd04b1f` — but that is not `main` HEAD
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **SKIPPED** on `db339ee` — failing step unknown: the run's steps could not be read — [run 52000277818](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/52000277818)
+`live-check` (post-deploy, against the deployed page): **running** on `abd6d02`
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `3099b2a` — behind newest deployable `3c000fb` (deploy not landed) |
+| Cloudflare Workers | live | `abd6d02` — newest deployable `3c000fb` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel

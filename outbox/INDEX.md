@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `abd6d02` | 2026-12-26 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51998340495 |
 | `db339ee` | 2026-12-26 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51998340495 |
 | `3c000fb` | 2026-12-26 | [cc-session-2026-12-26-drama-nhl-nfl-cfb.md](cc-session-2026-12-26-drama-nhl-nfl-cfb.md) | test: the drama backfill proof covers NHL, NFL and college football |
 | `a33381d` | 2026-12-26 | [drift-log.md](drift-log.md) | drift-sentinel: malformed on 2026-12-26 [skip ci] |
