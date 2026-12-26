@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `c0f8133` — but that is not `main` HEAD
+**FAILURE** on `4a1ea9f` at "Render check against the LIVE slate" — 1 of 125 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 51980674035](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51980674035)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `6ede468`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `4e03427` — failing step unknown: the run's steps could not be read — [run 51982905714](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51982905714)
 
 ## Is it published?
 
@@ -18,11 +18,11 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `3099b2a` — newest deployable `8265a8a` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `3099b2a` — behind newest deployable `9b7981f` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
 
-`ok` on 2026-12-26 — 0 games, 0 malformed (302 runs logged)
+`malformed` on 2026-12-26 — 69 games, 3 malformed (303 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
