@@ -12,9 +12,16 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `6ede468` | 2026-12-26 | [live-checks-by-sport-2026-12-25.json](live-checks-by-sport-2026-12-25.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 51961216824 |
+| `1546160` | 2026-12-26 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-26T13:42 [skip ci] |
+| `5977691` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `3099b2a` | 2026-12-26 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51952195550 |
 | `97e7517` | 2026-12-26 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-26 [skip ci] |
 | `97e7517` | 2026-12-26 | [sport-vocabulary-2026-12-26T07-29-25-428Z.json](sport-vocabulary-2026-12-26T07-29-25-428Z.json) | drift-sentinel: ok on 2026-12-26 [skip ci] |
 | `ba736f6` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `8265a8a` | 2026-12-26 | [cc-session-2026-12-26-gio-player-run.md](cc-session-2026-12-26-gio-player-run.md) | feat: one player's run of matches, and what changed lately (GIO, player half) |
+| `2e4b692` | 2026-12-26 | [cc-session-2026-12-26-gio-dismissal-swing.md](cc-session-2026-12-26-gio-dismissal-swing.md) | feat: the shots either side of a dismissal, the first analysis (GIO phase four) |
+| `f331c93` | 2026-12-26 | [cc-session-2026-12-26-gio-intelligence-record.md](cc-session-2026-12-26-gio-intelligence-record.md) | feat: the intelligence record and the analysis contracts (GIO phase three) |
 | `500812f` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `bd9babc` | 2026-12-26 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51885244388 |
 | `0bad1b2` | 2026-12-26 | [cc-session-2026-12-26-session-hook-upgrade.md](cc-session-2026-12-26-session-hook-upgrade.md) | feat: add hash-based npm install skip to SessionStart hook |
