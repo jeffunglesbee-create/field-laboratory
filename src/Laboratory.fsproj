@@ -40,6 +40,7 @@
     <Compile Include="Prose.fs" />
     <Compile Include="Ceiling.fs" />
     <Compile Include="Journalism.fs" />
+    <Compile Include="Intelligence.fs" />
     <Compile Include="Corpus.fs" />
     <Compile Include="Scoreline.fs" />
     <!-- When a live brief is from (A5 of the finality CC-CMD): a pure rule over the relay's `updated_at`, with the clock

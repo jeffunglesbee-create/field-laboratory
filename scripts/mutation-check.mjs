@@ -504,6 +504,54 @@ const MUTATIONS = [
     expect: 'node build/VerifyMain.js',
   },
   {
+    id: 'intelligence-concludes-on-too-little',
+    file: 'src/Intelligence.fs',
+    claim: 'a method that has not seen enough concludes nothing',
+    find: '    if sample < need then\n',
+    replace: '    if sample < 0 then\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'intelligence-still-possible-reads-as-ruled-out',
+    file: 'src/Intelligence.fs',
+    claim: 'an explanation still possible keeps a claim open',
+    find: '                | Untested\n                | StillPossible _ -> true)',
+    replace: '                | Untested -> true\n                | StillPossible _ -> false)',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'intelligence-age-of-the-newest-input',
+    file: 'src/Intelligence.fs',
+    claim: 'a finding is as fresh as its oldest input',
+    find: '    |> List.min\n',
+    replace: '    |> List.max\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'intelligence-age-skips-the-tests',
+    file: 'src/Intelligence.fs',
+    claim: 'the facts that tested an alternative count toward the age',
+    find: '    (fst f.Evidence.Facts :: snd f.Evidence.Facts) @ tested\n',
+    replace: '    (fst f.Evidence.Facts :: snd f.Evidence.Facts)\n',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'intelligence-one-test-marks-every-alternative',
+    file: 'src/Intelligence.fs',
+    claim: 'testing an alternative changes that one and no other',
+    find: 'if a.Explanation = explanation then',
+    replace: 'if true then',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'intelligence-a-blank-id-is-a-subject',
+    file: 'src/Intelligence.fs',
+    claim: 'a subject with a blank provider id is refused',
+    find: 'if blank name || (first :: rest) |> List.exists (fun p -> blank p.Provider || blank p.Id) then',
+    replace: 'if blank name then',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
     // The 2026-11-09 slate had no table row on it, and verify and live-check went
     // red on it. U.S. Bank Stadium is the row that answers that;
     // deleting it must make the suite red again. Four entries, one per claim the
@@ -6527,8 +6575,9 @@ const MUTATIONS = [
     // mutation: the last declared group never reaches the page.
     // Re-anchored 2026-10-18: "BDB scout" appended after "Second Wind".
     // Re-anchored 2026-12-18: "Brief age" appended after "BDB scout" (A5 of the finality CC-CMD).
-    find: '      "BDB scout", bdbScout ()\n      "Brief age", briefAge () ]',
-    replace: '      "BDB scout", bdbScout () ]',
+    // Re-anchored 2026-12-26: "Intelligence" appended after "Brief age" (src/Intelligence.fs).
+    find: '      "Brief age", briefAge ()\n      "Intelligence", intelligence () ]',
+    replace: '      "Brief age", briefAge () ]',
     expect: "URL='http://localhost:8080/?tab=verify' node scripts/verify-render-check.mjs",
   },
   // --- proof-check's run marker ---------------------------------------------

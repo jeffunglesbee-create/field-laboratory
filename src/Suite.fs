@@ -6408,6 +6408,121 @@ let private briefAge () : Verify.Sealed list =
           "2026-07-18 00:17:00"
           "2026-12-18 00:17:00" ]
 
+// --- the intelligence record (src/Intelligence.fs) ---------------------------
+
+let private intelligence () : Verify.Sealed list =
+    let at (hour: string) : Intelligence.SourceRef =
+        { Provider = "bsd"
+          From = "/bsd/events/1"
+          Field = "shots"
+          FetchedAt = "2026-12-26T" + hour + ":00:00Z" }
+
+    let shots (hour: string) = Intelligence.Reported("shots", 7.0, at hour)
+    let method: Intelligence.Method = { Name = "change"; Version = 1; Needs = 5 }
+
+    let team (id: string) =
+        Intelligence.subject Intelligence.Team "Ayr United" Intelligence.ByProviderId { Provider = "espn"; Id = id } []
+
+    let evidence (claim: Intelligence.Claim) (first: string) (second: string) : Intelligence.Evidence =
+        { Subjects = (Option.get (team "1"), [])
+          Claim = claim
+          Facts = (shots first, [ shots second ])
+          Window = Journalism.Tonight
+          Limits = [] }
+
+    let inferred (a: Intelligence.Test) (b: Intelligence.Test) =
+        Intelligence.Inferred(
+            "they sat deeper after the red card",
+            "fewer shots after minute 60",
+            { Explanation = "protecting a lead"; Test = a },
+            [ { Explanation = "tired legs"; Test = b } ]
+        )
+
+    let found (claim: Intelligence.Claim) =
+        match Intelligence.conclude method 5 (evidence claim "12" "11") with
+        | Intelligence.Found f -> f
+        | _ -> failwith "five observations are enough for this method"
+
+    let ruled = Intelligence.RuledOut(shots "12")
+    let possible = Intelligence.StillPossible(shots "12")
+
+    [ Verify.check "a subject with a blank provider id is refused"
+          (fun id -> (team id).IsNone)
+          ""
+          "359"
+
+      Verify.check "a method that has not seen enough concludes nothing"
+          (fun sample ->
+              Intelligence.conclude method sample (evidence (Intelligence.Measured "7 shots") "12" "11") =
+                  Intelligence.Insufficient(sample, 5))
+          4
+          5
+
+      Verify.check "enough observations make a finding, and it keeps the count"
+          (fun sample ->
+              match Intelligence.conclude method sample (evidence (Intelligence.Measured "7 shots") "12" "11") with
+              | Intelligence.Found f -> Intelligence.sampleOf f = sample
+              | _ -> false)
+          5
+          4
+
+      Verify.check "an untested alternative keeps an inferred claim open"
+          (fun test -> Intelligence.standingOf (found (inferred ruled test)) = Intelligence.Open 1)
+          Intelligence.Untested
+          ruled
+
+      Verify.check "an alternative still possible keeps it open too"
+          (fun test -> Intelligence.standingOf (found (inferred ruled test)) = Intelligence.Open 1)
+          possible
+          ruled
+
+      Verify.check "testing an alternative changes that one and no other"
+          (fun explanation ->
+              let before = found (inferred Intelligence.Untested Intelligence.Untested)
+              let after = Intelligence.testAlternative explanation ruled before
+              Intelligence.standingOf after = Intelligence.Open 1)
+          "tired legs"
+          "no such explanation"
+
+      Verify.check "a finding is as fresh as its oldest input"
+          (fun second ->
+              match Intelligence.conclude method 5 (evidence (Intelligence.Measured "7 shots") "12" second) with
+              | Intelligence.Found f -> Intelligence.asOf f = "2026-12-26T10:00:00Z"
+              | _ -> false)
+          "10"
+          "11"
+
+      Verify.check "the facts that tested an alternative count toward that age"
+          (fun hour ->
+              let claim = inferred (Intelligence.RuledOut(shots hour)) Intelligence.Untested
+              Intelligence.asOf (found claim) = "2026-12-26T09:00:00Z")
+          "09"
+          "12"
+
+      Verify.check "a subject keeps every id it was given, and how it was joined"
+          (fun linked ->
+              let second: Intelligence.ProviderId = { Provider = "bsd"; Id = "3" }
+
+              match
+                  Intelligence.subject Intelligence.Team "Ayr United" linked { Provider = "espn"; Id = "1" } [ second ]
+              with
+              | Some s ->
+                  List.length (Intelligence.idsOf s) = 2
+                  && Intelligence.linkedBy s = Intelligence.ByRule "name and date"
+              | None -> false)
+          (Intelligence.ByRule "name and date")
+          Intelligence.ByProviderId
+
+      Verify.check "a finding keeps the method that concluded it"
+          (fun version -> (Intelligence.methodOf (found (Intelligence.Measured "7 shots"))).Version = version)
+          1
+          2
+
+      Verify.check "a computed fact carries every source under it"
+          (fun fact -> List.length (Intelligence.sourcesOf fact) = 2)
+          (Intelligence.Computed("shots in all", 14.0, "sum", shots "12", [ shots "11" ]))
+          (shots "12") ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
       "Season forecasts", seasonForecast ()
@@ -6436,7 +6551,8 @@ let groups () : (string * Verify.Sealed list) list =
       "Gravity Well", gravityWell ()
       "Second Wind", secondWind ()
       "BDB scout", bdbScout ()
-      "Brief age", briefAge () ]
+      "Brief age", briefAge ()
+      "Intelligence", intelligence () ]
 
 /// The flat suite, DERIVED from the groups rather than assembled a second time.
 /// Two lists of the same eleven bindings would be two places to forget one, and

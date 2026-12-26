@@ -1,0 +1,48 @@
+# GIO phase three: the intelligence record and the analysis contracts (2026-12-26)
+
+Plan: `GIO-DEVELOPMENT-PLAN-2026-12-26.md`, sections 6 and 7. Code: `src/Intelligence.fs`. What the compiler refuses:
+`GIO-INTELLIGENCE-PROOF.md`. Built on: `Journalism.TimeWindow`, the phrase a paragraph may use for a period.
+
+## 1. The record
+
+| the plan asks for | where it is |
+|---|---|
+| subject and canonical ids | `Subject`: kind, name, one or more provider ids, joined by id or by a named rule. A FIELD id of our own joins the list when the crosswalk exists (`GIO-IDENTITY-LINKAGE-AUDIT-2026-12-26.md`, section 6) |
+| claim | `Claim`: `Measured` or `Inferred` |
+| supporting facts and sources | `Datum`: `Reported` (provider, route, field, fetch time) or `Computed` (named arithmetic over facts) |
+| time period | `Window` |
+| method | `Method`: name, version, fewest observations |
+| confidence | `standingOf`, derived: `Counted`, `AlternativesRuledOut`, `Open n`. No score is invented |
+| competing explanations | `Inferred` carries at least one `Alternative`: untested, ruled out, or still possible |
+| measured against inferred | the two claim cases |
+| freshness and limits | `asOf`, the oldest fetch time under the finding; `Limits` |
+
+## 2. What an analysis answers
+
+| `Outcome` | the plan's status |
+|---|---|
+| `Found` | ok |
+| `NothingNotable` | empty |
+| `Unavailable` | unavailable |
+| `NotApplicable` | not applicable |
+| `Insufficient have need` | looked, too little to conclude |
+
+Not attempted is an analysis that was not run: it has no outcome.
+
+## 3. The five analyses
+
+Each takes a `Scope` (subjects, measure, window) and answers with an `Outcome`.
+
+| analysis | input | what it may claim |
+|---|---|---|
+| change detection | readings over a match or season, and a pivot | the measure before and after (`Measured`) |
+| trend | one value per match, oldest first | a direction over those matches |
+| contextual comparison | one value and a named population | where the value sits in it |
+| event analysis | events, one of them, a span of minutes | what happened either side; that the event caused it is `Inferred` |
+| evidence evaluation | a finding, one alternative, further facts | `testAlternative` |
+
+## 4. Not built
+
+- No analysis is implemented. Change detection is the next step, on one real match (plan section 12).
+- No FIELD id: a subject carries provider ids only.
+- No wire form. The JSON for the relay and field-tonight is written with its first consumer, so it has one.
