@@ -1,0 +1,111 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-25",
+ "complete": true,
+ "read_at": "2026-12-26T14:28:48.424Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-25",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 121 of 121 rows for the UTC date 2026-12-25 in 1 page(s); 3 sport label(s); 10 distinct briefs; 120 clean, 1 retried-accepted, 0 refused; 1 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 121,
+  "briefs": 10,
+  "clean": 120,
+  "retried_accepted": 1,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 10,
+   "briefs": 1,
+   "clean": 9,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.1,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 2,
+    "no-clear-reading": 7,
+    "contradicts-itself": 1
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 68,
+   "briefs": 5,
+   "clean": 68,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 7,
+    "no-clear-reading": 61
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 43,
+   "briefs": 4,
+   "clean": 43,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 7,
+    "no-clear-reading": 36
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 2134,
+   "recorded_at": "2026-12-25 01:46:11",
+   "date": "2026-12-25",
+   "brief_id": "game_live_cfb_401874416",
+   "game_id": "401874416",
+   "sport": "CFB",
+   "job_id": "b2231f43-da15-4982-bad0-4d618106f46a",
+   "cycle_id": "7f3d05e9-9e60-44a3-bcd5-d8cacdcf290c",
+   "game_hash": "438dd259",
+   "outcome": "retried-accepted",
+   "first_verdict": "contradicts-itself",
+   "draft_text": "UNLV leads San Diego State 26-25 at halftime of the Sheraton Hawaiʻi Bowl on ESPN. Jackson Arnold threw for 222 yards and 4 touchdowns tonight for UNLV. Lucky Sutton rushed for 148 yards and 1 touchdown this evening for San Diego State. UNLV finished the season 8-4, while San Diego State finished 6-7.",
+   "candidate_text": "UNLV leads San Diego State 26-25 at halftime in the Sheraton Hawaiʻi Bowl on ESPN. Jackson Arnold threw 4 touchdowns tonight for UNLV, while Lucky Sutton recorded 148 rushing yards tonight for San Diego State. UNLV holds an 8-4 record this season, and San Diego State holds a 6-7 record this season.",
+   "first_hits": [
+    "contradicts-itself"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 1,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
