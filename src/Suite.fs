@@ -6607,10 +6607,26 @@ let private dismissalSwing () : Verify.Sealed list =
         some 5 true 10.0 @ some 5 false 20.0 @ some chelseaAfter true 60.0 @ some (10 - chelseaAfter) false 70.0
         @ [ card; fullTime ]
 
+    // Added time is written in the minute (90+2 is 90.02), so these rows step in whole minutes.
+    let spread (n: int) (home: bool) (from: float) =
+        [ for k in 0 .. n - 1 -> shot (from + float k, home) ]
+
+    let addedShots = [ for k in 2 .. 7 -> shot (90.0 + 0.01 * float k, true) ]
+
+    // Four shots each before the card; after it, `outsideHome` of 6 to Chelsea outside added time and 6 of 6 inside it.
+    let late (outsideHome: int) =
+        spread 4 true 10.0 @ spread 4 false 20.0 @ spread outsideHome true 60.0
+        @ spread (6 - outsideHome) false 70.0 @ addedShots @ [ card; fullTime ]
+
+    let shortOfShots (n: int) =
+        spread 4 true 10.0 @ spread 4 false 20.0 @ spread n true 60.0 @ addedShots @ [ card; fullTime ]
+
+    let noAddedTime = asPlayed |> List.map (fun e -> { e with Minute = floor e.Minute })
+
     [ Verify.check "the match as played reads as one paragraph, from the record"
           (fun events ->
               let expected =
-                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 8 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken."
+                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 8 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken. Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6."
 
               said events = expected)
           asPlayed
@@ -6696,7 +6712,37 @@ let private dismissalSwing () : Verify.Sealed list =
       Verify.check "a shot by a side that is not playing concludes nothing"
           (fun by -> run (happened DismissalSwing.Shot 20.0 by :: asPlayed) = Intelligence.Unavailable "a shot with no side")
           other
-          villa ]
+          villa
+
+      Verify.check "shots in added time are a further explanation, with both counts"
+          (fun events ->
+              says
+                  "Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6."
+                  events)
+          asPlayed
+          noAddedTime
+
+      Verify.check "a swing that already showed outside added time rules added time out"
+          (fun outside -> says "Ruled out: the run of play in added time." (late outside))
+          5
+          4
+
+      Verify.check "four shots outside added time rule nothing out"
+          (fun n -> says "Still possible: the run of play in added time." (shortOfShots n))
+          4
+          5
+
+      Verify.check "with no shot in added time the explanation is not raised"
+          (fun events -> says "The shooting swung to Chelsea" events && not (says "added time" events))
+          noAddedTime
+          asPlayed
+
+      Verify.check "ruling added time out does not rule chance out"
+          (fun events ->
+              says "Ruled out: the run of play in added time." events
+              && says "Not tested: chance, on this few shots." events)
+          (late 5)
+          (late 5 @ [ happened DismissalSwing.Substitution 88.0 chelsea ]) ]
 
 // --- one player's run of matches (src/PlayerRun.fs, src/Change.fs) ------------
 

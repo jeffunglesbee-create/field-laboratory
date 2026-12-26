@@ -18,7 +18,7 @@ type Happening =
 /// Five shots either side is the fewest it will compare.
 let swingMethod: Method =
     { Name = "share of the shots either side of a dismissal"
-      Version = 1
+      Version = 2
       Needs = 5 }
 
 /// A share has to move by this many points before it is reported.
@@ -37,6 +37,9 @@ let private ordinal (minute: float) =
         | _ -> "th"
 
     if added > 0 then sprintf "%d+%d" whole added else sprintf "%d%s" whole suffix
+
+/// `Minute` is the match minute plus added/100, so a fraction means added time.
+let private inAddedTime (e: Occurrence<Happening>) = e.Minute - floor e.Minute > 0.001
 
 let private percent (part: int) (whole: int) = int (round (100.0 * float part / float whole))
 
@@ -71,6 +74,35 @@ let private taken (lead: string) (name: string) (side: Subject) (shots: Occurren
         "shots by the side / shots by both sides",
         Reported(sprintf "%d shots by %s" count name, float count, source),
         [ Reported(sprintf "%d shots by both sides" total, float total, source) ]
+    )
+
+/// Added time as a fact: what the gainer took of the shots after the card, inside added time and outside it.
+let private inAndOutside
+    (name: string)
+    (side: Subject)
+    (inside: Occurrence<Happening> list)
+    (outside: Occurrence<Happening> list)
+    (seen: SourceRef)
+    =
+    let own (xs: Occurrence<Happening> list) = xs |> List.filter (fun s -> s.By = Some side) |> List.length
+    let source = oldest (inside @ outside) seen
+
+    let counted (what: string) (count: int) =
+        Reported(sprintf "%d %s" count what, float count, source)
+
+    let rest =
+        match outside with
+        | [] -> "and no shot was taken outside it"
+        | _ -> sprintf "and outside it %d of the %d" (own outside) (List.length outside)
+
+    Computed(
+        sprintf "In added time after the card %s took %d of the %d shots, %s" name (own inside) (List.length inside) rest,
+        (if List.isEmpty outside then 0.0 else float (own outside) / float (List.length outside)),
+        "shots by the side / shots by both sides, after the card and outside added time",
+        counted (sprintf "shots by %s after the card outside added time" name) (own outside),
+        [ counted "shots by both sides after the card outside added time" (List.length outside)
+          counted (sprintf "shots by %s in added time after the card" name) (own inside)
+          counted "shots by both sides in added time after the card" (List.length inside) ]
     )
 
 let private swing
@@ -150,12 +182,28 @@ let private swing
                                   (ordinal first)
                             Test = (if already then RuledOut fact else StillPossible fact) } ]
 
+                // The swing has to show without added time too, on as few shots as anything else here.
+                let added =
+                    match after |> List.partition inAddedTime with
+                    | [], _ -> []
+                    | inside, outside ->
+                        let fact = inAndOutside name gainer inside outside input.Around.Told
+
+                        let without =
+                            List.length outside >= swingMethod.Needs
+                            && shareOf gainer outside - shareOf gainer before >= points
+
+                        [ { Explanation = "the run of play in added time"
+                            Test = (if without then RuledOut fact else StillPossible fact) } ]
+
+                // Added time is a check on the reading, not a rival to chance: it never takes chance's place.
                 let others =
-                    match chasing @ changes with
-                    | [] ->
-                        [ { Explanation = "chance, on this few shots"
-                            Test = Untested } ]
-                    | found -> found
+                    (match chasing @ changes with
+                     | [] ->
+                         [ { Explanation = "chance, on this few shots"
+                             Test = Untested } ]
+                     | found -> found)
+                    @ added
 
                 let ownShots (xs: Occurrence<Happening> list) =
                     xs |> List.filter (fun s -> s.By = Some gainer) |> List.length

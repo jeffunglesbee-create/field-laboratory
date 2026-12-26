@@ -61,6 +61,9 @@ minutes either side that are read.
 **Claim:** inferred, never measured: the count is a fact, and that the dismissal moved it is a reading. Beside it: a side
 that was behind (chasing), the next changes after the card (ruled out only when at least five shots before them already
 showed the move), and, when the record holds neither, chance, marked untested.
+Version 2 (same day) adds added time: when any shot after the card was taken in added time, it is named too, with the
+gainer's count inside and outside it. It is ruled out only when at least five shots after the card and outside added time
+already show the move. It never takes the place of the chance line.
 
 
 ## The second analysis: one player's run of matches (`src/PlayerRun.fs`, `src/Change.fs`, 2026-12-26)
