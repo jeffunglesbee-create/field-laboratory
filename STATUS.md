@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**FAILURE** on `4a1ea9f` at "Render check against the LIVE slate" — 1 of 125 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 51980674035](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51980674035)
+**FAILURE** on `dd04b1f` at "Render check against the LIVE slate" — 1 of 125 steps did not run behind it; 1 steps before it were skipped by their own `if` — [run 51998340495](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/51998340495)
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `333bee6`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `db339ee` — failing step unknown: the run's steps could not be read — [run 52000277818](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/52000277818)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `3099b2a` — behind newest deployable `9b7981f` (deploy not landed) |
+| Cloudflare Workers | live | `3099b2a` — behind newest deployable `3c000fb` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
