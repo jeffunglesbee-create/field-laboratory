@@ -98,6 +98,13 @@ type Standing =
 
 // --- findings ----------------------------------------------------------------
 
+/// The time a finding is about.
+type Period =
+    /// A phrase the prose style accepts: a season, a series, a run of games.
+    | Named of TimeWindow
+    /// One match, by its FIELD day.
+    | WithinMatch of day: string
+
 /// A named way of reaching a claim, and the fewest observations it will reach one from.
 type Method =
     { Name: string
@@ -108,7 +115,7 @@ type Evidence =
     { Subjects: Subject * Subject list
       Claim: Claim
       Facts: Datum * Datum list
-      Window: TimeWindow
+      Window: Period
       Limits: string list }
 
 type Finding =
@@ -185,6 +192,38 @@ let testAlternative (explanation: string) (test: Test) (f: Finding) : Finding =
         { f with
             Evidence = { f.Evidence with Claim = Inferred(statement, reasoning, mark first, List.map mark rest) } }
 
+// --- words -------------------------------------------------------------------
+
+let private sentence (s: string) =
+    if s.EndsWith "." then s else s + "."
+
+let private statementOf (d: Datum) =
+    match d with
+    | Reported(statement, _, _) -> statement
+    | Computed(statement, _, _, _, _) -> statement
+
+/// The paragraph for a finding, written from the record and nothing else: the claim, the facts under it, and every
+/// other explanation with what is known about it.
+let paragraph (f: Finding) : string =
+    let facts =
+        (fst f.Evidence.Facts :: snd f.Evidence.Facts) |> List.map (statementOf >> sentence)
+
+    let claim =
+        match f.Evidence.Claim with
+        | Measured statement -> [ sentence statement ]
+        | Inferred(statement, _, _, _) -> [ sentence statement ]
+
+    let others =
+        alternativesOf f.Evidence.Claim
+        |> List.map (fun a ->
+            match a.Test with
+            | Untested -> sprintf "Not tested: %s." a.Explanation
+            | RuledOut by -> sprintf "Ruled out: %s. %s" a.Explanation (sentence (statementOf by))
+            | StillPossible because ->
+                sprintf "Still possible: %s. %s" a.Explanation (sentence (statementOf because)))
+
+    String.concat " " (claim @ facts @ others)
+
 // --- analysis inputs (plan section 7) ----------------------------------------
 //
 // Declared here so that every analysis takes the same subjects, facts and window and answers with an `Outcome`.
@@ -193,7 +232,7 @@ let testAlternative (explanation: string) (test: Test) (f: Finding) : Finding =
 type Scope =
     { About: Subject * Subject list
       Measure: string
-      Window: TimeWindow }
+      Window: Period }
 
 /// One reading of a measure at a point in a match or a season.
 type Observation =
@@ -201,10 +240,11 @@ type Observation =
       Value: float
       Seen: SourceRef }
 
-/// Something that happened.
-type Occurrence =
+/// Something that happened. `'what` is the sport's own list of happenings, so an analysis cannot be handed a word it
+/// does not know. `Minute` is the match minute plus added/100: 45+2 is 45.02 and sorts before 46. `By` is the side.
+type Occurrence<'what> =
     { Minute: float
-      What: string
+      What: 'what
       By: Subject option
       Told: SourceRef }
 
@@ -227,10 +267,10 @@ type ComparisonInput =
       Population: string }
 
 /// Event analysis: what happened in the minutes either side of one event.
-type EventInput =
+type EventInput<'what> =
     { Scope: Scope
-      Events: Occurrence list
-      Around: Occurrence
+      Events: Occurrence<'what> list
+      Around: Occurrence<'what>
       Span: float }
 
 type Analysis<'input> = 'input -> Outcome

@@ -6427,7 +6427,7 @@ let private intelligence () : Verify.Sealed list =
         { Subjects = (Option.get (team "1"), [])
           Claim = claim
           Facts = (shots first, [ shots second ])
-          Window = Journalism.Tonight
+          Window = Intelligence.Named Journalism.Tonight
           Limits = [] }
 
     let inferred (a: Intelligence.Test) (b: Intelligence.Test) =
@@ -6523,6 +6523,181 @@ let private intelligence () : Verify.Sealed list =
           (Intelligence.Computed("shots in all", 14.0, "sum", shots "12", [ shots "11" ]))
           (shots "12") ]
 
+// --- the dismissal swing (src/DismissalSwing.fs) ------------------------------
+
+// Chelsea 0-2 Aston Villa, 2026-12-21, BSD event 209689. The minutes and sides below were generated from
+// /bsd/events/209689/shotmap and /incidents as the relay served them on 2026-12-26T05:40Z.
+let private dismissalSwing () : Verify.Sealed list =
+    let seen: Intelligence.SourceRef =
+        { Provider = "bsd"
+          From = "/bsd/events/209689"
+          Field = "shotmap, incidents"
+          FetchedAt = "2026-12-26T05:40:35Z" }
+
+    let side (name: string) (id: string) =
+        Option.get (
+            Intelligence.subject Intelligence.Team name Intelligence.ByProviderId { Provider = "espn"; Id = id } []
+        )
+
+    let chelsea = side "Chelsea" "363"
+    let villa = side "Aston Villa" "362"
+    let other = side "Arsenal" "359"
+
+    let game =
+        Option.get (
+            Intelligence.subject
+                Intelligence.Match
+                "Chelsea v Aston Villa"
+                (Intelligence.ByRule "the relay's archive row holds both ids")
+                { Provider = "espn"; Id = "401879202" }
+                [ { Provider = "bsd"; Id = "209689" } ]
+        )
+
+    let happened (what: DismissalSwing.Happening) (minute: float) (by: Intelligence.Subject) =
+        ({ Minute = minute
+           What = what
+           By = Some by
+           Told = seen }
+        : Intelligence.Occurrence<DismissalSwing.Happening>)
+
+    let shot (minute: float, home: bool) =
+        happened DismissalSwing.Shot minute (if home then chelsea else villa)
+
+    let shots =
+        [
+          4.0, false; 5.0, false; 9.0, false; 9.0, true; 30.0, true; 31.0, true; 31.0, true
+          36.0, true; 37.0, false; 41.0, true; 42.0, false; 44.0, true; 45.02, true; 45.03, false
+          50.0, false; 63.0, false; 69.0, true; 74.0, true; 80.0, true; 81.0, false; 88.0, true
+          90.02, true; 90.02, true; 90.02, true; 90.02, true; 90.04, true; 90.09, true; 90.09, true ]
+        |> List.map shot
+
+    let goals = [ 9.0; 37.0 ] |> List.map (fun m -> happened DismissalSwing.Goal m villa)
+
+    let changes =
+        [ 62.0, chelsea; 62.0, chelsea; 73.0, villa; 78.0, villa; 80.0, chelsea; 88.0, villa ]
+        |> List.map (fun (m, by) -> happened DismissalSwing.Substitution m by)
+
+    let card = happened DismissalSwing.Dismissal 55.0 villa
+    let fullTime = { card with What = DismissalSwing.FullTime; Minute = 90.0; By = None }
+    let asPlayed = shots @ goals @ changes @ [ card; fullTime ]
+
+    let input (around: Intelligence.Occurrence<DismissalSwing.Happening>) events : Intelligence.EventInput<DismissalSwing.Happening> =
+        { Scope =
+            { About = (game, [ chelsea; villa ])
+              Measure = "share of the shots"
+              Window = Intelligence.WithinMatch "2026-12-21" }
+          Events = events
+          Around = around
+          Span = 200.0 }
+
+    let run events = DismissalSwing.analyse (input card events)
+
+    let said events =
+        match run events with
+        | Intelligence.Found f -> Intelligence.paragraph f
+        | other -> sprintf "%A" other
+
+    let says (piece: string) events = (said events).Contains piece
+
+    // `n` shots a side, at minutes `from`, `from` + 0.01, and so on.
+    let some (n: int) (home: bool) (from: float) =
+        [ for k in 0 .. n - 1 -> shot (from + 0.01 * float k, home) ]
+
+    let balanced (chelseaAfter: int) =
+        some 5 true 10.0 @ some 5 false 20.0 @ some chelseaAfter true 60.0 @ some (10 - chelseaAfter) false 70.0
+        @ [ card; fullTime ]
+
+    [ Verify.check "the match as played reads as one paragraph, from the record"
+          (fun events ->
+              let expected =
+                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 8 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken."
+
+              said events = expected)
+          asPlayed
+          (shots @ goals @ [ card; fullTime ])
+
+      Verify.check "a record that stops before full time concludes nothing"
+          (fun events -> run events = Intelligence.Unavailable "the record of this match does not reach full time")
+          (shots @ goals @ changes @ [ card ])
+          asPlayed
+
+      Verify.check "four shots on one side of the card are not enough"
+          (fun events -> run events = Intelligence.Insufficient(4, 5))
+          (some 2 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
+          (some 3 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
+
+      Verify.check "a share that moved by less than twenty points is not reported"
+          (fun after ->
+              match run (balanced after) with
+              | Intelligence.NothingNotable _ -> true
+              | _ -> false)
+          6
+          7
+
+      Verify.check "a spell that already showed the swing rules out the later changes"
+          (fun n ->
+              says
+                  "Ruled out: the changes Chelsea made in the 62nd minute."
+                  (some 4 true 10.0 @ some 4 false 20.0 @ some n true 56.0 @ some 3 true 70.0
+                   @ changes @ [ card; fullTime ]))
+          5
+          4
+
+      Verify.check "chasing is raised only for a side that was behind"
+          (fun events -> says "chasing the game" events)
+          asPlayed
+          (shots @ changes @ [ card; fullTime ])
+
+      Verify.check "a shot in the card's own minute is counted on neither side of it"
+          (fun minute -> says "Before it Chelsea took 8 of the 15 shots." (shot (minute, false) :: asPlayed))
+          55.0
+          54.0
+
+      Verify.check "with nothing else in the record, chance is named and not tested"
+          (fun events -> says "Not tested: chance, on this few shots." events)
+          (shots @ [ card; fullTime ])
+          asPlayed
+
+      Verify.check "a minute in stoppage time is written 45+2, and others as 1st, 2nd, 3rd, 11th and 55th"
+          (fun (words: string list) ->
+              let written =
+                  [ 45.02; 1.0; 2.0; 3.0; 11.0; 55.0 ]
+                  |> List.map (fun m ->
+                      let around = { card with Minute = m }
+                      let spread = some 3 true 0.0 @ some 3 false 0.0 @ some 6 true 80.0 @ [ around; fullTime ]
+
+                      match DismissalSwing.analyse (input around spread) with
+                      | Intelligence.Found f -> Intelligence.paragraph f
+                      | other -> sprintf "%A" other)
+
+              List.forall2
+                  (fun (text: string) (word: string) -> text.Contains(sprintf "sent off in the %s minute" word))
+                  written
+                  words)
+          [ "45+2"; "1st"; "2nd"; "3rd"; "11th"; "55th" ]
+          [ "45th"; "1st"; "2nd"; "3rd"; "11th"; "55th" ]
+
+      Verify.check "an event that is not a dismissal is not this analysis"
+          (fun what ->
+              match DismissalSwing.analyse (input { card with What = what } asPlayed) with
+              | Intelligence.NotApplicable _ -> true
+              | _ -> false)
+          DismissalSwing.Goal
+          DismissalSwing.Dismissal
+
+      Verify.check "a card shown to neither side of the match concludes nothing"
+          (fun by ->
+              match DismissalSwing.analyse (input { card with By = Some by } asPlayed) with
+              | Intelligence.Unavailable _ -> true
+              | _ -> false)
+          other
+          villa
+
+      Verify.check "a shot by a side that is not playing concludes nothing"
+          (fun by -> run (happened DismissalSwing.Shot 20.0 by :: asPlayed) = Intelligence.Unavailable "a shot with no side")
+          other
+          villa ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
       "Season forecasts", seasonForecast ()
@@ -6551,6 +6726,7 @@ let groups () : (string * Verify.Sealed list) list =
       "Gravity Well", gravityWell ()
       "Second Wind", secondWind ()
       "BDB scout", bdbScout ()
+      "Dismissal swing", dismissalSwing ()
       "Brief age", briefAge ()
       "Intelligence", intelligence () ]
 

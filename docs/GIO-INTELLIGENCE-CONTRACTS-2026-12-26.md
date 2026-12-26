@@ -10,7 +10,7 @@ Plan: `GIO-DEVELOPMENT-PLAN-2026-12-26.md`, sections 6 and 7. Code: `src/Intelli
 | subject and canonical ids | `Subject`: kind, name, one or more provider ids, joined by id or by a named rule. A FIELD id of our own joins the list when the crosswalk exists (`GIO-IDENTITY-LINKAGE-AUDIT-2026-12-26.md`, section 6) |
 | claim | `Claim`: `Measured` or `Inferred` |
 | supporting facts and sources | `Datum`: `Reported` (provider, route, field, fetch time) or `Computed` (named arithmetic over facts) |
-| time period | `Window` |
+| time period | `Window`: a prose phrase (`Named`) or one match by its day (`WithinMatch`) |
 | method | `Method`: name, version, fewest observations |
 | confidence | `standingOf`, derived: `Counted`, `AlternativesRuledOut`, `Open n`. No score is invented |
 | competing explanations | `Inferred` carries at least one `Alternative`: untested, ruled out, or still possible |
@@ -46,3 +46,19 @@ Each takes a `Scope` (subjects, measure, window) and answers with an `Outcome`.
 - No analysis is implemented. Change detection is the next step, on one real match (plan section 12).
 - No FIELD id: a subject carries provider ids only.
 - No wire form. The JSON for the relay and field-tonight is written with its first consumer, so it has one.
+
+## The first analysis: the shots either side of a dismissal (`src/DismissalSwing.fs`, 2026-12-26)
+
+**Input:** `EventInput<Happening>`. `Scope.About` holds the match and its two teams (and may hold others). `Events` are
+`Shot`, `Goal`, `Substitution`, `Dismissal` and `FullTime`, each with its side and its source; `Minute` is the minute plus
+added/100. Own goals and shootout kicks are left out of the shots by the caller. `Around` is the dismissal. `Span` is the
+minutes either side that are read.
+
+**Output:** `Found` only when each side of the card has five shots and a side's share moved by twenty points or more.
+`Unavailable` when the record does not reach full time, or a shot or the card has no side in the match. `Insufficient`,
+`NothingNotable` and `NotApplicable` as named.
+
+**Claim:** inferred, never measured: the count is a fact, and that the dismissal moved it is a reading. Beside it: a side
+that was behind (chasing), the next changes after the card (ruled out only when at least five shots before them already
+showed the move), and, when the record holds neither, chance, marked untested.
+
