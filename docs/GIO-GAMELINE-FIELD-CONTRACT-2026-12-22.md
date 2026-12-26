@@ -382,7 +382,7 @@ The prototype page's Game Intelligence block shows the newer facts: occasion, st
 
 **field-tonight, later on 2026-12-24 (owner: option 1; commit `f3a56d6`, pushed and deployed: the live `version.txt` read equal to it).** The Dossier has one new block read from `/v2/gio`, with only what the page lacked: down and distance or outs and the last play for a game in play, team figures, and injury counts (not for the NFL). Soccer is never asked. Its decoder now keeps a record whose `id`, `sport`, `league` or `state` is null. Confidence gate there 15 of 15; the deployed page has not been rendered.
 
-**Found after that deploy:** the page asks with ESPN's event id, and for the NHL the relay answered 404 (4 of 4 games of 2026-12-22; the five other sports asked answered 200). Fixed the same day (relay commit `ea4afc3c8`, deploy run 51629795277): on the deployed relay 27 of 27 NHL ids of 2026-12-20 to 12-22 answer, and in the field-tonight build against it 11 of 11 NHL Dossiers of 12-22 show the block. The deployed page's own address was not loaded.
+**Found after that deploy:** the page asks with ESPN's event id, and for the NHL the relay answered 404 (4 of 4 games of 2026-12-22; the five other sports asked answered 200). Fixed the same day (relay commit `ea4afc3c8`, deploy run 51629795277): on the deployed relay 27 of 27 NHL ids of 2026-12-20 to 12-22 answer, and in the field-tonight build against it 11 of 11 NHL Dossiers of 12-22 show the block. The deployed page's own address was not loaded then; it was at 22:33Z the same day (NHL 2026-12-22 event 401892983 and an NBA game, both PASS; field-tonight `9975e17`).
 
 ## 7. Where the replies and the measurements differ
 
