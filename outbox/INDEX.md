@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `97e7517` | 2026-12-26 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-26 [skip ci] |
+| `97e7517` | 2026-12-26 | [sport-vocabulary-2026-12-26T07-29-25-428Z.json](sport-vocabulary-2026-12-26T07-29-25-428Z.json) | drift-sentinel: ok on 2026-12-26 [skip ci] |
+| `ba736f6` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
+| `500812f` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `bd9babc` | 2026-12-26 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 51885244388 |
 | `0bad1b2` | 2026-12-26 | [cc-session-2026-12-26-session-hook-upgrade.md](cc-session-2026-12-26-session-hook-upgrade.md) | feat: add hash-based npm install skip to SessionStart hook |
 | `8d552ad` | 2026-12-25 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-25T23:12 [skip ci] |

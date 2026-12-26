@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `bd9babc`
+`live-check` (post-deploy, against the deployed page): **green** on `500812f` — but that is not `main` HEAD
 
 ## Is it published?
 
@@ -18,11 +18,11 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `bd9babc` — newest deployable `0bad1b2` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `500812f` — newest deployable `0bad1b2` is live ✓ (docs on top) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
 
-`ok` on 2026-12-25 — 8 games, 0 malformed (301 runs logged)
+`ok` on 2026-12-26 — 0 games, 0 malformed (302 runs logged)
 
 Full history: [`outbox/drift-log.md`](outbox/drift-log.md)
