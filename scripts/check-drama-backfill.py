@@ -83,6 +83,25 @@ MLB_OK = {"plays": [
     {"homeScore": 3, "awayScore": 3, "period": {"number": 9}, "clock": {"displayValue": ""}, "outs": 2,
      "onSecond": {}, "pitchCount": {"balls": 3, "strikes": 2}},
 ]}
+def hoops(*states, column=None):
+    """An ESPN basketball summary. A state is (period, clock text, home points so far, away points so far); each side's
+    increase becomes a scoring play. `column` overwrites ESPN's running score on the last play, as some real games do."""
+    plays, seen = [], {"10": 0, "20": 0}
+    for q, c, h, a in states:
+        for team, now in (("10", h), ("20", a)):
+            if now != seen[team]:
+                value, seen[team] = now - seen[team], now
+                plays.append({"period": {"number": q}, "clock": {"displayValue": c}, "homeScore": seen["10"], "awayScore": seen["20"],
+                              "scoringPlay": True, "scoreValue": value, "team": {"id": team}})
+        if not plays:
+            plays.append({"period": {"number": q}, "clock": {"displayValue": c}, "homeScore": 0, "awayScore": 0})
+    if column:
+        plays[-1]["homeScore"], plays[-1]["awayScore"] = column
+    return {"header": {"competitions": [{"competitors": [{"homeAway": "home", "team": {"id": "10"}}, {"homeAway": "away", "team": {"id": "20"}}]}]},
+            "plays": plays}
+
+
+BASKETBALL_OK = hoops((1, "12:00", 0, 0), (4, "1:00", 1, 1))
 DROP = object()  # answer by closing the connection
 # Every answer from a Cloudflare Worker carries cf-ray, whose last segment is the data centre that served it;
 # the relay's ESPN pass-through also stamps X-RELAY-Error: espn-summary-<status> on a non-OK answer
@@ -165,7 +184,7 @@ class Relay:
                     return 200, {"plays": []}, "application/json"
                 if how == NOKEYEVENTS:
                     return 200, {"keyEvents": []}, "application/json"
-                return 200, (MLB_OK if m.group(1) in ("baseball", "basketball") else SOCCER_OK), "application/json"
+                return 200, (MLB_OK if m.group(1) == "baseball" else BASKETBALL_OK if m.group(1) == "basketball" else SOCCER_OK), "application/json"
             if method == "POST" and path == "/d1/execute":
                 if headers.get("X-FIELD-Relay") != "stand-in":
                     return 401, "unauthorized", "text/plain"
@@ -620,6 +639,56 @@ def reset_row(t, script):
     r = reset_relay()
     code, log = run_script(rs, r, secret=None)
     t.ok("reset: no secret, no call", code == 1 and not r.d1 and "RELAY_SHARED_SECRET is not set" in log, f"exit {code} calls {r.d1} {log[-200:]}")
+
+
+# The only close moment is inside the last minute, where ESPN writes the clock as seconds with no colon ("34.8").
+# Three points apart in the fourth with under two minutes left is 0.82 * 52 + 18 = 61; read as 34 MINUTES it is 53,
+# and on the soccer scale the opening tie (52) is the most this game reaches.
+LAST_MINUTE = hoops((1, "12:00", 0, 0), (1, "6:00", 20, 2), (4, "5:00", 90, 72), (4, "34.8", 93, 90))
+
+
+@scenario
+def basketball(t, script):
+    for sport, league in (("NBA", "nba"), ("WNBA", "wnba")):
+        tag = f"{sport} final"
+        g = game(1, sport, event=4301, score=(93, 90))
+        r = Relay([g], espn={"4301": LAST_MINUTE})
+        code, log = run_script(script, r)
+        got = reading(r, g["id"])
+        t.ok(f"{tag}: scored from the play-by-play, exit 0", got is not None and got[0] == 61 and code == 0, f"{got} exit {code}: {log[-300:]}")
+        t.ok(f"{tag}: the arc holds one reading per play", got is not None and isinstance(got[1], list) and len(got[1]) == len(LAST_MINUTE["plays"]), str(got))
+        t.ok(f"{tag}: asked under its own league", r.slugs.get("4301") == league, str(r.slugs))
+        # the reading must rebuild the game's own final, as a soccer reading must
+        bad = game(2, sport, event=4302, score=(100, 99))
+        r = Relay([bad], espn={"4302": LAST_MINUTE})
+        code, log = run_script(script, r)
+        t.ok(f"{tag} whose plays rebuild another score: nothing written, deferred", not r.writes and "[disagree]" in log and "rebuild 93-90" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    # ESPN's running score column ends two points off in some games; the scoring plays still add up
+    g = game(5, "NBA", event=4305, score=(93, 90))
+    drift = hoops((1, "12:00", 0, 0), (1, "6:00", 20, 2), (4, "5:00", 90, 72), (4, "34.8", 93, 90), column=(95, 90))
+    r = Relay([g], espn={"4305": drift})
+    code, log = run_script(script, r)
+    got = reading(r, g["id"])
+    t.ok("NBA whose running score ends off: scored from the scoring plays", got is not None and got[0] == 61 and code == 0, f"{got} exit {code}: {log[-300:]}")
+    # a week on, plays that still do not rebuild the final are left alone and stop failing the run
+    old = game(6, "NBA", event=4306, date="2026-10-20", score=(100, 99))
+    r = Relay([old], espn={"4306": LAST_MINUTE})
+    code, log = run_script(script, r)
+    t.ok("an old NBA game whose plays disagree: nothing written, the run is green, the line names it",
+         not r.writes and code == 0 and any("[unbuildable]" in ln and "4306" in ln and "rebuild 93-90" in ln for ln in log.splitlines()) and "[error]" not in log, f"{r.writes} exit {code}: {log[-300:]}")
+    # a summary that names no home team cannot be added up, so nothing is written
+    g = game(7, "NBA", event=4307, score=(93, 90))
+    r = Relay([g], espn={"4307": {"plays": LAST_MINUTE["plays"]}})
+    code, log = run_script(script, r)
+    t.ok("NBA summary with no home team: nothing written, deferred", not r.writes and "no home team" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(3, "NBA", event=4303)
+    r = Relay([g], espn={"4303": 403})
+    code, log = run_script(script, r)
+    t.ok("NBA read refused (403): nothing written, the row stays NULL", not r.writes and "[deferred]" in log and code == 1, f"{r.writes} exit {code}: {log[-300:]}")
+    g = game(4, "NBA", event=4304)
+    r = Relay([g], espn={"4304": 404})
+    code, log = run_script(script, r)
+    t.ok("NBA event ESPN does not have (404): the 0 mark, once", reading(r, g["id"]) == (0, None) and "[absent]" in log, f"{r.writes}: {log[-300:]}")
 
 
 RESET_SCRIPT = [DEFAULT_RESET]

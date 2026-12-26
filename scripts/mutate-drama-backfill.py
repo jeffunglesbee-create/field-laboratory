@@ -54,7 +54,7 @@ MUTATIONS = [
      ["absent_event"], "a soccer event ESPN does not have is never marked"),
     ("D12 the MLB reader drops the status", "throw new EspnStatusError(`ESPN MLB ${res.status} for event ${espnEventId} [${servedBy(res)}]`, res.status);", "throw new Error(`ESPN MLB ${res.status} for event ${espnEventId} [${servedBy(res)}]`);",
      ["absent_event"], "an MLB event ESPN does not have is never marked"),
-    ("D13 the WNBA reader drops the status", "throw new EspnStatusError(`ESPN WNBA ${res.status} for event ${espnEventId} [${servedBy(res)}]`, res.status);", "throw new Error(`ESPN WNBA ${res.status} for event ${espnEventId} [${servedBy(res)}]`);",
+    ("D13 the WNBA reader drops the status", "throw new EspnStatusError(`ESPN ${league.toUpperCase()} ${res.status} for event ${espnEventId} [${servedBy(res)}]`, res.status);", "throw new Error(`ESPN ${league.toUpperCase()} ${res.status} for event ${espnEventId} [${servedBy(res)}]`);",
      ["absent_event"], "a WNBA event ESPN does not have is never marked"),
     ("D14 a refused 0 write is forgotten", "            deferred.add(game.id);\n            console.error(`  [deferred] ${label}: the 0 was not stored", "            console.error(`  [deferred] ${label}: the 0 was not stored",
      ["refused_write"], "a game whose mark the relay refused is refetched in every batch"),
@@ -64,7 +64,7 @@ MUTATIONS = [
      ["refused_read", "absent_event"], "the next 403 is again a bare status: ESPN, the relay and Cloudflare cannot be told apart"),
     ("D17 the MLB reader stops naming where its refusal came from", "ESPN MLB ${res.status} for event ${espnEventId} [${servedBy(res)}]", "ESPN MLB ${res.status} for event ${espnEventId}",
      ["absent_event"], "an MLB refusal is a bare status"),
-    ("D18 the WNBA reader stops naming where its refusal came from", "ESPN WNBA ${res.status} for event ${espnEventId} [${servedBy(res)}]", "ESPN WNBA ${res.status} for event ${espnEventId}",
+    ("D18 the WNBA reader stops naming where its refusal came from", "ESPN ${league.toUpperCase()} ${res.status} for event ${espnEventId} [${servedBy(res)}]", "ESPN ${league.toUpperCase()} ${res.status} for event ${espnEventId}",
      ["absent_event"], "a WNBA refusal is a bare status"),
     ("D19 the relay's X-RELAY-Error stamp is dropped from the line", "${relayError === null ? 'none' : relayError}", "${'none'}",
      ["refused_read", "absent_event"], "the line cannot say whether the relay reached ESPN and ESPN refused"),
@@ -110,7 +110,7 @@ MUTATIONS = [
      ["soccer_retry_window"], "a game 8 days old is read again, a day past the ruling"),
     ("D39 the retry window is 6 days, not 7", "const SOCCER_RETRY_DAYS = 7;", "const SOCCER_RETRY_DAYS = 6;",
      ["soccer_retry_window"], "a game 7 days old, inside the ruling, is dropped a day early"),
-    ("D40 a game exactly 7 days old is outside the window", "game.date < retryCutoff) {", "game.date <= retryCutoff) {",
+    ("D40 a game exactly 7 days old is outside the window", "game.espn_event_id && game.date < retryCutoff) {", "game.espn_event_id && game.date <= retryCutoff) {",
      ["soccer_retry_window"], "the boundary day is lost: off by one against the ruling"),
     ("D41 the window binds every sport, not only soccer", "if (sport === 'soccer' && game.espn_event_id && game.date < retryCutoff) {", "if (game.espn_event_id && game.date < retryCutoff) {",
      ["soccer_retry_window"], "an old MLB, WNBA or AFL game is never scored, and the ruling was about soccer"),
@@ -140,6 +140,23 @@ MUTATIONS = [
      ["soccer_retry_window"], "the run's own total does not say how many rows were left"),
     ("D54 the window is counted forward from the run", "- SOCCER_RETRY_DAYS * 86400000", "+ SOCCER_RETRY_DAYS * 86400000",
      ["soccer_retry_window"], "every current game is outside the window and no soccer row is ever scored"),
+    # basketball: the NBA was filed under 'other' and stored 0 without a read (534 finals, 2026-10-03 to 2026-12-25)
+    ("D55 the NBA is filed under 'other' again", "  if (s === 'nba') return 'nba';\n", "",
+     ["basketball"], "every NBA final is stored as a permanent 0"),
+    ("D56 the NBA has no scoring of its own", "sport === 'wnba' || sport === 'nba') {\n    base", "sport === 'wnba') {\n    base",
+     ["basketball"], "an NBA game is scored on the soccer scale"),
+    ("D57 a clock of bare seconds is read as minutes again", "const mins = clock.includes(':') ? (parseInt(clock) || 0) : 0;", "const mins = parseInt(clock) || 0;",
+     ["basketball"], "the last minute of every basketball game is read as the middle of the quarter"),
+    ("D58 the basketball reading is not held to the final", "          if (states.length > 0) assertTallyMatches(states, game);\n", "",
+     ["basketball"], "plays of another game, or a short feed, are stored as the score"),
+    ("D59 the NBA is read under the WNBA's path", "fetchBasketballHistoricalStates(game.espn_event_id, sport);", "fetchBasketballHistoricalStates(game.espn_event_id, 'wnba');",
+     ["basketball"], "no NBA event is found"),
+    ("D60 basketball trusts ESPN's running score again", "return { homeScore, awayScore, period: p.period?.number ?? 1,", "return { homeScore: p.homeScore, awayScore: p.awayScore, period: p.period?.number ?? 1,",
+     ["basketball"], "a game whose running score ends a few points off is never scored"),
+    ("D61 an old disagreeing basketball game fails the run again", "(sport === 'nba' || sport === 'wnba') && game.date < retryCutoff) {", "false) {",
+     ["basketball"], "the scheduled workflow is red every two hours for a game whose plays never add up"),
+    ("D62 a new basketball disagreement is silenced too", "(sport === 'nba' || sport === 'wnba') && game.date < retryCutoff) {", "(sport === 'nba' || sport === 'wnba')) {",
+     ["basketball"], "a disagreement on a game played yesterday ends green"),
 ]
 
 # (name, anchor, replacement, what going unnoticed would mean)
@@ -243,7 +260,7 @@ def main():
     print("COVERAGE: which failures are stored and which are retried, the loop's end, the error count, each reader's status,")
     print("the two writes, the soccer goal filter (a converted penalty counts, a saved or missed one does not), the five exact")
     print("competition names and their slug, and the tally guard (both sides, the unreadable final, the log line, the loop's end).")
-    print("It does NOT cover the AFL reader (it fetches ESPN directly), the FIFA-ranking lookup,")
+    print("Basketball: the NBA's filing, scale, clock, path and final. It does NOT cover the AFL reader (it fetches ESPN directly), the FIFA-ranking lookup,")
     print("or the recompute posts' headers.")
     return 0 if caught == len(jobs) else 1
 
