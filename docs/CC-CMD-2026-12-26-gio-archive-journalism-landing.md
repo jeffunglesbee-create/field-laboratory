@@ -1,0 +1,28 @@
+# CC-CMD-2026-12-26-gio-archive-journalism-landing
+
+**Filed from:** the 2026-12-27 session that read antigravity's 2026-12-26 build (`antigravity/gio-journalism`, one commit in each of field-laboratory `685f7378`, field-relay-nba `5334a26d`, field-tonight `f6ea6a9`), re-ran its gates, corrected it on real archive rows and landed it.
+**Plan:** `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md`, sections 6 to 9 (archive-backed analyses, nimble shaping, click-for-claim).
+**Status:** OPEN 2026-12-27. Item 1 is done by the session that filed this. Items 2 to 5 are unblocked and not built.
+
+**BUILD-ON-A, searched 2026-12-27 by content** (`click-for-claim`, `ArchiveBrief`, `archive-backed`, over `docs/` and `outbox/` here): no open CC-CMD covers this work. The relay's NHL gap is covered by `field-relay-nba` `docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md` (addendum 2026-12-27) and is not repeated here. **LAB-FIRST-A:** `ArchiveBrief.fs` is born here and tonight carries a byte-identical copy. **NO-BDL-A:** nothing here reads BallDontLie.
+
+## Probe block (run first; every number below came from these)
+
+```bash
+git log --oneline -1                                   # 300385c8 before item 1 lands
+git ls-tree -r --name-only HEAD | grep -E "ArchiveBrief"   # empty before item 1
+cmp <(git show HEAD:src/ArchiveBrief.fs) ../field-tonight/src/ArchiveBrief.fs && echo identical   # the two copies
+node build/VerifyMain.js | tail -1                     # 674/674 checks held with item 1 (author's run reproduced 2026-12-27)
+```
+
+## Items
+
+1. **Land `src/ArchiveBrief.fs`, its `Laboratory.fsproj` line and the 9-row `"Archive brief"` suite group** (done by the filing session). Done condition: `dotnet build src/Laboratory.fsproj` 0 warnings and 0 errors, `node build/VerifyMain.js` ends `674/674 checks held`, `npm run check:unused` and `npm run check:prose` pass.
+2. **`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`** states the `ArchiveBrief` contract and the relay's `field.gio.journalism.v1` (relay `CONTRACTS.md` "GET /v2/gio/journalism"). Done condition: the document names `TraceableBrief`, `ClaimReceipt`, the numeral budget of 3, and the relay section by heading.
+3. **Mutation entries for `ArchiveBrief.fs`** in `scripts/mutation-check.mjs`, each failing the suite on purpose, then the merged record. Done condition: every new entry CAUGHT in the merged result. Tonight's copy needs its own entries in `scripts/mutations.mjs` there (`field-tonight` `outbox/cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md`, carry-forward 1).
+4. **`traceableOfFinding` and the red-card block.** Found 2026-12-27 in a browser run in field-tonight: for the Chelsea 0-2 Aston Villa red card the upgraded block dropped the two shot-count sentences ("Before it Chelsea took 5 of the 15 shots. After it Chelsea took 11 of the 13 shots.") for the sentence "Aston Villa had a player sent off in the 55th minute", because the function keeps one supporting fact of at most 2 numerals; and its caveat reads "That reading still leaves room for Chelsea were two goals behind and chasing the game." because `Alternative.Explanation` is a clause and the sentence is built for a noun phrase (the relay's `gio-journalism.js` writes "Still worth weighing: <explanation>." and is grammatical for both). The owner decides whether the red-card block carries click-for-claim at all. If it does: suite rows that keep the shot-count sentences in the clauses and make every `Alternative.Explanation` in the suite read as a sentence. Done condition: the rows exist, each with a counterexample, and field-tonight's `scripts/render-check.mjs` check "What changed: a finished match with a red card shows the paragraph..." still passes on the page.
+5. **A real D1 fixture through `ArchiveBrief`.** The suite's rows use synthetic D1-shaped rows. The relay's `outbox/gio-journalism-real-rows-2026-12-27.mjs` holds 22 real NBA rows (short team names such as "Wizards", stamps like `2026-12-26 20:33:17`); the F# side should be fed rows of that shape. Done condition: a suite row built from them, asserting the numeral count of the clauses it produces.
+
+## Rulings and holds
+
+None yet. The owner's call on item 4 (red-card block) is recorded here when made.
