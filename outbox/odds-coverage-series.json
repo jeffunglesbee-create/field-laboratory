@@ -1,47 +1,5 @@
 [
   {
-    "date": "2026-10-28",
-    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-28",
-    "at": "2026-10-28T18:14:52.007Z",
-    "sports": {
-      "MLS": {
-        "rows": 28,
-        "withOdds": 27,
-        "withDraw": 27
-      },
-      "NBA": {
-        "rows": 12,
-        "withOdds": 12,
-        "withDraw": 0
-      },
-      "NHL": {
-        "rows": 4,
-        "withOdds": 4,
-        "withDraw": 0
-      },
-      "MLB": {
-        "rows": 1,
-        "withOdds": 1,
-        "withDraw": 0
-      },
-      "Serie A": {
-        "rows": 5,
-        "withOdds": 5,
-        "withDraw": 5
-      },
-      "EFL Cup": {
-        "rows": 5,
-        "withOdds": 0,
-        "withDraw": 0
-      },
-      "CFB": {
-        "rows": 2,
-        "withOdds": 0,
-        "withDraw": 0
-      }
-    }
-  },
-  {
     "date": "2026-10-29",
     "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-10-29",
     "at": "2026-10-29T18:20:27.932Z",
@@ -2516,6 +2474,33 @@
         "rows": 5,
         "withOdds": 5,
         "withDraw": 0
+      }
+    }
+  },
+  {
+    "date": "2026-12-27",
+    "source": "https://field-relay-nba.jeffunglesbee.workers.dev/context/date/2026-12-27",
+    "at": "2026-12-27T17:58:37.073Z",
+    "sports": {
+      "NBA": {
+        "rows": 12,
+        "withOdds": 12,
+        "withDraw": 0
+      },
+      "NFL": {
+        "rows": 9,
+        "withOdds": 9,
+        "withDraw": 0
+      },
+      "NHL": {
+        "rows": 7,
+        "withOdds": 7,
+        "withDraw": 0
+      },
+      "EPL": {
+        "rows": 3,
+        "withOdds": 3,
+        "withDraw": 3
       }
     }
   }
