@@ -347,6 +347,9 @@ let analyse: Analysis<EventInput<Happening>> =
             NotApplicable "the event is not a dismissal"
         elif not (input.Events |> List.exists (fun e -> e.What = FullTime)) then
             Unavailable "the record of this match does not reach full time"
+        elif not (input.Events |> List.exists (fun e -> e.What = Shot)) then
+            // A record with no shot in it is missing them: "too few" would count a match that nobody shot in.
+            Unavailable "the record of this match holds no shot-by-shot data"
         else
             match teams, input.Around.By with
             | [ a; b ], Some carded when carded = a -> swing input carded b

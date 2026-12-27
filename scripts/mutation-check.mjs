@@ -808,6 +808,14 @@ const MUTATIONS = [
     expect: 'node build/VerifyMain.js',
   },
   {
+    id: 'swing-reads-a-missing-record-as-too-few',
+    file: 'src/DismissalSwing.fs',
+    claim: 'a record with no shot is missing them, not short of them',
+    find: 'elif not (input.Events |> List.exists (fun e -> e.What = Shot)) then',
+    replace: 'elif false then',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
     id: 'account-counts-an-empty-record',
     file: 'src/DismissalSwing.fs',
     claim: 'a record with no shot in it gives no counts',

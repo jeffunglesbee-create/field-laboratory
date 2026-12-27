@@ -55,8 +55,10 @@ added/100. Own goals and shootout kicks are left out of the shots by the caller.
 minutes either side that are read.
 
 **Output:** `Found` only when each side of the card has five shots, a side's share moved by twenty points or more, and a
-split that uneven comes up by chance less than 1 time in 20 (version 3, below). `Unavailable` when the record does not reach full time, or a shot or the card has no side in the match. `Insufficient`,
-`NothingNotable` and `NotApplicable` as named.
+split that uneven comes up by chance less than 1 time in 20 (version 3, below). `Unavailable` when the record does not reach full time, holds no shot at all, or a shot or the card has no side in the match. `Insufficient`,
+`NothingNotable` and `NotApplicable` as named. A record with no shot answered `Insufficient` until 2026-12-27 (owner's
+"say there's no shot data"): its shots are missing, so there is nothing to be short of. No finding changes, and the
+version stays 3.
 
 **Claim:** inferred, never measured: the count is a fact, and that the dismissal moved it is a reading. Beside it: a side
 that was behind (chasing), the next changes after the card (ruled out only when at least five shots before them already

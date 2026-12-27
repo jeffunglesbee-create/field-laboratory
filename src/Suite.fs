@@ -6695,6 +6695,16 @@ let private dismissalSwing () : Verify.Sealed list =
           (shots @ goals @ changes @ [ card ])
           asPlayed
 
+      Verify.check "a record with no shot in it is missing them, which is not the same as too few"
+          (fun events -> run events = Intelligence.Unavailable "the record of this match holds no shot-by-shot data")
+          (goals @ changes @ [ card; fullTime ])
+          (shot (10.0, true) :: goals @ changes @ [ card; fullTime ])
+
+      Verify.check "a record with no shot that stops before full time says it stops short"
+          (fun events -> run events = Intelligence.Unavailable "the record of this match does not reach full time")
+          (goals @ [ card ])
+          (goals @ [ card; fullTime ])
+
       Verify.check "four shots on one side of the card are not enough"
           (fun events -> run events = Intelligence.Insufficient(4, 5))
           (some 2 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
