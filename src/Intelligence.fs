@@ -197,7 +197,8 @@ let testAlternative (explanation: string) (test: Test) (f: Finding) : Finding =
 let private sentence (s: string) =
     if s.EndsWith "." then s else s + "."
 
-let private statementOf (d: Datum) =
+/// What a fact says, in words.
+let statementOf (d: Datum) =
     match d with
     | Reported(statement, _, _) -> statement
     | Computed(statement, _, _, _, _) -> statement

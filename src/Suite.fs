@@ -6648,6 +6648,15 @@ let private dismissalSwing () : Verify.Sealed list =
 
     let noAddedTime = passing |> List.map (fun e -> { e with Minute = floor e.Minute })
 
+    // The counts beside the card, in words and in order.
+    let toldOf (around: Intelligence.Occurrence<DismissalSwing.Happening>) events =
+        match DismissalSwing.account (input around events) with
+        | Some a -> [ a.Card; a.Before; a.After ] @ a.Also |> List.map Intelligence.statementOf
+        | None -> []
+
+    let told events = toldOf card events
+    let tells (piece: string) events = told events |> List.exists (fun line -> line.Contains piece)
+
     [ Verify.check "a swing past the test reads as one paragraph, from the record"
           (fun events ->
               let expected =
@@ -6804,7 +6813,73 @@ let private dismissalSwing () : Verify.Sealed list =
               let events = late outside
               says "Ruled out: the run of play in added time." events && says namesChance events)
           9
-          7 ]
+          7
+
+      Verify.check "the counts beside a card are there when nothing is read from them"
+          (fun events ->
+              told events =
+                  [ "Aston Villa had a player sent off in the 55th minute"
+                    "Before it Chelsea took 8 of the 15 shots"
+                    "After it Chelsea took 11 of the 13 shots"
+                    "The score before the minute of the card was Chelsea 0, Aston Villa 2"
+                    "Chelsea made the first changes after the card, in the 62nd minute"
+                    "Between the card and those changes no shot was taken"
+                    "In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6"
+                    "By chance alone, counts at least this uneven come up about 11% of the time" ])
+          asPlayed
+          passing
+
+      Verify.check "a split chance seldom makes is said to be under one per cent"
+          (fun events -> tells "counts at least this uneven come up less than 1% of the time" events)
+          (split 0 20 20 20)
+          asPlayed
+
+      Verify.check "no odds are given under five shots on one side of the card"
+          (fun events -> not (told events).IsEmpty && not (tells "By chance alone" events))
+          (some 2 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
+          (some 3 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
+
+      Verify.check "a record that stops short counts what it holds, and says as far as it goes"
+          (fun events -> tells "After it, as far as the record goes, Chelsea took 11 of the 13 shots" events)
+          (shots @ goals @ changes @ [ card ])
+          asPlayed
+
+      Verify.check "the counts are for the side with the extra player, whichever side was carded"
+          (fun by -> toldOf { card with By = Some by } asPlayed |> List.contains "Before it Aston Villa took 7 of the 15 shots")
+          chelsea
+          villa
+
+      Verify.check "a goal in the card's own minute is not in the score before it"
+          (fun minute ->
+              tells "was Chelsea 0, Aston Villa 2" (happened DismissalSwing.Goal minute chelsea :: asPlayed))
+          55.0
+          54.0
+
+      Verify.check "a match with no change after the card says nothing about changes"
+          (fun events -> not (told events).IsEmpty && not (tells "changes" events))
+          (asPlayed |> List.filter (fun e -> e.What <> DismissalSwing.Substitution))
+          asPlayed
+
+      Verify.check "a record with no shot in it gives no counts, rather than saying nobody shot"
+          (fun events -> (told events).IsEmpty)
+          (goals @ changes @ [ card; fullTime ])
+          asPlayed
+
+      Verify.check "no counts for a shot with no side, a card with none, or an event that is not a card"
+          (fun (around, events) -> (toldOf around events).IsEmpty)
+          (card, happened DismissalSwing.Shot 20.0 other :: asPlayed)
+          (card, asPlayed)
+
+      Verify.check "a card shown to neither side has no counts"
+          (fun by -> (toldOf { card with By = Some by } asPlayed).IsEmpty)
+          other
+          villa
+
+      Verify.check "an event that is not a dismissal has no counts"
+          (fun what -> (toldOf { card with What = what } asPlayed).IsEmpty)
+          DismissalSwing.Goal
+          DismissalSwing.Dismissal ]
+
 
 // --- one player's run of matches (src/PlayerRun.fs, src/Change.fs) ------------
 

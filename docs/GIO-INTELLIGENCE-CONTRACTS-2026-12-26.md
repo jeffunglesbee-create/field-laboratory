@@ -75,6 +75,14 @@ The test takes shots as independent. They are not quite: on 140 matches with no 
 minutes, the whole rule reported a swing in 7.9% of trials (48% under version 2), against 21% of 141 matches with a
 dismissal (59%). Read 2026-12-26 from the relay's stored BSD copies.
 
+**Counts without a reading** (`DismissalSwing.account`, 2026-12-27, owner's "1 please"): where the analysis draws nothing,
+a page may still show what the record holds: who was sent off, the shots before and after the card taken by the side with
+the extra player, the score before the card's minute, the next changes, added time, and, with five shots a side, how often
+chance alone makes counts at least that uneven. It is not an `Outcome` and claims nothing: no finding, no alternative,
+no standing. `None` for a record with no shot in it (the shots are missing, so none is counted), a shot or card with no
+side, or an event that is not a dismissal. A record that stops before full time is counted "as far as the record goes".
+The version of the method is unchanged: no verdict changed.
+
 
 ## The second analysis: one player's run of matches (`src/PlayerRun.fs`, `src/Change.fs`, 2026-12-26)
 

@@ -305,3 +305,133 @@ let analyse: Analysis<EventInput<Happening>> =
             | [ a; b ], Some carded when carded = a -> swing input carded b
             | [ a; b ], Some carded when carded = b -> swing input carded a
             | _ -> Unavailable "which of the two sides the card was shown to"
+
+/// The match as counted, for a dismissal the analysis draws nothing from: who was sent off, the shots either side of it
+/// taken by the side with the extra player, and what else was going on. Counts only; nothing here is a reading.
+type Account =
+    { Card: Datum
+      Before: Datum
+      After: Datum
+      Also: Datum list }
+
+let private shareOfTime (chance: float) =
+    match int (round (100.0 * chance)) with
+    | 0 -> "less than 1%"
+    | n -> sprintf "about %d%%" n
+
+let private counted (input: EventInput<Happening>) (carded: Subject) (opponent: Subject) (home: Subject) (away: Subject) =
+    let at = input.Around.Minute
+    let name = nameOf opponent
+    let near = input.Events |> List.filter (fun e -> e.What = Shot && abs (e.Minute - at) <= input.Span)
+    let shotsBefore = near |> List.filter (fun s -> s.Minute < at)
+    let shotsAfter = near |> List.filter (fun s -> s.Minute > at)
+    let ownOf (xs: Occurrence<Happening> list) = xs |> List.filter (fun s -> s.By = Some opponent) |> List.length
+
+    let score =
+        let scored = input.Events |> List.filter (fun e -> e.What = Goal && e.Minute < at)
+
+        let of_ (side: Subject) =
+            let count = scored |> List.filter (fun g -> g.By = Some side) |> List.length
+            count, Reported(sprintf "%d goals by %s before the card" count (nameOf side), float count, oldest scored input.Around.Told)
+
+        let h, homeGoals = of_ home
+        let a, awayGoals = of_ away
+
+        Computed(
+            sprintf "The score before the minute of the card was %s %d, %s %d" (nameOf home) h (nameOf away) a,
+            float (h - a),
+            "goals credited to each side before the minute of the card",
+            homeGoals,
+            [ awayGoals ]
+        )
+
+    let changes =
+        match input.Events |> List.filter (fun e -> e.What = Substitution && e.Minute > at) with
+        | [] -> []
+        | later ->
+            let first = later |> List.map (fun e -> e.Minute) |> List.min
+
+            let by =
+                later
+                |> List.filter (fun e -> e.Minute = first)
+                |> List.choose (fun e -> e.By |> Option.map nameOf)
+                |> List.distinct
+
+            let made =
+                match by with
+                | [] -> sprintf "The first changes after the card came in the %s minute" (ordinal first)
+                | _ ->
+                    sprintf
+                        "%s made the first changes after the card, in the %s minute"
+                        (String.concat " and " by)
+                        (ordinal first)
+
+            [ Reported(made, first, oldest later input.Around.Told)
+              taken
+                  "Between the card and those changes"
+                  name
+                  opponent
+                  (shotsAfter |> List.filter (fun s -> s.Minute < first))
+                  input.Around.Told ]
+
+    let added =
+        match List.partition inAddedTime shotsAfter with
+        | [], _ -> [] // nothing was shot in added time
+        | inside, outside -> [ inAndOutside name opponent inside outside input.Around.Told ]
+
+    // The same test, and the same fewest shots, as the analysis itself.
+    let chance =
+        if min (List.length shotsBefore) (List.length shotsAfter) < swingMethod.Needs then
+            []
+        else
+            let p = byChance (ownOf shotsBefore) (List.length shotsBefore) (ownOf shotsAfter) (List.length shotsAfter)
+
+            let count (what: string) (xs: Occurrence<Happening> list) (n: int) =
+                Reported(sprintf "%d %s" n what, float n, oldest xs input.Around.Told)
+
+            [ Computed(
+                  sprintf "By chance alone, counts at least this uneven come up %s of the time" (shareOfTime p),
+                  p,
+                  "two-sided Fisher exact test on each side's shots before and after the card",
+                  count (sprintf "shots by %s before the card" name) shotsBefore (ownOf shotsBefore),
+                  [ count "shots by both sides before the card" shotsBefore (List.length shotsBefore)
+                    count (sprintf "shots by %s after the card" name) shotsAfter (ownOf shotsAfter)
+                    count "shots by both sides after the card" shotsAfter (List.length shotsAfter) ]
+              ) ]
+
+    // A record that stops short says so in the sentence that counts what came after.
+    let afterLead =
+        if input.Events |> List.exists (fun e -> e.What = FullTime) then
+            "After it"
+        else
+            "After it, as far as the record goes,"
+
+    { Card =
+        Reported(
+            sprintf "%s had a player sent off in the %s minute" (nameOf carded) (ordinal at),
+            at,
+            input.Around.Told
+        )
+      Before = taken "Before it" name opponent shotsBefore input.Around.Told
+      After = taken afterLead name opponent shotsAfter input.Around.Told
+      Also = score :: changes @ added @ chance }
+
+/// The counts beside a dismissal, whatever `analyse` answers. `None` where the sides of the card or of a shot are unknown.
+let account (input: EventInput<Happening>) : Account option =
+    let teams =
+        (fst input.Scope.About :: snd input.Scope.About) |> List.filter (fun s -> kindOf s = Team)
+
+    match input.Around.What, teams, input.Around.By with
+    | Dismissal, [ a; b ], Some carded when carded = a || carded = b ->
+        let opponent = if carded = a then b else a
+
+        let shots = input.Events |> List.filter (fun e -> e.What = Shot)
+
+        // A record with no shot in it is missing them. Counting it would say nobody shot.
+        if List.isEmpty shots then
+            None
+        elif shots |> List.exists (fun s -> s.By <> Some a && s.By <> Some b) then
+            None
+        else
+            Some(counted input carded opponent a b)
+    | _ -> None
