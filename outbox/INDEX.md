@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `64c2803` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52063750870 |
 | `934cb46` | 2026-12-27 | [cc-session-2026-12-27-dismissal-no-shot-data.md](cc-session-2026-12-27-dismissal-no-shot-data.md) | fix: a match with no shot-by-shot data says so, not "too few shots" |
 | `04dac77` | 2026-12-27 | [cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md](cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md) | feat: ArchiveBrief, archive-backed analyses, nimble shaping and click-for-claim receipts |
 | `2291502` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
