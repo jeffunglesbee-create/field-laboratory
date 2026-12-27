@@ -43,6 +43,7 @@
     <Compile Include="Intelligence.fs" />
     <Compile Include="DismissalSwing.fs" />
     <Compile Include="Change.fs" />
+    <Compile Include="ArchiveBrief.fs" />
     <Compile Include="Corpus.fs" />
     <Compile Include="Scoreline.fs" />
     <!-- When a live brief is from (A5 of the finality CC-CMD): a pure rule over the relay's `updated_at`, with the clock
