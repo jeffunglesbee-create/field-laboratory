@@ -6603,34 +6603,83 @@ let private dismissalSwing () : Verify.Sealed list =
     let some (n: int) (home: bool) (from: float) =
         [ for k in 0 .. n - 1 -> shot (from + 0.01 * float k, home) ]
 
-    let balanced (chelseaAfter: int) =
-        some 5 true 10.0 @ some 5 false 20.0 @ some chelseaAfter true 60.0 @ some (10 - chelseaAfter) false 70.0
-        @ [ card; fullTime ]
-
     // Added time is written in the minute (90+2 is 90.02), so these rows step in whole minutes.
     let spread (n: int) (home: bool) (from: float) =
         [ for k in 0 .. n - 1 -> shot (from + float k, home) ]
 
     let addedShots = [ for k in 2 .. 7 -> shot (90.0 + 0.01 * float k, true) ]
 
-    // Four shots each before the card; after it, `outsideHome` of 6 to Chelsea outside added time and 6 of 6 inside it.
+    // `n` shots by one side, all in one whole minute.
+    let many (n: int) (home: bool) (at: float) = List.replicate n (shot (at, home))
+
+    // Chelsea's `own` of the `total` shots before the card, then `ownAfter` of `totalAfter`.
+    let split (own: int) (total: int) (ownAfter: int) (totalAfter: int) =
+        many own true 10.0 @ many (total - own) false 20.0 @ many ownAfter true 60.0
+        @ many (totalAfter - ownAfter) false 70.0 @ [ card; fullTime ]
+
+    // 4 of 16 shots before the card; after it, `outsideHome` of 12 to Chelsea outside added time and 6 of 6 inside it.
     let late (outsideHome: int) =
-        spread 4 true 10.0 @ spread 4 false 20.0 @ spread outsideHome true 60.0
-        @ spread (6 - outsideHome) false 70.0 @ addedShots @ [ card; fullTime ]
+        spread 4 true 10.0 @ many 12 false 20.0 @ many outsideHome true 60.0
+        @ many (12 - outsideHome) false 70.0 @ addedShots @ [ card; fullTime ]
 
     let shortOfShots (n: int) =
-        spread 4 true 10.0 @ spread 4 false 20.0 @ spread n true 60.0 @ addedShots @ [ card; fullTime ]
+        spread 2 true 10.0 @ many 10 false 20.0 @ spread n true 60.0 @ addedShots @ [ card; fullTime ]
 
-    let noAddedTime = asPlayed |> List.map (fun e -> { e with Minute = floor e.Minute })
+    // The match as played is within chance. With three of Chelsea's shots before the card given to Villa it is not.
+    let passing =
+        asPlayed
+        |> List.map (fun e ->
+            if e.What = DismissalSwing.Shot && e.By = Some chelsea && e.Minute >= 30.0 && e.Minute < 36.0 then
+                { e with By = Some villa }
+            else
+                e)
 
-    [ Verify.check "the match as played reads as one paragraph, from the record"
+    let withinChance events =
+        match run events with
+        | Intelligence.NothingNotable why -> why.EndsWith "which chance can do on counts like these"
+        | _ -> false
+
+    let found events =
+        match run events with
+        | Intelligence.Found _ -> true
+        | _ -> false
+
+    let namesChance = "Still possible: chance. By chance alone, counts this uneven come up less than 1 time in 20."
+
+    let noAddedTime = passing |> List.map (fun e -> { e with Minute = floor e.Minute })
+
+    [ Verify.check "a swing past the test reads as one paragraph, from the record"
           (fun events ->
               let expected =
-                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 8 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken. Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6."
+                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 5 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken. Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6. Still possible: chance. By chance alone, counts this uneven come up less than 1 time in 20."
 
               said events = expected)
+          passing
+          (passing |> List.filter (fun e -> e.What <> DismissalSwing.Substitution))
+
+      Verify.check "the match as played is within chance, and says so"
+          (fun events ->
+              let expected =
+                  "Chelsea's share of the shots moved by 32 points, which chance can do on counts like these"
+
+              run events = Intelligence.NothingNotable expected)
           asPlayed
-          (shots @ goals @ [ card; fullTime ])
+          passing
+
+      Verify.check "a split chance makes one time in 20 or more is not reported"
+          withinChance
+          (split 4 16 8 12)
+          (split 4 16 9 12)
+
+      Verify.check "a rise that is rare in one direction only is not enough"
+          withinChance
+          (split 4 14 10 14)
+          (split 4 12 10 13)
+
+      Verify.check "a swing to the ten men is tested like any other"
+          (fun events -> says "The shooting swung to Aston Villa although they were a player down." events)
+          (split 9 12 4 16)
+          (split 8 12 4 16)
 
       Verify.check "a record that stops before full time concludes nothing"
           (fun events -> run events = Intelligence.Unavailable "the record of this match does not reach full time")
@@ -6642,36 +6691,49 @@ let private dismissalSwing () : Verify.Sealed list =
           (some 2 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
           (some 3 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
 
-      Verify.check "a share that moved by less than twenty points is not reported"
+      Verify.check "a share that moved by less than twenty points is not reported, however unlikely"
           (fun after ->
-              match run (balanced after) with
-              | Intelligence.NothingNotable _ -> true
-              | _ -> false)
-          6
-          7
+              let expected = sprintf "Chelsea's share of the shots moved by %d points" (after - 40)
+              run (split 40 100 after 100) = Intelligence.NothingNotable expected)
+          59
+          60
 
-      Verify.check "a spell that already showed the swing rules out the later changes"
+      Verify.check "a spell that already showed the swing rules out the later changes, from five shots up"
           (fun n ->
               says
                   "Ruled out: the changes Chelsea made in the 62nd minute."
-                  (some 4 true 10.0 @ some 4 false 20.0 @ some n true 56.0 @ some 3 true 70.0
+                  (spread 2 true 10.0 @ many 10 false 20.0 @ spread n true 56.0 @ spread 3 true 70.0
                    @ changes @ [ card; fullTime ]))
           5
           4
 
+      Verify.check "a spell within chance rules nothing out"
+          (fun own ->
+              says
+                  "Still possible: the changes Chelsea made in the 62nd minute."
+                  (spread 4 true 10.0 @ many 12 false 20.0 @ many own true 56.0 @ many (12 - own) false 57.0
+                   @ spread 10 true 70.0 @ changes @ [ card; fullTime ]))
+          7
+          9
+
       Verify.check "chasing is raised only for a side that was behind"
           (fun events -> says "chasing the game" events)
-          asPlayed
-          (shots @ changes @ [ card; fullTime ])
+          passing
+          (passing |> List.filter (fun e -> e.What <> DismissalSwing.Goal))
 
       Verify.check "a shot in the card's own minute is counted on neither side of it"
-          (fun minute -> says "Before it Chelsea took 8 of the 15 shots." (shot (minute, false) :: asPlayed))
+          (fun minute -> says "Before it Chelsea took 5 of the 15 shots." (shot (minute, false) :: passing))
           55.0
           54.0
 
-      Verify.check "with nothing else in the record, chance is named and not tested"
-          (fun events -> says "Not tested: chance, on this few shots." events)
+      Verify.check "with nothing else in the record, chance is still named"
+          (fun events -> says namesChance events)
+          (passing |> List.filter (fun e -> e.What = DismissalSwing.Shot) |> fun xs -> xs @ [ card; fullTime ])
           (shots @ [ card; fullTime ])
+
+      Verify.check "chance is named beside the other explanations too"
+          (fun events -> says namesChance events && says "Still possible: the changes" events)
+          passing
           asPlayed
 
       Verify.check "a minute in stoppage time is written 45+2, and others as 1st, 2nd, 3rd, 11th and 55th"
@@ -6680,7 +6742,7 @@ let private dismissalSwing () : Verify.Sealed list =
                   [ 45.02; 1.0; 2.0; 3.0; 11.0; 55.0 ]
                   |> List.map (fun m ->
                       let around = { card with Minute = m }
-                      let spread = some 3 true 0.0 @ some 3 false 0.0 @ some 6 true 80.0 @ [ around; fullTime ]
+                      let spread = some 3 true 0.0 @ some 9 false 0.0 @ some 10 true 80.0 @ [ around; fullTime ]
 
                       match DismissalSwing.analyse (input around spread) with
                       | Intelligence.Found f -> Intelligence.paragraph f
@@ -6719,13 +6781,13 @@ let private dismissalSwing () : Verify.Sealed list =
               says
                   "Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6."
                   events)
-          asPlayed
+          passing
           noAddedTime
 
-      Verify.check "a swing that already showed outside added time rules added time out"
+      Verify.check "a swing that already showed outside added time rules added time out, past the same test"
           (fun outside -> says "Ruled out: the run of play in added time." (late outside))
-          5
-          4
+          9
+          7
 
       Verify.check "four shots outside added time rule nothing out"
           (fun n -> says "Still possible: the run of play in added time." (shortOfShots n))
@@ -6735,14 +6797,14 @@ let private dismissalSwing () : Verify.Sealed list =
       Verify.check "with no shot in added time the explanation is not raised"
           (fun events -> says "The shooting swung to Chelsea" events && not (says "added time" events))
           noAddedTime
-          asPlayed
+          passing
 
       Verify.check "ruling added time out does not rule chance out"
-          (fun events ->
-              says "Ruled out: the run of play in added time." events
-              && says "Not tested: chance, on this few shots." events)
-          (late 5)
-          (late 5 @ [ happened DismissalSwing.Substitution 88.0 chelsea ]) ]
+          (fun outside ->
+              let events = late outside
+              says "Ruled out: the run of play in added time." events && says namesChance events)
+          9
+          7 ]
 
 // --- one player's run of matches (src/PlayerRun.fs, src/Change.fs) ------------
 

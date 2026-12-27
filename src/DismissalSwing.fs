@@ -18,11 +18,29 @@ type Happening =
 /// Five shots either side is the fewest it will compare.
 let swingMethod: Method =
     { Name = "share of the shots either side of a dismissal"
-      Version = 2
+      Version = 3
       Needs = 5 }
 
 /// A share has to move by this many points before it is reported.
 let private points = 20
+
+/// And chance has to make a split that uneven less often than this.
+let private odds = 0.05
+
+/// Fisher's exact test, two-sided: how often a split of the shots at least this uneven comes up when a side's share did
+/// not depend on which side of the card a shot fell. It takes the shots as independent, which they are not quite.
+let private byChance (ownBefore: int) (before: int) (ownAfter: int) (after: int) : float =
+    let choose (n: int) (k: int) =
+        List.fold (fun acc i -> acc * float (n - k + i) / float i) 1.0 [ 1 .. k ]
+
+    let own = ownBefore + ownAfter
+    let table (x: int) = choose before x * choose after (own - x) / choose (before + after) own
+    let seen = table ownBefore
+
+    [ max 0 (own - after) .. min before own ]
+    |> List.map table
+    |> List.filter (fun p -> p <= seen * (1.0 + 1e-9))
+    |> List.sum
 
 let private ordinal (minute: float) =
     let whole = int (floor minute)
@@ -124,14 +142,33 @@ let private swing
         if sample < swingMethod.Needs then
             Insufficient(sample, swingMethod.Needs)
         else
+            let ownOf (side: Subject) (xs: Occurrence<Happening> list) =
+                xs |> List.filter (fun s -> s.By = Some side) |> List.length
+
             let shareOf (side: Subject) (xs: Occurrence<Happening> list) =
-                percent (xs |> List.filter (fun s -> s.By = Some side) |> List.length) (List.length xs)
+                percent (ownOf side xs) (List.length xs)
+
+            let chanceOf (side: Subject) (spell: Occurrence<Happening> list) =
+                byChance (ownOf side before) (List.length before) (ownOf side spell) (List.length spell)
+
+            // The bar a spell clears before it shows anything: enough shots, the move, and one chance seldom makes.
+            let shows (side: Subject) (spell: Occurrence<Happening> list) =
+                List.length spell >= swingMethod.Needs
+                && shareOf side spell - shareOf side before >= points
+                && chanceOf side spell < odds
 
             let moved = shareOf opponent after - shareOf opponent before
 
             if abs moved < points then
                 NothingNotable(
                     sprintf "%s's share of the shots moved by %d points" (nameOf opponent) (abs moved)
+                )
+            elif chanceOf opponent after >= odds then
+                NothingNotable(
+                    sprintf
+                        "%s's share of the shots moved by %d points, which chance can do on counts like these"
+                        (nameOf opponent)
+                        (abs moved)
                 )
             else
                 let gainer, other = if moved > 0 then opponent, carded else carded, opponent
@@ -171,9 +208,7 @@ let private swing
                         let spell = after |> List.filter (fun s -> s.Minute < first)
                         let fact = taken "Between the card and those changes" name gainer spell input.Around.Told
 
-                        let already =
-                            List.length spell >= swingMethod.Needs
-                            && shareOf gainer spell - shareOf gainer before >= points
+                        let already = shows gainer spell
 
                         [ { Explanation =
                               sprintf
@@ -182,31 +217,38 @@ let private swing
                                   (ordinal first)
                             Test = (if already then RuledOut fact else StillPossible fact) } ]
 
-                // The swing has to show without added time too, on as few shots as anything else here.
+                // The swing has to show without added time too, over the same bar as anything else here.
                 let added =
                     match after |> List.partition inAddedTime with
                     | [], _ -> []
                     | inside, outside ->
                         let fact = inAndOutside name gainer inside outside input.Around.Told
 
-                        let without =
-                            List.length outside >= swingMethod.Needs
-                            && shareOf gainer outside - shareOf gainer before >= points
+                        let without = shows gainer outside
 
                         [ { Explanation = "the run of play in added time"
                             Test = (if without then RuledOut fact else StillPossible fact) } ]
 
-                // Added time is a check on the reading, not a rival to chance: it never takes chance's place.
-                let others =
-                    (match chasing @ changes with
-                     | [] ->
-                         [ { Explanation = "chance, on this few shots"
-                             Test = Untested } ]
-                     | found -> found)
-                    @ added
+                // Passing the test makes chance unlikely, not impossible: every reported swing still names it.
+                let chance =
+                    let counted (what: string) (shots: Occurrence<Happening> list) (count: int) =
+                        Reported(sprintf "%d %s" count what, float count, oldest shots input.Around.Told)
 
-                let ownShots (xs: Occurrence<Happening> list) =
-                    xs |> List.filter (fun s -> s.By = Some gainer) |> List.length
+                    { Explanation = "chance"
+                      Test =
+                        StillPossible(
+                            Computed(
+                                "By chance alone, counts this uneven come up less than 1 time in 20",
+                                chanceOf gainer after,
+                                "two-sided Fisher exact test on each side's shots before and after the card",
+                                counted (sprintf "shots by %s before the card" name) before (ownOf gainer before),
+                                [ counted "shots by both sides before the card" before (List.length before)
+                                  counted (sprintf "shots by %s after the card" name) after (ownOf gainer after)
+                                  counted "shots by both sides after the card" after (List.length after) ]
+                            )
+                        ) }
+
+                let others = chasing @ changes @ added @ [ chance ]
 
                 let statement =
                     if gainer = carded then
@@ -218,9 +260,9 @@ let private swing
                     sprintf
                         "%s's share of the shots moved from %d of %d to %d of %d at the dismissal"
                         name
-                        (ownShots before)
+                        (ownOf gainer before)
                         (List.length before)
-                        (ownShots after)
+                        (ownOf gainer after)
                         (List.length after)
 
                 conclude
@@ -244,7 +286,9 @@ let private swing
                         [ "Shots only: an attack that ended without a shot is not counted"
                           "Shots in the minute of the card are left out: the order inside a minute is unknown"
                           "One match: a handful of shots can move a share a long way"
-                          sprintf "A move of fewer than %d points is not reported" points ] }
+                          sprintf "A move of fewer than %d points is not reported" points
+                          "A move chance would make 1 time in 20 or more is not reported"
+                          "The chance test takes shots as independent, so spells of pressure make chance likelier than it says" ] }
 
 /// Did the balance of the shots move when the player was sent off?
 let analyse: Analysis<EventInput<Happening>> =

@@ -54,8 +54,8 @@ Each takes a `Scope` (subjects, measure, window) and answers with an `Outcome`.
 added/100. Own goals and shootout kicks are left out of the shots by the caller. `Around` is the dismissal. `Span` is the
 minutes either side that are read.
 
-**Output:** `Found` only when each side of the card has five shots and a side's share moved by twenty points or more.
-`Unavailable` when the record does not reach full time, or a shot or the card has no side in the match. `Insufficient`,
+**Output:** `Found` only when each side of the card has five shots, a side's share moved by twenty points or more, and a
+split that uneven comes up by chance less than 1 time in 20 (version 3, below). `Unavailable` when the record does not reach full time, or a shot or the card has no side in the match. `Insufficient`,
 `NothingNotable` and `NotApplicable` as named.
 
 **Claim:** inferred, never measured: the count is a fact, and that the dismissal moved it is a reading. Beside it: a side
@@ -64,6 +64,16 @@ showed the move), and, when the record holds neither, chance, marked untested.
 Version 2 (same day) adds added time: when any shot after the card was taken in added time, it is named too, with the
 gainer's count inside and outside it. It is ruled out only when at least five shots after the card and outside added time
 already show the move. It never takes the place of the chance line.
+
+Version 3 (2026-12-27, owner's "Yes") adds the chance test: Fisher's exact test, two-sided, on each side's shots before
+and after the card, at 0.05. A move of twenty points that fails it is `NothingNotable`, saying chance can do it. The same
+bar applies to every spell that would rule an explanation out (the shots before the next changes, the shots outside added
+time). Every reported swing now names chance as still possible, so this analysis never says the other explanations are
+ruled out. This replaces "chance, when the record holds neither, marked untested" above.
+
+The test takes shots as independent. They are not quite: on 140 matches with no dismissal, read at 258 made-up card
+minutes, the whole rule reported a swing in 7.9% of trials (48% under version 2), against 21% of 141 matches with a
+dismissal (59%). Read 2026-12-26 from the relay's stored BSD copies.
 
 
 ## The second analysis: one player's run of matches (`src/PlayerRun.fs`, `src/Change.fs`, 2026-12-26)
