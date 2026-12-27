@@ -25,14 +25,16 @@ open LiveScore
 // committed rows carry 5-digit ids: STAGED in the CC-CMD). A finished game says `final` on every board, the relay's one word since 2026-12-14 (field-relay-nba docs/CC-CMD-2026-10-24-v2-final-word.md, option (a), the owner's
 // choice; read on the deployed relay by `outbox/v2-final-word-20261214T181811Z.txt`: 71 finished games on 8 boards, all `final`). Until then WNBA, AFL, MLB, NFL, CFB and college basketball said `post`, and this file read both words
 // (that CC-CMD's option (b)); the `post` arm went with the word (Rule 63). A relay that said `post` again is read as any other state this page does not read: named, `live score unavailable` on the card, never guessed as a finished game.
-// NHL comes from api-web.nhle.com and carries `nhleGameId` and NO `espnEventId` (`id: "nhl:2026020293"` for the Sabres v Lightning game of 2026-11-11, `outbox/live-capture-nhl-2026-11-11-0101Z.json`),
-// while the archive row carries ESPN's id (`401892690`): the two cannot be joined by id. The NHL card is joined by the two club names on the
-// feed's ET day instead (one NHL game per club per day), which is a stand-in for a relay field that does not exist: the relay owns the contract, and the fix is filed there
-// (field-relay-nba docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md); it is retired when the relay serves `espnEventId` on NHL games.
+// NHL comes from api-web.nhle.com. Until 2026-12-27 its games carried `nhleGameId` and NO `espnEventId` (`id: "nhl:2026020293"` for the Sabres v Lightning game of 2026-11-11, `outbox/live-capture-nhl-2026-11-11-0101Z.json`),
+// while the archive row carries ESPN's id (`401892690`), so the NHL card was joined by the two club names on the feed's ET day (one NHL game per club per day).
+// Since 2026-12-27 the relay's NHL slate carries `espnEventId` on a game that has a verified archive twin (field-relay-nba `62488445`, deploy run 52124114208; read live that day: 43 of 50 games over six dates, each id equal to ESPN's own,
+// `outbox/nhl-slate-espn-id-live-probe-2026-12-27.out` there; a game with no verified twin carries no key), so those cards join by id, first. THE JOIN BY NAMES STAYS, and it is no longer a stand-in: it is the only join for a card or a feed game with no ESPN id.
+// Measured 2026-12-27 (D1 read of the relay's archive, completed 2026 playoffs): all 15 NHL rows of `postseason_games` (2026-05-17 to 2026-06-15; ids `nhl-east-semis-2026-g7`, `scf_2026_g6`) carry `espn_event_id` null, so an NHL playoff card has no id to join on and the relay's slate cannot give one;
+// AFLW's board (aflapi.afl.com.au) carries none either. Retiring the join for NHL would turn those cards from a live reading into `live score unavailable` (owner, 2026-12-27: "Keep join, fix docs"; field-relay-nba docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md).
 
 /// One game of the feed, reduced to what a card is told.
 type FeedGame =
-    { /// The relay's ESPN event id, or `None` for a game the feed carries no such id for (NHL, from api-web.nhle.com).
+    { /// The relay's ESPN event id, or `None` for a game the feed carries no such id for (AFLW; an NHL game the relay found no verified archive twin for).
       EspnEventId: string option
       /// `home.name` and `away.name`, as served: what an id-less game is joined on.
       HomeName: string option
@@ -112,7 +114,7 @@ let private liveClockText (sport: Sport) (f: FeedGame) : string option =
 
 /// What the feed says about THIS card's game.
 ///
-/// - the game is found by ESPN event id; failing that, among the feed's games that have NO id (NHL), by the card's two club names (`Desk.sameTeam`, home to home and away to away); two such games for one card is
+/// - the game is found by ESPN event id; failing that, among the feed's games that have NO id (AFLW; an NHL game with no verified archive twin), by the card's two club names (`Desk.sameTeam`, home to home and away to away); two such games for one card is
 ///   an error that says so, and a card with no ESPN id and no name match cannot be joined;
 /// - `pre` is no reading: the feed has not seen the match start, and the card keeps whatever the archive says (a delayed
 ///   kickoff reads `Start time passed, no score served`, which is true). Its `score: 0` (or null) is never read.
