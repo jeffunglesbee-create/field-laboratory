@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e97b2b0` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52139455141 |
+| `3596cf5` | 2026-12-27 | [cc-session-2026-12-27-nhl-join-comments.md](cc-session-2026-12-27-nhl-join-comments.md) | docs: the NHL name join stays; LiveFeed.fs says why (comments only) |
+| `891192a` | 2026-12-27 | [live-checks-by-sport-2026-12-26.json](live-checks-by-sport-2026-12-26.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52125534381 |
+| `bff58bf` | 2026-12-27 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-27T13:57 [skip ci] |
 | `6ed3c4a` | 2026-12-27 | [cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md](cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md) | docs: laboratory session document, what landed and which gate rows were not run to the end |
 | `8f1d96a` | 2026-12-27 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-27 [skip ci] |
 | `8f1d96a` | 2026-12-27 | [sport-vocabulary-2026-12-27T07-28-49-381Z.json](sport-vocabulary-2026-12-27T07-28-49-381Z.json) | drift-sentinel: ok on 2026-12-27 [skip ci] |
