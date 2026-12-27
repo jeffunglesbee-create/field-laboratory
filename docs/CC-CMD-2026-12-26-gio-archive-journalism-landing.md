@@ -4,7 +4,7 @@
 **Plan:** `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md`, sections 6 to 9 (archive-backed analyses, nimble shaping, click-for-claim).
 **Status:** OPEN 2026-12-27. Item 1 is done by the session that filed this. Items 2 to 5 are unblocked and not built.
 
-**BUILD-ON-A, searched 2026-12-27 by content** (`click-for-claim`, `ArchiveBrief`, `archive-backed`, over `docs/` and `outbox/` here): no open CC-CMD covers this work. The relay's NHL gap is covered by `field-relay-nba` `docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md` (addendum 2026-12-27) and is not repeated here. **LAB-FIRST-A:** `ArchiveBrief.fs` is born here and tonight carries a byte-identical copy. **NO-BDL-A:** nothing here reads BallDontLie.
+**BUILD-ON-A, searched 2026-12-27 by content** (`click-for-claim`, `ArchiveBrief`, `archive-backed`, over `docs/` and `outbox/` here): no open CC-CMD covers this work. The relay's NHL slate gap (no `espnEventId` on the slate, which is the laboratory's live-score join) is covered by `field-relay-nba` `docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md` (addendum 2026-12-27, corrected) and is not repeated here. It does not stop the NHL Archive brief: tonight asks by the archive row's id, and 38 of 38 NHL finals of 2026-12-20 to 12-26 answered 200 (relay `outbox/gio-journalism-nhl-coverage-2026-12-27.out`). **LAB-FIRST-A:** `ArchiveBrief.fs` is born here and tonight carries a byte-identical copy. **NO-BDL-A:** nothing here reads BallDontLie.
 
 ## Probe block (run first; every number below came from these)
 
