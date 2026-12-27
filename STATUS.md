@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `71b690d` — but that is not `main` HEAD
+**running** on `3f4c36a`
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `a57df61`
+`live-check` (post-deploy, against the deployed page): **SKIPPED** on `3f4c36a` — failing step unknown: the run's steps could not be read — [run 52063781191](https://github.com/jeffunglesbee-create/field-laboratory/actions/runs/52063781191)
 
 ## Is it published?
 
@@ -18,7 +18,7 @@ which is history by nature. Edits here will be overwritten._
 
 | Target | State | Serving commit |
 | --- | --- | --- |
-| Cloudflare Workers | live | `a57df61` — newest deployable `71b690d` is live ✓ (docs on top) |
+| Cloudflare Workers | live | `a57df61` — behind newest deployable `934cb46` (deploy not landed) |
 | GitHub Pages | not published — needs Pages switched on: Settings → Pages → Source: GitHub Actions (private repos need a paid plan) | — |
 
 ## Drift sentinel
