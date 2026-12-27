@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `28d8eb6` | 2026-12-27 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-27 [skip ci] |
+| `28d8eb6` | 2026-12-27 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-27 [skip ci] |
+| `28d8eb6` | 2026-12-27 | [sport-vocabulary-2026-12-27T17-59-11-816Z.json](sport-vocabulary-2026-12-27T17-59-11-816Z.json) | drift-sentinel: ok on 2026-12-27 [skip ci] |
+| `dfb46d3` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `558776b` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52142422322 |
 | `a8b34f6` | 2026-12-27 | [cc-session-2026-12-27-nhl-join-comments.md](cc-session-2026-12-27-nhl-join-comments.md) | docs: LiveFeed.fs comment no longer says an NHL playoff game can never have an ESPN id |
 | `20de568` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
