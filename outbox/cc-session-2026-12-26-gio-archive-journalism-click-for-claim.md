@@ -15,7 +15,14 @@ Built by antigravity on 2026-12-26 (base `300385c`, branch `antigravity/gio-jour
 
 ## Verified vs not
 
-Verified: the numbers above. Not verified here: the laboratory's own `scripts/confidence.mjs` and `verify.yml` on a runner (see the landing note below); anything the CC-CMD lists as open.
+Verified: the numbers above, and `node scripts/mutation-check.mjs --anchors`: 2837 of 2840 mutation anchors checked, 0 stale, on the tree with the module added.
+
+## Landed (2026-12-27)
+
+`04dac77b` on `main`. `verify` on the merge that followed it (`3f4c36ac`, which also carries another session's `934cb46e`): run 52063750870, success. (`verify` on `04dac77b` itself, run 52062802076, was cancelled by `verify`'s concurrency group when that merge arrived; it did not fail.) `guards`: success.
+
+**Not run to the end here, and why:** `node scripts/confidence.mjs` was started and stopped after about 25 minutes inside the row "breaking each invariant makes a check fail", which rebuilds once per mutation (2840 anchors) and has no other way to run in-process; the mutation run belongs on the runner (`verify-full.yml`, sharded). Its other rows were not scored: the script prints a row's result only when the row ends. The tree was checked after the stop (`mutation-check.mjs --stranded`, then `--heal`: nothing stranded; `git diff HEAD -- src` empty) and the two generated outbox files the partial run had rewritten (`outbox/metrics-tab-latest.png`, `outbox/mutation-baseline-latest.json`) were restored from `HEAD`. The module is not referenced by the page or by any existing mutation target, so the browser rows are outside what this commit can change; that is a reading, and `verify` is the check that backs it.
+
 
 ---
 
