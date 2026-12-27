@@ -7138,6 +7138,165 @@ let private playerRun () : Verify.Sealed list =
           (moved 8 90.0 88.0)
           (moved 10 90.0 88.0) ]
 
+let archiveBrief () : Verify.Sealed list =
+    let seen (at: string) : Intelligence.SourceRef =
+        { Provider = "field_archive"
+          From = "D1 regular_season_games"
+          Field = "archive_row"
+          FetchedAt = at }
+
+    let mkGame (id: string) (date: string) (home: string) (away: string) (hs: int) (as_: int) (drama: float option) (prob: float option) (cb: ArchiveBrief.PriorCallback option) : ArchiveBrief.ArchivedGame =
+        { Id = id
+          Sport = "nba"
+          League = "NBA"
+          Date = date
+          Home = home
+          Away = away
+          HomeScore = hs
+          AwayScore = as_
+          DramaPeak = drama
+          ImpliedHomeWinProb = prob
+          ClosingSpread = None
+          HomeLinescores = [ 28; 26; 24; 27 ]
+          AwayLinescores = [ 24; 25; 29; 24 ]
+          PriorBrief = cb
+          Seen = seen (date + "T05:00:00Z") }
+
+    let peerPool =
+        [ for i in 1 .. 12 do
+            let day = sprintf "2026-11-%02d" i
+            let hs = if i % 2 = 0 then 112 else 104
+            let as_ = if i % 2 = 0 then 103 else 110
+            mkGame (sprintf "nba_%d" i) day "Boston Celtics" "Miami Heat" hs as_ (Some(float (25 + i * 3))) (Some 0.60) None ]
+
+    let highDramaGame =
+        mkGame "nba_tonight" "2026-12-26" "Brooklyn Nets" "Boston Celtics" 109 107 (Some 88.0) (Some 0.30) None
+
+    let quietGame =
+        mkGame "nba_quiet" "2026-12-26" "Brooklyn Nets" "Boston Celtics" 102 108 (Some 22.0) (Some 0.52) None
+
+    let priorCb: ArchiveBrief.PriorCallback =
+        { GameId = "nba_prev_meeting"
+          Date = "2026-11-18"
+          BriefType = "game_recap"
+          Text = "Boston controlled the glass early and never let Brooklyn close within six. Tatum led with 31."
+          Source = seen "2026-11-19T05:00:00Z" }
+
+    let priorMeeting =
+        mkGame "nba_prev_meeting" "2026-11-18" "Boston Celtics" "Brooklyn Nets" 115 103 (Some 34.0) (Some 0.72) (Some priorCb)
+
+    // Home-strong, road-weak archive for Brooklyn so a road win breaks the thread.
+    let homeRoadArchive =
+        [ mkGame "b1" "2026-11-01" "Brooklyn Nets" "Orlando Magic" 114 102 (Some 30.0) None None
+          mkGame "b2" "2026-11-05" "Brooklyn Nets" "Atlanta Hawks" 118 106 (Some 32.0) None None
+          mkGame "b3" "2026-11-09" "Brooklyn Nets" "Chicago Bulls" 112 101 (Some 28.0) None None
+          mkGame "b4" "2026-11-12" "Miami Heat" "Brooklyn Nets" 116 102 (Some 35.0) None None
+          mkGame "b5" "2026-11-15" "New York Knicks" "Brooklyn Nets" 119 104 (Some 31.0) None None
+          mkGame "b6" "2026-11-19" "Philadelphia 76ers" "Brooklyn Nets" 115 100 (Some 29.0) None None ]
+
+    let roadBreakGame =
+        mkGame "b_tonight" "2026-12-26" "Boston Celtics" "Brooklyn Nets" 105 111 (Some 78.0) (Some 0.71) None
+
+    let fullBrief = ArchiveBrief.compose highDramaGame (priorMeeting :: peerPool) []
+
+    let playerClauses =
+        ArchiveBrief.nimblePlayerBrief "J. Gomes" "Aston Villa" 19 8 2 3 "23 August" false (seen "2026-12-26T06:00:00Z")
+
+    [ Verify.check "archive outlier requires at least 10 archived peer games before concluding"
+          (fun (pool: ArchiveBrief.ArchivedGame list) ->
+              match ArchiveBrief.archiveOutlier highDramaGame pool with
+              | Intelligence.Found f -> Intelligence.sampleOf f = 12 && Intelligence.standingOf f = Intelligence.Counted
+              | _ -> false)
+          peerPool
+          (List.truncate 5 peerPool)
+
+      Verify.check "rematch memory reverses home/away and attaches FIELD's stored prior brief callback"
+          (fun (arch: ArchiveBrief.ArchivedGame list) ->
+              let outcome, cb = ArchiveBrief.rematchMemory highDramaGame arch
+              match outcome, cb with
+              | Intelligence.Found _, Some prior -> prior.Date = "2026-11-18" && prior.Text.Contains "Boston controlled"
+              | _ -> false)
+          (priorMeeting :: peerPool)
+          peerPool
+
+      Verify.check "expectation delivery marks a market upset as Inferred with competing explanations"
+          (fun (g: ArchiveBrief.ArchivedGame) ->
+              match ArchiveBrief.expectationDelivery g peerPool with
+              | Intelligence.Found f ->
+                  match Intelligence.standingOf f with
+                  | Intelligence.Open n -> n >= 1
+                  | _ -> false
+              | _ -> false)
+          highDramaGame
+          { highDramaGame with HomeScore = 95; AwayScore = 112 }
+
+      Verify.check "expectation delivery spots a flat toss-up against the archived drama median"
+          (fun (g: ArchiveBrief.ArchivedGame) ->
+              match ArchiveBrief.expectationDelivery g peerPool with
+              | Intelligence.Found f ->
+                  match (Intelligence.evidenceOf f).Claim with
+                  | Intelligence.Inferred(s, _, _, _) -> s.Contains "toss-up"
+                  | _ -> false
+              | _ -> false)
+          quietGame
+          { quietGame with DramaPeak = Some 60.0 }
+
+      Verify.check "beat notebook flags a broken home/road pattern when a road-weak side wins away"
+          (fun (g: ArchiveBrief.ArchivedGame) ->
+              let threads = ArchiveBrief.beatNotebook "Brooklyn Nets" g homeRoadArchive
+              threads
+              |> List.exists (fun t ->
+                  t.Topic = "Home and road split"
+                  && t.Verdict = ArchiveBrief.Broken
+                  && ArchiveBrief.verdictLabel t.Verdict = "Broken"))
+          roadBreakGame
+          { roadBreakGame with HomeScore = 115; AwayScore = 100 }
+
+      Verify.check "story shape classifies a high-drama upset as LateHeist with a readable label"
+          (fun (upset: bool) ->
+              let s = ArchiveBrief.classifyShape highDramaGame false upset []
+              s = ArchiveBrief.LateHeist && ArchiveBrief.shapeLabel s = "Late heist")
+          true
+          false
+
+      Verify.check "composed traceable brief stays nimble under the numeral budget and attaches a click-for-claim receipt to every clause"
+          (fun (b: ArchiveBrief.TraceableBrief) ->
+              let totalNums = b.Clauses |> List.sumBy (fun c -> ArchiveBrief.countNumerals c.Text)
+              let allHaveReceipts =
+                  b.Clauses
+                  |> List.forall (fun c ->
+                      c.Id <> ""
+                      && c.Receipt.MethodName <> ""
+                      && c.Receipt.AsOf <> ""
+                      && not (List.isEmpty c.Receipt.Facts)
+                      && ArchiveBrief.roleLabel c.Role <> "")
+              let hasCallback = b.Clauses |> List.exists (fun c -> c.Role = ArchiveBrief.Callback)
+              let text = ArchiveBrief.paragraphText b
+              b.Clauses.Length >= 2 && totalNums <= 3 && allHaveReceipts && hasCallback && text.Length > 20)
+          fullBrief
+          { fullBrief with Clauses = [] }
+
+      Verify.check "traceableOfFinding turns an inferred finding into clickable clauses with its open caveat woven in"
+          (fun (o: Intelligence.Outcome) ->
+              match o with
+              | Intelligence.Found f ->
+                  let cs = ArchiveBrief.traceableOfFinding f
+                  cs |> List.exists (fun c -> c.Role = ArchiveBrief.Lead)
+                  && cs |> List.exists (fun c -> c.Role = ArchiveBrief.Caveat && c.Receipt.ClaimKind = ArchiveBrief.InferredClaim)
+              | _ -> false)
+          (ArchiveBrief.expectationDelivery highDramaGame peerPool)
+          (Intelligence.NothingNotable "none")
+
+      Verify.check "nimblePlayerBrief avoids ledger recitation while keeping full archive receipt facts"
+          (fun (cs: ArchiveBrief.TraceableClause list) ->
+              let totalNums = cs |> List.sumBy (fun c -> ArchiveBrief.countNumerals c.Text)
+              cs.Length = 2
+              && totalNums <= 2
+              && cs.[0].Text.Contains "Discipline has been the recurring cost"
+              && cs.[0].Receipt.Sample = 19)
+          playerClauses
+          (List.truncate 1 playerClauses) ]
+
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
       "Season forecasts", seasonForecast ()
@@ -7168,6 +7327,7 @@ let groups () : (string * Verify.Sealed list) list =
       "BDB scout", bdbScout ()
       "Dismissal swing", dismissalSwing ()
       "Player run", playerRun ()
+      "Archive brief", archiveBrief ()
       "Brief age", briefAge ()
       "Intelligence", intelligence () ]
 
