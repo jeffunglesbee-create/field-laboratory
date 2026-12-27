@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `558776b` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52142422322 |
+| `a8b34f6` | 2026-12-27 | [cc-session-2026-12-27-nhl-join-comments.md](cc-session-2026-12-27-nhl-join-comments.md) | docs: LiveFeed.fs comment no longer says an NHL playoff game can never have an ESPN id |
+| `20de568` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `e97b2b0` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52139455141 |
 | `3596cf5` | 2026-12-27 | [cc-session-2026-12-27-nhl-join-comments.md](cc-session-2026-12-27-nhl-join-comments.md) | docs: the NHL name join stays; LiveFeed.fs says why (comments only) |
 | `891192a` | 2026-12-27 | [live-checks-by-sport-2026-12-26.json](live-checks-by-sport-2026-12-26.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52125534381 |
