@@ -130,13 +130,43 @@ type TraceableClause =
       Role: ClauseRole
       Receipt: ClaimReceipt }
 
+/// Non-rematch prior brief callback for one side's most recent earlier archived game.
+type TeamCallback =
+    { Team: string
+      GameId: string
+      Date: string
+      Opponent: string
+      BriefType: string
+      Text: string
+      Source: SourceRef }
+
+/// Key player archived run summary (from R2 BSD lineups/incidents) with clickable receipt clauses.
+type ActorMemoryNote =
+    { PlayerId: int
+      PlayerName: string
+      Team: string
+      Trigger: string
+      Window: string
+      Text: string
+      Clauses: TraceableClause list }
+
+/// Underlying shot volume and expected-goals snapshot for Process vs. Scoreboard checks.
+type ProcessSnapshot =
+    { HomeShots: int
+      AwayShots: int
+      HomeXg: float option
+      AwayXg: float option
+      Seen: SourceRef }
+
 type TraceableBrief =
     { Shape: StoryShape
       ShapeLabel: string
       ArchiveWindow: string
       Clauses: TraceableClause list
       Threads: BeatThread list
-      Callback: PriorCallback option }
+      Callback: PriorCallback option
+      TeamCallbacks: TeamCallback list
+      ActorMemory: ActorMemoryNote list }
 
 // --- helpers -----------------------------------------------------------------
 
@@ -899,9 +929,35 @@ let compose
               Role = Lead
               Receipt = fallbackReceipt }
 
-    // 2. Add ONE beat-writer callback to FIELD's own prior brief if available.
-    match callback with
-    | Some cb when cb.Text.Trim() <> "" ->
+    // 2. Add ONE beat-writer callback to FIELD's own prior brief if available (rematch first, else team prior brief).
+    let teamCallbacks =
+        [ game.Home; game.Away ]
+        |> List.choose (fun teamName ->
+            let tNorm = norm teamName
+            archive
+            |> List.filter (fun p ->
+                p.Id <> game.Id
+                && p.Date < game.Date
+                && norm p.Sport = norm game.Sport
+                && not (sameMatchup game p)
+                && (norm p.Home = tNorm || norm p.Away = tNorm))
+            |> List.sortByDescending (fun p -> p.Date)
+            |> List.truncate 3
+            |> List.tryPick (fun p ->
+                p.PriorBrief
+                |> Option.filter (fun b -> b.Text.Trim() <> "")
+                |> Option.map (fun b ->
+                    let opp = if norm p.Home = tNorm then p.Away else p.Home
+                    { Team = teamName
+                      GameId = b.GameId
+                      Date = p.Date
+                      Opponent = opp
+                      BriefType = b.BriefType
+                      Text = firstSentence b.Text
+                      Source = b.Source })))
+
+    match callback, teamCallbacks with
+    | Some cb, _ when cb.Text.Trim() <> "" ->
         let snippet = firstSentence cb.Text
         let cbReceipt: ClaimReceipt =
             { ClaimKind = MeasuredClaim
@@ -922,6 +978,27 @@ let compose
               Text = sprintf "When FIELD covered their meeting on %s, the note was simple: \"%s\"" cb.Date snippet
               Role = Callback
               Receipt = cbReceipt }
+    | _, tcb :: _ ->
+        let possessiveName = if tcb.Team.EndsWith("s", System.StringComparison.OrdinalIgnoreCase) then tcb.Team + "'" else tcb.Team + "'s"
+        let cbReceipt: ClaimReceipt =
+            { ClaimKind = MeasuredClaim
+              Standing = "Quoted directly from FIELD's own archived brief on that team's prior game."
+              MethodName = "team prior brief callback"
+              MethodVersion = 1
+              Sample = 1
+              Window = tcb.Date
+              Facts =
+                [ { Statement = sprintf "Archived %s for %s v %s (%s): \"%s\"" tcb.BriefType tcb.Team tcb.Opponent tcb.Date tcb.Text
+                    Sources = [ tcb.Source ] } ]
+              Alternatives = []
+              AsOf = tcb.Source.FetchedAt
+              Limits = [ "Reflects FIELD's stored brief from that team's previous archived match." ] }
+
+        clauses.Add
+            { Id = nextId ()
+              Text = sprintf "In %s previous outing against %s on %s, FIELD noted: \"%s\"" possessiveName tcb.Opponent tcb.Date tcb.Text
+              Role = Callback
+              Receipt = cbReceipt }
     | _ -> ()
 
     // 3. Add at most ONE secondary supporting finding or confirmed thread (never a ledger dump).
@@ -939,7 +1016,82 @@ let compose
       ArchiveWindow = archiveSpan
       Clauses = budgeted
       Threads = threads
-      Callback = callback }
+      Callback = callback
+      TeamCallbacks = teamCallbacks
+      ActorMemory = [] }
+
+/// True when every clause in the brief respects the <= 1 numeral per sentence rule (`Prose.fs`).
+let perClauseNumeralOk (clauses: TraceableClause list) : bool =
+    clauses |> List.forall (fun c -> countNumerals c.Text <= 1)
+
+let processMethod: Method =
+    { Name = "r2 shot quality against final score"
+      Version = 1
+      Needs = 10 }
+
+/// Process vs. scoreboard: flags when the winning side trailed sharply in shot quality (xG) or shot share,
+/// always as an `Inferred` finding with finishing/goalkeeping variance named as an open alternative.
+let processVsScoreboard (game: ArchivedGame) (snap: ProcessSnapshot) : Outcome =
+    let totalShots = snap.HomeShots + snap.AwayShots
+
+    match subjectForGame game with
+    | None -> Unavailable "the archived game could not be named"
+    | Some(m, h, a) ->
+        if totalShots < processMethod.Needs then
+            Insufficient(totalShots, processMethod.Needs)
+        elif game.HomeScore = game.AwayScore then
+            NothingNotable "match finished level"
+        else
+            let homeWon = game.HomeScore > game.AwayScore
+            let winner, loser = if homeWon then game.Home, game.Away else game.Away, game.Home
+            let winShots, loseShots = if homeWon then snap.HomeShots, snap.AwayShots else snap.AwayShots, snap.HomeShots
+            let winShare = float winShots / float totalShots
+
+            let xgGap =
+                match snap.HomeXg, snap.AwayXg with
+                | Some hxg, Some axg ->
+                    let winXg, loseXg = if homeWon then hxg, axg else axg, hxg
+                    Some(loseXg - winXg, loseXg, winXg)
+                | _ -> None
+
+            let againstRun =
+                winShare < 0.40
+                || (match xgGap with Some(gap, _, _) -> gap >= 0.75 | None -> false)
+
+            if not againstRun then
+                NothingNotable "final result broadly aligned with archived shot balance"
+            else
+                let shotStmt =
+                    match xgGap with
+                    | Some(_, loseXg, winXg) ->
+                        sprintf "%s out-created %s by %.2f to %.2f xG (%d shots to %d)" loser winner loseXg winXg loseShots winShots
+                    | None ->
+                        sprintf "%s took %d of the match's %d shots while %s took %d" loser loseShots totalShots winner winShots
+
+                let shotDatum = Reported(shotStmt, winShare, snap.Seen)
+                let scoreDatum =
+                    Reported(
+                        sprintf "Final score: %s %d, %s %d" game.Home game.HomeScore game.Away game.AwayScore,
+                        float (game.HomeScore - game.AwayScore),
+                        game.Seen
+                    )
+                let altFinish = { Explanation = "single-match finishing or goalkeeping variance"; Test = Untested }
+                let altState = { Explanation = "game-state effects after taking an early lead"; Test = Untested }
+
+                conclude
+                    processMethod
+                    totalShots
+                    { Subjects = (m, [ h; a ])
+                      Claim =
+                        Inferred(
+                            sprintf "%s took the points even though %s carried the better of the chances" winner loser,
+                            shotStmt,
+                            altFinish,
+                            [ altState ]
+                        )
+                      Facts = (shotDatum, [ scoreDatum ])
+                      Window = WithinMatch game.Date
+                      Limits = [ sprintf "Measured across %d archived non-own-goal shots." totalShots ] }
 
 /// Render the full paragraph text of a `TraceableBrief`.
 let paragraphText (brief: TraceableBrief) : string =

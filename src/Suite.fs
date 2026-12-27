@@ -7295,7 +7295,48 @@ let archiveBrief () : Verify.Sealed list =
               && cs.[0].Text.Contains "Discipline has been the recurring cost"
               && cs.[0].Receipt.Sample = 19)
           playerClauses
-          (List.truncate 1 playerClauses) ]
+          (List.truncate 1 playerClauses)
+
+      Verify.check "non-rematch team brief callback fills in when no head-to-head rematch exists"
+          (fun (arch: ArchiveBrief.ArchivedGame list) ->
+              let b = ArchiveBrief.compose highDramaGame arch []
+              b.TeamCallbacks.Length = 1
+              && b.TeamCallbacks.[0].Opponent = "Miami Heat"
+              && b.Clauses |> List.exists (fun c -> c.Role = ArchiveBrief.Callback && c.Text.Contains "Miami Heat"))
+          [ { peerPool.[0] with
+                Date = "2026-12-22"
+                PriorBrief =
+                    Some
+                        { GameId = "nba_1"
+                          Date = "2026-12-22"
+                          BriefType = "game_recap"
+                          Text = "Boston wore Miami down after halftime. Tatum hit four threes."
+                          Source = seen "2026-12-23T05:00:00Z" } } ]
+          peerPool
+
+      Verify.check "processVsScoreboard flags a win against the run of xG/shots as Inferred with open alternatives"
+          (fun (snap: ArchiveBrief.ProcessSnapshot) ->
+              let soccerGame =
+                  { highDramaGame with
+                      Sport = "epl"
+                      League = "EPL"
+                      Home = "Chelsea"
+                      Away = "Aston Villa"
+                      HomeScore = 0
+                      AwayScore = 2 }
+              match ArchiveBrief.processVsScoreboard soccerGame snap with
+              | Intelligence.Found f ->
+                  match Intelligence.standingOf f with
+                  | Intelligence.Open n -> n = 2 && Intelligence.sampleOf f = 14
+                  | _ -> false
+              | _ -> false)
+          { HomeShots = 10; AwayShots = 4; HomeXg = Some 2.2; AwayXg = Some 0.6; Seen = seen "2026-12-26T17:00:00Z" }
+          { HomeShots = 3; AwayShots = 2; HomeXg = Some 0.4; AwayXg = Some 0.3; Seen = seen "2026-12-26T17:00:00Z" }
+
+      Verify.check "perClauseNumeralOk enforces at most one numeral per clause"
+          (fun (cs: ArchiveBrief.TraceableClause list) -> ArchiveBrief.perClauseNumeralOk cs)
+          [ { fullBrief.Clauses.[0] with Text = "Boston pulled clear in Q3." } ]
+          [ { fullBrief.Clauses.[0] with Text = "Boston scored 44 in 12 minutes across 3 runs." } ] ]
 
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
