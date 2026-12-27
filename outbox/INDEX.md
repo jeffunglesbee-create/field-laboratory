@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `71b690d` | 2026-12-27 | [cc-session-2026-12-27-dismissal-wording.md](cc-session-2026-12-27-dismissal-wording.md) | fix: word the shot counts beside a red card for one, two, none and all |
+| `65c7eb8` | 2026-12-27 | [cc-session-2026-12-27-dismissal-counts.md](cc-session-2026-12-27-dismissal-counts.md) | feat: give the counts beside a red card where its effect is not read |
+| `300385c` | 2026-12-27 | [cc-session-2026-12-27-gio-swing-chance-test.md](cc-session-2026-12-27-gio-swing-chance-test.md) | docs: say how many of the 83 matches the public page can show |
+| `ef0c327` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `3661bbe` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52031530028 |
 | `b20d091` | 2026-12-27 | [cc-session-2026-12-27-gio-swing-chance-test.md](cc-session-2026-12-27-gio-swing-chance-test.md) | fix: the red-card finding has to pass a chance test |
 | `f1a2d04` | 2026-12-26 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
