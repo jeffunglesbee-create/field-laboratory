@@ -73,6 +73,31 @@ let private oldest (events: Occurrence<Happening> list) (otherwise: SourceRef) =
     | [] -> otherwise
     | _ -> events |> List.map (fun e -> e.Told) |> List.minBy (fun t -> t.FetchedAt)
 
+/// All `n` of a spell's shots, in words.
+let private every (n: int) =
+    match n with
+    | 1 -> "the only shot"
+    | 2 -> "both shots"
+    | n -> sprintf "all %d shots" n
+
+/// Who took what of a spell's shots, for a spell that has one. A side that took none is told from the other side,
+/// which took them all, so no sentence reads "0 of the 3" or "1 of the 1".
+let private whoTook (name: string) (side: Subject) (shots: Occurrence<Happening> list) =
+    let total = List.length shots
+    let own = shots |> List.filter (fun s -> s.By = Some side) |> List.length
+
+    if own = total then
+        name, every total
+    elif own > 0 then
+        name, sprintf "%d of the %d shots" own total
+    else
+        (shots |> List.pick (fun s -> s.By |> Option.map nameOf)), every total
+
+/// One player swapped is a change; more than one, changes.
+let private changeWord (made: int) = if made = 1 then "change" else "changes"
+
+let private thoseChanges (made: int) = if made = 1 then "that change" else "those changes"
+
 /// "A took k of the n shots", as a fact computed from the two counts.
 let private taken (lead: string) (name: string) (side: Subject) (shots: Occurrence<Happening> list) (seen: SourceRef) =
     let own = shots |> List.filter (fun s -> s.By = Some side)
@@ -84,7 +109,8 @@ let private taken (lead: string) (name: string) (side: Subject) (shots: Occurren
         if total = 0 then
             sprintf "%s no shot was taken" lead
         else
-            sprintf "%s %s took %d of the %d shots" lead name count total
+            let who, what = whoTook name side shots
+            sprintf "%s %s took %s" lead who what
 
     Computed(
         statement,
@@ -108,13 +134,27 @@ let private inAndOutside
     let counted (what: string) (count: int) =
         Reported(sprintf "%d %s" count what, float count, source)
 
-    let rest =
+    // `inside` has a shot in it: the caller raises this only when one was taken in added time.
+    let statement =
+        let whoIn, tookIn = whoTook name side inside
+        let first = sprintf "In added time after the card %s took %s" whoIn tookIn
+
         match outside with
-        | [] -> "and no shot was taken outside it"
-        | _ -> sprintf "and outside it %d of the %d" (own outside) (List.length outside)
+        | [] -> first + ", and no shot was taken outside it"
+        | _ ->
+            let whoOut, tookOut = whoTook name side outside
+            let ownOut = own outside
+
+            // "and outside it" leans on the first half's subject, so a different side gets its own sentence.
+            if whoOut <> whoIn then
+                sprintf "%s. Outside it %s took %s" first whoOut tookOut
+            elif ownOut > 0 && ownOut < List.length outside then
+                sprintf "%s, and outside it %d of the %d" first ownOut (List.length outside)
+            else
+                sprintf "%s, and outside it %s" first tookOut
 
     Computed(
-        sprintf "In added time after the card %s took %d of the %d shots, %s" name (own inside) (List.length inside) rest,
+        statement,
         (if List.isEmpty outside then 0.0 else float (own outside) / float (List.length outside)),
         "shots by the side / shots by both sides, after the card and outside added time",
         counted (sprintf "shots by %s after the card outside added time" name) (own outside),
@@ -160,9 +200,13 @@ let private swing
             let moved = shareOf opponent after - shareOf opponent before
 
             if abs moved < points then
-                NothingNotable(
-                    sprintf "%s's share of the shots moved by %d points" (nameOf opponent) (abs moved)
-                )
+                let shift =
+                    match abs moved with
+                    | 0 -> "moved by less than 1 point"
+                    | 1 -> "moved by 1 point"
+                    | n -> sprintf "moved by %d points" n
+
+                NothingNotable(sprintf "%s's share of the shots %s" (nameOf opponent) shift)
             elif chanceOf opponent after >= odds then
                 NothingNotable(
                     sprintf
@@ -205,14 +249,17 @@ let private swing
                             |> List.choose (fun e -> e.By |> Option.map nameOf)
                             |> List.distinct
 
+                        let made = later |> List.filter (fun e -> e.Minute = first) |> List.length
                         let spell = after |> List.filter (fun s -> s.Minute < first)
-                        let fact = taken "Between the card and those changes" name gainer spell input.Around.Told
+                        let lead = "Between the card and " + thoseChanges made
+                        let fact = taken lead name gainer spell input.Around.Told
 
                         let already = shows gainer spell
 
                         [ { Explanation =
                               sprintf
-                                  "the changes %s made in the %s minute"
+                                  "the %s %s made in the %s minute"
+                                  (changeWord made)
                                   (String.concat " and " by)
                                   (ordinal first)
                             Test = (if already then RuledOut fact else StillPossible fact) } ]
@@ -357,18 +404,21 @@ let private counted (input: EventInput<Happening>) (carded: Subject) (opponent: 
                 |> List.choose (fun e -> e.By |> Option.map nameOf)
                 |> List.distinct
 
-            let made =
+            let made = later |> List.filter (fun e -> e.Minute = first) |> List.length
+
+            let said =
                 match by with
-                | [] -> sprintf "The first changes after the card came in the %s minute" (ordinal first)
+                | [] -> sprintf "The first %s after the card came in the %s minute" (changeWord made) (ordinal first)
                 | _ ->
                     sprintf
-                        "%s made the first changes after the card, in the %s minute"
+                        "%s made the first %s after the card, in the %s minute"
                         (String.concat " and " by)
+                        (changeWord made)
                         (ordinal first)
 
-            [ Reported(made, first, oldest later input.Around.Told)
+            [ Reported(said, first, oldest later input.Around.Told)
               taken
-                  "Between the card and those changes"
+                  ("Between the card and " + thoseChanges made)
                   name
                   opponent
                   (shotsAfter |> List.filter (fun s -> s.Minute < first))

@@ -6660,7 +6660,7 @@ let private dismissalSwing () : Verify.Sealed list =
     [ Verify.check "a swing past the test reads as one paragraph, from the record"
           (fun events ->
               let expected =
-                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 5 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken. Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6. Still possible: chance. By chance alone, counts this uneven come up less than 1 time in 20."
+                  "The shooting swung to Chelsea once Aston Villa were a player down. Aston Villa had a player sent off in the 55th minute. Before it Chelsea took 5 of the 15 shots. After it Chelsea took 11 of the 13 shots. Still possible: Chelsea were two goals behind and chasing the game. Between the last goal and the card Chelsea took 3 of the 6 shots. Still possible: the changes Chelsea made in the 62nd minute. Between the card and those changes no shot was taken. Still possible: the run of play in added time. In added time after the card Chelsea took all 7 shots, and outside it 4 of the 6. Still possible: chance. By chance alone, counts this uneven come up less than 1 time in 20."
 
               said events = expected)
           passing
@@ -6788,7 +6788,7 @@ let private dismissalSwing () : Verify.Sealed list =
       Verify.check "shots in added time are a further explanation, with both counts"
           (fun events ->
               says
-                  "Still possible: the run of play in added time. In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6."
+                  "Still possible: the run of play in added time. In added time after the card Chelsea took all 7 shots, and outside it 4 of the 6."
                   events)
           passing
           noAddedTime
@@ -6824,7 +6824,7 @@ let private dismissalSwing () : Verify.Sealed list =
                     "The score before the minute of the card was Chelsea 0, Aston Villa 2"
                     "Chelsea made the first changes after the card, in the 62nd minute"
                     "Between the card and those changes no shot was taken"
-                    "In added time after the card Chelsea took 7 of the 7 shots, and outside it 4 of the 6"
+                    "In added time after the card Chelsea took all 7 shots, and outside it 4 of the 6"
                     "By chance alone, counts at least this uneven come up about 11% of the time" ])
           asPlayed
           passing
@@ -6864,6 +6864,85 @@ let private dismissalSwing () : Verify.Sealed list =
           (fun events -> (told events).IsEmpty)
           (goals @ changes @ [ card; fullTime ])
           asPlayed
+
+      // Each sentence that counts shots, in the cases where "k of the n" reads wrongly.
+      Verify.check "a spell's only shot is said as the only shot, by the side that took it"
+          (fun own -> told (split own 1 6 8) |> List.contains "Before it Chelsea took the only shot")
+          1
+          0
+
+      Verify.check "the only shot of a spell is the other side's when it was not theirs"
+          (fun own -> told (split own 1 6 8) |> List.contains "Before it Aston Villa took the only shot")
+          0
+          1
+
+      Verify.check "both of two shots are both shots"
+          (fun own -> told (split own 2 6 8) |> List.contains "Before it Chelsea took both shots")
+          2
+          1
+
+      Verify.check "a side that took none of a spell is told from the side that took them all"
+          (fun own -> told (split own 5 6 8) |> List.contains "Before it Aston Villa took all 5 shots")
+          0
+          1
+
+      Verify.check "added time and the rest are two sentences when different sides took them all"
+          (fun chelseaOutside ->
+              let events =
+                  many 3 false 10.0 @ [ shot (90.02, true); shot (90.03, true) ]
+                  @ many chelseaOutside true 60.0 @ many (4 - chelseaOutside) false 70.0 @ [ card; fullTime ]
+
+              tells "In added time after the card Chelsea took both shots. Outside it Aston Villa took all 4 shots" events)
+          0
+          1
+
+      Verify.check "one shot in added time is the only shot"
+          (fun inside ->
+              let events =
+                  many 3 false 10.0 @ List.take inside [ shot (90.02, true); shot (90.03, true) ]
+                  @ many 2 true 60.0 @ many 4 false 70.0 @ [ card; fullTime ]
+
+              tells "In added time after the card Chelsea took the only shot, and outside it 2 of the 6" events)
+          1
+          2
+
+      Verify.check "a side that took every shot outside added time took all of them"
+          (fun villaOutside ->
+              let events =
+                  many 3 false 10.0 @ [ shot (90.02, true); shot (90.03, false) ]
+                  @ many 4 true 60.0 @ many villaOutside false 70.0 @ [ card; fullTime ]
+
+              tells "Chelsea took 1 of the 2 shots, and outside it all 4 shots" events)
+          0
+          1
+
+      Verify.check "one player swapped is a change, and two are changes"
+          (fun events ->
+              tells "Chelsea made the first change after the card, in the 62nd minute" events
+              && tells "Between the card and that change no shot was taken" events)
+          (happened DismissalSwing.Substitution 62.0 chelsea
+           :: (asPlayed |> List.filter (fun e -> e.What <> DismissalSwing.Substitution)))
+          asPlayed
+
+      Verify.check "the paragraph calls one player swapped a change"
+          (fun swapped ->
+              let events =
+                  (passing |> List.filter (fun e -> e.What <> DismissalSwing.Substitution))
+                  @ List.replicate swapped (happened DismissalSwing.Substitution 62.0 chelsea)
+
+              says "Still possible: the change Chelsea made in the 62nd minute. Between the card and that change" events)
+          1
+          2
+
+      Verify.check "a move of one point is one point"
+          (fun after -> run (split 40 100 after 100) = Intelligence.NothingNotable "Chelsea's share of the shots moved by 1 point")
+          41
+          42
+
+      Verify.check "a share that did not move is said as less than a point, not as nought points"
+          (fun after -> run (split 40 100 after 100) = Intelligence.NothingNotable "Chelsea's share of the shots moved by less than 1 point")
+          40
+          41
 
       Verify.check "no counts for a shot with no side, a card with none, or an event that is not a card"
           (fun (around, events) -> (toldOf around events).IsEmpty)
