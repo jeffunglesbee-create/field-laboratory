@@ -29,8 +29,9 @@ open LiveScore
 // while the archive row carries ESPN's id (`401892690`), so the NHL card was joined by the two club names on the feed's ET day (one NHL game per club per day).
 // Since 2026-12-27 the relay's NHL slate carries `espnEventId` on a game that has a verified archive twin (field-relay-nba `62488445`, deploy run 52124114208; read live that day: 43 of 50 games over six dates, each id equal to ESPN's own,
 // `outbox/nhl-slate-espn-id-live-probe-2026-12-27.out` there; a game with no verified twin carries no key), so those cards join by id, first. THE JOIN BY NAMES STAYS, and it is no longer a stand-in: it is the only join for a card or a feed game with no ESPN id.
-// Measured 2026-12-27 (D1 read of the relay's archive, completed 2026 playoffs): all 15 NHL rows of `postseason_games` (2026-05-17 to 2026-06-15; ids `nhl-east-semis-2026-g7`, `scf_2026_g6`) carry `espn_event_id` null, so an NHL playoff card has no id to join on and the relay's slate cannot give one;
-// AFLW's board (aflapi.afl.com.au) carries none either. Retiring the join for NHL would turn those cards from a live reading into `live score unavailable` (owner, 2026-12-27: "Keep join, fix docs"; field-relay-nba docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md).
+// Measured 2026-12-27 (D1 read of the relay's archive): the 15 NHL playoff rows of 2026 (`postseason_games`, 2026-05-17 to 2026-06-15; ids `nhl-east-semis-2026-g7`, `scf_2026_g6`; all created 2026-06-15) carry `espn_event_id` null, and `regular_season_games` holds no NHL row between March and 2026-09-19, when the ESPN-keyed writer (`NHL_<date>_e<id>`) began: a card made from a row like those has no id to join on, and the slate cannot give its game one. AFLW's board (aflapi.afl.com.au) carries none either.
+// A 2027 NHL playoff game will probably carry an id: MLB's playoff game of 2026-10-14 (ESPN `season.type` 3) sits in `regular_season_games` as `MLB_2026-10-14_e401908032`, with its ESPN id and no `postseason_games` row. NOT observed for the NHL: field-relay-nba docs/CC-CMD-2026-11-22-nhl-feed-espn-event-id.md says to check the first playoff slate, April 2027.
+// So THE JOIN STAYS (owner, 2026-12-27: "Keep join, fix docs"): retiring it would turn a card whose game has no id into `live score unavailable`.
 
 /// One game of the feed, reduced to what a card is told.
 type FeedGame =
