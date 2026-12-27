@@ -27,6 +27,10 @@ reported, none of them mentioning chance. 54 of the 83 fail Fisher's exact test 
 | too few shots | 117 | 117 |
 | no full time / no card now | 2 | 2 |
 
+These are counts from the stored data. The public page can show this block for only 14 of the 83 (11 withheld, 3 still
+reported), because the other rows lack ESPN's ids: not all 54, as the approved question said. The counts by group are in
+field-tonight `outbox/cc-session-2026-12-27-gio-chance-test.md`.
+
 The 29 reported are exactly the 29 the separate check predicted. 8 of them read more cautiously than before: a "Ruled
 out" became "Still possible". Chelsea v Aston Villa (209689) is now withheld: 8 of 15 to 11 of 13 is within chance.
 No-card trials reported: 48% before, 7.9% now; matches with a card: 59% before, 21% now.
