@@ -1,0 +1,672 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-26",
+ "complete": true,
+ "read_at": "2026-12-27T14:50:42.302Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-26",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 775 of 775 rows for the UTC date 2026-12-26 in 4 page(s); 8 sport label(s); 74 distinct briefs; 750 clean, 23 retried-accepted, 2 refused; 25 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 775,
+  "briefs": 74,
+  "clean": 750,
+  "retried_accepted": 23,
+  "refused": 2
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 77,
+   "briefs": 5,
+   "clean": 54,
+   "retried_accepted": 21,
+   "refused": 2,
+   "hits": 23,
+   "hit_rate": 0.2987,
+   "refusal_rate": 0.026,
+   "first_verdicts": {
+    "agrees": 8,
+    "no-clear-reading": 46,
+    "calls-a-live-game-final": 22,
+    "contradicts-itself": 1
+   }
+  },
+  {
+   "sport": "EFL Championship",
+   "of": 108,
+   "briefs": 12,
+   "clean": 106,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0185,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 33,
+    "no-clear-reading": 73,
+    "calls-a-live-game-final": 2
+   }
+  },
+  {
+   "sport": "EFL League One",
+   "of": 111,
+   "briefs": 12,
+   "clean": 111,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 26,
+    "no-clear-reading": 85
+   }
+  },
+  {
+   "sport": "EFL League Two",
+   "of": 111,
+   "briefs": 12,
+   "clean": 111,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 29,
+    "no-clear-reading": 82
+   }
+  },
+  {
+   "sport": "EPL",
+   "of": 68,
+   "briefs": 7,
+   "clean": 68,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 16,
+    "no-clear-reading": 52
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 129,
+   "briefs": 11,
+   "clean": 129,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 13,
+    "no-clear-reading": 116
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 38,
+   "briefs": 4,
+   "clean": 38,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 2,
+    "no-clear-reading": 36
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 133,
+   "briefs": 11,
+   "clean": 133,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 1,
+    "no-clear-reading": 132
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 2332,
+   "recorded_at": "2026-12-26 10:03:22",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "b56990ef-adf7-47a1-b4a2-043f157519f9",
+   "cycle_id": "a13e0172-fddd-48fb-9568-b681256d6393",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 4-point favorite over Central Michigan. Marshall finished the season 7-5 overall, while Central Michigan holds a 6-6 record this season. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, while Angel Flores leads Central Michigan with 618 rushing yards this season.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at 7-5 this season, while Central Michigan holds a 6-6 record this season. Marshall carries a 3-3 road record this season, and Central Michigan maintains a 4-2 home record this season. ESPN broadcasts this matchup from Hancock Whitney Stadium with a 4-point spread favoring Marshall.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2402,
+   "recorded_at": "2026-12-26 11:17:46",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874418",
+   "game_id": "401874418",
+   "sport": "CFB",
+   "job_id": "12e9937d-6679-48d7-840f-b0a453354b3b",
+   "cycle_id": "30fe1fc0-b212-4b51-9516-efec75219c38",
+   "game_hash": "-502ba52c",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "James Madison enters the Wasabi Fenway Bowl at Fenway Park as a 7-point favorite over Pitt. James Madison finished this season with a 9-3 record, while Pitt concluded this season at 6-6. Camden Coleman threw 17 touchdowns this season for James Madison, and Mason Heintschel recorded 14 touchdowns this season for Pitt.",
+   "candidate_text": "James Madison enters the Wasabi Fenway Bowl as a 7-point favorite over Pitt. James Madison holds a 9-3 record this season, while Pitt maintains a 6-6 record this season. Camden Coleman leads James Madison with 1882 passing yards this season, and Mason Heintschel records 1304 passing yards for Pitt this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2403,
+   "recorded_at": "2026-12-26 11:17:51",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874419",
+   "game_id": "401874419",
+   "sport": "CFB",
+   "job_id": "c016e2f4-092b-4228-9132-4a84876757b5",
+   "cycle_id": "30fe1fc0-b212-4b51-9516-efec75219c38",
+   "game_hash": "9afc515",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl on ABC. Illinois finished 6-6 this season, while North Carolina finished 6-6 this season. Draft Kings lists North Carolina as a 7.5-point favorite with a 46.5-point over/under for this matchup.",
+   "candidate_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl on ABC, with North Carolina favored by 7.5 points this season. Illinois enters with a 6-6 record this season, while North Carolina holds a 6-6 record this season. Katin Houser leads Illinois with 2449 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2404,
+   "recorded_at": "2026-12-26 11:17:58",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "5f87ce3b-260b-4611-89da-336cec63f062",
+   "cycle_id": "30fe1fc0-b212-4b51-9516-efec75219c38",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium favored by 4 points over Central Michigan this season. Marshall finished 7-5 this season, while Central Michigan posted a 6-6 record this season. ESPN broadcasts this matchup between teams that both finished 4-4 in conference play this season.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at 7-5 this season, while Central Michigan holds a 6-6 record this season. Marshall enters as a 4-point favorite on ESPN. Carlos Del Rio-Wilson recorded 1,495 passing yards this season, while Angel Flores led Central Michigan with 618 rushing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2405,
+   "recorded_at": "2026-12-26 11:18:04",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874422",
+   "game_id": "401874422",
+   "sport": "CFB",
+   "job_id": "0e3f98e0-0aec-4bbc-b1cc-674359deadd1",
+   "cycle_id": "30fe1fc0-b212-4b51-9516-efec75219c38",
+   "game_hash": "7641bb2d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UCF enters the Cactus Bowl as a 3.5-point favorite at Mountain America Stadium. Minnesota finished this season 6-6, while UCF also posted a 6-6 record this season. Drake Lindsey threw 15 touchdowns this season for Minnesota, while Alonza Barnett III recorded 10 touchdowns this season for UCF. ABC broadcasts the game.",
+   "candidate_text": "UCF enters the Cactus Bowl at Mountain America Stadium as a 3.5-point favorite this season. Minnesota holds a 1-4 road record this season, while UCF maintains a 5-2 home record this season. Drake Lindsey leads Minnesota with 2,310 passing yards this season, and Alonza Barnett III leads UCF with 1,354 this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2457,
+   "recorded_at": "2026-12-26 12:32:14",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874418",
+   "game_id": "401874418",
+   "sport": "CFB",
+   "job_id": "03d35c36-8683-4d4e-9730-029e37b916a7",
+   "cycle_id": "892938f4-01f7-48a0-acca-7286c74b2042",
+   "game_hash": "-502ba52c",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "James Madison enters the Wasabi Fenway Bowl at Fenway Park as a 7-point favorite over Pitt. James Madison finished this season with a 9-3 record, while Pitt concluded this season with a 6-6 record. ESPN broadcasts this matchup, which features quarterback Camden Coleman’s 1,882 passing yards this season for the Dukes.",
+   "candidate_text": "James Madison enters the Wasabi Fenway Bowl as a 7-point favorite over Pitt at Fenway Park. James Madison holds a 9-3 record this season, while Pitt carries a 6-6 record this season. Camden Coleman leads James Madison with 1882 passing yards this season, and Mason Heintschel records 1304 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2465,
+   "recorded_at": "2026-12-26 12:32:20",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874419",
+   "game_id": "401874419",
+   "sport": "CFB",
+   "job_id": "9a49ca40-5e5c-4f6f-918f-1c2466f088dc",
+   "cycle_id": "892938f4-01f7-48a0-acca-7286c74b2042",
+   "game_hash": "9afc515",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Duke's Mayo Bowl features Illinois and North Carolina at Bank of America Stadium on ABC. Illinois finished 6-6 this season, while North Carolina also ended 6-6 this season. DraftKings lists North Carolina as a 7.5-point favorite with a 46.5-point total this season. Katin Houser threw 20 touchdowns this season.",
+   "candidate_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl with identical 6-6 records this season. Katin Houser leads Illinois with 2,449 passing yards this season, while Billy Edwards Jr. records 2,247 passing yards for North Carolina this season. ABC broadcasts this matchup at 7.5-point spreads.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2541,
+   "recorded_at": "2026-12-26 13:47:30",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "63bd18ea-63bb-4a36-89f7-96d22224e381",
+   "cycle_id": "51fc5bc3-8085-4e0a-96ea-b925c39ecd57",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 4-point favorite over Central Michigan. Marshall finished the season 7-5 overall, while Central Michigan finished 6-6. Carlos Del Rio-Wilson threw 1,495 yards this season for Marshall, and Jadyn Glasser recorded 992 passing yards this season for Central Michigan.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at 7-5 this season, while Central Michigan holds a 6-6 record this season. DraftKings lists Marshall as a 4-point favorite with a 43.5-point total this season. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, facing Angel Flores’ 618 rushing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2547,
+   "recorded_at": "2026-12-26 13:47:42",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874418",
+   "game_id": "401874418",
+   "sport": "CFB",
+   "job_id": "2ac16d91-025a-4077-96e7-c06986c00768",
+   "cycle_id": "51fc5bc3-8085-4e0a-96ea-b925c39ecd57",
+   "game_hash": "-502ba52c",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "James Madison enters the Wasabi Fenway Bowl as a 7-point favorite over Pitt. James Madison finished the season 9-3, while Pitt concluded at 6-6. Camden Coleman threw 17 touchdowns this season for James Madison, whereas Mason Heintschel recorded 14 touchdown passes this season for Pitt. ESPN broadcasts the game from Fenway Park.",
+   "candidate_text": "James Madison enters Fenway Park as a 7-point favorite over Pitt in the Wasabi Fenway Bowl on ESPN. James Madison holds a 9-3 record this season, while Pitt maintains a 6-6 record this season. Camden Coleman leads James Madison with 1,882 passing yards this season, while Mason Heintschel records 1,304 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2549,
+   "recorded_at": "2026-12-26 13:47:49",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874419",
+   "game_id": "401874419",
+   "sport": "CFB",
+   "job_id": "b64431b4-75c9-4d2c-bcfd-1b5b3eadde29",
+   "cycle_id": "51fc5bc3-8085-4e0a-96ea-b925c39ecd57",
+   "game_hash": "9afc515",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl on ABC. Illinois finished this season 6-6, while North Carolina finished this season 6-6. DraftKings favors North Carolina by 7.5 points for this matchup. Katin Houser threw 20 touchdowns this season for Illinois.",
+   "candidate_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl with identical 6-6 records this season. Katin Houser leads Illinois with 2,449 passing yards this season, while Billy Edwards Jr. records 2,247 passing yards for North Carolina this season. ABC broadcasts this 7.5-point spread matchup.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2619,
+   "recorded_at": "2026-12-26 15:02:54",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "458db16c-e82a-40f7-9fe5-25047ca03a3a",
+   "cycle_id": "5fb9f9cb-a80e-4cfc-b0f7-f2dba98e3721",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 4.5-point favorite against Central Michigan on ESPN. Marshall finished this season 7-5 overall, while Central Michigan posted a 6-6 record this season. Marshall holds a 3-3 road record this season, compared to Central Michigan’s 4-2 home record this season.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at 7-5 this season, while Central Michigan holds a 6-6 record this season. Marshall enters as a 4.5-point favorite on ESPN. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, while Angel Flores paces Central Michigan with 618 rushing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2623,
+   "recorded_at": "2026-12-26 15:16:30",
+   "date": "2026-12-26",
+   "brief_id": "game_live_efl championship_401880076",
+   "game_id": "401880076",
+   "sport": "EFL Championship",
+   "job_id": "965fe102-d272-4da1-af81-f96fbc67e432",
+   "cycle_id": "4964e232-9aac-4361-8680-fc4cbd04ef6e",
+   "game_hash": "-2cde7184",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Birmingham enters this 15th-minute match sitting 5th in the Championship with 36 points through 22 games this season, while Blackburn ranks 15th with 29 points through 22 games this season. DraftKings lists Birmingham at +115 odds tonight. Ewood Park hosts this 0-0 draw, broadcast live on Paramount+.",
+   "candidate_text": "Birmingham currently sits 5th in the Championship table with 36 points through 22 games this season, while Blackburn holds 15th place with 29 points through 22 games this season. The teams remain scoreless 15 minutes into this match at Ewood Park. Paramount+ broadcasts this live EFL Championship contest.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2666,
+   "recorded_at": "2026-12-26 15:46:38",
+   "date": "2026-12-26",
+   "brief_id": "game_live_efl championship_401879679",
+   "game_id": "401879679",
+   "sport": "EFL Championship",
+   "job_id": "a9ff071f-5bcc-4f7d-9b47-54e489af1e50",
+   "cycle_id": "0afea8f3-b09b-4341-bc1a-30bd85c960d0",
+   "game_hash": "-f49ef03",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Valentin Castellanos and Anthony Musaba traded goals in the first half at London Stadium, locking West Ham and Norwich City in a 1-1 draw at the 44th minute. West Ham holds a 9-7-6 record this season, while Norwich City enters this match with a 9-5-8 record this season.",
+   "candidate_text": "Valentín Castellanos and Anthony Musaba traded goals in the first half at London Stadium, leaving West Ham and Norwich City tied 1-1 at the 44th minute. West Ham holds a 9-7-6 record this season, while Norwich City enters with a 9-5-8 record this season. Paramount+ broadcasts this Championship match.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2777,
+   "recorded_at": "2026-12-26 16:18:13",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874422",
+   "game_id": "401874422",
+   "sport": "CFB",
+   "job_id": "44165650-668f-4e5d-b5b4-f369e05edbfb",
+   "cycle_id": "5b7cc582-b128-4d11-901a-1d9eba4fd64d",
+   "game_hash": "7641bb2d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UCF enters the Cactus Bowl as a 3.5-point favorite at Mountain America Stadium. Minnesota finished this season 6-6, while UCF also posted a 6-6 record this season. Drake Lindsey recorded 2,310 passing yards this season for Minnesota, and Alonza Barnett III tallied 1,354 passing yards this season for UCF.",
+   "candidate_text": "UCF enters this Cactus Bowl matchup at Mountain America Stadium with a 5-2 home record this season, while Minnesota holds a 1-4 road record this season. Draft Kings lists UCF as a 3.5-point favorite with a 41.5-point total. ABC broadcasts this game featuring Drake Lindsey’s 2,310 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2832,
+   "recorded_at": "2026-12-26 17:32:00",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "94421df0-2b91-4c4d-a0f5-eb5a2d8206f3",
+   "cycle_id": "f51ef731-7650-4d8d-87c1-641646622542",
+   "game_hash": "-3d751955",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium favored by 4.5 points over Central Michigan. Marshall finished this season 7-5 overall, while Central Michigan finished this season 6-6. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, while Angel Flores leads Central Michigan with 618 rushing yards this season.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 4.5-point favorite this season. Marshall finished the season with a 7-5 record, while Central Michigan holds a 6-6 record this season. Carlos Del Rio-Wilson threw 1,495 yards this season, while Jadyn Glasser recorded 992 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2833,
+   "recorded_at": "2026-12-26 17:32:07",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874422",
+   "game_id": "401874422",
+   "sport": "CFB",
+   "job_id": "2e45dcd3-ff8a-4885-ba17-30c1e060dea0",
+   "cycle_id": "f51ef731-7650-4d8d-87c1-641646622542",
+   "game_hash": "7641bb2d",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UCF enters the Cactus Bowl at Mountain America Stadium as a 3.5-point favorite over Minnesota on ABC. Minnesota finished the season 1-4 on the road, while UCF maintained a 5-2 home record this season. Drake Lindsey threw 15 touchdowns this season, compared to Alonza Barnett III’s 10 touchdowns this season.",
+   "candidate_text": "UCF enters the Cactus Bowl at Mountain America Stadium as a 3.5-point favorite over Minnesota. Both teams finished this season with 6-6 records. Minnesota went 1-4 on the road this season, while UCF posted a 5-2 home record this season. ABC broadcasts this matchup between the two 4-5 conference teams.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 2835,
+   "recorded_at": "2026-12-26 17:46:43",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874417",
+   "game_id": "401874417",
+   "sport": "CFB",
+   "job_id": "a376be01-a727-42f5-86ff-a29667e93dc4",
+   "cycle_id": "c3ae9885-f4e7-4103-b1d6-81b02f94ddb7",
+   "game_hash": "-12c0c7c4",
+   "outcome": "retried-accepted",
+   "first_verdict": "contradicts-itself",
+   "draft_text": "Virginia and Northwestern remain scoreless in the first quarter of the Bad Boy Mowers Pinstripe Bowl at Yankee Stadium. Virginia finished the season 7-5, while Northwestern holds a 7-5 record this season. Jekail Middlebrook leads Virginia with 43 rushing yards this season, while Nicco Marchiol records 30 passing yards tonight.",
+   "candidate_text": "Virginia and Northwestern remain scoreless in the first quarter of the Bad Boy Mowers Pinstripe Bowl at Yankee Stadium. Virginia enters this game with a 1-3 road record this season, while Northwestern holds a 6-1 home record this season. Jekail Middlebrook leads Virginia with 43 rushing yards this game.",
+   "first_hits": [
+    "contradicts-itself"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2866,
+   "recorded_at": "2026-12-26 18:32:38",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874419",
+   "game_id": "401874419",
+   "sport": "CFB",
+   "job_id": "0c62b5a0-25a6-4ae3-a9e7-aab29c05f9e3",
+   "cycle_id": "02361733-affa-4c06-844b-7f0ab05b2f16",
+   "game_hash": "9afc515",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl on ABC. Illinois finished 6-6 this season, while North Carolina finished 6-6 this season. DraftKings lists North Carolina as a 7.5-point favorite with a 45.5 total. Katin Houser threw 20 touchdowns this season for Illinois.",
+   "candidate_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl with identical 6-6 records this season. North Carolina enters as a 7.5-point favorite this season. Katin Houser threw 20 touchdowns this season, while Billy Edwards Jr. recorded 18 passing touchdowns this season for North Carolina.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2873,
+   "recorded_at": "2026-12-26 19:01:24",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "8807eda4-8b2b-4347-a0db-a33547d39ae5",
+   "cycle_id": "a6c86074-f41c-4910-bd7d-2b372e63f2fe",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium favored by 6.5 points over Central Michigan. Marshall finished this season 7-5 overall, while Central Michigan finished this season 6-6. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, while Angel Flores leads Central Michigan with 618 rushing yards this season.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 6.5-point favorite against Central Michigan. Marshall holds a 7-5 record this season, while Central Michigan maintains a 6-6 record this season. Carlos Del Rio-Wilson leads Marshall with 1,495 passing yards this season, while Jadyn Glasser records 992 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2904,
+   "recorded_at": "2026-12-26 19:46:39",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874419",
+   "game_id": "401874419",
+   "sport": "CFB",
+   "job_id": "221e92f2-95b0-4990-b648-5e51e06e0c8e",
+   "cycle_id": "9714ea26-a7c3-4d95-9ecc-5b5b1b029236",
+   "game_hash": "9afc515",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl on ABC. Illinois finished this season 6-6, while North Carolina finished this season 6-6. DraftKings favors North Carolina by 8.5 points for this game. Collin Dixon recorded 1179 receiving yards this season for Illinois.",
+   "candidate_text": "Illinois and North Carolina meet at Bank of America Stadium for the Duke's Mayo Bowl with both teams holding 6-6 records this season. Katin Houser leads Illinois with 2449 passing yards this season, while Billy Edwards Jr. records 2247 passing yards this season for North Carolina. ABC broadcasts this matchup.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2906,
+   "recorded_at": "2026-12-26 20:01:21",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874418",
+   "game_id": "401874418",
+   "sport": "CFB",
+   "job_id": "e42211b2-d649-4ed2-83ec-c1938e8715ba",
+   "cycle_id": "ba806795-3044-4658-ba20-9eb851a00820",
+   "game_hash": "269048fd",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "James Madison and Pitt are tied 7-7 at Fenway Park during the second quarter of the Wasabi Fenway Bowl. James Madison finished the season 9-3, while Pitt concluded the season 6-6. JC Evans recorded 37 passing yards this game, and Damon Ferguson Jr. rushed for 24 yards this game on ESPN.",
+   "candidate_text": "James Madison and Pitt are tied 7-7 early in the second quarter at the Wasabi Fenway Bowl. James Madison enters with a 9-3 record this season, while Pitt holds a 6-6 record this season. JC Evans has 37 passing yards this game, and Damon Ferguson Jr. has 24 rushing yards this game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2909,
+   "recorded_at": "2026-12-26 20:16:34",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874422",
+   "game_id": "401874422",
+   "sport": "CFB",
+   "job_id": "2f79d972-41ac-4ee2-b88f-7c8f47351dec",
+   "cycle_id": "5b84f5bf-d3b5-4c7e-b24b-78415467a66f",
+   "game_hash": "7641bb2d",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "UCF enters the Cactus Bowl at Mountain America Stadium as a 3-point favorite against Minnesota. Both teams finished this season with 6-6 records. Minnesota went 1-4 on the road this season, while UCF posted a 5-2 home record this season. ABC broadcasts this matchup with an over-under line of 41.5.",
+   "candidate_text": "UCF enters the Cactus Bowl at Mountain America Stadium with a 5-2 home record this season, while Minnesota holds a 1-4 road record this season. UCF is a 3-point favorite on ABC. Duke Watson leads UCF with 717 rushing yards this season, compared to TJ Thomas’s 473 yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2947,
+   "recorded_at": "2026-12-26 21:31:20",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "01873479-53ed-4d39-ae8b-d2b96122a3c4",
+   "cycle_id": "bbed8fae-08b9-424c-96c7-62acca919957",
+   "game_hash": "-3d751955",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium favored by 7 points over Central Michigan. Marshall finished this season 7-5 overall, while Central Michigan concluded this season 6-6. Marshall posted a 3-3 road record this season, compared to Central Michigan’s 4-2 home record this season. ESPN broadcasts the game.",
+   "candidate_text": "Marshall enters the 68 Ventures Bowl at Hancock Whitney Stadium as a 7-point favorite over Central Michigan this season. Marshall holds a 7-5 record this season, while Central Michigan maintains a 6-6 record this season. ESPN broadcasts this matchup featuring Carlos Del Rio-Wilson and Angel Flores as primary offensive leaders.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 2989,
+   "recorded_at": "2026-12-26 23:02:09",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "f2b77d60-55a6-4a59-970f-f5a55d23250b",
+   "cycle_id": "aadb6192-794c-444e-b3f0-f83467c78c17",
+   "game_hash": "4834062f",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Central Michigan leads Marshall 7-0 early in the first quarter of the 68 Ventures Bowl on ESPN. Marcus Beamon completed 3 of 4 passes for 33 yards tonight. Jayden Clerveaux rushed 4 times for 34 yards tonight. Marshall finished this season 7-5, while Central Michigan concluded this season 6-6.",
+   "candidate_text": "Central Michigan leads 7-0 early in the first quarter of the 68 Ventures Bowl at Hancock Whitney Stadium. Marshall enters this season 7-5 overall and 3-3 on the road, while Central Michigan holds a 6-6 season record and a 4-2 home record. ESPN broadcasts this live matchup.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 3020,
+   "recorded_at": "2026-12-26 23:46:27",
+   "date": "2026-12-26",
+   "brief_id": "game_live_cfb_401874420",
+   "game_id": "401874420",
+   "sport": "CFB",
+   "job_id": "4b147bbd-3972-4e5b-9290-2905630e8f05",
+   "cycle_id": "37484a05-cae4-4b72-bb5e-72f36b4af54d",
+   "game_hash": "-23878acf",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Central Michigan leads Marshall 17-14 in the second quarter of the 68 Ventures Bowl on ESPN. Marshall finished this season 7-5, while Central Michigan ended this season 6-6. TJ Lester recorded 101 rushing yards this game for Marshall, and Marcus Beamon threw for 75 passing yards this game for Central Michigan.",
+   "candidate_text": "Marshall trails Central Michigan 17-14 with 2:13 remaining in the second quarter at Hancock Whitney Stadium. Marshall holds a 7-5 record this season, while Central Michigan holds a 6-6 record this season. TJ Lester recorded 101 rushing yards this game for Marshall, and Marcus Beamon passed for 75 yards this game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 4,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
