@@ -12,8 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `055cabd` | 2026-12-28 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52339406949 |
+| `80ce2e0` | 2026-12-28 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 0e563d2 [skip ci] |
+| `807a50b` | 2026-12-28 | [cc-session-2026-12-28-soccer-record-check.md](cc-session-2026-12-28-soccer-record-check.md) | docs: the soccer record check is deployed |
+| `7f94828` | 2026-12-28 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `db5c32a` | 2026-12-28 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-28 [skip ci] |
 | `db5c32a` | 2026-12-28 | [sport-vocabulary-2026-12-28T08-26-03-996Z.json](sport-vocabulary-2026-12-28T08-26-03-996Z.json) | drift-sentinel: ok on 2026-12-28 [skip ci] |
+| `0587ea7` | 2026-12-28 | [cc-session-2026-12-28-soccer-record-check.md](cc-session-2026-12-28-soccer-record-check.md) | docs: finished status words by sport, and A9 reads soccer (relay, not pushed) |
 | `93bdcd1` | 2026-12-28 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `eb22db7` | 2026-12-28 | [cc-session-2026-12-27-recap-wording-note.md](cc-session-2026-12-27-recap-wording-note.md) | docs: the recap wording note names the pushed commits and that stored recaps are kept |
 | `7c5e563` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
@@ -35,6 +40,7 @@ would describe, so listing itself would always be one commit stale.
 | `6ed3c4a` | 2026-12-27 | [cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md](cc-session-2026-12-26-gio-archive-journalism-click-for-claim.md) | docs: laboratory session document, what landed and which gate rows were not run to the end |
 | `8f1d96a` | 2026-12-27 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-27 [skip ci] |
 | `8f1d96a` | 2026-12-27 | [sport-vocabulary-2026-12-27T07-28-49-381Z.json](sport-vocabulary-2026-12-27T07-28-49-381Z.json) | drift-sentinel: ok on 2026-12-27 [skip ci] |
+| `a885442` | 2026-12-27 | [cc-session-2026-12-27-gio-journalism-pass2.md](cc-session-2026-12-27-gio-journalism-pass2.md) | feat: gio archive journalism pass 2 (r2 depth, team callbacks, writer context) |
 | `872ba8b` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `64c2803` | 2026-12-27 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52063750870 |
 | `934cb46` | 2026-12-27 | [cc-session-2026-12-27-dismissal-no-shot-data.md](cc-session-2026-12-27-dismissal-no-shot-data.md) | fix: a match with no shot-by-shot data says so, not "too few shots" |

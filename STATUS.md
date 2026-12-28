@@ -6,11 +6,11 @@ which is history by nature. Edits here will be overwritten._
 
 ## Did the suite pass on main?
 
-**green** on `a8b34f6` — but that is not `main` HEAD
+**green** on `248fe9a` — but that is not `main` HEAD
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `77e9198`
+`live-check` (post-deploy, against the deployed page): **running** on `055cabd`
 
 ## Is it published?
 
