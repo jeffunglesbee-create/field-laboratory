@@ -130,13 +130,45 @@ type TraceableClause =
       Role: ClauseRole
       Receipt: ClaimReceipt }
 
+/// Non-rematch prior brief callback for one side's most recent earlier archived game.
+type TeamCallback =
+    { Team: string
+      GameId: string
+      Date: string
+      Opponent: string
+      BriefType: string
+      Text: string
+      Source: SourceRef }
+
+/// Key player archived run summary (from R2 BSD lineups/incidents) with clickable receipt clauses.
+type ActorMemoryNote =
+    { PlayerId: int
+      PlayerName: string
+      Team: string
+      Trigger: string
+      Window: string
+      Text: string
+      Clauses: TraceableClause list }
+
+/// Underlying shot volume and expected-goals snapshot for Process vs. Scoreboard checks.
+type ProcessSnapshot =
+    { HomeShots: int
+      AwayShots: int
+      HomeXg: float option
+      AwayXg: float option
+      /// Counted shots whose xG BSD marks as estimated or does not give. Above zero, the match is not read on xG.
+      UnreliableXgShots: int
+      Seen: SourceRef }
+
 type TraceableBrief =
     { Shape: StoryShape
       ShapeLabel: string
       ArchiveWindow: string
       Clauses: TraceableClause list
       Threads: BeatThread list
-      Callback: PriorCallback option }
+      Callback: PriorCallback option
+      TeamCallbacks: TeamCallback list
+      ActorMemory: ActorMemoryNote list }
 
 // --- helpers -----------------------------------------------------------------
 
@@ -899,9 +931,35 @@ let compose
               Role = Lead
               Receipt = fallbackReceipt }
 
-    // 2. Add ONE beat-writer callback to FIELD's own prior brief if available.
-    match callback with
-    | Some cb when cb.Text.Trim() <> "" ->
+    // 2. Add ONE beat-writer callback to FIELD's own prior brief if available (rematch first, else team prior brief).
+    let teamCallbacks =
+        [ game.Home; game.Away ]
+        |> List.choose (fun teamName ->
+            let tNorm = norm teamName
+            archive
+            |> List.filter (fun p ->
+                p.Id <> game.Id
+                && p.Date < game.Date
+                && norm p.Sport = norm game.Sport
+                && not (sameMatchup game p)
+                && (norm p.Home = tNorm || norm p.Away = tNorm))
+            |> List.sortByDescending (fun p -> p.Date)
+            |> List.truncate 3
+            |> List.tryPick (fun p ->
+                p.PriorBrief
+                |> Option.filter (fun b -> b.Text.Trim() <> "")
+                |> Option.map (fun b ->
+                    let opp = if norm p.Home = tNorm then p.Away else p.Home
+                    { Team = teamName
+                      GameId = b.GameId
+                      Date = p.Date
+                      Opponent = opp
+                      BriefType = b.BriefType
+                      Text = firstSentence b.Text
+                      Source = b.Source })))
+
+    match callback, teamCallbacks with
+    | Some cb, _ when cb.Text.Trim() <> "" ->
         let snippet = firstSentence cb.Text
         let cbReceipt: ClaimReceipt =
             { ClaimKind = MeasuredClaim
@@ -922,6 +980,27 @@ let compose
               Text = sprintf "When FIELD covered their meeting on %s, the note was simple: \"%s\"" cb.Date snippet
               Role = Callback
               Receipt = cbReceipt }
+    | _, tcb :: _ ->
+        let possessiveName = if tcb.Team.EndsWith("s", System.StringComparison.OrdinalIgnoreCase) then tcb.Team + "'" else tcb.Team + "'s"
+        let cbReceipt: ClaimReceipt =
+            { ClaimKind = MeasuredClaim
+              Standing = "Quoted directly from FIELD's own archived brief on that team's prior game."
+              MethodName = "team prior brief callback"
+              MethodVersion = 1
+              Sample = 1
+              Window = tcb.Date
+              Facts =
+                [ { Statement = sprintf "Archived %s for %s v %s (%s): \"%s\"" tcb.BriefType tcb.Team tcb.Opponent tcb.Date tcb.Text
+                    Sources = [ tcb.Source ] } ]
+              Alternatives = []
+              AsOf = tcb.Source.FetchedAt
+              Limits = [ "Reflects FIELD's stored brief from that team's previous archived match." ] }
+
+        clauses.Add
+            { Id = nextId ()
+              Text = sprintf "In %s previous outing against %s on %s, FIELD noted: \"%s\"" possessiveName tcb.Opponent tcb.Date tcb.Text
+              Role = Callback
+              Receipt = cbReceipt }
     | _ -> ()
 
     // 3. Add at most ONE secondary supporting finding or confirmed thread (never a ledger dump).
@@ -939,7 +1018,109 @@ let compose
       ArchiveWindow = archiveSpan
       Clauses = budgeted
       Threads = threads
-      Callback = callback }
+      Callback = callback
+      TeamCallbacks = teamCallbacks
+      ActorMemory = [] }
+
+/// True when every clause in the brief respects the <= 1 numeral per sentence rule (`Prose.fs`).
+let perClauseNumeralOk (clauses: TraceableClause list) : bool =
+    clauses |> List.forall (fun c -> countNumerals c.Text <= 1)
+
+let processMethod: Method =
+    { Name = "r2 shot quality against final score"
+      Version = 1
+      Needs = 10 }
+
+/// The relay's rule (src/shot-figures.js `disagreesWithScore`, soccer) for when a shot count is worth stating: the side with more shots is not ahead,
+/// has at least twice the other's, and has at least 10. A count is worded only then; this module keeps no bar of its own.
+let private soccerShotCountWorthStating (aShots: int, aScore: int) (bShots: int, bScore: int) : bool =
+    let (moreShots, moreScore), (lessShots, lessScore) =
+        if aShots >= bShots then (aShots, aScore), (bShots, bScore) else (bShots, bScore), (aShots, aScore)
+
+    moreShots >= 10 && moreShots >= 2 * lessShots && moreScore <= lessScore
+
+/// xG gap (loser minus winner) at which the finding fires on xG, on xG BSD measured for every counted shot.
+let private processXgGapBar = 0.75
+
+/// Process vs. scoreboard: flags when the winning side trailed sharply in shot quality (xG), or on shots alone where the relay's rule says a count is worth
+/// stating and the side with more shots also had at least as much xG (or xG cannot be used). Always `Inferred`, with finishing/goalkeeping variance named
+/// as an open alternative. Mirrors field-relay-nba `analyzeSoccerProcessFromR2` (the relay serves it as `analyses.process`).
+let processVsScoreboard (game: ArchivedGame) (snap: ProcessSnapshot) : Outcome =
+    let totalShots = snap.HomeShots + snap.AwayShots
+
+    match subjectForGame game with
+    | None -> Unavailable "the archived game could not be named"
+    | Some(m, h, a) ->
+        if totalShots < processMethod.Needs then
+            Insufficient(totalShots, processMethod.Needs)
+        elif game.HomeScore = game.AwayScore then
+            NothingNotable "match finished level"
+        else
+            let homeWon = game.HomeScore > game.AwayScore
+            let winner, loser = if homeWon then game.Home, game.Away else game.Away, game.Home
+            let winShots, loseShots = if homeWon then snap.HomeShots, snap.AwayShots else snap.AwayShots, snap.HomeShots
+            let winScore, loseScore = if homeWon then game.HomeScore, game.AwayScore else game.AwayScore, game.HomeScore
+            let winShare = float winShots / float totalShots
+
+            // xG is used only when every counted shot carries a number BSD measured (an estimated own goal is not a counted shot).
+            let xgGap =
+                match snap.UnreliableXgShots, snap.HomeXg, snap.AwayXg with
+                | 0, Some hxg, Some axg ->
+                    let winXg, loseXg = if homeWon then hxg, axg else axg, hxg
+                    Some(loseXg - winXg, loseXg, winXg)
+                | _ -> None
+
+            let countsStated = soccerShotCountWorthStating (winShots, winScore) (loseShots, loseScore)
+            let count = if countsStated then sprintf " (%d shots to %d)" loseShots winShots else ""
+
+            // Shots fire alone only where xG cannot be used, or the side with more shots also had at least as much xG.
+            let shareTrigger =
+                countsStated && (match xgGap with Some(gap, _, _) -> gap >= 0.0 | None -> true)
+
+            let xgFact (gap: float, loseXg: float, winXg: float) =
+                if gap > 0.0 then
+                    sprintf "%s out-created %s by %.2f to %.2f xG%s" loser winner loseXg winXg count
+                else
+                    sprintf "xG was level at %.2f each%s" loseXg count
+
+            let shareFact =
+                sprintf "%s took %d of the match's %d shots while %s took %d" loser loseShots totalShots winner winShots
+
+            let aligned = NothingNotable "final result broadly aligned with archived shot balance"
+
+            let concluded (first: string) (rest: string list) (claimText: string) : Outcome =
+                let datum text = Reported(text, winShare, snap.Seen)
+                let scoreDatum =
+                    Reported(
+                        sprintf "Final score: %s %d, %s %d" game.Home game.HomeScore game.Away game.AwayScore,
+                        float (game.HomeScore - game.AwayScore),
+                        game.Seen
+                    )
+                let altFinish = { Explanation = "single-match finishing or goalkeeping variance"; Test = Untested }
+                let altState = { Explanation = "game-state effects after taking an early lead"; Test = Untested }
+
+                conclude
+                    processMethod
+                    totalShots
+                    { Subjects = (m, [ h; a ])
+                      Claim = Inferred(claimText, first, altFinish, [ altState ])
+                      Facts = (datum first, (rest |> List.map datum) @ [ scoreDatum ])
+                      Window = WithinMatch game.Date
+                      Limits =
+                        [ sprintf "Measured across %d archived shots, own goals and shootout kicks left out." totalShots ]
+                        @ (if snap.UnreliableXgShots > 0 then
+                               [ sprintf "xG is not used: %d of those shots carry an xG that BSD marks as estimated or does not give." snap.UnreliableXgShots ]
+                           else
+                               []) }
+
+            let onXg = sprintf "%s took the points even though %s carried the better of the chances" winner loser
+            let onShots = sprintf "%s took the points on the smaller share of the shots" winner
+
+            match xgGap, shareTrigger with
+            | Some((gap, _, _) as xg), true -> concluded (xgFact xg) [ shareFact ] (if gap >= processXgGapBar then onXg else onShots)
+            | Some((gap, _, _) as xg), false when gap >= processXgGapBar -> concluded (xgFact xg) [] onXg
+            | None, true -> concluded shareFact [] onShots
+            | _ -> aligned
 
 /// Render the full paragraph text of a `TraceableBrief`.
 let paragraphText (brief: TraceableBrief) : string =

@@ -104,3 +104,25 @@ followed by that sentence.
 
 **Identity, as it stands:** the player is a BSD id alone (528). No second provider's athlete id is joined to it, and the
 team's ESPN id is on the archive's rows only from 2026-12-02; earlier rows name the team.
+
+
+## The process finding and the relay's shot rule (`src/ArchiveBrief.fs`, 2026-12-28)
+
+`ArchiveBrief.processVsScoreboard` mirrors field-relay-nba `analyzeSoccerProcessFromR2` (served as `analyses.process`) and
+takes its shot rule from the relay's `src/shot-figures.js`; the laboratory keeps no bar of its own.
+
+**Input:** `ProcessSnapshot`: counted shots and xG per side (own goals and shootout kicks left out by the caller) and
+`UnreliableXgShots`, the counted shots whose xG BSD marks as estimated or does not give.
+
+**Output:** `Insufficient` under 10 shots. `NothingNotable` for a level score, or when neither trigger fires. Otherwise an
+`Inferred` finding with two open alternatives (finishing or goalkeeping variance; game state after an early lead).
+
+**Triggers.** xG: the loser's xG exceeds the winner's by 0.75 or more, and only when `UnreliableXgShots` is 0. Shots: the
+side with more shots is not ahead on the score, has at least twice the other's and at least 10 (the relay's
+`disagreesWithScore`), and either xG cannot be used or the side with more shots also had at least as much xG.
+
+**Wording.** A shot count appears in the xG fact only under the shots rule. The claim reads "carried the better of the
+chances" for the xG trigger and "took the points on the smaller share of the shots" otherwise. An exact tie reads "xG was
+level at A each". Limits: the count of shots measured, and, when xG is not used, how many shots carry an estimated xG.
+
+Version of the method unchanged; the rule is the relay's, whose own record is `CONTRACTS.md` there (`analyses.process`).

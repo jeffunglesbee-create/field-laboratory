@@ -7295,7 +7295,134 @@ let archiveBrief () : Verify.Sealed list =
               && cs.[0].Text.Contains "Discipline has been the recurring cost"
               && cs.[0].Receipt.Sample = 19)
           playerClauses
-          (List.truncate 1 playerClauses) ]
+          (List.truncate 1 playerClauses)
+
+      Verify.check "non-rematch team brief callback fills in when no head-to-head rematch exists"
+          (fun (arch: ArchiveBrief.ArchivedGame list) ->
+              let b = ArchiveBrief.compose highDramaGame arch []
+              b.TeamCallbacks.Length = 1
+              && b.TeamCallbacks.[0].Opponent = "Miami Heat"
+              && b.Clauses |> List.exists (fun c -> c.Role = ArchiveBrief.Callback && c.Text.Contains "Miami Heat"))
+          [ { peerPool.[0] with
+                Date = "2026-12-22"
+                PriorBrief =
+                    Some
+                        { GameId = "nba_1"
+                          Date = "2026-12-22"
+                          BriefType = "game_recap"
+                          Text = "Boston wore Miami down after halftime. Tatum hit four threes."
+                          Source = seen "2026-12-23T05:00:00Z" } } ]
+          peerPool
+
+      Verify.check "processVsScoreboard flags a win against the run of xG/shots as Inferred with open alternatives"
+          (fun (snap: ArchiveBrief.ProcessSnapshot) ->
+              let soccerGame =
+                  { highDramaGame with
+                      Sport = "epl"
+                      League = "EPL"
+                      Home = "Chelsea"
+                      Away = "Aston Villa"
+                      HomeScore = 0
+                      AwayScore = 2 }
+              match ArchiveBrief.processVsScoreboard soccerGame snap with
+              | Intelligence.Found f ->
+                  match Intelligence.standingOf f with
+                  | Intelligence.Open n -> n = 2 && Intelligence.sampleOf f = 14
+                  | _ -> false
+              | _ -> false)
+          { HomeShots = 10; AwayShots = 4; HomeXg = Some 2.2; AwayXg = Some 0.6; UnreliableXgShots = 0; Seen = seen "2026-12-26T17:00:00Z" }
+          { HomeShots = 3; AwayShots = 2; HomeXg = Some 0.4; AwayXg = Some 0.3; UnreliableXgShots = 0; Seen = seen "2026-12-26T17:00:00Z" }
+
+      // The figures below are summed from five real BSD stats.json captures held in field-relay-nba (outbox/fixture-bsd-process-cases-2026-12-27.json),
+      // counted shots only (own goals and shootout kicks left out), full precision. The relay serves the same finding as analyses.process.
+      let soccerOf (home: string) (away: string) (hs: int) (aws: int) : ArchiveBrief.ArchivedGame =
+          { highDramaGame with Sport = "epl"; League = "EPL"; Home = home; Away = away; HomeScore = hs; AwayScore = aws }
+
+      let snapOf (hShots: int) (aShots: int) (hXg: float) (aXg: float) (unreliable: int) : ArchiveBrief.ProcessSnapshot =
+          { HomeShots = hShots; AwayShots = aShots; HomeXg = Some hXg; AwayXg = Some aXg; UnreliableXgShots = unreliable; Seen = seen "2026-12-27T20:00:00Z" }
+
+      // The claim, the fact statements in order, and the limits of a found process finding.
+      let processRead (o: Intelligence.Outcome) : (string * string list * string list) option =
+          match o with
+          | Intelligence.Found f ->
+              let e = Intelligence.evidenceOf f
+              let claim =
+                  match e.Claim with
+                  | Intelligence.Inferred(statement, _, _, _) -> statement
+                  | Intelligence.Measured statement -> statement
+              Some(claim, (fst e.Facts :: snd e.Facts) |> List.map Intelligence.statementOf, e.Limits)
+          | _ -> None
+
+      Verify.check "processVsScoreboard words no shot count when the side with more shots is under twice the other's (Schalke 2-1 Gladbach, 22 shots to 12)"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match processRead (ArchiveBrief.processVsScoreboard g snap) with
+              | Some(claim, facts, _) ->
+                  claim = "Schalke took the points even though Gladbach carried the better of the chances"
+                  && facts.Head = "Gladbach out-created Schalke by 2.25 to 1.28 xG"
+              | None -> false)
+          (soccerOf "Schalke" "Gladbach" 2 1, snapOf 12 22 1.2827 2.2476000000000007 0)
+          (soccerOf "Schalke" "Gladbach" 1 2, snapOf 12 22 1.2827 2.2476000000000007 0)
+
+      Verify.check "processVsScoreboard words the count, and fires on shots alone, when the rule holds and the side with more shots also had more xG (Lyon 1-2 Marseille, 27 shots to 6)"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match processRead (ArchiveBrief.processVsScoreboard g snap) with
+              | Some(claim, facts, _) ->
+                  claim = "Marseille took the points on the smaller share of the shots"
+                  && facts.[0] = "Lyon out-created Marseille by 1.39 to 0.96 xG (27 shots to 6)"
+                  && facts.[1] = "Lyon took 27 of the match's 33 shots while Marseille took 6"
+              | None -> false)
+          (soccerOf "Lyon" "Marseille" 1 2, snapOf 27 6 1.3875 0.9636 0)
+          (soccerOf "Lyon" "Marseille" 2 1, snapOf 27 6 1.3875 0.9636 0)
+
+      Verify.check "processVsScoreboard finds nothing when the side with more shots had less xG (Stoke 1-2 Wrexham, 21 shots to 10, xG 2.14 to 3.06)"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match ArchiveBrief.processVsScoreboard g snap with
+              | Intelligence.NothingNotable _ -> true
+              | _ -> false)
+          (soccerOf "Stoke" "Wrexham" 1 2, snapOf 21 10 2.1380999999999997 3.0629999999999997 0)
+          (soccerOf "Stoke" "Wrexham" 1 2, snapOf 21 10 2.1380999999999997 1.0 0)
+
+      Verify.check "processVsScoreboard does not use xG that BSD marks as estimated: shots alone fire, no fact quotes xG, and the limit says so"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match processRead (ArchiveBrief.processVsScoreboard g snap) with
+              | Some(claim, facts, limits) ->
+                  claim = "Marseille took the points on the smaller share of the shots"
+                  && facts |> List.forall (fun f -> not (f.Contains "xG"))
+                  && limits |> List.contains "xG is not used: 33 of those shots carry an xG that BSD marks as estimated or does not give."
+              | None -> false)
+          (soccerOf "Lyon" "Marseille" 1 2, snapOf 27 6 1.3875 0.9636 33)
+          (soccerOf "Lyon" "Marseille" 1 2, snapOf 27 6 1.3875 0.9636 0)
+
+      Verify.check "processVsScoreboard reads xG level to the cent as level, never as out-created"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match processRead (ArchiveBrief.processVsScoreboard g snap) with
+              | Some(claim, facts, _) ->
+                  facts.Head = "xG was level at 3.00 each (12 shots to 6)"
+                  && claim = "B took the points on the smaller share of the shots"
+              | None -> false)
+          (soccerOf "A" "B" 0 1, snapOf 12 6 3.0 3.0 0)
+          (soccerOf "A" "B" 0 1, snapOf 12 6 3.0 2.0 0)
+
+      Verify.check "processVsScoreboard does not fire on shots for a side that out-shot the other twice over and won, even when xG cannot be used"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match ArchiveBrief.processVsScoreboard g snap with
+              | Intelligence.NothingNotable _ -> true
+              | _ -> false)
+          (soccerOf "Lyon" "Marseille" 2 1, snapOf 27 6 1.3875 0.9636 33)
+          (soccerOf "Lyon" "Marseille" 1 2, snapOf 27 6 1.3875 0.9636 33)
+
+      Verify.check "processVsScoreboard words no count and fires nothing on shots under the floor of 10 (9 shots to 1)"
+          (fun (g: ArchiveBrief.ArchivedGame, snap: ArchiveBrief.ProcessSnapshot) ->
+              match ArchiveBrief.processVsScoreboard g snap with
+              | Intelligence.NothingNotable _ -> true
+              | _ -> false)
+          (soccerOf "A" "B" 0 1, snapOf 9 1 0.9 0.4 0)
+          (soccerOf "A" "B" 0 1, snapOf 12 1 0.9 0.4 0)
+
+      Verify.check "perClauseNumeralOk enforces at most one numeral per clause"
+          (fun (cs: ArchiveBrief.TraceableClause list) -> ArchiveBrief.perClauseNumeralOk cs)
+          [ { fullBrief.Clauses.[0] with Text = "Boston pulled clear in Q3." } ]
+          [ { fullBrief.Clauses.[0] with Text = "Boston scored 44 in 12 minutes across 3 runs." } ] ]
 
 let groups () : (string * Verify.Sealed list) list =
     [ "Forecasts", forecast ()
