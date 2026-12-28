@@ -12,7 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `eb22db7` | 2026-12-28 | [cc-session-2026-12-27-recap-wording-note.md](cc-session-2026-12-27-recap-wording-note.md) | docs: the recap wording note names the pushed commits and that stored recaps are kept |
+| `7c5e563` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `b1b94c6` | 2026-12-27 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-27T22:39 [skip ci] |
+| `900d177` | 2026-12-27 | [cc-session-2026-12-27-recap-wording-note.md](cc-session-2026-12-27-recap-wording-note.md) | docs: record the three recap wording fixes on the finality work order (A9 and A3 coverage) |
 | `648db09` | 2026-12-27 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `2021ba9` | 2026-12-27 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of dfb46d3 [skip ci] |
 | `28d8eb6` | 2026-12-27 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-27 [skip ci] |
