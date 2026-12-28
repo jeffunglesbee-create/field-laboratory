@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7568e90` | 2026-12-28 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-28 [skip ci] |
+| `7568e90` | 2026-12-28 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-28 [skip ci] |
+| `7568e90` | 2026-12-28 | [sport-vocabulary-2026-12-28T22-15-26-147Z.json](sport-vocabulary-2026-12-28T22-15-26-147Z.json) | drift-sentinel: ok on 2026-12-28 [skip ci] |
+| `3b8872e` | 2026-12-28 | [live-checks-by-sport-2026-12-27.json](live-checks-by-sport-2026-12-27.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52355650428 |
+| `02a3c12` | 2026-12-28 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-28T17:14 [skip ci] |
 | `7d2157c` | 2026-12-28 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `055cabd` | 2026-12-28 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52339406949 |
 | `80ce2e0` | 2026-12-28 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 0e563d2 [skip ci] |
