@@ -119,6 +119,21 @@ Corrected 2026-12-19 and kept here so it is not repeated: the A2 follow-on bulle
 | a `game_live` row can be joined to its game's `finalized_at` by `briefs.game_id = regular_season_games.espn_event_id` | `SELECT ... JOIN ... LIMIT 4` on `field-archive` | holds for the four rows returned (timestamps share the `YYYY-MM-DD HH:MM:SS` UTC form with `updated_at`); **cost: 36,105,151 rows read and 28.5 s for four rows**, because the games table has no index on `espn_event_id` (its indexes are an automatic one (the primary key), `date`, `sport`, `teams` and `tags`); the next query on the database was refused with D1 error 7429 "overloaded". Do not run this join as an ad-hoc query |
 | `game_id IN (SELECT game_id FROM regular_season_games)` counts the briefs that have a game | the same count, run | **a check that cannot fail**: it returned 4,672 of 4,672 because the games table has no `game_id` column (its key is `id`, the ESPN id is `espn_event_id`), so the inner `game_id` resolved to the outer `briefs.game_id`. Discarded. Rule 90: a count that has only ever returned the denominator has proven nothing |
 
+## Finished status words in the prompt (added 2026-12-28)
+
+Another per-sport reading: does the prompt's `Status:` line say the game is over? The relay's final-recap record check asks it
+(`FINISHED_STATUS` in `src/journalism-quality.js`, keyed by `detectSportClass`). Built in relay, not pushed.
+
+Owner, 2026-12-28: "Full time/final score acceptable for soccer. Final score/game over for other sports."
+
+| sport class | words that mean finished | seen in stored `game_recap` prompts (2026-12-28) |
+|---|---|---|
+| soccer | `Full Time`, `Final Score` | `Full Time` 755, `Final Score - After Penalties` 5 |
+| every other class, and none | `Final`, `Final Score`, `Game Over` | `Final` only (CFB, NBA, NFL, NHL rows); `Game Over` not seen |
+
+Plain `Final` is kept for the other sports because it is the only word their prompts use. No stored score is computed from this
+reading, so no `SCORING_ERAS` entry.
+
 ## Tasks
 
 1. **DONE 2026-12-19: this document, the ledger seed, the pointers.** Done artifact: this file; `node scripts/cc-cmd-status-check.mjs` passes (5 of 5 checks, run 2026-12-19); the finality CC-CMD's A2 follow-on bullet and the 12-11 document each point here (a one-line diff each).
