@@ -122,7 +122,7 @@ Corrected 2026-12-19 and kept here so it is not repeated: the A2 follow-on bulle
 ## Finished status words in the prompt (added 2026-12-28)
 
 Another per-sport reading: does the prompt's `Status:` line say the game is over? The relay's final-recap record check asks it
-(`FINISHED_STATUS` in `src/journalism-quality.js`, keyed by `detectSportClass`). Built in relay, not pushed.
+(`FINISHED_STATUS` in `src/journalism-quality.js`, keyed by `detectSportClass`). Deployed 2026-12-28 (relay run 52306880815).
 
 Owner, 2026-12-28: "Full time/final score acceptable for soccer. Final score/game over for other sports."
 
