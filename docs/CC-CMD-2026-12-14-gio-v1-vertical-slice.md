@@ -145,5 +145,13 @@ The owner forwarded two replies, both saying `/v2/gio` should serve the facts th
 2. The app page's "Stat Leaders" read from the relay, with `leaders[].label`: built.
 3. Yellow cards, shootout totals, and BSD goals and cards when ESPN's scoreboard gives none: built.
 4. The brief writer's new wording (no production prompt with a goal line since the change) and whether the extra scoreboard read is cached (not measured).
+   **Answered 2026-12-29** (read-only; conditions: finished and in-play soccer, 12-23 to 12-29, relay as deployed). Since relay
+   `88f14ee2b` (deployed 12-23 22:52Z) 533 of 2,519 `cron-game` prompts carried a goal or red-card line: 1,383 entries, 83 of them own
+   goals, none without a team (`GET /quality/prompt-records?site=cron-game&full=1`, every page). In all 45 finished-game recap prompts the
+   goals per named team equal the score in the same line, and the 45 stored recaps credit no goal to the wrong team (D1 join of
+   `prompt_records` to `briefs`, latest text read). The extra read is cached: it uses the slate's own `cacheTtl 15` and key, and one fetch
+   time was served again about 5, 9 and 14 s later, then refetched (measured from one location, IAD, on soccer). Seen on the way, not
+   part of this item: two stored recaps say a goal came "N minutes into this season" (`game_recap_efl championship_401880079`,
+   `game_recap_efl league two_401880695`).
 
 Record: `outbox/cc-session-2026-12-25-gio-leftovers-lab.md`. Each push needs the owner's yes.
