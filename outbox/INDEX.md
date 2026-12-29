@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `2c17ce2` | 2026-12-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52509980832 |
+| `d29bcdb` | 2026-12-29 | [cc-session-2026-12-29-gio-140-record.md](cc-session-2026-12-29-gio-140-record.md) | docs: the two open reads on goals and cards in recaps are answered |
+| `44875dc` | 2026-12-29 | [cc-session-2026-12-29-red-card-tap.md](cc-session-2026-12-29-red-card-tap.md) | feat: the red-card reading's limits and sample are public, for the tap that shows its evidence |
 | `11a15c1` | 2026-12-29 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-29 [skip ci] |
 | `11a15c1` | 2026-12-29 | [sport-vocabulary-2026-12-29T08-33-42-676Z.json](sport-vocabulary-2026-12-29T08-33-42-676Z.json) | drift-sentinel: ok on 2026-12-29 [skip ci] |
 | `85464bb` | 2026-12-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-29T02:05 [skip ci] |
