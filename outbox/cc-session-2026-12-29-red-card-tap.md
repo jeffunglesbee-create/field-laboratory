@@ -40,3 +40,14 @@ this container cannot reach. With the gate's own two commands it passes.
 
 **Not run here:** the full mutation table (`verify-full.yml` runs it on a runner). This commit is therefore not a full pass of the gate, and
 no score of 95 or more is claimed from the gate's own arithmetic.
+
+## The whole gate, run afterwards on a runner
+
+Owner, 2026-12-29: "Yes, delete the rows and run the lab test table". `verify-full.yml`, run 52553584288, dispatched on main at `db0b6549`,
+which contains this change (`44875dc2`). 15:33 to 16:20 UTC, 19 of 19 jobs succeeded.
+
+The gate's own record for that run (`docs/confidence-log.jsonl`, sha `db0b6549`, mode full): 530 of 530, score 100, no row failing, skipped or
+not applicable. The mutation row, the one not finished here, took 2,628 s. The record marks the tree dirty, as the three full records before it
+do; which file differed was not checked.
+
+This supersedes "not a full pass of the gate" above for the change as it stands on main.
