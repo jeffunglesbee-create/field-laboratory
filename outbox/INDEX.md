@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `87237d2` | 2026-12-29 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `2c17ce2` | 2026-12-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52509980832 |
 | `d29bcdb` | 2026-12-29 | [cc-session-2026-12-29-gio-140-record.md](cc-session-2026-12-29-gio-140-record.md) | docs: the two open reads on goals and cards in recaps are answered |
 | `44875dc` | 2026-12-29 | [cc-session-2026-12-29-red-card-tap.md](cc-session-2026-12-29-red-card-tap.md) | feat: the red-card reading's limits and sample are public, for the tap that shows its evidence |
