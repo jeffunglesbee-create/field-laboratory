@@ -6849,6 +6849,24 @@ let private dismissalSwing () : Verify.Sealed list =
           (some 2 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
           (some 3 true 10.0 @ some 2 false 20.0 @ some 6 true 60.0 @ [ card; fullTime ])
 
+      Verify.check "the counts' sample is the fewer of the shots before the card and after it"
+          (fun events ->
+              match DismissalSwing.account (input card events) with
+              | Some counts -> counts.Sample = 9
+              | None -> false)
+          (split 4 16 3 9)
+          (split 4 16 3 10)
+
+      Verify.check "a reading carries the analysis's limits, the bar it had to pass among them"
+          (fun events ->
+              match run events with
+              | Intelligence.Found f ->
+                  (Intelligence.evidenceOf f).Limits = DismissalSwing.limits
+                  && List.contains "A move of fewer than 20 points is not reported" DismissalSwing.limits
+              | _ -> false)
+          passing
+          asPlayed
+
       Verify.check "a record that stops short counts what it holds, and says as far as it goes"
           (fun events -> tells "After it, as far as the record goes, Chelsea took 11 of the 13 shots" events)
           (shots @ goals @ changes @ [ card ])

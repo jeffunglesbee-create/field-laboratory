@@ -520,6 +520,22 @@ const MUTATIONS = [
     expect: 'node build/VerifyMain.js',
   },
   {
+    id: 'swing-counts-take-the-bigger-sample',
+    file: 'src/DismissalSwing.fs',
+    claim: "the counts' sample is the fewer of the shots either side of the card",
+    find: '      Sample = min (List.length shotsBefore) (List.length shotsAfter) }',
+    replace: '      Sample = max (List.length shotsBefore) (List.length shotsAfter) }',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
+    id: 'swing-reading-drops-its-limits',
+    file: 'src/DismissalSwing.fs',
+    claim: 'a reading carries the limits, the bar it had to pass among them',
+    find: '                      Limits = limits }',
+    replace: '                      Limits = [] }',
+    expect: 'node build/VerifyMain.js',
+  },
+  {
     id: 'swing-reports-any-move',
     file: 'src/DismissalSwing.fs',
     claim: 'a move under twenty points is not reported',

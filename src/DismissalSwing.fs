@@ -42,6 +42,16 @@ let private byChance (ownBefore: int) (before: int) (ownAfter: int) (after: int)
     |> List.filter (fun p -> p <= seen * (1.0 + 1e-9))
     |> List.sum
 
+/// What any answer from these counts cannot say, and the bar a reading has to pass. A page that shows counts without a
+/// reading shows these beside them.
+let limits: string list =
+    [ "Shots only: an attack that ended without a shot is not counted"
+      "Shots in the minute of the card are left out: the order inside a minute is unknown"
+      "One match: a handful of shots can move a share a long way"
+      sprintf "A move of fewer than %d points is not reported" points
+      "A move chance would make 1 time in 20 or more is not reported"
+      "The chance test takes shots as independent, so spells of pressure make chance likelier than it says" ]
+
 let private ordinal (minute: float) =
     let whole = int (floor minute)
     let added = int (round ((minute - floor minute) * 100.0))
@@ -329,13 +339,7 @@ let private swing
                          [ taken "Before it" name gainer before input.Around.Told
                            taken "After it" name gainer after input.Around.Told ])
                       Window = input.Scope.Window
-                      Limits =
-                        [ "Shots only: an attack that ended without a shot is not counted"
-                          "Shots in the minute of the card are left out: the order inside a minute is unknown"
-                          "One match: a handful of shots can move a share a long way"
-                          sprintf "A move of fewer than %d points is not reported" points
-                          "A move chance would make 1 time in 20 or more is not reported"
-                          "The chance test takes shots as independent, so spells of pressure make chance likelier than it says" ] }
+                      Limits = limits }
 
 /// Did the balance of the shots move when the player was sent off?
 let analyse: Analysis<EventInput<Happening>> =
@@ -362,7 +366,9 @@ type Account =
     { Card: Datum
       Before: Datum
       After: Datum
-      Also: Datum list }
+      Also: Datum list
+      /// The fewer of the shots before the card and after it, as a finding's sample is.
+      Sample: int }
 
 let private shareOfTime (chance: float) =
     match int (round (100.0 * chance)) with
@@ -467,7 +473,8 @@ let private counted (input: EventInput<Happening>) (carded: Subject) (opponent: 
         )
       Before = taken "Before it" name opponent shotsBefore input.Around.Told
       After = taken afterLead name opponent shotsAfter input.Around.Told
-      Also = score :: changes @ added @ chance }
+      Also = score :: changes @ added @ chance
+      Sample = min (List.length shotsBefore) (List.length shotsAfter) }
 
 /// The counts beside a dismissal, whatever `analyse` answers. `None` where the sides of the card or of a shot are unknown.
 let account (input: EventInput<Happening>) : Account option =

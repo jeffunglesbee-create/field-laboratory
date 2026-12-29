@@ -25,4 +25,10 @@ node build/VerifyMain.js | tail -1                     # 674/674 checks held wit
 
 ## Rulings and holds
 
-None yet. The owner's call on item 4 (red-card block) is recorded here when made.
+**2026-12-29, item 4, owner: "Yes to all"** to a plan that included "Red-card block: a tap shows the evidence". Built in field-tonight
+that day, on the section's first line: the line's own words are unchanged and become the button, so the shot-count sentences stay on the
+page, and the receipt under it is the reading's own (`traceableOfFinding`'s head clause). The block does not render the clauses
+`traceableOfFinding` writes, so neither the dropped sentences nor the "room for" caveat reaches the page. Where no reading is stated the
+receipt shows the counts, where each was read, the sample and the bar, from `DismissalSwing.limits`. Item 4's clause rows (the two
+shot-count sentences kept in the clauses; every `Alternative.Explanation` reading as a sentence) are still not built: they bind whoever
+first shows those clauses.
