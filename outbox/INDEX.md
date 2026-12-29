@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `aafa13e` | 2026-12-29 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-29 [skip ci] |
+| `aafa13e` | 2026-12-29 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-29 [skip ci] |
+| `aafa13e` | 2026-12-29 | [sport-vocabulary-2026-12-29T19-49-37-140Z.json](sport-vocabulary-2026-12-29T19-49-37-140Z.json) | drift-sentinel: ok on 2026-12-29 [skip ci] |
+| `9b5a750` | 2026-12-29 | [cc-session-2026-12-29-red-card-tap.md](cc-session-2026-12-29-red-card-tap.md) | docs: the full mutation table ran and passed for the red-card change |
+| `44bb222` | 2026-12-29 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of db0b654 [skip ci] |
+| `4adea58` | 2026-12-29 | [live-checks-by-sport-2026-12-28.json](live-checks-by-sport-2026-12-28.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52558298681 |
+| `db0b654` | 2026-12-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-29T15:26 [skip ci] |
 | `87237d2` | 2026-12-29 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `2c17ce2` | 2026-12-29 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52509980832 |
 | `d29bcdb` | 2026-12-29 | [cc-session-2026-12-29-gio-140-record.md](cc-session-2026-12-29-gio-140-record.md) | docs: the two open reads on goals and cards in recaps are answered |
