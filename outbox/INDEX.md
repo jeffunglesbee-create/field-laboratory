@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c09ea7b` | 2026-12-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-30 [skip ci] |
+| `c09ea7b` | 2026-12-30 | [sport-vocabulary-2026-12-30T08-07-15-934Z.json](sport-vocabulary-2026-12-30T08-07-15-934Z.json) | drift-sentinel: ok on 2026-12-30 [skip ci] |
 | `8444bf6` | 2026-12-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-29T23:55 [skip ci] |
 | `aafa13e` | 2026-12-29 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-29 [skip ci] |
 | `aafa13e` | 2026-12-29 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-29 [skip ci] |
