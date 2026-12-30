@@ -1,0 +1,349 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-29",
+ "complete": true,
+ "read_at": "2026-12-30T15:36:13.536Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-29",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 822 of 822 rows for the UTC date 2026-12-29 in 5 page(s); 8 sport label(s); 74 distinct briefs; 813 clean, 9 retried-accepted, 0 refused; 9 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 822,
+  "briefs": 74,
+  "clean": 813,
+  "retried_accepted": 9,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 48,
+   "briefs": 4,
+   "clean": 42,
+   "retried_accepted": 6,
+   "refused": 0,
+   "hits": 6,
+   "hit_rate": 0.125,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 1,
+    "no-clear-reading": 41,
+    "calls-a-live-game-final": 6
+   }
+  },
+  {
+   "sport": "EFL Championship",
+   "of": 153,
+   "briefs": 12,
+   "clean": 153,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 28,
+    "no-clear-reading": 125
+   }
+  },
+  {
+   "sport": "EFL League One",
+   "of": 156,
+   "briefs": 12,
+   "clean": 155,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.0064,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 23,
+    "no-clear-reading": 132,
+    "calls-a-live-game-final": 1
+   }
+  },
+  {
+   "sport": "EFL League Two",
+   "of": 150,
+   "briefs": 12,
+   "clean": 150,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 24,
+    "no-clear-reading": 126
+   }
+  },
+  {
+   "sport": "EPL",
+   "of": 39,
+   "briefs": 3,
+   "clean": 38,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.0256,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 7,
+    "no-clear-reading": 31,
+    "calls-a-live-game-final": 1
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 117,
+   "briefs": 13,
+   "clean": 117,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 4,
+    "no-clear-reading": 113
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 5,
+   "briefs": 1,
+   "clean": 5,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 1,
+    "no-clear-reading": 4
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 154,
+   "briefs": 17,
+   "clean": 153,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.0065,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 12,
+    "no-clear-reading": 141,
+    "calls-a-live-game-final": 1
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 3917,
+   "recorded_at": "2026-12-29 02:46:01",
+   "date": "2026-12-29",
+   "brief_id": "game_live_nhl_401893013",
+   "game_id": "401893013",
+   "sport": "NHL",
+   "job_id": "279d15a5-b7b5-4a86-8da2-870605d67f44",
+   "cycle_id": "528ab351-e03d-4847-a902-7dd4a510e849",
+   "game_hash": "-4cffca88",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Lucas Raymond scored 2 goals in this game to lead the Red Wings to a 6-2 victory over the Sabres at KeyBank Center. The Red Wings hold a 14-19-5 record this season, while the Sabres hold a 20-13-5 record this season. Tage Thompson recorded 1 goal in this game.",
+   "candidate_text": "Lucas Raymond scored 2 goals in this game to lead the Red Wings to a 6-2 lead over the Sabres at KeyBank Center. Detroit holds a 14-19-5 record this season, while Buffalo maintains a 20-13-5 record this season. Tage Thompson recorded 1 goal in this game for Buffalo.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4038,
+   "recorded_at": "2026-12-29 11:17:18",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874426",
+   "game_id": "401874426",
+   "sport": "CFB",
+   "job_id": "b8874a0f-4ffc-424f-ab37-9fa8826fc69b",
+   "cycle_id": "f26fe849-79c4-4713-a7bc-714bff3fcaca",
+   "game_hash": "-22509bcf",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "#18 Houston meets #17 Oregon at the Alamodome for the Valero Alamo Bowl on ESPN. Houston finished 9-3 this season, while Oregon finished 8-4 this season. Conner Weigman threw 25 touchdowns this season, and Dylan Raiola recorded 17 touchdowns this season. DraftKings lists Oregon as a 3.5-point favorite this game.",
+   "candidate_text": "#18 Houston and #17 Oregon meet at the Alamodome for the Valero Alamo Bowl on ESPN. Houston carries a 9-3 record this season, while Oregon holds an 8-4 record this season. DraftKings lists Oregon as a 3.5-point favorite with a 60.5-point over/under for this matchup.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4159,
+   "recorded_at": "2026-12-29 13:47:05",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874424",
+   "game_id": "401874424",
+   "sport": "CFB",
+   "job_id": "9e59e119-eb74-4600-9711-ffcb766b97f3",
+   "cycle_id": "a3e419b2-0ea9-4288-ad74-8c108744ecb3",
+   "game_hash": "29f88faf",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "South Carolina enters the JLab Birmingham Bowl as a 14-point favorite against East Carolina. South Carolina finished 6-6 this season, including 4-3 at home and 4-5 in conference play. East Carolina holds a 7-5 record this season, featuring a 3-3 road mark and 5-3 conference record. ESPN broadcasts this 40-60 minute game.",
+   "candidate_text": "South Carolina enters the JLab Birmingham Bowl as a 14-point favorite over East Carolina at Protective Stadium. South Carolina holds a 6-6 record this season, while East Carolina enters with a 7-5 record this season. LaNorris Sellers leads South Carolina with 2,312 passing yards this season, while Emory Williams records 1,240 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4220,
+   "recorded_at": "2026-12-29 15:02:18",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874424",
+   "game_id": "401874424",
+   "sport": "CFB",
+   "job_id": "b4c9a74f-1828-43d4-bfc1-bdbc21ae8e15",
+   "cycle_id": "2f6c5bd2-dab8-4de4-9100-5edff48183a7",
+   "game_hash": "29f88faf",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "South Carolina enters the JLab Birmingham Bowl as a 14-point favorite against East Carolina at Protective Stadium on ESPN. East Carolina finished 7-5 this season, including 3-3 on the road and 5-3 in conference play. South Carolina went 6-6 this season, posting 4-3 at home and 4-5 in conference play.",
+   "candidate_text": "South Carolina enters the JLab Birmingham Bowl as a 14-point favorite at Protective Stadium. East Carolina finishes this season with a 7-5 record, while South Carolina holds a 6-6 record this season. LaNorris Sellers leads South Carolina with 2,312 passing yards this season, compared to Emory Williams' 1,240 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4287,
+   "recorded_at": "2026-12-29 16:17:27",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874425",
+   "game_id": "401874425",
+   "sport": "CFB",
+   "job_id": "87decb93-2c73-4c5b-92e1-590bae37330c",
+   "cycle_id": "b8b1f920-1fd0-41e9-acc8-101a6bae2536",
+   "game_hash": "-7c2c0610",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Oklahoma St and Clemson meet in the Pop-Tarts Bowl at Camping World Stadium, airing on ESPN. Oklahoma St finished this season 8-4 overall, 3-3 on the road, and 6-3 in conference play. Clemson enters this season 8-4 overall, 4-3 at home, and 5-3 in conference play. Clemson is a 3-point favorite.",
+   "candidate_text": "Oklahoma State enters the Pop-Tarts Bowl at Camping World Stadium with an 8-4 record this season, while Clemson holds an 8-4 record this season. Drew Mestemaker leads Oklahoma State with 3,926 passing yards this season. Tait Reynolds records 1,449 passing yards for Clemson this season. ESPN broadcasts the game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4399,
+   "recorded_at": "2026-12-29 18:46:42",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874424",
+   "game_id": "401874424",
+   "sport": "CFB",
+   "job_id": "69d73f7c-8e44-418c-899d-4eef67759554",
+   "cycle_id": "8f6f7178-7089-4b31-8ced-8726d37c5b27",
+   "game_hash": "29f88faf",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "South Carolina enters the JLab Birmingham Bowl as a 14.5-point favorite at Protective Stadium. East Carolina finished this season with a 7-5 record, including 3-3 on the road and 5-3 in conference play. South Carolina posted a 6-6 record this season, going 4-3 at home and 4-5 in conference play.",
+   "candidate_text": "South Carolina enters the JLab Birmingham Bowl as a 14.5-point favorite against East Carolina at Protective Stadium. South Carolina finished this season with a 4-3 home record, while East Carolina posted a 3-3 road record this season. ESPN broadcasts this matchup between the 6-6 South Carolina and 7-5 East Carolina squads.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4630,
+   "recorded_at": "2026-12-29 21:31:19",
+   "date": "2026-12-29",
+   "brief_id": "game_live_epl_401879192",
+   "game_id": "401879192",
+   "sport": "EPL",
+   "job_id": "61bab29a-616f-49f4-8313-e5a3b7fd96de",
+   "cycle_id": "489d1935-f527-4f10-96df-0d21d14f5fab",
+   "game_hash": "-14a25df0",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Everton holds third-place Manchester City to a 0-0 draw at 56 minutes in this match at Hill Dickinson Stadium. Everton enters with a 4-6-7 record this season, while Manchester City holds a 10-4-3 record this season. USA Net broadcasts this contest featuring 14th-place Everton and 3rd-place Manchester City.",
+   "candidate_text": "Manchester City visits Hill Dickinson Stadium tied 0-0 with Everton in the 56th minute. Everton holds a 4-6-7 record this season, while Manchester City maintains a 10-4-3 record this season. DraftKings lists Manchester City as a -175 favorite with an over/under of 2.5 goals in this match.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4642,
+   "recorded_at": "2026-12-29 21:31:45",
+   "date": "2026-12-29",
+   "brief_id": "game_live_efl league one_401880034",
+   "game_id": "401880034",
+   "sport": "EFL League One",
+   "job_id": "948f4b7c-09fa-4eff-9e18-01f987b4729f",
+   "cycle_id": "489d1935-f527-4f10-96df-0d21d14f5fab",
+   "game_hash": "-701b6388",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Bromley holds a 3-6-11 record this season while Oxford Utd maintains an 11-7-3 record this season. T. Goodrham scored in the 30th minute and M. Cheek netted in the 76th minute in this match. M. Harris received a red card in the 78th minute of this 1-1 draw.",
+   "candidate_text": "Bromley holds 24th place with a 3-6-11 record this season, while Oxford Utd sits 3rd with an 11-7-3 record this season. T. Goodrham scored for Oxford Utd in the 30th minute and M. Cheek equalized for Bromley in the 76th minute of this match. M. Harris received a red card in the 78th minute.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4668,
+   "recorded_at": "2026-12-29 23:46:41",
+   "date": "2026-12-29",
+   "brief_id": "game_live_cfb_401874426",
+   "game_id": "401874426",
+   "sport": "CFB",
+   "job_id": "7f81616a-efed-471e-9f2c-ba7a4b38bbd1",
+   "cycle_id": "fdc8a318-b016-4407-9ef9-30cb3f77a206",
+   "game_hash": "-22509bcf|f:f83d073e08b83b07",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "#18 Houston and #17 Oregon meet at the Alamodome for the Valero Alamo Bowl. Houston finished 3-3 on the road this season, while Oregon posted a 5-2 home record this season. Conner Weigman threw 25 touchdowns this season, and Dylan Raiola recorded 17 passing touchdowns through 40-60 plays this season.",
+   "candidate_text": "#18 Houston meets #17 Oregon at the Alamodome for the Valero Alamo Bowl on ESPN. Houston carries a 9-3 record this season, while Oregon holds an 8-4 record this season. Conner Weigman leads Houston with 2552 passing yards this season, and Dylan Raiola directs Oregon with 2143 passing yards this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 5,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
