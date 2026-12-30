@@ -10,7 +10,7 @@ which is history by nature. Edits here will be overwritten._
 
 ## Is the live artifact healthy?
 
-`live-check` (post-deploy, against the deployed page): **running** on `5b45d7a`
+`live-check` (post-deploy, against the deployed page): **running** on `8444bf6`
 
 ## Is it published?
 
