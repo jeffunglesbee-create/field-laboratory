@@ -660,7 +660,7 @@ let beatNotebook (teamName: string) (game: ArchivedGame) (archive: ArchivedGame 
                 | _ -> ()
             | None -> ()
 
-        // Thread 3: Close-game streak / late-game edge (games decided by <= 5 in basketball/football or <= 1 in soccer/hockey)
+        // Thread 3: close games by final margin (basketball within 6, football within 7, else 1). Only the margin is read, so a sentence here never says how a game finished; a draw is "not won", never "lost".
         let closeThreshold =
             match norm game.Sport with
             | "nba" | "wnba" | "cbb" -> 6
@@ -682,11 +682,11 @@ let beatNotebook (teamName: string) (game: ArchivedGame) (archive: ArchivedGame 
 
                 threads.Add
                     { Team = teamName
-                      Topic = "Close-game nerve"
+                      Topic = "Close wins"
                       Summary =
                         match verdict with
-                        | Broken -> sprintf "%s had been closing out tight finishes all archive run before dropping this one" teamName
-                        | Confirmed -> sprintf "%s once again held its nerve in a tight finish" teamName
+                        | Broken -> sprintf "%s had been winning close games across the archive but did not win this one" teamName
+                        | Confirmed -> sprintf "%s won another close game" teamName
                         | LeftOpen -> sprintf "%s has built a habit of winning close games across the archive" teamName
                       Verdict = verdict
                       Sample = closePriors.Length
@@ -700,12 +700,12 @@ let beatNotebook (teamName: string) (game: ArchivedGame) (archive: ArchivedGame 
 
                 threads.Add
                     { Team = teamName
-                      Topic = "Late-game leaks"
+                      Topic = "Close losses"
                       Summary =
                         match verdict with
-                        | Broken -> sprintf "After letting close finishes slip away all stretch, %s finally closed one out" teamName
-                        | Confirmed -> sprintf "Another tight finish slipped away from %s, extending an archived pattern" teamName
-                        | LeftOpen -> sprintf "Close finishes have repeatedly gone against %s in the archive" teamName
+                        | Broken -> sprintf "%s had been losing close games across the archive before winning this one" teamName
+                        | Confirmed -> sprintf "%s again failed to win a close game, extending an archived pattern" teamName
+                        | LeftOpen -> sprintf "Close games have repeatedly gone against %s in the archive" teamName
                       Verdict = verdict
                       Sample = closePriors.Length
                       Window = span

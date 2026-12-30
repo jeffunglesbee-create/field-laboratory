@@ -7156,6 +7156,51 @@ let private playerRun () : Verify.Sealed list =
           (moved 8 90.0 88.0)
           (moved 10 90.0 88.0) ]
 
+// The beat notebook reads final margins only, so its two close-game notes say nothing about how a game finished (owner, 2026-12-30:
+// "Late-game leaks" is "Close losses" and "Close-game nerve" is "Close wins").
+let private closeNoteRows () : Verify.Sealed list =
+    let seen: Intelligence.SourceRef =
+        { Provider = "d1"; From = "/archive/games"; Field = "home_score"; FetchedAt = "2026-12-26T05:00:00Z" }
+
+    let game (id: string) (day: string) (hs: int) (aws: int) : ArchiveBrief.ArchivedGame =
+        { Id = id; Sport = "soccer"; League = "EPL"; Date = day; Home = "Arsenal"; Away = "Chelsea"
+          HomeScore = hs; AwayScore = aws; DramaPeak = None; ImpliedHomeWinProb = None; ClosingSpread = None
+          HomeLinescores = []; AwayLinescores = []; PriorBrief = None; Seen = seen }
+
+    let record (hs: int) (aws: int) =
+        [ for i in 1..5 -> game (sprintf "p%d" i) (sprintf "2026-12-0%d" i) hs aws ]
+
+    // What is said after a close loss, a close win, a one-sided win and a draw.
+    let notes (priors: ArchiveBrief.ArchivedGame list) =
+        [ 0, 1; 1, 0; 4, 0; 1, 1 ]
+        |> List.map (fun (hs, aws) ->
+            ArchiveBrief.beatNotebook "Arsenal" (game "tonight" "2026-12-26" hs aws) priors
+            |> List.map (fun t -> t.Topic, t.Summary))
+
+    let broke = "Arsenal had been winning close games across the archive but did not win this one"
+    let again = "Arsenal again failed to win a close game, extending an archived pattern"
+
+    let winsSay =
+        [ [ "Close wins", broke ]
+          [ "Close wins", "Arsenal won another close game" ]
+          [ "Close wins", "Arsenal has built a habit of winning close games across the archive" ]
+          [ "Close wins", broke ] ]
+
+    let lossesSay =
+        [ [ "Close losses", again ]
+          [ "Close losses", "Arsenal had been losing close games across the archive before winning this one" ]
+          [ "Close losses", "Close games have repeatedly gone against Arsenal in the archive" ]
+          [ "Close losses", again ] ]
+
+    [ Verify.check "a record of close wins is written as close wins, never as how a game finished, and a draw is not called a loss"
+          (fun (priors: ArchiveBrief.ArchivedGame list) -> notes priors = winsSay)
+          (record 2 1)
+          (record 1 2)
+      Verify.check "a record of close losses is written as close losses, never as how a game finished, and a draw is not called a loss"
+          (fun (priors: ArchiveBrief.ArchivedGame list) -> notes priors = lossesSay)
+          (record 1 2)
+          (record 2 1) ]
+
 let archiveBrief () : Verify.Sealed list =
     let seen (at: string) : Intelligence.SourceRef =
         { Provider = "field_archive"
@@ -7269,6 +7314,8 @@ let archiveBrief () : Verify.Sealed list =
                   && ArchiveBrief.verdictLabel t.Verdict = "Broken"))
           roadBreakGame
           { roadBreakGame with HomeScore = 115; AwayScore = 100 }
+
+      yield! closeNoteRows ()
 
       Verify.check "story shape classifies a high-drama upset as LateHeist with a readable label"
           (fun (upset: bool) ->
