@@ -1,52 +1,10 @@
 {
- "capturedAt": "2026-12-29T16:51:20.423Z",
+ "capturedAt": "2026-12-30T16:39:56.312Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 69,
+   "declaredTotal": 62,
    "events": [
-    {
-     "title": "Middlesbrough vs. Bolton Wanderers",
-     "home": "Middlesbrough",
-     "away": "Bolton Wanderers",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Watford vs. Wolves",
-     "home": "Watford",
-     "away": "Wolves",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Swansea City vs. Queens Park Rangers",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Burnley vs. Lincoln City",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "streamStart": "2026-12-29T19:05:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Birmingham City vs. Cardiff City",
-     "home": "Birmingham City",
-     "away": "Cardiff City",
-     "streamStart": "2026-12-29T19:20:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Southampton vs. West Ham United",
-     "home": "Southampton",
-     "away": "West Ham United",
-     "streamStart": "2026-12-29T19:30:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Millwall vs. Wolves",
      "home": "Millwall",
@@ -123,6 +81,55 @@
      "away": "Luton Town",
      "streamStart": "2027-01-02T14:20:00.000Z",
      "upcoming": true
+    },
+    {
+     "title": "Northampton Town vs. Bristol Rovers",
+     "home": "Northampton Town",
+     "away": "Bristol Rovers",
+     "streamStart": "2027-01-02T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Burton Albion vs. Blackpool",
+     "home": "Burton Albion",
+     "away": "Blackpool",
+     "streamStart": "2027-01-08T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Oxford United vs. AFC Wimbledon",
+     "home": "Oxford United",
+     "away": "AFC Wimbledon",
+     "streamStart": "2027-01-09T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stevenage vs. Cambridge United",
+     "home": "Stevenage",
+     "away": "Cambridge United",
+     "streamStart": "2027-01-09T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Tranmere Rovers vs. Swindon Town",
+     "home": "Tranmere Rovers",
+     "away": "Swindon Town",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bristol Rovers vs. Rochdale",
+     "home": "Bristol Rovers",
+     "away": "Rochdale",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Cheltenham Town vs. Gillingham",
+     "home": "Cheltenham Town",
+     "away": "Gillingham",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
     }
    ]
   },
@@ -130,110 +137,12 @@
    "ok": true,
    "events": [
     {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "01:00 PM",
-     "home": "Wrexham AFC",
-     "away": "Blackburn Rovers",
-     "services": [
-      "CBS Sports Golazo Network",
-      "Paramount+",
-      "Amazon Prime Video"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Swansea City",
-     "away": "Queens Park Rangers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Middlesbrough",
-     "away": "Bolton Wanderers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "02:45 PM",
-     "home": "Watford",
-     "away": "Wolverhampton Wanderers",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "03:00 PM",
-     "home": "Birmingham City",
-     "away": "Cardiff City",
-     "services": [
-      "CBS Sports Network",
-      "Paramount+",
-      "DirecTV Stream",
-      "Hulu + Live TV"
-     ]
-    },
-    {
-     "month": "December",
-     "day": 29,
-     "year": 2026,
-     "timeEt": "03:15 PM",
-     "home": "Southampton",
-     "away": "West Ham United",
-     "services": [
-      "CBS Sports Golazo Network",
-      "Paramount+",
-      "Amazon Prime Video"
-     ]
-    },
-    {
      "month": "January",
      "day": 1,
      "year": 2026,
      "timeEt": "07:30 AM",
      "home": "Millwall",
      "away": "Wolverhampton Wanderers",
-     "services": [
-      "CBS Sports Network",
-      "Paramount+",
-      "DirecTV Stream",
-      "Hulu + Live TV"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 1,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Bristol City",
-     "away": "West Ham United",
      "services": [
       "CBS Sports Network",
       "Paramount+",
@@ -289,11 +198,27 @@
      "month": "January",
      "day": 1,
      "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2026,
      "timeEt": "12:30 PM",
      "home": "Burnley",
      "away": "Sheffield United",
      "services": [
-      "Paramount+"
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
      ]
     },
     {
@@ -334,6 +259,28 @@
      "day": 16,
      "year": 2026,
      "timeEt": "10:00 AM",
+     "home": "Lincoln City",
+     "away": "Millwall",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
+     "home": "Cardiff City",
+     "away": "Middlesbrough",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2026,
+     "timeEt": "10:00 AM",
      "home": "Preston North End",
      "away": "Wrexham AFC",
      "services": [
@@ -358,28 +305,6 @@
      "timeEt": "10:00 AM",
      "home": "Bolton Wanderers",
      "away": "Southampton",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Lincoln City",
-     "away": "Millwall",
-     "services": [
-      "Paramount+"
-     ]
-    },
-    {
-     "month": "January",
-     "day": 16,
-     "year": 2026,
-     "timeEt": "10:00 AM",
-     "home": "Cardiff City",
-     "away": "Middlesbrough",
      "services": [
       "Paramount+"
      ]
@@ -428,11 +353,7 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Joao Felix keeps Cristiano Ronaldo’s secrets about the end of his career: ‘It’s his decision’",
-      "Everton vs Manchester City: Projected lineups for the 2026-27 Premier League match",
-      "Tottenham vs Brighton: Projected lineups for the 2026-27 Premier League match",
-      "How to watch Everton vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
-      "How to watch Tottenham vs Brighton match in the USA: Live stream and TV for 2026-27 Premier League"
+      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
      ]
     }
    ]
@@ -504,11 +425,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Joao Felix keeps Cristiano Ronaldo’s secrets about the end of his career: ‘It’s his decision’",
-      "Everton vs Manchester City: Projected lineups for the 2026-27 Premier League match",
-      "Tottenham vs Brighton: Projected lineups for the 2026-27 Premier League match",
-      "How to watch Everton vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
-      "How to watch Tottenham vs Brighton match in the USA: Live stream and TV for 2026-27 Premier League"
+      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
      ]
     }
    ]
@@ -584,11 +501,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Joao Felix keeps Cristiano Ronaldo’s secrets about the end of his career: ‘It’s his decision’",
-      "Everton vs Manchester City: Projected lineups for the 2026-27 Premier League match",
-      "Tottenham vs Brighton: Projected lineups for the 2026-27 Premier League match",
-      "How to watch Everton vs Manchester City match in the USA: Live stream and TV for 2026-27 Premier League",
-      "How to watch Tottenham vs Brighton match in the USA: Live stream and TV for 2026-27 Premier League"
+      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
      ]
     }
    ]
@@ -597,90 +510,6 @@
    "ok": true,
    "days": 8,
    "events": [
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Wrexham",
-     "away": "Blackburn Rovers",
-     "time": "1:00 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Burnley",
-     "away": "Lincoln City",
-     "time": "2:45 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Bristol City",
-     "away": "Stoke City",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Watford",
-     "away": "Wolverhampton",
-     "time": "2:45 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Millwall",
-     "away": "Portsmouth",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "West Bromwich Albion",
-     "away": "Preston North End",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Swansea City",
-     "away": "Queens Park",
-     "time": "2:45 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Derby County",
-     "away": "Sheffield United",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Norwich City",
-     "away": "Charlton Athletic",
-     "time": null,
-     "tv": null
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Middlesbrough",
-     "away": "Bolton Wanderers",
-     "time": "2:45 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Birmingham City",
-     "away": "Cardiff City",
-     "time": "3:00 pm",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Tuesday, December 29, 2026",
-     "home": "Southampton",
-     "away": "West Ham United",
-     "time": "3:15 pm",
-     "tv": "Paramount+"
-    },
     {
      "date": "Friday, January 1, 2027",
      "home": "Millwall",
@@ -771,197 +600,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-29T15:00:00Z",
-     "stop": "2026-12-29T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T17:00:00Z",
-     "stop": "2026-12-29T18:00:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T18:00:00Z",
-     "stop": "2026-12-29T20:00:00Z",
-     "title": "Sky Bet Championship: Wrexham vs Blackburn Rovers",
-     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
-     "competition": "Sky Bet Championship",
-     "home": "Wrexham",
-     "away": "Blackburn Rovers"
-    },
-    {
-     "start": "2026-12-29T20:00:00Z",
-     "stop": "2026-12-29T20:15:00Z",
-     "title": "CBS Sports Golazo Matchday",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T20:15:00Z",
-     "stop": "2026-12-29T22:15:00Z",
-     "title": "Sky Bet Championship: Southampton vs West Ham United",
-     "desc": "From St. Mary's Stadium in Southampton, Hampshire, England.",
-     "competition": "Sky Bet Championship",
-     "home": "Southampton",
-     "away": "West Ham United"
-    },
-    {
-     "start": "2026-12-29T22:15:00Z",
-     "stop": "2026-12-29T23:00:00Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T23:00:00Z",
-     "stop": "2026-12-30T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T00:00:00Z",
-     "stop": "2026-12-30T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T01:00:00Z",
-     "stop": "2026-12-30T02:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T02:00:00Z",
-     "stop": "2026-12-30T03:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T03:00:00Z",
-     "stop": "2026-12-30T04:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T04:00:00Z",
-     "stop": "2026-12-30T05:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T05:00:00Z",
-     "stop": "2026-12-30T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T06:00:00Z",
-     "stop": "2026-12-30T07:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T07:00:00Z",
-     "stop": "2026-12-30T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T08:00:00Z",
-     "stop": "2026-12-30T09:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T09:00:00Z",
-     "stop": "2026-12-30T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T10:00:00Z",
-     "stop": "2026-12-30T11:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T11:00:00Z",
-     "stop": "2026-12-30T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T12:00:00Z",
-     "stop": "2026-12-30T13:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
      "start": "2026-12-30T13:00:00Z",
      "stop": "2026-12-30T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T15:00:00Z",
-     "stop": "2026-12-30T17:00:00Z",
      "title": "Morning Footy",
      "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
      "competition": null,
@@ -1366,7 +1006,7 @@
     },
     {
      "start": "2027-01-01T10:00:00Z",
-     "stop": "2027-01-01T11:30:00Z",
+     "stop": "2027-01-01T11:00:00Z",
      "title": "UEFA Champions League - Matchday 5 Goals",
      "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
      "competition": null,
@@ -1374,10 +1014,235 @@
      "away": null
     },
     {
-     "start": "2027-01-01T11:30:00Z",
-     "stop": "2027-01-01T23:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2027-01-01T11:00:00Z",
+     "stop": "2027-01-01T12:00:00Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T12:00:00Z",
+     "stop": "2027-01-01T13:00:00Z",
+     "title": "UEFA Champions League - Top 50 Goals of 2026",
+     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T13:00:00Z",
+     "stop": "2027-01-01T14:00:00Z",
+     "title": "UEFA Champions League - Matchday 5 Goals",
+     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T14:00:00Z",
+     "stop": "2027-01-01T15:00:00Z",
+     "title": "UEFA Champions League - Matchday 6 Goals",
+     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T15:00:00Z",
+     "stop": "2027-01-01T17:00:00Z",
+     "title": "EFL Championship - The Golazo Show",
+     "desc": "A whip-around program features every goal from EFL Championship matches played simultaneously.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:00:00Z",
+     "stop": "2027-01-01T17:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:30:00Z",
+     "stop": "2027-01-01T19:30:00Z",
+     "title": "Sky Bet Championship: Burnley vs Sheffield United",
+     "desc": "From Turf Moor in Burnley, Lancashire, England.",
+     "competition": "Sky Bet Championship",
+     "home": "Burnley",
+     "away": "Sheffield United"
+    },
+    {
+     "start": "2027-01-01T19:30:00Z",
+     "stop": "2027-01-01T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T20:00:00Z",
+     "stop": "2027-01-01T22:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-01T22:00:00Z",
+     "stop": "2027-01-01T22:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T22:30:00Z",
+     "stop": "2027-01-01T23:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T23:00:00Z",
+     "stop": "2027-01-02T00:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T00:00:00Z",
+     "stop": "2027-01-02T01:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T01:00:00Z",
+     "stop": "2027-01-02T03:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T03:00:00Z",
+     "stop": "2027-01-02T03:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T03:30:00Z",
+     "stop": "2027-01-02T04:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T04:00:00Z",
+     "stop": "2027-01-02T05:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T05:00:00Z",
+     "stop": "2027-01-02T06:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T06:00:00Z",
+     "stop": "2027-01-02T08:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T08:00:00Z",
+     "stop": "2027-01-02T08:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T08:30:00Z",
+     "stop": "2027-01-02T09:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T09:00:00Z",
+     "stop": "2027-01-02T10:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T10:00:00Z",
+     "stop": "2027-01-02T11:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T11:00:00Z",
+     "stop": "2027-01-02T11:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T11:30:00Z",
+     "stop": "2027-01-02T13:30:00Z",
+     "title": "Serie A: Cagliari vs Genoa",
+     "desc": "From Unipol Domus in Cagliari, Cagliari, Italy.",
+     "competition": "Serie A",
+     "home": "Cagliari",
+     "away": "Genoa"
+    },
+    {
+     "start": "2027-01-02T13:30:00Z",
+     "stop": "2027-01-02T14:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
      "competition": null,
      "home": null,
      "away": null
@@ -1388,8 +1253,8 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-29T15:00:00.000Z",
-     "stop": "2026-12-29T17:00:00.000Z",
+     "start": "2026-12-30T15:00:00.000Z",
+     "stop": "2026-12-30T17:00:00.000Z",
      "title": "Morning Footy",
      "episode": "Morning Footy",
      "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
@@ -1398,58 +1263,38 @@
      "away": null
     },
     {
-     "start": "2026-12-29T17:00:00.000Z",
-     "stop": "2026-12-29T18:00:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
+     "start": "2026-12-30T17:00:00.000Z",
+     "stop": "2026-12-30T19:00:00.000Z",
+     "title": "Morning Footy",
+     "episode": "Morning Footy",
+     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-30T19:00:00.000Z",
+     "stop": "2026-12-30T19:45:00.000Z",
+     "title": "Best of Morning Footy",
+     "episode": "Best of Morning Footy",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-29T18:00:00.000Z",
-     "stop": "2026-12-29T20:00:00.000Z",
-     "title": "EFL Championship",
-     "episode": "Wrexham vs. Blackburn Rovers",
-     "desc": "Watch Live on Paramount Plus.",
-     "competition": "EFL Championship",
-     "home": "Wrexham",
-     "away": "Blackburn Rovers"
+     "start": "2026-12-30T19:45:00.000Z",
+     "stop": "2026-12-30T22:00:00.000Z",
+     "title": "Scottish Premier League Soccer",
+     "episode": "Dundee United vs. Celtic",
+     "desc": "From The CalForth Construction Arena in Dundee, Scotland.",
+     "competition": "Scottish Premier League Soccer",
+     "home": "Dundee United",
+     "away": "Celtic"
     },
     {
-     "start": "2026-12-29T20:00:00.000Z",
-     "stop": "2026-12-29T20:15:00.000Z",
-     "title": "CBS Sports Golazo Matchday",
-     "episode": "CBS Sports Golazo Matchday",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T20:15:00.000Z",
-     "stop": "2026-12-29T22:15:00.000Z",
-     "title": "EFL Championship",
-     "episode": "Southampton vs. West Ham United",
-     "desc": "Watch Live on Paramount Plus.",
-     "competition": "EFL Championship",
-     "home": "Southampton",
-     "away": "West Ham United"
-    },
-    {
-     "start": "2026-12-29T22:15:00.000Z",
-     "stop": "2026-12-29T23:00:00.000Z",
-     "title": "CBS Sports Golazo Matchnight",
-     "episode": "CBS Sports Golazo Matchnight",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-29T23:00:00.000Z",
-     "stop": "2026-12-30T00:00:00.000Z",
+     "start": "2026-12-30T22:00:00.000Z",
+     "stop": "2026-12-30T23:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1458,8 +1303,8 @@
      "away": null
     },
     {
-     "start": "2026-12-30T00:00:00.000Z",
-     "stop": "2026-12-30T01:00:00.000Z",
+     "start": "2026-12-30T23:00:00.000Z",
+     "stop": "2026-12-31T00:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1468,28 +1313,8 @@
      "away": null
     },
     {
-     "start": "2026-12-30T01:00:00.000Z",
-     "stop": "2026-12-30T02:00:00.000Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "episode": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T02:00:00.000Z",
-     "stop": "2026-12-30T03:00:00.000Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "episode": "You Don't Know Where I'm From, Dawg",
-     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T03:00:00.000Z",
-     "stop": "2026-12-30T04:00:00.000Z",
+     "start": "2026-12-31T00:00:00.000Z",
+     "stop": "2026-12-31T01:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1498,8 +1323,18 @@
      "away": null
     },
     {
-     "start": "2026-12-30T04:00:00.000Z",
-     "stop": "2026-12-30T05:00:00.000Z",
+     "start": "2026-12-31T01:00:00.000Z",
+     "stop": "2026-12-31T03:30:00.000Z",
+     "title": "MASL Soccer",
+     "episode": "St. Louis Ambush at Kansas City Comets",
+     "desc": "From Cable Dahmer Arena in Independence, Mo.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-31T03:30:00.000Z",
+     "stop": "2026-12-31T04:30:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
@@ -1508,8 +1343,18 @@
      "away": null
     },
     {
-     "start": "2026-12-30T05:00:00.000Z",
-     "stop": "2026-12-30T06:00:00.000Z",
+     "start": "2026-12-31T04:30:00.000Z",
+     "stop": "2026-12-31T05:00:00.000Z",
+     "title": "UEFA Women's Champions League - Best Goals of the League Phase",
+     "episode": "UEFA Women's Champions League - Best Goals of the League Phase",
+     "desc": "The best UEFA Women's Champions League goals from the 26/27 League Phase.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2026-12-31T05:00:00.000Z",
+     "stop": "2026-12-31T06:00:00.000Z",
      "title": "Scoreline: Soccer Highlights & Analysis",
      "episode": "Scoreline: Soccer Highlights & Analysis",
      "desc": "News impacting global football and match highlights.",
