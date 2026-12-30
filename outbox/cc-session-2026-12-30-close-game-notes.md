@@ -37,4 +37,6 @@ note is unchanged: "Confirmed" for a close-losses record after a draw.
 - 22 of the 23 rows of `scripts/confidence.mjs` passed here.
 - The remaining row runs the whole mutation table, which does not finish in a session. Its self-test (226 of 226), its
   must-fail case, and the 12 mutations on `src/ArchiveBrief.fs` and `src/Suite.fs` passed (12 of 12 caught).
-- The whole table has not run on this change. `verify-full.yml` runs it weekly (Mondays 06:00 UTC) or on dispatch.
+- The whole table had not run when this was committed. It ran afterwards, on the owner's "Yes": `verify-full.yml` run
+  `52819022958` on `36d32be`, which includes this change, 19:02Z to 19:50Z on 2026-12-30. It passed, 19 of 19 jobs; the 18
+  mutation shards recorded 2853 entries and 0 survived.
