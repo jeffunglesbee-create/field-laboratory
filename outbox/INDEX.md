@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `8fdbe90` | 2026-12-30 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52764897629 |
+| `ba89bab` | 2026-12-30 | [cc-session-2026-12-30-close-game-notes.md](cc-session-2026-12-30-close-game-notes.md) | archive brief: the two close-game notes are "Close wins" and "Close losses", and say only what the final margin shows |
 | `c09ea7b` | 2026-12-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-30 [skip ci] |
 | `c09ea7b` | 2026-12-30 | [sport-vocabulary-2026-12-30T08-07-15-934Z.json](sport-vocabulary-2026-12-30T08-07-15-934Z.json) | drift-sentinel: ok on 2026-12-30 [skip ci] |
 | `8444bf6` | 2026-12-29 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-29T23:55 [skip ci] |
