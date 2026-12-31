@@ -2,7 +2,8 @@
 
 **Ruling.** Owner, 2026-12-31. The question's second part was "build locally, without pushing, the field-tonight change that asks
 for soccer matches, plus a relay label for drawn matches?" The answers: "Yes, save it, add the line and push", then "that applies to
-1 and 2 and the winter classic item(s) from above". Built and committed locally. Not pushed: a push needs a further yes.
+1 and 2 and the winter classic item(s) from above". Built and committed locally; a push needed a further yes. **That yes came
+the same day** ("Yes, push all four once the run passes"): pushed 16:24 UTC. What was read after the push is the last section.
 
 **Why.** `classifyShape` called a drawn game `RoutineHold`. The relay carries the same rule, and on 2026-12-31 it served Man City 3,
 Chelsea 3 (2026-12-12) as "Routine hold" above its own lead "Man City and Chelsea finished level without an archived outlier to
@@ -65,14 +66,38 @@ One difference, by construction: the relay reads a score that may be missing and
 ## Not verified
 
 - The whole mutation table on the changed tree (above).
-- Nothing here has been pushed, so no workflow has run on it.
-- The label on the deployed relay: the relay change is committed locally only (field-relay-nba `91f043bf2`). After its deploy,
-  `node outbox/gio-level-finish-replay-2026-12-31.mjs --deployed 2026-12-12 2026-12-30`, run in the relay's checkout, must end
-  `RESULT: PASS (the deployed relay serves this checkout's label for every level finish)`. Before the deploy it ends FAIL, which
-  was run on purpose and is kept as `outbox/gio-level-finish-replay-2026-12-31.before-deploy.out` there.
+- When this was written nothing had been pushed and no workflow had run on it. Both have happened since: "After the push".
+- The label on the deployed relay was not verified when this was written (the relay change, field-relay-nba `91f043bf2`, was
+  local). The check named for it was
+  `node outbox/gio-level-finish-replay-2026-12-31.mjs --deployed 2026-12-12 2026-12-30`, run in the relay's checkout, which must end
+  `RESULT: PASS (the deployed relay serves this checkout's label for every level finish)`. Before the deploy it ended FAIL:
+  that was run on purpose, on one of the two dates (2026-12-30), and is kept as
+  `outbox/gio-level-finish-replay-2026-12-31.before-deploy.out` there. After the deploy it passes on both dates: "After the push".
 
 ## Observed, not acted on
 
 - The archive's row for the NFL tie (`NFL_2026-12-20_e401873128`) carries `went_to_ot` null; ESPN's summary for event 401873128
   says Final/OT.
 - No script holds this file and field-tonight's copy identical; `cmp` is run by hand (work-order item 6's done condition).
+
+## After the push (2026-12-31)
+
+Times are UTC.
+
+- **Pushed** 16:24:43, with the work-order commit, as `bf2e84fd` (a merge of this repository's newer `main`). On that commit
+  `verify` run `52999107006` and `guards` run `52999107056` both ended in success.
+- **The relay** was pushed at 16:24:32 and deployed by its run `52999080863` (success, ended 17:05:20).
+- **The label on the deployed relay.** The check above, run at 17:08:41 in the relay's checkout: `RESULT: PASS`. 102 of the 103
+  rows of the two slates were checked (one has no ESPN id); all 13 level finishes were served as "Level finish"; the 89 decided
+  games kept their labels (78 "Routine hold", 7 "Quiet crack", 3 "Rematch flip", 1 "Late heist"). Output: the relay's
+  `outbox/gio-level-finish-replay-2026-12-31.after-deploy.out`.
+- **Wider than those two slates.** The relay's comparison of 512 briefs of 11 slates, read before and after the deploy
+  (`outbox/gio-journalism-deploy-diff-2026-12-31.out` there): 52 labels changed, every one from "Routine hold" to "Level finish".
+- **The public page.** field-tonight `bc2a2f0` was pushed at 17:12:35, after the relay served the label, and deployed at 17:22.
+  Its probe of the deployed page at 17:23 found the Man City v Chelsea Dossier's kicker to be "Level finish · 206 archived EPL
+  games (2026-05-09 to 2026-12-30)". That is one drawn match opened in a browser, of the 13 read on the relay.
+- **Still not verified:** the whole mutation table on the changed tree (`verify-full.yml` has not been run on it); a level
+  finish outside the 11 slates read; `cmp` of the two copies of `src/ArchiveBrief.fs` by a script (it is run by hand).
+- **This section's own push.** The commit that adds this section and the work order's measured passage was pushed on the
+  owner's later message, "Any pushes that are needed are a yes to all".
+
