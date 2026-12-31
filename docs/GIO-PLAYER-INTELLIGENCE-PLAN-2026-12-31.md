@@ -24,7 +24,8 @@ weaknesses. Each sentence opens the evidence behind it, and one write-up uses on
 | Changes in performance or role | minutes and cards, last five against before | 5 |
 | Strengths, weaknesses, uncertainty | lists what it could not read | 5 |
 
-The reader is live since 2026-12-31 12:28 UTC (step 0, read below). The public page shows none of it yet (see step 7).
+The reader is live since 2026-12-31 12:28 UTC (step 0, read below). Since 17:22 UTC the same day the public page shows its
+player notes on a finished soccer match's archive brief (see step 7). There is no player view yet.
 
 ## Facts this rests on
 
@@ -176,6 +177,17 @@ archive notes" has never shown on the public page, and this step cannot open fro
 matches. Read on the public page after step 0 went live: 32 requests to the relay for the 12-12 match, none for its brief; an NBA
 game in the same run did ask (field-tonight `outbox/player-notes-deployed-probe-2026-12-31.mjs`). A drawn match would
 also print the relay's default label, "Routine hold", above its brief.
+**Settled 2026-12-31.** The page asks for a finished soccer match's archive brief since field-tonight `586e635`
+(`GioJournalism.askSport`: a soccer competition is asked for under the archive's own label for it), pushed at 17:12 UTC and
+deployed at 17:22 UTC. Read on the public page at 17:23 UTC: 33 requests to the relay for the 12-12 Man City v Chelsea match,
+1 of them for its brief; the Dossier showed "Player archive notes", "2 players", and a tap on a sentence opened its evidence;
+the NBA game in the same run showed no notes block (field-tonight
+`outbox/player-notes-deployed-probe-2026-12-31.after-push.json`). The brief's label read "Level finish", the relay's label
+for a drawn match since its deploy of 17:05 UTC. Seen on 1 match. At 22:05 UTC the page's `version.txt` named `6b4b0d9`, which
+contains `586e635`.
+Still true: player notes exist only for soccer and only inside a finished match's brief, and the relay refuses a brief for a
+match with no finished time in the archive, so that match shows none (field-tonight
+`outbox/cc-session-2026-12-31-soccer-archive-brief-ask.md`, "After the push"). The player view itself is not started.
 
 **8. Writing.** About 2.5 hours. Writers get player sentences from the same records only, inside the current writer-block size
 limit, through the existing figure check.
@@ -235,3 +247,5 @@ included), injury forecasts, tracking data, and joining a second provider's play
   is this plan's choice, with the looser setting and its figures listed beside it.
 - "Yes, save it, add the line and push": which matches count (step 5). That preseason and friendlies are the ones left out
   is this plan's choice.
+- "Yes, update step 7 and push." Step 7's page gap is recorded as settled, with the read that shows it. The line under
+  "Where it stands" that said the public page shows none of the reader pointed at step 7 and was changed with it.
