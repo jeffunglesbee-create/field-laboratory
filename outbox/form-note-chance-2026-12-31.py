@@ -212,7 +212,7 @@ def team_lists(fixture):
 
 def main(input_path, fixture_path):
     total, failed = self_test()
-    print('The relay\'s "Recent form drift" note against chance: NBA, read 2026-12-31 04:16 to 04:36 UTC')
+    print('The relay\'s "Recent form drift" note against chance: NBA, read 2026-12-31 04:16 to 04:30 UTC')
     print("self-test: %d of %d" % (total - failed, total))
     if failed:
         return 1

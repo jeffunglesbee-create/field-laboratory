@@ -36,7 +36,7 @@
   "relay_window_edge": {
    "from": "D1 field-archive, read-only, the note's own peer query (src/gio-journalism.js lines 919 to 923) as a subquery",
    "sql": "SELECT id, date, home, away FROM (SELECT id, sport, league, date, home, away, home_score, away_score, drama_peak, opening_odds, espn_event_id, bsd_event_id, finalized_at FROM regular_season_games WHERE lower(sport) = 'nba' AND home_score IS NOT NULL AND away_score IS NOT NULL ORDER BY date DESC LIMIT 250) WHERE date <= '2026-11-22'",
-   "at": "2026-12-31T04:36Z",
+   "at": "2026-12-31T04:30Z",
    "edge_date": "2026-11-22",
    "ids_kept_on_the_edge_date": [
     "NBA_2026-11-22_e401910035",

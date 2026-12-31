@@ -1,9 +1,9 @@
-The relay's "Recent form drift" note against chance: NBA, read 2026-12-31 04:16 to 04:36 UTC
+The relay's "Recent form drift" note against chance: NBA, read 2026-12-31 04:16 to 04:30 UTC
 self-test: 17 of 17
 
 1. What was read
    archive answer (2026-12-31T04:16Z): 579 rows, 572 with a score
-   scored rows since 2026-10-01: 561 (2026-10-03 to 2026-12-30). The database counted 561 in regular_season_games at 2026-12-31T04:36Z.
+   scored rows since 2026-10-01: 561 (2026-10-03 to 2026-12-30). The database counted 561 in regular_season_games at 2026-12-31T04:30Z.
    scored rows before that: 11 (2026-05-20 to 2026-06-11). The database has 15 NBA rows in postseason_games, which the note does not read.
    rows with no score: 7. 3 are dated 2026-12-30 (games not finished at the read); 4 are dated before 2026-10-01.
    season marked (the `phase` column): 13 of 363 rows before 2026-11-30, 198 of 198 from then on
@@ -11,7 +11,7 @@ self-test: 17 of 17
 
 2. The window the note reads
    250 rows, 2026-11-22 to 2026-12-30
-   4 of the 7 games dated 2026-11-22 are in it. Which ones is the database's pick (read at 2026-12-31T04:36Z):
+   4 of the 7 games dated 2026-11-22 are in it. Which ones is the database's pick (read at 2026-12-31T04:30Z):
      out Pistons at Hawks
      out Thunder at Heat
      out Magic at Wizards
