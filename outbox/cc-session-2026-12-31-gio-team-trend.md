@@ -110,3 +110,12 @@ cancelled by the second push. So no runner result exists for either commit; the 
 - The tree outside `outbox/` equals `96e584a9`, on which 22 of 23 gate rows passed here. The gate rows were not run
   again on this commit. Not run: the full mutation table.
 
+## Correction, same day: the preseason count in `data/PROVENANCE.md`
+
+It said 11 of the 109 rows are preseason. The file has 13 (Hornets 4, Trail Blazers 4, Kings 5; 12 distinct games),
+counted from the file on `main`. The owner found it. I had written 11 from subtraction done in my head and never
+counted it. The regular-season counts beside it (32, 33 and 31) were right, and nothing the suite reads changes.
+
+Owner rulings with it: the margin rule's two numbers (10 points, 10 matches) stay, with no ruling until something
+reads the trend; no caller tonight; `src/Trend.fs` stays as it is on `main`.
+

@@ -477,8 +477,8 @@ Every finished NBA game the relay's archive holds for the Hornets (36), the Trai
 2026-10-03 to 2026-12-29, read on 2026-12-31. Not byte for byte: nine of each archive row's 29 columns are kept (`id`,
 `date`, `start_time`, `home`, `away`, `home_score`, `away_score`, `espn_event_id`, `finalized_at`). The archive's
 `phase` column is empty before 2026-11-30, so each game also carries, under `espn`, what ESPN's scoreboard for that day
-says about the same event id: the season (`preseason` or `regular-season`), both team ids and both scores. 11 of these
-109 rows are preseason. The suite reads the regular-season rows (32, 33 and 31) for `src/Trend.fs`.
+says about the same event id: the season (`preseason` or `regular-season`), both team ids and both scores. 13 of these
+109 rows are preseason (Hornets 4, Trail Blazers 4, Kings 5; 12 distinct games). The suite reads the regular-season rows (32, 33 and 31) for `src/Trend.fs`.
 
 Across all 564 archive rows read that day, ESPN had every event id, and one finished score differed: the archive holds
 Grizzlies 117, Hornets 98 for `NBA_2026-10-16_e401901822`, a preseason game, where ESPN has 116 to 98. That row is in
