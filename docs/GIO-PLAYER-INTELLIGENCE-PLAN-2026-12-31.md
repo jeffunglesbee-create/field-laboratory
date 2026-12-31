@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Nothing here is started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+Written 2026-12-31 (UTC). Steps 1 to 9 are not started; step 0, approved before this plan existed, is done. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -24,7 +24,7 @@ weaknesses. Each sentence opens the evidence behind it, and one write-up uses on
 | Changes in performance or role | minutes and cards, last five against before | 5 |
 | Strengths, weaknesses, uncertainty | lists what it could not read | 5 |
 
-The reader is built and saved, not live. It goes live if the 31 December 11:05 UTC coverage reading passes (approved).
+The reader is live since 2026-12-31 12:28 UTC (step 0, read below). The public page shows none of it yet (see step 7).
 
 ## Facts this rests on
 
@@ -50,6 +50,10 @@ Every push, runner run and database change needs your yes. Times are my build ti
 **0. Put the player reader live.** Approved on 2026-12-30, before this plan existed; it runs when the 31 December coverage
 reading passes.
 Done when the player route answers for a Chelsea starter and the 12-12 EPL write-up input carries player notes.
+**Done 2026-12-31.** The coverage reading passed at 11:06 UTC, the relay deployed (run `52958621887`, green), and at
+12:28 UTC 11 of 11 Chelsea starters answered with 5 or more appearances (C. Palmer 14) and the 12-12 Man City v Chelsea
+write-up input carried 2 player notes, both inside the writer block's size limit. Record: field-relay-nba
+`outbox/cc-session-2026-12-30-player-reader.md`. No write-up that used a note has been read yet.
 
 **1. Ask the provider what it holds.** One runner run, reads only, a few dozen requests. About 45 minutes.
 Player numbers for one or two finished matches in every competition plus last season, its coverage list and the quota header.
@@ -166,6 +170,12 @@ Done when the live answer for that player equals the laboratory's record, and th
 **7. The player view, on field-tonight first.** About 3 hours. Opened from the team sheet and player notes. Shot map first
 (your §8A), then role, trends, comparison. Tap a sentence for its evidence.
 Done when a runner reads the public page and finds that player's claims.
+Found 2026-12-31, to settle before this step: the page asks the relay for a finished game's archive brief in seven
+sports and none is soccer (field-tonight `src/Gio.fs` `relayKey`), and player notes exist only for soccer. So "Player
+archive notes" has never shown on the public page, and this step cannot open from it until the page asks for soccer
+matches. Read on the public page after step 0 went live: 32 requests to the relay for the 12-12 match, none for its brief; an NBA
+game in the same run did ask (field-tonight `outbox/player-notes-deployed-probe-2026-12-31.mjs`). A drawn match would
+also print the relay's default label, "Routine hold", above its brief.
 
 **8. Writing.** About 2.5 hours. Writers get player sentences from the same records only, inside the current writer-block size
 limit, through the existing figure check.
@@ -199,7 +209,7 @@ Deploys and fills run without anyone working. If they run while the next step is
 | A real 0 can be told from "not recorded" | add the players up against the team totals | 1, 2 |
 | The key has no daily limit | read the quota header on one call | 1 |
 | A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids | 1 |
-| The route stays fast | time it once step 0 is live (not measured) | 6 |
+| The route stays fast | timed 2026-12-31 with step 0 live: the player route 0.37 to 0.91 seconds for each of 11 players, the write-up input with notes 0.71 to 0.96 (0.39 to 0.67 before); one club, one match, one machine. Time it again after step 6 | 6 |
 | The provider's terms allow storing and publicly showing its player numbers | you read them; not read or judged here | before 3 |
 
 ## Left out on purpose
