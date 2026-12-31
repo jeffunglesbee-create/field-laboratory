@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-31T16:51:09.748Z",
+ "capturedAt": "2026-12-31T17:59:34.371Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -111,16 +111,16 @@
      "upcoming": true
     },
     {
-     "title": "Tranmere Rovers vs. Swindon Town",
-     "home": "Tranmere Rovers",
-     "away": "Swindon Town",
+     "title": "Bristol Rovers vs. Rochdale",
+     "home": "Bristol Rovers",
+     "away": "Rochdale",
      "streamStart": "2027-01-09T14:20:00.000Z",
      "upcoming": true
     },
     {
-     "title": "Bristol Rovers vs. Rochdale",
-     "home": "Bristol Rovers",
-     "away": "Rochdale",
+     "title": "Tranmere Rovers vs. Swindon Town",
+     "home": "Tranmere Rovers",
+     "away": "Swindon Town",
      "streamStart": "2027-01-09T14:20:00.000Z",
      "upcoming": true
     },
@@ -353,6 +353,9 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
+      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
+      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
+      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
       "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
       "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
       "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
@@ -427,6 +430,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
+      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
+      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
       "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
       "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
       "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
@@ -505,6 +511,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
+      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
+      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
+      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
       "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
       "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
       "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
@@ -605,33 +614,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-31T14:00:00Z",
-     "stop": "2026-12-31T15:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T15:00:00Z",
-     "stop": "2026-12-31T16:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T16:00:00Z",
-     "stop": "2026-12-31T17:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-31T17:00:00Z",
      "stop": "2026-12-31T18:00:00Z",
@@ -1297,22 +1279,48 @@
      "competition": "William Hill Premiership",
      "home": "Rangers",
      "away": "Celtic"
+    },
+    {
+     "start": "2027-01-03T14:00:00Z",
+     "stop": "2027-01-03T16:00:00Z",
+     "title": "Serie A: Monza vs AC Milan",
+     "desc": "Stadio Brianteo",
+     "competition": "Serie A",
+     "home": "Monza",
+     "away": "AC Milan"
+    },
+    {
+     "start": "2027-01-03T16:00:00Z",
+     "stop": "2027-01-03T16:15:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-03T16:15:00Z",
+     "stop": "2027-01-03T16:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T16:30:00Z",
+     "stop": "2027-01-03T17:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
   "pluto": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-31T16:00:00.000Z",
-     "stop": "2026-12-31T17:00:00.000Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "episode": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-31T17:00:00.000Z",
      "stop": "2026-12-31T18:00:00.000Z",
@@ -1478,6 +1486,16 @@
      "stop": "2027-01-01T06:00:00.000Z",
      "title": "Coast to Coast",
      "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T06:00:00.000Z",
+     "stop": "2027-01-01T06:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
      "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
