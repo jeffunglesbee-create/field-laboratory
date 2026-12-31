@@ -1,0 +1,255 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-30",
+ "complete": true,
+ "read_at": "2026-12-31T15:48:07.037Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-30",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 270 of 270 rows for the UTC date 2026-12-30 in 2 page(s); 4 sport label(s); 40 distinct briefs; 263 clean, 3 retried-accepted, 4 refused; 7 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 270,
+  "briefs": 40,
+  "clean": 263,
+  "retried_accepted": 3,
+  "refused": 4
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 46,
+   "briefs": 5,
+   "clean": 40,
+   "retried_accepted": 2,
+   "refused": 4,
+   "hits": 6,
+   "hit_rate": 0.1304,
+   "refusal_rate": 0.087,
+   "first_verdicts": {
+    "agrees": 3,
+    "no-clear-reading": 37,
+    "calls-a-live-game-final": 6
+   }
+  },
+  {
+   "sport": "EPL",
+   "of": 62,
+   "briefs": 7,
+   "clean": 62,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 14,
+    "no-clear-reading": 48
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 92,
+   "briefs": 14,
+   "clean": 92,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 13,
+    "no-clear-reading": 79
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 70,
+   "briefs": 14,
+   "clean": 69,
+   "retried_accepted": 1,
+   "refused": 0,
+   "hits": 1,
+   "hit_rate": 0.0143,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 8,
+    "no-clear-reading": 61,
+    "calls-a-live-game-final": 1
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 4772,
+   "recorded_at": "2026-12-30 02:31:12",
+   "date": "2026-12-30",
+   "brief_id": "game_live_nhl_401893023",
+   "game_id": "401893023",
+   "sport": "NHL",
+   "job_id": "91cad6e4-0dbc-4e07-bf4e-6f4ceea58d47",
+   "cycle_id": "7d9cd7aa-c161-47fc-ac96-635723b10557",
+   "game_hash": "-2a83e70b",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Carolina holds a 6-4 lead over Pittsburgh in this game at PPG Paints Arena. Andrei Svechnikov scored 1 goal in this game, while Sidney Crosby recorded 2 goals in this game. Carolina carries a 14-4-1 road record this season, and Pittsburgh maintains a 9-9-2 home record this season. Period scoring finished 4-2, 0-2, 2-0.",
+   "candidate_text": "Carolina leads 6-4 at PPG Paints Arena with 5:06 remaining in the third period. Andrei Svechnikov leads Carolina with 1 goal and 2 points in this game, while Sidney Crosby records 2 goals and 2 points in this game for Pittsburgh. Carolina holds a 29-6-3 record this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4800,
+   "recorded_at": "2026-12-30 10:01:44",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "a58eb43a-f2c1-4d73-a43c-faa39463f913",
+   "cycle_id": "1dbd353b-515d-4c7c-bc0f-a4d25cd92937",
+   "game_hash": "378ace72|f:f822dbfb22725e2a",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season with an 8-4 record, including 3-2 on the road and 7-2 in conference play. Auburn holds an 8-4 record this season, going 4-2 at home and 5-4 in conference play. ESPN broadcasts this 40-60 minute game.",
+   "candidate_text": "#23 Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite against Louisville at EverBank Stadium. Louisville finished this season 8-4, while Auburn finished this season 8-4. Lincoln Kienholz threw 21 touchdowns this season for Louisville, while Byrum Brown recorded 16 passing touchdowns and 11 rushing touchdowns this season for Auburn.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 4804,
+   "recorded_at": "2026-12-30 10:16:32",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "dbb4910a-34ae-4787-abb4-3bf17d5d11da",
+   "cycle_id": "7663d1b9-7a05-4a4c-a501-0faa4f824413",
+   "game_hash": "378ace72|f:f822dbfb22725e2a",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season 8-4 overall, including 3-2 on the road and 7-2 in conference play. Auburn holds an 8-4 record this season, featuring a 4-2 home mark and 5-4 in conference play. ESPN broadcasts this 40-60 minute game.",
+   "candidate_text": "Louisville enters the TaxSlayer Gator Bowl with an 8-4 record this season to face #23 Auburn, which holds an 8-4 record this season. DraftKings lists Auburn as a 14.5-point favorite with a 50.5-point total for this game at EverBank Stadium. ESPN broadcasts this matchup between these two 8-4 teams.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 4824,
+   "recorded_at": "2026-12-30 15:01:23",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "f222bb0c-9697-4f3b-9466-9a0bfe22f00c",
+   "cycle_id": "c399d135-ce2c-4c0f-aa48-895316c82930",
+   "game_hash": "378ace72|f:f822dbfb22725e2a",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season 8-4 overall, 3-2 on the road, and 7-2 in conference play. Auburn holds an 8-4 record this season, including 4-2 at home and 5-4 in conference. ESPN broadcasts this 50.5-point total matchup.",
+   "candidate_text": "#23 Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite against Louisville at EverBank Stadium. Louisville finished this season 8-4, while Auburn finished this season 8-4. Lincoln Kienholz threw 21 touchdowns this season for Louisville, matching Byrum Brown’s 16 passing touchdowns and 11 rushing touchdowns this season for Auburn.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 4825,
+   "recorded_at": "2026-12-30 15:16:37",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "e791a103-6508-407b-9b59-68846fcd5509",
+   "cycle_id": "9985aaf2-ed25-41fe-859a-e8ea622d2286",
+   "game_hash": "378ace72|f:f822dbfb22725e2a",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season 8-4 overall, including 3-2 on the road and 7-2 in conference play. Auburn holds an 8-4 record this season, featuring a 4-2 home mark and a 5-4 record in conference play.",
+   "candidate_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season 8-4, while Auburn also finished this season 8-4. Lincoln Kienholz threw 21 touchdowns this season for Louisville, while Byrum Brown recorded 16 passing touchdowns and 11 rushing touchdowns this season for Auburn.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 4827,
+   "recorded_at": "2026-12-30 15:46:29",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "70af6525-96de-45a3-9401-d808590ed5eb",
+   "cycle_id": "023bc01e-d430-48c5-a303-7cd3876b7061",
+   "game_hash": "378ace72|f:f822dbfb22725e2a",
+   "outcome": "refused",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite at EverBank Stadium. Louisville finished this season 8-4 overall, including 3-2 on the road and 7-2 in conference play. Auburn holds an 8-4 record this season, featuring a 4-2 home mark and 5-4 within the conference. ESPN broadcasts this 40-60 word matchup.",
+   "candidate_text": "#23 Auburn enters the TaxSlayer Gator Bowl as a 14.5-point favorite against Louisville at EverBank Stadium. Louisville finished this season 8-4, while Auburn concluded this season 8-4. Lincoln Kienholz threw 21 touchdowns this season for Louisville, matching the 16 passing and 11 rushing touchdowns Byrum Brown recorded this season for Auburn.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [
+    "calls-a-live-game-final"
+   ],
+   "banned": []
+  },
+  {
+   "id": 4855,
+   "recorded_at": "2026-12-30 19:01:23",
+   "date": "2026-12-30",
+   "brief_id": "game_live_cfb_401874427",
+   "game_id": "401874427",
+   "sport": "CFB",
+   "job_id": "e68af808-6933-4608-8c4a-4a9104c0064c",
+   "cycle_id": "46eeaff4-bccb-4621-bcaf-e53021e57f74",
+   "game_hash": "1f54239",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Byrum Brown leads #23 Auburn with 179 rushing yards in this game as they dominate Louisville 45-17 at EverBank Stadium. Louisville finished 8-4 this season, 3-2 road, and 7-2 conf, while Auburn went 8-4 this season, 4-2 home, and 5-4 conf. Scoring progressed 7-3, 10-21, 0-21. Word count: 40-60.",
+   "candidate_text": "Byrum Brown leads #23 Auburn with 179 rushing yards and 2 touchdowns in this game at EverBank Stadium. Auburn holds a 45-17 lead over Louisville in this TaxSlayer Gator Bowl matchup broadcast on ESPN. Louisville quarterback Briggs Cherry records 165 passing yards and 1 touchdown through three quarters in this game.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 2,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
