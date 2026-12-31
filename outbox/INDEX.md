@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `09960dd` | 2026-12-31 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-31 [skip ci] |
+| `09960dd` | 2026-12-31 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
+| `09960dd` | 2026-12-31 | [sport-vocabulary-2026-12-31T20-02-33-383Z.json](sport-vocabulary-2026-12-31T20-02-33-383Z.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
+| `a712048` | 2026-12-31 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of a8e655e [skip ci] |
+| `2565c13` | 2026-12-31 | [cc-session-2026-12-31-level-finish.md](cc-session-2026-12-31-level-finish.md) | docs: items 6 and 7 of the archive journalism work order after the push |
+| `2565c13` | 2026-12-31 | [cc-session-2026-12-31-quote-initial.md](cc-session-2026-12-31-quote-initial.md) | docs: items 6 and 7 of the archive journalism work order after the push |
+| `17e6124` | 2026-12-31 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `14699e3` | 2026-12-31 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52999107006 |
 | `cd5d5c9` | 2026-12-31 | [live-checks-by-sport-2026-12-30.json](live-checks-by-sport-2026-12-30.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52993620159 |
 | `6a2647e` | 2026-12-31 | [cc-session-2026-12-31-quote-initial.md](cc-session-2026-12-31-quote-initial.md) | docs: item 7 of the archive journalism work order: a quoted earlier write-up stops at an initial |
