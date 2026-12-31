@@ -53,3 +53,13 @@ words that it was outside what had been asked for; progress notes had mentioned 
 commit. The report after the deploy says it plainly. Declining it now means reverting that one relay commit, which restores the
 earlier cutter and the cut quotes. The port to `src/ArchiveBrief.fs` was left unbuilt on purpose: it would change a module that has
 no reader, in two repositories, for no visible effect.
+
+**2026-12-31, the brief's three-number limit and a quoted line: unchanged, on the builder's reading of the owner's answer.** Since
+item 7 a quoted earlier write-up is printed whole or not at all, and the brief's limit of three numerals decides which. Of the 12
+soccer briefs read on the deployed relay that day, 5 print the quoted line and 7 leave it out, because its numerals would take the
+brief past three. The 18:31 UTC report put this to the owner as one of three decisions, in these words: "Whether a quoted line should
+count against the 3-number limit." The owner answered "Yes", then "To all, for all". A yes does not choose between the two answers
+to a "whether", so the builder told the owner at 20:00 UTC how it was being read: a quoted line counts, and nothing changes. The
+owner's later messages did not correct that. This is the builder's reading and not the owner's words. Nothing was built on it: the
+relay's route and `src/ArchiveBrief.fs` behave as they did. The other answer, that a quoted line does not count, would change the
+relay's brief for every sport and waits for the owner to say so.
