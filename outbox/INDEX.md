@@ -12,6 +12,14 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `7266566` | 2026-12-31 | [form-note-chance-2026-12-31-input.json](form-note-chance-2026-12-31-input.json) | docs: the database read in the form-note measurement was at 04:30 UTC, not 04:36 |
+| `7266566` | 2026-12-31 | [form-note-chance-2026-12-31.out](form-note-chance-2026-12-31.out) | docs: the database read in the form-note measurement was at 04:30 UTC, not 04:36 |
+| `7266566` | 2026-12-31 | [form-note-chance-2026-12-31.py](form-note-chance-2026-12-31.py) | docs: the database read in the form-note measurement was at 04:30 UTC, not 04:36 |
+| `2551884` | 2026-12-31 | [form-note-chance-2026-12-31-input.json](form-note-chance-2026-12-31-input.json) | docs: the relay's recent-form note measured against chance on real NBA games |
+| `2551884` | 2026-12-31 | [form-note-chance-2026-12-31.out](form-note-chance-2026-12-31.out) | docs: the relay's recent-form note measured against chance on real NBA games |
+| `2551884` | 2026-12-31 | [form-note-chance-2026-12-31.py](form-note-chance-2026-12-31.py) | docs: the relay's recent-form note measured against chance on real NBA games |
+| `289aecb` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | docs: the team-runs fixture has 13 preseason rows, not 11 |
+| `1619832` | 2026-12-31 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `78040d7` | 2026-12-31 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52896839158 |
 | `427512e` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | revert: the trend's cutoff setting and many-measures rule wait for the player plan's step 5 |
 | `e648fea` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | feat: the trend's chance test takes its cutoff and checks several measures together |
