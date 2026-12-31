@@ -86,15 +86,18 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 **5. The analyses, on one player first**, in the laboratory. About 5 hours.
 
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
-- Trend: rolling figures per 90 minutes.
+- Trend: rolling figures per 90 minutes. Reuse the laboratory's team trend (`src/Trend.fs`) once it is built. `TrendInput`
+  holds one number per match, so per-90 figures also need the minutes.
 - Comparison: same position, same league, 450 minutes or more, saying how many players it was compared with. Each measure on
   its own. A player's position is the one they played most minutes in. The provider's positions are broad (D, M, F), so split
   wide from central players with the stored average positions, or say "against all defenders".
 - One match: what the player did, with the shot map.
 - Evidence test: opponent strength, role change, red cards, too few minutes.
 
-Safeguard against luck: every change, strength and weakness passes the chance test already used for red cards
-(`src/DismissalSwing.fs`), shows how many matches it rests on, and is not said when it fails.
+Safeguard against luck: every change, trend, strength and weakness passes a chance test that fits its figure, shows how many
+matches it rests on, and is not said when it fails. The red-card test (`src/DismissalSwing.fs`) works on counts only.
+Averages and per-90 figures need a shuffle test: mix up which matches sit on which side (recent or earlier, this player or
+the others, the order for a trend) and see how often a difference that large comes up. Reuse the team trend's if it has one.
 
 Output is the existing record: claim, facts, period, method, what was ruled out, limits. Each claim also carries the date of
 the last match it uses.
