@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `427512e` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | revert: the trend's cutoff setting and many-measures rule wait for the player plan's step 5 |
 | `e648fea` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | feat: the trend's chance test takes its cutoff and checks several measures together |
 | `96e584a` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | feat: the direction across a team's matches, reported only when it beats chance (GIO phase four, trend) |
 | `d21db6c` | 2026-12-31 | [player-intelligence-luck-2026-12-31.out](player-intelligence-luck-2026-12-31.out) | docs: set the luck cutoff per player in the held player plan, with a simulation of its cost |
