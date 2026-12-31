@@ -1,0 +1,48 @@
+SIMULATED: no real player data. A made-up match model (rates in the script), seed 20261231, numpy 2.5.3.
+Measures checked on each player: 13 (minutes, start, position, shots, on target, xG, goals, assists, passes, tackles, interceptions, duels, cards).
+Check: last five matches against the ones before. A claim = that measure passes.
+off = each check alone at 1 in 20. holm = divide by the number of checks. largest = beat the largest
+difference any measure shows in the shuffles.
+
+1. NOTHING REAL: every match drawn the same way, so any claim is a fluke.
+   independent checks at 1 in 20 would give 48.7% (1 - 0.95^13); 39 checks, 86.5%
+   2000 players, 20 matches each, all 15504 arrangements
+     players with at least one claim, off:       28.6%  (0.40 claims per player)
+     players with at least one claim, 1 in 20:  holm   2.6%   largest   5.3%
+     players with at least one claim, 1 in 60:  holm   0.9%   largest   1.3%
+
+2. SHOTS REALLY DOUBLED over the last five (2.2 to 4.4 per 90). Nothing else changed.
+   1000 players, 20 matches each, all 15504 arrangements
+     shots claimed, off:                           43.3%
+     shots claimed, 1 in 20:                      holm  12.1%   largest  17.1%
+     shots claimed, 1 in 60:                      holm   6.0%   largest   7.6%
+     shots, on target, xG or goals claimed, off:   55.6%
+     shots, on target, xG or goals, 1 in 20:      holm  16.3%   largest  23.5%
+     shots, on target, xG or goals, 1 in 60:      holm   8.2%   largest  11.2%
+     a measure that did NOT change claimed, off:   19.1%
+     a measure that did NOT change, 1 in 20:      holm   1.4%   largest   3.1%
+     a measure that did NOT change, 1 in 60:      holm   0.7%   largest   0.8%
+   600 players, 38 matches each, 20000 sampled arrangements of 501942
+     shots claimed, off:                           54.5%
+     shots claimed, 1 in 20:                      holm  20.7%   largest  25.0%
+     shots claimed, 1 in 60:                      holm  12.3%   largest  13.5%
+     shots, on target, xG or goals claimed, off:   64.3%
+     shots, on target, xG or goals, 1 in 20:      holm  26.0%   largest  33.0%
+     shots, on target, xG or goals, 1 in 60:      holm  15.2%   largest  18.5%
+     a measure that did NOT change claimed, off:   24.8%
+     a measure that did NOT change, 1 in 20:      holm   2.0%   largest   3.0%
+     a measure that did NOT change, 1 in 60:      holm   0.8%   largest   0.7%
+
+3. ROLE REALLY CHANGED: off the bench, then started the last five. Minutes claimed, at 1 in 60.
+   400 players, 20 matches each (15 on the bench first), all 15504 arrangements:  off 100.0%   holm 100.0%   largest 100.0%
+   400 players, 10 matches each (5 on the bench first), all 252 arrangements:  off 100.0%   holm   0.0%   largest 100.0%
+   holm's strictest cutoff at 1 in 60 over 13 checks is 1 in 780; 10 matches have only 252 arrangements,
+   so holm cannot pass anything on 10 matches, whatever the numbers are.
+
+4. TOO FEW MATCHES: the smallest chance figure a split of n matches (last five, the rest) can ever give is
+   1 in the number of arrangements, so below some n nothing can pass at 1 in 60 whatever the numbers are.
+      7 matches:   21 arrangements, best possible 1 in 21: can never pass
+      8 matches:   56 arrangements, best possible 1 in 56: can never pass
+      9 matches:  126 arrangements, best possible 1 in 126: can pass
+     10 matches:  252 arrangements, best possible 1 in 252: can pass
+     11 matches:  462 arrangements, best possible 1 in 462: can pass

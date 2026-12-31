@@ -83,7 +83,8 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 
 ### B. Turn it into intelligence
 
-**5. The analyses, on one player first**, in the laboratory. About 5 hours.
+**5. The analyses, on one player first**, in the laboratory. About 7 hours: 5, plus 2 for the chance test below (the
+red-card chance test landed 2 hours after the commit before it, 26 to 27 December).
 
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
 - Trend: rolling figures per 90 minutes. Reuse the laboratory's team trend (`src/Trend.fs`) once it is built. `TrendInput`
@@ -99,10 +100,47 @@ matches it rests on, and is not said when it fails. The red-card test (`src/Dism
 Averages and per-90 figures need a shuffle test: mix up which matches sit on which side (recent or earlier, this player or
 the others, the order for a trend) and see how often a difference that large comes up. Reuse the team trend's if it has one.
 
+Safeguard against many checks: one check lets a fluke through 1 time in 20, and a player is checked on many measures by
+three analyses (change, trend, comparison). The 1 in 20 is therefore set for everything said about one player.
+
+- A shuffle moves whole matches, so a match's measures stay together. A measure passes only when at most 1 shuffle in 60
+  moves any measure as far as that one really moved (each in units of its own spread). More measures make that stricter,
+  and measures that move together (shots and xG) cost less than separate ones.
+- The 1 in 20 is split evenly across the three analyses, which gives the 1 in 60.
+- Every check that was run counts, the ones that found nothing included. The measures and the windows are fixed before any
+  player is looked at, and the record's limits say how many measures were checked.
+- Too few matches is reported as that (`Insufficient`), never as nothing notable. Last five against before cannot pass on
+  fewer than 9 matches whatever the numbers are, so each method's `Needs` is the smallest sample that can pass.
+- Shuffles come from a fixed seed, or cover every arrangement when there are few (20 matches have 15,504), so the
+  laboratory and the relay give the same answer in step 6.
+
+The shuffle treats matches as interchangeable. A run of weak opponents is not luck, and ruling it out stays with the
+evidence test.
+
+What this costs, from a simulation (`outbox/player-intelligence-luck-2026-12-31.py`, output `.out`): a made-up match
+model, 13 measures, the change analysis only, no real player data.
+
+| Simulated case | Without this safeguard | With it |
+|---|---|---|
+| Nothing real: players given at least one claim (2,000 players, 20 matches) | 28.6% | 1.3% |
+| Bench to starter over the last five: minutes claimed (400 players with 20 matches, 400 with 10) | 100% | 100% |
+| Shots doubled over the last five: shots claimed (1,000 players, 20 matches) | 43.3% | 7.6% |
+| The same with 38 matches (600 players) | 54.5% | 13.5% |
+
+Dividing the cutoff by the number of checks, the usual way, was tried in the same run. It passed fewer real changes (6.0%
+and 12.3% for the doubled shots) and none on 10 matches (0% for bench to starter), so it is not used.
+Five-match windows suit role changes. A real doubling of shots over five matches is claimed less than half the time on 20
+matches even without the safeguard, and about 1 time in 13 with it. Whether the season-long trend and the comparison do
+better was not simulated.
+A looser setting, 1 in 20 for each analysis on its own, claimed the doubled shots 17.1% and 25.0% of the time. Three
+analyses at 1 in 20 each let up to about 1 player in 7 with nothing real carry a fluke claim, so the plan uses the
+stricter one.
+
 Output is the existing record: claim, facts, period, method, what was ruled out, limits. Each claim also carries the date of
 the last match it uses.
 Done when one real player's record is saved and each kind of claim has a case that must not produce it, numbers that chance
-explains among them.
+explains among them. A run of 1,000 chance-only players gives a claim to at most 70 of them across the three analyses (1 in
+20 is 50, the rest is allowance for sampling), and that run fails with the safeguard switched off.
 
 **6. The relay serves it.** About 3 hours. `/v2/gio/player` gains the sections; the contract goes in both copies.
 The route moves fully to the new table and reads every competition and playoff match the player has there (the first
@@ -134,13 +172,13 @@ Done when one real player per sport has a saved record.
 
 | Part | Hours | Where the figure comes from |
 |---|---|---|
-| Building and tests | 22 | the per-step times above, safeguards included; the player reader took 89 minutes |
+| Building and tests | 24 | the per-step times above, safeguards included; the player reader took 89 minutes |
 | Reviews | 2.5 | one before each of four releases (steps 3, 6, 7, 8); the review rounds on 22 and 23 December took 43 and 33 minutes |
 | Deploys | 2 | three relay deploys at 36 minutes (median of the last 12, range 27 to 47) and one page deploy at about 9 |
 | Fills | 3.5 | about 16,400 requests at the measured provider and storage speeds |
-| **Total** | **30** | waiting for your yes is not counted |
+| **Total** | **32** | waiting for your yes is not counted |
 
-Deploys and fills run without anyone working. If they run while the next step is built, the total is nearer 25 hours.
+Deploys and fills run without anyone working. If they run while the next step is built, the total is nearer 27 hours.
 
 ## Check these first
 
@@ -172,3 +210,5 @@ included), injury forecasts, tracking data, and joining a second provider's play
 - "Keep the old file as a backup not a fallback." Applied in step 6, read as the stored match files.
 - "Deploys and review time should be calculated." See the time table.
 - "Field has a paid Cloudflare plan." The plan includes 50 million database rows written a month; the fill is about 220,000.
+- "Yes" to adding a stricter luck cutoff when more measures are checked (step 5, safeguard against many checks). How strict
+  is this plan's choice, with the looser setting and its figures listed beside it.
