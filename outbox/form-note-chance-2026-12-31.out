@@ -1,0 +1,113 @@
+The relay's "Recent form drift" note against chance: NBA, read 2026-12-31 04:16 to 04:36 UTC
+self-test: 17 of 17
+
+1. What was read
+   archive answer (2026-12-31T04:16Z): 579 rows, 572 with a score
+   scored rows since 2026-10-01: 561 (2026-10-03 to 2026-12-30). The database counted 561 in regular_season_games at 2026-12-31T04:36Z.
+   scored rows before that: 11 (2026-05-20 to 2026-06-11). The database has 15 NBA rows in postseason_games, which the note does not read.
+   rows with no score: 7. 3 are dated 2026-12-30 (games not finished at the read); 4 are dated before 2026-10-01.
+   season marked (the `phase` column): 13 of 363 rows before 2026-11-30, 198 of 198 from then on
+   rows dated 2026-10-16 or earlier: 67, with a season marked on 0. The next games are on 2026-10-20 (3 of them).
+
+2. The window the note reads
+   250 rows, 2026-11-22 to 2026-12-30
+   4 of the 7 games dated 2026-11-22 are in it. Which ones is the database's pick (read at 2026-12-31T04:36Z):
+     out Pistons at Hawks
+     out Thunder at Heat
+     out Magic at Wizards
+     in  Nuggets at Bulls
+     in  Mavericks at Jazz
+     in  Pacers at Knicks
+     in  Celtics at Warriors
+   rows dated 2026-10-16 or earlier in the window: 0
+
+3. Does this file's copy of the note match the live route?
+   checked 6 of 30 teams: the 3 games of 2026-12-30 that had finished (route read at 2026-12-31T04:21Z)
+   Pelicans  route: speaks, 16 earlier games, 2026-11-23 to 2026-12-28 copy: speaks, 16 earlier games, 2026-11-23 to 2026-12-28, gap -6.92
+             "Pelicans' recent fade in scoring margin carried straight into tonight"
+   Pistons   route: silent                                           copy: silent, 16 earlier games, 2026-11-24 to 2026-12-27, gap -2.58
+   Wizards   route: speaks, 15 earlier games, 2026-11-24 to 2026-12-27 copy: speaks, 15 earlier games, 2026-11-24 to 2026-12-27, gap +4.80
+             "A climb in Wizards' scoring margin stalled tonight"
+   Raptors   route: speaks, 16 earlier games, 2026-11-23 to 2026-12-28 copy: speaks, 16 earlier games, 2026-11-23 to 2026-12-28, gap -10.92
+             "Raptors snapped a recent slide in scoring margin that had followed them through the archive"
+   Celtics   route: speaks, 17 earlier games, 2026-11-22 to 2026-12-28 copy: speaks, 17 earlier games, 2026-11-22 to 2026-12-28, gap +7.19
+             "Celtics' recent climb in scoring margin held up again tonight"
+   Bulls     route: silent                                           copy: silent, 17 earlier games, 2026-11-22 to 2026-12-29, gap +3.94
+   speaks or silent: the copy agrees on 6 of 6 teams
+   earlier games counted and their dates: the copy agrees on 4 of 4 (the route gives them only where it speaks)
+
+4. Every team, as if it played next
+   The last four against the earlier ones in the window, the note's own rule, then every way of calling
+   four of the same games the last four.
+   team           games     gap    note  ways over 4.5  ways as far as played   1 in 20
+   76ers             16   +17.2  speaks          74.3%            349 of 1820   does not
+   Bucks             17    -5.6  speaks          52.9%           1012 of 2380   does not
+   Bulls             18    +2.1  silent          64.3%           2540 of 3060           
+   Cavaliers         16   +15.2  speaks          67.5%            258 of 1820   does not
+   Celtics           18   +10.6  speaks          56.5%            622 of 3060   does not
+   Clippers          17    +4.4  silent          51.8%           1300 of 2380           
+   Grizzlies         18    +5.2  speaks          66.8%           1905 of 3060   does not
+   Hawks             15    -3.1  silent          63.2%           1030 of 1365           
+   Heat              17   -30.2  speaks          74.8%             14 of 2380      beats
+   Hornets           17    +9.6  speaks          48.7%            317 of 2380   does not
+   Jazz              16    +8.2  speaks          59.7%            619 of 1820   does not
+   Kings             15   -11.8  speaks          58.1%            163 of 1365   does not
+   Knicks            16    -2.2  silent          47.0%           1315 of 1820           
+   Lakers            16    -8.4  speaks          55.3%            402 of 1820   does not
+   Magic             16    -9.3  speaks          68.2%            720 of 1820   does not
+   Mavericks         15    +4.6  speaks          59.8%            793 of 1365   does not
+   Nets              18    -5.5  speaks          55.7%           1454 of 3060   does not
+   Nuggets           17   +10.9  speaks          67.4%            717 of 2380   does not
+   Pacers            17    -1.7  silent          62.9%           2045 of 2380           
+   Pelicans          17    -7.7  speaks          31.6%            193 of 2380   does not
+   Pistons           17    -1.2  silent          57.3%           2107 of 2380           
+   Raptors           17    -5.3  speaks          57.6%           1254 of 2380   does not
+   Rockets           15   -13.5  speaks          64.9%            210 of 1365   does not
+   Spurs             19    +8.6  speaks          48.4%            725 of 3876   does not
+   Suns              17    -6.2  speaks          56.0%           1000 of 2380   does not
+   Thunder           16   +11.5  speaks          47.5%             96 of 1820   does not
+   Timberwolves      17    -0.6  silent          46.4%           2234 of 2380           
+   Trail Blazers     17    -0.3  silent          60.1%           2298 of 2380           
+   Warriors          17    -4.1  silent          54.1%           1403 of 2380           
+   Wizards           16    -1.5  silent          52.9%           1533 of 1820           
+   teams: 30, earlier games per team 15 to 19
+   the note speaks for 20 of 30
+   of those 20, the order played is matched by fewer than 1 way in 20 for 1 (Heat)
+   share of ways that clear 4.5 points, per team: lowest 31.6%, middle 57.5%, highest 74.8%
+   if the order of each team's games were arbitrary, the note would speak for 17.3 of 30 on average
+
+5. How much rides on the edge of the window
+   with all 7 games of 2026-11-22 in (253 rows): speaks for 20 of 30; gained none; lost none
+   with none of them in (246 rows): speaks for 19 of 30; gained none; lost Mavericks
+   Wizards on 2026-12-30, the 15 earlier games the window kept: gap +4.80, speaks
+   Wizards on 2026-12-30, with the Wizards' 2026-11-22 game counted (16): gap +2.42, silent
+
+6. Season-long lists, with and without preseason (not what the live note reads)
+   from data/nba-team-runs-2026-12-31.json: Hornets 36, Trail Blazers 37, Kings 36
+   Hornets        regular season 32 games: gap +16.5, speaks; with the 4 preseason games in: gap +17.8, speaks; ways over 4.5: 61.5%
+   Trail Blazers  regular season 33 games: gap -4.2, silent; with the 4 preseason games in: gap -5.7, speaks; ways over 4.5: 57.8%
+   Kings          regular season 31 games: gap -10.4, speaks; with the 5 preseason games in: gap -9.8, speaks; ways over 4.5: 49.1%
+
+7. Limits
+   - One sport, one night. The window moves each time a game is scored: three games of 2026-12-30 were
+     not finished at the read, and each one pushes a game of 2026-11-22 out.
+   - Section 4 asks about each team's next game. The note itself is written on a finished game.
+   - The live route was read for 6 of 30 teams. For the other 24 this is the copy alone.
+   - Calling any four games the last four treats games as interchangeable. Opponents, venue and who was
+     available are not accounted for.
+   - Four games are few. How large a real change would have to be to pass 1 in 20 was not measured.
+   - The season of the 67 rows dated 2026-10-16 or earlier is read from the dates here, not from a marker.
+
+Breaking each rule on purpose (the self-test must fail every time)
+  caught: the bar lowered to 4.0
+  caught: at the bar is not enough
+  caught: a fade is missed
+  caught: seven games are enough
+  caught: the last five, not four
+  caught: the order played is not counted
+  caught: home and away swapped
+  caught: the edge rows are dropped
+  caught: every edge row is kept
+  caught: exactly 1 in 20 passes
+  caught: tonight's game counts as earlier
+  11 of 11 caught; each anchor was found once and applied
