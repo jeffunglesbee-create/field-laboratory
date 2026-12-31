@@ -12,7 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `14699e3` | 2026-12-31 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 52999107006 |
+| `cd5d5c9` | 2026-12-31 | [live-checks-by-sport-2026-12-30.json](live-checks-by-sport-2026-12-30.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 52993620159 |
+| `6a2647e` | 2026-12-31 | [cc-session-2026-12-31-quote-initial.md](cc-session-2026-12-31-quote-initial.md) | docs: item 7 of the archive journalism work order: a quoted earlier write-up stops at an initial |
+| `99508a0` | 2026-12-31 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `cd949a0` | 2026-12-31 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-31T14:53 [skip ci] |
+| `f8edc88` | 2026-12-31 | [cc-session-2026-12-31-level-finish.md](cc-session-2026-12-31-level-finish.md) | feat: a level final score is a "Level finish", not a "Routine hold" (ArchiveBrief) |
 | `6b61d14` | 2026-12-31 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-31 [skip ci] |
 | `6b61d14` | 2026-12-31 | [sport-vocabulary-2026-12-31T08-09-02-121Z.json](sport-vocabulary-2026-12-31T08-09-02-121Z.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
 | `bd0287d` | 2026-12-31 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
