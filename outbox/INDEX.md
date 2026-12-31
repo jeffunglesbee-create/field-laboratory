@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c8a2060` | 2026-12-30 | [cc-session-2026-12-30-close-game-notes.md](cc-session-2026-12-30-close-game-notes.md) | docs: record the full mutation run on the close-game note rename |
+| `4650170` | 2026-12-30 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 36d32be [skip ci] |
 | `ea3f0a0` | 2026-12-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-30 [skip ci] |
 | `ea3f0a0` | 2026-12-30 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-30 [skip ci] |
 | `ea3f0a0` | 2026-12-30 | [sport-vocabulary-2026-12-30T19-18-50-722Z.json](sport-vocabulary-2026-12-30T19-18-50-722Z.json) | drift-sentinel: ok on 2026-12-30 [skip ci] |
