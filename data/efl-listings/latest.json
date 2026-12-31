@@ -1,5 +1,5 @@
 {
- "capturedAt": "2026-12-30T16:39:56.312Z",
+ "capturedAt": "2026-12-31T16:51:09.748Z",
  "sources": {
   "paramount": {
    "ok": true,
@@ -353,7 +353,9 @@
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
       "TRENDING NEWS",
-      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
+      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
+      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
+      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
      ]
     }
    ]
@@ -425,7 +427,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
+      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
+      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
+      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
      ]
     }
    ]
@@ -501,7 +505,9 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Cristiano Ronaldo and Al Nassr dealt blow as Ange Postecoglou confirms four players out for Al Hilal derby"
+      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
+      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
+      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
      ]
     }
    ]
@@ -599,186 +605,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-30T13:00:00Z",
-     "stop": "2026-12-30T15:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T15:00:00Z",
-     "stop": "2026-12-30T17:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T17:00:00Z",
-     "stop": "2026-12-30T19:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T19:00:00Z",
-     "stop": "2026-12-30T19:45:00Z",
-     "title": "Best of Morning Footy",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T19:45:00Z",
-     "stop": "2026-12-30T22:00:00Z",
-     "title": "William Hill Premiership: Dundee United vs Celtic",
-     "desc": "From The CalForth Construction Arena in Dundee, Scotland.",
-     "competition": "William Hill Premiership",
-     "home": "Dundee United",
-     "away": "Celtic"
-    },
-    {
-     "start": "2026-12-30T22:00:00Z",
-     "stop": "2026-12-30T23:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-30T23:00:00Z",
-     "stop": "2026-12-31T00:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T00:00:00Z",
-     "stop": "2026-12-31T01:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T01:00:00Z",
-     "stop": "2026-12-31T03:30:00Z",
-     "title": "MASL Soccer: St. Louis Ambush at Kansas City Comets",
-     "desc": "From Cable Dahmer Arena in Independence, Mo.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T03:30:00Z",
-     "stop": "2026-12-31T04:30:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T04:30:00Z",
-     "stop": "2026-12-31T05:00:00Z",
-     "title": "UEFA Women's Champions League - Best Goals of the League Phase",
-     "desc": "The best UEFA Women's Champions League goals from the 26/27 League Phase.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T05:00:00Z",
-     "stop": "2026-12-31T06:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T06:00:00Z",
-     "stop": "2026-12-31T07:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T07:00:00Z",
-     "stop": "2026-12-31T08:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T08:00:00Z",
-     "stop": "2026-12-31T09:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T09:00:00Z",
-     "stop": "2026-12-31T10:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T10:00:00Z",
-     "stop": "2026-12-31T11:00:00Z",
-     "title": "You Don't Know Where I'm From, Dawg",
-     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T11:00:00Z",
-     "stop": "2026-12-31T12:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T12:00:00Z",
-     "stop": "2026-12-31T13:00:00Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T13:00:00Z",
-     "stop": "2026-12-31T14:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2026-12-31T14:00:00Z",
      "stop": "2026-12-31T15:00:00Z",
@@ -1034,8 +860,8 @@
     {
      "start": "2027-01-01T13:00:00Z",
      "stop": "2027-01-01T14:00:00Z",
-     "title": "UEFA Champions League - Matchday 5 Goals",
-     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
      "competition": null,
      "home": null,
      "away": null
@@ -1246,6 +1072,231 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2027-01-02T14:00:00Z",
+     "stop": "2027-01-02T16:00:00Z",
+     "title": "Serie A: Fiorentina vs SS Lazio",
+     "desc": "From Artemio Franchi Stadium in Florence, Tuscany, Italy.",
+     "competition": "Serie A",
+     "home": "Fiorentina",
+     "away": "SS Lazio"
+    },
+    {
+     "start": "2027-01-02T16:00:00Z",
+     "stop": "2027-01-02T17:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T17:00:00Z",
+     "stop": "2027-01-02T19:00:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-02T19:00:00Z",
+     "stop": "2027-01-02T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T20:00:00Z",
+     "stop": "2027-01-02T21:00:00Z",
+     "title": "90 in 60",
+     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T21:00:00Z",
+     "stop": "2027-01-02T22:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T22:00:00Z",
+     "stop": "2027-01-02T23:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T23:30:00Z",
+     "stop": "2027-01-03T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T01:00:00Z",
+     "stop": "2027-01-03T01:15:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-03T01:15:00Z",
+     "stop": "2027-01-03T01:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T01:30:00Z",
+     "stop": "2027-01-03T03:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T03:00:00Z",
+     "stop": "2027-01-03T04:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T04:30:00Z",
+     "stop": "2027-01-03T05:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T05:00:00Z",
+     "stop": "2027-01-03T05:15:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-03T05:15:00Z",
+     "stop": "2027-01-03T05:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T05:30:00Z",
+     "stop": "2027-01-03T07:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T07:00:00Z",
+     "stop": "2027-01-03T07:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T07:30:00Z",
+     "stop": "2027-01-03T07:45:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-03T07:45:00Z",
+     "stop": "2027-01-03T08:00:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T08:00:00Z",
+     "stop": "2027-01-03T09:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T09:30:00Z",
+     "stop": "2027-01-03T10:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T10:00:00Z",
+     "stop": "2027-01-03T10:15:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-03T10:15:00Z",
+     "stop": "2027-01-03T10:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T10:30:00Z",
+     "stop": "2027-01-03T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T12:00:00Z",
+     "stop": "2027-01-03T14:00:00Z",
+     "title": "William Hill Premiership: Rangers vs Celtic",
+     "desc": "From Ibrox Stadium in Glasgow, Scotland.",
+     "competition": "William Hill Premiership",
+     "home": "Rangers",
+     "away": "Celtic"
     }
    ]
   },
@@ -1253,111 +1304,181 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-30T15:00:00.000Z",
-     "stop": "2026-12-30T17:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "start": "2026-12-31T16:00:00.000Z",
+     "stop": "2026-12-31T17:00:00.000Z",
+     "title": "UEFA Champions League - Top 50 Goals of 2026",
+     "episode": "UEFA Champions League - Top 50 Goals of 2026",
+     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-30T17:00:00.000Z",
-     "stop": "2026-12-30T19:00:00.000Z",
-     "title": "Morning Footy",
-     "episode": "Morning Footy",
-     "desc": "Kick off your day with our daily morning soccer show, bringing you the latest news from across the globe, match highligh",
+     "start": "2026-12-31T17:00:00.000Z",
+     "stop": "2026-12-31T18:00:00.000Z",
+     "title": "Best of Morning Footy 2026",
+     "episode": "Best of Morning Footy 2026",
+     "desc": "The best moments of Morning Footy in 2026.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-30T19:00:00.000Z",
-     "stop": "2026-12-30T19:45:00.000Z",
-     "title": "Best of Morning Footy",
-     "episode": "Best of Morning Footy",
-     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "start": "2026-12-31T18:00:00.000Z",
+     "stop": "2026-12-31T19:00:00.000Z",
+     "title": "UEFA Champions League - Top 50 Goals of 2026",
+     "episode": "UEFA Champions League - Top 50 Goals of 2026",
+     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-30T19:45:00.000Z",
-     "stop": "2026-12-30T22:00:00.000Z",
-     "title": "Scottish Premier League Soccer",
-     "episode": "Dundee United vs. Celtic",
-     "desc": "From The CalForth Construction Arena in Dundee, Scotland.",
-     "competition": "Scottish Premier League Soccer",
-     "home": "Dundee United",
-     "away": "Celtic"
-    },
-    {
-     "start": "2026-12-30T22:00:00.000Z",
-     "stop": "2026-12-30T23:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-31T19:00:00.000Z",
+     "stop": "2026-12-31T19:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-30T23:00:00.000Z",
-     "stop": "2026-12-31T00:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-31T19:42:00.000Z",
+     "stop": "2026-12-31T20:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T00:00:00.000Z",
-     "stop": "2026-12-31T01:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-31T20:22:00.000Z",
+     "stop": "2026-12-31T21:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T01:00:00.000Z",
-     "stop": "2026-12-31T03:30:00.000Z",
+     "start": "2026-12-31T21:00:00.000Z",
+     "stop": "2026-12-31T23:30:00.000Z",
      "title": "MASL Soccer",
-     "episode": "St. Louis Ambush at Kansas City Comets",
-     "desc": "From Cable Dahmer Arena in Independence, Mo.",
+     "episode": "Kansas City Comets at St. Louis Ambush",
+     "desc": "From The Family Arena in Saint Charles, Mo.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T03:30:00.000Z",
-     "stop": "2026-12-31T04:30:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2026-12-31T23:30:00.000Z",
+     "stop": "2026-12-31T23:45:00.000Z",
+     "title": "UCL Extended Highlights",
+     "episode": "Barcelona vs. Man. City",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "UCL Extended Highlights",
+     "home": "Barcelona",
+     "away": "Man. City"
+    },
+    {
+     "start": "2026-12-31T23:45:00.000Z",
+     "stop": "2027-01-01T00:00:00.000Z",
+     "title": "UCL Extended Highlights",
+     "episode": "Arsenal vs. Real Madrid",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": "UCL Extended Highlights",
+     "home": "Arsenal",
+     "away": "Real Madrid"
+    },
+    {
+     "start": "2027-01-01T00:00:00.000Z",
+     "stop": "2027-01-01T00:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T04:30:00.000Z",
-     "stop": "2026-12-31T05:00:00.000Z",
-     "title": "UEFA Women's Champions League - Best Goals of the League Phase",
-     "episode": "UEFA Women's Champions League - Best Goals of the League Phase",
-     "desc": "The best UEFA Women's Champions League goals from the 26/27 League Phase.",
+     "start": "2027-01-01T00:42:00.000Z",
+     "stop": "2027-01-01T01:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T05:00:00.000Z",
-     "stop": "2026-12-31T06:00:00.000Z",
-     "title": "Scoreline: Soccer Highlights & Analysis",
-     "episode": "Scoreline: Soccer Highlights & Analysis",
-     "desc": "News impacting global football and match highlights.",
+     "start": "2027-01-01T01:22:00.000Z",
+     "stop": "2027-01-01T02:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T02:00:00.000Z",
+     "stop": "2027-01-01T02:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T02:42:00.000Z",
+     "stop": "2027-01-01T03:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T03:22:00.000Z",
+     "stop": "2027-01-01T04:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T04:00:00.000Z",
+     "stop": "2027-01-01T04:42:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 1",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T04:42:00.000Z",
+     "stop": "2027-01-01T05:22:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 2",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T05:22:00.000Z",
+     "stop": "2027-01-01T06:00:00.000Z",
+     "title": "Coast to Coast",
+     "episode": "Episode 3",
+     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
