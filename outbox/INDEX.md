@@ -12,6 +12,13 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e648fea` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | feat: the trend's chance test takes its cutoff and checks several measures together |
+| `96e584a` | 2026-12-31 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | feat: the direction across a team's matches, reported only when it beats chance (GIO phase four, trend) |
+| `d21db6c` | 2026-12-31 | [player-intelligence-luck-2026-12-31.out](player-intelligence-luck-2026-12-31.out) | docs: set the luck cutoff per player in the held player plan, with a simulation of its cost |
+| `d21db6c` | 2026-12-31 | [player-intelligence-luck-2026-12-31.py](player-intelligence-luck-2026-12-31.py) | docs: set the luck cutoff per player in the held player plan, with a simulation of its cost |
+| `513e210` | 2026-12-31 | [player-intelligence-sample-2026-12-31.out](player-intelligence-sample-2026-12-31.out) | docs: plan from the player reader to player intelligence (not started) |
+| `513e210` | 2026-12-31 | [player-intelligence-sample-2026-12-31.py](player-intelligence-sample-2026-12-31.py) | docs: plan from the player reader to player intelligence (not started) |
+| `5ef285e` | 2026-12-31 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-31T00:00 [skip ci] |
 | `c8a2060` | 2026-12-30 | [cc-session-2026-12-30-close-game-notes.md](cc-session-2026-12-30-close-game-notes.md) | docs: record the full mutation run on the close-game note rename |
 | `4650170` | 2026-12-30 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 36d32be [skip ci] |
 | `ea3f0a0` | 2026-12-30 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-30 [skip ci] |
