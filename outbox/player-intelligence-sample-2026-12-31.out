@@ -1,0 +1,20 @@
+run 2026-12-31T00:17:41Z: python3 -I outbox/player-intelligence-sample-2026-12-31.py 80
+objects 8639 matches 1808 with all three files 1799
+per competition (all three / any): bundesliga:125/125 conference:36/36 eflchamp:288/288 eflcup:4/4 epl:172/179 europa:180/180 laliga:172/172 ligue1:126/126 mls:316/318 seriea:160/160 ucl:171/171 wc26:49/49
+files stored per kind: {'average-positions.json': 1185, 'incidents.first.json': 1001, 'incidents.json': 1806, 'lineups.json': 1799, 'stats.first.json': 1040, 'stats.json': 1808}
+matches = 80
+with_shotmap = 76
+shots = 2136
+shots_with_player_id = 2136
+shots_xg_present = 2136
+shots_xg_estimated = 44
+confirmed_sheets = 80
+cards = 351
+cards_with_player_id = 342
+goals = 270
+goals_with_player_id = 270
+goals_with_assist_name = 189
+listed = 3342
+full_time_in_events = 48
+listed_without_id = 4
+same name and club with two ids: 0 []
