@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
-**Status: plan only. Nothing here is started.** Owner, 2026-12-30: "save it and do not execute it right now".
-Written 2026-12-31 (UTC).
+**Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
+Written 2026-12-31 (UTC). Nothing here is started.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -47,7 +47,8 @@ Every push, runner run and database change needs your yes. Times are my build ti
 
 ### A. Get the data
 
-**0. Put the player reader live.** Already approved.
+**0. Put the player reader live.** Approved on 2026-12-30, before this plan existed; it runs when the 31 December coverage
+reading passes.
 Done when the player route answers for a Chelsea starter and the 12-12 EPL write-up input carries player notes.
 
 **1. Ask the provider what it holds.** One runner run, reads only. About 45 minutes.
@@ -76,7 +77,8 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
 - Trend: rolling figures per 90 minutes.
-- Comparison: same position, same league, saying how many players it was compared with. Each measure on its own.
+- Comparison: same position, same league, 450 minutes or more, saying how many players it was compared with. Each measure on
+  its own.
 - One match: what the player did, with the shot map.
 - Evidence test: opponent strength, role change, red cards, too few minutes.
 
@@ -96,8 +98,8 @@ Done when a runner reads the public page and finds that player's claims.
 limit, through the existing figure check.
 Done when one real write-up carries a claim that matches the record, and a test shows a weak claim is held back.
 
-**9. Other sports, same record.** About 3 hours each, plus its fill. Hockey and basketball (ESPN box scores), football
-(nflverse weekly rows), baseball when play resumes. Each needs its own capture step.
+**9. Other sports, same record.** About 3 hours each, plus its fill. Hockey first, then basketball (both from ESPN box
+scores), football (nflverse weekly rows), baseball when play resumes. Each needs its own capture step.
 Done when one real player per sport has a saved record.
 
 **Total for steps 1 to 8: about 18 hours of building**, not counting fills and relay deploys (about 45 minutes each). For
@@ -115,14 +117,14 @@ scale, the player reader took about 90 minutes.
 
 ## Left out on purpose
 
-Predictions such as "due for a breakout", anything that says what to watch, one combined player rating, injury forecasts,
-tracking data, and joining a second provider's player ids (only when a feature needs it).
+Predictions such as "due for a breakout", anything that says what to watch, one combined player rating (the provider's own
+included), injury forecasts, tracking data, and joining a second provider's player ids (only when a feature needs it).
 
-## Your decisions
+## Decisions (owner, 2026-12-31: all approved)
 
-| # | Question | My pick |
+| # | Question | Ruling |
 |---|---|---|
 | 1 | Show the provider's own player rating? | No. Show the separate measures |
-| 2 | Store last season too (step 4)? | Yes. Your plan asks for comparisons across seasons |
+| 2 | Store last season too (step 4)? | Yes. The development plan asks for comparisons across seasons |
 | 3 | Who is a player compared with? | Same position, same league, 450 minutes or more (five full matches) |
 | 4 | Which sport second? | Hockey: in season, box scores carry ids, and the laboratory holds NHL play-by-play |
