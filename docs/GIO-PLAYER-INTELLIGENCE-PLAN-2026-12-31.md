@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Nothing here is started.
+Written 2026-12-31 (UTC). Nothing here is started. Updated the same day with the owner's notes and an outside review.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -51,9 +51,10 @@ Every push, runner run and database change needs your yes. Times are my build ti
 reading passes.
 Done when the player route answers for a Chelsea starter and the 12-12 EPL write-up input carries player notes.
 
-**1. Ask the provider what it holds.** One runner run, reads only. About 45 minutes.
-Player numbers for three matches (a top league, a lower league, one from last season), its coverage list, the quota header,
-and whether a `0` means "none" or "not recorded" (its docs say it sends `0` for both).
+**1. Ask the provider what it holds.** One runner run, reads only, a few dozen requests. About 45 minutes.
+Player numbers for one or two finished matches in every competition plus last season, its coverage list and the quota header.
+Its docs say it sends `0` both for "none" and for "not recorded", so a measure that is 0 for every player across a
+competition's sample is treated as unknown there. Check here that a player keeps the same id from last season to this one.
 Done when each answer is saved. A league or season it lacks is dropped from later steps, by name.
 
 **2. One definition for each player measure**, built in the laboratory, used by the relay. About 2 hours.
@@ -65,10 +66,13 @@ Done when laboratory and relay give the same numbers on real matches, and each r
 **3. Store this season.** About 3 hours to build.
 The finishing pass also keeps each player's numbers, with a new table holding one row per player per match. The fill is
 about 2,400 provider requests (player numbers, plus positions for the 623 matches without them), under an hour of runner time.
+The table holds only the step 2 measures. The provider's full answer is also kept as a file, so adding a measure later needs
+no new requests. The fill stops on a refusal (401, 402, 403, 429) and keeps a log of what was asked, as the lineup fill does.
 Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed.
 
 **4. Store last season** the same way. About 1 hour to build, a few hours to fill (my estimate: 3,500 matches, four requests
-each). Finality comes from the match status; the old match checked has no full-time mark.
+each). Finality comes from the match status; the old match checked has no full-time mark. Write down which statuses count as
+finished before the fill starts. It stops and logs like step 3.
 Done when the same count holds for 2025-26. Both seasons are roughly 220,000 table rows (estimate).
 
 ### B. Turn it into intelligence
@@ -78,7 +82,7 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
 - Trend: rolling figures per 90 minutes.
 - Comparison: same position, same league, 450 minutes or more, saying how many players it was compared with. Each measure on
-  its own.
+  its own. A player's position is the one they played most minutes in.
 - One match: what the player did, with the shot map.
 - Evidence test: opponent strength, role change, red cards, too few minutes.
 
@@ -86,6 +90,9 @@ Output is the existing record: claim, facts, period, method, what was ruled out,
 Done when one real player's record is saved and each kind of claim has a case that must not produce it.
 
 **6. The relay serves it.** About 2 hours. `/v2/gio/player` gains the sections; the contract goes in both copies.
+The route moves fully to the new table and reads every competition and playoff match the player has there (the first
+reader sees 24 matches of one competition, regular season only). The old match files are kept as a backup for rebuilding
+the table. The route never falls back to them.
 Done when the live answer for that player equals the laboratory's record.
 
 ### C. Put it to use
@@ -98,12 +105,22 @@ Done when a runner reads the public page and finds that player's claims.
 limit, through the existing figure check.
 Done when one real write-up carries a claim that matches the record, and a test shows a weak claim is held back.
 
-**9. Other sports, same record.** About 3 hours each, plus its fill. Hockey first, then basketball (both from ESPN box
-scores), football (nflverse weekly rows), baseball when play resumes. Each needs its own capture step.
+**9. Other sports, same record.** About 3 hours each, plus its fill. Hockey first, from the NHL's own box score (the same
+player ids as the play-by-play the laboratory reads; ESPN uses its own), then basketball (ESPN box scores), football
+(nflverse weekly rows), baseball when play resumes. Each needs its own capture step.
 Done when one real player per sport has a saved record.
 
-**Total for steps 1 to 8: about 18 hours of building**, not counting fills and relay deploys (about 45 minutes each). For
-scale, the player reader took about 90 minutes.
+## Time for steps 1 to 8
+
+| Part | Hours | Where the figure comes from |
+|---|---|---|
+| Building and tests | 18 | the per-step times above; the player reader took 89 minutes |
+| Reviews | 2.5 | one before each of four releases (steps 3, 6, 7, 8); the review rounds on 22 and 23 December took 43 and 33 minutes |
+| Deploys | 2 | three relay deploys at 36 minutes (median of the last 12, range 27 to 47) and one page deploy at about 9 |
+| Fills | 3.5 | about 16,400 requests at the measured provider and storage speeds |
+| **Total** | **26** | waiting for your yes is not counted |
+
+Deploys and fills run without anyone working. If they run while the next step is built, the total is nearer 21 hours.
 
 ## Check these first
 
@@ -112,7 +129,7 @@ scale, the player reader took about 90 minutes.
 | Last season has player numbers | ask for one 2025-26 match | 1 |
 | A real 0 can be told from "not recorded" | add the players up against the team totals | 1, 2 |
 | The key has no daily limit | read the quota header on one call | 1 |
-| A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids | 4 |
+| A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids | 1 |
 | The route stays fast | time it once step 0 is live (not measured) | 6 |
 
 ## Left out on purpose
@@ -127,4 +144,10 @@ included), injury forecasts, tracking data, and joining a second provider's play
 | 1 | Show the provider's own player rating? | No. Show the separate measures |
 | 2 | Store last season too (step 4)? | Yes. The development plan asks for comparisons across seasons |
 | 3 | Who is a player compared with? | Same position, same league, 450 minutes or more (five full matches) |
-| 4 | Which sport second? | Hockey: in season, box scores carry ids, and the laboratory holds NHL play-by-play |
+| 4 | Which sport second? | Hockey: in season, and the laboratory reads the NHL's own feed |
+
+## Owner notes, 2026-12-31
+
+- "Keep the old file as a backup not a fallback." Applied in step 6, read as the stored match files.
+- "Deploys and review time should be calculated." See the time table.
+- "Field has a paid Cloudflare plan." The plan includes 50 million database rows written a month; the fill is about 220,000.
