@@ -87,8 +87,11 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 red-card chance test landed 2 hours after the commit before it, 26 to 27 December).
 
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
-- Trend: rolling figures per 90 minutes. Reuse the laboratory's team trend (`src/Trend.fs`) once it is built. `TrendInput`
-  holds one number per match, so per-90 figures also need the minutes.
+- Trend: rolling figures per 90 minutes. Reuse the laboratory's team trend (`src/Trend.fs`, built 2026-12-31 in
+  `96e584a9`: one measure, the match order shuffled from a fixed seed, 1 in 20). Its cutoff setting and many-measures rule
+  were built in `e648fea8` and taken back in `427512ee` to wait for this step. Restore them from `e648fea8` (`src/Trend.fs`,
+  `src/Suite.fs`, `scripts/mutation-check.mjs`, the contracts document), do not rebuild them. That commit does not cover
+  every order when the matches are few. `TrendInput` holds one number per match, so per-90 figures also need the minutes.
 - Comparison: same position, same league, 450 minutes or more, saying how many players it was compared with. Each measure on
   its own. A player's position is the one they played most minutes in. The provider's positions are broad (D, M, F), so split
   wide from central players with the stored average positions, or say "against all defenders".
@@ -98,7 +101,7 @@ red-card chance test landed 2 hours after the commit before it, 26 to 27 Decembe
 Safeguard against luck: every change, trend, strength and weakness passes a chance test that fits its figure, shows how many
 matches it rests on, and is not said when it fails. The red-card test (`src/DismissalSwing.fs`) works on counts only.
 Averages and per-90 figures need a shuffle test: mix up which matches sit on which side (recent or earlier, this player or
-the others, the order for a trend) and see how often a difference that large comes up. Reuse the team trend's if it has one.
+the others, the order for a trend) and see how often a difference that large comes up. Reuse the team trend's shuffle.
 
 Safeguard against many checks: one check lets a fluke through 1 time in 20, and a player is checked on many measures by
 three analyses (change, trend, comparison). The 1 in 20 is therefore set for everything said about one player.
