@@ -48,6 +48,7 @@ type StoryShape =
     | SecondHalfSeparation
     | RematchFlip
     | QuietCrack
+    | LevelFinish
     | RoutineHold
 
 let shapeLabel (shape: StoryShape) : string =
@@ -57,6 +58,7 @@ let shapeLabel (shape: StoryShape) : string =
     | SecondHalfSeparation -> "Second-half separation"
     | RematchFlip -> "Rematch flip"
     | QuietCrack -> "Quiet crack"
+    | LevelFinish -> "Level finish"
     | RoutineHold -> "Routine hold"
 
 /// Whether tonight confirmed, broke, or did not test a running team thread from the archive.
@@ -737,6 +739,8 @@ let classifyShape (game: ArchivedGame) (rematchFlipped: bool) (marketUpset: bool
     elif hasSecondHalfSurge then SecondHalfSeparation
     elif brokenThread && margin <= 6 then QuietCrack
     elif margin >= 15 && drama < 35.0 then WireToWire
+    // A level final score is nobody's hold (owner, 2026-12-31: a label for drawn matches). It takes only the default's place: every label above still wins.
+    elif margin = 0 then LevelFinish
     else RoutineHold
 
 /// Rewrite any `Intelligence.Finding` (including `DismissalSwing` and `PlayerRun`) into nimble, clickable clauses

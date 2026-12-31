@@ -7418,6 +7418,14 @@ let archiveBrief () : Verify.Sealed list =
     let quietGame =
         mkGame "nba_quiet" "2026-12-26" "Brooklyn Nets" "Boston Celtics" 102 108 (Some 22.0) (Some 0.52) None
 
+    let levelGame: ArchiveBrief.ArchivedGame =
+        { mkGame "EPL_2026-12-12_e401878742" "2026-12-12" "Man City" "Chelsea" 3 3 (Some 62.0) None None with
+            Sport = "epl"
+            League = "EPL"
+            HomeLinescores = []
+            AwayLinescores = []
+            Seen = seen "2026-12-31T13:20:59Z" }
+
     let priorCb: ArchiveBrief.PriorCallback =
         { GameId = "nba_prev_meeting"
           Date = "2026-11-18"
@@ -7503,6 +7511,34 @@ let archiveBrief () : Verify.Sealed list =
               s = ArchiveBrief.LateHeist && ArchiveBrief.shapeLabel s = "Late heist")
           true
           false
+
+      // A level final score is nobody's hold (owner, 2026-12-31: a label for drawn matches). The match is real: Man City 3, Chelsea 3 on 2026-12-12 (archive row
+      // EPL_2026-12-12_e401878742: id, day, sides, score and drama peak as GET /context/date/2026-12-12 served them on 2026-12-31; its price and period scores are left
+      // out). The relay labelled it "Routine hold" that day, above its own lead "Man City and Chelsea finished level without an archived outlier to separate them."
+      Verify.check "story shape calls a level final score a level finish, and the same game with a winner a routine hold"
+          (fun (g: ArchiveBrief.ArchivedGame) ->
+              let level = ArchiveBrief.classifyShape g false false []
+              let decided = ArchiveBrief.classifyShape { g with HomeScore = g.HomeScore + 1 } false false []
+              level = ArchiveBrief.LevelFinish
+              && ArchiveBrief.shapeLabel level = "Level finish"
+              && decided = ArchiveBrief.RoutineHold
+              && ArchiveBrief.shapeLabel decided = "Routine hold")
+          levelGame
+          { levelGame with AwayScore = 2 }
+
+      Verify.check "a level finish takes only the default's place: a draw that ends a habit of close wins is still a quiet crack"
+          (fun (verdict: ArchiveBrief.ThreadVerdict) ->
+              let thread: ArchiveBrief.BeatThread =
+                  { Team = "Man City"
+                    Topic = "Close wins"
+                    Summary = "had been winning close games and did not win this one"
+                    Verdict = verdict
+                    Sample = 6
+                    Window = "archive"
+                    AsOf = "2026-12-12" }
+              ArchiveBrief.classifyShape levelGame false false [ thread ] = ArchiveBrief.QuietCrack)
+          ArchiveBrief.Broken
+          ArchiveBrief.Confirmed
 
       Verify.check "composed traceable brief stays nimble under the numeral budget and attaches a click-for-claim receipt to every clause"
           (fun (b: ArchiveBrief.TraceableBrief) ->

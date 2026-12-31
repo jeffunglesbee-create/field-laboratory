@@ -24034,6 +24034,43 @@ const MUTATIONS = [
     expect: "node build/VerifyMain.js",
     caughtBy: "processVsScoreboard finds nothing when the side with more shots had less xG (Stoke 1-2 Wrexham, 21 shots to 10, xG 2.14 to 3.06)",
   },
+  // The story label of a level final score (owner, 2026-12-31: a label for drawn matches). The relay's classifier carries the same rule (its check row J17, mutants M15 to M19).
+  {
+    id: "story-shape-level-finish-is-a-routine-hold-again",
+    file: "src/ArchiveBrief.fs",
+    claim: "a level final score is a level finish, not a routine hold",
+    find: "    elif margin = 0 then LevelFinish\n",
+    replace: "",
+    expect: "node build/VerifyMain.js",
+    caughtBy: "story shape calls a level final score a level finish, and the same game with a winner a routine hold",
+  },
+  {
+    id: "story-shape-a-one-goal-game-is-a-level-finish",
+    file: "src/ArchiveBrief.fs",
+    claim: "only a margin of nothing is level",
+    find: "elif margin = 0 then LevelFinish",
+    replace: "elif margin <= 1 then LevelFinish",
+    expect: "node build/VerifyMain.js",
+    caughtBy: "story shape calls a level final score a level finish, and the same game with a winner a routine hold",
+  },
+  {
+    id: "story-shape-level-finish-reads-routine-hold",
+    file: "src/ArchiveBrief.fs",
+    claim: "the level finish has its own words",
+    find: "    | LevelFinish -> \"Level finish\"",
+    replace: "    | LevelFinish -> \"Routine hold\"",
+    expect: "node build/VerifyMain.js",
+    caughtBy: "story shape calls a level final score a level finish, and the same game with a winner a routine hold",
+  },
+  {
+    id: "story-shape-level-finish-outranks-a-quiet-crack",
+    file: "src/ArchiveBrief.fs",
+    claim: "the level finish takes only the default's place",
+    find: "    elif brokenThread && margin <= 6 then QuietCrack",
+    replace: "    elif margin = 0 then LevelFinish\n    elif brokenThread && margin <= 6 then QuietCrack",
+    expect: "node build/VerifyMain.js",
+    caughtBy: "a level finish takes only the default's place: a draw that ends a habit of close wins is still a quiet crack",
+  },
 ]
 
 // `selfTestOnly` mutations are EXPECTED to survive. They are the harness's own
