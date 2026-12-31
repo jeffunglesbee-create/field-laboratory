@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Steps 1 to 9 are not started; step 0, approved before this plan existed, is done. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Steps 2 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -32,14 +32,15 @@ player notes on a finished soccer match's archive brief (see step 7). There is n
 - **The provider returns player numbers to FIELD's key** (passes, tackles, duels, shots, xG, xA, rating; 83 fields). Seen on
   one finished match on 12-15: field-relay-nba `outbox/bsd-gio-fields-20261215T175542Z.json`. FIELD stores none of it.
 - **It has last season** for what was checked: a 2026-03-14 match has team sheets, a shot map and average positions. Its
-  events carry no full-time mark. Its player numbers have not been asked for.
+  events carry no full-time mark. Its player numbers were asked for in step 1: all 11 competitions have them.
 - **Stored files, 80-match sample:** 76 have a shot map; all 2,136 shots carry a player id and xG; all 270 goals carry a
   scorer id; 48 event files reach full time (the finishing pass is still catching up).
   `outbox/player-intelligence-sample-2026-12-31.py`, output `.out`.
 - **Average positions are already stored for 1,185 of 1,808 matches** (a spot on the pitch and a position per player), in a
   file of their own.
 - **No daily request limit appears to apply.** 775 of 775 provider answers on 12-29 carried no quota header, and the
-  provider's docs (read 12-31) say only unlimited accounts go without one. Inferred; you would know your plan.
+  provider's docs (read 12-31) say only unlimited accounts go without one. Inferred; you would know your plan. Step 1: 104
+  of 104 answers the same.
 - **NBA and NHL box scores at ESPN list every player with an id** (one finished game each, read 12-31).
 
 ## Steps
@@ -61,6 +62,48 @@ Player numbers for one or two finished matches in every competition plus last se
 Its docs say it sends `0` both for "none" and for "not recorded", so a measure that is 0 for every player across a
 competition's sample is treated as unknown there. Check here that a player keeps the same id from last season to this one.
 Done when each answer is saved. A league or season it lacks is dropped from later steps, by name.
+**Done 2026-12-31.** One runner run (`53050997328`, 22:49 UTC), reads only: 104 requests, not the few dozen estimated
+above, because each of the 11 competitions the relay has a provider id for was asked for one match in each season with its
+team totals and team sheet. All 11 answered for both seasons. From those 22 matches:
+- **Last season has player numbers in all 11.** 39 to 46 player rows a match, every row with a player id.
+- **A real 0 can be told from "not recorded" where the team has a total.** Shots, shots on target and fouls add up to the
+  team exactly in 22 of 22. Passes, tackles, interceptions and clearances are recorded in all 22 and sit close to the team
+  total (never more than 21 passes, 2 tackles, 3 interceptions or 4 clearances from a side's). xG adds up within 0.15 in 15,
+  is off by up to 0.54 in 5, and is unusable in the EFL Cup's 2. The comparison caught three zeros that mean "not recorded":
+  offsides last season in 10 competitions, MLS yellow cards last season, one EPL red card last season. Minutes, goals,
+  assists and duels have no team total, so one match cannot settle a zero there; step 2's safeguard covers those.
+- **No limit was announced or met.** No quota header on 104 of 104 answers and no refusal. That is not proof there is none.
+- **A player keeps his id.** The same club's matches about a year apart share 8 to 13 player ids in each competition, 106
+  in all. 90 have a name in both seasons: 88 identical, 2 the same surname written differently, 0 a different player.
+
+Dropped from later steps, by name. No league and no season is dropped whole:
+1. **EFL Cup, both seasons: xG and xA.** Every listed match carries `has_xg` false; player xG is null this season and adds
+   up to more than twice the team's last season.
+2. **MLS, last season: yellow cards on player rows** (0 for every player, 4 and 6 for the teams). The match events have them.
+3. **Red cards on player rows, either season:** 1 of 4 was missing. Step 2 already confirms cards by the match events.
+4. **Last season, "start" by player id, in 9 of 11 competitions** (all but the Conference League and the EFL Cup): the team
+   sheet names its 22 starters and carries no player ids. In the one last-season match whose events were read (EPL, event
+   237, through the relay's incidents route at 23:02 UTC), substitutions name the players with no ids either; this season's
+   match has ids on its sheet and on its substitutions. Position is not affected: `stats/` gives an id, a name and a position for every player with
+   minutes, in both seasons.
+
+New for later steps:
+- A player row has no name, position or start key (83 keys, in all 22 matches). Name and position by id come from `stats/`.
+  "Start" comes only from the team sheet.
+- The provider has a player directory by id (`/api/v2/players/<id>/`, 30 keys: name, position, club, date of birth, and its
+  own rating and market value). One id was asked; nothing in the relay reads it.
+- Last season lacks 11 of the 83 fields in 9 competitions. None is a step 2 measure.
+- `stage` is not a steady label. The same league's season is `regular-season` in one season and `league-phase` in the other
+  (Championship, Bundesliga, Ligue 1, MLS), and two matches ESPN files under `mls-cup` carry the league's ordinary label.
+
+Not shown: anything about a whole season (11 of last season's 3,916 events in these competitions were read, and 11 of this
+season's); that the key has no limit; why player sums sit a few off the team totals; the provider's terms, which are yours to
+read before step 3. Record: field-relay-nba `outbox/cc-session-2026-12-31-player-plan-step-1.md`, evidence
+`outbox/bsd-player-numbers-20261231T224927Z.json` and `.txt`.
+
+**For your ruling before step 4:** how last season's "start" is stored in those 9 competitions. Unknown keeps this plan's
+rule that a player with no id is never matched by name. The other way is to find him on the sheet by name: looking 106
+players up on last season's sheets by the name their id carries this season missed 4.
 
 **2. One definition for each player measure**, built in the laboratory, used by the relay. About 2 hours.
 Minutes, start, position, shot, on target, xG, goal, assist, pass, tackle, interception, duel, card. Shot reading stays in
@@ -127,7 +170,9 @@ evidence test.
 
 Which matches count: competitive matches only (league, cup, playoff). Preseason games and friendlies are left out, and a
 match with no competition or season type marked is left out and listed, never guessed. Step 1 reads whether the provider
-marks them. Measured on real games: the relay's archive holds 67 NBA games dated 3 to 16 October 2026 with no season
+marks them. Step 1's answer (2026-12-31): friendlies are leagues of their own on its list (31 and 79), outside the 11
+competitions read; an event has no key for friendly or preseason, and no preseason match was in the windows read (November
+to February), so preseason is not shown either way. Measured on real games: the relay's archive holds 67 NBA games dated 3 to 16 October 2026 with no season
 marked, and with a team's preseason games in, the Trail Blazers' last four against the games before read -5.7 points
 where the regular season alone reads -4.2, either side of the live form note's 4.5
 (`outbox/form-note-chance-2026-12-31.py`, output `.out`, sections 1 and 6). Done when adding a preseason match and an
@@ -217,10 +262,10 @@ Deploys and fills run without anyone working. If they run while the next step is
 
 | If this turns out false | The one check | In step |
 |---|---|---|
-| Last season has player numbers | ask for one 2025-26 match | 1 |
-| A real 0 can be told from "not recorded" | add the players up against the team totals | 1, 2 |
-| The key has no daily limit | read the quota header on one call | 1 |
-| A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids | 1 |
+| Last season has player numbers | ask for one 2025-26 match. Asked 2026-12-31, one in each of 11 competitions: all 11 have them | 1 |
+| A real 0 can be told from "not recorded" | add the players up against the team totals. Done 2026-12-31 on 22 matches: it works where the team has a total (three unrecorded zeros found) and cannot settle minutes, goals, assists or duels, which have none | 1, 2 |
+| The key has no daily limit | read the quota header on one call. Read 2026-12-31: none on 104 of 104 answers, no refusal. No limit was met; that is not proof there is none | 1 |
+| A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids. Compared 2026-12-31 for one club in each of 11 competitions: 106 ids in both seasons, 90 with a name in both, 0 with a different name | 1 |
 | The route stays fast | timed 2026-12-31 with step 0 live: the player route 0.37 to 0.91 seconds for each of 11 players, the write-up input with notes 0.71 to 0.96 (0.39 to 0.67 before); one club, one match, one machine. Time it again after step 6 | 6 |
 | The provider's terms allow storing and publicly showing its player numbers | you read them; not read or judged here | before 3 |
 
@@ -249,3 +294,5 @@ included), injury forecasts, tracking data, and joining a second provider's play
   is this plan's choice.
 - "Yes, update step 7 and push." Step 7's page gap is recorded as settled, with the read that shows it. The line under
   "Where it stands" that said the public page shows none of the reader pointed at step 7 and was changed with it.
+- "Start step 1 of the player plan if step 0 is done". Read here as the yes for step 1 alone: its probe's push to the relay,
+  its one runner run and the pushes that record the result. That reading is this plan's. Steps 2 to 9 stay held.
