@@ -120,6 +120,14 @@ three analyses (change, trend, comparison). The 1 in 20 is therefore set for eve
 The shuffle treats matches as interchangeable. A run of weak opponents is not luck, and ruling it out stays with the
 evidence test.
 
+Which matches count: competitive matches only (league, cup, playoff). Preseason games and friendlies are left out, and a
+match with no competition or season type marked is left out and listed, never guessed. Step 1 reads whether the provider
+marks them. Measured on real games: the relay's archive holds 67 NBA games dated 3 to 16 October 2026 with no season
+marked, and with a team's preseason games in, the Trail Blazers' last four against the games before read -5.7 points
+where the regular season alone reads -4.2, either side of the live form note's 4.5
+(`outbox/form-note-chance-2026-12-31.py`, output `.out`, sections 1 and 6). Done when adding a preseason match and an
+unmarked match to that player's input changes no claim.
+
 What this costs, from a simulation (`outbox/player-intelligence-luck-2026-12-31.py`, output `.out`): a made-up match
 model, 13 measures, the change analysis only, no real player data.
 
@@ -215,3 +223,5 @@ included), injury forecasts, tracking data, and joining a second provider's play
 - "Field has a paid Cloudflare plan." The plan includes 50 million database rows written a month; the fill is about 220,000.
 - "Yes" to adding a stricter luck cutoff when more measures are checked (step 5, safeguard against many checks). How strict
   is this plan's choice, with the looser setting and its figures listed beside it.
+- "Yes, save it, add the line and push": which matches count (step 5). That preseason and friendlies are the ones left out
+  is this plan's choice.
