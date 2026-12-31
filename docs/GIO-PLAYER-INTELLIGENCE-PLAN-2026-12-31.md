@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Nothing here is started. Updated the same day with the owner's notes and an outside review.
+Written 2026-12-31 (UTC). Nothing here is started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -61,14 +61,20 @@ Done when each answer is saved. A league or season it lacks is dropped from late
 Minutes, start, position, shot, on target, xG, goal, assist, pass, tackle, interception, duel, card. Shot reading stays in
 the relay's `shot-figures.js`, already the one place for it. Unrecorded is "unknown", never 0. A player with no id is never matched by name. The laboratory's
 `PlayerRun.fs` takes the reader's unnamed-player rules.
+Safeguard: a measure that is 0 for every player in one match is stored as unknown for that match (goals and cards excepted,
+the match events confirm those).
 Done when laboratory and relay give the same numbers on real matches, and each rule fails a test when broken on purpose.
 
-**3. Store this season.** About 3 hours to build.
+**3. Store this season.** About 5 hours to build.
 The finishing pass also keeps each player's numbers, with a new table holding one row per player per match. The fill is
 about 2,400 provider requests (player numbers, plus positions for the 623 matches without them), under an hour of runner time.
 The table holds only the step 2 measures. The provider's full answer is also kept as a file, so adding a measure later needs
 no new requests. The fill stops on a refusal (401, 402, 403, 429) and keeps a log of what was asked, as the lineup fill does.
-Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed.
+Safeguards: a daily check fails when a finished match has no player rows, so a key that stops working or a stalled pass
+shows up the next day. League and position figures are worked out when a match finishes and stored, so the player page never
+reads a whole league on one request.
+Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed, and the
+daily check has been seen to fail on purpose.
 
 **4. Store last season** the same way. About 1 hour to build, a few hours to fill (my estimate: 3,500 matches, four requests
 each). Finality comes from the match status; the old match checked has no full-time mark. Write down which statuses count as
@@ -77,23 +83,31 @@ Done when the same count holds for 2025-26. Both seasons are roughly 220,000 tab
 
 ### B. Turn it into intelligence
 
-**5. The analyses, on one player first**, in the laboratory. About 4 hours.
+**5. The analyses, on one player first**, in the laboratory. About 5 hours.
 
 - Change: last five against before (minutes and cards exist; add shots, xG, chances created, defending, position).
 - Trend: rolling figures per 90 minutes.
 - Comparison: same position, same league, 450 minutes or more, saying how many players it was compared with. Each measure on
-  its own. A player's position is the one they played most minutes in.
+  its own. A player's position is the one they played most minutes in. The provider's positions are broad (D, M, F), so split
+  wide from central players with the stored average positions, or say "against all defenders".
 - One match: what the player did, with the shot map.
 - Evidence test: opponent strength, role change, red cards, too few minutes.
 
-Output is the existing record: claim, facts, period, method, what was ruled out, limits.
-Done when one real player's record is saved and each kind of claim has a case that must not produce it.
+Safeguard against luck: every change, strength and weakness passes the chance test already used for red cards
+(`src/DismissalSwing.fs`), shows how many matches it rests on, and is not said when it fails.
 
-**6. The relay serves it.** About 2 hours. `/v2/gio/player` gains the sections; the contract goes in both copies.
+Output is the existing record: claim, facts, period, method, what was ruled out, limits. Each claim also carries the date of
+the last match it uses.
+Done when one real player's record is saved and each kind of claim has a case that must not produce it, numbers that chance
+explains among them.
+
+**6. The relay serves it.** About 3 hours. `/v2/gio/player` gains the sections; the contract goes in both copies.
 The route moves fully to the new table and reads every competition and playoff match the player has there (the first
 reader sees 24 matches of one competition, regular season only). The old match files are kept as a backup for rebuilding
 the table. The route never falls back to them.
-Done when the live answer for that player equals the laboratory's record.
+Safeguard against the two drifting apart: a test on saved matches runs on every change and fails when the laboratory and the
+relay give different answers.
+Done when the live answer for that player equals the laboratory's record, and that test has been seen to fail on purpose.
 
 ### C. Put it to use
 
@@ -101,9 +115,12 @@ Done when the live answer for that player equals the laboratory's record.
 (your §8A), then role, trends, comparison. Tap a sentence for its evidence.
 Done when a runner reads the public page and finds that player's claims.
 
-**8. Writing.** About 2 hours. Writers get player sentences from the same records only, inside the current writer-block size
+**8. Writing.** About 2.5 hours. Writers get player sentences from the same records only, inside the current writer-block size
 limit, through the existing figure check.
-Done when one real write-up carries a claim that matches the record, and a test shows a weak claim is held back.
+Safeguard: a writer block above 540 estimated tokens is left out whole, so player lines are capped and dropped before any
+existing fact. Read the log of left-out blocks after the first day live.
+Done when one real write-up carries a claim that matches the record, a test shows a weak claim is held back, and a test shows
+player lines never push the existing facts out.
 
 **9. Other sports, same record.** About 3 hours each, plus its fill. Hockey first, from the NHL's own box score (the same
 player ids as the play-by-play the laboratory reads; ESPN uses its own), then basketball (ESPN box scores), football
@@ -114,13 +131,13 @@ Done when one real player per sport has a saved record.
 
 | Part | Hours | Where the figure comes from |
 |---|---|---|
-| Building and tests | 18 | the per-step times above; the player reader took 89 minutes |
+| Building and tests | 22 | the per-step times above, safeguards included; the player reader took 89 minutes |
 | Reviews | 2.5 | one before each of four releases (steps 3, 6, 7, 8); the review rounds on 22 and 23 December took 43 and 33 minutes |
 | Deploys | 2 | three relay deploys at 36 minutes (median of the last 12, range 27 to 47) and one page deploy at about 9 |
 | Fills | 3.5 | about 16,400 requests at the measured provider and storage speeds |
-| **Total** | **26** | waiting for your yes is not counted |
+| **Total** | **30** | waiting for your yes is not counted |
 
-Deploys and fills run without anyone working. If they run while the next step is built, the total is nearer 21 hours.
+Deploys and fills run without anyone working. If they run while the next step is built, the total is nearer 25 hours.
 
 ## Check these first
 
@@ -131,6 +148,7 @@ Deploys and fills run without anyone working. If they run while the next step is
 | The key has no daily limit | read the quota header on one call | 1 |
 | A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids | 1 |
 | The route stays fast | time it once step 0 is live (not measured) | 6 |
+| The provider's terms allow storing and publicly showing its player numbers | you read them; not read or judged here | before 3 |
 
 ## Left out on purpose
 
