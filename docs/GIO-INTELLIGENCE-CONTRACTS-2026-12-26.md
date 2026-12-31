@@ -44,6 +44,7 @@ Each takes a `Scope` (subjects, measure, window) and answers with an `Outcome`.
 ## 4. Not built
 
 - No analysis is implemented. Change detection is the next step, on one real match (plan section 12).
+  (Superseded: event analysis, change detection and trend are built; see the sections below. Contextual comparison is not.)
 - No FIELD id: a subject carries provider ids only.
 - No wire form. The JSON for the relay and field-tonight is written with its first consumer, so it has one.
 
@@ -105,6 +106,30 @@ followed by that sentence.
 **Identity, as it stands:** the player is a BSD id alone (528). No second provider's athlete id is joined to it, and the
 team's ESPN id is on the archive's rows only from 2026-12-02; earlier rows name the team.
 
+
+## The third analysis: the direction across a team's matches (`src/Trend.fs`, 2026-12-31)
+
+**Trend** (`Trend.direction`). **Input:** `TrendInput`: one value per match, oldest first, and a rule (the method, the
+smallest move of the line that is reported, how a value and a size of change are written). **Output:** `Found`,
+measured, when a straight line through every match moves by the rule's `Move` or more from first to last and fewer than
+1 in 20 shuffled orders of the same results make a line as steep; `NothingNotable` with the figures when the line moves
+less, or when shuffled orders match it; `Insufficient` under the method's count; `Unavailable` when a match is in the
+run twice or a value is not a number. It says nothing about why or when.
+
+**The chance test** shuffles the match order 10,000 times from a fixed start, so the same matches always give the same
+answer, and counts the orders whose line is as steep either way. The red-card test (`DismissalSwing`) reads counts; this
+one reads values. Its limits are on every finding: opponents, venue and availability are not accounted for, and the bar
+is for one subject (put to all 30 NBA teams on 2026-12-31, 3 cleared it where chance alone would clear about 1.5).
+
+**It is a different question from the notebook's "Recent form drift"** (`ArchiveBrief.beatNotebook`, `Change.shift`):
+that one sets the last four games beside the ones before; this one reads every match. The drift is unchanged.
+
+**On real results** (`data/nba-team-runs-2026-12-31.json`, regular season only, margin rule: move 10, 10 matches): the
+Hornets' margin rose over 32 matches (21 of 10,000 shuffled orders as steep); the Trail Blazers' line fell 16.7 points
+over 33 and is not reported (621 of 10,000); the Kings' line moved 0.3 points over 31.
+
+**Not built:** no caller outside the suite. No page, route or writer reads a trend, and the team subject is an ESPN id
+with no FIELD id.
 
 ## The process finding and the relay's shot rule (`src/ArchiveBrief.fs`, 2026-12-28)
 

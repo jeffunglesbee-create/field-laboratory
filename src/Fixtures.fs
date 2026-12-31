@@ -47,7 +47,8 @@ let paths =
       "data/bsd-flow-inplay-stats.json"
       "data/bsd-flow-inplay-incidents.json"
       "data/standings-eng1-2026-11-08.json"
-      "data/bsd-player-528-season.json" ]
+      "data/bsd-player-528-season.json"
+      "data/nba-team-runs-2026-12-31.json" ]
 
 /// Hand this module a file's bytes.
 let load (path: string) (text: string) = loaded <- Map.add path text loaded
@@ -326,3 +327,7 @@ let bsdFlowFinishedStatsXgNull () : string =
 /// J. Gomes's (BSD player 528) 24 matches from 2026-08-23: for each, the relay's lineups and incidents bodies as
 /// strings, with the time they were read. `data/PROVENANCE.md` has the routes.
 let playerSeason () : string = read "data/bsd-player-528-season.json"
+
+/// Every NBA game the relay's archive holds for the Hornets, the Trail Blazers and the Kings from 2026-10-03 to
+/// 2026-12-29, each with ESPN's word on whether it was preseason. `data/PROVENANCE.md` has the routes.
+let teamRuns () : string = read "data/nba-team-runs-2026-12-31.json"

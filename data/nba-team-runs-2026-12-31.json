@@ -1,0 +1,1992 @@
+{
+ "archive": {
+  "route": "/archive/sport/NBA",
+  "readAt": "2026-12-31T03:03:45.279Z"
+ },
+ "espn": {
+  "route": "/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}&limit=100",
+  "readAt": "2026-12-31T03:05:38.779Z"
+ },
+ "teams": [
+  {
+   "name": "Hornets",
+   "espnTeamId": "30",
+   "games": [
+    {
+     "id": "NBA_2026-10-06_e401901820",
+     "date": "2026-10-06",
+     "start_time": "2026-10-06T23:00Z",
+     "home": "Hornets",
+     "away": "Nets",
+     "home_score": 90,
+     "away_score": 124,
+     "espn_event_id": "401901820",
+     "finalized_at": "2026-10-07 01:31:15",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "30",
+      "away_team_id": "17",
+      "home_score": "90",
+      "away_score": "124"
+     }
+    },
+    {
+     "id": "NBA_2026-10-11_e401901821",
+     "date": "2026-10-11",
+     "start_time": "2026-10-11T23:00Z",
+     "home": "Hornets",
+     "away": "Bucks",
+     "home_score": 105,
+     "away_score": 90,
+     "espn_event_id": "401901821",
+     "finalized_at": "2026-10-12 01:30:23",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "30",
+      "away_team_id": "15",
+      "home_score": "105",
+      "away_score": "90"
+     }
+    },
+    {
+     "id": "NBA_2026-10-14_e401898405",
+     "date": "2026-10-14",
+     "start_time": "2026-10-14T23:30Z",
+     "home": "Celtics",
+     "away": "Hornets",
+     "home_score": 114,
+     "away_score": 93,
+     "espn_event_id": "401898405",
+     "finalized_at": "2026-10-15 02:00:58",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "2",
+      "away_team_id": "30",
+      "home_score": "114",
+      "away_score": "93"
+     }
+    },
+    {
+     "id": "NBA_2026-10-16_e401901822",
+     "date": "2026-10-16",
+     "start_time": "2026-10-17T00:00Z",
+     "home": "Grizzlies",
+     "away": "Hornets",
+     "home_score": 117,
+     "away_score": 98,
+     "espn_event_id": "401901822",
+     "finalized_at": "2026-10-17 02:46:04",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "29",
+      "away_team_id": "30",
+      "home_score": "116",
+      "away_score": "98"
+     }
+    },
+    {
+     "id": "NBA_2026-10-21_e401909836",
+     "date": "2026-10-21",
+     "start_time": "2026-10-21T23:30Z",
+     "home": "Nets",
+     "away": "Hornets",
+     "home_score": 103,
+     "away_score": 110,
+     "espn_event_id": "401909836",
+     "finalized_at": "2026-10-22 02:30:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "17",
+      "away_team_id": "30",
+      "home_score": "103",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-10-23_e401909843",
+     "date": "2026-10-23",
+     "start_time": "2026-10-23T23:00Z",
+     "home": "Hornets",
+     "away": "Hawks",
+     "home_score": 81,
+     "away_score": 128,
+     "espn_event_id": "401909843",
+     "finalized_at": "2026-10-24 01:30:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "1",
+      "home_score": "81",
+      "away_score": "128"
+     }
+    },
+    {
+     "id": "NBA_2026-10-24_e401909853",
+     "date": "2026-10-24",
+     "start_time": "2026-10-24T22:00Z",
+     "home": "Hornets",
+     "away": "Heat",
+     "home_score": 115,
+     "away_score": 110,
+     "espn_event_id": "401909853",
+     "finalized_at": "2026-10-25 00:45:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "14",
+      "home_score": "115",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-10-26_e401909868",
+     "date": "2026-10-26",
+     "start_time": "2026-10-26T23:00Z",
+     "home": "Hornets",
+     "away": "Wizards",
+     "home_score": 110,
+     "away_score": 103,
+     "espn_event_id": "401909868",
+     "finalized_at": "2026-10-27 01:31:17",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "27",
+      "home_score": "110",
+      "away_score": "103"
+     }
+    },
+    {
+     "id": "NBA_2026-10-28_e401909883",
+     "date": "2026-10-28",
+     "start_time": "2026-10-28T23:00Z",
+     "home": "Pistons",
+     "away": "Hornets",
+     "home_score": 97,
+     "away_score": 89,
+     "espn_event_id": "401909883",
+     "finalized_at": "2026-10-29 01:45:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "8",
+      "away_team_id": "30",
+      "home_score": "97",
+      "away_score": "89"
+     }
+    },
+    {
+     "id": "NBA_2026-10-30_e401909277",
+     "date": "2026-10-30",
+     "start_time": "2026-10-30T23:00Z",
+     "home": "Wizards",
+     "away": "Hornets",
+     "home_score": 95,
+     "away_score": 79,
+     "espn_event_id": "401909277",
+     "finalized_at": "2026-10-31 01:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "27",
+      "away_team_id": "30",
+      "home_score": "95",
+      "away_score": "79"
+     }
+    },
+    {
+     "id": "NBA_2026-10-31_e401909897",
+     "date": "2026-10-31",
+     "start_time": "2026-10-31T22:00Z",
+     "home": "Hornets",
+     "away": "76ers",
+     "home_score": 104,
+     "away_score": 109,
+     "espn_event_id": "401909897",
+     "finalized_at": "2026-11-01 00:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "20",
+      "home_score": "104",
+      "away_score": "109"
+     }
+    },
+    {
+     "id": "NBA_2026-11-02_e401909908",
+     "date": "2026-11-02",
+     "start_time": "2026-11-03T00:30Z",
+     "home": "Hornets",
+     "away": "Pistons",
+     "home_score": 91,
+     "away_score": 124,
+     "espn_event_id": "401909908",
+     "finalized_at": "2026-11-03 10:00:39",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "8",
+      "home_score": "91",
+      "away_score": "124"
+     }
+    },
+    {
+     "id": "NBA_2026-11-04_e401909925",
+     "date": "2026-11-04",
+     "start_time": "2026-11-05T00:30Z",
+     "home": "Nets",
+     "away": "Hornets",
+     "home_score": 114,
+     "away_score": 104,
+     "espn_event_id": "401909925",
+     "finalized_at": "2026-11-05 10:00:47",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "17",
+      "away_team_id": "30",
+      "home_score": "114",
+      "away_score": "104"
+     }
+    },
+    {
+     "id": "NBA_2026-11-06_e401909288",
+     "date": "2026-11-06",
+     "start_time": "2026-11-07T00:00Z",
+     "home": "Hornets",
+     "away": "Celtics",
+     "home_score": 80,
+     "away_score": 119,
+     "espn_event_id": "401909288",
+     "finalized_at": "2026-11-07 02:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "2",
+      "home_score": "80",
+      "away_score": "119"
+     }
+    },
+    {
+     "id": "NBA_2026-11-09_e401909953",
+     "date": "2026-11-09",
+     "start_time": "2026-11-10T00:00Z",
+     "home": "Hornets",
+     "away": "Cavaliers",
+     "home_score": 124,
+     "away_score": 112,
+     "espn_event_id": "401909953",
+     "finalized_at": "2026-11-10 02:30:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "5",
+      "home_score": "124",
+      "away_score": "112"
+     }
+    },
+    {
+     "id": "NBA_2026-11-12_e401909979",
+     "date": "2026-11-12",
+     "start_time": "2026-11-13T02:00Z",
+     "home": "Suns",
+     "away": "Hornets",
+     "home_score": 101,
+     "away_score": 96,
+     "espn_event_id": "401909979",
+     "finalized_at": "2026-11-13 10:00:29",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "21",
+      "away_team_id": "30",
+      "home_score": "101",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-11-15_e401909987",
+     "date": "2026-11-15",
+     "start_time": "2026-11-15T21:30Z",
+     "home": "Clippers",
+     "away": "Hornets",
+     "home_score": 113,
+     "away_score": 105,
+     "espn_event_id": "401909987",
+     "finalized_at": "2026-11-16 00:00:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "12",
+      "away_team_id": "30",
+      "home_score": "113",
+      "away_score": "105"
+     }
+    },
+    {
+     "id": "NBA_2026-11-17_e401910005",
+     "date": "2026-11-17",
+     "start_time": "2026-11-18T04:00Z",
+     "home": "Lakers",
+     "away": "Hornets",
+     "home_score": 118,
+     "away_score": 114,
+     "espn_event_id": "401910005",
+     "finalized_at": "2026-11-18 10:00:49",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "13",
+      "away_team_id": "30",
+      "home_score": "118",
+      "away_score": "114"
+     }
+    },
+    {
+     "id": "NBA_2026-11-20_e401909305",
+     "date": "2026-11-20",
+     "start_time": "2026-11-21T00:00Z",
+     "home": "Hawks",
+     "away": "Hornets",
+     "home_score": 111,
+     "away_score": 97,
+     "espn_event_id": "401909305",
+     "finalized_at": "2026-11-21 02:30:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "1",
+      "away_team_id": "30",
+      "home_score": "111",
+      "away_score": "97"
+     }
+    },
+    {
+     "id": "NBA_2026-11-23_e401910036",
+     "date": "2026-11-23",
+     "start_time": "2026-11-24T00:00Z",
+     "home": "Hornets",
+     "away": "Grizzlies",
+     "home_score": 111,
+     "away_score": 117,
+     "espn_event_id": "401910036",
+     "finalized_at": "2026-11-24 02:30:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "29",
+      "home_score": "111",
+      "away_score": "117"
+     }
+    },
+    {
+     "id": "NBA_2026-11-25_e401909318",
+     "date": "2026-11-25",
+     "start_time": "2026-11-26T00:00Z",
+     "home": "Hornets",
+     "away": "Bulls",
+     "home_score": 105,
+     "away_score": 107,
+     "espn_event_id": "401909318",
+     "finalized_at": "2026-11-26 02:30:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "4",
+      "home_score": "105",
+      "away_score": "107"
+     }
+    },
+    {
+     "id": "NBA_2026-11-28_e401910047",
+     "date": "2026-11-28",
+     "start_time": "2026-11-28T23:00Z",
+     "home": "Hornets",
+     "away": "Nets",
+     "home_score": 116,
+     "away_score": 118,
+     "espn_event_id": "401910047",
+     "finalized_at": "2026-11-29 01:45:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "17",
+      "home_score": "116",
+      "away_score": "118"
+     }
+    },
+    {
+     "id": "NBA_2026-11-30_e401910061",
+     "date": "2026-11-30",
+     "start_time": "2026-12-01T00:00Z",
+     "home": "Hornets",
+     "away": "Wizards",
+     "home_score": 115,
+     "away_score": 103,
+     "espn_event_id": "401910061",
+     "finalized_at": "2026-12-01 02:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "27",
+      "home_score": "115",
+      "away_score": "103"
+     }
+    },
+    {
+     "id": "NBA_2026-12-02_e401910078",
+     "date": "2026-12-02",
+     "start_time": "2026-12-03T00:30Z",
+     "home": "Celtics",
+     "away": "Hornets",
+     "home_score": 105,
+     "away_score": 99,
+     "espn_event_id": "401910078",
+     "finalized_at": "2026-12-03 10:00:59",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "2",
+      "away_team_id": "30",
+      "home_score": "105",
+      "away_score": "99"
+     }
+    },
+    {
+     "id": "NBA_2026-12-07_e401937104",
+     "date": "2026-12-07",
+     "start_time": "2026-12-08T00:30Z",
+     "home": "Raptors",
+     "away": "Hornets",
+     "home_score": 117,
+     "away_score": 111,
+     "espn_event_id": "401937104",
+     "finalized_at": "2026-12-08 10:00:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "28",
+      "away_team_id": "30",
+      "home_score": "117",
+      "away_score": "111"
+     }
+    },
+    {
+     "id": "NBA_2026-12-10_e401937107",
+     "date": "2026-12-10",
+     "start_time": "2026-12-11T00:00Z",
+     "home": "Hornets",
+     "away": "Knicks",
+     "home_score": 103,
+     "away_score": 114,
+     "espn_event_id": "401937107",
+     "finalized_at": "2026-12-11 02:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "18",
+      "home_score": "103",
+      "away_score": "114"
+     }
+    },
+    {
+     "id": "NBA_2026-12-12_e401910091",
+     "date": "2026-12-12",
+     "start_time": "2026-12-13T00:00Z",
+     "home": "Wizards",
+     "away": "Hornets",
+     "home_score": 90,
+     "away_score": 96,
+     "espn_event_id": "401910091",
+     "finalized_at": "2026-12-13 02:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "27",
+      "away_team_id": "30",
+      "home_score": "90",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-12-14_e401910104",
+     "date": "2026-12-14",
+     "start_time": "2026-12-15T00:00Z",
+     "home": "Hornets",
+     "away": "Raptors",
+     "home_score": 110,
+     "away_score": 99,
+     "espn_event_id": "401910104",
+     "finalized_at": "2026-12-15 02:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "28",
+      "home_score": "110",
+      "away_score": "99"
+     }
+    },
+    {
+     "id": "NBA_2026-12-16_e401910118",
+     "date": "2026-12-16",
+     "start_time": "2026-12-17T00:00Z",
+     "home": "Hornets",
+     "away": "Clippers",
+     "home_score": 109,
+     "away_score": 86,
+     "espn_event_id": "401910118",
+     "finalized_at": "2026-12-17 02:15:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "12",
+      "home_score": "109",
+      "away_score": "86"
+     }
+    },
+    {
+     "id": "NBA_2026-12-18_e401910133",
+     "date": "2026-12-18",
+     "start_time": "2026-12-19T00:00Z",
+     "home": "Hornets",
+     "away": "Thunder",
+     "home_score": 121,
+     "away_score": 109,
+     "espn_event_id": "401910133",
+     "finalized_at": "2026-12-19 02:30:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "25",
+      "home_score": "121",
+      "away_score": "109"
+     }
+    },
+    {
+     "id": "NBA_2026-12-19_e401910145",
+     "date": "2026-12-19",
+     "start_time": "2026-12-19T23:00Z",
+     "home": "Hornets",
+     "away": "Trail Blazers",
+     "home_score": 108,
+     "away_score": 119,
+     "espn_event_id": "401910145",
+     "finalized_at": "2026-12-20 01:45:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "22",
+      "home_score": "108",
+      "away_score": "119"
+     }
+    },
+    {
+     "id": "NBA_2026-12-21_e401910159",
+     "date": "2026-12-21",
+     "start_time": "2026-12-22T00:00Z",
+     "home": "Hornets",
+     "away": "76ers",
+     "home_score": 107,
+     "away_score": 96,
+     "espn_event_id": "401910159",
+     "finalized_at": "2026-12-22 02:45:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "20",
+      "home_score": "107",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-12-23_e401910173",
+     "date": "2026-12-23",
+     "start_time": "2026-12-24T00:00Z",
+     "home": "Magic",
+     "away": "Hornets",
+     "home_score": 114,
+     "away_score": 129,
+     "espn_event_id": "401910173",
+     "finalized_at": "2026-12-24 02:45:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "19",
+      "away_team_id": "30",
+      "home_score": "114",
+      "away_score": "129"
+     }
+    },
+    {
+     "id": "NBA_2026-12-26_e401910188",
+     "date": "2026-12-26",
+     "start_time": "2026-12-26T20:30Z",
+     "home": "Hawks",
+     "away": "Hornets",
+     "home_score": 107,
+     "away_score": 111,
+     "espn_event_id": "401910188",
+     "finalized_at": "2026-12-26 23:00:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "1",
+      "away_team_id": "30",
+      "home_score": "107",
+      "away_score": "111"
+     }
+    },
+    {
+     "id": "NBA_2026-12-27_e401910197",
+     "date": "2026-12-27",
+     "start_time": "2026-12-27T23:00Z",
+     "home": "Heat",
+     "away": "Hornets",
+     "home_score": 123,
+     "away_score": 129,
+     "espn_event_id": "401910197",
+     "finalized_at": "2026-12-28 01:45:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "14",
+      "away_team_id": "30",
+      "home_score": "123",
+      "away_score": "129"
+     }
+    },
+    {
+     "id": "NBA_2026-12-29_e401910212",
+     "date": "2026-12-29",
+     "start_time": "2026-12-30T00:00Z",
+     "home": "Hornets",
+     "away": "Magic",
+     "home_score": 102,
+     "away_score": 79,
+     "espn_event_id": "401910212",
+     "finalized_at": "2026-12-30 02:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "19",
+      "home_score": "102",
+      "away_score": "79"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Trail Blazers",
+   "espnTeamId": "22",
+   "games": [
+    {
+     "id": "NBA_2026-10-07_e401914129",
+     "date": "2026-10-07",
+     "start_time": "2026-10-08T02:00Z",
+     "home": "Trail Blazers",
+     "away": "Warriors",
+     "home_score": 123,
+     "away_score": 118,
+     "espn_event_id": "401914129",
+     "finalized_at": "2026-10-08 10:01:57",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "22",
+      "away_team_id": "9",
+      "home_score": "123",
+      "away_score": "118"
+     }
+    },
+    {
+     "id": "NBA_2026-10-12_e401914130",
+     "date": "2026-10-12",
+     "start_time": "2026-10-12T20:00Z",
+     "home": "Trail Blazers",
+     "away": "Lions",
+     "home_score": 119,
+     "away_score": 66,
+     "espn_event_id": "401914130",
+     "finalized_at": "2026-10-12 22:16:04",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "22",
+      "away_team_id": "134478",
+      "home_score": "119",
+      "away_score": "66"
+     }
+    },
+    {
+     "id": "NBA_2026-10-13_e401901826",
+     "date": "2026-10-13",
+     "start_time": "2026-10-14T02:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 98,
+     "away_score": 110,
+     "espn_event_id": "401901826",
+     "finalized_at": "2026-10-14 19:01:52",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "98",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-10-16_e401898409",
+     "date": "2026-10-16",
+     "start_time": "2026-10-17T02:00Z",
+     "home": "Warriors",
+     "away": "Trail Blazers",
+     "home_score": 128,
+     "away_score": 118,
+     "espn_event_id": "401898409",
+     "finalized_at": "2026-10-17 10:02:55",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "9",
+      "away_team_id": "22",
+      "home_score": "128",
+      "away_score": "118"
+     }
+    },
+    {
+     "id": "NBA_2026-10-21_e401909841",
+     "date": "2026-10-21",
+     "start_time": "2026-10-22T02:00Z",
+     "home": "Trail Blazers",
+     "away": "Suns",
+     "home_score": 124,
+     "away_score": 83,
+     "espn_event_id": "401909841",
+     "finalized_at": "2026-10-22 10:01:23",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "21",
+      "home_score": "124",
+      "away_score": "83"
+     }
+    },
+    {
+     "id": "NBA_2026-10-23_e401909852",
+     "date": "2026-10-23",
+     "start_time": "2026-10-24T02:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 120,
+     "away_score": 128,
+     "espn_event_id": "401909852",
+     "finalized_at": "2026-10-24 10:01:15",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "120",
+      "away_score": "128"
+     }
+    },
+    {
+     "id": "NBA_2026-10-27_e401909880",
+     "date": "2026-10-27",
+     "start_time": "2026-10-28T03:00Z",
+     "home": "Lakers",
+     "away": "Trail Blazers",
+     "home_score": 129,
+     "away_score": 136,
+     "espn_event_id": "401909880",
+     "finalized_at": "2026-10-28 10:00:42",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "13",
+      "away_team_id": "22",
+      "home_score": "129",
+      "away_score": "136"
+     }
+    },
+    {
+     "id": "NBA_2026-10-29_e401909895",
+     "date": "2026-10-29",
+     "start_time": "2026-10-30T02:00Z",
+     "home": "Trail Blazers",
+     "away": "Grizzlies",
+     "home_score": 103,
+     "away_score": 124,
+     "espn_event_id": "401909895",
+     "finalized_at": "2026-10-30 10:00:38",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "29",
+      "home_score": "103",
+      "away_score": "124"
+     }
+    },
+    {
+     "id": "NBA_2026-10-31_e401909896",
+     "date": "2026-10-31",
+     "start_time": "2026-10-31T19:00Z",
+     "home": "Jazz",
+     "away": "Trail Blazers",
+     "home_score": 90,
+     "away_score": 112,
+     "espn_event_id": "401909896",
+     "finalized_at": "2026-10-31 21:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "26",
+      "away_team_id": "22",
+      "home_score": "90",
+      "away_score": "112"
+     }
+    },
+    {
+     "id": "NBA_2026-11-02_e401909918",
+     "date": "2026-11-02",
+     "start_time": "2026-11-03T02:00Z",
+     "home": "Nuggets",
+     "away": "Trail Blazers",
+     "home_score": 110,
+     "away_score": 118,
+     "espn_event_id": "401909918",
+     "finalized_at": "2026-11-03 10:00:46",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "7",
+      "away_team_id": "22",
+      "home_score": "110",
+      "away_score": "118"
+     }
+    },
+    {
+     "id": "NBA_2026-11-04_e401909932",
+     "date": "2026-11-04",
+     "start_time": "2026-11-05T02:00Z",
+     "home": "Suns",
+     "away": "Trail Blazers",
+     "home_score": 119,
+     "away_score": 132,
+     "espn_event_id": "401909932",
+     "finalized_at": "2026-11-05 10:00:50",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "21",
+      "away_team_id": "22",
+      "home_score": "119",
+      "away_score": "132"
+     }
+    },
+    {
+     "id": "NBA_2026-11-06_e401909294",
+     "date": "2026-11-06",
+     "start_time": "2026-11-07T03:00Z",
+     "home": "Lakers",
+     "away": "Trail Blazers",
+     "home_score": 124,
+     "away_score": 118,
+     "espn_event_id": "401909294",
+     "finalized_at": "2026-11-07 10:01:04",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "13",
+      "away_team_id": "22",
+      "home_score": "124",
+      "away_score": "118"
+     }
+    },
+    {
+     "id": "NBA_2026-11-07_e401909944",
+     "date": "2026-11-07",
+     "start_time": "2026-11-08T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Spurs",
+     "home_score": 103,
+     "away_score": 125,
+     "espn_event_id": "401909944",
+     "finalized_at": "2026-11-08 10:00:40",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "24",
+      "home_score": "103",
+      "away_score": "125"
+     }
+    },
+    {
+     "id": "NBA_2026-11-10_e401909965",
+     "date": "2026-11-10",
+     "start_time": "2026-11-11T04:00Z",
+     "home": "Trail Blazers",
+     "away": "Thunder",
+     "home_score": 123,
+     "away_score": 103,
+     "espn_event_id": "401909965",
+     "finalized_at": "2026-11-11 10:00:36",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "25",
+      "home_score": "123",
+      "away_score": "103"
+     }
+    },
+    {
+     "id": "NBA_2026-11-11_e401909975",
+     "date": "2026-11-11",
+     "start_time": "2026-11-12T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Thunder",
+     "home_score": 118,
+     "away_score": 108,
+     "espn_event_id": "401909975",
+     "finalized_at": "2026-11-12 10:00:35",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "25",
+      "home_score": "118",
+      "away_score": "108"
+     }
+    },
+    {
+     "id": "NBA_2026-11-13_e401909303",
+     "date": "2026-11-13",
+     "start_time": "2026-11-14T03:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 107,
+     "away_score": 120,
+     "espn_event_id": "401909303",
+     "finalized_at": "2026-11-14 10:01:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "107",
+      "away_score": "120"
+     }
+    },
+    {
+     "id": "NBA_2026-11-16_e401909999",
+     "date": "2026-11-16",
+     "start_time": "2026-11-17T01:00Z",
+     "home": "Timberwolves",
+     "away": "Trail Blazers",
+     "home_score": 106,
+     "away_score": 98,
+     "espn_event_id": "401909999",
+     "finalized_at": "2026-11-17 10:00:31",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "16",
+      "away_team_id": "22",
+      "home_score": "106",
+      "away_score": "98"
+     }
+    },
+    {
+     "id": "NBA_2026-11-17_e401910003",
+     "date": "2026-11-17",
+     "start_time": "2026-11-18T01:00Z",
+     "home": "Timberwolves",
+     "away": "Trail Blazers",
+     "home_score": 106,
+     "away_score": 105,
+     "espn_event_id": "401910003",
+     "finalized_at": "2026-11-18 10:00:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "16",
+      "away_team_id": "22",
+      "home_score": "106",
+      "away_score": "105"
+     }
+    },
+    {
+     "id": "NBA_2026-11-19_e401910020",
+     "date": "2026-11-19",
+     "start_time": "2026-11-20T01:00Z",
+     "home": "Bucks",
+     "away": "Trail Blazers",
+     "home_score": 114,
+     "away_score": 124,
+     "espn_event_id": "401910020",
+     "finalized_at": "2026-11-20 10:00:35",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "15",
+      "away_team_id": "22",
+      "home_score": "114",
+      "away_score": "124"
+     }
+    },
+    {
+     "id": "NBA_2026-11-21_e401910024",
+     "date": "2026-11-21",
+     "start_time": "2026-11-22T00:30Z",
+     "home": "Knicks",
+     "away": "Trail Blazers",
+     "home_score": 97,
+     "away_score": 96,
+     "espn_event_id": "401910024",
+     "finalized_at": "2026-11-22 10:00:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "18",
+      "away_team_id": "22",
+      "home_score": "97",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-11-23_e401910037",
+     "date": "2026-11-23",
+     "start_time": "2026-11-24T00:00Z",
+     "home": "76ers",
+     "away": "Trail Blazers",
+     "home_score": 111,
+     "away_score": 128,
+     "espn_event_id": "401910037",
+     "finalized_at": "2026-11-24 02:30:28",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "20",
+      "away_team_id": "22",
+      "home_score": "111",
+      "away_score": "128"
+     }
+    },
+    {
+     "id": "NBA_2026-11-25_e401909325",
+     "date": "2026-11-25",
+     "start_time": "2026-11-26T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Spurs",
+     "home_score": 116,
+     "away_score": 111,
+     "espn_event_id": "401909325",
+     "finalized_at": "2026-11-26 10:00:38",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "24",
+      "home_score": "116",
+      "away_score": "111"
+     }
+    },
+    {
+     "id": "NBA_2026-11-27_e401909336",
+     "date": "2026-11-27",
+     "start_time": "2026-11-28T02:30Z",
+     "home": "Trail Blazers",
+     "away": "Warriors",
+     "home_score": 116,
+     "away_score": 94,
+     "espn_event_id": "401909336",
+     "finalized_at": "2026-11-28 10:01:01",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "9",
+      "home_score": "116",
+      "away_score": "94"
+     }
+    },
+    {
+     "id": "NBA_2026-11-29_e401910058",
+     "date": "2026-11-29",
+     "start_time": "2026-11-29T23:00Z",
+     "home": "Trail Blazers",
+     "away": "Pelicans",
+     "home_score": 112,
+     "away_score": 109,
+     "espn_event_id": "401910058",
+     "finalized_at": "2026-11-30 02:00:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "3",
+      "home_score": "112",
+      "away_score": "109"
+     }
+    },
+    {
+     "id": "NBA_2026-12-01_e401910074",
+     "date": "2026-12-01",
+     "start_time": "2026-12-02T04:00Z",
+     "home": "Trail Blazers",
+     "away": "Timberwolves",
+     "home_score": 104,
+     "away_score": 113,
+     "espn_event_id": "401910074",
+     "finalized_at": "2026-12-02 10:00:37",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "16",
+      "home_score": "104",
+      "away_score": "113"
+     }
+    },
+    {
+     "id": "NBA_2026-12-03_e401910089",
+     "date": "2026-12-03",
+     "start_time": "2026-12-04T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Jazz",
+     "home_score": 118,
+     "away_score": 109,
+     "espn_event_id": "401910089",
+     "finalized_at": "2026-12-04 10:00:38",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "26",
+      "home_score": "118",
+      "away_score": "109"
+     }
+    },
+    {
+     "id": "NBA_2026-12-05_e401909453",
+     "date": "2026-12-05",
+     "start_time": "2026-12-06T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Grizzlies",
+     "home_score": 88,
+     "away_score": 102,
+     "espn_event_id": "401909453",
+     "finalized_at": "2026-12-06 10:00:54",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "29",
+      "home_score": "88",
+      "away_score": "102"
+     }
+    },
+    {
+     "id": "NBA_2026-12-10_e401938765",
+     "date": "2026-12-10",
+     "start_time": "2026-12-11T01:00Z",
+     "home": "Mavericks",
+     "away": "Trail Blazers",
+     "home_score": 129,
+     "away_score": 95,
+     "espn_event_id": "401938765",
+     "finalized_at": "2026-12-11 10:00:31",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "6",
+      "away_team_id": "22",
+      "home_score": "129",
+      "away_score": "95"
+     }
+    },
+    {
+     "id": "NBA_2026-12-12_e401910097",
+     "date": "2026-12-12",
+     "start_time": "2026-12-13T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Hawks",
+     "home_score": 114,
+     "away_score": 121,
+     "espn_event_id": "401910097",
+     "finalized_at": "2026-12-13 10:00:54",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "1",
+      "home_score": "114",
+      "away_score": "121"
+     }
+    },
+    {
+     "id": "NBA_2026-12-15_e401910116",
+     "date": "2026-12-15",
+     "start_time": "2026-12-16T04:00Z",
+     "home": "Trail Blazers",
+     "away": "Nuggets",
+     "home_score": 111,
+     "away_score": 120,
+     "espn_event_id": "401910116",
+     "finalized_at": "2026-12-16 10:00:38",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "7",
+      "home_score": "111",
+      "away_score": "120"
+     }
+    },
+    {
+     "id": "NBA_2026-12-17_e401910130",
+     "date": "2026-12-17",
+     "start_time": "2026-12-18T00:00Z",
+     "home": "Pacers",
+     "away": "Trail Blazers",
+     "home_score": 100,
+     "away_score": 108,
+     "espn_event_id": "401910130",
+     "finalized_at": "2026-12-18 02:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "11",
+      "away_team_id": "22",
+      "home_score": "100",
+      "away_score": "108"
+     }
+    },
+    {
+     "id": "NBA_2026-12-19_e401910145",
+     "date": "2026-12-19",
+     "start_time": "2026-12-19T23:00Z",
+     "home": "Hornets",
+     "away": "Trail Blazers",
+     "home_score": 108,
+     "away_score": 119,
+     "espn_event_id": "401910145",
+     "finalized_at": "2026-12-20 01:45:27",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "30",
+      "away_team_id": "22",
+      "home_score": "108",
+      "away_score": "119"
+     }
+    },
+    {
+     "id": "NBA_2026-12-21_e401910162",
+     "date": "2026-12-21",
+     "start_time": "2026-12-22T00:30Z",
+     "home": "Nets",
+     "away": "Trail Blazers",
+     "home_score": 112,
+     "away_score": 95,
+     "espn_event_id": "401910162",
+     "finalized_at": "2026-12-22 03:15:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "17",
+      "away_team_id": "22",
+      "home_score": "112",
+      "away_score": "95"
+     }
+    },
+    {
+     "id": "NBA_2026-12-23_e401910175",
+     "date": "2026-12-23",
+     "start_time": "2026-12-24T00:30Z",
+     "home": "Celtics",
+     "away": "Trail Blazers",
+     "home_score": 107,
+     "away_score": 104,
+     "espn_event_id": "401910175",
+     "finalized_at": "2026-12-24 03:30:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "2",
+      "away_team_id": "22",
+      "home_score": "107",
+      "away_score": "104"
+     }
+    },
+    {
+     "id": "NBA_2026-12-26_e401910187",
+     "date": "2026-12-26",
+     "start_time": "2026-12-26T18:00Z",
+     "home": "Wizards",
+     "away": "Trail Blazers",
+     "home_score": 123,
+     "away_score": 113,
+     "espn_event_id": "401910187",
+     "finalized_at": "2026-12-26 20:33:17",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "27",
+      "away_team_id": "22",
+      "home_score": "123",
+      "away_score": "113"
+     }
+    },
+    {
+     "id": "NBA_2026-12-27_e401910201",
+     "date": "2026-12-27",
+     "start_time": "2026-12-28T00:00Z",
+     "home": "Pistons",
+     "away": "Trail Blazers",
+     "home_score": 104,
+     "away_score": 97,
+     "espn_event_id": "401910201",
+     "finalized_at": "2026-12-28 02:45:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "8",
+      "away_team_id": "22",
+      "home_score": "104",
+      "away_score": "97"
+     }
+    },
+    {
+     "id": "NBA_2026-12-29_e401910217",
+     "date": "2026-12-29",
+     "start_time": "2026-12-30T03:00Z",
+     "home": "Trail Blazers",
+     "away": "Nets",
+     "home_score": 132,
+     "away_score": 118,
+     "espn_event_id": "401910217",
+     "finalized_at": "2026-12-30 05:30:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "22",
+      "away_team_id": "17",
+      "home_score": "132",
+      "away_score": "118"
+     }
+    }
+   ]
+  },
+  {
+   "name": "Kings",
+   "espnTeamId": "23",
+   "games": [
+    {
+     "id": "NBA_2026-10-05_e401898716",
+     "date": "2026-10-05",
+     "start_time": "2026-10-06T02:00Z",
+     "home": "Kings",
+     "away": "Lakers",
+     "home_score": 103,
+     "away_score": 127,
+     "espn_event_id": "401898716",
+     "finalized_at": "2026-10-06 10:01:50",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "23",
+      "away_team_id": "13",
+      "home_score": "103",
+      "away_score": "127"
+     }
+    },
+    {
+     "id": "NBA_2026-10-08_e401898717",
+     "date": "2026-10-08",
+     "start_time": "2026-10-09T02:45Z",
+     "home": "Lakers",
+     "away": "Kings",
+     "home_score": 114,
+     "away_score": 110,
+     "espn_event_id": "401898717",
+     "finalized_at": "2026-10-09 10:00:54",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "13",
+      "away_team_id": "23",
+      "home_score": "114",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-10-10_e401898399",
+     "date": "2026-10-10",
+     "start_time": "2026-10-11T00:30Z",
+     "home": "Warriors",
+     "away": "Kings",
+     "home_score": 111,
+     "away_score": 106,
+     "espn_event_id": "401898399",
+     "finalized_at": "2026-10-11 10:00:26",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "9",
+      "away_team_id": "23",
+      "home_score": "111",
+      "away_score": "106"
+     }
+    },
+    {
+     "id": "NBA_2026-10-13_e401901826",
+     "date": "2026-10-13",
+     "start_time": "2026-10-14T02:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 98,
+     "away_score": 110,
+     "espn_event_id": "401901826",
+     "finalized_at": "2026-10-14 19:01:52",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "98",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-10-16_e401898843",
+     "date": "2026-10-16",
+     "start_time": "2026-10-17T00:00Z",
+     "home": "Spurs",
+     "away": "Kings",
+     "home_score": 126,
+     "away_score": 97,
+     "espn_event_id": "401898843",
+     "finalized_at": "2026-10-17 02:31:00",
+     "espn": {
+      "season": "preseason",
+      "home_team_id": "24",
+      "away_team_id": "23",
+      "home_score": "126",
+      "away_score": "97"
+     }
+    },
+    {
+     "id": "NBA_2026-10-21_e401909842",
+     "date": "2026-10-21",
+     "start_time": "2026-10-22T02:30Z",
+     "home": "Clippers",
+     "away": "Kings",
+     "home_score": 121,
+     "away_score": 96,
+     "espn_event_id": "401909842",
+     "finalized_at": "2026-10-22 10:01:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "12",
+      "away_team_id": "23",
+      "home_score": "121",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-10-23_e401909852",
+     "date": "2026-10-23",
+     "start_time": "2026-10-24T02:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 120,
+     "away_score": 128,
+     "espn_event_id": "401909852",
+     "finalized_at": "2026-10-24 10:01:15",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "120",
+      "away_score": "128"
+     }
+    },
+    {
+     "id": "NBA_2026-10-25_e401909867",
+     "date": "2026-10-25",
+     "start_time": "2026-10-26T01:00Z",
+     "home": "Kings",
+     "away": "Grizzlies",
+     "home_score": 112,
+     "away_score": 123,
+     "espn_event_id": "401909867",
+     "finalized_at": "2026-10-26 10:00:40",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "29",
+      "home_score": "112",
+      "away_score": "123"
+     }
+    },
+    {
+     "id": "NBA_2026-10-27_e401909879",
+     "date": "2026-10-27",
+     "start_time": "2026-10-28T00:00Z",
+     "home": "Spurs",
+     "away": "Kings",
+     "home_score": 130,
+     "away_score": 103,
+     "espn_event_id": "401909879",
+     "finalized_at": "2026-10-28 02:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "24",
+      "away_team_id": "23",
+      "home_score": "130",
+      "away_score": "103"
+     }
+    },
+    {
+     "id": "NBA_2026-10-29_e401909894",
+     "date": "2026-10-29",
+     "start_time": "2026-10-30T00:00Z",
+     "home": "Pelicans",
+     "away": "Kings",
+     "home_score": 132,
+     "away_score": 120,
+     "espn_event_id": "401909894",
+     "finalized_at": "2026-10-30 02:30:25",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "3",
+      "away_team_id": "23",
+      "home_score": "132",
+      "away_score": "120"
+     }
+    },
+    {
+     "id": "NBA_2026-10-31_e401909899",
+     "date": "2026-10-31",
+     "start_time": "2026-11-01T00:00Z",
+     "home": "Grizzlies",
+     "away": "Kings",
+     "home_score": 136,
+     "away_score": 105,
+     "espn_event_id": "401909899",
+     "finalized_at": "2026-11-01 02:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "29",
+      "away_team_id": "23",
+      "home_score": "136",
+      "away_score": "105"
+     }
+    },
+    {
+     "id": "NBA_2026-11-02_e401909913",
+     "date": "2026-11-02",
+     "start_time": "2026-11-03T01:00Z",
+     "home": "Mavericks",
+     "away": "Kings",
+     "home_score": 100,
+     "away_score": 115,
+     "espn_event_id": "401909913",
+     "finalized_at": "2026-11-03 10:00:41",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "6",
+      "away_team_id": "23",
+      "home_score": "100",
+      "away_score": "115"
+     }
+    },
+    {
+     "id": "NBA_2026-11-04_e401909934",
+     "date": "2026-11-04",
+     "start_time": "2026-11-05T03:00Z",
+     "home": "Kings",
+     "away": "Lakers",
+     "home_score": 103,
+     "away_score": 116,
+     "espn_event_id": "401909934",
+     "finalized_at": "2026-11-05 10:00:51",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "13",
+      "home_score": "103",
+      "away_score": "116"
+     }
+    },
+    {
+     "id": "NBA_2026-11-06_e401909295",
+     "date": "2026-11-06",
+     "start_time": "2026-11-07T03:00Z",
+     "home": "Kings",
+     "away": "Spurs",
+     "home_score": 109,
+     "away_score": 124,
+     "espn_event_id": "401909295",
+     "finalized_at": "2026-11-07 10:01:05",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "24",
+      "home_score": "109",
+      "away_score": "124"
+     }
+    },
+    {
+     "id": "NBA_2026-11-08_e401909951",
+     "date": "2026-11-08",
+     "start_time": "2026-11-09T02:00Z",
+     "home": "Kings",
+     "away": "Heat",
+     "home_score": 108,
+     "away_score": 114,
+     "espn_event_id": "401909951",
+     "finalized_at": "2026-11-09 10:00:48",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "14",
+      "home_score": "108",
+      "away_score": "114"
+     }
+    },
+    {
+     "id": "NBA_2026-11-10_e401909964",
+     "date": "2026-11-10",
+     "start_time": "2026-11-11T03:00Z",
+     "home": "Kings",
+     "away": "Magic",
+     "home_score": 100,
+     "away_score": 107,
+     "espn_event_id": "401909964",
+     "finalized_at": "2026-11-11 10:00:36",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "19",
+      "home_score": "100",
+      "away_score": "107"
+     }
+    },
+    {
+     "id": "NBA_2026-11-13_e401909303",
+     "date": "2026-11-13",
+     "start_time": "2026-11-14T03:00Z",
+     "home": "Kings",
+     "away": "Trail Blazers",
+     "home_score": 107,
+     "away_score": 120,
+     "espn_event_id": "401909303",
+     "finalized_at": "2026-11-14 10:01:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "22",
+      "home_score": "107",
+      "away_score": "120"
+     }
+    },
+    {
+     "id": "NBA_2026-11-15_e401909993",
+     "date": "2026-11-15",
+     "start_time": "2026-11-16T02:00Z",
+     "home": "Kings",
+     "away": "Thunder",
+     "home_score": 103,
+     "away_score": 125,
+     "espn_event_id": "401909993",
+     "finalized_at": "2026-11-16 10:00:36",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "25",
+      "home_score": "103",
+      "away_score": "125"
+     }
+    },
+    {
+     "id": "NBA_2026-11-18_e401910018",
+     "date": "2026-11-18",
+     "start_time": "2026-11-19T03:00Z",
+     "home": "Kings",
+     "away": "Suns",
+     "home_score": 107,
+     "away_score": 128,
+     "espn_event_id": "401910018",
+     "finalized_at": "2026-11-19 10:15:53",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "21",
+      "home_score": "107",
+      "away_score": "128"
+     }
+    },
+    {
+     "id": "NBA_2026-11-20_e401909313",
+     "date": "2026-11-20",
+     "start_time": "2026-11-21T03:00Z",
+     "home": "Lakers",
+     "away": "Kings",
+     "home_score": 106,
+     "away_score": 104,
+     "espn_event_id": "401909313",
+     "finalized_at": "2026-11-21 10:02:16",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "13",
+      "away_team_id": "23",
+      "home_score": "106",
+      "away_score": "104"
+     }
+    },
+    {
+     "id": "NBA_2026-11-21_e401910028",
+     "date": "2026-11-21",
+     "start_time": "2026-11-22T03:00Z",
+     "home": "Kings",
+     "away": "Celtics",
+     "home_score": 97,
+     "away_score": 96,
+     "espn_event_id": "401910028",
+     "finalized_at": "2026-11-22 10:00:47",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "2",
+      "home_score": "97",
+      "away_score": "96"
+     }
+    },
+    {
+     "id": "NBA_2026-11-23_e401910045",
+     "date": "2026-11-23",
+     "start_time": "2026-11-24T03:00Z",
+     "home": "Kings",
+     "away": "Spurs",
+     "home_score": 107,
+     "away_score": 123,
+     "espn_event_id": "401910045",
+     "finalized_at": "2026-11-24 10:00:41",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "24",
+      "home_score": "107",
+      "away_score": "123"
+     }
+    },
+    {
+     "id": "NBA_2026-11-25_e401909324",
+     "date": "2026-11-25",
+     "start_time": "2026-11-26T03:00Z",
+     "home": "Warriors",
+     "away": "Kings",
+     "home_score": 129,
+     "away_score": 110,
+     "espn_event_id": "401909324",
+     "finalized_at": "2026-11-26 10:00:38",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "9",
+      "away_team_id": "23",
+      "home_score": "129",
+      "away_score": "110"
+     }
+    },
+    {
+     "id": "NBA_2026-11-29_e401910060",
+     "date": "2026-11-29",
+     "start_time": "2026-11-30T02:00Z",
+     "home": "Kings",
+     "away": "Timberwolves",
+     "home_score": 98,
+     "away_score": 116,
+     "espn_event_id": "401910060",
+     "finalized_at": "2026-11-30 10:00:37",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "16",
+      "home_score": "98",
+      "away_score": "116"
+     }
+    },
+    {
+     "id": "NBA_2026-11-30_e401910067",
+     "date": "2026-11-30",
+     "start_time": "2026-12-01T03:00Z",
+     "home": "Kings",
+     "away": "Pelicans",
+     "home_score": 105,
+     "away_score": 113,
+     "espn_event_id": "401910067",
+     "finalized_at": "2026-12-01 10:00:45",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "3",
+      "home_score": "105",
+      "away_score": "113"
+     }
+    },
+    {
+     "id": "NBA_2026-12-02_e401910083",
+     "date": "2026-12-02",
+     "start_time": "2026-12-03T02:00Z",
+     "home": "Suns",
+     "away": "Kings",
+     "home_score": 116,
+     "away_score": 101,
+     "espn_event_id": "401910083",
+     "finalized_at": "2026-12-03 10:01:07",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "21",
+      "away_team_id": "23",
+      "home_score": "116",
+      "away_score": "101"
+     }
+    },
+    {
+     "id": "NBA_2026-12-06_e401937102",
+     "date": "2026-12-06",
+     "start_time": "2026-12-07T02:00Z",
+     "home": "Nuggets",
+     "away": "Kings",
+     "home_score": 115,
+     "away_score": 102,
+     "espn_event_id": "401937102",
+     "finalized_at": "2026-12-07 10:00:32",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "7",
+      "away_team_id": "23",
+      "home_score": "115",
+      "away_score": "102"
+     }
+    },
+    {
+     "id": "NBA_2026-12-10_e401937116",
+     "date": "2026-12-10",
+     "start_time": "2026-12-11T03:00Z",
+     "home": "Kings",
+     "away": "Timberwolves",
+     "home_score": 109,
+     "away_score": 106,
+     "espn_event_id": "401937116",
+     "finalized_at": "2026-12-11 10:00:32",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "16",
+      "home_score": "109",
+      "away_score": "106"
+     }
+    },
+    {
+     "id": "NBA_2026-12-13_e401910103",
+     "date": "2026-12-13",
+     "start_time": "2026-12-14T02:00Z",
+     "home": "Kings",
+     "away": "Pelicans",
+     "home_score": 110,
+     "away_score": 122,
+     "espn_event_id": "401910103",
+     "finalized_at": "2026-12-14 10:00:37",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "3",
+      "home_score": "110",
+      "away_score": "122"
+     }
+    },
+    {
+     "id": "NBA_2026-12-16_e401910127",
+     "date": "2026-12-16",
+     "start_time": "2026-12-17T01:00Z",
+     "home": "Thunder",
+     "away": "Kings",
+     "home_score": 113,
+     "away_score": 102,
+     "espn_event_id": "401910127",
+     "finalized_at": "2026-12-17 10:00:37",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "25",
+      "away_team_id": "23",
+      "home_score": "113",
+      "away_score": "102"
+     }
+    },
+    {
+     "id": "NBA_2026-12-18_e401910143",
+     "date": "2026-12-18",
+     "start_time": "2026-12-19T01:00Z",
+     "home": "Pelicans",
+     "away": "Kings",
+     "home_score": 112,
+     "away_score": 123,
+     "espn_event_id": "401910143",
+     "finalized_at": "2026-12-19 10:00:48",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "3",
+      "away_team_id": "23",
+      "home_score": "112",
+      "away_score": "123"
+     }
+    },
+    {
+     "id": "NBA_2026-12-20_e401910153",
+     "date": "2026-12-20",
+     "start_time": "2026-12-20T23:00Z",
+     "home": "Heat",
+     "away": "Kings",
+     "home_score": 119,
+     "away_score": 107,
+     "espn_event_id": "401910153",
+     "finalized_at": "2026-12-21 01:30:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "14",
+      "away_team_id": "23",
+      "home_score": "119",
+      "away_score": "107"
+     }
+    },
+    {
+     "id": "NBA_2026-12-21_e401910161",
+     "date": "2026-12-21",
+     "start_time": "2026-12-22T00:00Z",
+     "home": "Magic",
+     "away": "Kings",
+     "home_score": 136,
+     "away_score": 103,
+     "espn_event_id": "401910161",
+     "finalized_at": "2026-12-22 02:30:33",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "19",
+      "away_team_id": "23",
+      "home_score": "136",
+      "away_score": "103"
+     }
+    },
+    {
+     "id": "NBA_2026-12-23_e401910185",
+     "date": "2026-12-23",
+     "start_time": "2026-12-24T03:00Z",
+     "home": "Kings",
+     "away": "Mavericks",
+     "home_score": 111,
+     "away_score": 117,
+     "espn_event_id": "401910185",
+     "finalized_at": "2026-12-24 05:45:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "6",
+      "home_score": "111",
+      "away_score": "117"
+     }
+    },
+    {
+     "id": "NBA_2026-12-27_e401910200",
+     "date": "2026-12-27",
+     "start_time": "2026-12-27T23:00Z",
+     "home": "Kings",
+     "away": "Jazz",
+     "home_score": 117,
+     "away_score": 122,
+     "espn_event_id": "401910200",
+     "finalized_at": "2026-12-28 01:45:26",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "26",
+      "home_score": "117",
+      "away_score": "122"
+     }
+    },
+    {
+     "id": "NBA_2026-12-29_e401910218",
+     "date": "2026-12-29",
+     "start_time": "2026-12-30T03:00Z",
+     "home": "Kings",
+     "away": "76ers",
+     "home_score": 85,
+     "away_score": 128,
+     "espn_event_id": "401910218",
+     "finalized_at": "2026-12-30 05:30:24",
+     "espn": {
+      "season": "regular-season",
+      "home_team_id": "23",
+      "away_team_id": "20",
+      "home_score": "85",
+      "away_score": "128"
+     }
+    }
+   ]
+  }
+ ]
+}

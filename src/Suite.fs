@@ -7156,6 +7156,186 @@ let private playerRun () : Verify.Sealed list =
           (moved 8 90.0 88.0)
           (moved 10 90.0 88.0) ]
 
+// --- the direction across a team's matches (src/Trend.fs) ---------------------
+
+let private trend () : Verify.Sealed list =
+    let readAt, teams =
+        let game: Thoth.Json.Decoder<string * string * string * int * int * string * string> =
+            Thoth.Json.Decode.object (fun get ->
+                get.Required.Field "id" Thoth.Json.Decode.string,
+                get.Required.Field "home" Thoth.Json.Decode.string,
+                get.Required.Field "espn_event_id" Thoth.Json.Decode.string,
+                get.Required.Field "home_score" Thoth.Json.Decode.int,
+                get.Required.Field "away_score" Thoth.Json.Decode.int,
+                get.Required.At [ "espn"; "season" ] Thoth.Json.Decode.string,
+                get.Required.Field "start_time" Thoth.Json.Decode.string)
+
+        let team =
+            Thoth.Json.Decode.object (fun get ->
+                get.Required.Field "name" Thoth.Json.Decode.string,
+                get.Required.Field "espnTeamId" Thoth.Json.Decode.string,
+                get.Required.Field "games" (Thoth.Json.Decode.list game))
+
+        let file =
+            Thoth.Json.Decode.object (fun get ->
+                get.Required.At [ "archive"; "readAt" ] Thoth.Json.Decode.string,
+                get.Required.Field "teams" (Thoth.Json.Decode.list team))
+
+        match Thoth.Json.Decode.fromString file (Fixtures.teamRuns ()) with
+        | Ok f -> f
+        | Error e -> failwith e
+
+    let seen: Intelligence.SourceRef =
+        { Provider = "field_archive"
+          From = "/archive/sport/NBA"
+          Field = "home_score, away_score"
+          FetchedAt = readAt }
+
+    /// A team and its margin in every regular-season game the archive holds, oldest first.
+    let runOf (name: string) : Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list =
+        let _, teamId, games = teams |> List.find (fun (n, _, _) -> n = name)
+
+        let subject =
+            Option.get (Intelligence.subject Intelligence.Team name Intelligence.ByProviderId { Provider = "espn"; Id = teamId } [])
+
+        subject,
+        games
+        |> List.filter (fun (_, _, _, _, _, season, _) -> season = "regular-season")
+        |> List.sortBy (fun (_, _, _, _, _, _, start) -> start)
+        |> List.map (fun (id, home, event, hs, aws, _, _) ->
+            let margin = if home = name then hs - aws else aws - hs
+
+            Option.get (Intelligence.subject Intelligence.Match id Intelligence.ByProviderId { Provider = "espn"; Id = event } []),
+            Intelligence.Reported(sprintf "%s finished %+d" name margin, float margin, seen))
+
+    let marginRule: Trend.Rule =
+        { Method = { Name = "direction across all matches"; Version = 1; Needs = 10 }
+          Move = 10.0
+          Say = fun v -> sprintf "%+.1f" v
+          Size = fun v -> sprintf "%.1f points" v }
+
+    let inputOf (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) : Intelligence.TrendInput =
+        { Scope =
+            { About = team, []
+              Measure = "scoring margin"
+              Window = Intelligence.Named Journalism.ThisSeason }
+          PerMatch = perMatch }
+
+    let read (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) =
+        Trend.direction marginRule (inputOf (team, perMatch))
+
+    let hornets = runOf "Hornets"
+    let blazers = runOf "Trail Blazers"
+    let kings = runOf "Kings"
+
+    let claimOf (o: Intelligence.Outcome) =
+        match o with
+        | Intelligence.Found f ->
+            (match (Intelligence.evidenceOf f).Claim with
+             | Intelligence.Measured s -> s
+             | _ -> "not measured")
+        | other -> sprintf "%A" other
+
+    let paragraphOf (o: Intelligence.Outcome) =
+        match o with
+        | Intelligence.Found f -> Intelligence.paragraph f
+        | other -> sprintf "%A" other
+
+    /// The same matches with the values dealt out in another order.
+    let reordered (order: (Intelligence.Subject * Intelligence.Datum) list -> Intelligence.Datum list) (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) =
+        team, List.zip (List.map fst perMatch) (order perMatch)
+
+    let backwards = reordered (List.map snd >> List.rev)
+
+    /// Alternate the lowest and highest values left, so the same results hold no direction.
+    let interleaved =
+        reordered (fun perMatch ->
+            let sorted = perMatch |> List.map snd |> List.sortBy Intelligence.valueOf |> List.toArray
+            let n = sorted.Length
+            [ for i in 0 .. n - 1 -> if i % 2 = 0 then sorted.[i / 2] else sorted.[n - 1 - i / 2] ])
+
+    /// A made-up run that climbs one point a match from `from`.
+    let climbing (from: float) (count: int) =
+        fst hornets,
+        [ for i in 0 .. count - 1 ->
+            Option.get (Intelligence.subject Intelligence.Match (sprintf "made up %d" i) Intelligence.ByProviderId { Provider = "espn"; Id = string i } []),
+            Intelligence.Reported("made up", from + float i, seen) ]
+
+    let withValue (at: int) (value: float) (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) =
+        team, perMatch |> List.mapi (fun i (m, d) -> if i = at then m, Intelligence.Reported("made up", value, seen) else m, d)
+
+    let twice (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) =
+        team, perMatch @ [ List.head perMatch ]
+
+    [ Verify.check "a team's 32 regular-season margins from the archive become the paragraph about their direction"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              paragraphOf (read run) = "Scoring margin for Hornets rose over 32 matches, by about 0.9 points a match. A straight line through all 32 runs from -16.1 at the first to +11.2 at the last. Of 10,000 shuffled orders of the same 32 results, 21 were as steep.")
+          hornets
+          blazers
+
+      Verify.check "the same results played in the opposite order fell"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              claimOf (read run) = "Scoring margin for Hornets fell over 32 matches, by about 0.9 points a match")
+          (backwards hornets)
+          hornets
+
+      Verify.check "a line a shuffled order makes 1 time in 20 or more is not reported, however far it moves"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              read run = Intelligence.NothingNotable "scoring margin: the line moves 16.7 points over 33 matches, and 621 of 10,000 shuffled orders are as steep")
+          blazers
+          hornets
+
+      Verify.check "a line that moves less than the rule's move is not reported"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              read run = Intelligence.NothingNotable "scoring margin: a straight line through 31 matches moves 0.3 points from first to last")
+          kings
+          hornets
+
+      Verify.check "the direction is read from the order: the same results interleaved have none"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              match read run with
+              | Intelligence.NothingNotable _ -> true
+              | _ -> false)
+          (interleaved hornets)
+          hornets
+
+      Verify.check "what is found is a measurement that carries its limits, its sample and the oldest read under it"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              match read run with
+              | Intelligence.Found f ->
+                  Intelligence.standingOf f = Intelligence.Counted
+                  && Intelligence.sampleOf f = 32
+                  && (Intelligence.evidenceOf f).Limits = Trend.limits
+                  && Intelligence.asOf f = readAt
+                  && (Intelligence.sourcesOf (fst (Intelligence.evidenceOf f).Facts)).Length = 32
+              | _ -> false)
+          hornets
+          (backwards (climbing 0.0 9))
+
+      Verify.check "fewer matches than the method needs conclude nothing, even on a perfect climb"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              read run = Intelligence.Insufficient(9, 10))
+          (climbing 0.0 9)
+          (climbing 0.0 12)
+
+      Verify.check "a perfect climb that no shuffled order matches says none was as steep"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              paragraphOf (read run) = "Scoring margin for Hornets rose over 12 matches, by about 1.0 points a match. A straight line through all 12 runs from +0.0 at the first to +11.0 at the last. Of 10,000 shuffled orders of the same 12 results, none was as steep.")
+          (climbing 0.0 12)
+          (backwards (climbing 0.0 12))
+
+      Verify.check "a match that is in the run twice makes it unavailable, not one match longer"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              read run = Intelligence.Unavailable "the same match is in the run twice")
+          (twice hornets)
+          hornets
+
+      Verify.check "a value that is not a number makes the run unavailable"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              read run = Intelligence.Unavailable "a match's value is not a number")
+          (withValue 3 nan hornets)
+          hornets ]
+
 // The beat notebook reads final margins only, so its two close-game notes say nothing about how a game finished (owner, 2026-12-30:
 // "Late-game leaks" is "Close losses" and "Close-game nerve" is "Close wins").
 let private closeNoteRows () : Verify.Sealed list =
@@ -7519,6 +7699,7 @@ let groups () : (string * Verify.Sealed list) list =
       "BDB scout", bdbScout ()
       "Dismissal swing", dismissalSwing ()
       "Player run", playerRun ()
+      "Trend", trend ()
       "Archive brief", archiveBrief ()
       "Brief age", briefAge ()
       "Intelligence", intelligence () ]

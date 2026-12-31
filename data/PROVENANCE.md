@@ -465,3 +465,21 @@ GET https://field-relay-nba.jeffunglesbee.workers.dev/bsd/events/{event}/inciden
 The 24 Aston Villa matches the relay's archive holds from 2026-08-23 to 2026-12-21, read on 2026-12-26. Each body is
 kept as a string, byte for byte; the wrapper adds the FIELD day, the BSD event id and the time of the read. The suite
 follows BSD player 528 through them.
+
+## `nba-team-runs-2026-12-31.json`
+
+```
+GET https://field-relay-nba.jeffunglesbee.workers.dev/archive/sport/NBA
+GET https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={day}&limit=100
+```
+
+Every finished NBA game the relay's archive holds for the Hornets (36), the Trail Blazers (37) and the Kings (36) from
+2026-10-03 to 2026-12-29, read on 2026-12-31. Not byte for byte: nine of each archive row's 29 columns are kept (`id`,
+`date`, `start_time`, `home`, `away`, `home_score`, `away_score`, `espn_event_id`, `finalized_at`). The archive's
+`phase` column is empty before 2026-11-30, so each game also carries, under `espn`, what ESPN's scoreboard for that day
+says about the same event id: the season (`preseason` or `regular-season`), both team ids and both scores. 11 of these
+109 rows are preseason. The suite reads the regular-season rows (32, 33 and 31) for `src/Trend.fs`.
+
+Across all 564 archive rows read that day, ESPN had every event id, and one finished score differed: the archive holds
+Grizzlies 117, Hornets 98 for `NBA_2026-10-16_e401901822`, a preseason game, where ESPN has 116 to 98. That row is in
+this file as each source gave it, and the suite does not read it.
