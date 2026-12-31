@@ -12,6 +12,7 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `74b6fb4` | 2026-12-31 | [cc-session-2026-12-31-three-number-reading.md](cc-session-2026-12-31-three-number-reading.md) | docs: the brief's three-number limit and a quoted line, the reading recorded |
 | `09960dd` | 2026-12-31 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-31 [skip ci] |
 | `09960dd` | 2026-12-31 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
 | `09960dd` | 2026-12-31 | [sport-vocabulary-2026-12-31T20-02-33-383Z.json](sport-vocabulary-2026-12-31T20-02-33-383Z.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
