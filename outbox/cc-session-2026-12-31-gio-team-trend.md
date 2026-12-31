@@ -79,3 +79,45 @@ the other 27 were read by the copy only.
 - The stopped gate run had a mutation on `src/Desk.fs` when I stopped it; the harness restored the file, and
   `mutation-check --stranded` found no marker. It also rewrote `outbox/metrics-tab-latest.png`, which I restored from
   the index.
+
+## Second commit, same day: the chance test takes its cutoff and checks measures together
+
+Owner, while the first commit's `verify` was running: "Shuffle whole matches. Take the cutoff as a parameter (the
+player plan passes 1 in 60)", "With more than one measure, a measure passes only if at most 1 shuffle in N moves any
+measure that far", "Fixed seed. Step 5 of the player plan on main has the rule." Read from `main` at `d21db6c4`.
+
+### Changed
+
+- `Trend.Rule` gains `OneIn`, the cutoff. A measure passes when (hits + 1) x `OneIn` is at most 10,001. At 20 that is
+  the first commit's test, and the Hornets (21) and Trail Blazers (621) counts are unchanged.
+- `Trend.directions`: several `TrendInput`s of the same matches. One order per shuffle deals out every measure, so a
+  match's measures stay together. Each lean is in units of the measure's own spread, and a measure's count is the
+  shuffles in which any measure moves at least as far as that one really did. `Trend.direction` is the list of one.
+- `Trend.limits` is now a function of the cutoff and of how many measures were checked together.
+- The seed is fixed, as before.
+- `src/Suite.fs`: seven more rows (17 in the group). `scripts/mutation-check.mjs`: 14 entries (five new, five of the
+  first nine re-anchored).
+
+`src/Intelligence.fs` is unchanged: `directions` takes a list of the existing `TrendInput`.
+
+### On real results
+
+Hornets, margin, points scored and points allowed together at 1 in 60: margin is reported (65 of 10,000 shuffles move
+one of the three as far); points scored is not (196), though alone it clears 1 in 60 (85); points allowed moves 8.0
+points, under the rule's move. The JavaScript copy, extended first, gave the same 65, 196 and 85.
+
+### Not built, and guesses I got wrong
+
+- "Or cover every arrangement when there are few" (step 5) is not built: a trend's arrangements are match orders, and
+  10 matches have 3,628,800.
+- Nothing mutates "one order for every measure" directly. The rows that pin 65 and 196 would move if measures were
+  shuffled apart; no entry proves it.
+- Two expected strings in the new rows were written from a guess (the line ends for points scored, and how an
+  `Unavailable` prints). Both rows failed on the first run and now hold the measured text.
+
+### Checked here, second commit
+
+- `VerifyMain`: 729 of 729.
+- The 14 trend mutations, run alone with `--ids`: 14 of 14 caught. `mutation-check --anchors`: checked 2865 of 2868,
+  0 stale.
+

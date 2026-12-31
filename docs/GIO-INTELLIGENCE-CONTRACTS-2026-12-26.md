@@ -109,27 +109,50 @@ team's ESPN id is on the archive's rows only from 2026-12-02; earlier rows name 
 
 ## The third analysis: the direction across a team's matches (`src/Trend.fs`, 2026-12-31)
 
-**Trend** (`Trend.direction`). **Input:** `TrendInput`: one value per match, oldest first, and a rule (the method, the
-smallest move of the line that is reported, how a value and a size of change are written). **Output:** `Found`,
-measured, when a straight line through every match moves by the rule's `Move` or more from first to last and fewer than
-1 in 20 shuffled orders of the same results make a line as steep; `NothingNotable` with the figures when the line moves
-less, or when shuffled orders match it; `Insufficient` under the method's count; `Unavailable` when a match is in the
-run twice or a value is not a number. It says nothing about why or when.
+**Trend** (`Trend.direction` for one measure, `Trend.directions` for several measures of the same matches). **Input:**
+`TrendInput`: one value per match, oldest first, and a rule: the method, the smallest move of the line that is
+reported (`Move`), the cutoff (`OneIn`), and how a value and a size of change are written. **Output:** `Found`,
+measured, when a straight line through every match moves by `Move` or more from first to last and at most 1 shuffled
+order in `OneIn` moves a measure as far; `NothingNotable` with the figures when the line moves less, or when shuffled
+orders match it; `Insufficient` under the method's count; `Unavailable` when a match is in the run twice, a value is
+not a number, or the measures are not of the same matches in the same order. It says nothing about why or when.
 
 **The chance test** shuffles the match order 10,000 times from a fixed start, so the same matches always give the same
-answer, and counts the orders whose line is as steep either way. The red-card test (`DismissalSwing`) reads counts; this
-one reads values. Its limits are on every finding: opponents, venue and availability are not accounted for, and the bar
-is for one subject (put to all 30 NBA teams on 2026-12-31, 3 cleared it where chance alone would clear about 1.5).
+answer. A shuffle moves whole matches: every measure's values are dealt out by the same order. Each measure's lean is
+read in units of its own spread (its correlation with the match order), and a measure passes only when at most 1
+shuffle in `OneIn` moves ANY of the measures as far as that one really moved. With one measure that is the plain
+shuffle test. The rule is step 5 of `docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md` (which passes 1 in 60); this
+module is the team half and reads no player. The red-card test (`DismissalSwing`) reads counts; this one reads values.
+
+A measure that cannot be read or is too short is answered on its own and is not one of those checked together. Every
+other measure counts, the ones that find nothing included, and each finding's limits say how many were checked and at
+what cutoff. Opponents, venue and availability are not accounted for.
+
+**Not built from that rule:** covering every arrangement when there are few. A trend's arrangements are the orders of
+its matches (10 matches have 3,628,800), so the fixed start is used at every length.
 
 **It is a different question from the notebook's "Recent form drift"** (`ArchiveBrief.beatNotebook`, `Change.shift`):
 that one sets the last four games beside the ones before; this one reads every match. The drift is unchanged.
 
-**On real results** (`data/nba-team-runs-2026-12-31.json`, regular season only, margin rule: move 10, 10 matches): the
-Hornets' margin rose over 32 matches (21 of 10,000 shuffled orders as steep); the Trail Blazers' line fell 16.7 points
-over 33 and is not reported (621 of 10,000); the Kings' line moved 0.3 points over 31.
+**On real results** (`data/nba-team-runs-2026-12-31.json`, regular season only; move 10 points, 10 matches):
+
+| team, measures checked | cutoff | measure | shuffles as far, of 10,000 | reported |
+|---|---|---|---|---|
+| Hornets, margin alone | 1 in 20 | margin, line +27.2 | 21 | yes |
+| Trail Blazers, margin alone | 1 in 20 | margin, line -16.7 | 621 | no |
+| Trail Blazers, margin alone | 1 in 10 | margin, line -16.7 | 621 | yes |
+| Kings, margin alone | 1 in 20 | margin, line +0.3 | not shuffled, under the move | no |
+| Hornets, points scored alone | 1 in 60 | points scored, line +19.2 | 85 | yes |
+| Hornets, margin, scored and allowed together | 1 in 60 | margin | 65 | yes |
+| | | points scored | 196 | no |
+| | | points allowed, line -8.0 | under the move | no |
+
+Put to all 30 NBA teams' margins one at a time at 1 in 20 (a JavaScript copy, 2026-12-31), 3 cleared it where chance
+alone would clear about 1.5: the bar is for one subject.
 
 **Not built:** no caller outside the suite. No page, route or writer reads a trend, and the team subject is an ESPN id
 with no FIELD id.
+
 
 ## The process finding and the relay's shot rule (`src/ArchiveBrief.fs`, 2026-12-28)
 
