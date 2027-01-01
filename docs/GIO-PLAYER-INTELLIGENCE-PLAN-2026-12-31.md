@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
-**Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Steps 3 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+**Status: HELD from step 4 on. Do not start a step until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan". Step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and not released (2027-01-01 UTC; owner: "Read. Start step 3."): its push, its fill and its database rows wait for the review this plan puts before step 3's release. Steps 4 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -168,6 +168,47 @@ shows up the next day. League and position figures are worked out when a match f
 reads a whole league on one request.
 Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed, and the
 daily check has been seen to fail on purpose.
+**Built 2027-01-01 (UTC), not released.** Owner: "Read. Start step 3." Nothing of it is pushed, deployed or run: no provider
+request, no table in production, no stored file. The reading that the owner's words cover the build and its records, and that
+the release is asked for at this plan's review point, is mine.
+- **In the relay (five local commits, the first a fix to the deploy's import check that the new file needs):** a third hourly pass beside the finishing pass. For up to 10 finished stored matches
+  an hour it keeps the provider's event and player answers byte for byte, then for up to 200 filed matches it writes one row
+  per player with the step 2 measures and nothing else, then works out each touched season's per-player sums and position
+  figures. A runner fills the backlog by hand: a plan by default, then capped runs. `GET /quality/player-rows` serves the
+  table's counts and the pass's last record.
+- **Here:** `scripts/player-rows-daily-check.mjs` and the `player-rows-daily` workflow, 13:20 UTC daily. It reads that route
+  and is red when the pass is stalled or refused, when a stored match has waited more than 24 hours for its full-time copy,
+  its files or its rows with no recorded reason, or when under 95% of a competition's stored matches have rows. Two readings
+  in it are mine. A stored match counts as finished a day after the store last wrote it, marked finished or not: the relay
+  stores a match while it is in play, and a check that counted only marked matches would stay green while a dead key kept
+  new matches from being marked. And a match with a recorded reason is listed, and turns the check red only when the listed
+  ones pass 5% of a competition.
+- **Checked, all offline on made-up matches:** the relay's rules 41 of 41 cases with 90 of 90 on-purpose breaks caught, the
+  runner 16 of 16 with 31 of 31, the runner's workflow 51 of 51, the daily check 73 of 73 with 53 of 53. Every check step
+  of the relay's deploy and guards workflows was then run locally on the final tree: 251 of 252 pass, and the one red needs a
+  secret the sandbox does not hold. That sweep found five defects in my own relay work after the local commits and before
+  any push; they are fixed and listed in the relay's session doc.
+- **Different from the text above, and why:**
+  - The fill is two requests a match, about 3,500 for the 1,757 stored matches, not 2,400. Season, teams, kickoff and
+    status are in no stored file, so each match needs the provider's event answer as well as its player numbers.
+  - Positions need no fill request. The definition reads them from the stored match statistics, and the finishing pass
+    stores those at full time. Counted from the store listing of 2027-01-01 02:52 UTC, over the 1,757 stored matches of the
+    11 competitions: the finishing pass has written 1,309, and every one of them has a positions file. It has not yet
+    written 448, and 311 of those have none. This plan counted 1,185 of 1,808 folders with a positions file on 2026-12-31;
+    that listing has 1,449. 133 positions files are empty.
+  - Rows wait for the finishing pass's full-time mark, so the 95% cannot be read back until that pass has reached those
+    448: at 240 matches a day, just under two days from that listing. The rows half then writes 200 matches an hour.
+  - The raw answers are kept outside the folder a public route reads out, because the raw player answer carries the
+    provider's own rating (decision 1).
+  - The World Cup folder (49 stored matches) is outside.
+- **Yours to rule on:** what the 95% counts. The store does not hold the whole season (MLS is stored from July). My
+  recommendation: the matches in the store for step 3, and matches the store never captured with step 4's fill. The daily
+  check is built on that reading and says so in its first line. Not known today: whether early qualifying rounds can reach
+  it. 87 stored matches are from July, and a match the provider has no full-time marker or player numbers for ends with a
+  recorded reason and counts against its competition.
+- **Not shown:** anything in production. The done condition above is not met and cannot be until the release: no rows are
+  read back, and the daily check has failed on purpose only against made-up answers, not on live data. Records:
+  `outbox/cc-session-2027-01-01-player-plan-step-3.md` here and in field-relay-nba.
 
 **4. Store last season** the same way. About 1 hour to build, a few hours to fill (my estimate: 3,500 matches, four requests
 each). Finality comes from the match status; the old match checked has no full-time mark. Write down which statuses count as
@@ -312,7 +353,7 @@ Deploys and fills run without anyone working. If they run while the next step is
 | The key has no daily limit | read the quota header on one call. Read 2026-12-31: none on 104 of 104 answers, no refusal. No limit was met; that is not proof there is none | 1 |
 | A player keeps one id across seasons | compare last season's ids with this season's. Within this season, the sample had no name and club with two ids. Compared 2026-12-31 for one club in each of 11 competitions: 106 ids in both seasons, 90 with a name in both, 0 with a different name | 1 |
 | The route stays fast | timed 2026-12-31 with step 0 live: the player route 0.37 to 0.91 seconds for each of 11 players, the write-up input with notes 0.71 to 0.96 (0.39 to 0.67 before); one club, one match, one machine. Time it again after step 6 | 6 |
-| The provider's terms allow storing and publicly showing its player numbers | you read them; not read or judged here | before 3 |
+| The provider's terms allow storing and publicly showing its player numbers | you read them; not read or judged here. Owner, 2027-01-01 (UTC): "Read." Recorded as the owner's word; what the terms allow is not stated here | before 3 |
 
 ## Left out on purpose
 
