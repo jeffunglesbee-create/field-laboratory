@@ -1,0 +1,186 @@
+{
+ "schema": "live-checks-by-sport/1",
+ "date": "2026-12-31",
+ "complete": true,
+ "read_at": "2027-01-01T16:07:39.171Z",
+ "relay": "https://field-relay-nba.jeffunglesbee.workers.dev",
+ "route": "/quality/live-checks?date=2026-12-31",
+ "covers": "One row per live-brief check: every game-brief queue job that the queue consumer sent for a game its job said was NOT over (isFinal false), after the chain ran. A finished game, and a job that sent no isFinal, is not checked and has no row. 'clean' means the first draft passed; 'retried-accepted' means it failed once and the retry passed; 'refused' means the retry failed too and the briefs write was skipped. draft_text and candidate_text are kept only on a hit. A verdict is evidence, not a ruling: the texts stay so any row can be re-read, and first_verdict names which reading fired.",
+ "coverage_line": "read 237 of 237 rows for the UTC date 2026-12-31 in 2 page(s); 4 sport label(s); 32 distinct briefs; 233 clean, 4 retried-accepted, 0 refused; 4 hit row(s) kept in full below. Rows are one cycle's checks, not games: the same game is checked again every cycle.",
+ "coverage": {
+  "rows": 237,
+  "briefs": 32,
+  "clean": 233,
+  "retried_accepted": 4,
+  "refused": 0
+ },
+ "empty": false,
+ "per_label": [
+  {
+   "sport": "CFB",
+   "of": 51,
+   "briefs": 5,
+   "clean": 49,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0392,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 3,
+    "no-clear-reading": 46,
+    "calls-a-live-game-final": 2
+   }
+  },
+  {
+   "sport": "NBA",
+   "of": 114,
+   "briefs": 15,
+   "clean": 112,
+   "retried_accepted": 2,
+   "refused": 0,
+   "hits": 2,
+   "hit_rate": 0.0175,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 22,
+    "no-clear-reading": 90,
+    "calls-a-live-game-final": 2
+   }
+  },
+  {
+   "sport": "NFL",
+   "of": 2,
+   "briefs": 1,
+   "clean": 2,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "no-clear-reading": 2
+   }
+  },
+  {
+   "sport": "NHL",
+   "of": 70,
+   "briefs": 11,
+   "clean": 70,
+   "retried_accepted": 0,
+   "refused": 0,
+   "hits": 0,
+   "hit_rate": 0,
+   "refusal_rate": 0,
+   "first_verdicts": {
+    "agrees": 6,
+    "no-clear-reading": 64
+   }
+  }
+ ],
+ "hits": [
+  {
+   "id": 5016,
+   "recorded_at": "2026-12-31 10:01:30",
+   "date": "2026-12-31",
+   "brief_id": "game_live_cfb_401874430",
+   "game_id": "401874430",
+   "sport": "CFB",
+   "job_id": "0979c6f4-0432-40c1-ad6d-ae7c2a80838b",
+   "cycle_id": "5a5b01eb-a5e3-4fcc-829a-ddd84cfc880a",
+   "game_hash": "-5be33b76|f:454c525fb47f29df",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Allegiant Stadium hosts #12 USC and #21 Ole Miss for the Las Vegas Bowl with a 40-60 word count target. USC finished 9-3 this season, including 3-2 on the road and 6-3 in conference play. Ole Miss enters at 8-4 this season, boasting a 6-1 home record and 5-4 in conference.",
+   "candidate_text": "Allegiant Stadium hosts the Las Vegas Bowl between #12 USC and #21 Ole Miss on ESPN. USC enters with a 9-3 record this season, while Ole Miss holds an 8-4 record this season. Jayden Maiava threw 25 touchdowns this season, and Trinidad Chambliss recorded 26 touchdowns this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 5083,
+   "recorded_at": "2026-12-31 19:46:13",
+   "date": "2026-12-31",
+   "brief_id": "game_live_cfb_401874429",
+   "game_id": "401874429",
+   "sport": "CFB",
+   "job_id": "57f788fd-4b7a-4de1-a681-63c71800dc30",
+   "cycle_id": "24718f74-7681-435b-b02b-0fa77a18d17b",
+   "game_hash": "3dc1999c",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Florida holds an 18-8 lead over Nebraska in this ReliaQuest Bowl at Raymond James Stadium. Florida finished 8-4 this season, including 4-1 on the road and 5-4 in conference play. Nebraska finished 7-5 this season, including 5-2 at home and 4-5 in conference play. Scoring by quarter in this game is 7-3, 0-5, 8-0, and 3-0. This brief is 40-60 words.",
+   "candidate_text": "Florida leads Nebraska 18-8 in the ReliaQuest Bowl at Raymond James Stadium with 11:11 remaining in the fourth quarter. Aaron Philo leads Florida with 167 passing yards in this game. Jamal Rule carries the ball 18 times for 95 yards in this game. Florida holds an 8-4 record this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 5109,
+   "recorded_at": "2026-12-31 20:45:55",
+   "date": "2026-12-31",
+   "brief_id": "game_live_nba_401910229",
+   "game_id": "401910229",
+   "sport": "NBA",
+   "job_id": "6eb5febd-b722-44bc-9411-4c76b64be17d",
+   "cycle_id": "f26b0a07-aede-4450-a418-856c00bdb975",
+   "game_hash": "-355e2d89",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Orlando holds a 45-28 lead over Indiana midway through the second quarter at Gainbridge Fieldhouse. Anthony Black and Aaron Nesmith share the high score with 11 points each in this game. Orlando dominated the first quarter 32-19, while Indiana edged the second quarter 13-9. Jalen Suggs recorded 6 assists in this game. Ivica Zubac grabbed 5 rebounds in this game. Orlando holds a 5-9 home record this season. Indiana holds a 7-7 home record and an 8-10 road record this season.",
+   "candidate_text": "Orlando leads 45-28 at Gainbridge Fieldhouse as the Magic maintain a 17-point advantage in this game. Anthony Black and Aaron Nesmith share the lead with 11 points each in this game. The first quarter proved most impactful, as Orlando outscored Indiana 32-19 in that period. Jalen Suggs contributes 6 assists in this game. Ivica Zubac leads Indiana with 5 rebounds in this game. Orlando holds a 17-15 season record, while Indiana holds a 15-18 season record.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  },
+  {
+   "id": 5165,
+   "recorded_at": "2026-12-31 23:16:14",
+   "date": "2026-12-31",
+   "brief_id": "game_live_nba_401910230",
+   "game_id": "401910230",
+   "sport": "NBA",
+   "job_id": "5a77e6f1-a30d-483c-9836-6462259f88bd",
+   "cycle_id": "baf5444f-058a-4610-87cf-91c2d186f66f",
+   "game_hash": "242200c3",
+   "outcome": "retried-accepted",
+   "first_verdict": "calls-a-live-game-final",
+   "draft_text": "Jamal Murray leads tonight’s 109-98 Nuggets victory over the Timberwolves with 32 points and an 11-point margin. The third quarter decided the game, as Denver outscored Minnesota 38-30 in that period. Murray also recorded 6 assists in this game, while Rudy Gobert grabbed 11 rebounds in this game. The Nuggets hold an 11-6 road record and a 6-7 home record this season. Minnesota maintains a 10-8 home record and a 12-4 road record this season.",
+   "candidate_text": "Jamal Murray leads all scorers with 32 points tonight, fueling the Nuggets to a 109-98 lead over the Timberwolves. The third quarter proved most influential in this game, as Denver outscored Minnesota 38-30 during that period. Murray also recorded 6 assists in this game, while Nikola Jokic contributed 6 rebounds in this game. LaMelo Ball paces the Timberwolves with 20 points in this game. Denver holds an 18-13 record this season, while Minnesota holds a 22-12 record this season.",
+   "first_hits": [
+    "calls-a-live-game-final"
+   ],
+   "final_hits": [],
+   "banned": []
+  }
+ ],
+ "pages": 2,
+ "checks": [
+  {
+   "name": "the per-label rows sum to the day's rows and to the relay's total",
+   "ok": true
+  },
+  {
+   "name": "the three outcomes sum to the day's rows, in the coverage and in every label",
+   "ok": true
+  },
+  {
+   "name": "every row was read: the pages hold exactly the total",
+   "ok": true
+  },
+  {
+   "name": "the relay's per-label counts equal the same counts recomputed here from the rows",
+   "ok": true
+  },
+  {
+   "name": "the coverage did not move while the pages were read",
+   "ok": true
+  }
+ ]
+}
