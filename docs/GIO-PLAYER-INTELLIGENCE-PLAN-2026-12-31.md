@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
-**Status: HELD from step 4 on. Do not start a step until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan". Step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet. The finishing pass was raised from 10 to 100 matches a run the same day, so it is expected within hours, not in a day and a half. Steps 4 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+**Status: step 4 is built locally and waits for the owner's yes to push and run; steps 5 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet. The finishing pass was raised from 10 to 100 matches a run the same day, so it is expected within hours, not in a day and a half. Step 4 is built locally (2027-01-01 UTC; not pushed, not run); steps 5 to 9 are not started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -242,6 +242,31 @@ each). Finality comes from the match status; the old match checked has no full-t
 finished before the fill starts. It stops and logs like step 3.
 Done when the same count holds for 2025-26. Both seasons are roughly 220,000 table rows (estimate).
 
+- **Built, 2027-01-01 (UTC); not pushed, not run.** Owner, about the wait before this step: "A2, a misunderstanding of 'do
+  not start plan' the prerequisites were satisfied and this should never have been held."
+  - Which statuses count as finished: one, the provider's `finished`. The fill's first run is a plan run: it reads the
+    eleven season lists, counts every status it sees by competition and asks about no match. Its report is committed
+    before any match is asked for.
+  - Four requests a match (the match, its player statistics, its team statistics, its events), as estimated above. The
+    team sheet is not asked for: decision 5 stores last season's start as unknown whatever a sheet says, and the
+    definition reads a sheet for nothing else. The four answers are stored as they arrive, in their own folder of the
+    store, apart from this season's.
+  - The relay's hourly pass writes the rows, as in step 3; the runner writes no table. The pass takes up to 1,000
+    matches a run (200 in step 3) and no new match after eight minutes, this season's matches first. Measured here:
+    1,000 matches of real size cost 0.8 s of processor time against the Worker's limit of 300 s. By my arithmetic a
+    full pass is about 6,200 of the 100,000 requests a run may make.
+  - The count for 2025-26: in each competition, the matches with rows in the table for that season over the matches the
+    provider's season list calls finished. The daily check carries it (rules 7 to 10 in its header). Its first line
+    says NOT JUDGED for last season until the fill has left its record.
+  - Three choices of mine stand unless the owner overrules them. A past match whose score has goals and whose events
+    name none gets no rows and is listed with that reason. A last-season match that this season's store already holds
+    is left to step 3's passes and named in the plan run's report. The plan run's report is committed by its workflow.
+  - Time, corrected: "about 1 hour to build" was low. My estimate now: about 3 hours to build and check, 46 minutes for
+    the relay's deploy, then a fill of about 2.3 hours (about 3,900 listed matches, four requests each, about 15,700
+    requests) and 4 to 5 hourly passes for the rows. The listed count is from step 1's probe; the finished count is
+    not known until the plan run.
+  - Records: `outbox/cc-session-2027-01-01-player-plan-step-4.md` here and in field-relay-nba.
+
 ### B. Turn it into intelligence
 
 **5. The analyses, on one player first**, in the laboratory. About 7 hours: 5, plus 2 for the chance test below (the
@@ -411,3 +436,7 @@ included), injury forecasts, tracking data, and joining a second provider's play
   "Where it stands" that said the public page shows none of the reader pointed at step 7 and was changed with it.
 - "Start step 1 of the player plan if step 0 is done". Read here as the yes for step 1 alone: its probe's push to the relay,
   its one runner run and the pushes that record the result. That reading is this plan's. Steps 2 to 9 stay held.
+- 2027-01-01 (UTC): "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never
+  have been held." A2 was step 4 in my list of open decisions; I had waited for a start word. Step 4 was built the same
+  day. The reading that later steps also need no separate start word is this plan's; pushes, runner runs and database
+  changes still need the owner's yes.
