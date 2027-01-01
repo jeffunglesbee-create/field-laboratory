@@ -132,6 +132,9 @@ What the 22 matches showed, for steps 3 and 4. None of it is decided here:
 1. **Minutes have two sources that differ.** The definition stores the provider's row. The relay's reader works minutes out
    from the sheet and the events and stops at 90. Where both exist they are the same for 438 of 492 players, 1 apart for 19
    and 2 or more apart for 35 (largest 15). One match's rows run to 94.
+   **Ruled 2027-01-01 (UTC)** (owner: "Provider's row please"; decision 6): the table stores the provider's row. The
+   definition already reads it (`minutes_played`), so nothing is rebuilt. Nothing was ruled about the reader's own working,
+   which the player notes use today; it stays as it is.
 2. **Last season's events miss a red card.** The EPL match (event 237) has one red card in the team totals that neither the
    player rows nor the match events carry. Step 1 expected the events to have it. Under the definition that player is stored
    with no red card. Yellow cards from the events match the team totals in 22 of 22, and goals match the rows in 22 of 22.
@@ -325,6 +328,7 @@ included), injury forecasts, tracking data, and joining a second provider's play
 | 3 | Who is a player compared with? | Same position, same league, 450 minutes or more (five full matches) |
 | 4 | Which sport second? | Hockey: in season, and the laboratory reads the NHL's own feed |
 | 5 | How is last season's "start" stored? (asked after step 1) | "store last season's start as unknown" |
+| 6 | Which minutes does the table store, the provider's row or the reader's working? (asked after step 2, 2027-01-01 UTC) | "Provider's row please" |
 
 ## Owner notes, 2026-12-31
 

@@ -212,3 +212,15 @@ name, and other screens read that decoder. The first three need a ruling on whic
 - Also run, each exit 0: `check:mutate-copy` (254 of 254, before the exports were removed; it judges the `mutate-*` scripts
   and this commit adds none), and after the fix `docs-check`, `claim-check`, `check:secrets`, `check:script-orphans`,
   `cc-cmd-status-check`, the banned-provider guard and `check:clean-source`.
+
+## Ruled after the second commit (2027-01-01 UTC)
+
+Asked of the owner with the step's result: which minutes the table stores, the provider's row or the reader's working. The
+owner: "Provider's row please". Recorded in the plan as decision 6 and under item 1 of step 2's result.
+
+- What it changes here: nothing is rebuilt. `scripts/player-measures.mjs` already reads minutes from the row
+  (`minutes_played`), in both repositories.
+- What it does not cover, by my reading: the reader's own working of minutes, which the relay's player notes use today and
+  which this repository's `PlayerRun.fs` mirrors. Nothing was ruled about it and it is unchanged. The other four things the
+  22 matches showed are still open.
+- This commit changes the plan and this note only. Gate for it: see the commit message.
