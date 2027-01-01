@@ -7,6 +7,12 @@ field-relay-nba `outbox/cc-session-2027-01-01-player-plan-step-4.md`.
 does not serve last season's two records yet, so against the live relay this check says `last season: NOT JUDGED`.
 Every push, runner run and database change waits for the owner's yes.
 
+**Update, 2027-01-01 21:25 UTC: the owner approved the release.** Asked in one question that named the pushes to the
+three main branches, the three runner runs of the fill and the hourly pass writing last season's rows; the owner's
+words: "Yes to all, for all". When this update was committed nothing of step 4 had been pushed or run. The pushes wait
+for the relay's check run on its final tree and for the deploy of a repair on the relay's main (the relay's record has
+both).
+
 ## Why, and an error of mine
 
 Owner, 2027-01-01 (UTC), in reply to my list of open decisions, where A2 was step 4: "A2, a misunderstanding of 'do not
@@ -114,7 +120,7 @@ the 92 new breaks of the daily check are in its own `--mutate`, which `verify.ym
 ## STAGED
 
 1. **Rules 7 to 10 on real data.** Blocked by: the relay's step 4 commits are not pushed, and the fill has not run.
-   Unblocked by: the owner's yes to both. Verify: `node scripts/player-rows-daily-check.mjs --list` against the live
+   Unblocked by: the owner's yes to both (given 2027-01-01 21:25 UTC), then the pushes and the fill themselves. Verify: `node scripts/player-rows-daily-check.mjs --list` against the live
    relay; the first line must end `last season: W of F finished matches have player rows`.
 2. **Seen red on purpose for last season.** Blocked by: the same. The pilot run stores 25 matches and leaves a fill
    record with thousands still to ask, so the same command must exit 1 with a line that starts
@@ -124,5 +130,6 @@ the 92 new breaks of the daily check are in its own `--mutate`, which `verify.ym
 
 ## Next
 
-The owner's yes for the pushes, the three runner runs of the fill, and the rows. Step 3's final read-back is a separate
-record, after the 22:30 UTC pass.
+The owner's yes is given (the update at the top). In order: the pushes; the plan run, read before anything is stored;
+the pilot after the relay's deploy; STAGED 2 recorded before the full fill; the full fill and the hourly passes; STAGED 3.
+Step 3's final read-back is a separate record, after the 22:30 UTC pass.

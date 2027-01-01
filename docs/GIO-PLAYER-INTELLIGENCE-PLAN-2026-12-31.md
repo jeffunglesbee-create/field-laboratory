@@ -1,6 +1,6 @@
 # Player intelligence: plan from the player reader
 
-**Status: step 4 is built locally and waits for the owner's yes to push and run; steps 5 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
+**Status: step 4 is built and its release is approved (owner, 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named the pushes, the three runner runs of the fill and the rows); the pushes, the fill and the rows follow, and step 4 is not done until its count is read back; steps 5 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
 Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet. The finishing pass was raised from 10 to 100 matches a run the same day, so it is expected within hours, not in a day and a half. Step 4 is built locally (2027-01-01 UTC; not pushed, not run); steps 5 to 9 are not started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
@@ -242,7 +242,8 @@ each). Finality comes from the match status; the old match checked has no full-t
 finished before the fill starts. It stops and logs like step 3.
 Done when the same count holds for 2025-26. Both seasons are roughly 220,000 table rows (estimate).
 
-- **Built, 2027-01-01 (UTC); not pushed, not run.** Owner, about the wait before this step: "A2, a misunderstanding of 'do
+- **Built, 2027-01-01 (UTC). Release approved by the owner the same day at 21:25 UTC ("Yes to all, for all"); when this
+  line was written nothing was pushed or run yet.** Owner, about the wait before this step: "A2, a misunderstanding of 'do
   not start plan' the prerequisites were satisfied and this should never have been held."
   - Which statuses count as finished: one, the provider's `finished`. The fill's first run is a plan run: it reads the
     eleven season lists, counts every status it sees by competition and asks about no match. Its report is committed
@@ -440,3 +441,7 @@ included), injury forecasts, tracking data, and joining a second provider's play
   have been held." A2 was step 4 in my list of open decisions; I had waited for a start word. Step 4 was built the same
   day. The reading that later steps also need no separate start word is this plan's; pushes, runner runs and database
   changes still need the owner's yes.
+- 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named step 4's release: the pushes to
+  the three main branches, three runner runs of the fill (a plan run, a pilot, the full fill), the hourly pass writing
+  last season's rows, and the record commits of each result. The question made the release wait for the relay's check
+  run on its final tree.
