@@ -12,6 +12,12 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `e702971` | 2027-01-01 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2027-01-01 [skip ci] |
+| `e702971` | 2027-01-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2027-01-01 [skip ci] |
+| `e702971` | 2027-01-01 | [sport-vocabulary-2027-01-01T19-41-20-090Z.json](sport-vocabulary-2027-01-01T19-41-20-090Z.json) | drift-sentinel: ok on 2027-01-01 [skip ci] |
+| `57d2459` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-3.md](cc-session-2027-01-01-player-plan-step-3.md) | docs: player plan step 3: the 95% ruling, the faster finishing pass, a second runner run of the daily check |
+| `9b32fe5` | 2027-01-01 | [live-checks-by-sport-2026-12-31.json](live-checks-by-sport-2026-12-31.json) | probe: the relay's live-brief checks per sport label for one UTC day, run 53163466913 |
+| `b6a97eb` | 2027-01-01 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2027-01-01T15:22 [skip ci] |
 | `2be4b21` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-3.md](cc-session-2027-01-01-player-plan-step-3.md) | player plan: step 3 released; the done condition is about a day and a half away |
 | `35ce0d7` | 2027-01-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `7523681` | 2027-01-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53146296732 |
