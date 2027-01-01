@@ -66,12 +66,12 @@ the sheet carries and the other 14 values are the same as without it.
 
 ## Not shown here
 
-- No real match has been through the definition yet. Real rows exist only at the provider, the sandbox cannot reach it, and
+- (True at the first commit; answered under "The run on real matches" below.) No real match has been through the definition yet. Real rows exist only at the provider, the sandbox cannot reach it, and
   no relay route serves them. That is the relay's runner run, recorded in the relay's session note for this step.
 - The relay's real shot rules have not been run through it here; the test hands in stand-ins on purpose.
-- `src/PlayerRun.fs` has not yet taken the relay reader's rules for players without an id. That is the next commit here.
+- (True at the first commit; done by the second, under "The reader" below.) `src/PlayerRun.fs` has not yet taken the relay reader's rules for players without an id. That is the next commit here.
 
-## Gate
+## Gate (the first commit)
 
 - 22 of the 23 rows of the gate passed on this commit's tree (22 run, 0 failed, none not applicable): 510 of 530 by weight (96%).
   Run 2027-01-01 00:58:51Z to 01:01:16Z, through the gate's own row table (`scripts/gate-checks.mjs`) by a loop that leaves out
@@ -95,3 +95,120 @@ the sheet carries and the other 14 values are the same as without it.
 - Also run on this tree, each exit 0: `check:mutate-copy` (254 of 254), `docs-check` (3 of 3), `claim-check`, `check:secrets`
   (2 of 2), `check:import-purity` (3 of 3), `check:script-orphans` (3 of 3), `cc-cmd-status-check` (5 of 5), the banned-provider
   guard (0 hits), `check:clean-source` (5 of 5).
+
+## The run on real matches (after the first commit)
+
+The relay's three commits reached its main at 2027-01-01 01:11:27Z and the step's one runner run was dispatched at 01:11:54Z:
+run `53067354328`, reads only, green. Its evidence is in field-relay-nba,
+`outbox/player-measures-real-matches-20270101T011211Z.json` and `.txt`, and the relay's session note for this step carries the
+full reading. What bears on this repository:
+
+- COVERAGE: 22 of 22 matches read, 911 player lines, 89 of 96 budgeted requests. The 22 are step 1's sample (one finished
+  match of this season and one of last in each of 11 competitions), not a season.
+- This repository's copy of the definition and the relay's: the same bytes (the run checked out this repository's main and
+  compared sha256 on the runner) and the same numbers in 22 of 22 matches. The second follows from the first. What the run
+  adds is that the definition reads real provider answers with no failure, and how its values sit beside three other
+  readings. It picks no winner among them.
+- Beside the relay's reader, where the reader answered (450 of 457 players this season, 42 of 454 last): start as the sheet
+  gives it, goals, booked and sent off are the same for all 492. Minutes are the same for 438, 1 apart for 19, 2 to 5 apart
+  for 28 and further for 7 (largest gap 15). The definition takes minutes from the provider's row. The reader works them out
+  from the sheet and the events and stops at 90, and one match's rows run to 94.
+- Beside the provider's row, per player: shots the same for 909 of 911, on target for 911 of 911. xG is within 0.005 for 205,
+  within 0.05 for 52 and further for 32 (largest gap 0.446); the row carries none for 542, and the EFL Cup's 80 are unknown.
+- Position: the position list's letter and the team sheet's are the same for 345 players and different for 56. The list has
+  none for 231 (118 this season against 117 rows with 0 minutes, 113 last season against 113), and last season 372 players
+  cannot be found on the sheet by id.
+- The safeguard made one measure unknown in 3 of 22 matches: assists, all last season. Two of those matches had one goal and
+  one had none (step 1's committed sums), so in the goalless one a certain 0 is stored as unknown. That is the rule as the
+  plan words it.
+- Last season the relay's reader answered 1 match of 11: 9 have no full-time mark and 1 has players without an id. The plan's
+  step 4 already takes finality from the match status.
+
+One premise the run did not test was tried afterwards with no new request: that the match events are complete enough for
+goals and cards where the full-time mark is missing. This run's event counts were set beside the sums and team totals step 1
+committed, match by match:
+
+| | same in | the exception |
+|---|---|---|
+| goals, events (regular and penalty) beside the rows' sum | 22 of 22 | none |
+| yellow cards shown to players, events beside the team totals | 22 of 22 | none (the rows equal them in 21: MLS last season's rows say 0 for every player, item 2 of step 1's dropped list) |
+| red cards, events beside the team totals | 21 of 22 | the EPL match of last season (event 237) |
+
+In that EPL match the team totals have one red card for the away side, and neither the player rows nor the match events carry
+it: the events list 5 yellow cards and no red. Step 1 recorded the red as missing on the rows and expected the events to have
+it. They do not. Which source is right is not known here, and under the definition that player is stored with no red card.
+These are match totals. Player by player, goals and cards were not compared with the rows. (My first tally of this printed
+every match as different because it added up a nested object wrongly; the figures above were read from the printed values.)
+
+## The reader (the second commit)
+
+`src/PlayerRun.fs` now makes the relay reader's four refusals for players without an id, in the relay's order and words:
+
+1. "the match events name them but the team sheet does not"
+2. "the team sheet has an unnamed player, so their absence cannot be confirmed"
+3. "a substitution on their side does not say who came on"
+4. "a substitution on their side does not say who went off"
+
+It also takes the side asked. `lineOfSide` reads one club's sheet, substitutions and absence list, as the relay's reader does
+when production hands it a side. `lineOf` is kept and asks with no side, so its one caller (the suite) is unchanged.
+
+Failed first. Before the port, `scripts/check-player-run-parity.mjs` was run against the built module of the first commit
+(2027-01-01T00:13:58Z, exit 1): 141 of 1,857 lines differed, every one a refusal this repository did not make (71 the fourth,
+36 the second, 31 the third, 3 the first), and the script also failed because the built module had no `lineOfSide`. One case
+was added to the script after that run, which is part of why the counts below are larger; the rest is the two sides.
+
+After the port (last run 2027-01-01T01:43:40Z, exit 0), in the script's words: "compared 5715 lines: 4035 on 28 real matches and 1680
+on 12 altered ones, 1905 player ids, asked 3 way(s) each (no side, home, away)" and "the two readers agree on all 5715
+lines". The 28 real matches are the 24 of this repository's season capture and 4 from the relay's committed fixtures. Each
+refusal as the relay gave it, on real matches / on altered ones: the first 600 / 234, the second 55 / 91, the third 22 / 40,
+the fourth 0 / 142. No real capture reaches the fourth, so agreement on it is shown on altered matches only.
+
+Each rule fails a test when broken on purpose:
+
+- 12 new rows in the suite's player-run group, each declared with its counterexample (`node build/VerifyMain.js`: 736 of 736
+  checks held).
+- 20 new entries in the mutation table on `src/PlayerRun.fs`. With the 9 already there: 29 of 29 caught and the unmutated
+  tree passed, run by id 2027-01-01T01:15:23Z to 2027-01-01T01:21:21Z. `--anchors`: checked 2884 of 2887 mutation anchors, 0 stale.
+- `check-player-run-parity.mjs --mutate`: 9 of 9 changes to a copy of the relay's reader turned the comparison red. The copy
+  is in a temporary directory; the relay's checkout is not touched.
+
+The comparison now runs daily in `drift-sentinel.yml`, with a byte comparison of the definition and its test against the
+relay's copies. That step's four commands were run here as the workflow file writes them, with the relay's path put in:
+exit 0. The workflow itself has not run with the step yet.
+
+## Seven constructed inputs, outside the four rules
+
+Read in the code first, then run through both readers once each, asked with no side. None is in a real capture: the 4,035
+real lines show no difference.
+
+| input | the relay's reader | this repository's reader |
+|---|---|---|
+| a coming-on substitution with no minute | unused, 0 minutes | came on at 0, 90 minutes |
+| the full-time text in lower case | reads the match | refuses: its record does not reach full time |
+| an event type written with a capital letter | reads the substitution | does not (the substitute reads as unused) |
+| a player substituted off at 60, then shown a red card at 80 | left at 80, 80 minutes | left at 60, 60 minutes |
+| ids written as strings | reads them | reads them |
+| a sheet entry with an id and no name | reads the player | refuses: the match events name them but the team sheet does not |
+| a sheet entry with neither id nor name | refuses an absent player (the second refusal) | calls him absent |
+
+Six differ. The fifth does not, and I had read it as a difference. None is changed here. The fourth row is in the relay's
+`src/`, which this step does not touch. The last two come from `src/Lineups.fs` leaving out a sheet entry that has no usable
+name, and other screens read that decoder. The first three need a ruling on which reading is right; in the first, neither is.
+
+## Gate (the second commit)
+
+- 22 of the 23 rows of the gate passed on this commit's tree (22 run, 0 failed, none not applicable): 510 of 530 by weight
+  (96%). Run 2027-01-01 01:44:02Z to 01:46:15Z by the same loop as the first commit's: it leaves out row 16 and wrote nothing
+  to the gate log.
+- Not run here: row 16, the full mutation table, for the reason given under the first commit's gate. What ran of it: the 29
+  entries on `src/PlayerRun.fs` by id (29 of 29 caught, above), its anchors (`--anchors`: checked 2884 of 2887, 0 stale), its
+  self-test (226 of 226) and its must-fail case (`--only known-survivor` exits 1, which is the pass). `--stranded` finds no
+  marker after them. `verify-full.yml` runs the table on a runner.
+- One check failed before this commit. `check:import-purity` gave 2 of 3: the new script carried three `export`s that nothing
+  imports, that guard imports every exporting script to see that importing runs nothing, and the import ran the comparison.
+  Fix: the three exports are gone (the script is run, never imported). 3 of 3 after, and the comparison and its `--mutate`
+  were run again and give the figures above. The gate rows above were run after the fix; a first pass before it
+  (01:34:30Z to 01:36:34Z) gave the same 22 of 23.
+- Also run, each exit 0: `check:mutate-copy` (254 of 254, before the exports were removed; it judges the `mutate-*` scripts
+  and this commit adds none), and after the fix `docs-check`, `claim-check`, `check:secrets`, `check:script-orphans`,
+  `cc-cmd-status-check`, the banned-provider guard and `check:clean-source`.

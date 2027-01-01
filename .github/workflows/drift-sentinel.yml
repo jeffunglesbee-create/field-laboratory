@@ -298,6 +298,18 @@ jobs:
         if: always()
         run: node scripts/check-figure-window-drift.mjs --relay-src .relay-src
 
+      # THE PLAYER READER AND THE PLAYER-MEASURE DEFINITION, AGAINST THE RELAY'S (player plan step 2, 2026-12-31; docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md). src/PlayerRun.fs carries the relay
+      # reader's four refusals about a player the provider does not identify, and the relay carries scripts/player-measures.mjs and its test byte for byte. A path filter on this repository cannot see
+      # the relay's reader or its copies move, so this daily step does: it runs both readers on the same matches (build/ was compiled above), requires the comparison to go red for each change to a
+      # copy of the relay's reader, and compares the carried files' bytes. It reads the same checkout as the steps above, fetches nothing and spends nothing.
+      - name: The lab's player reader and player-measure definition are level with the relay's
+        if: always()
+        run: |
+          node scripts/check-player-run-parity.mjs --relay-src .relay-src
+          node scripts/check-player-run-parity.mjs --relay-src .relay-src --mutate
+          cmp scripts/player-measures.mjs .relay-src/scripts/player-measures.mjs
+          cmp scripts/check-player-measures.mjs .relay-src/scripts/check-player-measures.mjs
+
       - name: Append to the drift log
         if: always()
         run: |

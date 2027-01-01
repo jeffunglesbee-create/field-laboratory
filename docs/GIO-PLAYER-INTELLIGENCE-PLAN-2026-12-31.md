@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is started (2026-12-31; owner: "Start step 2, store last season's start as unknown"): the definition of each measure is built, and the step's done condition is not met yet. Steps 3 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Steps 3 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -114,6 +114,46 @@ the relay's `shot-figures.js`, already the one place for it. Unrecorded is "unkn
 Safeguard: a measure that is 0 for every player in one match is stored as unknown for that match (goals and cards excepted,
 the match events confirm those).
 Done when laboratory and relay give the same numbers on real matches, and each rule fails a test when broken on purpose.
+**Done 2027-01-01 (UTC).** One definition file, `scripts/player-measures.mjs`, built here and carried by the relay byte for
+byte. The relay's guards run its test, and a daily check here compares the bytes. Nothing the relay serves calls it yet:
+step 3 is its first caller.
+- **Same numbers on real matches, the definition.** One runner run (field-relay-nba `53067354328`, 01:12 UTC, reads only,
+  89 requests) over step 1's 22 matches, 911 player lines: this repository's copy and the relay's gave the same numbers in
+  22 of 22. That follows from the bytes being the same. The run's use is what it shows beside other readings, below.
+- **Same numbers on real matches, the reader.** `src/PlayerRun.fs` now makes the relay reader's four refusals for players
+  without an id and reads one side as the relay does. The two readers agree on 5,715 of 5,715 lines: 4,035 on 28 real
+  matches and 1,680 on 12 altered ones. Before the change 141 of 1,857 differed. The fourth refusal (a substitution that
+  does not say who went off) is in no real capture and is compared on altered matches only.
+- **Each rule fails when broken on purpose.** The definition: 36 test rows, 87 of 87 breaks caught. The relay's real-match
+  harness: 59 rows, 90 of 90. The reader: 12 new suite rows, 29 of 29 mutation-table entries on the file caught, and 9 of 9
+  changes to a copy of the relay's reader turn the comparison red.
+
+What the 22 matches showed, for steps 3 and 4. None of it is decided here:
+1. **Minutes have two sources that differ.** The definition stores the provider's row. The relay's reader works minutes out
+   from the sheet and the events and stops at 90. Where both exist they are the same for 438 of 492 players, 1 apart for 19
+   and 2 or more apart for 35 (largest 15). One match's rows run to 94.
+2. **Last season's events miss a red card.** The EPL match (event 237) has one red card in the team totals that neither the
+   player rows nor the match events carry. Step 1 expected the events to have it. Under the definition that player is stored
+   with no red card. Yellow cards from the events match the team totals in 22 of 22, and goals match the rows in 22 of 22.
+3. **Position from the list differs from the team sheet's for 56 of 401 players**, and the list has none for 231 of 911
+   (within 1 of the number of rows with 0 minutes, in each season).
+4. **The safeguard turned assists unknown in 3 of 11 last-season matches.** One of the three was goalless, so a certain 0 is
+   stored as unknown there. That is the rule as written above.
+5. **The relay's reader reads 1 of 11 last-season matches** (9 have no full-time mark, 1 has players without an id). Step 4
+   already takes finality from the match status.
+
+Shots per player equal the row for 909 of 911 and on target for 911 of 911. xG is more than 0.05 from the row's for 32 of
+the 289 players who have both (largest 0.446).
+
+Found and not changed: on seven constructed inputs that no real capture contains, the two readers differ on six. One is a
+player substituted off and later shown a red card: the relay's reader counts his minutes up to the card. All seven are in
+the record.
+
+Not shown: anything beyond 22 sampled matches and 28 captured ones; goals and cards player by player against the rows (match
+totals only); the laboratory's full mutation table on this change (the 29 entries on the file ran; `verify-full.yml` runs the
+table); the provider's terms, which are yours to read before step 3. Records: field-laboratory
+`outbox/cc-session-2026-12-31-player-plan-step-2.md`; field-relay-nba `outbox/cc-session-2026-12-31-player-plan-step-2.md`,
+evidence `outbox/player-measures-real-matches-20270101T011211Z.json` and `.txt`.
 
 **3. Store this season.** About 5 hours to build.
 The finishing pass also keeps each player's numbers, with a new table holding one row per player per match. The fill is

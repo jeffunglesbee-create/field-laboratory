@@ -7037,6 +7037,38 @@ let private playerRun () : Verify.Sealed list =
     let inputOf (lines: Result<PlayerRun.MatchLine, string> list) : PlayerRun.RunInput =
         { Player = gomes; Team = villa; Lines = lines }
 
+    /// One day's line for any player, on the side asked, after `change` has had its say about that day's two bodies.
+    let lineFor (side: PlayerRun.ClubSide option) (day: string) (who: int) (change: string * string -> string * string) =
+        let _, event, readAt, lineups, incidents = matches |> List.find (fun (d, _, _, _, _) -> d = day)
+        let lineups, incidents = change (lineups, incidents)
+
+        let told: Intelligence.SourceRef =
+            { Provider = "bsd"
+              From = sprintf "/bsd/events/%d" event
+              Field = "lineups, incidents"
+              FetchedAt = readAt }
+
+        PlayerRun.lineOfSide side day who lineups incidents told
+
+    let asItIs (bodies: string * string) = bodies
+
+    /// A row that alters a capture is about nothing unless the text it alters is there exactly once, so this throws when it is not.
+    let swapOnce (body: string) (find: string) (put: string) =
+        if (body.Length - body.Replace(find, "").Length) <> find.Length then
+            failwithf "the text a player-run row alters is not in the capture exactly once: %s" find
+
+        body.Replace(find, put)
+
+    let onSheet (find: string) (put: string) (lineups: string, incidents: string) = swapOnce lineups find put, incidents
+    let inEvents (find: string) (put: string) (lineups: string, incidents: string) = lineups, swapOnce incidents find put
+    let offTheSheet = onSheet "{\"id\":528,\"name\"" "{\"id\":null,\"name\""
+
+    /// The going-off id taken out of the substitution that brought `on` for `off`.
+    let noGoingOff (inId: int) (outId: int) =
+        inEvents (sprintf "\"player_in_id\":%d,\"player_out_id\":%d}" inId outId) (sprintf "\"player_in_id\":%d,\"player_out_id\":null}" inId)
+
+    let partOf (line: Result<PlayerRun.MatchLine, string>) = line |> Result.map (fun l -> l.Part)
+
     let lines = asRead |> List.choose (function Ok l -> Some l | Error _ -> None)
 
     let on (day: string) (ls: PlayerRun.MatchLine list) = ls |> List.find (fun l -> l.Day = day)
@@ -7154,7 +7186,80 @@ let private playerRun () : Verify.Sealed list =
       Verify.check "three either side cannot say that nothing moved"
           (fun (o: Intelligence.Outcome) -> o = Intelligence.Insufficient(3, 5))
           (moved 8 90.0 88.0)
-          (moved 10 90.0 88.0) ]
+          (moved 10 90.0 88.0)
+
+      // The relay reader's four refusals about a player the provider does not identify, and the side a caller may give (player plan step 2, 2026-12-31). Every
+      // capture is real. Where a row says "altered", one id or one side was taken out of a real capture, because this club's season has no such match; the text
+      // altered must be there exactly once or the row throws. scripts/check-player-run-parity.mjs puts the same altered captures through the relay's reader.
+      Verify.check "a player the match events name, on a sheet that does not carry their id, is refused and not called absent (altered: their id taken off the sheet)"
+          (fun (came: Result<PlayerRun.MatchLine, string>, carded: Result<PlayerRun.MatchLine, string>) ->
+              came = Error "the match events name them but the team sheet does not"
+              && carded = Error "the match events name them but the team sheet does not")
+          (lineFor None "2026-12-13" 528 offTheSheet, lineFor None "2026-09-08" 528 offTheSheet)
+          (lineFor None "2026-12-13" 528 asItIs, lineFor None "2026-09-08" 528 asItIs)
+
+      Verify.check "a player a goal alone names is refused too (altered: the scorer's id taken off the sheet)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> l = Error "the match events name them but the team sheet does not")
+          (lineFor None "2026-09-08" 3545 (onSheet "{\"id\":3545,\"name\"" "{\"id\":null,\"name\""))
+          (lineFor None "2026-09-08" 3545 asItIs)
+
+      Verify.check "a sheet with a player it does not identify cannot confirm that someone was absent (altered: an unused substitute's id taken off the sheet)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> l = Error "the team sheet has an unnamed player, so their absence cannot be confirmed")
+          (lineFor None "2026-11-21" 528 offTheSheet)
+          (lineFor None "2026-11-21" 528 asItIs)
+
+      Verify.check "a player is not counted for the club they played against"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> l = Error "the match events name them but the team sheet does not")
+          (lineFor (Some PlayerRun.ClubSide.Home) "2026-12-13" 528 asItIs)
+          (lineFor (Some PlayerRun.ClubSide.Away) "2026-12-13" 528 asItIs)
+
+      Verify.check "an unidentified player on the other club's sheet does not stop the reading when the side is known (altered: the same id taken off the home sheet)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> partOf l = Ok(PlayerRun.Absent None))
+          (lineFor (Some PlayerRun.ClubSide.Away) "2026-11-21" 528 offTheSheet)
+          (lineFor None "2026-11-21" 528 offTheSheet)
+
+      Verify.check "the reason for an absence is read from the list of the side asked"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> partOf l = Ok(PlayerRun.Absent None))
+          (lineFor (Some PlayerRun.ClubSide.Away) "2026-08-31" 528 asItIs)
+          (lineFor (Some PlayerRun.ClubSide.Home) "2026-08-31" 528 asItIs)
+
+      Verify.check "a substitute is not called unused when a substitution on their side does not say who came on, and the other side's substitutes still are"
+          (fun (theirs: Result<PlayerRun.MatchLine, string>, others: Result<PlayerRun.MatchLine, string>) ->
+              theirs = Error "a substitution on their side does not say who came on" && partOf others = Ok PlayerRun.Unused)
+          (lineFor None "2026-09-12" 396 asItIs, lineFor None "2026-09-12" 553 asItIs)
+          (lineFor None "2026-09-12" 553 asItIs, lineFor None "2026-09-12" 553 asItIs)
+
+      Verify.check "a substitution that does not say whose it is counts for both sides, and its match still reads (altered: the side made a word)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> l = Error "a substitution on their side does not say who came on")
+          (lineFor
+              None
+              "2026-09-12"
+              553
+              (inEvents "\"minute\":83,\"is_home\":true,\"player_in\":\"\"" "\"minute\":83,\"is_home\":\"home\",\"player_in\":\"\""))
+          (lineFor None "2026-09-12" 553 asItIs)
+
+      Verify.check "a starter is not given ninety minutes when a substitution on their side does not say who went off (altered: one going-off id removed)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> l = Error "a substitution on their side does not say who went off")
+          (lineFor None "2026-09-08" 528 (noGoingOff 1630 507))
+          (lineFor None "2026-09-08" 528 asItIs)
+
+      Verify.check "a going-off the other side does not name changes nothing (altered: the home side's, on a day they started away)"
+          (fun (l: Result<PlayerRun.MatchLine, string>) -> partOf l = Ok PlayerRun.Started)
+          (lineFor None "2026-09-08" 528 (noGoingOff 3547 2646))
+          (lineFor None "2026-09-08" 528 (noGoingOff 1630 507))
+
+      Verify.check "a player whose own substitution or dismissal is recorded is still read (altered: another going-off on their side removed)"
+          (fun (subbed: Result<PlayerRun.MatchLine, string>, dismissed: Result<PlayerRun.MatchLine, string>) ->
+              (subbed |> Result.map (fun l -> l.Left)) = Ok(Some 60)
+              && (dismissed |> Result.map (fun l -> l.Left, l.SentOff)) = Ok(Some 55, true))
+          (lineFor None "2026-12-05" 528 (noGoingOff 1630 510), lineFor None "2026-12-21" 528 (noGoingOff 1635 2471))
+          (lineFor None "2026-09-08" 528 (noGoingOff 1630 507), lineFor None "2026-12-21" 528 asItIs)
+
+      Verify.check "who went off is asked for a substitute who came on, and not for one who stayed on the bench (altered: another going-off on their side removed)"
+          (fun (cameOn: Result<PlayerRun.MatchLine, string>, stayed: Result<PlayerRun.MatchLine, string>) ->
+              cameOn = Error "a substitution on their side does not say who went off" && partOf stayed = Ok PlayerRun.Unused)
+          (lineFor None "2026-12-13" 528 (noGoingOff 505 4289), lineFor None "2026-11-21" 528 (noGoingOff 4539 2471))
+          (lineFor None "2026-12-13" 528 asItIs, lineFor None "2026-11-21" 528 asItIs) ]
 
 // --- the direction across a team's matches (src/Trend.fs) ---------------------
 

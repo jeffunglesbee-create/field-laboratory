@@ -33,7 +33,9 @@ type private Event =
       GoalType: string
       Player: int option
       On: int option
-      Off: int option }
+      Off: int option
+      /// Whose event it is, when it says: the provider's `is_home`. A substitution that does not say counts for both sides.
+      HomeSide: bool option }
 
 let private eventDecoder: Decoder<Event> =
     Decode.object (fun get ->
@@ -47,10 +49,31 @@ let private eventDecoder: Decoder<Event> =
           GoalType = (text "goal_type").ToLowerInvariant()
           Player = get.Optional.Field "player_id" Decode.int
           On = get.Optional.Field "player_in_id" Decode.int
-          Off = get.Optional.Field "player_out_id" Decode.int })
+          Off = get.Optional.Field "player_out_id" Decode.int
+          // Never a reason to refuse the match: a value that is not true or false reads as no side said.
+          HomeSide =
+            get.Optional.Field "is_home" (Decode.oneOf [ Decode.map Some Decode.bool; Decode.succeed None ])
+            |> Option.flatten })
 
-/// The player's part in one match. `Error` says why the match cannot be counted.
-let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (told: SourceRef) : Result<MatchLine, string> =
+/// The club's side in a match, when the caller knows it. The relay's reader (`parsePlayerMatchLine`) is given the side its archive row records, so that a player is
+/// never counted for the club they played against; with no side, both sheets are searched.
+[<RequireQualifiedAccess>]
+type ClubSide =
+    | Home
+    | Away
+
+/// The player's part in one match, on the sheet of the side asked (both sheets when none is). `Error` says why the match cannot be counted.
+///
+/// The four refusals about a player the provider does not identify are the relay reader's, in its words and its order (player plan step 2, 2026-12-31): what cannot be
+/// known is not said. `scripts/check-player-run-parity.mjs` runs both readers over the same real matches and fails on any difference.
+let lineOfSide
+    (side: ClubSide option)
+    (day: string)
+    (playerId: int)
+    (lineups: string)
+    (incidents: string)
+    (told: SourceRef)
+    : Result<MatchLine, string> =
     let reply = Lineups.fromString lineups
 
     match reply.Answer, Decode.fromString (Decode.field "incidents" (Decode.list eventDecoder)) incidents with
@@ -60,8 +83,24 @@ let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (
             Error "its record does not reach full time"
         else
             let mine (p: Lineups.Player) = p.Id = Some playerId
-            let named = [ home; away ] |> List.collect (fun s -> s.Players)
-            let bench = [ home; away ] |> List.collect (fun s -> s.Substitutes)
+
+            // The sheets asked about, each with whether it is the home one.
+            let asked =
+                match side with
+                | Some ClubSide.Home -> [ true, home ]
+                | Some ClubSide.Away -> [ false, away ]
+                | None -> [ true, home; false, away ]
+
+            let named = asked |> List.collect (fun (_, s) -> s.Players)
+            let bench = asked |> List.collect (fun (_, s) -> s.Substitutes)
+
+            // Which side carries them: a starter on any sheet asked comes before a substitute on any.
+            let sideOf (listed: Lineups.SideSheet -> Lineups.Player list) =
+                asked |> List.tryFind (fun (_, s) -> List.exists mine (listed s)) |> Option.map fst
+
+            let starterSide = sideOf (fun s -> s.Players)
+            let benchSide = if Option.isSome starterSide then None else sideOf (fun s -> s.Substitutes)
+            let mySide = Option.orElse benchSide starterSide
 
             let cameOn =
                 events |> List.tryFind (fun e -> e.Type = "substitution" && e.On = Some playerId) |> Option.map (fun e -> e.Minute)
@@ -72,6 +111,40 @@ let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (
             let substituted =
                 events |> List.tryFind (fun e -> e.Type = "substitution" && e.Off = Some playerId) |> Option.map (fun e -> e.Minute)
 
+            let namedByEvents =
+                events
+                |> List.exists (fun e ->
+                    (e.Type = "card" || e.Type = "goal" || e.Type = "substitution")
+                    && (e.Player = Some playerId || e.On = Some playerId || e.Off = Some playerId))
+
+            let unnamedOnSheet = named @ bench |> List.exists (fun p -> Option.isNone p.Id)
+
+            // A substitution on their side that does not say who. One that names no side counts for both.
+            let blind (who: Event -> int option) =
+                events
+                |> List.exists (fun e ->
+                    e.Type = "substitution"
+                    && Option.isNone (who e)
+                    && (e.HomeSide |> Option.forall (fun isHome -> isHome = (mySide = Some true))))
+
+            // What cannot be known is not said: the relay reader's four refusals, in its order.
+            let refusal =
+                if Option.isNone mySide && namedByEvents then
+                    Some "the match events name them but the team sheet does not"
+                elif Option.isNone mySide && unnamedOnSheet then
+                    Some "the team sheet has an unnamed player, so their absence cannot be confirmed"
+                elif Option.isSome benchSide && Option.isNone cameOn && blind (fun e -> e.On) then
+                    Some "a substitution on their side does not say who came on"
+                elif
+                    (Option.isSome starterSide || (Option.isSome benchSide && Option.isSome cameOn))
+                    && Option.isNone substituted
+                    && Option.isNone dismissal
+                    && blind (fun e -> e.Off)
+                then
+                    Some "a substitution on their side does not say who went off"
+                else
+                    None
+
             let part =
                 if List.exists mine named then
                     Started
@@ -80,12 +153,15 @@ let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (
                     | Some at -> CameOn at
                     | None -> Unused
                 else
-                    reply.UnavailableHome @ reply.UnavailableAway
+                    (match side with
+                     | Some ClubSide.Home -> reply.UnavailableHome
+                     | Some ClubSide.Away -> reply.UnavailableAway
+                     | None -> reply.UnavailableHome @ reply.UnavailableAway)
                     |> List.tryFind (fun u -> u.Id = Some playerId)
                     |> Option.bind (fun u -> u.Reason)
                     |> Absent
 
-            Ok
+            let line =
                 { Day = day
                   Part = part
                   Left = Option.orElse (dismissal |> Option.map (fun e -> e.Minute)) substituted
@@ -96,7 +172,15 @@ let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (
                     |> List.filter (fun e -> e.Type = "goal" && e.Player = Some playerId && e.GoalType <> "owngoal")
                     |> List.length
                   Told = told }
+
+            match refusal with
+            | Some why -> Error why
+            | None -> Ok line
     | _ -> Error "its lineups are not confirmed"
+
+/// The player's part in one match when the caller gives no side: both sheets are searched.
+let lineOf (day: string) (playerId: int) (lineups: string) (incidents: string) (told: SourceRef) : Result<MatchLine, string> =
+    lineOfSide None day playerId lineups incidents told
 
 let appeared (line: MatchLine) =
     match line.Part with
