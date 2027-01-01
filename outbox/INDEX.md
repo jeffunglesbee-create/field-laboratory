@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `356b19a` | 2027-01-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53067266631 |
+| `b41118b` | 2027-01-01 | [cc-session-2026-12-31-player-plan-step-2.md](cc-session-2026-12-31-player-plan-step-2.md) | Player plan step 2: one definition for each player measure, with its test and its breaks |
+| `3c40173` | 2026-12-31 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2026-12-31T23:53 [skip ci] |
 | `74b6fb4` | 2026-12-31 | [cc-session-2026-12-31-three-number-reading.md](cc-session-2026-12-31-three-number-reading.md) | docs: the brief's three-number limit and a quoted line, the reading recorded |
 | `09960dd` | 2026-12-31 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2026-12-31 [skip ci] |
 | `09960dd` | 2026-12-31 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2026-12-31 [skip ci] |
