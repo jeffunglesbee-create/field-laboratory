@@ -80,35 +80,46 @@ the other 27 were read by the copy only.
   `mutation-check --stranded` found no marker. It also rewrote `outbox/metrics-tab-latest.png`, which I restored from
   the index.
 
-## Built, pushed and taken back the same day: the cutoff setting and the many-measures rule
+## Second commit, same day: the chance test takes its cutoff and checks measures together
 
-While the first commit's `verify` was running the owner sent the rule (shuffle whole matches, the cutoff as a
-parameter, a measure passing only if at most 1 shuffle in N moves any measure that far, fixed seed). I built it and
-pushed it as `e648fea8`. The owner then wrote: "No change to Trend.fs now. The cutoff setting and the many-measures
-rule wait for the player plan's step 5." That arrived after the push. This commit reverts `e648fea8`: `src/Trend.fs`,
-`src/Suite.fs`, `scripts/mutation-check.mjs` and the contracts document are byte for byte what the first commit
-(`96e584a9`) left, checked with `git diff 96e584a9 -- . ':!outbox'`, which prints nothing.
+Owner, while the first commit's `verify` was running: "Shuffle whole matches. Take the cutoff as a parameter (the
+player plan passes 1 in 60)", "With more than one measure, a measure passes only if at most 1 shuffle in N moves any
+measure that far", "Fixed seed. Step 5 of the player plan on main has the rule." Read from `main` at `d21db6c4`.
 
-What `e648fea8` held, for step 5 to read in the history and not to rebuild from memory:
+### Changed
 
-- `Trend.Rule.OneIn` and `Trend.directions` (several `TrendInput`s of the same matches, one order per shuffle for every
-  measure, each lean in units of the measure's own spread, a measure's count being the shuffles in which any measure
-  moves as far). `Intelligence.fs` was not changed by it.
-- Measured on the Hornets' 32 regular-season games at 1 in 60, margin, points scored and points allowed together:
-  margin 65 of 10,000 (reported), points scored 196 (not reported; alone, 85), points allowed under the move. A
-  JavaScript copy written first gave the same three counts.
-- Seven suite rows and five more mutations; 729 of 729 and 14 of 14 caught at that commit.
-- Not built in it: covering every arrangement when there are few.
+- `Trend.Rule` gains `OneIn`, the cutoff. A measure passes when (hits + 1) x `OneIn` is at most 10,001. At 20 that is
+  the first commit's test, and the Hornets (21) and Trail Blazers (621) counts are unchanged.
+- `Trend.directions`: several `TrendInput`s of the same matches. One order per shuffle deals out every measure, so a
+  match's measures stay together. Each lean is in units of the measure's own spread, and a measure's count is the
+  shuffles in which any measure moves at least as far as that one really did. `Trend.direction` is the list of one.
+- `Trend.limits` is now a function of the cutoff and of how many measures were checked together.
+- The seed is fixed, as before.
+- `src/Suite.fs`: seven more rows (17 in the group). `scripts/mutation-check.mjs`: 14 entries (five new, five of the
+  first nine re-anchored).
 
-Its `verify` run (52895309044) had not finished when this revert was pushed. The first commit's run (52893502638) was
-cancelled by the second push. So no runner result exists for either commit; the run on this commit is the one to read.
+`src/Intelligence.fs` is unchanged: `directions` takes a list of the existing `TrendInput`.
 
-### Checked here, after the revert
+### On real results
 
-- `npm run build`, then `VerifyMain`: 722 of 722.
-- `mutation-check --anchors`: 0 stale. The nine trend mutations of the first commit, run again: 9 of 9 caught.
-- The tree outside `outbox/` equals `96e584a9`, on which 22 of 23 gate rows passed here. The gate rows were not run
-  again on this commit. Not run: the full mutation table.
+Hornets, margin, points scored and points allowed together at 1 in 60: margin is reported (65 of 10,000 shuffles move
+one of the three as far); points scored is not (196), though alone it clears 1 in 60 (85); points allowed moves 8.0
+points, under the rule's move. The JavaScript copy, extended first, gave the same 65, 196 and 85.
+
+### Not built, and guesses I got wrong
+
+- "Or cover every arrangement when there are few" (step 5) is not built: a trend's arrangements are match orders, and
+  10 matches have 3,628,800.
+- Nothing mutates "one order for every measure" directly. The rows that pin 65 and 196 would move if measures were
+  shuffled apart; no entry proves it.
+- Two expected strings in the new rows were written from a guess (the line ends for points scored, and how an
+  `Unavailable` prints). Both rows failed on the first run and now hold the measured text.
+
+### Checked here, second commit
+
+- `VerifyMain`: 729 of 729.
+- The 14 trend mutations, run alone with `--ids`: 14 of 14 caught. `mutation-check --anchors`: checked 2865 of 2868,
+  0 stale.
 
 ## Correction, same day: the preseason count in `data/PROVENANCE.md`
 

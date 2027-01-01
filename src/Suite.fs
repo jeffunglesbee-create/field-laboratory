@@ -7296,8 +7296,9 @@ let private trend () : Verify.Sealed list =
           Field = "home_score, away_score"
           FetchedAt = readAt }
 
-    /// A team and its margin in every regular-season game the archive holds, oldest first.
-    let runOf (name: string) : Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list =
+    /// A team and one figure from every regular-season game the archive holds, oldest first. `figure` is handed the
+    /// team's own score and the opponent's.
+    let figuresOf (said: string) (figure: int -> int -> int) (name: string) : Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list =
         let _, teamId, games = teams |> List.find (fun (n, _, _) -> n = name)
 
         let subject =
@@ -7308,26 +7309,46 @@ let private trend () : Verify.Sealed list =
         |> List.filter (fun (_, _, _, _, _, season, _) -> season = "regular-season")
         |> List.sortBy (fun (_, _, _, _, _, _, start) -> start)
         |> List.map (fun (id, home, event, hs, aws, _, _) ->
-            let margin = if home = name then hs - aws else aws - hs
+            let value = if home = name then figure hs aws else figure aws hs
 
             Option.get (Intelligence.subject Intelligence.Match id Intelligence.ByProviderId { Provider = "espn"; Id = event } []),
-            Intelligence.Reported(sprintf "%s finished %+d" name margin, float margin, seen))
+            Intelligence.Reported(sprintf "%s %s %d" name said value, float value, seen))
 
-    let marginRule: Trend.Rule =
+    let runOf = figuresOf "finished" (fun own other -> own - other)
+    let scoredBy = figuresOf "scored" (fun own _ -> own)
+    let allowedBy = figuresOf "allowed" (fun _ other -> other)
+
+    /// The margin rule at a cutoff of 1 shuffled order in `oneIn`.
+    let ruleAt (oneIn: int) : Trend.Rule =
         { Method = { Name = "direction across all matches"; Version = 1; Needs = 10 }
           Move = 10.0
+          OneIn = oneIn
           Say = fun v -> sprintf "%+.1f" v
           Size = fun v -> sprintf "%.1f points" v }
 
-    let inputOf (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) : Intelligence.TrendInput =
+    let marginRule = ruleAt 20
+
+    let measured (measure: string) (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) : Intelligence.TrendInput =
         { Scope =
             { About = team, []
-              Measure = "scoring margin"
+              Measure = measure
               Window = Intelligence.Named Journalism.ThisSeason }
           PerMatch = perMatch }
 
+    let inputOf = measured "scoring margin"
+
     let read (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) =
         Trend.direction marginRule (inputOf (team, perMatch))
+
+    /// Several measures of one team's matches, checked together at 1 in 60 (the player plan's cutoff).
+    let together (inputs: Intelligence.TrendInput list) = Trend.directions (inputs |> List.map (fun i -> ruleAt 60, i))
+
+    let said (o: Intelligence.Outcome) =
+        match o with
+        | Intelligence.Found f -> Intelligence.paragraph f
+        | Intelligence.NothingNotable why -> "nothing: " + why
+        | Intelligence.Unavailable what -> "unavailable: " + what
+        | other -> sprintf "%A" other
 
     let hornets = runOf "Hornets"
     let blazers = runOf "Trail Blazers"
@@ -7410,7 +7431,7 @@ let private trend () : Verify.Sealed list =
               | Intelligence.Found f ->
                   Intelligence.standingOf f = Intelligence.Counted
                   && Intelligence.sampleOf f = 32
-                  && (Intelligence.evidenceOf f).Limits = Trend.limits
+                  && (Intelligence.evidenceOf f).Limits = Trend.limits 20 1
                   && Intelligence.asOf f = readAt
                   && (Intelligence.sourcesOf (fst (Intelligence.evidenceOf f).Facts)).Length = 32
               | _ -> false)
@@ -7439,7 +7460,68 @@ let private trend () : Verify.Sealed list =
           (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
               read run = Intelligence.Unavailable "a match's value is not a number")
           (withValue 3 nan hornets)
-          hornets ]
+          hornets
+
+      Verify.check "the cutoff is the rule's: the same fall is reported at 1 shuffled order in 10 and not at 1 in 20"
+          (fun (oneIn: int) ->
+              (claimOf (Trend.direction (ruleAt oneIn) (inputOf blazers)))
+              |> (=) "Scoring margin for Trail Blazers fell over 33 matches, by about 0.5 points a match")
+          10
+          20
+
+      Verify.check "three measures of the same 32 matches are checked together, each against the farthest any of them moves"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let expected =
+                  [ "Scoring margin for Hornets rose over 32 matches, by about 0.9 points a match. A straight line through all 32 runs from -16.1 at the first to +11.2 at the last. Of 10,000 shuffled orders of the same 32 matches, 65 moved one of the 3 measures as far."
+                    "nothing: points scored: the line moves 19.2 points over 32 matches, and 196 of 10,000 shuffled orders move one of the 3 measures as far"
+                    "nothing: points allowed: a straight line through 32 matches moves 8.0 points from first to last" ]
+
+              List.map said (together inputs) = expected)
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets"); measured "points allowed" (allowedBy "Hornets") ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "a measure that clears 1 in 60 on its own does not clear it beside two others"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let scored = together inputs |> List.item (List.length inputs - 1)
+
+              said scored = "Points scored for Hornets rose over 32 matches, by about 0.6 points a match. A straight line through all 32 runs from +96.1 at the first to +115.3 at the last. Of 10,000 shuffled orders of the same 32 results, 85 were as steep.")
+          [ measured "points scored" (scoredBy "Hornets") ]
+          [ inputOf hornets; measured "points allowed" (allowedBy "Hornets"); measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "a finding from several measures says how many were checked and at what cutoff"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              match together inputs with
+              | Intelligence.Found f :: _ -> (Intelligence.evidenceOf f).Limits = Trend.limits 60 3
+              | _ -> false)
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets"); measured "points allowed" (allowedBy "Hornets") ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "measures of different matches are not shuffled together"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let all = Intelligence.Unavailable "the measures are not of the same matches in the same order"
+              together inputs = [ all; all ])
+          [ inputOf hornets; inputOf blazers ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "a measure that cannot be read is answered on its own and is not one of those checked together"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let expected =
+                  [ "Scoring margin for Hornets rose over 32 matches, by about 0.9 points a match. A straight line through all 32 runs from -16.1 at the first to +11.2 at the last. Of 10,000 shuffled orders of the same 32 results, 21 were as steep."
+                    "unavailable: a match's value is not a number" ]
+
+              List.map said (together inputs) = expected)
+          [ inputOf hornets; measured "points scored" (withValue 3 nan (scoredBy "Hornets")) ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "a measure that never varies has no direction and moves no other measure's count"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let expected =
+                  [ "Scoring margin for Hornets rose over 32 matches, by about 0.9 points a match. A straight line through all 32 runs from -16.1 at the first to +11.2 at the last. Of 10,000 shuffled orders of the same 32 matches, 21 moved one of the 2 measures as far."
+                    "nothing: games played: a straight line through 32 matches moves 0.0 points from first to last" ]
+
+              List.map said (together inputs) = expected)
+          [ inputOf hornets; measured "games played" (figuresOf "played" (fun _ _ -> 1) "Hornets") ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ] ]
 
 // The beat notebook reads final margins only, so its two close-game notes say nothing about how a game finished (owner, 2026-12-30:
 // "Late-game leaks" is "Close losses" and "Close-game nerve" is "Close wins").
