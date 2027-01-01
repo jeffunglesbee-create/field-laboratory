@@ -47,12 +47,13 @@ still waiting (left out of the count), a competition with nothing stored, rows w
 The first line of every run carries the counts and what was not judged: stored matches outside the 11 competitions (the
 World Cup folder) and matches the store never captured.
 
-## Two readings in it are mine
+## Two readings (the first was mine until the owner ruled on it on 2027-01-01)
 
 - **Which matches count.** Every stored match of the 11 competitions, a day after the store last wrote it. The relay
   stores a match while it is in play (its `src/bsd-finalize.js` says so in its header), so a stored match is one that kicked
   off. The 95% is over those, not over the whole season: the store does not hold the whole season (MLS is stored from July).
-  This is for the owner to confirm or overrule.
+  Ruled by the owner on 2027-01-01 at about 17:50 UTC: "Store". The question gave two readings, the matches the store
+  holds or also the matches the store never captured, and named the first as my recommendation.
 - **What "no player rows" means for one match.** A match with a recorded reason is listed and turns the check red only when
   the listed ones pass 5% of a competition. A match with no recorded reason turns it red after 24 hours.
 
@@ -112,6 +113,7 @@ the rows read back) is in field-relay-nba's session doc of the same name.
 | this repository pushed | 13:39 | `f41e9da5`; verify run 53146296732 and guards run 53146296781 green |
 | the daily check on a runner, once | 13:40:15 | run 53146322251, exit 1 |
 | the same check, read from this session's sandbox with `--list` | 14:33:29 | exit 1 |
+| the daily check on a runner, a second time, on the owner's yes | 17:53:59 | run 53176311078, exit 1 |
 
 ### The runner run
 
@@ -144,18 +146,58 @@ It lists the 1,558 stored matches without rows, each with its state: 342 waiting
 files and 437 for their rows. No match had a recorded reason yet. The 779 is the pass's count at 14:30; the fill's last run
 ended at 14:57 and left 10 matches to ask.
 
+### The second runner run (17:53:59), with competition lines
+
+The owner's words: "Yes, runner approved". The question asked for one run of the daily check on a runner before the rows
+fill in, because the faster finishing pass may turn the scheduled run of 2027-01-02 green. Run 53176311078, on this
+repository's `b6cf591b`, started by this session at 17:53:08; its job ran from 17:53:12 to 17:54:03.
+
+- Self-test 73 of 73 and 53 of 53 on-purpose breaks caught, in the same run as the live read.
+- The live read, exit 1: "800 of 1531 stored matches have player rows, in 11 competitions; not counted yet: 237 stored
+  under 24 hours ago and still waiting; not judged: 49 stored matches outside those competitions". The relay's hourly
+  record was of 17:30:07.
+- It printed a FAIL line for each of 9 competitions under 95%, and one for 731 stored matches that have no player rows
+  and no recorded reason more than 24 hours after the store last wrote them.
+
+| competition | stored | counted | with rows | share | waiting for full time | for files | for rows | |
+|---|---|---|---|---|---|---|---|---|
+| bundesliga | 125 | 101 | 71 | 70.3% | 1 | 0 | 53 | UNDER |
+| conference | 36 | 36 | 36 | 100.0% | 0 | 0 | 0 |  |
+| eflchamp | 299 | 237 | 152 | 64.1% | 40 | 1 | 106 | UNDER |
+| eflcup | 4 | 4 | 4 | 100.0% | 0 | 0 | 0 |  |
+| epl | 179 | 155 | 102 | 65.8% | 12 | 0 | 65 | UNDER |
+| europa | 180 | 180 | 58 | 32.2% | 72 | 0 | 50 | UNDER |
+| laliga | 172 | 149 | 83 | 55.7% | 22 | 0 | 67 | UNDER |
+| ligue1 | 126 | 106 | 63 | 59.4% | 10 | 0 | 53 | UNDER |
+| mls | 316 | 273 | 87 | 31.9% | 92 | 0 | 137 | UNDER |
+| seriea | 160 | 137 | 90 | 65.7% | 11 | 0 | 59 | UNDER |
+| ucl | 171 | 153 | 54 | 35.3% | 63 | 0 | 54 | UNDER |
+| all | 1,768 | 1,531 | 800 | | 323 | 1 | 644 | |
+
+It lists the 968 stored matches without rows, each with its state: 323 waiting for the full-time copy, 1 for its files
+and 644 for their rows. No match had a recorded reason.
+
 ### What "seen to fail on purpose" has, and what it lacks
 
-- It has: the check red on live data on a runner, for a missing pass; and red from the sandbox, for competitions under 95%.
-- It lacks the artifact the "Unblock" table named, a runner run before the fill with every competition under 95%. The one
-  runner run came before the pass's first record, so it printed no competition lines, and the read that shows them was
-  made from the sandbox after the fill had begun.
-- The scheduled run of 2027-01-02 13:20 is the first runner run that will print competition lines. It will be red.
+- It has: the check red on live data on a runner, twice. At 13:40 for a pass that had left no record. At 17:53 for 9 of 11
+  competitions under 95%, each printed with its line, and for 731 matches waiting past 24 hours. It was also red from the
+  sandbox at 14:33.
+- It lacks one part of the artifact the "Unblock" table named, a runner run before the fill with every competition under
+  95%. The 17:53 run came after the fill and after four hourly passes, and two competitions were at 100% in it
+  (conference 36 of 36, eflcup 4 of 4), as they were in the 14:33 read.
+- The scheduled run of 2027-01-02 13:20 is the first scheduled runner run that will print competition lines. Whether it
+  is red depends on the passes of the night before it.
 
 ### Not done
 
-- The done condition. 342 stored matches had no full-time mark at 14:30. The relay's finishing pass marks about 10 an hour
-  and the rows follow at 200 matches an hour, so every competition's line can be read against 95% in about a day and a half.
-- The owner's ruling on what the 95% counts, and on early qualifying rounds ("Two readings in it are mine", and the plan).
+- The done condition. 342 stored matches had no full-time mark at 14:30, and the relay's finishing pass marked about 10 an
+  hour. On the owner's order ("find the faster way to resolve the 342 matches") it takes up to 100 a run since the relay
+  push of 17:30 (`81213c972`; not yet seen to run when this was written), so every competition's line is expected to be
+  readable against 95% after the 22:30 run, not in a day and a half. The relay's session doc, last section, has the
+  measurements and the limits. The check leaves a waiting match out of a competition's count for 24 hours after the
+  store's last write, and each try of the finishing pass is such a write. So the read-back gives each competition's
+  share over all its stored matches as well as the check's own share, and lists the rest.
+- The owner's ruling on early qualifying rounds (the plan). What the 95% counts is ruled: "Store" (the section on the two
+  readings).
 - Two errors of mine in the release are listed in the relay's session doc.
 

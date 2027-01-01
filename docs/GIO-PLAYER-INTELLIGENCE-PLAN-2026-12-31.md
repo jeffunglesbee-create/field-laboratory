@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD from step 4 on. Do not start a step until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan". Step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet and is about a day and a half away. Steps 4 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet. The finishing pass was raised from 10 to 100 matches a run the same day, so it is expected within hours, not in a day and a half. Steps 4 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -201,11 +201,11 @@ release was asked for there, and the owner's answer to the question that named e
   - The raw answers are kept outside the folder a public route reads out, because the raw player answer carries the
     provider's own rating (decision 1).
   - The World Cup folder (49 stored matches) is outside.
-- **Yours to rule on:** what the 95% counts. The store does not hold the whole season (MLS is stored from July). My
-  recommendation: the matches in the store for step 3, and matches the store never captured with step 4's fill. The daily
-  check is built on that reading and says so in its first line. Not known today: whether early qualifying rounds can reach
-  it. 87 stored matches are from July, and a match the provider has no full-time marker or player numbers for ends with a
-  recorded reason and counts against its competition.
+- **Ruled by the owner, 2027-01-01 (UTC): what the 95% counts.** "Store". The question gave two readings: the matches
+  the store holds, or also the matches the store never captured (the store does not hold the whole season; MLS is stored
+  from July). So the 95% is over the stored matches, which is what the daily check counts. Still yours to rule on: early
+  qualifying rounds. 87 stored matches are from July, and a match the provider has no full-time marker or player numbers
+  for ends with a recorded reason and counts against its competition.
 - **Released 2027-01-01 (UTC).** The reading that "Yes you all, for all" covers every action the question named is mine.
   - The relay was pushed at 12:56 and its deploy was green at 13:38 (run 53141593701). The status route answers and the
     four tables exist.
@@ -216,9 +216,25 @@ release was asked for there, and the owner's answer to the question that named e
     database by count: minutes are known on every row, and 399 of 400 sides have 11 starters.
   - The daily check was red on a runner at 13:40 (run 53146322251: the pass had left no record yet) and red again in a
     live read at 14:33 (200 of 1,529 counted matches with rows, 9 of 11 competitions under 95%).
-- **Not done:** the done condition. At 14:30, 342 stored matches had no full-time mark. The finishing pass marks about 10
-  an hour and the rows follow at 200 matches an hour, so the 95% can be read back in about a day and a half. The daily
-  check is red each day until then, for the reason it prints. Records:
+  - On the owner's yes ("Yes, runner approved") it ran on a runner again at 17:53 (run 53176311078) and was red with
+    each competition's line: 800 of 1,531 counted matches with rows, 9 of 11 competitions under 95%, and 731 matches
+    waiting more than 24 hours. The 13:40 run had printed no competition lines.
+- **Faster finishing pass, 2027-01-01 (UTC).** Owner: "find the faster way to resolve the 342 matches", then "yes to all,
+  for all" to the question that named the change and both pushes.
+  - Why they waited: the 342 were the oldest stored copies (July 87, August 253, January 2). 340 had never been asked,
+    because the pass takes never-asked matches newest first and took 10 a run.
+  - The change, in the relay: up to 100 matches a run, and no new match after a run's first ten minutes. Five runs at 10
+    a run took 4.4, 4.7, 4.6, 8.6 and 4.1 s a match, so 100 matches take 7 to 15 of the 15 minutes a scheduled run may
+    last; the ten minutes keep a slow hour inside that. My first figure to the owner, about 7 minutes, came from three
+    of those runs.
+  - Pushed to the relay's main branch at 17:30 (`81213c972`). Not yet seen to run when this was written: the first run
+    at 100 is the 18:30 one.
+- **Not done:** the done condition. At the 17:30 run 800 of 1,768 stored matches had player rows, 644 more were marked
+  and waiting for rows (200 a run), and 323 had no full-time mark. Expected at the measured pace: the last old copy asked
+  by the 21:30 run and the last rows written by the 22:30 run; each slow hour adds an hour. A match the provider no
+  longer marks finished is asked again every six hours, 8 times at most. The daily check is red until every competition
+  is at 95%, for the reason it prints. It leaves a waiting match out of the count for 24 hours after the store's last
+  write, so the read-back gives each competition's share over all its stored matches as well. Records:
   `outbox/cc-session-2027-01-01-player-plan-step-3.md` here and in field-relay-nba.
 
 **4. Store last season** the same way. About 1 hour to build, a few hours to fill (my estimate: 3,500 matches, four requests
