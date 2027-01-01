@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `c6c2df2` | 2027-01-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53207021560 |
+| `b0ababd` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: the owner's release, recorded (nothing pushed or run when this was written) |
+| `97baa23` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Daily player-rows check: judge last season too (player plan step 4) |
+| `771da8b` | 2027-01-01 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 57d2459 [skip ci] |
 | `e702971` | 2027-01-01 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2027-01-01 [skip ci] |
 | `e702971` | 2027-01-01 | [odds-coverage-series.json](odds-coverage-series.json) | drift-sentinel: ok on 2027-01-01 [skip ci] |
 | `e702971` | 2027-01-01 | [sport-vocabulary-2027-01-01T19-41-20-090Z.json](sport-vocabulary-2027-01-01T19-41-20-090Z.json) | drift-sentinel: ok on 2027-01-01 [skip ci] |
