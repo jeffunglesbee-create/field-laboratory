@@ -1,0 +1,128 @@
+# Player plan step 4, laboratory side: the daily check judges last season too
+
+Date: 2027-01-01 (UTC). Plan: `docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md`, step 4. The relay side is
+field-relay-nba `outbox/cc-session-2027-01-01-player-plan-step-4.md`.
+
+**State: built and committed locally. Nothing of step 4 is pushed, deployed or run on a runner.** The relay's route
+does not serve last season's two records yet, so against the live relay this check says `last season: NOT JUDGED`.
+Every push, runner run and database change waits for the owner's yes.
+
+## Why, and an error of mine
+
+Owner, 2027-01-01 (UTC), in reply to my list of open decisions, where A2 was step 4: "A2, a misunderstanding of 'do not
+start plan' the prerequisites were satisfied and this should never have been held. A3, runner approved. B1-B5, picks
+approved."
+
+I had read the owner's earlier "All picks approved. Do not start plan" as a standing hold on every step, and step 3's
+record here says "Steps 4 to 9 stay held." That reading was wrong for step 4: step 3 was released and nothing else
+stood in its way. Step 3 was released at 12:56 UTC and step 4 began at about 19:25 UTC, on the owner's message. The
+hours between went to step 3's fill and the faster finishing pass; step 4 could have been built beside them, and the
+only reason it was not is that I waited for a start word. My reading now, not the owner's words: a step is built once
+the step before it allows it; pushes, runner runs and database changes still need a yes, as the plan's first line
+under "Steps" says.
+
+## What was built here
+
+One file, `scripts/player-rows-daily-check.mjs` (454 lines to 871), and the plan's status.
+
+The check already judged this season (rules 1 to 6). It now reads two more records from the same answer of
+`GET /quality/player-rows`:
+
+- `fill`, left by the relay's fill: the provider's own season lists (how many matches each competition lists, how many
+  it calls finished) and every finished match that is not stored, by name.
+- `past`, the hourly pass's record of the stored past matches.
+
+Four new rules:
+
+7. The fill's record, or the pass's record of the past matches, is unreadable, stalled or does not add up; or the pass
+   reported an error or a failed write.
+8. In a competition, fewer than 95% of the matches the provider's season list calls finished have player rows (the
+   table's own count for that season).
+9. A finished match is still to be asked for and carries no recorded reason: the fill has not finished.
+10. A stored past match still waits for its rows, or for the rest of its files, more than 24 hours after its files
+    were written.
+
+What a reader sees:
+
+- The first line ends `last season: W of F finished matches have player rows`, or `last season: NOT JUDGED (the relay's
+  fill has left no record)`, or `last season: NOT JUDGED (the answer could not be read that far)`.
+- A second line gives two verdicts: `this season: PASS|FAIL; last season: PASS|FAIL|NOT JUDGED`.
+- Once last season is judged: the two records' times, a table by competition (season id, listed, finished, with rows,
+  share, in the store, given up, waiting, to ask, without a reason, refused, waiting for rows, waiting for files), the
+  reason of every named match, and under `--list` every named match.
+
+The plan's done condition for step 4 ("the same count holds for 2025-26") is this check's rule 8, with the rest listed
+by rules 9 and 10 and by the named matches.
+
+## Decisions that are mine (they stand unless the owner overrules them)
+
+1. The count is over the matches the provider's season list called finished when the fill last read it. A match that
+   list does not carry is in no count. (Step 3's count is over the store; the owner ruled "Store" for that. A past
+   season has no store to count, so the provider's list is the only list there is.)
+2. No day of grace in rule 8: a past season's matches are all old. Rule 10 keeps a day, measured from when the files
+   were written, because rows follow files by an hourly pass.
+3. A match the provider refused and one the definition refused count against the 95% and are listed with the reason,
+   as this season's do.
+4. Until the fill has left a record, last season is not judged and is not red, except that an error the pass reports
+   about the past matches is red either way. Once the fill has left its record, a missing record of the pass is red
+   (rule 7).
+5. The past record may be three hours old at most, the same bar as this season's record.
+
+## Checked
+
+| check | result |
+|---|---|
+| `node scripts/player-rows-daily-check.mjs --self-test` | 164 of 164 cases (73 before) |
+| `node scripts/player-rows-daily-check.mjs --mutate` | 145 of 145 breaks caught, 145 applied, the unmodified copy passes (53 before; none of the 53 old anchors moved) |
+| the changed check against the live relay, 20:33:59 UTC | exit 1; first line ends `last season: NOT JUDGED (the relay's fill has left no record)`; second line `this season: FAIL; last season: NOT JUDGED` |
+| the gate in this container, 20:43 UTC | 22 of 23 rows passed (22 run, 0 failed, 1 not run: the full mutation table); 510 of 530 by weight (96%) |
+
+Coverage, in the check's own terms: every last-season case is a made-up answer. No real answer carries `fill` or
+`past` yet, so rules 7 to 10 have not read real data, and the check has not been seen red for last season against the
+live route. Both are staged below.
+
+The live read is of this season only: 1,400 of 1,513 counted matches had rows, and Europa (80.6%), MLS (81.5%) and the
+Champions League (74.0%) were under 95%, waiting for full-time marks and rows. That red is step 3's, still filling.
+
+## A3: the full test table on a runner
+
+Owner: "A3, runner approved." One run of `verify-full`, 53187093146, on `57d24599`: 19:21:23 to 20:09:32 UTC (48
+minutes), 19 of 19 jobs green (18 shards and `full`). The shards' own lines sum to 2,886 records and 0 survived. The
+baseline the run recorded (`outbox/mutation-baseline-latest.json`, commit `771da8bc`): 124 ran, 2,886 from mutations, 0
+failing. Longest shard 2,755 s; 42,160 s of runner time in all. The run is of `57d24599`, before this step's change:
+the 92 new breaks of the daily check are in its own `--mutate`, which `verify.yml` runs, and are not rows of that table.
+
+## Defects in my own work, found before any commit
+
+1. `node --check` refused the new cases: `SyntaxError: Identifier 'unread' has already been declared`. An existing
+   child-process case uses the name. Mine is now `unreadShown`.
+2. Conditions no case could reach. Writing one break for each rule showed that several guards could not be made to
+   matter: the `typeof ... !== 'object'` tests on the fill, its counts, its seasons, the past record's competitions,
+   the table's competitions and their season split; `season <= 0`; and `c.finished > 0 &&` in the 95% line (0 under 0
+   is already false). They were removed before the commit; a check that cannot fail does not go in.
+3. One planned case could not tell its rule apart: "a status count served as text". `0 + '30'` is not 30 either, so
+   the sum rule already refused it. Replaced by fractional statuses that add up (`finished 30, postponed 1.5,
+   cancelled -1.5`), which only the whole-number rule refuses.
+4. I briefly gave two error branches different messages, then reverted to one message: the two breaks are told apart
+   by their anchors, and a reader needs one wording.
+5. I ran one read-only git command in this checkout while the break run was going. That harness works on a temporary
+   copy outside the tree, so nothing was harmed; the rule is no git command there until the run exits, and none was
+   run again.
+6. Reading the A3 result took three tries. The `full` job's log and the baseline file hold only the baseline; the
+   caught count is each shard's line "wrote ...: N record(s), M survived", summed over the 18 shard logs.
+
+## STAGED
+
+1. **Rules 7 to 10 on real data.** Blocked by: the relay's step 4 commits are not pushed, and the fill has not run.
+   Unblocked by: the owner's yes to both. Verify: `node scripts/player-rows-daily-check.mjs --list` against the live
+   relay; the first line must end `last season: W of F finished matches have player rows`.
+2. **Seen red on purpose for last season.** Blocked by: the same. The pilot run stores 25 matches and leaves a fill
+   record with thousands still to ask, so the same command must exit 1 with a line that starts
+   `FAIL last season:` and names matches still to be asked for. That read is recorded before the full fill starts.
+3. **The done condition.** After the full fill and the hourly passes: the same command with no `FAIL` line that names
+   last season, and every competition's last-season share at 95% or more.
+
+## Next
+
+The owner's yes for the pushes, the three runner runs of the fill, and the rows. Step 3's final read-back is a separate
+record, after the 22:30 UTC pass.
