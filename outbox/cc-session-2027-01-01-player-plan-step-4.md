@@ -7,6 +7,10 @@ field-relay-nba `outbox/cc-session-2027-01-01-player-plan-step-4.md`.
 does not serve last season's two records yet, so against the live relay this check says `last season: NOT JUDGED`.
 Every push, runner run and database change waits for the owner's yes.
 
+**Update, 2027-01-01 23:33 UTC: released.** Pushed at 22:08 UTC; the plan run and the 25-match pilot are green; this
+check was seen red for last season at 22:56:57 UTC; the hourly pass of 23:30 UTC wrote the pilot's rows; the full fill is
+running. Step 4 is not done until its count is read back (section "Released: what this check read").
+
 **Update, 2027-01-01 21:25 UTC: the owner approved the release.** Asked in one question that named the pushes to the
 three main branches, the three runner runs of the fill and the hourly pass writing last season's rows; the owner's
 words: "Yes to all, for all". When this update was committed nothing of step 4 had been pushed or run. The pushes wait
@@ -133,3 +137,37 @@ the 92 new breaks of the daily check are in its own `--mutate`, which `verify.ym
 The owner's yes is given (the update at the top). In order: the pushes; the plan run, read before anything is stored;
 the pilot after the relay's deploy; STAGED 2 recorded before the full fill; the full fill and the hourly passes; STAGED 3.
 Step 3's final read-back is a separate record, after the 22:30 UTC pass.
+
+## Released: what this check read (2027-01-01, from 22:08 UTC)
+
+The relay's record (`outbox/cc-session-2027-01-01-player-plan-step-4.md` there, section "Released") has the pushes, the
+deploy, the plan run and the pilot. What concerns this repository:
+
+**Pushed.** `b0ababd6` reached this repository's main at 22:08:15 UTC, with the relay's `a7e5db942` and the client's
+`f82732d9`.
+
+**STAGED 1, rules 7 to 10 on real data: met after the pilot.** The plan run (relay run 53207089136) listed 3,916 matches
+of last season in the eleven competitions, 3,908 of them `finished`. The pilot (relay run 53211604146, 22:47 to 22:55 UTC)
+stored 25 of them and left the fill's record. At 22:56:57 UTC `node scripts/player-rows-daily-check.mjs --list` against
+the live relay printed, as its first line, a sentence ending "last season: 0 of 3908 finished matches have player rows",
+and a table with one line for each competition's last season (listed, finished, with rows, share, and the four reasons a
+finished match may lack rows).
+
+**STAGED 2, seen red on purpose for last season: met at the same read.** Exit 1. Second line: "this season: FAIL; last
+season: FAIL". For last season: "FAIL last season: the hourly pass has left no readable record of the stored past
+matches", one FAIL line for each of the eleven competitions (0.0%, under 95%), and "FAIL last season: 3883 finished
+match(es) are still to be asked for and carry no recorded reason (bundesliga 306, conference 407, eflchamp 555, eflcup 91,
+epl 377, europa 269, laliga 378, ligue1 307, mls 537, seriea 378, ucl 278): the fill has not finished". The full fill had
+not been started when this was read.
+
+**After the hourly pass of 23:30 UTC (read 23:31:17 UTC, exit 1).** The pass wrote the pilot's rows: the route's `past`
+record (`at` 2027-01-01T23:30:07.019Z) counts 25 matches, 25 written, 0 refused and 1,051 player rows. This check's first
+line now ends "last season: 25 of 3908 finished matches have player rows". The line about no readable record of the stored
+past matches is gone. Each competition's last season has 2 or 3 matches with rows and is under 95%, and 3,883 finished
+matches are still to be asked for. This season's half is as it was at 22:35 UTC: 1,765 of 1,766 judged matches with rows
+and the one FAIL line for `eflchamp/214204`.
+
+**The full fill** is relay run 53216855081, dispatched at 23:32:52 UTC.
+
+**STAGED 3, the done condition: open.** It waits for the full fill and the hourly passes.
+
