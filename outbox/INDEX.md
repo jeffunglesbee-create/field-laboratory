@@ -12,6 +12,8 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `f69c93b` | 2027-01-01 | [cc-session-2026-12-31-player-plan-step-2.md](cc-session-2026-12-31-player-plan-step-2.md) | Player plan: the owner's ruling on minutes (the table stores the provider's row) |
+| `8c3c9ce` | 2027-01-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `1f07a02` | 2027-01-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53071575224 |
 | `722b23f` | 2027-01-01 | [cc-session-2026-12-31-player-plan-step-2.md](cc-session-2026-12-31-player-plan-step-2.md) | Player plan step 2: the lab reader takes the relay reader's four refusals; step 2's result |
 | `a709737` | 2027-01-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
