@@ -1,0 +1,1324 @@
+{
+ "capturedAt": "2027-01-01T16:57:58.918Z",
+ "sources": {
+  "paramount": {
+   "ok": true,
+   "declaredTotal": 61,
+   "events": [
+    {
+     "title": "Plymouth Argyle vs. Luton Town",
+     "home": "Plymouth Argyle",
+     "away": "Luton Town",
+     "streamStart": "2027-01-02T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Northampton Town vs. Bristol Rovers",
+     "home": "Northampton Town",
+     "away": "Bristol Rovers",
+     "streamStart": "2027-01-02T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Burton Albion vs. Blackpool",
+     "home": "Burton Albion",
+     "away": "Blackpool",
+     "streamStart": "2027-01-08T19:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Oxford United vs. AFC Wimbledon",
+     "home": "Oxford United",
+     "away": "AFC Wimbledon",
+     "streamStart": "2027-01-09T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Stevenage vs. Cambridge United",
+     "home": "Stevenage",
+     "away": "Cambridge United",
+     "streamStart": "2027-01-09T11:50:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Tranmere Rovers vs. Swindon Town",
+     "home": "Tranmere Rovers",
+     "away": "Swindon Town",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Bristol Rovers vs. Rochdale",
+     "home": "Bristol Rovers",
+     "away": "Rochdale",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Cheltenham Town vs. Gillingham",
+     "home": "Cheltenham Town",
+     "away": "Gillingham",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Huddersfield Town vs. Barnsley",
+     "home": "Huddersfield Town",
+     "away": "Barnsley",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    }
+   ]
+  },
+  "wst": {
+   "ok": true,
+   "events": [
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "07:30 AM",
+     "home": "Millwall",
+     "away": "Wolverhampton Wanderers",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Middlesbrough",
+     "away": "Preston North End",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "West Bromwich Albion",
+     "away": "Stoke City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Wrexham AFC",
+     "away": "Bolton Wanderers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "services": [
+      "CBS Sports Network",
+      "Paramount+",
+      "DirecTV Stream",
+      "Hulu + Live TV"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "12:30 PM",
+     "home": "Burnley",
+     "away": "Sheffield United",
+     "services": [
+      "CBS Sports Golazo Network",
+      "Paramount+",
+      "Amazon Prime Video"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 15,
+     "year": 2027,
+     "timeEt": "03:00 PM",
+     "home": "West Ham United",
+     "away": "Swansea City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "07:30 AM",
+     "home": "Wolverhampton Wanderers",
+     "away": "Burnley",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "07:30 AM",
+     "home": "Queens Park Rangers",
+     "away": "Birmingham City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Lincoln City",
+     "away": "Millwall",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Cardiff City",
+     "away": "Middlesbrough",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Preston North End",
+     "away": "Wrexham AFC",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Sheffield United",
+     "away": "Bristol City",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Bolton Wanderers",
+     "away": "Southampton",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 17,
+     "year": 2027,
+     "timeEt": "07:00 AM",
+     "home": "Charlton Athletic",
+     "away": "Watford",
+     "services": [
+      "Paramount+",
+      "Match schedules are subject to change at the last minute, so bookmark this page and revisit it often (and/or",
+      "subscribe to our e-mail newsletter",
+      "for daily updates).",
+      "Advertisement",
+      "Watch The Football League on Paramount+",
+      "Our Pick:",
+      "Includes: Champions League, Europa League, Serie A, NWSL, Scottish Premiership, & More",
+      "Sign Up",
+      "EFL History",
+      "The English Football League dates back to 1888, making it the oldest league competition in the world.",
+      "After the game began to allow professionalism (paying players) in 1885, the first Football League season was played in 1888-89. By 1892, the Second Division was formed by absorbing the 12 teams from the rival Football Alliance.",
+      "In 1898, automatic promotion and relegation between the First and Second Divisions was added. This succeeded a system of test matches and/or election of clubs that was used prior.",
+      "After World War I, the Third Division started. Initially, this was individual north and south leagues. 1958 saw the expansion of the official Football League setup again. A single, nationwide third tier came to be and a Fourth Division joined the fray. For decades after that, 92 total clubs made up the Football League.",
+      "But in the early 1990s, a major shakeup occurred that would change the face of club football forever. The 22 First Division clubs resigned from the Football League, in 1992, creating the Premier League. Promotion and relegation remained the same between the top division and the second (re-named the Football League First Division). In 1995 the EPL contracted to 20 clubs, relegating an extra two teams that season.",
+      "Since then, the EFL has consisted of 72 clubs. As of 2024, 68 of these clubs are in England, and the other four are in Wales.",
+      "In 2004, the remaining three divisions of the EFL again rebranded, this time to what we know today – the EFL Championship (2), League One (3), and League Two (4).",
+      "The bottom two teams of League Two at the end of each season drop to the National League (division five).",
+      "200+ Channels & Local Sports",
+      "Price: Plans starting at $14.99/mo (Latino)",
+      "Watch Ligue 1, Copa Libertadores & World Cup Qualifiers",
+      "Browse Offers",
+      "Every MLS Match in One Place",
+      "Price: $12.99/mo (Now included with standard subscription)",
+      "Watch every MLS regular season game, Playoffs & Leagues Cup",
+      "Many Sports & ESPN Originals",
+      "Price: $11.99/mo (or ESPN Unlimited for $29.99/mo)",
+      "Features LaLiga, FA Cup & NWSL",
+      "2,000+ Soccer Games Per Year",
+      "Price: Starting at $8.99/mo",
+      "Features Champions League, Serie A & Europa League",
+      "Home of the Premier League",
+      "Price: Starting at $10.99/mo",
+      "175+ Exclusive EPL matches per season",
+      "EFL Championship",
+      "TRENDING NEWS"
+     ]
+    }
+   ]
+  },
+  "wst_l1": {
+   "ok": true,
+   "events": [
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Sheffield Wednesday",
+     "away": "Huddersfield Town",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 2,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Plymouth Argyle",
+     "away": "Luton Town",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Huddersfield Town",
+     "away": "Plymouth Argyle",
+     "services": [
+      "Paramount+",
+      "The English League One TV schedule breaks down when and where you can find England’s third tier. While most casual fans focus on the Premier League or the Championship, League One offers a unique blend of historic clubs and fierce competition.",
+      "League One features 24 teams vying to earn promotion to the second tier of the English pyramid. Many of these clubs have a storied history and a dedicated fan base, making every matchday a showcase of passion and resilience.",
+      "Advertisement",
+      "How to Watch League One in the USA",
+      "Our Pick:",
+      "Includes: Champions League, Europa League, Serie A, NWSL, Scottish Premiership, & More",
+      "Sign Up",
+      "Starting with the 2024/25 season and continuing through 2027/28, CBS Sports and Paramount+ are the exclusive home of the EFL, including League One, in the United States. This multi-year deal has significantly expanded the accessibility of the third tier for American fans.",
+      "The English League One TV schedule updates throughout the season to keep you up-to-date on all the league’s games throughout the season.",
+      "Many fans may recognize a number of these clubs from cup competitions that pit teams from different tiers of England’s system against each other. Teams from League One are seen as clear underdogs against a number of these clubs. However, everyone loves an underdog story.",
+      "Breaking down League One",
+      "English League One is the third tier of the professional soccer pyramid in England. At the end of the 46-game season, the top two teams earn automatic promotion to the English Championship.",
+      "The teams finishing third to sixth enter a high-drama playoff for the final promotion spot. This involves a two-leg semifinal followed by a one-off final at Wembley Stadium. On the other end of the table, the bottom four teams face automatic relegation to League Two.",
+      "History and Underdog Stories",
+      "League One is known for its “Giant Killings” in domestic cup competitions, where third-tier teams often punch above their weight against Premier League giants. A notable example is Bradford City in 2015, which knocked out the eventual Premier League winners, Chelsea, at Stamford Bridge.",
+      "With each passing year, League One continues to establish itself as a vital part of English soccer, offering fans a chance to see historic clubs and developing players in action.",
+      "200+ Channels & Local Sports",
+      "Price: Plans starting at $14.99/mo (Latino)",
+      "Watch Ligue 1, Copa Libertadores & World Cup Qualifiers",
+      "Browse Offers",
+      "Every MLS Match in One Place",
+      "Price: $12.99/mo (Now included with standard subscription)",
+      "Watch every MLS regular season game, Playoffs & Leagues Cup",
+      "Many Sports & ESPN Originals",
+      "Price: $11.99/mo (or ESPN Unlimited for $29.99/mo)",
+      "Features LaLiga, FA Cup & NWSL",
+      "2,000+ Soccer Games Per Year",
+      "Price: Starting at $8.99/mo",
+      "Features Champions League, Serie A & Europa League",
+      "Home of the Premier League",
+      "Price: Starting at $10.99/mo",
+      "175+ Exclusive EPL matches per season",
+      "TRENDING NEWS",
+      "What tournaments is Lionel Messi playing in 2027 with Inter Miami?",
+      "Not only Cristiano Ronaldo: Sadio Mane, Joao Felix, and Inigo Martinez’s Al-Nassr contracts expire in June",
+      "More records Cristiano Ronaldo can set in 2027 as Al-Nassr star approaches historic milestone",
+      "Cristiano Ronaldo faces major career decision in 2027 as Al-Nassr contract approaches expiration",
+      "What competitions is Cristiano Ronaldo participating in 2027 with Al-Nassr?"
+     ]
+    }
+   ]
+  },
+  "wst_l2": {
+   "ok": true,
+   "events": [
+    {
+     "month": "January",
+     "day": 1,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Accrington Stanley",
+     "away": "Shrewsbury Town",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 2,
+     "year": 2027,
+     "timeEt": "10:00 AM",
+     "home": "Northampton Town",
+     "away": "Bristol Rovers",
+     "services": [
+      "Paramount+"
+     ]
+    },
+    {
+     "month": "January",
+     "day": 16,
+     "year": 2027,
+     "timeEt": "07:30 AM",
+     "home": "Chesterfield",
+     "away": "Port Vale",
+     "services": [
+      "Paramount+",
+      "The English League Two TV schedule in the United States can be something hard to come by.",
+      "For one, the league represents the final tier of professional English soccer. That is not to say the fifth tier and below are so far beneath League Two. It is simply a moniker to divide the top-four leagues and the rest of the English pyramid.",
+      "Therefore, League Two holds a significance to a number of clubs. This is the stage where teams are considered professional and truly part of the same system as some of England’s biggest clubs.",
+      "Advertisement",
+      "Recommended viewing option:",
+      "Our Pick:",
+      "Includes: Champions League, Europa League, Serie A, NWSL, Scottish Premiership, & More",
+      "Sign Up",
+      "Some League Two games are shown on Paramount+.",
+      "CBS signed a rights deal",
+      "with the EFL to broadcast games from the second, third and fourth divisions in England for viewers in the United States.",
+      "In terms of format, the competition follows suit with League One and the Championship. Both of these also trail the Premier League in England’s hierarchy. However, the number of teams going up or down differs from League One.",
+      "In League Two, there are 24 teams, just like League One and the Championship. The differences come from the turnover in teams. At the end of the season, the top-three teams guarantee promotion to League One. Then, the teams finishing fourth to seventh compete in a playoff to be the fourth promoted side. On the other end of the table, the bottom two teams face automatic relegation outside the English Football League. Not only do these clubs lose their status as a member of the professional leagues, but they lose certain privileges.",
+      "The English League Two TV schedule shows that a number of games appear on TV across the world. Clubs in the fifth tier and below do not. Also, clubs in League One and League Two have the opportunity to compete in the EFL Cup, known as the Carabao Cup now.",
+      "All English clubs, regardless of league, can compete in the FA Cup.",
+      "READ",
+      "MORE",
+      ":",
+      "&nbsp;",
+      "League Cup TV schedule and streaming links",
+      "200+ Channels & Local Sports",
+      "Price: Plans starting at $14.99/mo (Latino)",
+      "Watch Ligue 1, Copa Libertadores & World Cup Qualifiers",
+      "Browse Offers",
+      "Every MLS Match in One Place",
+      "Price: $12.99/mo (Now included with standard subscription)",
+      "Watch every MLS regular season game, Playoffs & Leagues Cup",
+      "Many Sports & ESPN Originals",
+      "Price: $11.99/mo (or ESPN Unlimited for $29.99/mo)",
+      "Features LaLiga, FA Cup & NWSL",
+      "2,000+ Soccer Games Per Year",
+      "Price: Starting at $8.99/mo",
+      "Features Champions League, Serie A & Europa League",
+      "Home of the Premier League",
+      "Price: Starting at $10.99/mo",
+      "175+ Exclusive EPL matches per season",
+      "TRENDING NEWS",
+      "What tournaments is Lionel Messi playing in 2027 with Inter Miami?",
+      "Not only Cristiano Ronaldo: Sadio Mane, Joao Felix, and Inigo Martinez’s Al-Nassr contracts expire in June",
+      "More records Cristiano Ronaldo can set in 2027 as Al-Nassr star approaches historic milestone",
+      "Cristiano Ronaldo faces major career decision in 2027 as Al-Nassr contract approaches expiration",
+      "What competitions is Cristiano Ronaldo participating in 2027 with Al-Nassr?"
+     ]
+    }
+   ]
+  },
+  "cbs": {
+   "ok": true,
+   "days": 8,
+   "events": [
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Millwall",
+     "away": "Wolverhampton",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Bristol City",
+     "away": "West Ham United",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "West Bromwich Albion",
+     "away": "Stoke City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Middlesbrough",
+     "away": "Preston North End",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Southampton",
+     "away": "Cardiff City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Swansea City",
+     "away": "Charlton Athletic",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Watford",
+     "away": "Queens Park",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Derby County",
+     "away": "Blackburn Rovers",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Norwich City",
+     "away": "Lincoln City",
+     "time": null,
+     "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "time": "BIR 2 - 1 POR - 90+4'",
+     "tv": "Paramount+"
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Burnley",
+     "away": "Sheffield United",
+     "time": "12:30 pm",
+     "tv": "Paramount+"
+    }
+   ]
+  },
+  "roku": {
+   "ok": true,
+   "programmes": [
+    {
+     "start": "2027-01-01T15:00:00Z",
+     "stop": "2027-01-01T17:00:00Z",
+     "title": "EFL Championship - The Golazo Show",
+     "desc": "A whip-around program features every goal from EFL Championship matches played simultaneously.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:00:00Z",
+     "stop": "2027-01-01T17:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:30:00Z",
+     "stop": "2027-01-01T19:30:00Z",
+     "title": "Sky Bet Championship: Burnley vs Sheffield United",
+     "desc": "From Turf Moor in Burnley, Lancashire, England.",
+     "competition": "Sky Bet Championship",
+     "home": "Burnley",
+     "away": "Sheffield United"
+    },
+    {
+     "start": "2027-01-01T19:30:00Z",
+     "stop": "2027-01-01T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T20:00:00Z",
+     "stop": "2027-01-01T22:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-01T22:00:00Z",
+     "stop": "2027-01-01T22:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T22:30:00Z",
+     "stop": "2027-01-01T23:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T23:00:00Z",
+     "stop": "2027-01-02T00:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T00:00:00Z",
+     "stop": "2027-01-02T01:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T01:00:00Z",
+     "stop": "2027-01-02T03:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T03:00:00Z",
+     "stop": "2027-01-02T03:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T03:30:00Z",
+     "stop": "2027-01-02T04:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T04:00:00Z",
+     "stop": "2027-01-02T05:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T05:00:00Z",
+     "stop": "2027-01-02T06:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T06:00:00Z",
+     "stop": "2027-01-02T08:00:00Z",
+     "title": "Sky Bet Championship: Wrexham vs Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "Sky Bet Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T08:00:00Z",
+     "stop": "2027-01-02T08:30:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T08:30:00Z",
+     "stop": "2027-01-02T09:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T09:00:00Z",
+     "stop": "2027-01-02T10:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T10:00:00Z",
+     "stop": "2027-01-02T11:00:00Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "desc": "A comprehensive look at the life and career of American soccer legend Clint Dempsey.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T11:00:00Z",
+     "stop": "2027-01-02T11:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T11:30:00Z",
+     "stop": "2027-01-02T13:30:00Z",
+     "title": "Serie A: Cagliari vs Genoa",
+     "desc": "From Unipol Domus in Cagliari, Cagliari, Italy.",
+     "competition": "Serie A",
+     "home": "Cagliari",
+     "away": "Genoa"
+    },
+    {
+     "start": "2027-01-02T13:30:00Z",
+     "stop": "2027-01-02T14:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T14:00:00Z",
+     "stop": "2027-01-02T16:00:00Z",
+     "title": "Serie A: Fiorentina vs SS Lazio",
+     "desc": "From Artemio Franchi Stadium in Florence, Tuscany, Italy.",
+     "competition": "Serie A",
+     "home": "Fiorentina",
+     "away": "SS Lazio"
+    },
+    {
+     "start": "2027-01-02T16:00:00Z",
+     "stop": "2027-01-02T17:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T17:00:00Z",
+     "stop": "2027-01-02T19:00:00Z",
+     "title": "Serie A: AS Roma vs Frosinone",
+     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
+     "competition": "Serie A",
+     "home": "AS Roma",
+     "away": "Frosinone"
+    },
+    {
+     "start": "2027-01-02T19:00:00Z",
+     "stop": "2027-01-02T20:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T20:00:00Z",
+     "stop": "2027-01-02T21:00:00Z",
+     "title": "90 in 60",
+     "desc": "UEFA Champions League match replay from 8 Dec. 2026.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T21:00:00Z",
+     "stop": "2027-01-02T22:00:00Z",
+     "title": "90 in 60",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T22:00:00Z",
+     "stop": "2027-01-02T23:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T23:30:00Z",
+     "stop": "2027-01-03T01:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T01:00:00Z",
+     "stop": "2027-01-03T01:15:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T01:15:00Z",
+     "stop": "2027-01-03T01:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T01:30:00Z",
+     "stop": "2027-01-03T03:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T03:00:00Z",
+     "stop": "2027-01-03T04:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T04:30:00Z",
+     "stop": "2027-01-03T05:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T05:00:00Z",
+     "stop": "2027-01-03T05:15:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T05:15:00Z",
+     "stop": "2027-01-03T05:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T05:30:00Z",
+     "stop": "2027-01-03T07:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T07:00:00Z",
+     "stop": "2027-01-03T07:30:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T07:30:00Z",
+     "stop": "2027-01-03T07:45:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T07:45:00Z",
+     "stop": "2027-01-03T08:00:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T08:00:00Z",
+     "stop": "2027-01-03T09:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T09:30:00Z",
+     "stop": "2027-01-03T10:00:00Z",
+     "title": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T10:00:00Z",
+     "stop": "2027-01-03T10:15:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T10:15:00Z",
+     "stop": "2027-01-03T10:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T10:30:00Z",
+     "stop": "2027-01-03T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T12:00:00Z",
+     "stop": "2027-01-03T14:00:00Z",
+     "title": "William Hill Premiership: Rangers vs Celtic",
+     "desc": "From Ibrox Stadium in Glasgow, Scotland.",
+     "competition": "William Hill Premiership",
+     "home": "Rangers",
+     "away": "Celtic"
+    },
+    {
+     "start": "2027-01-03T14:00:00Z",
+     "stop": "2027-01-03T16:00:00Z",
+     "title": "Serie A: Monza vs AC Milan",
+     "desc": "Stadio Brianteo",
+     "competition": "Serie A",
+     "home": "Monza",
+     "away": "AC Milan"
+    },
+    {
+     "start": "2027-01-03T16:00:00Z",
+     "stop": "2027-01-03T16:15:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T16:15:00Z",
+     "stop": "2027-01-03T16:30:00Z",
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T16:30:00Z",
+     "stop": "2027-01-03T17:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T17:00:00Z",
+     "stop": "2027-01-03T19:00:00Z",
+     "title": "Serie A: Parma vs Napoli",
+     "desc": "From Ennio Tardini Stadium in Parma, Parma, Italy.",
+     "competition": "Serie A",
+     "home": "Parma",
+     "away": "Napoli"
+    },
+    {
+     "start": "2027-01-03T19:00:00Z",
+     "stop": "2027-01-03T19:45:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T19:45:00Z",
+     "stop": "2027-01-03T22:00:00Z",
+     "title": "Serie A: Bologna vs Juventus",
+     "desc": "From Renato Dall'Ara Stadium in Bologna, Bologna, Italy.",
+     "competition": "Serie A",
+     "home": "Bologna",
+     "away": "Juventus"
+    },
+    {
+     "start": "2027-01-03T22:00:00Z",
+     "stop": "2027-01-03T23:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T23:00:00Z",
+     "stop": "2027-01-04T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T00:00:00Z",
+     "stop": "2027-01-04T00:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T00:30:00Z",
+     "stop": "2027-01-04T03:00:00Z",
+     "title": "MASL Soccer: St. Louis Ambush at San Diego Sockers",
+     "desc": "From Frontwave Arena in Oceanside, Calif.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T03:00:00Z",
+     "stop": "2027-01-04T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T04:00:00Z",
+     "stop": "2027-01-04T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T05:00:00Z",
+     "stop": "2027-01-04T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T06:00:00Z",
+     "stop": "2027-01-04T07:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T07:00:00Z",
+     "stop": "2027-01-04T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T08:00:00Z",
+     "stop": "2027-01-04T09:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T09:00:00Z",
+     "stop": "2027-01-04T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T10:00:00Z",
+     "stop": "2027-01-04T11:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T11:00:00Z",
+     "stop": "2027-01-04T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T12:00:00Z",
+     "stop": "2027-01-04T13:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T13:00:00Z",
+     "stop": "2027-01-04T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T15:00:00Z",
+     "stop": "2027-01-04T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    }
+   ]
+  },
+  "pluto": {
+   "ok": true,
+   "programmes": [
+    {
+     "start": "2027-01-01T15:00:00.000Z",
+     "stop": "2027-01-01T17:00:00.000Z",
+     "title": "EFL Championship - The Golazo Show",
+     "episode": "EFL Championship - The Golazo Show",
+     "desc": "Whip-around program featuring every goal from EFL Championship matches as they are played simultaneously.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:00:00.000Z",
+     "stop": "2027-01-01T17:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T17:30:00.000Z",
+     "stop": "2027-01-01T19:30:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Burnley vs. Sheffield United",
+     "desc": "From Turf Moor in Burnley, Lancashire, England.",
+     "competition": "EFL Championship",
+     "home": "Burnley",
+     "away": "Sheffield United"
+    },
+    {
+     "start": "2027-01-01T19:30:00.000Z",
+     "stop": "2027-01-01T20:00:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T20:00:00.000Z",
+     "stop": "2027-01-01T22:00:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Wrexham vs. Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "EFL Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-01T22:00:00.000Z",
+     "stop": "2027-01-01T22:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T22:30:00.000Z",
+     "stop": "2027-01-01T23:00:00.000Z",
+     "title": "Inside Serie A",
+     "episode": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-01T23:00:00.000Z",
+     "stop": "2027-01-02T00:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EA Sports FC Supercup -- Inter vs. Lazio",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EA Sports FC Supercup -- Inter",
+     "away": "Lazio"
+    },
+    {
+     "start": "2027-01-02T00:00:00.000Z",
+     "stop": "2027-01-02T01:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T01:00:00.000Z",
+     "stop": "2027-01-02T03:00:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Wrexham vs. Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "EFL Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T03:00:00.000Z",
+     "stop": "2027-01-02T03:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T03:30:00.000Z",
+     "stop": "2027-01-02T04:00:00.000Z",
+     "title": "Inside Serie A",
+     "episode": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-02T04:00:00.000Z",
+     "stop": "2027-01-02T05:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EA Sports FC Supercup -- Inter vs. Lazio",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EA Sports FC Supercup -- Inter",
+     "away": "Lazio"
+    },
+    {
+     "start": "2027-01-02T05:00:00.000Z",
+     "stop": "2027-01-02T06:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
+     "competition": null,
+     "home": null,
+     "away": null
+    }
+   ]
+  }
+ }
+}

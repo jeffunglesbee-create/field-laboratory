@@ -1,80 +1,10 @@
 {
- "capturedAt": "2026-12-31T17:59:34.371Z",
+ "capturedAt": "2027-01-01T16:57:58.918Z",
  "sources": {
   "paramount": {
    "ok": true,
-   "declaredTotal": 62,
+   "declaredTotal": 61,
    "events": [
-    {
-     "title": "Millwall vs. Wolves",
-     "home": "Millwall",
-     "away": "Wolves",
-     "streamStart": "2027-01-01T11:50:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Wrexham vs. Bolton Wanderers",
-     "home": "Wrexham",
-     "away": "Bolton Wanderers",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Middlesbrough vs. Preston North End",
-     "home": "Middlesbrough",
-     "away": "Preston North End",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Accrington Stanley vs. Shrewsbury Town",
-     "home": "Accrington Stanley",
-     "away": "Shrewsbury Town",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Bristol City vs. West Ham United",
-     "home": "Bristol City",
-     "away": "West Ham United",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Birmingham City vs. Portsmouth",
-     "home": "Birmingham City",
-     "away": "Portsmouth",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "West Bromwich Albion vs. Stoke City",
-     "home": "West Bromwich Albion",
-     "away": "Stoke City",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Sheffield Wednesday vs. Huddersfield Town",
-     "home": "Sheffield Wednesday",
-     "away": "Huddersfield Town",
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "The Golazo Show",
-     "home": null,
-     "away": null,
-     "streamStart": "2027-01-01T14:00:00.000Z",
-     "upcoming": true
-    },
-    {
-     "title": "Burnley vs. Sheffield United",
-     "home": "Burnley",
-     "away": "Sheffield United",
-     "streamStart": "2027-01-01T16:30:00.000Z",
-     "upcoming": true
-    },
     {
      "title": "Plymouth Argyle vs. Luton Town",
      "home": "Plymouth Argyle",
@@ -111,13 +41,6 @@
      "upcoming": true
     },
     {
-     "title": "Bristol Rovers vs. Rochdale",
-     "home": "Bristol Rovers",
-     "away": "Rochdale",
-     "streamStart": "2027-01-09T14:20:00.000Z",
-     "upcoming": true
-    },
-    {
      "title": "Tranmere Rovers vs. Swindon Town",
      "home": "Tranmere Rovers",
      "away": "Swindon Town",
@@ -125,9 +48,23 @@
      "upcoming": true
     },
     {
+     "title": "Bristol Rovers vs. Rochdale",
+     "home": "Bristol Rovers",
+     "away": "Rochdale",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
      "title": "Cheltenham Town vs. Gillingham",
      "home": "Cheltenham Town",
      "away": "Gillingham",
+     "streamStart": "2027-01-09T14:20:00.000Z",
+     "upcoming": true
+    },
+    {
+     "title": "Huddersfield Town vs. Barnsley",
+     "home": "Huddersfield Town",
+     "away": "Barnsley",
      "streamStart": "2027-01-09T14:20:00.000Z",
      "upcoming": true
     }
@@ -139,7 +76,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "07:30 AM",
      "home": "Millwall",
      "away": "Wolverhampton Wanderers",
@@ -153,7 +90,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Middlesbrough",
      "away": "Preston North End",
@@ -164,7 +101,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Birmingham City",
      "away": "Portsmouth",
@@ -175,7 +112,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "West Bromwich Albion",
      "away": "Stoke City",
@@ -186,7 +123,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Wrexham AFC",
      "away": "Bolton Wanderers",
@@ -197,7 +134,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Bristol City",
      "away": "West Ham United",
@@ -211,7 +148,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "12:30 PM",
      "home": "Burnley",
      "away": "Sheffield United",
@@ -224,7 +161,7 @@
     {
      "month": "January",
      "day": 15,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "03:00 PM",
      "home": "West Ham United",
      "away": "Swansea City",
@@ -235,7 +172,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "07:30 AM",
      "home": "Wolverhampton Wanderers",
      "away": "Burnley",
@@ -246,7 +183,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "07:30 AM",
      "home": "Queens Park Rangers",
      "away": "Birmingham City",
@@ -257,7 +194,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Lincoln City",
      "away": "Millwall",
@@ -268,7 +205,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Cardiff City",
      "away": "Middlesbrough",
@@ -279,7 +216,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Preston North End",
      "away": "Wrexham AFC",
@@ -290,7 +227,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Sheffield United",
      "away": "Bristol City",
@@ -301,7 +238,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Bolton Wanderers",
      "away": "Southampton",
@@ -312,7 +249,7 @@
     {
      "month": "January",
      "day": 17,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "07:00 AM",
      "home": "Charlton Athletic",
      "away": "Watford",
@@ -352,13 +289,7 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "EFL Championship",
-      "TRENDING NEWS",
-      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
-      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
-      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
-      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
-      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
-      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
+      "TRENDING NEWS"
      ]
     }
    ]
@@ -369,7 +300,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Sheffield Wednesday",
      "away": "Huddersfield Town",
@@ -380,7 +311,7 @@
     {
      "month": "January",
      "day": 2,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Plymouth Argyle",
      "away": "Luton Town",
@@ -391,7 +322,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Huddersfield Town",
      "away": "Plymouth Argyle",
@@ -430,12 +361,11 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
-      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
-      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
-      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
-      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
-      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
+      "What tournaments is Lionel Messi playing in 2027 with Inter Miami?",
+      "Not only Cristiano Ronaldo: Sadio Mane, Joao Felix, and Inigo Martinez’s Al-Nassr contracts expire in June",
+      "More records Cristiano Ronaldo can set in 2027 as Al-Nassr star approaches historic milestone",
+      "Cristiano Ronaldo faces major career decision in 2027 as Al-Nassr contract approaches expiration",
+      "What competitions is Cristiano Ronaldo participating in 2027 with Al-Nassr?"
      ]
     }
    ]
@@ -446,7 +376,7 @@
     {
      "month": "January",
      "day": 1,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Accrington Stanley",
      "away": "Shrewsbury Town",
@@ -457,7 +387,7 @@
     {
      "month": "January",
      "day": 2,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "10:00 AM",
      "home": "Northampton Town",
      "away": "Bristol Rovers",
@@ -468,7 +398,7 @@
     {
      "month": "January",
      "day": 16,
-     "year": 2026,
+     "year": 2027,
      "timeEt": "07:30 AM",
      "home": "Chesterfield",
      "away": "Port Vale",
@@ -511,12 +441,11 @@
       "Price: Starting at $10.99/mo",
       "175+ Exclusive EPL matches per season",
       "TRENDING NEWS",
-      "Cristiano Ronaldo learns when Al-Nassr will discover whether financial backing that could shape January transfer market is coming",
-      "Cristiano Ronaldo faces fresh contract pressure as ex-FIFA agent singles out one key factor why he should not stay at Al-Nassr beyond 2027",
-      "Cristiano Ronaldo’s Manchester United scoring legacy under threat as Marcus Rashford closes in on his goal tally",
-      "Cristiano Ronaldo faces potential squad change as Al-Nassr opens door for Inigo Martinez exit after Al-Hilal derby, but under one major condition",
-      "Cristiano Ronaldo learns whether another Al-Nassr teammate will miss Friday’s Al-Hilal showdown as Kingsley Coman’s injury update emerges",
-      "Resale prices soar for sold-out Riyadh derby as Cristiano Ronaldo’s Al Nassr face Al Hilal in title-race clash"
+      "What tournaments is Lionel Messi playing in 2027 with Inter Miami?",
+      "Not only Cristiano Ronaldo: Sadio Mane, Joao Felix, and Inigo Martinez’s Al-Nassr contracts expire in June",
+      "More records Cristiano Ronaldo can set in 2027 as Al-Nassr star approaches historic milestone",
+      "Cristiano Ronaldo faces major career decision in 2027 as Al-Nassr contract approaches expiration",
+      "What competitions is Cristiano Ronaldo participating in 2027 with Al-Nassr?"
      ]
     }
    ]
@@ -529,29 +458,29 @@
      "date": "Friday, January 1, 2027",
      "home": "Millwall",
      "away": "Wolverhampton",
-     "time": "7:30 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, January 1, 2027",
      "home": "Bristol City",
      "away": "West Ham United",
-     "time": "10:00 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, January 1, 2027",
      "home": "West Bromwich Albion",
      "away": "Stoke City",
-     "time": "10:00 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, January 1, 2027",
      "home": "Middlesbrough",
      "away": "Preston North End",
-     "time": "10:00 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, January 1, 2027",
@@ -564,8 +493,8 @@
      "date": "Friday, January 1, 2027",
      "home": "Wrexham",
      "away": "Bolton Wanderers",
-     "time": "10:00 am",
-     "tv": "Paramount+"
+     "time": null,
+     "tv": null
     },
     {
      "date": "Friday, January 1, 2027",
@@ -590,17 +519,17 @@
     },
     {
      "date": "Friday, January 1, 2027",
-     "home": "Birmingham City",
-     "away": "Portsmouth",
-     "time": "10:00 am",
-     "tv": "Paramount+"
-    },
-    {
-     "date": "Friday, January 1, 2027",
      "home": "Norwich City",
      "away": "Lincoln City",
      "time": null,
      "tv": null
+    },
+    {
+     "date": "Friday, January 1, 2027",
+     "home": "Birmingham City",
+     "away": "Portsmouth",
+     "time": "BIR 2 - 1 POR - 90+4'",
+     "tv": "Paramount+"
     },
     {
      "date": "Friday, January 1, 2027",
@@ -614,249 +543,6 @@
   "roku": {
    "ok": true,
    "programmes": [
-    {
-     "start": "2026-12-31T17:00:00Z",
-     "stop": "2026-12-31T18:00:00Z",
-     "title": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T18:00:00Z",
-     "stop": "2026-12-31T19:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T19:00:00Z",
-     "stop": "2026-12-31T19:42:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T19:42:00Z",
-     "stop": "2026-12-31T20:22:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T20:22:00Z",
-     "stop": "2026-12-31T21:00:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T21:00:00Z",
-     "stop": "2026-12-31T23:30:00Z",
-     "title": "MASL Soccer: Kansas City Comets at St. Louis Ambush",
-     "desc": "From The Family Arena in Saint Charles, Mo.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T23:30:00Z",
-     "stop": "2026-12-31T23:45:00Z",
-     "title": "UCL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T23:45:00Z",
-     "stop": "2027-01-01T00:00:00Z",
-     "title": "UCL Extended Highlights",
-     "desc": "",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T00:00:00Z",
-     "stop": "2027-01-01T00:42:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T00:42:00Z",
-     "stop": "2027-01-01T01:22:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T01:22:00Z",
-     "stop": "2027-01-01T02:00:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T02:00:00Z",
-     "stop": "2027-01-01T02:42:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T02:42:00Z",
-     "stop": "2027-01-01T03:22:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T03:22:00Z",
-     "stop": "2027-01-01T04:00:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T04:00:00Z",
-     "stop": "2027-01-01T04:42:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T04:42:00Z",
-     "stop": "2027-01-01T05:22:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T05:22:00Z",
-     "stop": "2027-01-01T06:00:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T06:00:00Z",
-     "stop": "2027-01-01T06:42:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T06:42:00Z",
-     "stop": "2027-01-01T07:22:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T07:22:00Z",
-     "stop": "2027-01-01T08:00:00Z",
-     "title": "Coast to Coast",
-     "desc": "Nico Cantor finds unique people, places, cultures and soccer communities that make the U.S. special.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T08:00:00Z",
-     "stop": "2027-01-01T09:00:00Z",
-     "title": "UEFA Champions League - Matchday 3 Goals",
-     "desc": "All the goals from Matchday 3 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T09:00:00Z",
-     "stop": "2027-01-01T10:00:00Z",
-     "title": "UEFA Champions League - Matchday 4 Goals",
-     "desc": "All the goals from Matchday 4 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T10:00:00Z",
-     "stop": "2027-01-01T11:00:00Z",
-     "title": "UEFA Champions League - Matchday 5 Goals",
-     "desc": "All the goals from Matchday 5 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T11:00:00Z",
-     "stop": "2027-01-01T12:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T12:00:00Z",
-     "stop": "2027-01-01T13:00:00Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T13:00:00Z",
-     "stop": "2027-01-01T14:00:00Z",
-     "title": "Morning Footy",
-     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T14:00:00Z",
-     "stop": "2027-01-01T15:00:00Z",
-     "title": "UEFA Champions League - Matchday 6 Goals",
-     "desc": "All the goals from Matchday 6 in the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
     {
      "start": "2027-01-01T15:00:00Z",
      "stop": "2027-01-01T17:00:00Z",
@@ -1130,11 +816,11 @@
     {
      "start": "2027-01-03T01:00:00Z",
      "stop": "2027-01-03T01:15:00Z",
-     "title": "Serie A: AS Roma vs Frosinone",
-     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "AS Roma",
-     "away": "Frosinone"
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2027-01-03T01:15:00Z",
@@ -1175,11 +861,11 @@
     {
      "start": "2027-01-03T05:00:00Z",
      "stop": "2027-01-03T05:15:00Z",
-     "title": "Serie A: AS Roma vs Frosinone",
-     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "AS Roma",
-     "away": "Frosinone"
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2027-01-03T05:15:00Z",
@@ -1211,11 +897,11 @@
     {
      "start": "2027-01-03T07:30:00Z",
      "stop": "2027-01-03T07:45:00Z",
-     "title": "Serie A: AS Roma vs Frosinone",
-     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "AS Roma",
-     "away": "Frosinone"
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2027-01-03T07:45:00Z",
@@ -1247,11 +933,11 @@
     {
      "start": "2027-01-03T10:00:00Z",
      "stop": "2027-01-03T10:15:00Z",
-     "title": "Serie A: AS Roma vs Frosinone",
-     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "AS Roma",
-     "away": "Frosinone"
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2027-01-03T10:15:00Z",
@@ -1292,11 +978,11 @@
     {
      "start": "2027-01-03T16:00:00Z",
      "stop": "2027-01-03T16:15:00Z",
-     "title": "Serie A: AS Roma vs Frosinone",
-     "desc": "From Olimpico Stadium in Rome, Lazio, Italy.",
-     "competition": "Serie A",
-     "home": "AS Roma",
-     "away": "Frosinone"
+     "title": "Serie A Extended Highlights",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
      "start": "2027-01-03T16:15:00Z",
@@ -1315,6 +1001,177 @@
      "competition": null,
      "home": null,
      "away": null
+    },
+    {
+     "start": "2027-01-03T17:00:00Z",
+     "stop": "2027-01-03T19:00:00Z",
+     "title": "Serie A: Parma vs Napoli",
+     "desc": "From Ennio Tardini Stadium in Parma, Parma, Italy.",
+     "competition": "Serie A",
+     "home": "Parma",
+     "away": "Napoli"
+    },
+    {
+     "start": "2027-01-03T19:00:00Z",
+     "stop": "2027-01-03T19:45:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T19:45:00Z",
+     "stop": "2027-01-03T22:00:00Z",
+     "title": "Serie A: Bologna vs Juventus",
+     "desc": "From Renato Dall'Ara Stadium in Bologna, Bologna, Italy.",
+     "competition": "Serie A",
+     "home": "Bologna",
+     "away": "Juventus"
+    },
+    {
+     "start": "2027-01-03T22:00:00Z",
+     "stop": "2027-01-03T23:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-03T23:00:00Z",
+     "stop": "2027-01-04T00:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T00:00:00Z",
+     "stop": "2027-01-04T00:30:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T00:30:00Z",
+     "stop": "2027-01-04T03:00:00Z",
+     "title": "MASL Soccer: St. Louis Ambush at San Diego Sockers",
+     "desc": "From Frontwave Arena in Oceanside, Calif.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T03:00:00Z",
+     "stop": "2027-01-04T04:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T04:00:00Z",
+     "stop": "2027-01-04T05:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T05:00:00Z",
+     "stop": "2027-01-04T06:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T06:00:00Z",
+     "stop": "2027-01-04T07:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T07:00:00Z",
+     "stop": "2027-01-04T08:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T08:00:00Z",
+     "stop": "2027-01-04T09:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T09:00:00Z",
+     "stop": "2027-01-04T10:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T10:00:00Z",
+     "stop": "2027-01-04T11:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T11:00:00Z",
+     "stop": "2027-01-04T12:00:00Z",
+     "title": "Scoreline: Soccer Highlights & Analysis",
+     "desc": "News impacting global football and match highlights.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T12:00:00Z",
+     "stop": "2027-01-04T13:00:00Z",
+     "title": "CBS Sports Golazo Matchday",
+     "desc": "",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T13:00:00Z",
+     "stop": "2027-01-04T15:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
+    },
+    {
+     "start": "2027-01-04T15:00:00Z",
+     "stop": "2027-01-04T17:00:00Z",
+     "title": "Morning Footy",
+     "desc": "Kick off the day with our daily morning soccer show, bringing the latest news from across the globe.",
+     "competition": null,
+     "home": null,
+     "away": null
     }
    ]
   },
@@ -1322,181 +1179,141 @@
    "ok": true,
    "programmes": [
     {
-     "start": "2026-12-31T17:00:00.000Z",
-     "stop": "2026-12-31T18:00:00.000Z",
-     "title": "Best of Morning Footy 2026",
-     "episode": "Best of Morning Footy 2026",
-     "desc": "The best moments of Morning Footy in 2026.",
+     "start": "2027-01-01T15:00:00.000Z",
+     "stop": "2027-01-01T17:00:00.000Z",
+     "title": "EFL Championship - The Golazo Show",
+     "episode": "EFL Championship - The Golazo Show",
+     "desc": "Whip-around program featuring every goal from EFL Championship matches as they are played simultaneously.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2026-12-31T18:00:00.000Z",
-     "stop": "2026-12-31T19:00:00.000Z",
-     "title": "UEFA Champions League - Top 50 Goals of 2026",
-     "episode": "UEFA Champions League - Top 50 Goals of 2026",
-     "desc": "The top 50 goals in 2026 from the UEFA Champions League.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T19:00:00.000Z",
-     "stop": "2026-12-31T19:42:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 1",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T19:42:00.000Z",
-     "stop": "2026-12-31T20:22:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 2",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T20:22:00.000Z",
-     "stop": "2026-12-31T21:00:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 3",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T21:00:00.000Z",
-     "stop": "2026-12-31T23:30:00.000Z",
-     "title": "MASL Soccer",
-     "episode": "Kansas City Comets at St. Louis Ambush",
-     "desc": "From The Family Arena in Saint Charles, Mo.",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2026-12-31T23:30:00.000Z",
-     "stop": "2026-12-31T23:45:00.000Z",
-     "title": "UCL Extended Highlights",
-     "episode": "Barcelona vs. Man. City",
+     "start": "2027-01-01T17:00:00.000Z",
+     "stop": "2027-01-01T17:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": "UCL Extended Highlights",
-     "home": "Barcelona",
-     "away": "Man. City"
+     "competition": null,
+     "home": null,
+     "away": null
     },
     {
-     "start": "2026-12-31T23:45:00.000Z",
-     "stop": "2027-01-01T00:00:00.000Z",
-     "title": "UCL Extended Highlights",
-     "episode": "Arsenal vs. Real Madrid",
+     "start": "2027-01-01T17:30:00.000Z",
+     "stop": "2027-01-01T19:30:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Burnley vs. Sheffield United",
+     "desc": "From Turf Moor in Burnley, Lancashire, England.",
+     "competition": "EFL Championship",
+     "home": "Burnley",
+     "away": "Sheffield United"
+    },
+    {
+     "start": "2027-01-01T19:30:00.000Z",
+     "stop": "2027-01-01T20:00:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
      "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
-     "competition": "UCL Extended Highlights",
-     "home": "Arsenal",
-     "away": "Real Madrid"
-    },
-    {
-     "start": "2027-01-01T00:00:00.000Z",
-     "stop": "2027-01-01T00:42:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 1",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T00:42:00.000Z",
-     "stop": "2027-01-01T01:22:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 2",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-01T20:00:00.000Z",
+     "stop": "2027-01-01T22:00:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Wrexham vs. Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "EFL Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-01T22:00:00.000Z",
+     "stop": "2027-01-01T22:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T01:22:00.000Z",
-     "stop": "2027-01-01T02:00:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 3",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-01T22:30:00.000Z",
+     "stop": "2027-01-01T23:00:00.000Z",
+     "title": "Inside Serie A",
+     "episode": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T02:00:00.000Z",
-     "stop": "2027-01-01T02:42:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 1",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-01T23:00:00.000Z",
+     "stop": "2027-01-02T00:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EA Sports FC Supercup -- Inter vs. Lazio",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EA Sports FC Supercup -- Inter",
+     "away": "Lazio"
+    },
+    {
+     "start": "2027-01-02T00:00:00.000Z",
+     "stop": "2027-01-02T01:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T02:42:00.000Z",
-     "stop": "2027-01-01T03:22:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 2",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-02T01:00:00.000Z",
+     "stop": "2027-01-02T03:00:00.000Z",
+     "title": "EFL Championship",
+     "episode": "Wrexham vs. Bolton Wanderers",
+     "desc": "From STōK Cae Ras in Wrexham, Wales, United Kingdom.",
+     "competition": "EFL Championship",
+     "home": "Wrexham",
+     "away": "Bolton Wanderers"
+    },
+    {
+     "start": "2027-01-02T03:00:00.000Z",
+     "stop": "2027-01-02T03:30:00.000Z",
+     "title": "CBS Sports Golazo Matchday",
+     "episode": "CBS Sports Golazo Matchday",
+     "desc": "CBS Sports Golazo Network is the year-round, 24/7 home for soccer fans with free matches, highlights, news and analysis.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T03:22:00.000Z",
-     "stop": "2027-01-01T04:00:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 3",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-02T03:30:00.000Z",
+     "stop": "2027-01-02T04:00:00.000Z",
+     "title": "Inside Serie A",
+     "episode": "Inside Serie A",
+     "desc": "Preview of this weekend's Italian league soccer matches.",
      "competition": null,
      "home": null,
      "away": null
     },
     {
-     "start": "2027-01-01T04:00:00.000Z",
-     "stop": "2027-01-01T04:42:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 1",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
+     "start": "2027-01-02T04:00:00.000Z",
+     "stop": "2027-01-02T05:00:00.000Z",
+     "title": "90 in 60",
+     "episode": "EA Sports FC Supercup -- Inter vs. Lazio",
+     "desc": "Best of the football match in 60 minutes.",
+     "competition": "90 in 60",
+     "home": "EA Sports FC Supercup -- Inter",
+     "away": "Lazio"
     },
     {
-     "start": "2027-01-01T04:42:00.000Z",
-     "stop": "2027-01-01T05:22:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 2",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T05:22:00.000Z",
-     "stop": "2027-01-01T06:00:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 3",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
-     "competition": null,
-     "home": null,
-     "away": null
-    },
-    {
-     "start": "2027-01-01T06:00:00.000Z",
-     "stop": "2027-01-01T06:42:00.000Z",
-     "title": "Coast to Coast",
-     "episode": "Episode 1",
-     "desc": "From Los Angeles to New York and everything in between, Nico Cantor discovers the unique people, places, cultures and so",
+     "start": "2027-01-02T05:00:00.000Z",
+     "stop": "2027-01-02T06:00:00.000Z",
+     "title": "You Don't Know Where I'm From, Dawg",
+     "episode": "You Don't Know Where I'm From, Dawg",
+     "desc": "This five-part documentary series recounts Clint Dempsey's dramatic, improbable journey from a trailer in Texas to socce",
      "competition": null,
      "home": null,
      "away": null
