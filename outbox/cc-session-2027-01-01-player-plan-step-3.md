@@ -7,6 +7,9 @@ Steps 4 to 9 stay held.
 deployed, so the check cannot be green or red on live data yet: one read of the live relay during the build answered 403,
 which the check reports as NOT VERIFIED and exit 1.
 
+**State at 2027-01-01 15:05 UTC: released; the done condition is not met yet.** The section "Released 2027-01-01" at the end
+is the record.
+
 My reading of the owner's words, not the owner's words:
 
 - "Read." answers the plan's row on the provider's terms ("you read them; not read or judged here | before 3"). It is recorded
@@ -97,3 +100,62 @@ is now one of the on-purpose breaks ("only matches with the full-time mark are c
 |---|---|---|---|
 | the check red on purpose, on live data | the relay's deploy (the owner's yes) | the route answers 200 | a dispatch of `player-rows-daily` before the fill is red, every competition is under 95%, and its first line says how many stored matches have rows |
 | the 95% read back, with the rest listed | the fill, the finishing pass's backlog, the rows pass | every competition's line is at 95% or more | a dispatch of `player-rows-daily` is green; `--list` prints every stored match without rows |
+
+## Released 2027-01-01
+
+The owner's answer to the question that named each action: "Yes you all, for all". I read it as the yes to every action
+in that question, and that reading is mine. Times are UTC. The relay's side (the deploy, the fill, the first hourly pass,
+the rows read back) is in field-relay-nba's session doc of the same name.
+
+| what | when | result |
+|---|---|---|
+| this repository pushed | 13:39 | `f41e9da5`; verify run 53146296732 and guards run 53146296781 green |
+| the daily check on a runner, once | 13:40:15 | run 53146322251, exit 1 |
+| the same check, read from this session's sandbox with `--list` | 14:33:29 | exit 1 |
+
+### The runner run
+
+- Self-test 73 of 73 and 53 of 53 on-purpose breaks caught, in the same run as the live read.
+- The live read: "0 of 0 stored matches have player rows, in 11 competitions" and `FAIL the hourly pass has left no
+  readable record`. The relay's deploy had finished two minutes earlier and its hourly pass had not run yet. No competition
+  lines were printed.
+
+### The sandbox read, after the pass's first record (14:30:06)
+
+"200 of 1529 stored matches have player rows, in 11 competitions; not counted yet: 229 stored under 24 hours ago and still
+waiting; not judged: 49 stored matches outside those competitions".
+
+| competition | stored | counted | with rows | share | |
+|---|---|---|---|---|---|
+| bundesliga | 125 | 105 | 17 | 16.2% | UNDER |
+| conference | 36 | 36 | 36 | 100.0% | |
+| eflchamp | 289 | 243 | 40 | 16.5% | UNDER |
+| eflcup | 4 | 4 | 4 | 100.0% | |
+| epl | 179 | 155 | 26 | 16.8% | UNDER |
+| europa | 180 | 180 | 18 | 10.0% | UNDER |
+| laliga | 172 | 147 | 20 | 13.6% | UNDER |
+| ligue1 | 126 | 106 | 9 | 8.5% | UNDER |
+| mls | 316 | 263 | 3 | 1.1% | UNDER |
+| seriea | 160 | 137 | 20 | 14.6% | UNDER |
+| ucl | 171 | 153 | 7 | 4.6% | UNDER |
+| all | 1,758 | 1,529 | 200 | | |
+
+It lists the 1,558 stored matches without rows, each with its state: 342 waiting for the full-time copy, 779 for their
+files and 437 for their rows. No match had a recorded reason yet. The 779 is the pass's count at 14:30; the fill's last run
+ended at 14:57 and left 10 matches to ask.
+
+### What "seen to fail on purpose" has, and what it lacks
+
+- It has: the check red on live data on a runner, for a missing pass; and red from the sandbox, for competitions under 95%.
+- It lacks the artifact the "Unblock" table named, a runner run before the fill with every competition under 95%. The one
+  runner run came before the pass's first record, so it printed no competition lines, and the read that shows them was
+  made from the sandbox after the fill had begun.
+- The scheduled run of 2027-01-02 13:20 is the first runner run that will print competition lines. It will be red.
+
+### Not done
+
+- The done condition. 342 stored matches had no full-time mark at 14:30. The relay's finishing pass marks about 10 an hour
+  and the rows follow at 200 matches an hour, so every competition's line can be read against 95% in about a day and a half.
+- The owner's ruling on what the 95% counts, and on early qualifying rounds ("Two readings in it are mine", and the plan).
+- Two errors of mine in the release are listed in the relay's session doc.
+
