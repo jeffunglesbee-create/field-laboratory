@@ -1,0 +1,43 @@
+# Does every match in the relay's store have its player rows? Player plan step 3 (docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md): "Safeguards: a daily check
+# fails when a finished match has no player rows, so a key that stops working or a stalled pass shows up the next day."
+#
+# scripts/player-rows-daily-check.mjs reads one public route of the relay (GET /quality/player-rows) and fails on a stalled hourly pass, a refusal by the provider, a
+# stored match still waiting (for its full-time copy, its files or its rows) after 24 hours, or a competition with under 95% of its stored matches in the table. A
+# stored match is one the relay captured in play, so a day later it counts as finished. It holds no secret and writes nothing. The self-test and the on-purpose breaks run first: a check that cannot fail must not report green.
+#
+# Daily at 13:20 UTC, and on request: the read-back of step 3's done condition is a dispatch of this workflow, and so is the run that shows it red before the fill.
+name: player-rows-daily
+
+on:
+  schedule:
+    - cron: '20 13 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: The check can fail (self-test, then every rule broken on purpose)
+        run: |
+          node scripts/player-rows-daily-check.mjs --self-test
+          node scripts/player-rows-daily-check.mjs --mutate
+
+      - name: Every match in the relay's store has its player rows
+        run: |
+          set -o pipefail
+          node scripts/player-rows-daily-check.mjs --list | tee player-rows-daily.txt
+
+      - name: The result, in the run summary
+        if: always()
+        run: |
+          if [ -f player-rows-daily.txt ]; then head -60 player-rows-daily.txt >> "$GITHUB_STEP_SUMMARY"; fi
