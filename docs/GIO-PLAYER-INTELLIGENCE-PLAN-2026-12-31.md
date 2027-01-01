@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
 **Status: HELD. Do not start until the owner says so.** Owner, 2026-12-31: "All picks approved. Do not start plan".
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Steps 2 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is started (2026-12-31; owner: "Start step 2, store last season's start as unknown"): the definition of each measure is built, and the step's done condition is not met yet. Steps 3 to 9 are not started and stay held. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -101,9 +101,11 @@ season's); that the key has no limit; why player sums sit a few off the team tot
 read before step 3. Record: field-relay-nba `outbox/cc-session-2026-12-31-player-plan-step-1.md`, evidence
 `outbox/bsd-player-numbers-20261231T224927Z.json` and `.txt`.
 
-**For your ruling before step 4:** how last season's "start" is stored in those 9 competitions. Unknown keeps this plan's
-rule that a player with no id is never matched by name. The other way is to find him on the sheet by name: looking 106
-players up on last season's sheets by the name their id carries this season missed 4.
+**Ruled 2026-12-31** (owner: "store last season's start as unknown"; decision 5). The question was how last season's
+"start" is stored where the sheets carry no player ids. My reading of the ruling, not the owner's words: every 2025-26 row
+carries start as unknown, in all 11 competitions (the two whose sampled sheets do carry ids are stored the same way), so the
+last-season fill has no use for the team sheets and asks three things a match, not four. A player with no id is still never
+matched by name. In the definition this is the caller's `startUnknownByRuling` (step 2).
 
 **2. One definition for each player measure**, built in the laboratory, used by the relay. About 2 hours.
 Minutes, start, position, shot, on target, xG, goal, assist, pass, tackle, interception, duel, card. Shot reading stays in
@@ -282,6 +284,7 @@ included), injury forecasts, tracking data, and joining a second provider's play
 | 2 | Store last season too (step 4)? | Yes. The development plan asks for comparisons across seasons |
 | 3 | Who is a player compared with? | Same position, same league, 450 minutes or more (five full matches) |
 | 4 | Which sport second? | Hockey: in season, and the laboratory reads the NHL's own feed |
+| 5 | How is last season's "start" stored? (asked after step 1) | "store last season's start as unknown" |
 
 ## Owner notes, 2026-12-31
 

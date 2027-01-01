@@ -173,6 +173,14 @@ jobs:
           node scripts/probe-espn-scoreboard-leaders.mjs --self-test
           node scripts/mutate-probe-espn-scoreboard-leaders.mjs
 
+      # Player plan step 2 (docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md): the one definition of each player measure (minutes, start, position, shot, on target, xG, goal,
+      # assist, pass, tackle, interception, duel, card). Built here, carried byte-identical by field-relay-nba. The test runs on made-up matches; the harness breaks one rule at
+      # a time in a copy and requires the test to go red. What a real match gives is the relay's run (field-relay-nba scripts/player-measures-real-matches.mjs).
+      - name: The player-measure definition can be made to fail
+        run: |
+          node scripts/check-player-measures.mjs --self-test
+          node scripts/mutate-player-measures.mjs
+
       # Neither of these fails the build. STALE is a finding for a human —
       # rewriting a proof doc's numbers is a judgement about what the doc is
       # arguing, and that is a separate decision from detecting the drift.
