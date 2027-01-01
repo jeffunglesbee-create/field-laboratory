@@ -1,7 +1,7 @@
 # Player intelligence: plan from the player reader
 
-**Status: step 4 is built and its release is approved (owner, 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named the pushes, the three runner runs of the fill and the rows); the pushes, the fill and the rows follow, and step 4 is not done until its count is read back; steps 5 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
-Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is built and released (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run and the hourly pass is writing rows. Its done condition, 95% of each competition read back, is not met yet. The finishing pass was raised from 10 to 100 matches a run the same day, so it is expected within hours, not in a day and a half. Step 4 is built locally (2027-01-01 UTC; not pushed, not run); steps 5 to 9 are not started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
+**Status: step 3 is done (read back 2027-01-01 22:35 UTC: every competition has player rows for 98.8% or more of its stored matches). Step 4 is released (owner, 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named the pushes, the three runner runs of the fill and the rows): pushed to the three main branches at 22:08 UTC, and the plan run listed 3,916 matches of last season, 3,908 of them finished; the pilot, the full fill and the rows follow, and step 4 is not done until its count is read back; steps 5 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
+Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is done (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run, and at the read-back of 22:35 UTC 1,765 of the 1,770 stored matches had player rows, every competition at 98.8% or more, the five others listed. Step 4 is released (pushed 2027-01-01 22:08 UTC; its fill and its count are not finished); steps 5 to 9 are not started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
 (`docs/GIO-INTELLIGENCE-CONTRACTS-2026-12-26.md`) and the player reader (field-relay-nba
@@ -168,7 +168,7 @@ shows up the next day. League and position figures are worked out when a match f
 reads a whole league on one request.
 Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed, and the
 daily check has been seen to fail on purpose.
-**Built and released 2027-01-01 (UTC). The done condition is not met yet.** Owner: "Read. Start step 3." The reading that
+**Built and released 2027-01-01 (UTC). Done: the condition was read back at 22:35 UTC the same day (the last bullet before step 4).** Owner: "Read. Start step 3." The reading that
 those words cover the build and its records, and that the release is asked for at this plan's review point, is mine. The
 release was asked for there, and the owner's answer to the question that named each action was "Yes you all, for all".
 - **In the relay (five commits, on its main branch since 2027-01-01 12:56 UTC, the first a fix to the deploy's import check that the new file needs):** a third hourly pass beside the finishing pass. For up to 10 finished stored matches
@@ -236,6 +236,18 @@ release was asked for there, and the owner's answer to the question that named e
   is at 95%, for the reason it prints. It leaves a waiting match out of the count for 24 hours after the store's last
   write, so the read-back gives each competition's share over all its stored matches as well. Records:
   `outbox/cc-session-2027-01-01-player-plan-step-3.md` here and in field-relay-nba.
+- **Read back 2027-01-01 22:35 UTC, after the 22:30 run: done.** 1,765 of the 1,770 stored matches of the eleven
+  competitions have player rows (74,357 player rows, 0 refused). Share of each competition's stored matches: bundesliga
+  125 of 125, conference 36 of 36, eflchamp 298 of 300 (99.3%), eflcup 4 of 4, epl 179 of 180 (99.4%), europa 180 of 180,
+  laliga 170 of 172 (98.8%), ligue1 126 of 126, mls 316 of 316, seriea 160 of 160, ucl 171 of 171. The rest, listed:
+  `eflchamp/214204` (the provider's answer holds no player rows; the relay asks again every six hours and records it as
+  given up after 3 refusals) and four matches played that day that wait for a full-time copy (`epl/209720`,
+  `eflchamp/214012`, `laliga/213523`, `laliga/213528`). The daily check itself still exits 1, for `eflchamp/214204` alone
+  (no rows and no recorded reason a day after its last write); that verdict is not this step's done condition. Seen to
+  fail: red on a runner at 13:40 and at 17:53 (9 of 11 competitions under 95%, each named). The form the session doc
+  once named, every competition red on a runner before the fill, was never captured. The open question on early
+  qualifying rounds does not change the count: every stored match of ucl, europa and conference has rows. The "Not done"
+  bullet above is as it stood at 17:30.
 
 **4. Store last season** the same way. About 1 hour to build, a few hours to fill (my estimate: 3,500 matches, four requests
 each). Finality comes from the match status; the old match checked has no full-time mark. Write down which statuses count as

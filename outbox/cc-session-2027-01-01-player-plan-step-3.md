@@ -10,6 +10,9 @@ which the check reports as NOT VERIFIED and exit 1.
 **State at 2027-01-01 15:05 UTC: released; the done condition is not met yet.** The section "Released 2027-01-01" at the end
 is the record.
 
+**State at 2027-01-01 22:35 UTC: the done condition is met.** The section "The done condition, read back" at the end is the
+record. The check itself still exits 1 for one match, which that section explains.
+
 My reading of the owner's words, not the owner's words:
 
 - "Read." answers the plan's row on the provider's terms ("you read them; not read or judged here | before 3"). It is recorded
@@ -200,4 +203,58 @@ and 644 for their rows. No match had a recorded reason.
 - The owner's ruling on early qualifying rounds (the plan). What the 95% counts is ruled: "Store" (the section on the two
   readings).
 - Two errors of mine in the release are listed in the relay's session doc.
+
+
+## The done condition, read back (2027-01-01 22:35 UTC)
+
+The plan: "Done when at least 95% of finished matches in each competition have player rows, read back, with the rest listed,
+and the daily check has been seen to fail on purpose." The owner's ruling on what the 95% counts: "Store".
+
+The read: `node scripts/player-rows-daily-check.mjs --list` from this session's sandbox, against the live relay, after the
+relay's 22:30 run. Exit 1. Its output, whole:
+
+```
+player-rows-daily-check FAIL at 2027-01-01T22:35:31.352Z (live read of https://field-relay-nba.jeffunglesbee.workers.dev/quality/player-rows): 1765 of 1766 stored matches have player rows, in 11 competitions; not counted yet: 4 stored under 24 hours ago and still waiting; not judged: 49 stored matches outside those competitions; in no count: a match the store never captured; last season: NOT JUDGED (the relay's fill has left no record)
+this season: FAIL; last season: NOT JUDGED
+the relay's hourly record is of 2027-01-01T22:30:06.995Z; its table holds 1765 matches now: 1765 with rows (74357 player rows), 0 refused
+                                                  with a recorded reason        waiting
+competition   stored counted with-rows   share  no-full-time given-up refused  full-time files  rows under-24h
+bundesliga       125     125       125  100.0%             0        0       0          0     0     0         0
+conference        36      36        36  100.0%             0        0       0          0     0     0         0
+eflchamp         300     299       298   99.7%             0        0       0          1     1     0         1
+eflcup             4       4         4  100.0%             0        0       0          0     0     0         0
+epl              180     179       179  100.0%             0        0       0          1     0     0         1
+europa           180     180       180  100.0%             0        0       0          0     0     0         0
+laliga           172     170       170  100.0%             0        0       0          2     0     0         2
+ligue1           126     126       126  100.0%             0        0       0          0     0     0         0
+mls              316     316       316  100.0%             0        0       0          0     0     0         0
+seriea           160     160       160  100.0%             0        0       0          0     0     0         0
+ucl              171     171       171  100.0%             0        0       0          0     0     0         0
+every stored match without rows (5):
+  eflchamp/214012  waiting-full-time  stored 2027-01-01T21:33:26.948Z
+  eflchamp/214204  waiting-files  stored 2026-12-27T12:30:37.331Z  rows_empty
+  epl/209720  waiting-full-time  stored 2027-01-01T21:50:33.278Z
+  laliga/213523  waiting-full-time  stored 2027-01-01T19:32:24.073Z
+  laliga/213528  waiting-full-time  stored 2027-01-01T19:33:33.789Z
+FAIL 1 stored match(es) have no player rows and no recorded reason more than 24.0 hours after the store last wrote them: eflchamp/214204 (waiting-files, stored 2026-12-27T12:30:37.331Z)
+```
+
+- **The share.** Over all stored matches, the lowest competition is laliga at 170 of 172 (98.8%); over the matches the
+  check counts, eflchamp at 298 of 299 (99.7%). All eleven: 1,765 of 1,770.
+- **The rest, listed.** The five lines above. Four were played on 2027-01-01 and wait for the finishing pass's full-time
+  copy. `eflchamp/214204` was stored on 2026-12-27 and the provider's answer for it holds no player rows.
+- **Why the exit is still 1.** The one FAIL line: `eflchamp/214204` has no rows and no recorded reason more than 24 hours
+  after the store last wrote it. The relay records a reason (`given-up`) after 3 refusals six hours apart; the status
+  route does not show how many it has. That is the check's verdict on one match, and it is not the done condition.
+  At the read of 21:35 the same line named 14 matches; 13 of them have rows now.
+- **Last season.** "NOT JUDGED (the relay's fill has left no record)": step 4's deploy was still running at this read.
+- **Seen to fail on purpose.** As the section "What "seen to fail on purpose" has, and what it lacks" says: red on a
+  runner twice on live data, the second time with 9 of 11 competitions named. The runner run before the fill with every
+  competition under 95% was never captured, and cannot be now.
+- **Early qualifying rounds.** The open question does not change this count: every stored match of ucl, europa and
+  conference has rows.
+- **The earlier "Not done" section** is as it stood before this read.
+
+Not shown: a scheduled runner run with competition lines (the first is 2027-01-02 13:20 UTC, and it judges last season
+too); that the five matches get their rows or a recorded reason. The relay's session doc has the runs hour by hour.
 
