@@ -7,6 +7,11 @@ field-relay-nba `outbox/cc-session-2027-01-01-player-plan-step-4.md`.
 does not serve last season's two records yet, so against the live relay this check says `last season: NOT JUDGED`.
 Every push, runner run and database change waits for the owner's yes.
 
+**Update, 2027-01-02 03:37 UTC: done.** The full fill finished at 02:20 UTC in two runs (the first stopped at 01:43 UTC
+on one failed write to the store): 3,908 of 3,908 finished matches are stored. After the hourly pass of 03:30 UTC this
+check passes for both seasons, and every competition's 2025-26 season has player rows for 95.7% or more of its finished
+matches, 3,877 of 3,908 in all (section "Done: what this check read").
+
 **Update, 2027-01-01 23:33 UTC: released.** Pushed at 22:08 UTC; the plan run and the 25-match pilot are green; this
 check was seen red for last season at 22:56:57 UTC; the hourly pass of 23:30 UTC wrote the pilot's rows; the full fill is
 running. Step 4 is not done until its count is read back (section "Released: what this check read").
@@ -171,3 +176,49 @@ and the one FAIL line for `eflchamp/214204`.
 
 **STAGED 3, the done condition: open.** It waits for the full fill and the hourly passes.
 
+## Done: what this check read (2027-01-02, 03:36 UTC)
+
+The relay's record (section "Done" there) has the two fill runs and the requests made. What concerns this repository:
+
+**The fill finished.** Its first run (relay run 53216855081) stored 3,340 matches and stopped at 01:43 UTC on one failed
+write to the store (HTTP 502). A resumed run (53232164604, 01:53 to 02:20 UTC) stored the other 543. The fill's record of
+02:20:31 UTC counts 3,916 listed, 3,908 finished, 3,908 stored and none left.
+
+**STAGED 3, the done condition: met.** `node scripts/player-rows-daily-check.mjs --list` at 03:36:54 UTC, exit 0. Its
+first three lines:
+
+```
+player-rows-daily-check PASS at 2027-01-02T03:36:54.725Z (live read of https://field-relay-nba.jeffunglesbee.workers.dev/quality/player-rows): 1766 of 1767 stored matches have player rows, in 11 competitions; not counted yet: 3 stored under 24 hours ago and still waiting; not judged: 49 stored matches outside those competitions; in no count: a match the store never captured; last season: 3877 of 3908 finished matches have player rows
+this season: PASS; last season: PASS
+the relay's hourly record is of 2027-01-02T03:30:07.000Z; its table holds 5643 matches now: 5643 with rows (237226 player rows), 0 refused
+```
+
+Last season, as the check printed it (the fill's columns and the pass's refusals were 0 in every row and are left out):
+
+| competition | season | listed | finished | with rows | share | waiting for rows |
+|---|---|---|---|---|---|---|
+| bundesliga | 228 | 308 | 308 | 308 | 100.0% | 0 |
+| conference | 1607 | 409 | 409 | 409 | 100.0% | 0 |
+| eflchamp | 243 | 561 | 557 | 533 | 95.7% | 24 |
+| eflcup | 1093 | 93 | 93 | 93 | 100.0% | 0 |
+| epl | 337 | 380 | 380 | 380 | 100.0% | 0 |
+| europa | 280 | 271 | 271 | 271 | 100.0% | 0 |
+| laliga | 294 | 380 | 380 | 380 | 100.0% | 0 |
+| ligue1 | 317 | 311 | 309 | 309 | 100.0% | 0 |
+| mls | 159 | 540 | 540 | 533 | 98.7% | 7 |
+| seriea | 358 | 382 | 380 | 380 | 100.0% | 0 |
+| ucl | 268 | 281 | 281 | 281 | 100.0% | 0 |
+
+The 31 matches without rows are the ones the resumed run stored last (files written 02:19:15 to 02:20:26 UTC): 24 of
+`eflchamp` and 7 of `mls`, each printed as `waiting-rows` with no reason recorded. The pass of 03:30 UTC wrote its limit
+of 1,000 matches and these are what it left; the next pass takes them. They are not a condition of done: the lowest
+share is 95.7%.
+
+This season's half: 1,766 of 1,767 judged matches have rows. The one without is `eflchamp/214204`, given up with the
+reason `rows_empty` (the provider's answer holds no player rows). Three matches stored under 24 hours before the read
+wait for a full-time copy (`eflchamp/214012`, `laliga/213523`, `laliga/213528`) and are not counted yet.
+
+**Both seasons:** 5,643 matches with rows and 237,226 player rows, 0 refused. The plan's estimate was roughly 220,000.
+
+**Not read here:** the passes of 00:30 and 01:30 UTC one by one. After the pass of 02:30 UTC 2,877 of 3,908 matches had
+rows; the pass of 03:30 UTC wrote 1,000 more.
