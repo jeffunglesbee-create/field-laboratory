@@ -1,0 +1,451 @@
+{
+ "made_by": "scripts/player-intel-record.mjs",
+ "input_sha256": "ce3d3722e922c7512c26d2f23ab2616cff884e0b859c128b66d6f6b15964c128",
+ "added_matches_check": {
+  "a_preseason_match_and_an_unmarked_match_change_no_entry": true,
+  "both_are_listed_as_left_out": true,
+  "marked_as_league_matches_they_change_the_record": true
+ },
+ "record": {
+  "player": {
+   "id": "528",
+   "name": "João Gomes"
+  },
+  "rules": {
+   "latest": 5,
+   "one_in": 60,
+   "arrangements": 20000,
+   "compare_minutes": 450,
+   "fewest_others": 10,
+   "figures": [
+    "minutes",
+    "start",
+    "position",
+    "shot",
+    "on_target",
+    "xg",
+    "goal",
+    "assist",
+    "pass",
+    "tackle",
+    "interception",
+    "card",
+    "duel"
+   ]
+  },
+  "left_out": [],
+  "entries": [
+   {
+    "analysis": "change",
+    "figure": "minutes",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "minutes a match: 56 minutes a match (278 in 5 matches) in the last 5 matches and 55 minutes a match (711 in 13 matches) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,568 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "start",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "share of matches started: 4 of 5 matches started in the last 5 matches and 9 of 13 matches started in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,568 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "position",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "position: no match differs from the others"
+   },
+   {
+    "analysis": "change",
+    "figure": "shot",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots per 90 minutes: 1.6 shots per 90 minutes (5 in 278 minutes) in the last 5 matches and 0.3 shots per 90 minutes (2 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 2,141 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "on_target",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots on target per 90 minutes: 1.0 shots on target per 90 minutes (3 in 278 minutes) in the last 5 matches and 0.0 shots on target per 90 minutes (0 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 1,629 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "xg",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "expected goals per 90 minutes: 0.16 expected goals per 90 minutes (0.50 in 278 minutes) in the last 5 matches and 0.03 expected goals per 90 minutes (0.26 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 3,196 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "goal",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "goals per 90 minutes: 0.65 goals per 90 minutes (2 in 278 minutes) in the last 5 matches and 0.00 goals per 90 minutes (0 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 958 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "assist",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "assists per 90 minutes: 0.00 assists per 90 minutes (0 in 278 minutes) in the last 5 matches and 0.28 assists per 90 minutes (2 in 645 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,341 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "pass",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "passes per 90 minutes: 56.3 passes per 90 minutes (174 in 278 minutes) in the last 5 matches and 40.8 passes per 90 minutes (322 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 7,443 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "tackle",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "tackles per 90 minutes: 4.2 tackles per 90 minutes (13 in 278 minutes) in the last 5 matches and 3.5 tackles per 90 minutes (28 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,568 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "interception",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "interceptions per 90 minutes: 0.0 interceptions per 90 minutes (0 in 278 minutes) in the last 5 matches and 1.0 interceptions per 90 minutes (8 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 7,252 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "card",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "cards per 90 minutes: 1.29 cards per 90 minutes (4 in 278 minutes) in the last 5 matches and 0.63 cards per 90 minutes (5 in 711 minutes) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,162 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "change",
+    "figure": "duel",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "share of duels won: 49% of duels won (25 of 51) in the last 5 matches and 54% of duels won (54 of 100) in the 13 matches before. Of all 8,568 ways to choose 5 of the 18 matches, 8,568 move one of the 12 figures as far, the one that happened among them"
+   },
+   {
+    "analysis": "trend",
+    "figure": "shot",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots per 90 minutes: 0.2 shots per 90 minutes (1 in 571 minutes) in the first 9 matches and 1.3 shots per 90 minutes (6 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 6,371 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "on_target",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots on target per 90 minutes: 0.0 shots on target per 90 minutes (0 in 571 minutes) in the first 9 matches and 0.6 shots on target per 90 minutes (3 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 6,162 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "xg",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "expected goals per 90 minutes: 0.02 expected goals per 90 minutes (0.13 in 571 minutes) in the first 9 matches and 0.13 expected goals per 90 minutes (0.63 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 8,832 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "goal",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "goals per 90 minutes: 0.00 goals per 90 minutes (0 in 571 minutes) in the first 9 matches and 0.43 goals per 90 minutes (2 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 5,630 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "assist",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "assists per 90 minutes: 0.32 assists per 90 minutes (2 in 571 minutes) in the first 9 matches and 0.00 assists per 90 minutes (0 in 352 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 8,470 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "pass",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "passes per 90 minutes: 40.8 passes per 90 minutes (259 in 571 minutes) in the first 9 matches and 51.0 passes per 90 minutes (237 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 7,861 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "tackle",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "tackles per 90 minutes: 3.3 tackles per 90 minutes (21 in 571 minutes) in the first 9 matches and 4.3 tackles per 90 minutes (20 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 10,000 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "interception",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "interceptions per 90 minutes: 1.3 interceptions per 90 minutes (8 in 571 minutes) in the first 9 matches and 0.0 interceptions per 90 minutes (0 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 7,720 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "card",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "cards per 90 minutes: 0.63 cards per 90 minutes (4 in 571 minutes) in the first 9 matches and 1.08 cards per 90 minutes (5 in 418 minutes) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 9,996 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "trend",
+    "figure": "duel",
+    "matches": 18,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "share of duels won: 51% of duels won (41 of 80) in the first 9 matches and 54% of duels won (38 of 71) in the last 9 matches. Of 10,000 orders of the 18 matches, drawn from a fixed start, 10,000 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "shot",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots per 90 minutes: 0.7 shots per 90 minutes (5 in 673 minutes) against 1.6 shots per 90 minutes (2,362 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 12,047 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "on_target",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "shots on target per 90 minutes: 0.4 shots on target per 90 minutes (3 in 673 minutes) against 0.5 shots on target per 90 minutes (752 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 19,999 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "xg",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "expected goals per 90 minutes: 0.07 expected goals per 90 minutes (0.50 in 673 minutes) against 0.15 expected goals per 90 minutes (220.08 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 19,497 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "goal",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "goals per 90 minutes: 0.27 goals per 90 minutes (2 in 673 minutes) against 0.14 goals per 90 minutes (218 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 19,883 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "assist",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "assists per 90 minutes: 0.13 assists per 90 minutes (1 in 673 minutes) against 0.15 assists per 90 minutes (188 in 110,171 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 20,000 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "pass",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "passes per 90 minutes: 44.0 passes per 90 minutes (329 in 673 minutes) against 41.5 passes per 90 minutes (62,507 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 19,999 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "tackle",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "tackles per 90 minutes: 3.6 tackles per 90 minutes (27 in 673 minutes) against 1.8 tackles per 90 minutes (2,713 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 1,010 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "interception",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "interceptions per 90 minutes: 0.8 interceptions per 90 minutes (6 in 673 minutes) against 0.9 interceptions per 90 minutes (1,296 in 135,590 minutes) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 20,000 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "comparison",
+    "figure": "card",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "found",
+    "claim": "João Gomes stands above the other midfielders in the league on cards per 90 minutes",
+    "reasoning": "The player's matches differ from the others' by more than dealing the same matches out between players explains",
+    "facts": [
+     {
+      "statement": "João Gomes: 0.94 cards per 90 minutes (7 in 673 minutes)",
+      "value": 0.9361069836552749,
+      "how": "summed over the league matches where it is recorded",
+      "rests_on": 12
+     },
+     {
+      "statement": "The 134 other midfielders with 450 minutes or more: 0.22 cards per 90 minutes (334 in 135,590 minutes)",
+      "value": 0.2216977653219264,
+      "how": "summed over the league matches where it is recorded",
+      "rests_on": 2182
+     },
+     {
+      "statement": "Above 134 and below 0 of the 134 the figure can be counted for",
+      "value": 134,
+      "how": "each player's own figure, set beside this one",
+      "rests_on": 2182
+     },
+     {
+      "statement": "Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 136 move one of the 10 figures as far",
+      "value": 0.006849657517124144,
+      "how": "whole matches dealt between players, each figure in units of its own spread",
+      "rests_on": 2182
+     }
+    ],
+    "alternatives": [
+     {
+      "explanation": "the team's strength rather than the player's own play",
+      "test": "not tested",
+      "by": null
+     },
+     {
+      "explanation": "too few minutes to go on",
+      "test": "ruled out",
+      "by": "João Gomes played 673 minutes in the league, and each of those compared played 450 or more"
+     }
+    ],
+    "standing": "open",
+    "unsettled": 1,
+    "period": "this season",
+    "method": {
+     "name": "against the same position in the same league",
+     "version": 1,
+     "needs": 5
+    },
+    "as_of": "2027-01-01T14:30:06.997Z",
+    "limits": [
+     "Compared with 134 other midfielders in the same league with 450 minutes or more",
+     "Positions are the provider's broad ones, so wide and central players are compared together",
+     "A gap that more than 1 dealing of the same matches in 60 would match is not reported",
+     "10 figures of the same matches were checked together, and the bar is for all of them at once",
+     "The dealings treat every player's matches as interchangeable, so the team around a player is not accounted for"
+    ],
+    "paragraph": "João Gomes stands above the other midfielders in the league on cards per 90 minutes. João Gomes: 0.94 cards per 90 minutes (7 in 673 minutes). The 134 other midfielders with 450 minutes or more: 0.22 cards per 90 minutes (334 in 135,590 minutes). Above 134 and below 0 of the 134 the figure can be counted for. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 136 move one of the 10 figures as far. Not tested: the team's strength rather than the player's own play. Ruled out: too few minutes to go on. João Gomes played 673 minutes in the league, and each of those compared played 450 or more."
+   },
+   {
+    "analysis": "comparison",
+    "figure": "duel",
+    "matches": 12,
+    "last_match": "2026-12-21",
+    "outcome": "nothing notable",
+    "why": "share of duels won: 50% of duels won (53 of 107) against 49% of duels won (7,275 of 14,812) for the 134 other midfielders. Of 20,000 ways to deal 12 of the 2,194 player-matches to one player, drawn from a fixed start, 20,000 move one of the 10 figures as far"
+   },
+   {
+    "analysis": "match",
+    "figure": "",
+    "matches": 1,
+    "last_match": "2026-12-21",
+    "outcome": "found",
+    "claim": "João Gomes played 55 minutes on 2026-12-21",
+    "reasoning": "",
+    "facts": [
+     {
+      "statement": "55 minutes, from the start, as a midfielder",
+      "value": 55,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "0 shots, 0 on target",
+      "value": 0,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "0.00 expected goals",
+      "value": 0,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "0 goals",
+      "value": 0,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "0 assists",
+      "value": 0,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "19 passes",
+      "value": 19,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "4 tackles",
+      "value": 4,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "0 interceptions",
+      "value": 0,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "8 of 13 duels won",
+      "value": 8,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "1 yellow card",
+      "value": 1,
+      "how": "reported",
+      "rests_on": 1
+     },
+     {
+      "statement": "Sent off",
+      "value": 1,
+      "how": "reported",
+      "rests_on": 1
+     }
+    ],
+    "alternatives": [],
+    "standing": "counted",
+    "unsettled": 0,
+    "period": "2026-12-21",
+    "method": {
+     "name": "one match, read off its row",
+     "version": 1,
+     "needs": 1
+    },
+    "as_of": "2027-01-01T14:30:06.997Z",
+    "limits": [
+     "Read off one match's row; it says nothing about any other match"
+    ],
+    "paragraph": "João Gomes played 55 minutes on 2026-12-21. 55 minutes, from the start, as a midfielder. 0 shots, 0 on target. 0.00 expected goals. 0 goals. 0 assists. 19 passes. 4 tackles. 0 interceptions. 8 of 13 duels won. 1 yellow card. Sent off."
+   }
+  ]
+ }
+}
