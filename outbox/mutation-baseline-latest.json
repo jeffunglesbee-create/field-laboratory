@@ -1,8 +1,8 @@
 {
-  "at": "2027-01-01T20:09:19.396Z",
+  "at": "2027-01-02T06:17:08.145Z",
   "scope": "full",
-  "ran": 124,
-  "from_mutations": 2886,
+  "ran": 129,
+  "from_mutations": 3033,
   "failing": 0,
   "notApplicable": [],
   "results": [
@@ -76,6 +76,26 @@
     },
     {
       "cmd": "node build/VerifyMain.js",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/player-intel-chance.mjs",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/player-intel-chance.mjs --self-test",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/player-intel-record.mjs --self-test",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/check-player-intel.mjs",
+      "passed": true
+    },
+    {
+      "cmd": "node scripts/check-player-intel.mjs --self-test",
       "passed": true
     },
     {
@@ -507,26 +527,26 @@
     "of": 18,
     "mode": "watch",
     "wallMs": [
-      2711611,
-      1943210,
-      1950511,
-      2606136,
-      1935056,
-      1900898,
-      2755087,
-      2185900,
-      2647802,
-      2256355,
-      2327250,
-      2371230,
-      2501648,
-      2417563,
-      2643895,
-      2407792,
-      1970900,
-      2626870
+      2598274,
+      3138677,
+      2832333,
+      2284251,
+      2019565,
+      2559355,
+      2690488,
+      2991225,
+      2647872,
+      3446487,
+      2787775,
+      2834767,
+      3119338,
+      3017417,
+      2284923,
+      2290175,
+      2474643,
+      3195278
     ],
-    "longestMs": 2755087,
-    "sumMs": 42159714
+    "longestMs": 3446487,
+    "sumMs": 49212843
   }
 }
