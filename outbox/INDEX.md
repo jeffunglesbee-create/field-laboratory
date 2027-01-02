@@ -12,6 +12,9 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `aac1c5b` | 2027-01-02 | [drift-log.md](drift-log.md) | drift-sentinel: ok on 2027-01-02 [skip ci] |
+| `aac1c5b` | 2027-01-02 | [sport-vocabulary-2027-01-02T07-58-14-620Z.json](sport-vocabulary-2027-01-02T07-58-14-620Z.json) | drift-sentinel: ok on 2027-01-02 [skip ci] |
+| `6e0710b` | 2027-01-02 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `f8ff096` | 2027-01-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53266470935 |
 | `08de1aa` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-6.md](cc-session-2027-01-02-player-plan-step-6.md) | docs: player plan step 6 is done: the live answer equals the laboratory's record (plan status, session note) |
 | `4a4a471` | 2027-01-02 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 243376a [skip ci] |
