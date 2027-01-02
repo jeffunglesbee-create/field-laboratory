@@ -12,7 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `08de1aa` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-6.md](cc-session-2027-01-02-player-plan-step-6.md) | docs: player plan step 6 is done: the live answer equals the laboratory's record (plan status, session note) |
+| `4a4a471` | 2027-01-02 | [mutation-baseline-latest.json](mutation-baseline-latest.json) | Record the mutation baseline of 243376a [skip ci] |
+| `7c68cb1` | 2027-01-02 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `001a0e9` | 2027-01-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53251618141 |
+| `5d36635` | 2027-01-02 | [cc-session-2027-01-02-guard-scratch-repos.md](cc-session-2027-01-02-guard-scratch-repos.md) | fix: the banned-provider guard reaches a named repository by its directory, not by the caller's git variables |
 | `243376a` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-6.md](cc-session-2027-01-02-player-plan-step-6.md) | feat: one built file of the player analyses for the relay, held to one answer on saved matches (player plan step 6) |
 | `99461f0` | 2027-01-02 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: done, read back 2027-01-02 03:36 UTC |
 | `1ccf981` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: on main, the runner's result recorded, a count corrected |
