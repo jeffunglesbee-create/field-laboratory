@@ -502,6 +502,18 @@ jobs:
           node scripts/player-intel-chance.mjs
           node scripts/player-intel-record.mjs --self-test
 
+      # Player plan step 6 (docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md): the relay serves a player's record by running one built file of this repository's
+      # analyses (test/player-intel.bundle.mjs, made by scripts/player-intel-bundle.mjs from build/PlayerIntel.js and scripts/player-intel-input.mjs, so after the
+      # build). This step builds it again and fails when the fresh build and the tracked file give different answers on the saved made-up matches
+      # (test/player-intel-fixture.json), when either answer is not the expected one (test/player-intel-expected.json), or when one of the three shared files is
+      # not the pinned one (test/player-intel-pin.json). The relay runs its half on byte copies of the same three files on every change of its own, and
+      # drift-sentinel.yml compares the relay's copies with the pin every day. No real player is read. The mutation table breaks the reading and the check (the
+      # `player-serve-` ids). About 20 seconds.
+      - name: The built analyses the relay runs give the expected answers on the saved matches
+        run: |
+          node scripts/check-player-intel.mjs --self-test
+          node scripts/check-player-intel.mjs
+
       # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
       #
       # `continue-on-error`, and the last step of this job: the install failing is NOT a step failure, so the steps that need

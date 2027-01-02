@@ -1,0 +1,26 @@
+{
+  "about": "The three files of the player plan's step 6 that the laboratory and the relay both carry, byte for byte, and the sha256 of each. Written by field-laboratory scripts/check-player-intel.mjs --write; checked there, and against a checkout of the relay by --relay-src.",
+  "files": {
+    "bundle": {
+      "lab": "test/player-intel.bundle.mjs",
+      "relay": "src/player-intel.bundle.js",
+      "sha256": "65571c66b18d71ed9784916fc1451b3382a95cc57307ae58ba779f49c6daf4af",
+      "bytes": 204287
+    },
+    "fixture": {
+      "lab": "test/player-intel-fixture.json",
+      "relay": "scripts/fixtures/player-intel-fixture.json",
+      "sha256": "52e8119884454a61eafdd07dbe75598759661425b50cd034491e10da1e32b82c",
+      "bytes": 157940
+    },
+    "expected": {
+      "lab": "test/player-intel-expected.json",
+      "relay": "scripts/fixtures/player-intel-expected.json",
+      "sha256": "0fd030734cb781f7ef05a2ddf5dfe5ae0a08400f00adf8ac4261ec20109211d0",
+      "bytes": 103192
+    }
+  },
+  "built_with": {
+    "esbuild": "0.28.2"
+  }
+}

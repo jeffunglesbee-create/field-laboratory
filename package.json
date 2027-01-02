@@ -2,7 +2,7 @@
   "name": "field-laboratory",
   "version": "0.0.0",
   "private": true,
-  "description": "FIELD Laboratory \u2014 F# compiled to JavaScript via Fable.",
+  "description": "FIELD Laboratory — F# compiled to JavaScript via Fable.",
   "type": "module",
   "scripts": {
     "prebuild": "node scripts/session-ready-check.mjs",
@@ -152,6 +152,7 @@
   },
   "devDependencies": {
     "@xmldom/xmldom": "0.9.12",
+    "esbuild": "0.28.2",
     "playwright": "^1.62.1"
   }
 }

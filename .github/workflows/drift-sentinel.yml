@@ -310,6 +310,14 @@ jobs:
           cmp scripts/player-measures.mjs .relay-src/scripts/player-measures.mjs
           cmp scripts/check-player-measures.mjs .relay-src/scripts/check-player-measures.mjs
 
+      # THE BUILT ANALYSES THE RELAY RUNS, AGAINST THIS REPOSITORY'S PIN (player plan step 6, 2027-01-02; docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md). The relay's GET /v2/gio/player runs
+      # src/player-intel.bundle.js, a byte copy of test/player-intel.bundle.mjs here, and its check reads byte copies of the saved matches and of the expected answers. A path filter on this
+      # repository cannot see the relay's copies move, so this daily step does: each of the relay's three files must have the sha256 that test/player-intel-pin.json records. It reads the same
+      # checkout as the steps above, fetches nothing, installs nothing and spends nothing. It is red from a release of one repository until the release of the other: that is this step working.
+      - name: The relay's built analyses, saved matches and expected answers are the pinned ones
+        if: always()
+        run: node scripts/check-player-intel.mjs --relay-src .relay-src
+
       - name: Append to the drift log
         if: always()
         run: |
