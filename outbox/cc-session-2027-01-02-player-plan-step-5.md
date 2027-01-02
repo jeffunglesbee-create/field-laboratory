@@ -10,6 +10,10 @@ The plan's line stands: "Every push, runner run and database change needs your y
 (01:31 UTC); his rows were read at 01:35 UTC; the record was made at 01:38 UTC. The section "The real player's record"
 below was added then. Step 5's done condition is met in this checkout and nowhere else: nothing is on `main`.
 
+**State at 02:01 UTC: approved for `main`.** The owner, 2027-01-02 01:51 UTC: "All step 5 pushes approved". This paragraph
+was written before the push. The push and the runner's result on it are recorded at the end of this note when they are
+read.
+
 Why it was started without a separate word: the owner, 2027-01-01, about the wait before step 4: "A2, a misunderstanding
 of 'do not start plan' the prerequisites were satisfied and this should never have been held." And, about 22:48 UTC the
 same day: "Tell us when ready for step 5". My reading, not the owner's words: a step is built once the step before it
@@ -109,7 +113,8 @@ run fail under each.
   were run again; the other 54 source breaks were not.
 - The laboratory's full break table was not run here (its anchor check counts 2,966 anchors); it runs on a runner, and
   a runner run needs a yes.
-- The new workflow step has not run on a runner. Nothing of step 5 is pushed.
+- The new workflow step has not run on a runner. It runs on the push, and the result is recorded at the end of this
+  note when it is read.
 - The plan's simulation table (`outbox/player-intelligence-luck-2026-12-31.py`) was not re-run. Its rates and this
   run's are from different made-up models and are not the same measurement.
 - No route, page or writer reads these answers (steps 6 to 8).
@@ -211,6 +216,19 @@ from a separate full clone, where the hook passed.
 Not fixed: the guard itself, which is byte-identical in three repositories. Until it is, commits in these repositories
 are not made from a linked worktree. Whether other self-tests in the hook do the same was not checked.
 
+## The owner's approval, and the real player's record
+
+The owner, 2027-01-02 01:51 UTC: "All step 5 pushes approved".
+
+The record's commit (`c21ce7e4`) was made as held for the owner's word, because it names one player and carries his
+figures, and this repository is public. The word came as quoted and covers all of the step's pushes, so the record goes
+to `main` with the rest. My reading, not the owner's words: "all" includes that commit.
+
+What was looked at first, with one command: the provider's own answers about the same player, 24 matches' team sheets
+and incidents, have been in this repository since 2026-12-26 (`data/bsd-player-528-season.json`, commit `8265a8ac`).
+The record adds figures worked out from the stored rows, and the plan's steps 6 and 7 serve and show those. What the
+provider's terms allow is not mine to state.
+
 ## Head progression
 
 `2f52764a` (origin, the step 4 release record), then `169bbd5c` (local: the restore), then `dd52badb` (local: the
@@ -223,6 +241,9 @@ the commit that fixed the rules. At 01:47 UTC the merge was tried without touchi
 
 The order "rules first, rows second" rests on that local commit's own time (01:31 UTC) against the read (01:35 UTC).
 Nothing could be pushed first, so no outside timestamp backs it.
+
+At 02:00 UTC the five local commits were merged with origin's main as `68948294` (origin was at `da2d460b`), and the
+approval section above was committed on top of the merge.
 
 ## What a push would cost
 
