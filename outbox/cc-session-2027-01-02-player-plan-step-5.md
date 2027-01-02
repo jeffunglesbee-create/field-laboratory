@@ -214,6 +214,17 @@ are not made from a linked worktree. Whether other self-tests in the hook do the
 ## Head progression
 
 `2f52764a` (origin, the step 4 release record), then `169bbd5c` (local: the restore), then `dd52badb` (local: the
-analyses, their checks and records), then two more local commits: this note's second state with the builder, and the
-record itself. Origin's main has moved since (`fbb7b7ba`, the step 8 line, and two workflow
-commits); the local commits are rebased onto it before any push is asked for.
+analyses, their checks and records), then local commits for this note's second state with the builder, for the record
+itself, and for this paragraph.
+
+Origin's main has moved since (`fbb7b7ba`, the step 8 line, and two workflow commits). When a push is approved the local
+commits are merged with it, not rebased: a rebase would change the hashes this note and the plan cite, and the time on
+the commit that fixed the rules. At 01:47 UTC the merge was tried without touching the tree (`git merge-tree`): clean.
+
+The order "rules first, rows second" rests on that local commit's own time (01:31 UTC) against the read (01:35 UTC).
+Nothing could be pushed first, so no outside timestamp backs it.
+
+## What a push would cost
+
+`verify` ran 13 to 19 minutes on each of its last six runs. The new step's chance run takes about 2 minutes here, so
+expect a few minutes more on every run. The repository is public (read 2027-01-02 through the GitHub API).
