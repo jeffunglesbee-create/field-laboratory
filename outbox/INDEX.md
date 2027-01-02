@@ -12,6 +12,10 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `5abec70` | 2027-01-02 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2027-01-02T00:09 [skip ci] |
+| `2f52764` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: released, the pilot's rows written at 23:30 UTC, the full fill started |
+| `036b642` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-3.md](cc-session-2027-01-01-player-plan-step-3.md) | Player plan step 3: the done condition, read back at 22:35 UTC |
+| `53603c0` | 2027-01-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `c6c2df2` | 2027-01-01 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53207021560 |
 | `b0ababd` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: the owner's release, recorded (nothing pushed or run when this was written) |
 | `97baa23` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Daily player-rows check: judge last season too (player plan step 4) |
