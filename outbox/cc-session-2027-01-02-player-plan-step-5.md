@@ -6,6 +6,10 @@ stored rows were read. The build began with the restore commit `169bbd5c` (2027-
 **State when this was written: built and checked here, committed locally, nothing pushed.** Step 5 has no push approval.
 The plan's line stands: "Every push, runner run and database change needs your yes."
 
+**State at 01:45 UTC: the real player's record is made and saved, also locally.** The rules went in first, as `dd52badb`
+(01:31 UTC); his rows were read at 01:35 UTC; the record was made at 01:38 UTC. The section "The real player's record"
+below was added then. Step 5's done condition is met in this checkout and nowhere else: nothing is on `main`.
+
 Why it was started without a separate word: the owner, 2027-01-01, about the wait before step 4: "A2, a misunderstanding
 of 'do not start plan' the prerequisites were satisfied and this should never have been held." And, about 22:48 UTC the
 same day: "Tell us when ready for step 5". My reading, not the owner's words: a step is built once the step before it
@@ -98,8 +102,8 @@ run fail under each.
 
 ## Not verified, not built
 
-- **The real player's record is not in this commit.** It is made next, from read-only queries, and checked by
-  `scripts/player-intel-record.mjs`. Until it is saved, step 5's done condition is not met.
+- The real player's record was not in the first commit (`dd52badb`). It was made from that commit's rules afterwards and
+  is described below.
 - The 58-break run was made before the last change to the one-match account (a row that counts shots with none supplied
   from the shot map now says so). After that change the anchors, the suite and the four breaks that touch the account
   were run again; the other 54 source breaks were not.
@@ -109,6 +113,77 @@ run fail under each.
 - The plan's simulation table (`outbox/player-intelligence-luck-2026-12-31.py`) was not re-run. Its rates and this
   run's are from different made-up models and are not the same measurement.
 - No route, page or writer reads these answers (steps 6 to 8).
+
+## The real player's record
+
+Made at 01:38 UTC with `node scripts/player-intel-record.mjs --input <input> --out <record>`, on the build of `dd52badb`.
+
+**What was read (01:35 UTC, read-only).** A count first, then three queries on the relay's archive database, each answer
+saved whole: 7,464 player rows and 186 match lines. That is every Premier League row of this season (7,199 rows, 570
+players, 180 matches) and every row of the 6 Champions League matches player 528 has a row in (265 rows). The match
+lines are the status table joined to the archive's scores. The counts of the three answers equal the count query's. The
+shot map of his last match was read from the relay's shot-map route at 01:38 UTC. The queries are written out in
+`outbox/player-intel-real-input-2027-01-02.mjs`, the builder as it was run.
+
+**Checks on what was read: 13, all pass.**
+
+| check | result |
+|---|---|
+| no (match, player) twice; no match twice | 7,464 rows, 186 matches |
+| every row's team is its side's team in the status table | 0 differ |
+| every match has as many rows as the status table counts | 0 differ |
+| every row's competition, season and date are its match's | 0 differ |
+| the archive's home side is the provider's home side | 180 league matches, 20 provider team ids, 0 archive names meeting two ids |
+| every league match has both scores | 180 of 180 |
+| his rows are one a match, for one club | 18 rows |
+| no unknown red card in any row of his matches | 0 |
+| his shots in the shot map are the row's count | 0 and 0 |
+
+Given one of the three answers only, the builder fails (a match with fewer rows than the status table counts). Run
+twice, it wrote the same input (sha256 begins `ce3d3722e922`).
+
+**One check failed on its first form.** It demanded one archive name for each provider team id and found 21 names for 20
+ids. Cause: the archive spells one club two ways ("Man Utd" in 10 of these matches, "Man United" in 8). A match read the
+wrong way round would show as a name meeting two ids, so the check now asks that: 0.
+
+**The input.** 18 rows (12 league, 6 Champions League; first 2026-08-23, last 2026-12-21), 569 other players with 7,187
+league rows, 0 shots. Opponents' points a match on the 12 league rows, from a table of 20 clubs over the 180 matches (17
+to 19 played each). A sending-off marked in 2 of the 18 matches. The kind of each match came from its competition key.
+The input holds the provider's rows and is not committed.
+
+**The record: 35 entries.**
+
+| analysis | entries | nothing notable | found |
+|---|---|---|---|
+| change (last 5 against the 13 before) | 13 | 13 | 0 |
+| direction (18 matches) | 10 | 10 | 0 |
+| comparison (12 league matches) | 10 | 9 | 1 |
+| one match | 1 | | 1 (the account) |
+
+Nothing was left out: every one of the 18 matches counts. The change had all 8,568 ways to choose 5 of 18 matches tried;
+the direction sampled 10,000 orders; the comparison sampled 20,000 dealings of 12 of 2,194 player-matches, among 134
+other players in his position with 450 league minutes or more.
+
+**The check the plan asks for passed.** A preseason match and a match with nothing marked, added to his input with loud
+numbers, changed no entry; both were listed as left out; marked as league matches the same two changed the record.
+
+**The one comparison claim was recounted by a separate script** straight from the input (his position, his matches, his
+sum and minutes, the number of others with 450 minutes, their sum and minutes, the player-matches, how many he stands
+above and below, the rows it rests on): 8 of 8 numbers agree with the record.
+
+**Where it is.** `outbox/player-intel-record-528-2027-01-02.json` (sha256 begins `09010f6c5c64`), in a local commit of
+its own. It names one player and carries his figures, so whether it is published is the owner's call; until then this
+note gives counts only.
+
+**What the real record did not exercise.**
+
+- No change and no direction was found, so the evidence test (opponents, role, sendings-off, minutes) never ran on a
+  real finding. It has run on made-up ones only.
+- His last match's shot map lists no shot of his and his row counts none, so the account carries no shot, and the new
+  line for a row that counts shots with no map was not reached.
+- The scope above says 179 league matches. The read found 180: the hourly pass of 01:30 UTC stored one more between the
+  two reads. The scope is the matches the table holds, so nothing was changed after looking.
+- The table changes every hour. The same queries later give a different input and a different hash.
 
 ## Choices of mine that stand unless the owner overrules them
 
@@ -138,6 +213,7 @@ are not made from a linked worktree. Whether other self-tests in the hook do the
 
 ## Head progression
 
-`2f52764a` (origin, the step 4 release record), then `169bbd5c` (local: the restore), then this commit (local: the
-analyses, their checks and records). Origin's main has moved since (`fbb7b7ba`, the step 8 line, and two workflow
+`2f52764a` (origin, the step 4 release record), then `169bbd5c` (local: the restore), then `dd52badb` (local: the
+analyses, their checks and records), then two more local commits: this note's second state with the builder, and the
+record itself. Origin's main has moved since (`fbb7b7ba`, the step 8 line, and two workflow
 commits); the local commits are rebased onto it before any push is asked for.
