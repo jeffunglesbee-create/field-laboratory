@@ -12,7 +12,15 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `ac6bace` | 2027-01-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53233444858 |
+| `fb6bd6e` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the owner's approval recorded, the record goes with the rest |
+| `1fd345b` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the local commits are merged with main, not rebased |
+| `c21ce7e` | 2027-01-02 | [player-intel-record-528-2027-01-02.json](player-intel-record-528-2027-01-02.json) | Player plan step 5: the record of the one real player (held for the owner's word) |
+| `336f91e` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the real player's record made, its reading and checks recorded |
+| `336f91e` | 2027-01-02 | [player-intel-real-input-2027-01-02.mjs](player-intel-real-input-2027-01-02.mjs) | Player plan step 5: the real player's record made, its reading and checks recorded |
+| `dd52bad` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the four analyses on one player, with the chance run and checks |
 | `5abec70` | 2027-01-02 | [forecast-dry-run-latest.json](forecast-dry-run-latest.json) | forecast: run 2027-01-02T00:09 [skip ci] |
+| `169bbd5` | 2027-01-01 | [cc-session-2026-12-31-gio-team-trend.md](cc-session-2026-12-31-gio-team-trend.md) | Restore the trend's cutoff setting and many-measures rule for the player plan's step 5 |
 | `2f52764` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: released, the pilot's rows written at 23:30 UTC, the full fill started |
 | `036b642` | 2027-01-01 | [cc-session-2027-01-01-player-plan-step-3.md](cc-session-2027-01-01-player-plan-step-3.md) | Player plan step 3: the done condition, read back at 22:35 UTC |
 | `53603c0` | 2027-01-01 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
