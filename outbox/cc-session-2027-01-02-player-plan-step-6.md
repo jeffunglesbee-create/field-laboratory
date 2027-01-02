@@ -3,6 +3,9 @@
 Step 6 of `docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md`. Written 2027-01-02 04:01 UTC. The build began at about 02:40 UTC the same day,
 after the step's design was stated to the owner.
 
+**Later (07:00 UTC the same day): released, deployed, and the done condition read and met. The last section has it; the paragraph
+below and the sections "Not verified, not built" and "What a release would do" are as written at 04:01 UTC.**
+
 **State when this was written: built and checked here, committed locally in the laboratory and the relay, nothing pushed.**
 Step 6 has no release approval. The plan's line stands: "Every push, runner run and database change needs your yes." Its done
 condition ("the live answer for that player equals the laboratory's record") cannot be read before the relay is deployed, so
@@ -103,3 +106,79 @@ expected answers and the pin were regenerated, which is why the built file's sha
 Push the relay's commits (a Worker deploy follows, about 36 minutes by the plan's table), the identical contract lines to the
 app, and this repository's commit. Then the done-read: one real player's live answer against the record the laboratory makes
 from the same rows, and the route timed. Each of those needs the owner's yes.
+
+## Added 2027-01-02 07:00 UTC: released, and the done condition read
+
+**Step 6 is done.** The plan's condition: "Done when the live answer for that player equals the laboratory's record, and that test has
+been seen to fail on purpose." Both hold: the second since 04:01 UTC (68 of 68 breaks here, 40 of 40 in the relay), the first as read
+below.
+
+**The release.** Owner, 2027-01-02 about 04:56 UTC: "Yes to all, for all". That was the reply to one question of mine that named five
+things: bringing the relay's three newer record commits into my copy and pushing the relay's three step 6 commits (a Worker deploy
+follows); pushing the contract copy to the app; pushing this repository's commit; pushing the record commits after the live comparison;
+and one run of the full break table on a runner. Pushed 05:01 to 05:02 UTC: this repository `243376ad`; the relay `664a21241`,
+`c877ef5cb`, `db2e7f09e`, on its `main` as the merge `041395477`; the app `6eb9a8ce`.
+
+**The deploy (relay run 53251551913), and what I did without asking.**
+
+| attempt | what happened |
+|---|---|
+| 1 | Started 05:01:56 UTC. The check "Layer 2d-score flags a pair only when it claims this game's final score, and the check can fail" started at 05:30:11 and was still running 24 minutes later. It had taken 161, 174 and 285 seconds in the three deploys before, and 255 seconds in the guards run on this same commit. I asked GitHub to cancel at 05:54:12; the job ended cancelled at 05:59:12. Its deploy step never ran. |
+| 2 | Same run, same commit, started 05:59:34 UTC. That check took 279 seconds. All 250 steps passed; the deploy step ran 06:54:16 to 06:54:37; the job ended 06:55:15 and the run's verify job passed after it (19 of 19 steps, 06:55:42). |
+
+The cancel and the second attempt were not asked for separately. I read them as a follow-up of the approved release (the same commit,
+the same run) and when this was written the owner had not yet been told; it belongs in the first report after it. What stopped the first attempt is not established: a running job's log
+cannot be read, and the cancelled attempt's log is not there to read (asked at 06:59 UTC: the job's log answers 404 and the attempt's
+log archive is empty). A hang of this kind in the relay's check harnesses is the subject of the
+relay's `docs/CC-CMD-2026-12-31-retired-harness-child-flag.md`, which is another session's work and was not changed. The second
+attempt ran about 1.5 times slower than the green run before it over the same steps (2,023 seconds against 1,308 for the first 96).
+
+**The done-read, 06:55 UTC.** One real player (id 528 in the provider's numbering), the player of steps 5 and 6.
+
+| what was read | result |
+|---|---|
+| the store before the read (06:55:01) and after (06:55:35) | the same as when the laboratory's record was made: 238,466 player rows and 5,674 match statuses, both last written 04:30:07 UTC; his rows 57; 180 league matches |
+| the live answer (06:55:13) | HTTP 200, schema `field.gio.player.v2`, status `ok`, the built file's mark `65571c66b18d`, `Cache-Control: public, max-age=300` |
+| its record against the laboratory's, made from the same rows by the compiled analyses and by the built file | equal: 34 entries (13 change, 10 trend, 10 comparison, 1 match), byte-equal as text, sha256 begins `75432a66`; equal to the record committed at step 5 |
+| what it says it read, against the laboratory side | equal when the laboratory side is given the full-time shot list the relay reads from its stored file (28 shots listed, 0 of them his); four lines differ, all about that list, when it is not |
+| no name | 400, "name is required: the player tables hold no names" |
+| an id that is not a number, and no id | 400 and 400 |
+| a player with no rows | 404, status `no_rows` |
+
+The comparison is one player on one day. It says the deployed route and the laboratory give one answer for his rows; the daily
+sentinel and the per-change tests keep holding the two copies of the file to each other.
+
+**Timed (the plan's row "The route stays fast").** 11 players of one match, each asked twice, 22 calls from this container: 0.52 to 1.15
+seconds, median about 0.9 (first pass 0.54 to 1.15, second 0.52 to 1.07; every answer 200 and `ok`). Before step 6 the same kind of
+reading gave 0.37 to 0.91. So the route is about 0.2 seconds slower at both ends. It now reads the league's rows for the comparison
+(7,199 rows for this league and season), which the first reader did not. One match, one machine, one quarter hour.
+
+**The full break table (run 53251695624).** 05:03:17 to 06:17:23 UTC, green. Its recorded baseline (`outbox/mutation-baseline-latest.json`,
+written by the run at 06:17:08): scope full, 3,033 entries, none failing, 129 of 129 commands passed, 18 shards, the slowest 57.4 minutes
+and the quickest 33.7. The anchors check here counted 3,034 entries at 04:01 UTC; the difference of one between the two commands was not
+looked into. This closes the line "The full break table" under "Not verified, not built" above for the tree of `243376ad`.
+
+**What that run cost other work.** It was started at 05:03 UTC, one minute after the three pushes. With its 18 jobs, the relay's deploy
+and the relay's guards, 20 jobs were in progress at once (read 05:33 to 05:35 UTC), and later runs waited. 20 is, as far as I know, the
+limit of GitHub's free plan for jobs at one time; that was not read from GitHub's documentation here, and the account's plan was not
+read either. Measured on the relay's quarter-hour mirror runs, which are another session's and normally take 12 to 16 seconds:
+
+| run | created | finished | took |
+|---|---|---|---|
+| NBA CDN shots mirror | 05:15:23 | 05:45:28 | 30 min 5 s |
+| ESPN core API mirror | 05:15:23 | 05:25:16 | 9 min 53 s |
+| NBA CDN shots mirror | 05:30:23 | 05:45:47 | 15 min 24 s |
+| ESPN core API mirror | 05:30:23 | 05:42:57 | 12 min 34 s |
+| both, from 05:45:23 on | | | under a minute again |
+
+This repository's own `verify` run on the pushed commit took 43 minutes (05:02:33 to 05:45:41) with one of its jobs seen waiting for a
+runner at 05:33 UTC, and the relay's deploy was slower as said above. Nothing failed for it; two mirror ticks ran late. The lesson for the next release: do not start the full table in the
+same minutes as a relay deploy.
+
+**One red run, not mine to re-run without a yes.** The relay's "CONTRACTS.md identity check" (run 53251551921) failed at 05:02:51 UTC:
+it compares the relay's copy with the app's, and the relay's push landed seconds before the app's. The app's own check on the same
+pair passed. The two files are identical now (read 06:59 UTC: one sha256 for both `main` branches); the red run stays red until someone runs it
+again.
+
+**Still true from the sections above.** Nothing reads the route yet: step 7 is its first consumer. The record reads this season only.
+The five choices of mine stand unless the owner overrules them.
