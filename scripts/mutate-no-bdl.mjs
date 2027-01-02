@@ -91,7 +91,7 @@ const M = [
   { id: 'M49', what: 'the not-scanned entries and their reasons are not printed', from: 'for (const e of EXEMPT) L.push(', to: 'for (const e of []) L.push(', red: ['N29'] },
   { id: 'M50', what: 'the report prints 41 hits, not 40', from: 'r.hits.slice(0, 40)', to: 'r.hits.slice(0, 41)', red: ['N30'] },
   { id: 'M51', what: 'the command exits 0 whatever the report says', from: 'process.exit(rep.code)', to: 'process.exit(0)', red: ['N38'] },
-  { id: 'M52', what: 'the command ignores --root and reads the current directory', from: 'const root = i >= 0 && process.argv[i + 1] ? path.resolve(process.argv[i + 1]) : process.cwd()', to: 'const root = process.cwd()', red: ['N38'] },
+  { id: 'M52', what: 'the command ignores --root and reads the current directory', from: 'const root = i >= 0 && process.argv[i + 1] ? path.resolve(process.argv[i + 1]) : process.cwd()', to: 'const root = process.cwd()', red: ['N38', 'N44'] },
   // over-eager: what is clean must stay clean
   { id: 'M53', what: 'the host separator takes any text (ball, dont lie; ball dont tell a lie)', from: R`re: /ball[\s._-]*dont[\s._-]*lie/i }`, to: R`re: /ball[^\n]*dont[^\n]*lie/i }`, red: ['N07'] },
   { id: 'M54', what: 'the word class also takes bd (the L is optional)', from: WORD_L, to: R`  { id: 'word', raw: false, re: /(?<![A-Za-z0-9_$])bdl?(?![A-Za-z0-9_$])/i },`, red: ['N07', 'N28'] },  // N07 and N28 both carry the text "bd l" in a comment; the first run declared N07 alone
@@ -104,6 +104,14 @@ const M = [
   { id: 'M60', what: 'the harness name is not removed', from: OWN, to: R`const OWN_NAMES = /NO-BDL-A|(?<![A-Za-z0-9_$-])(?:check[-:]no-bdl)(?![A-Za-z0-9_$-])/g`, red: ['N39'] },
   { id: 'M61', what: 'a line that holds one of the names is skipped whole, whatever else it holds', from: 'const noRule = line.replace(OWN_NAMES, blank)', to: "const noRule = /check[-:]no-bdl|mutate-no-bdl/.test(line) ? '' : line.replace(OWN_NAMES, blank)", red: ['N40', 'N41'] },
   { id: 'M62', what: 'the report does not say that the names are removed from a line', from: '; the rule name NO-BDL-A and the names check-no-bdl, check:no-bdl and mutate-no-bdl, which are removed from a line before it is read (any other token on that line still counts)', to: '', red: ['N42'] },
+  // git's own variables: a named repository is reached by its directory, the caller's own with the variables git was given
+  { id: 'M63', what: 'the scratch repositories of the self-test are made with the variables the caller was given', from: "spawnSync('git', args, { cwd, encoding: 'utf8', env: scratchEnv() })", to: "spawnSync('git', args, { cwd, encoding: 'utf8' })", red: ['N43', 'N46'] },
+  { id: 'M64', what: 'a named repository is read with the variables the caller was given', from: 'export function scanRepo(root, env = namedRepoEnv()) {', to: 'export function scanRepo(root, env = process.env) {', red: ['N43'] },
+  { id: 'M65', what: 'a --root run keeps the variables the caller was given', from: 'i >= 0 && process.argv[i + 1] ? namedRepoEnv() : process.env))', to: 'process.env))', red: ['N44'] },
+  { id: 'M66', what: 'a run with no --root drops the variables git was given (the default index is read, not the one the hook names)', from: 'i >= 0 && process.argv[i + 1] ? namedRepoEnv() : process.env))', to: 'namedRepoEnv()))', red: ['N45'] },
+  { id: 'M67', what: 'only GIT_DIR is removed (GIT_INDEX_FILE still names the index of the caller)', from: ".filter(([k]) => !/^GIT_/.test(k))", to: ".filter(([k]) => k !== 'GIT_DIR')", red: ['N43', 'N44'] },
+  { id: 'M68', what: 'no variable is removed', from: ".filter(([k]) => !/^GIT_/.test(k))", to: '.filter(() => true)', red: ['N43', 'N44'] },
+  { id: 'M69', what: 'a scratch repository reads the git configuration of the home directory', from: "({ ...namedRepoEnv(), GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1' })", to: '({ ...namedRepoEnv() })', red: ['N46'] },
   // EQUIVALENTS: declared green. Each says why no case can tell it from the original.
   { id: 'E01', what: 'EQUIVALENT: the pre-filter is removed (it only skips lines the classes would reject anyway; it is a speed-up)', from: `    ${PRE} // a line with neither spelling cannot hold a hit; the cheap test keeps a 2 MB single-line page fast\n`, to: '', red: [] },
   { id: 'E02', what: 'EQUIVALENT: the accounting net alone is removed (a correct count never reaches it; M34 shows it turning a wrong count into VOID)', from: NET, to: 'if (false) {', red: [] },
@@ -175,5 +183,5 @@ const equivalents = M.filter((m) => m.red.length === 0).length
 console.log(`\n${asDeclared} of ${M.length} mutations caught: each turned exactly its declared red set (a mutant that turned any other set red is not counted); ${equivalents} of them are declared equivalent and must turn none`)
 const covered = new Set(M.flatMap((m) => m.red))
 console.log(`coverage: ${applied} of ${M.length} mutants applied (anchors unique, text changed); ${asDeclared} turned exactly their declared red set; ${covered.size} of ${caseIds.length} cases are the declared red set of at least one mutant${caseIds.filter((c) => !covered.has(c)).length ? ` (not declared by any mutant: ${caseIds.filter((c) => !covered.has(c)).join(', ')})` : ''}`)
-console.log('not covered: the process exit when the guard is imported rather than run; the wording of the explanatory lines; what a copy in another repository does with its files (each repository runs this guard on itself and prints its own coverage line)')
+console.log('not covered: the process exit when the guard is imported rather than run; the wording of the explanatory lines; what a copy in another repository does with its files (each repository runs this guard on itself and prints its own coverage line); a real commit hook (N43 and N44 set the two variables a hook in a linked worktree sets, and no hook is run by this script)')
 process.exit(asDeclared === M.length ? 0 : 1)
