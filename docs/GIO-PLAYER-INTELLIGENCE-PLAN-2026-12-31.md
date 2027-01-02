@@ -397,6 +397,11 @@ Safeguard: a writer block above 540 estimated tokens is left out whole, so playe
 existing fact. Read the log of left-out blocks after the first day live.
 Done when one real write-up carries a claim that matches the record, a test shows a weak claim is held back, and a test shows
 player lines never push the existing facts out.
+Read 2027-01-01, before this step (field-relay-nba `outbox/cc-session-2026-12-30-player-reader.md`, last section): the relay's
+player notes reached none of that day's 30 club-soccer recap prompts. A note waits for the match's full-time copy, and that copy
+was stored 58 to 89 minutes after the recap prompt on the 12 matches measured. Player sentences meet the same order, so this step
+first decides which job moves: the recap waits, the copy comes sooner, or the sentence goes to a later text. Nothing is changed
+until then.
 
 **9. Other sports, same record.** About 3 hours each, plus its fill. Hockey first, from the NHL's own box score (the same
 player ids as the play-by-play the laboratory reads; ESPN uses its own), then basketball (ESPN box scores), football
