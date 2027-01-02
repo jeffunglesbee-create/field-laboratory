@@ -7328,6 +7328,12 @@ let private trend () : Verify.Sealed list =
 
     let marginRule = ruleAt 20
 
+    /// The same rule for a short run: five matches are the fewest whose orders (120) can clear 1 in 60, and no size floor.
+    let shortRule (oneIn: int) : Trend.Rule =
+        { ruleAt oneIn with
+            Method = { Name = "direction across all matches"; Version = 1; Needs = 5 }
+            Move = 0.0 }
+
     let measured (measure: string) (team: Intelligence.Subject, perMatch: (Intelligence.Subject * Intelligence.Datum) list) : Intelligence.TrendInput =
         { Scope =
             { About = team, []
@@ -7521,7 +7527,572 @@ let private trend () : Verify.Sealed list =
 
               List.map said (together inputs) = expected)
           [ inputOf hornets; measured "games played" (figuresOf "played" (fun _ _ -> 1) "Hornets") ]
-          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ] ]
+          [ inputOf hornets; measured "points scored" (scoredBy "Hornets") ]
+
+      Verify.check "seven matches or fewer have every order tried: five that climb every match clear 1 in 60 with only the mirror order as steep"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              paragraphOf (Trend.direction (shortRule 60) (inputOf run)) = "Scoring margin for Hornets rose over 5 matches, by about 1.0 points a match. A straight line through all 5 runs from +0.0 at the first to +4.0 at the last. Of all 120 orders of the same 5 results, 2 were as steep, the order played among them.")
+          (climbing 0.0 5)
+          (withValue 4 0.5 (climbing 0.0 5))
+
+      Verify.check "when every order is tried the order played is one of them, not added on top: 2 of 120"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              match Trend.direction (shortRule 60) (inputOf run) with
+              | Intelligence.Found f -> Intelligence.valueOf (List.head (snd (Intelligence.evidenceOf f).Facts)) = 2.0 / 120.0
+              | _ -> false)
+          (climbing 0.0 5)
+          (climbing 0.0 12)
+
+      Verify.check "seven matches have all 5,040 orders tried and eight are a sample"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              (paragraphOf (Trend.direction (shortRule 60) (inputOf run))).Contains "Of all 5,040 orders of the same 7 results, 2 were as steep, the order played among them")
+          (climbing 0.0 7)
+          (climbing 0.0 8)
+
+      Verify.check "eight matches are a sample of 10,000 shuffled orders, and the order played is not said to be among them"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              let text = paragraphOf (Trend.direction (shortRule 60) (inputOf run))
+
+              text.Contains "Of 10,000 shuffled orders of the same 8 results, none was as steep"
+              && not (text.Contains "the order played among them"))
+          (climbing 0.0 8)
+          (climbing 0.0 7)
+
+      Verify.check "every order is tried once: one swapped pair in six matches leaves 12 of 720 as steep, which is exactly 1 in 60 and passes"
+          (fun (run: Intelligence.Subject * (Intelligence.Subject * Intelligence.Datum) list) ->
+              (paragraphOf (Trend.direction (shortRule 60) (inputOf run))).Contains "Of all 720 orders of the same 6 results, 12 were as steep, the order played among them")
+          (withValue 4 5.0 (withValue 5 4.0 (climbing 0.0 6)))
+          (withValue 2 3.0 (withValue 3 2.0 (withValue 4 5.0 (withValue 5 4.0 (climbing 0.0 6)))))
+
+      Verify.check "over five matches a climb that clears 1 in 60 alone does not clear it beside a second measure that other orders line up as well"
+          (fun (inputs: Intelligence.TrendInput list) ->
+              let expected =
+                  [ "nothing: scoring margin: the line moves 4.0 points over 5 matches, and 4 of all 120 orders move one of the 2 measures as far"
+                    "nothing: points scored: the line moves 3.6 points over 5 matches, and 16 of all 120 orders move one of the 2 measures as far" ]
+
+              (Trend.directions (inputs |> List.map (fun i -> shortRule 60, i)) |> List.map said) = expected)
+          [ inputOf (climbing 0.0 5); measured "points scored" (withValue 0 1.0 (withValue 1 0.0 (climbing 0.0 5))) ]
+          [ inputOf (climbing 0.0 5) ] ]
+
+// Player analyses (the player plan's step 5). Every player and every match here is made up; no real player's numbers are in this file.
+let private playerIntel () : Verify.Sealed list =
+    let readAt = "2026-12-30T12:00:00Z"
+
+    let who =
+        Option.get (Intelligence.subject Intelligence.Player "Made Up" Intelligence.ByProviderId { Provider = "bsd"; Id = "9001" } [])
+
+    /// A made-up league match: 90 minutes from the start in midfield, one shot, and the same of everything else.
+    let made (i: int) : PlayerIntel.Row =
+        { Event = 1000 + i
+          Day = sprintf "2026-%02d-%02dT15:00:00Z" (8 + i / 28) (1 + i % 28)
+          Competition = "epl"
+          Kind = PlayerIntel.League
+          ReadAt = readAt
+          Minutes = Some 90.0
+          Started = Some true
+          Position = Some PlayerIntel.Midfielder
+          Shots = Some 1.0
+          OnTarget = Some 0.0
+          Xg = Some 0.0
+          Goals = Some 0.0
+          Assists = Some 0.0
+          Passes = Some 40.0
+          Tackles = Some 2.0
+          Interceptions = Some 1.0
+          DuelsWon = Some 3.0
+          DuelsLost = Some 3.0
+          Yellow = Some 0.0
+          Red = Some 0.0
+          OpponentPoints = None
+          SendingOff = None }
+
+    /// The same match with every count in step with the minutes played, so only the minutes differ.
+    let scaled (i: int) (minutes: float) : PlayerIntel.Row =
+        { made i with
+            Minutes = Some minutes
+            Passes = Some(40.0 * minutes / 90.0)
+            Tackles = Some(2.0 * minutes / 90.0)
+            Interceptions = Some(minutes / 90.0)
+            DuelsWon = Some(3.0 * minutes / 90.0)
+            DuelsLost = Some(3.0 * minutes / 90.0) }
+
+    let withShots (per: int -> float) (count: int) : PlayerIntel.Row list =
+        [ for i in 0 .. count - 1 -> { made i with Shots = Some(per i) } ]
+
+    /// One shot a match for 15 matches, then five a match for five.
+    let jump = withShots (fun i -> if i >= 15 then 5.0 else 1.0) 20
+
+    /// The same 20 matches with the five-shot matches dealt through the season.
+    let spread = withShots (fun i -> if List.contains i [ 0; 4; 8; 12; 19 ] then 5.0 else 1.0) 20
+
+    let climb (count: int) = withShots float count
+    let climbFromOne = withShots (fun i -> float (i + 1)) 12
+
+    /// The same twelve shot counts with no direction: lowest, highest, next lowest, next highest.
+    let interleaved = withShots (fun i -> if i % 2 = 0 then float (i / 2) else float (11 - (i - 1) / 2)) 12
+
+    /// A starter for 15 matches who is on the bench, unused, for the last five.
+    let benched =
+        [ for i in 0 .. 19 ->
+              if i >= 15 then
+                  { made i with
+                      Minutes = Some 0.0
+                      Started = Some false
+                      Position = None
+                      Shots = Some 0.0
+                      Passes = Some 0.0
+                      Tackles = Some 0.0
+                      Interceptions = Some 0.0
+                      DuelsWon = Some 0.0
+                      DuelsLost = Some 0.0 }
+              else
+                  made i ]
+
+    /// A modest rise in shots over the last five: 77 of the 15,504 arrangements go as far, so alone it clears 1 in 60.
+    let crowdAlone =
+        let shots = [| 1.0; 2.0; 1.0; 0.0; 2.0; 1.0; 1.0; 2.0; 0.0; 1.0; 2.0; 1.0; 1.0; 0.0; 2.0; 2.0; 3.0; 2.0; 2.0; 3.0 |]
+        withShots (fun i -> shots.[i]) 20
+
+    /// The same shots with four more figures that differ from match to match.
+    let crowd =
+        crowdAlone
+        |> List.mapi (fun i r ->
+            { r with
+                Tackles = Some(float (i * 3 % 5))
+                Interceptions = Some(float ((i * 5 + 2) % 4))
+                Passes = Some(float (30 + i * 7 % 23))
+                DuelsWon = Some(float (1 + i * 11 % 6)) })
+
+    /// Passes that swing by tens from match to match, in no order.
+    let swing (rows: PlayerIntel.Row list) = rows |> List.mapi (fun i r -> { r with Passes = Some(float (20 + i * 37 % 41)) })
+
+    let alone (rows: PlayerIntel.Row list) : PlayerIntel.Input =
+        { Player = who
+          Rows = rows
+          League = ""
+          Others = []
+          Shots = []
+          Context = None }
+
+    let archive: Intelligence.SourceRef =
+        { Provider = "field_archive"
+          From = "/archive/sport/soccer"
+          Field = ""
+          FetchedAt = readAt }
+
+    /// The same rows with a named source for what the caller adds: opponents' points and sendings-off.
+    let known (rows: PlayerIntel.Row list) : PlayerIntel.Input = { alone rows with Context = Some archive }
+
+    /// `count` other players with `matches` matches each: `shots` a match, and one more every third.
+    let pool (count: int) (shots: float) (position: PlayerIntel.Position) (matches: int) (firstId: int) : (string * PlayerIntel.Row list) list =
+        [ for q in 0 .. count - 1 ->
+              string (firstId + q),
+              [ for i in 0 .. matches - 1 ->
+                    { made i with
+                        Shots = Some(shots + (if (q + i) % 3 = 0 then 1.0 else 0.0))
+                        Position = Some position } ] ]
+
+    let mids (count: int) (shots: float) = pool count shots PlayerIntel.Midfielder 10 100
+
+    /// Ten league matches of five or six shots.
+    let mine = withShots (fun i -> 5.0 + float (i % 2)) 10
+
+    /// Ten league matches shooting as the pool does.
+    let level = withShots (fun i -> 1.0 + (if i % 3 = 0 then 1.0 else 0.0)) 10
+
+    let league (rows: PlayerIntel.Row list) (others: (string * PlayerIntel.Row list) list) : PlayerIntel.Input =
+        { alone rows with
+            League = "epl"
+            Others = others }
+
+    let said (e: PlayerIntel.Entry) =
+        match e.Outcome with
+        | Intelligence.Found f -> Intelligence.paragraph f
+        | Intelligence.NothingNotable why -> "nothing: " + why
+        | Intelligence.Insufficient(have, need) -> sprintf "insufficient: %d of %d %s" have need e.Lacking
+        | Intelligence.Unavailable what -> "unavailable: " + what
+        | Intelligence.NotApplicable why -> "not applicable: " + why
+
+    let entryOf (analysis: PlayerIntel.Analysis) (figure: string) (input: PlayerIntel.Input) =
+        (PlayerIntel.read input).Entries |> List.find (fun e -> e.Analysis = analysis && e.Figure = figure)
+
+    let change (figure: string) (input: PlayerIntel.Input) = said (entryOf PlayerIntel.LastFive figure input)
+    let trendOf (figure: string) (input: PlayerIntel.Input) = said (entryOf PlayerIntel.Direction figure input)
+    let against (input: PlayerIntel.Input) = said (entryOf PlayerIntel.Against "shot" input)
+
+    let limitsOf (e: PlayerIntel.Entry) =
+        match e.Outcome with
+        | Intelligence.Found f -> (Intelligence.evidenceOf f).Limits
+        | _ -> []
+
+    let rose = "Made Up's shots per 90 minutes rose over the last 5 matches. In the last 5 matches: 5.0 shots per 90 minutes (25 in 450 minutes). In the 15 matches before: 1.0 shots per 90 minutes (15 in 1,350 minutes). Of all 15,504 ways to choose 5 of the 20 matches, only the one that happened moves the figure as far. Not tested: the opponents in those matches were weaker or stronger. Ruled out: a different position on the pitch. Most minutes were played as a midfielder in the last 5 matches and in the 15 matches before. Not tested: a sending-off changed one of the matches. Ruled out: too few minutes to go on. 450 minutes were played in the last 5 matches and 1,350 in the 15 matches before."
+
+    let mapShots (other: int) : PlayerIntel.Shot list =
+        [ { OfEvent = 1019; Minute = 12; Added = 0; Worth = Some 0.31; Target = true; Scored = true }
+          { OfEvent = 1019; Minute = 45; Added = 2; Worth = None; Target = false; Scored = false }
+          { OfEvent = other; Minute = 80; Added = 0; Worth = Some 0.5; Target = true; Scored = false } ]
+
+    let oneRow (shot: string) =
+        sprintf """{"player":{"id":9001,"name":"Made Up"},"rows":[{"event_id":1,"event_date":"2026-08-01T15:00:00Z","competition":"epl","written_at":"2026-12-30T12:00:00Z","minutes":90,"start":1,"position":"M","shot":%s,"goal":0}]}""" shot
+
+    [ Verify.check "shots that jump in the last five of 20 matches become the paragraph about the change, with what was and was not ruled out"
+          (fun (rows: PlayerIntel.Row list) -> change "shot" (alone rows) = rose)
+          jump
+          spread
+
+      Verify.check "a gap that every arrangement of the same matches reaches is not said, and the count is given"
+          (fun (rows: PlayerIntel.Row list) ->
+              change "shot" (alone rows) = "nothing: shots per 90 minutes: 1.8 shots per 90 minutes (9 in 450 minutes) in the last 5 matches and 2.1 shots per 90 minutes (31 in 1,350 minutes) in the 15 matches before. Of all 15,504 ways to choose 5 of the 20 matches, 15,504 move the figure as far, the one that happened among them")
+          spread
+          jump
+
+      Verify.check "eight matches are too few for a change whatever the numbers, and the answer says so"
+          (fun (rows: PlayerIntel.Row list) -> change "shot" (alone rows) = "insufficient: 8 of 9 matches")
+          (List.skip 12 jump)
+          (List.skip 11 jump)
+
+      Verify.check "nine matches can pass: of the 126 ways to choose five, only the one that happened"
+          (fun (rows: PlayerIntel.Row list) ->
+              (change "shot" (alone rows)).Contains "Of all 126 ways to choose 5 of the 9 matches, only the one that happened moves the figure as far")
+          (List.skip 11 jump)
+          (List.skip 11 spread)
+
+      Verify.check "a rise that clears 1 in 60 on its own does not clear it when four more figures of the same matches are checked with it"
+          (fun (rows: PlayerIntel.Row list) ->
+              change "shot" (alone rows) = "nothing: shots per 90 minutes: 2.4 shots per 90 minutes (12 in 450 minutes) in the last 5 matches and 1.1 shots per 90 minutes (17 in 1,350 minutes) in the 15 matches before. Of all 15,504 ways to choose 5 of the 20 matches, 269 move one of the 5 figures as far, the one that happened among them")
+          crowd
+          crowdAlone
+
+      Verify.check "on its own the same rise is said, with 77 of the 15,504 arrangements going as far"
+          (fun (rows: PlayerIntel.Row list) ->
+              (change "shot" (alone rows)).Contains "Of all 15,504 ways to choose 5 of the 20 matches, 77 move the figure as far, the one that happened among them. Not tested")
+          crowdAlone
+          crowd
+
+      Verify.check "each figure is weighed in units of its own spread: a jump in shots is still said while passes swing by more in raw count"
+          (fun (rows: PlayerIntel.Row list) ->
+              (change "shot" (alone rows)).Contains "only the one that happened moves one of the 2 figures as far")
+          (swing jump)
+          (swing spread)
+
+      Verify.check "a finding carries its limits and says how many figures were checked together"
+          (fun (rows: PlayerIntel.Row list) ->
+              let expected =
+                  [ "The last 5 matches against the ones before; it does not say when the change came or why"
+                    "A change that more than 1 arrangement of the same matches in 60 would match is not reported"
+                    "2 figures of the same matches were checked together, and the bar is for all of them at once"
+                    "The arrangements treat matches as interchangeable, so a run of weak opponents is not chance; that is for the evidence test"
+                    "A match the player was not in the squad for has no row, so it is not one of the matches counted" ]
+
+              limitsOf (entryOf PlayerIntel.LastFive "shot" (alone rows)) = expected)
+          (swing jump)
+          jump
+
+      Verify.check "a preseason match and a match with no competition marked change no claim, and both are listed as left out"
+          (fun (extra: PlayerIntel.Row list) ->
+              let plain = PlayerIntel.read (alone jump)
+              let withExtra = PlayerIntel.read (alone (jump @ extra))
+
+              let leftOut =
+                  [ "1 preseason or friendly match left out: only league, cup and playoff matches count"
+                    "1 match with no competition marked left out, not guessed: event 1021" ]
+
+              List.map said withExtra.Entries = List.map said plain.Entries && withExtra.LeftOut = leftOut)
+          [ { made 20 with Kind = PlayerIntel.Preseason; Competition = "friendly"; Shots = Some 9.0; Minutes = Some 10.0 }
+            { made 21 with Kind = PlayerIntel.Unmarked; Competition = ""; Shots = Some 9.0 } ]
+          [ { made 20 with Shots = Some 9.0; Minutes = Some 10.0 }; { made 21 with Shots = Some 9.0 } ]
+
+      Verify.check "a value that was not recorded is left out of the figure, not counted as 0, and the limits say in how many matches"
+          (fun (rows: PlayerIntel.Row list) ->
+              let e = entryOf PlayerIntel.LastFive "shot" (alone rows)
+
+              (said e).Contains "In the 15 matches before: 1.0 shots per 90 minutes (13 in 1,170 minutes)"
+              && List.last (limitsOf e) = "Not recorded in 2 of the 20 matches; those are left out of this figure")
+          (jump |> List.mapi (fun i r -> if i = 2 || i = 3 then { r with Shots = None } else r))
+          (jump |> List.mapi (fun i r -> if i = 2 || i = 3 then { r with Shots = Some 0.0 } else r))
+
+      Verify.check "a starter left on the bench: minutes and starts fell, and a figure per 90 minutes has nothing to count from"
+          (fun (rows: PlayerIntel.Row list) ->
+              let input = alone rows
+
+              (change "minutes" input).StartsWith "Made Up's minutes a match fell over the last 5 matches. In the last 5 matches: 0 minutes a match (0 in 5 matches). In the 15 matches before: 90 minutes a match (1,350 in 15 matches). Of all 15,504 ways to choose 5 of the 20 matches, only the one that happened moves one of the 2 figures as far."
+              && (change "start" input).StartsWith "Made Up's share of matches started fell over the last 5 matches. In the last 5 matches: 0 of 5 matches started. In the 15 matches before: 15 of 15 matches started."
+              && change "shot" input = "not applicable: shots per 90 minutes: nothing to count it from in the last 5 matches")
+          benched
+          jump
+
+      Verify.check "opponents who took fewer points in the last five leave that explanation standing, with both averages"
+          (fun (recent: float, earlier: float) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with OpponentPoints = Some(if i >= 15 then recent else earlier) })))).Contains "Still possible: the opponents in those matches were weaker or stronger. The opponents took 0.80 points a match in the last 5 matches and 1.90 in the 15 matches before.")
+          (0.8, 1.9)
+          (1.4, 1.4)
+
+      Verify.check "opponents about as strong on both sides rule that explanation out"
+          (fun (recent: float, earlier: float) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with OpponentPoints = Some(if i >= 15 then recent else earlier) })))).Contains "Ruled out: the opponents in those matches were weaker or stronger. The opponents took 1.40 points a match in the last 5 matches and 1.40 in the 15 matches before.")
+          (1.4, 1.4)
+          (0.8, 1.9)
+
+      Verify.check "a quarter of a point a match is where opponents stop counting as alike: 0.3 apart stays possible, 0.2 apart is ruled out"
+          (fun (recent: float, earlier: float) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with OpponentPoints = Some(if i >= 15 then recent else earlier) })))).Contains "Still possible: the opponents in those matches were weaker or stronger. The opponents took 1.20 points a match in the last 5 matches and 1.50 in the 15 matches before.")
+          (1.2, 1.5)
+          (1.3, 1.5)
+
+      Verify.check "one opponent's points missing leaves that explanation not tested, not ruled out on the rest"
+          (fun (missing: int) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with OpponentPoints = (if i = missing then None else Some 1.4) })))).Contains "Not tested: the opponents in those matches were weaker or stronger.")
+          3
+          -1
+
+      Verify.check "most minutes in another position over the last five leave a change of role standing, and the position figure says it moved"
+          (fun (rows: PlayerIntel.Row list) ->
+              let input = alone rows
+
+              (change "shot" input).Contains "Still possible: a different position on the pitch. Most minutes were played as a forward in the last 5 matches and as a midfielder in the 15 matches before."
+              && (change "position" input).StartsWith "Made Up's position moved forward over the last 5 matches. In the last 5 matches: an average place of 3.0 on a line where defence is 1, midfield 2 and attack 3 (5 matches).")
+          (jump |> List.mapi (fun i r -> if i >= 15 then { r with Position = Some PlayerIntel.Forward } else r))
+          jump
+
+      Verify.check "the player's own red card leaves a sending-off standing and names the match"
+          (fun (rows: PlayerIntel.Row list) ->
+              (change "shot" (alone rows)).Contains "Still possible: a sending-off changed one of the matches. A player was sent off in 1 of the 20 matches: 2026-08-18.")
+          (jump |> List.mapi (fun i r -> if i = 17 then { r with Red = Some 1.0 } else r))
+          jump
+
+      Verify.check "a sending-off is ruled out only when every match is known to have had none"
+          (fun (unknownAt: int) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with SendingOff = (if i = unknownAt then None else Some false) })))).Contains "Ruled out: a sending-off changed one of the matches. No player was sent off in any of the 20 matches.")
+          -1
+          3
+
+      Verify.check "a sending-off the caller knows of in any one match leaves it standing"
+          (fun (at: int) ->
+              (change "shot" (known (jump |> List.mapi (fun i r -> { r with SendingOff = Some(i = at) })))).Contains "Still possible: a sending-off changed one of the matches. A player was sent off in 1 of the 20 matches: 2026-08-04.")
+          3
+          -1
+
+      Verify.check "under 90 minutes on one side leaves too few minutes standing beside the claim"
+          (fun (rows: PlayerIntel.Row list) ->
+              let told = change "shot" (alone rows)
+
+              told.StartsWith "Made Up's shots per 90 minutes rose over the last 5 matches. In the last 5 matches: 6.0 shots per 90 minutes (5 in 75 minutes)."
+              && told.Contains "Still possible: too few minutes to go on. 75 minutes were played in the last 5 matches and 1,350 in the 15 matches before.")
+          [ for i in 0 .. 19 -> if i >= 15 then { scaled i 15.0 with Shots = Some 1.0; Started = Some false } else made i ]
+          jump
+
+      Verify.check "shots that climb across 12 matches become the paragraph about their direction"
+          (fun (rows: PlayerIntel.Row list) ->
+              trendOf "shot" (alone rows) = "Made Up's shots per 90 minutes rose across the 12 matches. In the first 6 matches: 3.5 shots per 90 minutes (21 in 540 minutes). In the last 6 matches: 9.5 shots per 90 minutes (57 in 540 minutes). Of 10,000 orders of the 12 matches, drawn from a fixed start, none moves the figure as far. Not tested: the opponents in those matches were weaker or stronger. Ruled out: a different position on the pitch. Most minutes were played as a midfielder in the last 6 matches and in the first 6 matches. Not tested: a sending-off changed one of the matches. Ruled out: too few minutes to go on. 540 minutes were played in the last 6 matches and 540 in the first 6 matches.")
+          climbFromOne
+          interleaved
+
+      Verify.check "the same shot counts with no direction are left to chance, and the count is given"
+          (fun (rows: PlayerIntel.Row list) ->
+              trendOf "shot" (alone rows) = "nothing: shots per 90 minutes: 5.5 shots per 90 minutes (33 in 540 minutes) in the first 6 matches and 5.5 shots per 90 minutes (33 in 540 minutes) in the last 6 matches. Of 10,000 orders of the 12 matches, drawn from a fixed start, 7,079 move the figure as far")
+          interleaved
+          climbFromOne
+
+      Verify.check "four matches are too few for a direction, and the answer says so"
+          (fun (rows: PlayerIntel.Row list) -> trendOf "shot" (alone rows) = "insufficient: 4 of 5 matches")
+          (climb 4)
+          (climb 5)
+
+      Verify.check "five matches that climb every match pass, with the order played and its mirror the only two of 120 as steep"
+          (fun (rows: PlayerIntel.Row list) ->
+              (trendOf "shot" (alone rows)).Contains "Of all 120 orders of the 5 matches, 2 move the figure as far, the one that happened among them")
+          (climb 5)
+          (climb 12)
+
+      Verify.check "a figure per 90 minutes counts the minutes: shots that rise only as fast as the minutes have no direction"
+          (fun (rows: PlayerIntel.Row list) -> trendOf "shot" (alone rows) = "nothing: shots per 90 minutes: no match differs from the others")
+          [ for i in 0 .. 11 -> { scaled i (7.5 * float (i + 1)) with Shots = Some(float (i + 1)) } ]
+          climbFromOne
+
+      Verify.check "a midfielder who shoots far more than the league's other midfielders stands above them, and the paragraph says how many"
+          (fun (rows: PlayerIntel.Row list) ->
+              against (league rows (mids 12 1.0)) = "Made Up stands above the other midfielders in the league on shots per 90 minutes. Made Up: 5.5 shots per 90 minutes (55 in 900 minutes). The 12 other midfielders with 450 minutes or more: 1.3 shots per 90 minutes (160 in 10,800 minutes). Above 12 and below 0 of the 12 the figure can be counted for. Of 20,000 ways to deal 10 of the 130 player-matches to one player, drawn from a fixed start, none moves the figure as far. Not tested: the team's strength rather than the player's own play. Ruled out: too few minutes to go on. Made Up played 900 minutes in the league, and each of those compared played 450 or more.")
+          mine
+          level
+
+      Verify.check "a gap that dealing the same matches out between players reaches is not said, and the count is given"
+          (fun (rows: PlayerIntel.Row list) ->
+              against (league rows (mids 12 1.0)) = "nothing: shots per 90 minutes: 1.4 shots per 90 minutes (14 in 900 minutes) against 1.3 shots per 90 minutes (160 in 10,800 minutes) for the 12 other midfielders. Of 20,000 ways to deal 10 of the 130 player-matches to one player, drawn from a fixed start, 14,592 move the figure as far")
+          level
+          mine
+
+      Verify.check "a player far under the others stands below them"
+          (fun (rows: PlayerIntel.Row list) ->
+              (against (league rows (mids 12 5.0))).StartsWith "Made Up stands below the other midfielders in the league on shots per 90 minutes. Made Up: 0.0 shots per 90 minutes (0 in 900 minutes).")
+          (withShots (fun _ -> 0.0) 10)
+          mine
+
+      Verify.check "only the same position is compared with: 30 defenders who never shoot do not lift a midfielder above the midfielders"
+          (fun (position: PlayerIntel.Position) ->
+              against (league mine (mids 12 5.0 @ pool 30 0.0 position 10 600)) = "nothing: shots per 90 minutes: 5.5 shots per 90 minutes (55 in 900 minutes) against 5.3 shots per 90 minutes (640 in 10,800 minutes) for the 12 other midfielders. Of 20,000 ways to deal 10 of the 130 player-matches to one player, drawn from a fixed start, 6,236 move the figure as far")
+          PlayerIntel.Defender
+          PlayerIntel.Midfielder
+
+      Verify.check "under 450 league minutes there is no comparison, and the answer says it is minutes that are short"
+          (fun (minutes: float) ->
+              against (league (mine |> List.map (fun r -> { r with Minutes = Some minutes })) (mids 12 1.0)) = "insufficient: 400 of 450 minutes")
+          40.0
+          45.0
+
+      Verify.check "fewer than ten others with the minutes are too few to compare with, and the answer says it is players that are short"
+          (fun (count: int) -> against (league mine (mids count 1.0)) = "insufficient: 9 of 10 players")
+          9
+          10
+
+      Verify.check "others under 450 minutes are not compared with"
+          (fun (matches: int) ->
+              List.head (limitsOf (entryOf PlayerIntel.Against "shot" (league mine (mids 10 1.0 @ pool 5 9.0 PlayerIntel.Midfielder matches 700)))) = "Compared with 10 other midfielders in the same league with 450 minutes or more")
+          4
+          5
+
+      Verify.check "cup matches are no part of the league comparison, and its last match is the last league match"
+          (fun (competition: string) ->
+              let cups = [ for i in 10 .. 14 -> { made i with Competition = competition; Kind = PlayerIntel.kindOfCompetition competition; Shots = Some 9.0 } ]
+              let e = entryOf PlayerIntel.Against "shot" (league (mine @ cups) (mids 12 1.0))
+              e.Matches = 10 && e.LastMatch = Some "2026-08-10")
+          "ucl"
+          "epl"
+
+      Verify.check "the player's own rows among the others are not compared with"
+          (fun (id: string) ->
+              List.head (limitsOf (entryOf PlayerIntel.Against "shot" (league mine (mids 12 1.0 @ [ id, mine ])))) = "Compared with 12 other midfielders in the same league with 450 minutes or more")
+          "9001"
+          "9002"
+
+      Verify.check "the last match the player came on in is told from its row, with the shots of that match's shot map and no other's"
+          (fun (other: int) ->
+              let e = entryOf PlayerIntel.InOneMatch "" { alone jump with Shots = mapShots other }
+
+              said e = "Made Up played 90 minutes on 2026-08-20. 90 minutes, from the start, as a midfielder. 5 shots, 0 on target. 0.00 expected goals. 0 goals. 0 assists. 40 passes. 2 tackles. 1 interception. 3 of 6 duels won. 0 yellow cards. A shot at 12', worth 0.31 expected goals: a goal. A shot at 45+2': not on target."
+              && limitsOf e = [ "Read off one match's row; it says nothing about any other match"; "The shot map lists 2 and the row counts 5" ])
+          1018
+          1019
+
+      Verify.check "a player who did not come on gets no account of the match"
+          (fun (minutes: float) ->
+              PlayerIntel.oneMatch who { made 0 with Minutes = Some minutes } [] = Intelligence.NotApplicable "the player did not come on in this match")
+          0.0
+          1.0
+
+      Verify.check "a measure that was not recorded is not stated in the account, and never written as 0"
+          (fun (row: PlayerIntel.Row) ->
+              match PlayerIntel.oneMatch who row [] with
+              | Intelligence.Found f ->
+                  Intelligence.paragraph f = "Made Up played 90 minutes on 2026-08-20. 90 minutes, from the start, as a midfielder. 0.00 expected goals. 0 goals. 0 assists. 2 tackles. 1 interception. 3 of 6 duels won. 0 yellow cards."
+                  && (Intelligence.evidenceOf f).Limits = [ "Read off one match's row; it says nothing about any other match"; "Not recorded for this match, so not stated: shots, shots on target, passes" ]
+              | _ -> false)
+          { made 19 with Shots = None; OnTarget = None; Passes = None }
+          { made 19 with Shots = Some 0.0; OnTarget = Some 0.0; Passes = Some 0.0 }
+
+      Verify.check "shots the row counts with none supplied from the match's shot map are said to be missing, and the account does not pass for the whole match"
+          (fun (shots: float) ->
+              match PlayerIntel.oneMatch who { made 19 with Shots = Some shots } [] with
+              | Intelligence.Found f ->
+                  (Intelligence.evidenceOf f).Limits = [ "Read off one match's row; it says nothing about any other match"; "The row counts 3 shots and none was supplied from this match's shot map" ]
+              | _ -> false)
+          3.0
+          0.0
+
+      Verify.check "minutes that were not recorded make the account unavailable"
+          (fun (minutes: float option) ->
+              PlayerIntel.oneMatch who { made 0 with Minutes = minutes } [] = Intelligence.Unavailable "the minutes are not recorded for this match")
+          None
+          (Some 90.0)
+
+      Verify.check "the account is of the last match the player came on in, not a later one spent on the bench"
+          (fun (rows: PlayerIntel.Row list) -> (entryOf PlayerIntel.InOneMatch "" (alone rows)).LastMatch = Some "2026-08-15")
+          benched
+          jump
+
+      Verify.check "the same match twice makes every answer unavailable, not one match longer"
+          (fun (rows: PlayerIntel.Row list) -> change "shot" (alone rows) = "unavailable: the same match is in the rows twice")
+          (jump @ [ made 3 ])
+          jump
+
+      Verify.check "rows are read in the order the matches were played, whatever order they arrive in"
+          (fun (rows: PlayerIntel.Row list) -> change "shot" (alone rows) = rose)
+          (List.rev jump)
+          (List.rev spread)
+
+      Verify.check "every answer carries how many matches it rests on and the day of the last one"
+          (fun (rows: PlayerIntel.Row list) ->
+              let e = entryOf PlayerIntel.LastFive "shot" (alone rows)
+              e.Matches = 20 && e.LastMatch = Some "2026-08-20")
+          jump
+          (List.take 12 jump)
+
+      Verify.check "the figures are fixed: 13 for the change, and the ten counted per minute or per duel for the direction and the comparison"
+          (fun (rows: PlayerIntel.Row list) ->
+              PlayerIntel.figureKeys = [ "minutes"; "start"; "position"; "shot"; "on_target"; "xg"; "goal"; "assist"; "pass"; "tackle"; "interception"; "card"; "duel" ]
+              && ((PlayerIntel.read (alone rows)).Entries |> List.countBy (fun e -> e.Analysis)) = [ PlayerIntel.LastFive, 13; PlayerIntel.Direction, 10; PlayerIntel.Against, 10; PlayerIntel.InOneMatch, 1 ])
+          jump
+          (jump @ [ made 3 ])
+
+      Verify.check "a competition the relay stores no player rows for is unmarked, never guessed to be a league"
+          (fun (key: string) -> PlayerIntel.kindOfCompetition key = PlayerIntel.Unmarked)
+          "club-friendlies"
+          "epl"
+
+      Verify.check "the eleven stored competitions are seven leagues and four cups"
+          (fun (keys: string list) ->
+              List.map PlayerIntel.kindOfCompetition keys = (List.replicate 7 PlayerIntel.League @ List.replicate 4 PlayerIntel.Cup))
+          [ "epl"; "mls"; "eflchamp"; "laliga"; "seriea"; "bundesliga"; "ligue1"; "eflcup"; "ucl"; "europa"; "conference" ]
+          [ "epl"; "mls"; "eflchamp"; "laliga"; "seriea"; "bundesliga"; "ligue1"; "eflcup"; "ucl"; "europa"; "world-cup" ]
+
+      Verify.check "the caller's word for a match decides its kind, and a word that is none of the five is unmarked, never guessed"
+          (fun (words: string list) ->
+              let kindOf (word: string) =
+                  let json =
+                      sprintf
+                          """{"player":{"id":9001,"name":"Made Up"},"rows":[{"event_id":1,"event_date":"2026-08-01T15:00:00Z","competition":"epl","kind":"%s","written_at":"2026-12-30T12:00:00Z","minutes":90}]}"""
+                          word
+
+                  match PlayerIntel.inputOf json with
+                  | Ok input -> input.Rows |> List.map (fun r -> r.Kind)
+                  | Error _ -> []
+
+              List.map kindOf words = [ [ PlayerIntel.League ]; [ PlayerIntel.Cup ]; [ PlayerIntel.Playoff ]; [ PlayerIntel.Preseason ]; [ PlayerIntel.Friendly ]; [ PlayerIntel.Unmarked ] ])
+          [ "league"; "cup"; "playoff"; "preseason"; "friendly"; "testimonial" ]
+          [ "league"; "cup"; "playoff"; "preseason"; "friendly"; "league" ]
+
+      Verify.check "in the input a null is not recorded and a 0 is a count of none"
+          (fun (shot: string) ->
+              match PlayerIntel.inputOf (oneRow shot) with
+              | Ok input ->
+                  (match input.Rows with
+                   | [ r ] ->
+                       r.Shots = None
+                       && r.Goals = Some 0.0
+                       && r.Passes = None
+                       && r.Started = Some true
+                       && r.Kind = PlayerIntel.League
+                       && r.Position = Some PlayerIntel.Midfielder
+                   | _ -> false)
+              | Error _ -> false)
+          "null"
+          "0"
+
+      Verify.check "opponents' points with no source named for them are refused"
+          (fun (json: string) ->
+              PlayerIntel.inputOf json = Error "the rows carry opponents' points or sendings-off, and the input names no source for them")
+          """{"player":{"id":9001,"name":"Made Up"},"rows":[{"event_id":1,"event_date":"2026-08-01T15:00:00Z","written_at":"2026-12-30T12:00:00Z","opponent_points":1.4}]}"""
+          """{"player":{"id":9001,"name":"Made Up"},"context":{"provider":"field_archive","from":"/archive/sport/soccer","fetched_at":"2026-12-30T12:00:00Z"},"rows":[{"event_id":1,"event_date":"2026-08-01T15:00:00Z","written_at":"2026-12-30T12:00:00Z","opponent_points":1.4}]}"""
+
+      Verify.check "the record is JSON that names the rules it was made under, and a refusal is an error, not an empty record"
+          (fun (json: string) ->
+              let text = PlayerIntel.recordJson json
+
+              text.Contains "\"one_in\": 60"
+              && text.Contains "\"latest\": 5"
+              && text.Contains "\"outcome\": \"insufficient\""
+              && not (text.Contains "\"error\""))
+          (oneRow "1")
+          """{"player":""" ]
 
 // The beat notebook reads final margins only, so its two close-game notes say nothing about how a game finished (owner, 2026-12-30:
 // "Late-game leaks" is "Close losses" and "Close-game nerve" is "Close wins").
@@ -7923,6 +8494,7 @@ let groups () : (string * Verify.Sealed list) list =
       "Dismissal swing", dismissalSwing ()
       "Player run", playerRun ()
       "Trend", trend ()
+      "Player intel", playerIntel ()
       "Archive brief", archiveBrief ()
       "Brief age", briefAge ()
       "Intelligence", intelligence () ]

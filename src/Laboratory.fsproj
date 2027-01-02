@@ -44,6 +44,7 @@
     <Compile Include="DismissalSwing.fs" />
     <Compile Include="Change.fs" />
     <Compile Include="Trend.fs" />
+    <Compile Include="PlayerIntel.fs" />
     <Compile Include="ArchiveBrief.fs" />
     <Compile Include="Corpus.fs" />
     <Compile Include="Scoreline.fs" />

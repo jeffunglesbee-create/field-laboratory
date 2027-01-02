@@ -128,8 +128,13 @@ A measure that cannot be read or is too short is answered on its own and is not 
 other measure counts, the ones that find nothing included, and each finding's limits say how many were checked and at
 what cutoff. Opponents, venue and availability are not accounted for.
 
-**Not built from that rule:** covering every arrangement when there are few. A trend's arrangements are the orders of
-its matches (10 matches have 3,628,800), so the fixed start is used at every length.
+**Every order when there are few** (added 2027-01-02 for step 5 of the player plan). A run of 7 matches or fewer has
+every order tried (7 matches have 5,040), the order played among them, and the count says "all 5,040 orders". A longer
+run is a sample from the fixed start (8 matches have 40,320 orders, 10 have 3,628,800), and the order played is counted
+in on top of the 10,000. The cutoff is read in one place for both (`Trend.leftToChance`): chance explains a move when
+more than 1 arrangement in `OneIn` goes as far, so exactly 1 in `OneIn` passes. Five matches are the fewest that can
+clear 1 in 60: of their 120 orders a run that climbs every match has 2 as steep, itself and its mirror. `Trend.orders`
+gives the count alone to an analysis that words its own findings.
 
 **It is a different question from the notebook's "Recent form drift"** (`ArchiveBrief.beatNotebook`, `Change.shift`):
 that one sets the last four games beside the ones before; this one reads every match. The drift is unchanged.
@@ -153,6 +158,70 @@ alone would clear about 1.5: the bar is for one subject.
 **Not built:** no caller outside the suite. No page, route or writer reads a trend, and the team subject is an ESPN id
 with no FIELD id.
 
+
+## The fourth analysis: one player's change, direction, standing and match (`src/PlayerIntel.fs`, 2027-01-02)
+
+Step 5 of `docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md`. **Input:** `PlayerIntel.Input`: one player's rows as the
+relay's `bsd_player_match` table stores them (one row a match; a value that was not recorded is unknown, never 0), the
+league the comparison is made in with the other players' rows in it, the shots of his matches, and the source of
+anything the rows do not carry. `inputOf` reads it from JSON under the table's own column names. **Output:**
+`PlayerIntel.read`: one `Entry` for each figure of each analysis, every one an `Outcome` of the record in section 1,
+with the number of matches it rests on and the day of the last match it uses. `recordJson` writes the same as JSON,
+with the rules it was made under. Nothing in it is a score, a rating or a rank.
+
+| analysis | what is set against what | figures | the fewest that can pass |
+|---|---|---|---|
+| Change | the last 5 matches against the ones before | 13: minutes, start, position, shot, on target, xG, goal, assist, pass, tackle, interception, card, duel | 9 matches: of the 126 ways to choose 5 of 9, 1 in 60 leaves room for 2 |
+| Direction | a straight line through every match, in the order played | the 10 counted per 90 minutes or per duel | 5 matches: 120 orders, room for 2 |
+| Comparison | the player's league matches against those of the others in the same position and league | the same 10 | 450 league minutes, and at least 10 others with 450 each |
+| One match | nothing: what the row and that match's shot map record | none | 1 match the player came on in |
+
+The figures, the windows and the cutoff are constants of the file (`figureKeys`, `latest`, `oneIn`), fixed before any
+player was looked at. A position is the one the player played most minutes in.
+
+**The chance test fits the figure and moves whole matches**, so a match's figures stay together. For the change it is
+which 5 of the matches are the latest: every way of choosing them when there are at most 20,000, the one that happened
+among them, and past that 20,000 drawn from a fixed start. For the direction it is the order of the matches
+(`Trend.orders`). For the comparison it is which of the group's matches are the player's, dealt out the same way as the
+change. A figure passes only when at most 1 arrangement in 60 moves ANY of the figures checked with it as far as that
+one really moved, each in units of its own spread. 1 in 60 is the 1 in 20 used elsewhere, split evenly across the three
+analyses. Every figure that was run counts, the ones that found nothing included, and a finding's limits say how many
+were checked together. What a match adds to a figure per 90 minutes is counted against the whole set's own rate for the
+minutes played, so a few minutes cannot swing it.
+
+**Too little is said as that.** Under the counts in the table the answer is `Insufficient` with what it has, what it
+needs and what is short (matches, minutes or players), never "nothing notable". A figure that was not recorded in any
+match is `Unavailable`; a figure with nothing to count it from on one side (a player who did not play) is
+`NotApplicable`. The same match twice makes every answer `Unavailable`.
+
+**Which matches count:** league, cup and playoff. A preseason match or a friendly is left out; a match with no
+competition and no kind marked is left out and listed by its event id, never guessed. The eleven competitions the relay
+stores player rows for are seven leagues and four cups (`kindOfCompetition`); any other key is unmarked. The caller's
+`kind` word for a match decides when it is given.
+
+**Evidence test.** A change or a direction that is found is set beside four other explanations, each `RuledOut`,
+`StillPossible` or `Untested` with its fact: the opponents (mean points a match of the opponents on each side; within
+0.25 of each other is ruled out; one opponent's points missing leaves it not tested), a change of role (the position
+with most minutes on each side), a sending-off (the player's own red card, or the caller's word for each match; ruled
+out only when every match is known to have had none), and too few minutes (under 90 on one side). The rows do not carry
+the opponents' points or other players' sendings-off: the caller passes them with their source, and without a source the
+input is refused.
+
+**What it does not say.** The chance test treats matches as interchangeable; a run of weak opponents is not chance, and
+only the evidence test can speak to it. The comparison does not account for the team a player is in. The provider's
+positions are D, M and F and the stored rows carry no average position, so wide and central players are compared
+together and the comparison says "the other midfielders", not more. "Chances created" is not a stored measure and is
+not a figure. A match the player was not in the squad for has no row and is not a match here.
+
+**Checked against chance** (`scripts/player-intel-chance.mjs`, made-up players from a fixed seed, no real player read):
+1,000 players whose every match is drawn from the same model, in 10 leagues of 100 with 7 to 38 matches each, are put
+to the three analyses. The limit is 70 players with any claim (1 in 20 is 50; the rest is allowance for sampling). 50
+players who came off the bench for 15 matches and then started 5 must all have the change claimed. The run, and the
+record of what it gave with the safeguard on and off, is `outbox/cc-session-2027-01-02-player-plan-step-5.md`.
+
+**Not built:** no caller outside the suite and the two scripts. No route, page or writer reads these answers (steps 6
+to 8 of the plan). `scripts/player-intel-record.mjs` saves one player's record from an input file and checks that a
+preseason match and an unmarked match added to it change no entry.
 
 ## The process finding and the relay's shot rule (`src/ArchiveBrief.fs`, 2026-12-28)
 

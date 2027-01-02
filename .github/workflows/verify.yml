@@ -491,6 +491,17 @@ jobs:
           fi
           echo "Corrupted fixture correctly rejected."
 
+      # Player plan step 5 (docs/GIO-PLAYER-INTELLIGENCE-PLAN-2026-12-31.md): the safeguard against luck, run on the compiled analyses (build/PlayerIntel.js, so after
+      # the build). 1,000 made-up players whose numbers are chance and nothing else may be given a claim at most 70 times across the three analyses, and 50 made-up
+      # players with a real change must all be claimed. No real player is read. The mutation table switches the safeguard off and that run must go red (the
+      # `player-chance-run-` ids). Then the check that a preseason match and a match with no competition marked change no entry of a record, on made-up players.
+      # About two minutes.
+      - name: Chance alone gets a player no claim, and matches that do not count change no record
+        run: |
+          node scripts/player-intel-chance.mjs --self-test
+          node scripts/player-intel-chance.mjs
+          node scripts/player-intel-record.mjs --self-test
+
       # No --with-deps (apt) and a time limit: docs/CC-CMD-2026-11-11-runner-apt-mirror-dns.md.
       #
       # `continue-on-error`, and the last step of this job: the install failing is NOT a step failure, so the steps that need

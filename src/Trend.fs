@@ -7,6 +7,10 @@
 /// Several measures of the same matches are checked together (`directions`): a shuffle moves whole matches, so a
 /// match's measures stay together, and a measure passes only when few shuffles move ANY measure as far as that one
 /// really moved, each in units of its own spread. The cutoff is the rule's (`OneIn`).
+///
+/// A run of 7 matches or fewer has every order tried (7 matches have 5,040), the order played among them; a longer run
+/// has 10,000 orders drawn from a fixed start. `orders`, `leftToChance` and `draws` let another analysis use the same
+/// test and the same cutoff with its own words (src/PlayerIntel.fs).
 module Trend
 
 open Intelligence
@@ -27,6 +31,36 @@ let private shuffles = 10000
 
 /// The shuffles start from the same place every time, so the same matches always give the same answer.
 let private seed = 20261231.0
+
+/// Every order is tried, not a sample of them, when the run has this many matches or fewer.
+let private everyOrderUpTo = 7
+
+/// How many arrangements a chance test tried: every one there is, or a sample of them.
+type Tried =
+    | Every of arrangements: int
+    | Sampled of arrangements: int
+
+/// The cutoff, in one place: chance explains a move when more than 1 arrangement in `oneIn` goes as far. Every
+/// arrangement includes the one that happened; a sample does not, so the one that happened is counted in.
+let leftToChance (oneIn: int) (tried: Tried) (hits: int) : bool =
+    match tried with
+    | Every arrangements -> float hits * float oneIn > float arrangements
+    | Sampled arrangements -> float (hits + 1) * float oneIn > float (arrangements + 1)
+
+/// The share of arrangements that go as far, counted the way the cutoff counts them.
+let shareAsFar (tried: Tried) (hits: int) : float =
+    match tried with
+    | Every arrangements -> float hits / float arrangements
+    | Sampled arrangements -> float (hits + 1) / float (arrangements + 1)
+
+/// Park and Miller's generator from the fixed start: each call gives the next whole number from 0 up to, not
+/// including, `below`. Every product stays an exact whole number in a float.
+let draws () : int -> int =
+    let state = ref seed
+
+    fun below ->
+        state.Value <- (state.Value * 16807.0) % 2147483647.0
+        int (floor (state.Value / 2147483647.0 * float below))
 
 /// What every finding carries: the cutoff it cleared and how many measures were checked together.
 let limits (oneIn: int) (together: int) : string list =
@@ -64,29 +98,57 @@ let private inOwnSpread (scale: float) (leaned: float) =
 
 /// For each measure, in how many shuffled orders some measure leans at least as far, either way and in units of its own
 /// spread, as that measure does in the order played. One shuffle moves every measure's matches alike.
-let private asFar (measures: float[] list) : int list =
+let private asFar (measures: float[] list) : int list * Tried =
     let n = (List.head measures).Length
     let played = Array.init n id
     let scales = measures |> List.map scaleOf
     let seen = List.map2 (fun values scale -> inOwnSpread scale (lean values played)) measures scales
     let order = Array.init n id
     let hits = Array.zeroCreate<int> (List.length measures)
-    let mutable state = seed
 
-    for _ in 1 .. shuffles do
-        for i in order.Length - 1 .. -1 .. 1 do
-            // Park and Miller's generator; every product stays an exact whole number in a float.
-            state <- (state * 16807.0) % 2147483647.0
-            let j = int (floor (state / 2147483647.0 * float (i + 1)))
-            let held = order.[i]
-            order.[i] <- order.[j]
-            order.[j] <- held
-
+    let count () =
         let farthest = List.map2 (fun values scale -> inOwnSpread scale (lean values order)) measures scales |> List.max
 
         seen |> List.iteri (fun k own -> if farthest >= own - 1e-9 then hits.[k] <- hits.[k] + 1)
 
-    List.ofArray hits
+    let swap (a: int) (b: int) =
+        let held = order.[a]
+        order.[a] <- order.[b]
+        order.[b] <- held
+
+    if n <= everyOrderUpTo then
+        // Every order once: each match left takes place `from` in turn, and the places after it are filled the same way.
+        let rec every (from: int) : int =
+            if from >= n - 1 then
+                count ()
+                1
+            else
+                let mutable tried = 0
+
+                for i in from .. n - 1 do
+                    swap from i
+                    tried <- tried + every (from + 1)
+                    swap from i
+
+                tried
+
+        let tried = every 0
+        List.ofArray hits, Every tried
+    else
+        let below = draws ()
+
+        for _ in 1 .. shuffles do
+            for i in order.Length - 1 .. -1 .. 1 do
+                swap i (below (i + 1))
+
+            count ()
+
+        List.ofArray hits, Sampled shuffles
+
+/// The chance test on its own, for an analysis that words its own findings. For each measure of the same matches: in
+/// how many orders some measure leans at least as far, in units of its own spread, as that measure does in the order
+/// played. One value a match, oldest first, every array of one length and at least two matches long.
+let orders (measures: float[] list) : int list * Tried = asFar measures
 
 let private thousands (n: int) =
     if n < 1000 then string n else sprintf "%d,%03d" (n / 1000) (n % 1000)
@@ -122,11 +184,17 @@ let directions (checks: (Rule * TrendInput) list) : Outcome list =
     else
         let together = List.length run
 
-        let hitsOf =
+        let hitsOf, tried =
             if run.IsEmpty then
-                []
+                [], Sampled shuffles
             else
                 asFar (run |> List.map (fun (_, input) -> input.PerMatch |> List.map (snd >> valueOf) |> List.toArray))
+
+        // The orders tried, in words: a sample is "10,000 shuffled orders", every order is "all 120 orders".
+        let ordersTried =
+            match tried with
+            | Every arrangements -> sprintf "all %s orders" (thousands arrangements)
+            | Sampled arrangements -> sprintf "%s shuffled orders" (thousands arrangements)
 
         let found (rule: Rule, input: TrendInput) (hits: int) : Outcome =
             let measure = input.Scope.Measure
@@ -142,24 +210,24 @@ let directions (checks: (Rule * TrendInput) list) : Outcome list =
                 NothingNotable(
                     sprintf "%s: a straight line through %d matches moves %s from first to last" measure n (rule.Size(abs total))
                 )
-            elif float (hits + 1) * float rule.OneIn > float (shuffles + 1) then
+            elif leftToChance rule.OneIn tried hits then
                 NothingNotable(
                     if together = 1 then
                         sprintf
-                            "%s: the line moves %s over %d matches, and %d of %s shuffled orders are as steep"
+                            "%s: the line moves %s over %d matches, and %d of %s are as steep"
                             measure
                             (rule.Size(abs total))
                             n
                             hits
-                            (thousands shuffles)
+                            ordersTried
                     else
                         sprintf
-                            "%s: the line moves %s over %d matches, and %d of %s shuffled orders move%s as far"
+                            "%s: the line moves %s over %d matches, and %d of %s move%s as far"
                             measure
                             (rule.Size(abs total))
                             n
                             hits
-                            (thousands shuffles)
+                            ordersTried
                             others
                 )
             else
@@ -202,13 +270,18 @@ let directions (checks: (Rule * TrendInput) list) : Outcome list =
                         ),
                         [ Computed(
                               sprintf
-                                  "Of %s shuffled orders of the same %d %s, %s"
-                                  (thousands shuffles)
+                                  "Of %s of the same %d %s, %s%s"
+                                  ordersTried
                                   n
                                   (if together = 1 then "results" else "matches")
-                                  shuffled,
-                              float (hits + 1) / float (shuffles + 1),
-                              "the match order shuffled, whole matches together, from a fixed start",
+                                  shuffled
+                                  (match tried with
+                                   | Every _ -> ", the order played among them"
+                                   | Sampled _ -> ""),
+                              shareAsFar tried hits,
+                              (match tried with
+                               | Every _ -> "every order of the matches tried, whole matches together, the order played among them"
+                               | Sampled _ -> "the match order shuffled, whole matches together, from a fixed start"),
                               first,
                               under
                           ) ]
