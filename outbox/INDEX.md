@@ -12,6 +12,11 @@ would describe, so listing itself would always be one commit stale.
 
 | commit | date | entry | commit subject |
 | --- | --- | --- | --- |
+| `001a0e9` | 2027-01-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53251618141 |
+| `243376a` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-6.md](cc-session-2027-01-02-player-plan-step-6.md) | feat: one built file of the player analyses for the relay, held to one answer on saved matches (player plan step 6) |
+| `99461f0` | 2027-01-02 | [cc-session-2027-01-01-player-plan-step-4.md](cc-session-2027-01-01-player-plan-step-4.md) | Player plan step 4: done, read back 2027-01-02 03:36 UTC |
+| `1ccf981` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: on main, the runner's result recorded, a count corrected |
+| `ed65937` | 2027-01-02 | [axis-manifest-latest.json](axis-manifest-latest.json) | probe: the score's weight axis on the deployed page [skip ci] |
 | `ac6bace` | 2027-01-02 | [weather-availability.jsonl](weather-availability.jsonl) | outbox: Open-Meteo availability, verify run 53233444858 |
 | `fb6bd6e` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the owner's approval recorded, the record goes with the rest |
 | `1fd345b` | 2027-01-02 | [cc-session-2027-01-02-player-plan-step-5.md](cc-session-2027-01-02-player-plan-step-5.md) | Player plan step 5: the local commits are merged with main, not rebased |
