@@ -1,6 +1,6 @@
 # Player intelligence: plan from the player reader
 
-**Status: step 3 is done (read back 2027-01-01 22:35 UTC: every competition has player rows for 98.8% or more of its stored matches). Step 4 is released (owner, 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named the pushes, the three runner runs of the fill and the rows): pushed to the three main branches at 22:08 UTC; the plan run listed 3,916 matches of last season, 3,908 of them finished; the 25-match pilot is green and the hourly pass of 23:30 UTC wrote its rows; the daily check was seen red for last season at 22:56 UTC; the full fill started at 23:32 UTC (relay run 53216855081); step 4 is not done until its count is read back; step 5 is built, checked and its one real player's record made in the laboratory, and the owner approved its pushes (2027-01-02 01:51 UTC: "All step 5 pushes approved"); steps 6 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
+**Status: step 3 is done (read back 2027-01-01 22:35 UTC: every competition has player rows for 98.8% or more of its stored matches). Step 4 is released (owner, 2027-01-01 21:25 UTC: "Yes to all, for all", in reply to the one question that named the pushes, the three runner runs of the fill and the rows): pushed to the three main branches at 22:08 UTC; the plan run listed 3,916 matches of last season, 3,908 of them finished; the 25-match pilot is green and the hourly pass of 23:30 UTC wrote its rows; the daily check was seen red for last season at 22:56 UTC; the full fill started at 23:32 UTC (relay run 53216855081); step 4 is not done until its count is read back; step 5 is done and on `main` (2027-01-02 02:05 UTC, `fb6bd6e3`; owner, 01:51 UTC: "All step 5 pushes approved"; `verify` green on it); step 6 is next, with reads only so far, and steps 7 to 9 are not started.** Owner, 2027-01-01 (UTC), about the wait before step 4: "A2, a misunderstanding of 'do not start plan' the prerequisites were satisfied and this should never have been held." (A2 was step 4 in my list of open decisions.) This plan's reading of that, not the owner's words: a step is built once the step before it allows it, with no separate start word; every push, runner run and database change still needs the owner's yes, as the first line under "Steps" says. Earlier words: owner, 2026-12-31: "All picks approved. Do not start plan"; step 3 was started on the owner's word of 2027-01-01 (UTC): "Read. Start step 3."
 Written 2026-12-31 (UTC). Step 0, approved before this plan existed, is done. Step 1 is done (2026-12-31; owner: "Start step 1 of the player plan if step 0 is done"). Step 2 is done (2027-01-01 UTC; owner: "Start step 2, store last season's start as unknown"). Step 3 is done (2027-01-01 UTC; owner: "Read. Start step 3.", and for the release "Yes you all, for all"): the relay is deployed, the fill is run, and at the read-back of 22:35 UTC 1,765 of the 1,770 stored matches had player rows, every competition at 98.8% or more, the five others listed. Step 4 is released (pushed 2027-01-01 22:08 UTC; its fill and its count are not finished); steps 5 to 9 are not started. Updated the same day with the owner's notes, an outside review and safeguards against the likely problems.
 
 Extends `docs/GIO-DEVELOPMENT-PLAN-2026-12-26.md` (§6, §8C, §12, §13 sixth). Builds on the player-run contract
@@ -360,9 +360,9 @@ Done when one real player's record is saved and each kind of claim has a case th
 explains among them. A run of 1,000 chance-only players gives a claim to at most 70 of them across the three analyses (1 in
 20 is 50, the rest is allowance for sampling), and that run fails with the safeguard switched off.
 
-- **Status, 2027-01-02 02:01 UTC: done, and approved for `main`.** Owner, 2027-01-02 01:51 UTC: "All step 5 pushes
-  approved". Not yet read on a runner: the new `verify` step and the full break table. The push and the runner's
-  result are recorded in the session note when they are read.
+- **Status, 2027-01-02 02:25 UTC: done and on `main`** (`fb6bd6e3`, pushed 02:05 UTC; owner, 01:51 UTC: "All step 5 pushes
+  approved"). `verify` run 53233444858 on it: success, the new step included. Not run: the laboratory's full break
+  table (a runner run, which needs a yes).
   - Built: `src/PlayerIntel.fs` (the four analyses, the evidence test, JSON in and out), `src/Trend.fs` extended and
     reused (every order for a run of 7 matches or fewer), 55 suite rows, the chance run
     (`scripts/player-intel-chance.mjs`), the record script (`scripts/player-intel-record.mjs`), 74 new on-purpose
@@ -373,10 +373,10 @@ explains among them. A run of 1,000 chance-only players gives a claim to at most
   - The figures, the windows, the cutoff and the real record's scope were committed (`dd52badb`, 01:31 UTC) before any
     real player's stored rows were read (01:35 UTC). The player is BSD player 528, the one the laboratory already
     follows.
-  - The real record (01:38 UTC): 35 entries from 18 matches of this season. Change 13 and direction 10, all nothing
+  - The real record (01:38 UTC): 34 entries from 18 matches of this season. Change 13 and direction 10, all nothing
     notable; comparison 9 nothing notable and 1 found, among 134 others in his position; one account of his last match.
     A preseason match and an unmarked match added to his input changed no entry and were listed as left out. It is
-    saved in a local commit of its own, because it carries one player's figures and publishing it is the owner's call.
+    `outbox/player-intel-record-528-2027-01-02.json`, pushed with the rest on the owner's word.
   - Record, with what was not verified and seven choices of mine that stand unless overruled:
     `outbox/cc-session-2027-01-02-player-plan-step-5.md`.
 

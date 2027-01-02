@@ -113,8 +113,7 @@ run fail under each.
   were run again; the other 54 source breaks were not.
 - The laboratory's full break table was not run here (its anchor check counts 2,966 anchors); it runs on a runner, and
   a runner run needs a yes.
-- The new workflow step has not run on a runner. It runs on the push, and the result is recorded at the end of this
-  note when it is read.
+- The new workflow step ran on a runner after the push (see "After the push").
 - The plan's simulation table (`outbox/player-intelligence-luck-2026-12-31.py`) was not re-run. Its rates and this
   run's are from different made-up models and are not the same measurement.
 - No route, page or writer reads these answers (steps 6 to 8).
@@ -156,7 +155,7 @@ league rows, 0 shots. Opponents' points a match on the 12 league rows, from a ta
 to 19 played each). A sending-off marked in 2 of the 18 matches. The kind of each match came from its competition key.
 The input holds the provider's rows and is not committed.
 
-**The record: 35 entries.**
+**The record: 34 entries.**
 
 | analysis | entries | nothing notable | found |
 |---|---|---|---|
@@ -249,3 +248,22 @@ approval section above was committed on top of the merge.
 
 `verify` ran 13 to 19 minutes on each of its last six runs. The new step's chance run takes about 2 minutes here, so
 expect a few minutes more on every run. The repository is public (read 2027-01-02 through the GitHub API).
+
+## After the push
+
+- Pushed to `main` at 02:05 UTC as `fb6bd6e3`: the five step commits, the merge `68948294` and the approval record. Read
+  back from origin after the push: the same hash.
+- `guards` run 53233444889 on it: success.
+- `verify` run 53233444858 on it: success, 02:05 to 02:23 UTC (18 minutes; the six runs before it took 13 to 19). The
+  new step, "Chance alone gets a player no claim, and matches that do not count change no record", passed there in 2
+  minutes 3 seconds. So both scripts' self-tests and the chance run have now run on a runner.
+- Still not run: the laboratory's full break table. Each of the 76 entries this step added or re-anchored was run here
+  and caught (54 of them before the last change to the one-match account, as said above). Whether every older entry is
+  still caught after this step's changes to `src/Trend.fs` and `src/Suite.fs` is what that run would show. It needs a
+  runner and the owner's yes.
+
+**A count corrected.** The record has 34 entries, not 35: 13 for the change, 10 for the direction, 10 for the comparison
+(9 nothing notable, 1 found) and the one match's account. The table under "The real player's record" was right and the
+line above it was not; I added the comparison's found entry twice. The same slip was in the plan's status block
+(corrected with this note) and is in the message of commit `336f91ef`, which stays as it is. Counted again from the
+committed record at 02:09 UTC.
